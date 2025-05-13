@@ -1,4 +1,4 @@
-# `project-frontend`
+# `comm-frontend`
 
 下面说明能够帮助在基于Vite构建工具环境下开发`Vue3`。
 
