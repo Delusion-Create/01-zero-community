@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.config;
+package com.zeroone.star.datamanager.config;
 
 import com.zeroone.star.project.config.swagger.SwaggerCore;
 import org.springframework.context.annotation.Bean;

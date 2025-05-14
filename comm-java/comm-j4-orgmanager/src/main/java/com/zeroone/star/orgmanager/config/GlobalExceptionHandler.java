@@ -20,7 +20,7 @@ import java.util.stream.StreamSupport;
 
 /**
  * @Author: dashuai
- * @Description: TODO
+ * @Description: 全局异常处理器
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.config;
+package com.zeroone.star.datamanager.config;
 
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
@@ -20,7 +20,7 @@ import java.util.stream.StreamSupport;
 
 /**
  * @Author: dashuai
- * @Description: TODO
+ * @Description: 全局异常处理器
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

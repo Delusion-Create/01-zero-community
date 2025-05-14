@@ -42,7 +42,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.zeroone.star.doc.DataManagerApplication</mainClass>
+                    <mainClass>com.zeroone.star.datamanager.DataManagerApplication</mainClass>
                 </configuration>
             </plugin>
             <plugin>
