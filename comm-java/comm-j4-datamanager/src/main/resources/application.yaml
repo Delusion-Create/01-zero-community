@@ -1,0 +1,5 @@
+server:
+  port: ${sp.datamanager}
+spring:
+  application:
+    name: ${sn.datamanager}
