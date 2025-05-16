@@ -58,7 +58,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.zeroone.star.doc.DocApplication</mainClass>
+                    <mainClass>com.zeroone.star.configmanager.ConfigManagerApplication</mainClass>
                 </configuration>
             </plugin>
             <plugin>
@@ -72,7 +72,7 @@
                         <!--  数据库端口  -->
                         <port>3306</port>
                         <!--  数据库名称  -->
-                        <dbname>tt</dbname>
+                        <dbname>zo_community</dbname>
                         <!--  数据库用户名  -->
                         <username>root</username>
                         <!--  数据库密码  -->
