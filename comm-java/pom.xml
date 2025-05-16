@@ -31,15 +31,15 @@
         </repository>
     </repositories>
     <modules>
-        <module>comm-common</module>
         <module>comm-domain</module>
         <module>comm-apis</module>
-        <module>comm-oauth2</module>
+        <module>comm-common</module>
         <module>comm-gateway</module>
-        <module>comm-login</module>
+        <module>comm-oauth2</module>
         <module>comm-doc</module>
-        <module>comm-j4-orgmanager</module>
+        <module>comm-login</module>
         <module>comm-j4-datamanager</module>
+        <module>comm-j4-orgmanager</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
