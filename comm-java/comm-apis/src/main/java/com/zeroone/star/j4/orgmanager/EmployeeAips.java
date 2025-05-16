@@ -10,4 +10,5 @@ package com.zeroone.star.j4.orgmanager;
  * 阿莫西林•胶囊、Heavydrink、龙
  */
 public interface EmployeeAips {
+    //
 }
