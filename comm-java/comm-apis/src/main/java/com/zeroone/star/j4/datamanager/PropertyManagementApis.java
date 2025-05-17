@@ -1,5 +1,7 @@
 package com.zeroone.star.j4.datamanager;
 
+import com.zeroone.star.project.vo.JsonVO;
+
 /**
  * @Author: dashuai
  * @Description:
@@ -10,4 +12,5 @@ package com.zeroone.star.j4.datamanager;
  * 慢慢升空、叶落孤城、玺朽
  */
 public interface PropertyManagementApis {
+    JsonVO
 }
