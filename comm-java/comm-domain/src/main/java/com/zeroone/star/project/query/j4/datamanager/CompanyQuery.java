@@ -10,12 +10,12 @@ import java.io.Serializable;
 @ApiModel(value = "物业公司查询条件", description = "物业公司列表查询的具体条件")
 public class CompanyQuery implements Serializable {
 
-    @ApiModelProperty(value = "编号")
+    @ApiModelProperty(value = "编号", example = "102025051526950478")
     private String store_id;
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "名称", example = "坤坤物业")
     private String name;
 
-    @ApiModelProperty(value = "电话")
+    @ApiModelProperty(value = "电话", example = "111111111")
     private String tel;
 }

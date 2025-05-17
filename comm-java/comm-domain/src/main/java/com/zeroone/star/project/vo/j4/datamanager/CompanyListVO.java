@@ -14,27 +14,27 @@ import java.time.LocalDate;
 @ApiModel(value = "列表查询返回结果", description = "物业公司信息")
 public class CompanyListVO implements Serializable {
 
-    @ApiModelProperty(value = "编号")
+    @ApiModelProperty(value = "编号", example = "102025051526950478")
     private String store_id;
 
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "名称", example = "坤坤物业")
     private String name;
 
 
-    @ApiModelProperty(value = "地址")
+    @ApiModelProperty(value = "地址", example = "王者峡谷")
     private String address;
 
 
-    @ApiModelProperty(value = "管理员")
+    @ApiModelProperty(value = "管理员", example = "111111111")
     private String administrator;
 
 
-    @ApiModelProperty(value = "电话")
+    @ApiModelProperty(value = "电话", example = "111111111")
     private String tel;
 
 
-    @ApiModelProperty(value = "公司法人")
+    @ApiModelProperty(value = "公司法人", example = "坤坤")
     private String res_user;
 
 

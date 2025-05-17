@@ -16,23 +16,23 @@ import java.time.LocalDate;
 public class CompanyDTO implements Serializable {
 
     @NotBlank(message = "公司名称不能为空")
-    @ApiModelProperty(value = "公司名称", required = true)
+    @ApiModelProperty(value = "公司名称", required = true, example = "坤坤物业")
     private String name;
 
     @NotBlank(message = "地址不能为空")
-    @ApiModelProperty(value = "地址", required = true)
+    @ApiModelProperty(value = "地址", required = true, example = "王者峡谷")
     private String address;
 
     @NotBlank(message = "联系电话不能为空")
-    @ApiModelProperty(value = "联系电话", required = true)
+    @ApiModelProperty(value = "联系电话", required = true, example = "111111111")
     private String tel;
 
     @NotBlank(message = "公司法人不能为空")
-    @ApiModelProperty(value = "公司法人", required = true)
+    @ApiModelProperty(value = "公司法人", required = true, example = "111111111")
     private String res_user;
 
     @NotBlank(message = "地标不能为空")
-    @ApiModelProperty(value = "地标", required = true)
+    @ApiModelProperty(value = "地标", required = true, example = "狮子头")
     private String landmark;
 
     @NotNull(message = "成立日期不能为空")
