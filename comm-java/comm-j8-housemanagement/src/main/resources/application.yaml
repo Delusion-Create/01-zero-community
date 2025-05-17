@@ -1,0 +1,5 @@
+server:
+  port: ${sp.housemanagement}
+spring:
+  application:
+    name: ${sn.housemanagement}

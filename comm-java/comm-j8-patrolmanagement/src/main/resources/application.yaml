@@ -1,0 +1,5 @@
+server:
+  port: ${sp.patrolmanagement}
+spring:
+  application:
+    name: ${sn.patrolmanagement}

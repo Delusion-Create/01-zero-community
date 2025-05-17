@@ -38,6 +38,8 @@
         <module>comm-gateway</module>
         <module>comm-login</module>
         <module>comm-doc</module>
+        <module>comm-j8-housemanagement</module>
+        <module>comm-j8-patrolmanagement</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
