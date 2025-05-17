@@ -1,0 +1,27 @@
+﻿owe:
+  lou: 101楼栋
+  uu: 1单元
+  rr: 101-1房间
+  owe_id: 欠费编号
+  payer_obj_name: 收费对象
+  owner_id: 业主编号
+  owner_tel: 手机号
+  create_time: 开始时间
+  deadline_time: 结束时间
+  bill_amount_owed: 合计
+  fee_end_time: 跟新时间
+  DTOList: 欠费列表
+  total: 总数
+  building: 楼栋
+  unit: 单元
+  home: 房屋编号
+  get:
+    summary3: 获取欠费列表
+  download:
+    summary1: 导出欠费列表
+    summary2: 业主名称
+
+refund:
+  download:
+    summary1: 导出退费审核
+    summary2: 申请人
