@@ -15,11 +15,11 @@ import java.time.LocalDate;
 public class CompanyListVO implements Serializable {
 
     @ApiModelProperty(value = "编号", example = "102025051526950478")
-    private String store_id;
+    private String storeId;
 
 
     @ApiModelProperty(value = "名称", example = "坤坤物业")
-    private String name;
+    private String storeName;
 
 
     @ApiModelProperty(value = "地址", example = "王者峡谷")
@@ -35,21 +35,21 @@ public class CompanyListVO implements Serializable {
 
 
     @ApiModelProperty(value = "公司法人", example = "坤坤")
-    private String res_user;
+    private String userName;
 
 
     @ApiModelProperty(value = "成立日期", example = "2023-01-01")
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate create_date;
+    private LocalDate createDate;
 
     @ApiModelProperty(value = "地标")
-    private String landmark;
+    private String nearbyLandmarks;
 
 
     @ApiModelProperty(value = "创建时间", example = "2023-01-01 11:27:32")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDate create_time;
+    private LocalDate createTime;
 
 }

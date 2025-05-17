@@ -17,7 +17,7 @@ public class CompanyDTO implements Serializable {
 
     @NotBlank(message = "公司名称不能为空")
     @ApiModelProperty(value = "公司名称", required = true, example = "坤坤物业")
-    private String name;
+    private String storeName;
 
     @NotBlank(message = "地址不能为空")
     @ApiModelProperty(value = "地址", required = true, example = "王者峡谷")
@@ -29,15 +29,15 @@ public class CompanyDTO implements Serializable {
 
     @NotBlank(message = "公司法人不能为空")
     @ApiModelProperty(value = "公司法人", required = true, example = "111111111")
-    private String res_user;
+    private String userName;
 
     @NotBlank(message = "地标不能为空")
     @ApiModelProperty(value = "地标", required = true, example = "狮子头")
-    private String landmark;
+    private String nearbyLandmarks;
 
     @NotNull(message = "成立日期不能为空")
     @ApiModelProperty(value = "成立日期", required = true, example = "2023-01-01")
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate create_date;
+    private LocalDate createDate;
 }

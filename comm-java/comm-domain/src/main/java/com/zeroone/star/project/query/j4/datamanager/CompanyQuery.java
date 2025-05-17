@@ -11,10 +11,10 @@ import java.io.Serializable;
 public class CompanyQuery implements Serializable {
 
     @ApiModelProperty(value = "编号", example = "102025051526950478")
-    private String store_id;
+    private String storeId;
 
     @ApiModelProperty(value = "名称", example = "坤坤物业")
-    private String name;
+    private String storeName;
 
     @ApiModelProperty(value = "电话", example = "111111111")
     private String tel;
