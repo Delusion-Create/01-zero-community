@@ -19,9 +19,9 @@
     summary3: 获取欠费列表
   download:
     summary1: 导出欠费列表
-    summary2: 业主名称
+    summary2: 欠费报表
 
 refund:
   download:
     summary1: 导出退费审核
-    summary2: 申请人
+    summary2: 退费审核报表
