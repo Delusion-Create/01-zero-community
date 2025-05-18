@@ -38,6 +38,14 @@
         <module>comm-gateway</module>
         <module>comm-login</module>
         <module>comm-doc</module>
+        <module>comm-j5-communityinfo</module>
+        <module>comm-j5-mycommunity</module>
+        <module>comm-j5-notepad</module>
+        <module>comm-j5-renovation</module>
+        <module>comm-j5-building</module>
+        <module>comm-j5-parking</module>
+        <module>comm-j5-property</module>
+        <module>comm-j5-publicity</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->

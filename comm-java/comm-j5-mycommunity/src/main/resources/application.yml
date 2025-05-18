@@ -1,0 +1,5 @@
+server:
+  port: ${sp.mycommunity}
+spring:
+  application:
+    name: ${sn.mycommunity}

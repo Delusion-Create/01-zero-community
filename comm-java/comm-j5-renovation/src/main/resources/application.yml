@@ -1,0 +1,5 @@
+server:
+  port: ${sp.renovation}
+spring:
+  application:
+    name: ${sn.renovation}
