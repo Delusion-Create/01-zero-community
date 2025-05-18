@@ -1,12 +1,16 @@
 package com.zeroone.star.j4.datamanager;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
-import com.zeroone.star.project.vo.j4.datamanager.PaginationResultVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Map;
 
 /**
  * @Author: dashuai
@@ -21,16 +25,20 @@ import io.swagger.annotations.ApiOperation;
 public interface PropertyManagementApis {
 
     @ApiOperation("获取物业公司列表")
-    JsonVO<CompanyListVO> getCompanyList(CompanyQuery query);
+    @GetMapping("/getCompanyList")
+    JsonVO<CompanyListVO> getCompanyList(@RequestParam Map<String, Object> condition);
 
     @ApiOperation("分页获取物业公司列表")
-    JsonVO<PaginationResultVO<CompanyListVO>> getPageCompanyList(CompanyQuery query);
+    @GetMapping("/getPageCompanyList")
+    JsonVO<PageDTO<CompanyDTO>> getPageCompanyList(@RequestParam Map<String, Object> condition);
 
     @ApiOperation("新增物业公司")
-    JsonVO<CompanyListVO> saveCompany(CompanyDTO dto);
+    @GetMapping("/saveCompany")
+    JsonVO<CompanyListVO> saveCompany(@RequestBody CompanyDTO dto);
 
     @ApiOperation("修改物业公司")
-    JsonVO<CompanyListVO> updateCompany(CompanyDTO dto);
+    @GetMapping("/updateCompany")
+    JsonVO<CompanyListVO> updateCompany(@RequestBody CompanyDTO dto);
 
 
 }
