@@ -37,6 +37,10 @@
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-domain</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.zeroone.star</groupId>
+            <artifactId>comm-apis</artifactId>
+        </dependency>
     </dependencies>
     <build>
         <plugins>

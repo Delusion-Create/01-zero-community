@@ -2,11 +2,13 @@ package com.zeroone.star.project.dto.j4.datamanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
 /**
  * 修改小区属性
  */
 @ApiModel("修改小区属性")
+@Data
 public class CommunityAttrDTO {
     @ApiModelProperty(value = "小区id", example = "2022092200930358")
     private String communityId;
