@@ -14,6 +14,7 @@ import com.zeroone.star.project.vo.JsonVO;
  * 阿莫西林•胶囊、Heavydrink、龙
  */
 public interface EmployeeApis {
+    // heavydrink
     /**
      * 删除员工接口
      * @param userId 员工的user_id字段
@@ -34,4 +35,5 @@ public interface EmployeeApis {
      * @return 员工组织权限信息
      */
     JsonVO<EmpOrgAuthorityDTO> getEmpOrgAuthority(int userId);
+    // heavydrink
 }
