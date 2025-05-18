@@ -5,7 +5,6 @@ import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
-
 import java.util.List;
 
 /**
@@ -93,5 +92,34 @@ public interface SchedulingApis {
      * 更新成功返回true，失败返回false
      */
     JsonVO<String> updateSchedule(AddScheduleDTO addScheduleDTO);
+
+    /**
+     * @描述 排班删除
+     * @param schedule_id
+     * @return
+     */
+    public JsonVO scheduleDelete(int  schedule_id);
+
+    /**
+     * @描述 修改排班状态(启用/停用)
+     * @param schedule_id
+     * @param status
+     * @return
+     */
+    public JsonVO scheduleStatus(int  schedule_id,int status);
+
+    /**
+     * @描述 查询排班详细信息
+     * @param schedule_id
+     * @return
+     */
+    public JsonVO scheduleChange(int  schedule_id);
+
+    /**
+     * @描述 查询排班人员列表
+     * @param schedule_id
+     * @return
+     */
+    public JsonVO schedulePeopele(int  schedule_id);
 
 }
