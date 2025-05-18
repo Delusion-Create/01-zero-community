@@ -31,6 +31,7 @@
 > > `public.pem` -- `RSA`公钥
 > >
 > > `zh-dict.yaml` -- 中文词典配置
+
 ## 各层命名规范
 
 - `Controller/Service/DAO` 层方法命名规约
