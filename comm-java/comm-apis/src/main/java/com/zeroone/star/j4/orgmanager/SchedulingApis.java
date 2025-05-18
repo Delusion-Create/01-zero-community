@@ -137,11 +137,4 @@ public interface SchedulingApis {
     // 2. 删除关联人员
     @ApiOperation("删除关联人员")
     JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
-
-    // 3. 获取人员排班列表（条件+分页）
-    @ApiOperation("获取人员排班列表")
-    JsonVO<PersonVO>  getPersonnelSchedulingList(PersonnelScheduleQuery schedule);
-
-    @ApiOperation("分页获取人员排班列表")
-    JsonVO<PaginationResultVO<PersonVO>>  getpagePersonnelSchedulingList(PersonnelScheduleQuery schedule);
 }
