@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j4.orgmanager;
+package com.zeroone.star.project.vo.j4.orgmanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -17,35 +17,35 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class EmployeeBaseInfoDTO {
+public class EmployeeBaseInfoVO {
     /**
      * 编号
      */
     @ApiModelProperty(value = "编号", example = "302024022434513355")
-    int userId;
+    private int userId;
     /**
      * 名称
      */
     @ApiModelProperty(value = "姓名", example = "小艺哥")
-    String name;
+    private String name;
     /**
      * 邮箱
      */
     @ApiModelProperty(value = "邮箱", example = "jack.king@jdai.com")
-    String email;
+    private String email;
     /**
      * 手机号
      */
     @ApiModelProperty(value = "手机号", example = "13639399343")
-    String tel;
+    private String tel;
     /**
      * 性别
      */
     @ApiModelProperty(value = "性别", example = "男")
-    String sex;
+    private String sex;
     /**
      * 住址
      */
     @ApiModelProperty(value = "住址", example = "甘南路")
-    String address;
+    private String address;
 }
