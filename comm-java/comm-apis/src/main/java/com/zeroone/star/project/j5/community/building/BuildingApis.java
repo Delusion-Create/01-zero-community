@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j5.building;
+package com.zeroone.star.project.j5.community.building;
 
 /**
  * <p>

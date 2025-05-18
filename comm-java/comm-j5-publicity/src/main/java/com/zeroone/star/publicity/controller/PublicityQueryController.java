@@ -1,0 +1,19 @@
+package com.zeroone.star.publicity.controller;
+
+import com.zeroone.star.project.j5.community.publicity.PublicityQueryApis;
+import io.swagger.annotations.Api;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * <p>
+ * 描述：小区公示查询的控制器
+ * </p>
+ * @author 无关风月
+ * @version 1.0.0
+ */
+@RestController
+@RequestMapping("/community/property")
+@Api(tags = "小区公示-查询")
+public class PublicityQueryController implements PublicityQueryApis {
+}

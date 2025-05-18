@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j5.parking;
+package com.zeroone.star.project.j5.community.parking;
 
 /**
  * <p>
