@@ -76,5 +76,4 @@ public interface PropertyManagementApis {
     @GetMapping("/resetCompanyPassword")
     JsonVO<CompanyListVO> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
     //叶落孤城
-
 }
