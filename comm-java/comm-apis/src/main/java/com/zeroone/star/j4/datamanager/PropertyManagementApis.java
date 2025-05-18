@@ -1,5 +1,18 @@
 package com.zeroone.star.j4.datamanager;
 
+import com.zeroone.star.project.dto.ExtendPageDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
+import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
+import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
+import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+
 /**
  * @Author: dashuai
  * @Description:
@@ -9,5 +22,19 @@ package com.zeroone.star.j4.datamanager;
  * 负责人：
  * 慢慢升空、叶落孤城、玺朽
  */
+@Api(tags = "物业公司接口")
 public interface PropertyManagementApis {
+    @ApiOperation("获取加入小区列表")
+    ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+    @ApiOperation("获取未加入小区列表")
+    ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+
+    @ApiOperation("成为加入小区")
+    JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
+    @ApiOperation("退出小区")
+    JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
+    @ApiOperation("获取小区属性")
+    JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query);
+    @ApiOperation("修改小区属性")
+    JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
 }
