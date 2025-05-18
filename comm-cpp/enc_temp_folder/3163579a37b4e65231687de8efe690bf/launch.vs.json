@@ -1,0 +1,42 @@
+{
+  "version": "0.2.1",
+  "defaults": {},
+  "configurations": [
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "arch-demo.exe (arch-demo\\arch-demo.exe)",
+      "name": "arch-demo.exe (arch-demo\\arch-demo.exe)",
+      "args": [
+        "dh=127.0.0.1",
+        "du=root",
+        "dp=Yp15721806402",
+        "dn=test"
+      ]
+    },
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "comm-house.exe (comm-house\\comm-house.exe)",
+      "name": "comm-house.exe (comm-house\\comm-house.exe)",
+      "args": [
+        "dh=127.0.0.1",
+        "du=root",
+        "dp=Yp15721806402",
+        "dn=test"
+      ]
+    },
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "comm-sample.exe (comm-sample\\comm-sample.exe)",
+      "name": "comm-sample.exe (comm-sample\\comm-sample.exe)",
+      "args": [
+        "dh=127.0.0.1",
+        "du=root",
+        "dp=Yp15721806402",
+        "dn=tt"
+      ]
+    }
+  ]
+}
