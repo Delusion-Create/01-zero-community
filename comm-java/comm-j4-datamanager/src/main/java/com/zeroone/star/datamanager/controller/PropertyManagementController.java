@@ -2,10 +2,7 @@ package com.zeroone.star.datamanager.controller;
 
 import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -79,17 +76,17 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    public JsonVO<CompanyListVO> deleteCompany(Map<String, Object> condition) {
+    public JsonVO<CompanyListVO> deleteCompany(AllCompanyDTO dto) {
         return null;
     }
 
     @Override
-    public JsonVO<CompanyListVO> limitCompanyLogin(Map<String, Object> condition) {
+    public JsonVO<CompanyListVO> limitCompanyLogin(LimitLoginCompanyDTO dto) {
         return null;
     }
 
     @Override
-    public JsonVO<CompanyListVO> resetCompanyPassword(Map<String, Object> condition) {
+    public JsonVO<CompanyListVO> resetCompanyPassword(RequstPasswordCompanyDTO dto) {
         return null;
     }
 }

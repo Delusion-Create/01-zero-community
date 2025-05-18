@@ -1,9 +1,7 @@
 package com.zeroone.star.project.j4.datamanager;
 
 import com.zeroone.star.project.dto.ExtendPageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
@@ -13,7 +11,6 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -69,15 +66,15 @@ public interface PropertyManagementApis {
     //叶落孤城
     @ApiOperation("删除物业公司")
     @GetMapping("/deleteCompany")
-    JsonVO<CompanyListVO> deleteCompany(@RequestParam Map<String, Object> condition);
+    JsonVO<CompanyListVO> deleteCompany(@RequestBody AllCompanyDTO dto);
 
     @ApiOperation("限制物业登录")
     @GetMapping("/limitCompanyLogin")
-    JsonVO<CompanyListVO> limitCompanyLogin(@RequestParam Map<String, Object> condition);
+    JsonVO<CompanyListVO> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
 
     @ApiOperation("重置物业密码")
     @GetMapping("/resetCompanyPassword")
-    JsonVO<CompanyListVO> resetCompanyPassword(@RequestParam Map<String, Object> condition);
+    JsonVO<CompanyListVO> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
     //叶落孤城
 
 }
