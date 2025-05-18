@@ -14,7 +14,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
  * 负责人：Alisa、Altolia Pandragong
  */
 public interface OrganizationApis {
-    // Alisa
     /**
      * 获取组织名称树
      * 从缓存或数据库中获取组织的树形结构信息
@@ -36,6 +35,4 @@ public interface OrganizationApis {
      * @return 更新后组织的VO对象，包含组织ID、层级和父组织ID；如果组织ID不存在则返回null
      */
     ClassOrganizationVO updateOrganization(int orgId, ClassOrganizationDTO organizationDTO);
-    // Alisa
-
 }

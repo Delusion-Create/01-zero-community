@@ -15,8 +15,6 @@ import io.swagger.annotations.ApiModelProperty;
  */
 public interface ShiftSettingApis {
 
-    // @@@
-
     /**
      * 通过classId得到相应班次信息和班次时间(回显操作)
      * @param classId
@@ -44,6 +42,5 @@ public interface ShiftSettingApis {
      * @return String (success/fail)
      */
     JsonVO<String> modifyClassStatus(String classId);
-    // @@@
 
 }
