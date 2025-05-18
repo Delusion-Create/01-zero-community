@@ -89,5 +89,4 @@ public class PropertyManagementController implements PropertyManagementApis {
     public JsonVO<CompanyListVO> resetCompanyPassword(RequstPasswordCompanyDTO dto) {
         return null;
     }
-
 }
