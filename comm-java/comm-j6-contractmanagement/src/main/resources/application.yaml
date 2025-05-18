@@ -1,0 +1,5 @@
+server:
+  port: ${sp.contractmanagement}
+spring:
+  application:
+    name: ${sn.contractmanagement}
