@@ -1,0 +1,24 @@
+blue:
+ refundauditlist:
+  title: 获取退费审核列表
+  id: 缴费单号
+  range: 费用类型
+  status: 审核状态
+  return_fee_id: 退款单号
+  detail_id: 缴费单号
+  fee_type_cd: 费用类型
+  cycles: 付费周期
+  create_time: 申请时间
+  reason: 退费原因
+  state: 审核状态
+  detail: 获取退费审核详情
+  label: 费用标识
+  fee_state: 费用状态
+  item: 费用项
+  object: 费用对象
+  history: 获取缴费历史列表
+  begin: 开始时间
+  end: 结束时间
+  submit: 缴费方式
+  submittime: 缴费时间
+  beginsubmittime: 缴费起始时间
