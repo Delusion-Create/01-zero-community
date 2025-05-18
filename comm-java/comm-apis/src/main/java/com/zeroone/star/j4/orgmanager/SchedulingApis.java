@@ -1,10 +1,17 @@
 package com.zeroone.star.j4.orgmanager;
 
+import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
+import com.zeroone.star.project.query.j4.orgmanager.PersonnelScheduleQuery;
 import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.PaginationResultVO;
+import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.RequestBody;
+
 import java.util.List;
 
 /**
@@ -18,6 +25,7 @@ import java.util.List;
  * ……、♛尘缘♞、頹
  */
 public interface SchedulingApis {
+
     /**
      * 功能：
      * 获取排班设置名称列表
@@ -122,4 +130,18 @@ public interface SchedulingApis {
      */
     public JsonVO schedulePeopele(int  schedule_id);
 
+    // 1.添加关联人员
+    @ApiOperation("添加关联人员")
+    JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
+
+    // 2. 删除关联人员
+    @ApiOperation("删除关联人员")
+    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
+
+    // 3. 获取人员排班列表（条件+分页）
+    @ApiOperation("获取人员排班列表")
+    JsonVO<PersonVO>  getPersonnelSchedulingList(PersonnelScheduleQuery schedule);
+
+    @ApiOperation("分页获取人员排班列表")
+    JsonVO<PaginationResultVO<PersonVO>>  getpagePersonnelSchedulingList(PersonnelScheduleQuery schedule);
 }
