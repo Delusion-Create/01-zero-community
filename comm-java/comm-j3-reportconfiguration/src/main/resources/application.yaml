@@ -1,0 +1,5 @@
+server:
+  port: ${sp.reportconfiguration}
+spring:
+  application:
+    name: ${sn.reportconfiguration}
