@@ -7,7 +7,7 @@ knife4j:
   enableAggregation: true
   nacos:
     enable: true
-    serviceUrl: http://${nacos.addr}/${nacos.contextPath}/
+    serviceUrl: http://192.168.80.133:8848/nacos
     # 注意：这里的路径配置需要配置到nacos配置中心system.yaml中
     routes:
       - name: 示例服务
