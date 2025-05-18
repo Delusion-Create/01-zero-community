@@ -8,6 +8,8 @@ import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PaginationResultVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -106,7 +108,7 @@ public interface SchedulingApis {
      * @param schedule_id
      * @return
      */
-    public JsonVO scheduleDelete(int  schedule_id);
+    JsonVO scheduleDelete(int  schedule_id);
 
     /**
      * @描述 修改排班状态(启用/停用)
@@ -114,21 +116,21 @@ public interface SchedulingApis {
      * @param status
      * @return
      */
-    public JsonVO scheduleStatus(int  schedule_id,int status);
+    JsonVO scheduleStatus(int  schedule_id,int status);
 
     /**
      * @描述 查询排班详细信息
      * @param schedule_id
      * @return
      */
-    public JsonVO scheduleChange(int  schedule_id);
+    JsonVO<ScheduleClassChangeVO> scheduleChange(int  schedule_id);
 
     /**
      * @描述 查询排班人员列表
      * @param schedule_id
      * @return
      */
-    public JsonVO schedulePeopele(int  schedule_id);
+    JsonVO<List<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
 
     // 1.添加关联人员
     @ApiOperation("添加关联人员")
