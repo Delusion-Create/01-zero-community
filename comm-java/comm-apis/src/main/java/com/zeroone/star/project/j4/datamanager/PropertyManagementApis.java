@@ -66,5 +66,18 @@ public interface PropertyManagementApis {
     JsonVO<CompanyListVO> updateCompany(@RequestBody CompanyDTO dto);
     // 慢慢升空
 
+    //叶落孤城
+    @ApiOperation("删除物业公司")
+    @GetMapping("/deleteCompany")
+    JsonVO<CompanyListVO> deleteCompany(@RequestParam Map<String, Object> condition);
+
+    @ApiOperation("限制物业登录")
+    @GetMapping("/limitCompanyLogin")
+    JsonVO<CompanyListVO> limitCompanyLogin(@RequestParam Map<String, Object> condition);
+
+    @ApiOperation("重置物业密码")
+    @GetMapping("/resetCompanyPassword")
+    JsonVO<CompanyListVO> resetCompanyPassword(@RequestParam Map<String, Object> condition);
+    //叶落孤城
 
 }

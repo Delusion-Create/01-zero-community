@@ -77,4 +77,19 @@ public class PropertyManagementController implements PropertyManagementApis {
     public JsonVO<CompanyListVO> updateCompany(CompanyDTO dto) {
         return null;
     }
+
+    @Override
+    public JsonVO<CompanyListVO> deleteCompany(Map<String, Object> condition) {
+        return null;
+    }
+
+    @Override
+    public JsonVO<CompanyListVO> limitCompanyLogin(Map<String, Object> condition) {
+        return null;
+    }
+
+    @Override
+    public JsonVO<CompanyListVO> resetCompanyPassword(Map<String, Object> condition) {
+        return null;
+    }
 }
