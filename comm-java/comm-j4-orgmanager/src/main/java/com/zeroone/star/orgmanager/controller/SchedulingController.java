@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
@@ -7,8 +8,12 @@ import com.zeroone.star.project.j4.orgmanager.SchedulingApis;
 import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,7 +26,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/orgmanager/scheduling")
 @Api(tags = "排班设置接口")
-public class SchedulingController implements SchedulingApis {
+public class   SchedulingController implements SchedulingApis {
     @Override
     public JsonVO<List<SettingNameDTO>> listName() {
         return null;
@@ -43,22 +48,30 @@ public class SchedulingController implements SchedulingApis {
     }
 
     @Override
+    @ApiModelProperty(value = "删除排班设置")
+    @GetMapping("/delete")
     public JsonVO scheduleDelete(int schedule_id) {
         return null;
     }
 
     @Override
+    @ApiModelProperty(value = "启用/停用排班设置")
+    @GetMapping("/status")
     public JsonVO scheduleStatus(int schedule_id, int status) {
         return null;
     }
 
     @Override
-    public JsonVO scheduleChange(int schedule_id) {
+    @ApiModelProperty(value = "获取排班设置详情")
+    @GetMapping("/change")
+    public JsonVO<ScheduleClassChangeVO> scheduleChange(int schedule_id) {
         return null;
     }
 
     @Override
-    public JsonVO schedulePeopele(int schedule_id) {
+    @ApiModelProperty(value = "获取关联人员列表（条件+分页）")
+    @GetMapping("/staff")
+    public JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int schedule_id) {
         return null;
     }
 
