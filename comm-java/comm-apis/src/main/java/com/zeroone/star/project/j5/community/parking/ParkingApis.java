@@ -16,6 +16,11 @@ import java.util.List;
  */
 public interface ParkingApis {
 
+    /**
+     * 获取车位结构图接口
+     * @param query 接受前面传的数据
+     * @return
+     */
     public JsonVO<List<ParkingVo>> queryParking(ParkingQuery query);
 
 }
