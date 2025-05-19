@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -54,7 +55,8 @@ public class SystemInfoDto implements Serializable {
     @ApiModelProperty(value = "物业手机标题", example = "物业管理")
     private String propertyTitle;
 
-    @ApiModelProperty(value = "创建时间", example = "2023-01-01T00:00:00Z")
+    @ApiModelProperty(value = "创建时间", example = "2023-01-01 00:00:00")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     @ApiModelProperty(value = "状态编码", example = "0")
