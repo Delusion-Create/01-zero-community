@@ -1,6 +1,7 @@
 package com.zeroone.star.orgmanager.controller;
 
-import com.sun.tools.javac.util.List;
+//import com.sun.tools.javac.util.List;
+import java.util.List;
 import com.zeroone.star.project.dto.j4.orgmanager.ClassOrganizationDTO;
 import com.zeroone.star.project.j4.orgmanager.OrganizationApis;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
