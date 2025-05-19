@@ -24,7 +24,7 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "acct_id", ZH_WORDS_GETTER("owneraccount.ownerdetail.acctid"), "312025051870320017", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_id", ZH_WORDS_GETTER("owneraccount.ownerdetail.acctid"), "312025051870320017", true);
 	}
 	// 定义查询接口处理
 	ENDPOINT(API_M_GET, "/owner-detail-queryAll", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -33,7 +33,6 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
-
 
 	// 定义新增接口描述
 	ENDPOINT_INFO(addOwnerDetail) {
@@ -62,7 +61,7 @@ private:
 	// 新增数据
 	StringJsonVO::Wrapper execAddOwnerDetail(const OwnerDetailAddDTO::Wrapper& dto, const PayloadDTO& payload);
 
-	// 3.3 演示删除数据
+	// 演示删除数据
 	ListJsonVO<String>::Wrapper execRemoveOwnerDetail(const List<String>& ids);
 };
 

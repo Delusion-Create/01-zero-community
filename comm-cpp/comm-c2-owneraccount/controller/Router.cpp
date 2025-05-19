@@ -20,6 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "controller/owner-detail/OwnerDetailController.h"
+#include "controller/owner-list/OwnerListController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -53,6 +54,7 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(OwnerDetailController);
+	ROUTER_SIMPLE_BIND(OwnerListController);
 }
 
 #ifdef HTTP_SERVER_DEMO
