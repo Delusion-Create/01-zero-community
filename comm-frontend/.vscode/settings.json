@@ -5,6 +5,19 @@
 	"files.associations": {
 		".cursorignore": "ignore"
 	},
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		// 折叠 typescript类型文件
+		"tsconfig.json": "tsconfig.*.json, env.d.ts",
+		// 折叠 vite配置文件
+		"vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
+		// 折叠 前端工程化配置文件
+		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, commitlint.config.*",
+		// 折叠 环境变量
+		".env": ".env*",
+		// 折叠 vercel 部署配置
+		"vercel.null.def.json": "vercel.*.json",
+	},
 	/** 忽略特定的文件夹 不予搜索 */
 	"search.exclude": {
 		"**/dist": true,
