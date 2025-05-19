@@ -1,0 +1,35 @@
+﻿paymentaudit:
+ list: 
+  summary: 获取缴费审核列表
+ detail: 
+  summary: 获取缴费审核详情
+ lhistory: 
+  summary: 获取缴费历史列表
+ field:
+  payer_obj_type: 付费对象类型
+  obj_name: 房屋
+  fee_name: 费用项目
+  cycles: 付费周期
+  start_time: 开始时间 
+  end_time:  结束时间
+  receivable_amount: 应付金额(单位:元)
+  received_amount: 实付金额(单位:元)
+  cashier_name: 操作员工
+  create_time: 缴费时间
+  state: 审核状态
+  message: 审核说明
+  remark: 缴费备注
+  fee_id: 费用id
+  fee_flag: 费用标识
+  fee_type_cd: 费用类型
+  payer_obj_name: 付费对象
+  fee_state: 费用状态
+  create_timea: 建账时间
+  batch_id: 批次
+  area: 面积
+  square_price: 单价
+  fee_addition: 附加费
+  fee_detail_id: 缴费id
+  prime_rate: 缴费方式
+  status_cd: 状态
+
