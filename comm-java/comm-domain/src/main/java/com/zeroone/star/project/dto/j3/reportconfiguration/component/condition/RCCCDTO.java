@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j3.reportconfiguration.component;
+package com.zeroone.star.project.dto.j3.reportconfiguration.component.condition;
 
 
 import com.baomidou.mybatisplus.annotation.IdType;

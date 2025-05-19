@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo.j3.reportconfiguration.component;
+package com.zeroone.star.project.vo.j3.reportconfiguration.component.condition;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

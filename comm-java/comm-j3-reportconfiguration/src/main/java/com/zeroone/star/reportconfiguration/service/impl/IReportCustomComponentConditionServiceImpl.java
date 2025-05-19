@@ -4,9 +4,9 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.PageDTO;
 
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCCDTO;
-import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCCQuery;
-import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCCVO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 import com.zeroone.star.reportconfiguration.mapper.ReportCustomComponentConditionMapper;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentConditionService;

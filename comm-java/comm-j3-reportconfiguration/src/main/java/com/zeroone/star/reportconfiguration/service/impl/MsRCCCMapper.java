@@ -1,9 +1,9 @@
 package com.zeroone.star.reportconfiguration.service.impl;
 
 
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCCDTO;
-import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCCQuery;
-import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCCVO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 import org.mapstruct.Mapper;
 

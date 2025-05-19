@@ -1,12 +1,12 @@
-package com.zeroone.star.reportconfiguration.controller.component;
+package com.zeroone.star.reportconfiguration.controller.component.condition;
 
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCCDTO;
-import com.zeroone.star.project.j3.reportconfiguration.component.ReportComponentApis;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.j3.reportconfiguration.component.condition.ReportComponentConditionApis;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCCQuery;
-import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCCVO;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentConditionService;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ import java.util.List;
 //TODO 未在api端口添加相关接口
 @RestController
 @RequestMapping("/reportcomponent/Condition")
-public class ReportCustomComponentConditionController implements ReportComponentApis {
+public class ReportComponentConditionController implements ReportComponentConditionApis {
 
     @Autowired
     private IReportCustomComponentConditionService reportCustomComponentConditionService;
