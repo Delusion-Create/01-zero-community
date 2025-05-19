@@ -5,3 +5,13 @@ OwnerDetailPageJsonVO::Wrapper OwnerDetailController::execQueryAll(const OwnerDe
 {
     return{};
 }
+
+StringJsonVO::Wrapper OwnerDetailController::execAddOwnerDetail(const OwnerDetailAddDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+    return{};
+}
+
+ListJsonVO<String>::Wrapper OwnerDetailController::execRemoveOwnerDetail(const List<String>& ids)
+{
+    return{};
+}
