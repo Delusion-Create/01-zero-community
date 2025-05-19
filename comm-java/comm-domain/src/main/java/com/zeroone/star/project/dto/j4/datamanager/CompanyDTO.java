@@ -35,7 +35,8 @@ public class CompanyDTO implements Serializable {
     @ApiModelProperty(value = "地标", required = true, example = "狮子头")
     private String nearbyLandmarks;
 
-    @ApiModelProperty(value = "数据状态", example = "S 保存，0, 在用 1失效")
+    @NotBlank(message = "数据状态不能为空")
+    @ApiModelProperty(value = "数据状态", required = true, example = "S 保存，0, 在用 1失效")
     private String statusCd;
 
     @NotNull(message = "成立日期不能为空")

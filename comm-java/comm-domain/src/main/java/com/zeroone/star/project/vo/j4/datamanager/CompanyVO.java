@@ -11,12 +11,8 @@ import java.time.LocalDate;
 
 
 @Data
-@ApiModel(value = "列表查询返回结果", description = "物业公司信息")
-public class CompanyListVO implements Serializable {
-
-    @ApiModelProperty(value = "编号", example = "102025051526950478")
-    private String storeId;
-
+@ApiModel(value = "物业公司查询返回结果")
+public class CompanyVO implements Serializable {
 
     @ApiModelProperty(value = "名称", example = "坤坤物业")
     private String storeName;
@@ -46,7 +42,7 @@ public class CompanyListVO implements Serializable {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate createDate;
 
-    @ApiModelProperty(value = "地标")
+    @ApiModelProperty(value = "地标", example = "坤坤广场")
     private String nearbyLandmarks;
 
 
