@@ -75,7 +75,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "添加物业公司")
     @PostMapping(value = "addCompany")
-    public JsonVO<CompanyVO> addCompany(@RequestBody CompanyDTO dto) {
+    public JsonVO<String> addCompany(@RequestBody CompanyDTO dto) {
         return null;
     }
 
