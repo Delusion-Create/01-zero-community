@@ -1,7 +1,5 @@
 package com.zeroone.star.project.components.fastdfs;
 
-import io.github.bluemiaomiao.annotation.EnableFastdfsClient;
-import io.github.bluemiaomiao.service.FastdfsClientService;
 import org.apache.commons.io.FileUtils;
 import org.springframework.stereotype.Component;
 
