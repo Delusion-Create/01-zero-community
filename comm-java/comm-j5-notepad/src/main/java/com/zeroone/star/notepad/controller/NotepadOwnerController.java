@@ -24,28 +24,28 @@ import org.springframework.web.bind.annotation.*;
 public class NotepadOwnerController implements NotepadOwnerApis {
 
     @ApiOperation("分页查询业主反馈")
-    @GetMapping("/pageQuery")
+    @GetMapping("query-page")
     @Override
     public JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query) {
         return null;
     }
 
     @ApiOperation("新增业主反馈")
-    @PostMapping("addNotePad")
+    @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {
         return null;
     }
 
     @ApiOperation("修改业主反馈")
-    @PutMapping("modifyNotePad")
+    @PutMapping("modify-notePad")
     @Override
     public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
         return null;
     }
 
     @ApiOperation("删除业主反馈")
-    @DeleteMapping("removeNotePad")
+    @DeleteMapping("remove-notepad-by-id")
     @Override
     public JsonVO<String> removeNotePad(String noteId) {
         return null;

@@ -33,15 +33,15 @@ public interface NotepadOwnerApis {
 
     /**
      * 修改业主反馈
-     * @param notepadDTO
-     * @return
+     * @param notepadDTO 业主反馈dto
+     * @return 修改结果
      */
     JsonVO<String> modifyNotePad(NotepadDTO notepadDTO);
 
     /**
      * 删除业主反馈
-     * @param noteId
-     * @return
+     * @param noteId 反馈id
+     * @return  删除结果
      */
     JsonVO<String> removeNotePad(String noteId);
 }
