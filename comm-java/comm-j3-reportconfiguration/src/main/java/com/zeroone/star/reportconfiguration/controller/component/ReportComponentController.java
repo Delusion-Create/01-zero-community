@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/reportcomponent")
 @Api(tags = "报表组件")
-public class ReportComponentController implements ReportComponentApis {
+public class ReportComponentController  {
 
     @ApiOperation(value = "获取报表组件列表")
     @GetMapping("/query")
