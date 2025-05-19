@@ -1,6 +1,7 @@
 package com.zeroone.star.project.query.j5.community.notepad;
 
 import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 /**
@@ -10,6 +11,7 @@ import lombok.Data;
  * @author 人间理想
  * @since 2021-08-06
  */
+@ApiModel("分页查询业主反馈")
 @Data
 public class NotepadQuery extends PageQuery {
 

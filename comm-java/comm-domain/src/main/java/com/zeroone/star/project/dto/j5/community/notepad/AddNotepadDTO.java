@@ -1,5 +1,6 @@
 package com.zeroone.star.project.dto.j5.community.notepad;
 
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -13,6 +14,7 @@ import javax.validation.constraints.NotNull;
  * @author 人间理想
  * @since 2023-07-04
  */
+@ApiModel("添加业主反馈模型")
 @Data
 public class AddNotepadDTO {
 
