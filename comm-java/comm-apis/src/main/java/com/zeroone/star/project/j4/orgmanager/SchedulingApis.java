@@ -131,8 +131,8 @@ public interface SchedulingApis {
     public JsonVO schedulePeopele(int  schedule_id);
 
     /* 1. 添加关联人员
-    *
-    *
+    @param dto
+    *@return ture or false
      */
     JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
 

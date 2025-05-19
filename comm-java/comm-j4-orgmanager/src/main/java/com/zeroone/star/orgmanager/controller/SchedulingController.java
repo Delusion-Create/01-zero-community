@@ -9,6 +9,8 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -62,11 +64,15 @@ public class SchedulingController implements SchedulingApis {
         return null;
     }
 
+    @ApiOperation("添加关联人员")
+    @GetMapping("/addAssociatedPersonnel")
     @Override
     public JsonVO<PersonVO> addAssociatedPersonnel(AssociatedPersonnelDTO dto) {
         return null;
     }
 
+    @ApiOperation("删除关联人员")
+    @GetMapping("/deleteAssociatedPersonnel")
     @Override
     public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
         return null;
