@@ -7,6 +7,8 @@ import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 import java.util.Date;
+
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,6 +23,7 @@ import org.hibernate.validator.constraints.Length;
 @NoArgsConstructor
 @Builder
 @Data
+@ApiModel("巡检计划")
 public class InspectionPlan implements Serializable {
 
     /**
