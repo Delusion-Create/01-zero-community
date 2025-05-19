@@ -49,14 +49,15 @@ public interface PropertyManagementApis {
      * @param query
      * @return
      */
-    JsonVO<CompanyVO> queryCompany(CompanyQuery query);
+    JsonVO<String> queryCompany(CompanyQuery query);
 
     /**
      * 分页查询物业公司
+     *
      * @param query
      * @return
      */
-    JsonVO<PageDTO<CompanyDTO>> queryPageCompany(CompanyQuery query);
+    JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query);
 
     /**
      * 新增物业公司
@@ -72,7 +73,7 @@ public interface PropertyManagementApis {
      * @param dto
      * @return
      */
-    JsonVO<CompanyVO> modifyCompany(CompanyDTO dto);
+    JsonVO<String> modifyCompany(CompanyDTO dto);
     // 慢慢升空
 
 

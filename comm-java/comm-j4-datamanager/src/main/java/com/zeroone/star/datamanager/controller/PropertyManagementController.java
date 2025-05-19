@@ -1,6 +1,5 @@
 package com.zeroone.star.datamanager.controller;
 
-import cn.hutool.core.bean.BeanUtil;
 import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
@@ -61,14 +60,14 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "条件查询物业公司")
     @GetMapping(value = "queryCompany")
-    public JsonVO<CompanyVO> queryCompany(CompanyQuery query) {
+    public JsonVO<String> queryCompany(CompanyQuery query) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "分页查询物业公司")
     @GetMapping(value = "queryPageCompany")
-    public JsonVO<PageDTO<CompanyDTO>> queryPageCompany(CompanyQuery query) {
+    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query) {
         return null;
     }
 
@@ -82,12 +81,8 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "修改物业公司")
     @PutMapping(value = "modifyCompany")
-    public JsonVO<CompanyVO> modifyCompany(@RequestBody CompanyDTO dto) {
-        CompanyDTO companyDTO = new CompanyDTO();
-        companyDTO.setTel("4141");
-        CompanyVO companyVO = new CompanyVO();
-        BeanUtil.copyProperties(companyDTO, companyVO);
-        return JsonVO.success(companyVO);
+    public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
+        return null;
     }
 
 }

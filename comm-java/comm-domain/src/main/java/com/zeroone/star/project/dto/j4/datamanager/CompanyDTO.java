@@ -10,6 +10,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @ApiModel(value = "物业公司新增和修改的条件")
@@ -35,9 +36,11 @@ public class CompanyDTO implements Serializable {
     @ApiModelProperty(value = "地标", required = true, example = "狮子头")
     private String nearbyLandmarks;
 
-    @NotBlank(message = "数据状态不能为空")
-    @ApiModelProperty(value = "数据状态", required = true, example = "S 保存，0, 在用 1失效")
-    private String statusCd;
+    @ApiModelProperty(value = "开通小区", example = "[\"A\", \"B\", \"C\"]")
+    private List<String> community;
+
+    @ApiModelProperty(value = "功能", example = "[\"巡楼\", \"报表\", \"预约\"]")
+    private List<String> function;
 
     @NotNull(message = "成立日期不能为空")
     @ApiModelProperty(value = "成立日期", required = true, example = "2023-01-01")

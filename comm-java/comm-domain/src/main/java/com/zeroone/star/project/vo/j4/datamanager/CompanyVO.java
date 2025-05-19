@@ -17,25 +17,17 @@ public class CompanyVO implements Serializable {
     @ApiModelProperty(value = "名称", example = "坤坤物业")
     private String storeName;
 
-
     @ApiModelProperty(value = "地址", example = "王者峡谷")
     private String address;
-
 
     @ApiModelProperty(value = "管理员", example = "111111111")
     private String administrator;
 
-
     @ApiModelProperty(value = "电话", example = "111111111")
     private String tel;
 
-
     @ApiModelProperty(value = "公司法人", example = "坤坤")
     private String userName;
-
-    @ApiModelProperty(value = "数据状态", example = "S 保存，0, 在用 1失效")
-    private String statusCd;
-
 
     @ApiModelProperty(value = "成立日期", example = "2023-01-01")
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -44,7 +36,6 @@ public class CompanyVO implements Serializable {
 
     @ApiModelProperty(value = "地标", example = "坤坤广场")
     private String nearbyLandmarks;
-
 
     @ApiModelProperty(value = "创建时间", example = "2023-01-01 11:27:32")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
