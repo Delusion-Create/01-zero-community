@@ -1,6 +1,6 @@
 package com.zeroone.star.reportconfiguration.service;
 
-import com.zeroone.star.reportconfiguration.entity.ReportCustomComponentCondition;
+import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author 丁香与醋栗
  * @since 2025-05-19
  */
-public interface IReportCustomComponentConditionService extends IService<ReportCustomComponentCondition> {
+public interface IReportCustomComponentConditionService extends IService<RCCCDO> {
 
 }

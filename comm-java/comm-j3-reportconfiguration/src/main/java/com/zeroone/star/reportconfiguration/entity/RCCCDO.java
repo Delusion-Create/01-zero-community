@@ -1,9 +1,12 @@
 package com.zeroone.star.reportconfiguration.entity;
 
-import com.baomidou.mybatisplus.annotation.*;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import com.baomidou.mybatisplus.annotation.*;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,7 +21,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("report_custom_component_condition")
-public class ReportCustomComponentCondition implements Serializable {
+public class RCCCDO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -31,7 +34,9 @@ public class ReportCustomComponentCondition implements Serializable {
 
     /**
      * 组件ID
+     * 自增
      */
+    @TableId(value = "componentId" ,type = IdType.AUTO)
     private String componentId;
 
     /**

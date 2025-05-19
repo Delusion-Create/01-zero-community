@@ -1,6 +1,6 @@
 package com.zeroone.star.reportconfiguration.service.impl;
 
-import com.zeroone.star.reportconfiguration.entity.ReportCustomComponentCondition;
+import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 import com.zeroone.star.reportconfiguration.mapper.ReportCustomComponentConditionMapper;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentConditionService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -15,6 +15,6 @@ import org.springframework.stereotype.Service;
  * @since 2025-05-19
  */
 @Service
-public class ReportCustomComponentConditionServiceImpl extends ServiceImpl<ReportCustomComponentConditionMapper, ReportCustomComponentCondition> implements IReportCustomComponentConditionService {
+public class ReportCustomComponentConditionServiceImpl extends ServiceImpl<ReportCustomComponentConditionMapper, RCCCDO> implements IReportCustomComponentConditionService {
 
 }
