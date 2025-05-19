@@ -23,20 +23,20 @@ import lombok.Setter;
 @TableName("report_custom_component_condition")
 public class RCCCDO implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+
 
     /**
      * 条件ID
      *
      */
-    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
+
     private String conditionId;
 
     /**
      * 组件ID
      * 自增
      */
-    @TableId(value = "componentId" ,type = IdType.AUTO)
+
     private String componentId;
 
     /**
@@ -67,7 +67,7 @@ public class RCCCDO implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(fill = FieldFill.INSERT)
+
     private LocalDateTime createTime;
 
     /**

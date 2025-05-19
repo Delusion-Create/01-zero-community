@@ -1,7 +1,11 @@
 package com.zeroone.star.reportconfiguration.service;
 
-import com.zeroone.star.reportconfiguration.entity.RCCCDO;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCCDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCCQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCCVO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -11,6 +15,15 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author 丁香与醋栗
  * @since 2025-05-19
  */
-public interface IReportCustomComponentConditionService extends IService<RCCCDO> {
+public interface IReportCustomComponentConditionService {
 
+    PageDTO<RCCCVO> getConditionList(RCCCQuery query);
+
+    boolean updateCondition(RCCCDTO condition);
+
+    boolean saveCondition(RCCCDTO condition);
+
+    RCCCVO queryId(String id);
+
+    void deleteCondition(List<String> ids);
 }
