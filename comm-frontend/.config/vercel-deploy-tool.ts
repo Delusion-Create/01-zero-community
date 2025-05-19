@@ -15,7 +15,7 @@ export default <Config>{
 	// vercelJsonPath: "./vercel.404.json",
 
 	deployTargets: [
-		// 11comm智慧社区 主项目 预发布环境
+		// 11comm智慧社区 主项目 预发布环境 静态设计
 		{
 			type: "static",
 			targetCWD: "./apps/admin/dist",
