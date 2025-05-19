@@ -1,6 +1,6 @@
-package com.zeroone.star.project.menumana;
+package com.zeroone.star.project.menumana.menuitem;
 
-import com.zeroone.star.project.dto.menumana.MenuPrivilegeTreeDTO;
+import com.zeroone.star.project.dto.menumana.menuitem.MenuPrivilegeTreeDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**

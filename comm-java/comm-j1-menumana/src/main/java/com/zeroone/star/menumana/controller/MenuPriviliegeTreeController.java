@@ -1,8 +1,8 @@
 package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.service.MenuPriviliegeTreeService;
-import com.zeroone.star.project.dto.menumana.MenuPrivilegeTreeDTO;
-import com.zeroone.star.project.menumana.MenuPriviliegeTreeApis;
+import com.zeroone.star.project.dto.menumana.menuitem.MenuPrivilegeTreeDTO;
+import com.zeroone.star.project.menumana.menuitem.MenuPriviliegeTreeApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

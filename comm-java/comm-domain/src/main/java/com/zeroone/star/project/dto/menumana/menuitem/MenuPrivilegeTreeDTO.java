@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.menumana;
+package com.zeroone.star.project.dto.menumana.menuitem;
 
 import com.zeroone.star.project.dto.PageDTO;
 import io.swagger.annotations.ApiModelProperty;
