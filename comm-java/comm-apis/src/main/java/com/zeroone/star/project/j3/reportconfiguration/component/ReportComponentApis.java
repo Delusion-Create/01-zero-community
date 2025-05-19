@@ -7,15 +7,15 @@ import com.zeroone.star.project.query.j3.reportconfiguration.component.Component
 import com.zeroone.star.project.vo.JsonVO;
 
 public interface ReportComponentApis {
-    //分页查询
+    //分页查询报表组件
     JsonVO<PageDTO<ComponentDTO>>queryComponent(ComponentQuery query);
 
-    //添加
+    //添加报表组件
     JsonVO<String> addComponent(AddComponentDTO addComponentDTO);
 
-    //修改
+    //修改报表组件
     JsonVO<String> modifyComponent(ComponentDTO componentDTO);
 
-    //删除
+    //删除报表组件
     JsonVO<String> removeComponent(String componentId);
 }

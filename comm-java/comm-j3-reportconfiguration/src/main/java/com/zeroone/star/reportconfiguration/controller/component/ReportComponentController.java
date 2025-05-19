@@ -15,30 +15,28 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "报表组件")
 public class ReportComponentController implements ReportComponentApis {
 
-
-
-    @ApiOperation(value = "查询组件菜单列表")
-    @GetMapping("/component")
+    @ApiOperation(value = "获取报表组件列表")
+    @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<ComponentDTO>> queryComponent(ComponentQuery query) {
         return null;
     }
 
-    @ApiOperation(value = "添加组件菜单")
-    @PostMapping("/component")
+    @ApiOperation(value = "添加报表组件")
+    @PostMapping("/add")
     @Override
     public JsonVO<String> addComponent(@RequestBody AddComponentDTO addComponentDTO) {
         return null;
     }
 
-    @ApiOperation(value = "修改组件菜单")
-    @PutMapping("/component")
+    @ApiOperation(value = "修改报表组件")
+    @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyComponent(@RequestBody ComponentDTO componentDTO) {
         return null;
     }
-    @ApiOperation(value = "删除组件菜单")
-    @DeleteMapping("/component")
+    @ApiOperation(value = "删除报表组件")
+    @DeleteMapping("/delete")
     @Override
     public JsonVO<String> removeComponent( String componentId) {
         return null;
