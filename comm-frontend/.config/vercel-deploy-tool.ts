@@ -17,22 +17,31 @@ export default <Config>{
 	deployTargets: [
 		// 11comm智慧社区 主项目 预发布环境
 		{
-			type: "userCommands",
-			targetCWD: "./apps/admin",
-			outputDirectory: "dist",
+			type: "static",
+			targetCWD: "./apps/admin/dist",
 			// TODO: 设置正式的地址
 			// url: domains["10wms"] as unknown as string[],
 			url: ["01s-11comm.ruancat6312.top", "01s-11.ruancat6312.top"],
-			userCommands: ["pnpm -C=./apps/admin build"],
 		},
 
+		// 11comm智慧社区 主项目 预发布环境
+		// {
+		// 	type: "userCommands",
+		// 	targetCWD: "./apps/admin",
+		// 	outputDirectory: "dist",
+		// 	// TODO: 设置正式的地址
+		// 	// url: domains["10wms"] as unknown as string[],
+		// 	url: ["01s-11comm.ruancat6312.top", "01s-11.ruancat6312.top"],
+		// 	userCommands: ["pnpm -C=./apps/admin build"],
+		// },
+
 		// 11comm智慧社区 前端技术文档
-		{
-			type: "userCommands",
-			targetCWD: "./apps/admin/src",
-			outputDirectory: ".vitepress/dist",
-			url: ["01s-11comm-frontend-docs.ruancat6312.top"],
-			userCommands: ["pnpm -C=./apps/admin/src docs:build"],
-		},
+		// {
+		// 	type: "userCommands",
+		// 	targetCWD: "./apps/admin/src",
+		// 	outputDirectory: ".vitepress/dist",
+		// 	url: ["01s-11comm-frontend-docs.ruancat6312.top"],
+		// 	userCommands: ["pnpm -C=./apps/admin/src docs:build"],
+		// },
 	],
 };
