@@ -38,6 +38,8 @@
         <module>comm-gateway</module>
         <module>comm-login</module>
         <module>comm-doc</module>
+        <module>comm-j7-parkmanage</module>
+        <module>comm-j7-propertymanage</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
