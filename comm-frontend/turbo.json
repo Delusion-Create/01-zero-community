@@ -2,12 +2,9 @@
 	"$schema": "https://turbo.build/schema.json",
 	"tasks": {
 		"@01s-11comm/admin#build": {
-			"cache": true,
-			"outputs": [
-				"apps/admin/dist/**"
-			]
+			"cache": true
 		},
-		"deploy-vercel": {
+		"//#deploy": {
 			"cache": false,
 			"dependsOn": [
 				"@01s-11comm/admin#build"
