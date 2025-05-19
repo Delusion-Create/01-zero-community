@@ -10,7 +10,9 @@ import { ref, computed, watch } from "vue";
 </script>
 
 <template>
-	<section class="index-root"></section>
+	<section class="index-root">
+		<h2>业务受理</h2>
+	</section>
 </template>
 
 <style lang="scss" scoped>
