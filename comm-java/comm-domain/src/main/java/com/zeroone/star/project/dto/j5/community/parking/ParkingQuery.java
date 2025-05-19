@@ -1,0 +1,21 @@
+package com.zeroone.star.project.dto.j5.community.parking;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+
+@Data
+@ApiModel("车位结构图传输对象")
+public class ParkingQuery {
+
+    @ApiModelProperty(value = "单元id", example = "742023120517690335")
+    @NotBlank(message = "单元不能为空")
+    private String unitId;
+
+    @ApiModelProperty(value = "单元id", example = "2023052267100146")
+    @NotBlank(message = "小区id不能为空")
+    private String communityId;
+
+}
