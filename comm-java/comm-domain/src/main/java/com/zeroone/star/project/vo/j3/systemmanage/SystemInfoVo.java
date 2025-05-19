@@ -60,7 +60,7 @@ public class SystemInfoVo implements Serializable {
     @ApiModelProperty(value = "物业标题", example = "物业管理")
     private String propertyTitle;
 
-    @ApiModelProperty(value = "创建时间", example = "2023-01-01T00:00:00Z")
+    @ApiModelProperty(value = "创建时间", example = "2023-01-01 00:00:00")
     private Date createTime;
 
     @ApiModelProperty(value = "数据状态，详细参考c_status表，S 保存，0, 在用 1失效", example = "0")
