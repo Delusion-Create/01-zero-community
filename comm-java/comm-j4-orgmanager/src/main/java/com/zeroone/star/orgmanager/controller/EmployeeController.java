@@ -2,16 +2,18 @@ package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.j4.orgmanager.EmployeeApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * @Author: dashuai
+ * @Author: bu
  * @Description: 员工信息controller
  */
 @RestController
@@ -64,6 +66,14 @@ public class EmployeeController implements EmployeeApis {
     @ResponseBody
     @Override
     public JsonVO<String> resetPassword(String userId) {
+        return null;
+    }
+
+    @ApiOperation(value = "获取员工列表")
+    @GetMapping("add-empList")
+    @ResponseBody
+    @Override
+    public JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery) {
         return null;
     }
 }
