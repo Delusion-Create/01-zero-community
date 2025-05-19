@@ -12,7 +12,7 @@
 		// 折叠 vite配置文件
 		"vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
 		// 折叠 前端工程化配置文件
-		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, commitlint.config.*",
+		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, commitlint.config.*, turbo.json, postcss.config.*",
 		// 折叠 环境变量
 		".env": ".env*",
 		// 折叠 vercel 部署配置

@@ -1,0 +1,27 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "rm:types": {
+      "cache": false
+    },
+    "dev:vite": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": [
+        "rm:types"
+      ]
+    },
+    "typedoc": {
+      "cache": false
+    },
+    "do-docs-dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "do-docs-build": {
+      "cache": true
+    }
+  }
+}
