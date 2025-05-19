@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j4.orgmanager;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
@@ -130,7 +131,7 @@ public interface SchedulingApis {
      * @param schedule_id
      * @return
      */
-    JsonVO<List<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
+    JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
 
     // 1.添加关联人员
     @ApiOperation("添加关联人员")
