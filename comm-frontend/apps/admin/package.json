@@ -9,11 +9,11 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "dev": "turbo dev:vite",
-    "dev:vite": "NODE_OPTIONS=--max-old-space-size=4096 vite --configLoader runner",
-    "build:vite": "NODE_OPTIONS=--max-old-space-size=8192 vite build --configLoader runner",
-    "preview:vite": "vite preview --configLoader runner",
+    "dev": "turbo vite:dev",
     "build": "rimraf dist && pnpm vite:build && generate-version-file",
+    "vite:dev": "NODE_OPTIONS=--max-old-space-size=4096 vite --configLoader runner",
+    "vite:build": "NODE_OPTIONS=--max-old-space-size=8192 vite build --configLoader runner",
+    "vite:preview": "vite preview --configLoader runner",
     "build:staging": "rimraf dist && pnpm vite:build --mode staging",
     "report": "rimraf dist && pnpm vite:build",
     "preview": "pnpm vite:preview",

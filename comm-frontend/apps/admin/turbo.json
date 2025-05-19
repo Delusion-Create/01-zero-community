@@ -6,7 +6,7 @@
     "rm:types": {
       "cache": false
     },
-    "dev:vite": {
+    "vite:dev": {
       "cache": false,
       "persistent": true,
       "dependsOn": [
