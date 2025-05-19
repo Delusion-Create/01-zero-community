@@ -1,5 +1,12 @@
 package com.zeroone.star.project.j5.community.notepad;
 
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
+import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.ApiOperation;
+
 /**
  * <p>
  * 描述：业务受理接口
@@ -9,4 +16,32 @@ package com.zeroone.star.project.j5.community.notepad;
  * @version 1.0.0
  */
 public interface NotepadOwnerApis {
+
+    /**
+     * 获取业主反馈列表（条件+分页）
+     * @param query 查询条件
+     * @return 业主反馈列表
+     */
+    JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query);
+
+    /**
+     * 添加业主反馈
+     * @param addNotepadDTO 添加业主反馈参数
+     * @return 添加结果
+     */
+    JsonVO<String> addNotePad(AddNotepadDTO addNotepadDTO);
+
+    /**
+     * 修改业主反馈
+     * @param notepadDTO
+     * @return
+     */
+    JsonVO<String> modifyNotePad(NotepadDTO notepadDTO);
+
+    /**
+     * 删除业主反馈
+     * @param noteId
+     * @return
+     */
+    JsonVO<String> removeNotePad(String noteId);
 }

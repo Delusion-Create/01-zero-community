@@ -1,0 +1,24 @@
+package com.zeroone.star.project.query.j5.community.notepad;
+
+import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+/**
+ * <p>
+ * 描述：查询业主反馈的参数
+ * </p>
+ * @author 人间理想
+ * @since 2021-08-06
+ */
+@Data
+public class NotepadQuery extends PageQuery {
+
+    @ApiModelProperty(value="类型",example = "其他")
+    private String noteType;
+
+    @ApiModelProperty(value="房间名称",example = "1-1-1-1")
+    private String roomName;
+
+    @ApiModelProperty(value="状态",example = "报修 跟进中")
+    private String state;
+}
