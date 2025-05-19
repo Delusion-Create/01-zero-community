@@ -9,8 +9,8 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,23 +22,32 @@ import java.util.List;
 @RequestMapping("/orgmanager/scheduling")
 @Api(tags = "排班设置接口")
 public class SchedulingController implements SchedulingApis {
+
+    @ApiOperation("获取排班设置名称列表")
+    @GetMapping("/listName")
     @Override
     public JsonVO<List<SettingNameDTO>> listName() {
         return null;
     }
 
+    @ApiOperation("获取排版设置列表（条件+分页）")
+    @GetMapping("/listSchedule")
     @Override
-    public JsonVO<List<ScheduleVO>> listSchedule(ScheduleQuery query) {
+    public JsonVO<List<ScheduleVO>> listSchedule(@RequestBody ScheduleQuery query) {
         return null;
     }
 
+    @ApiOperation("添加排班设置")
+    @PostMapping("saveSchedule")
     @Override
-    public JsonVO<String> saveSchedule(AddScheduleDTO addScheduleDTO) {
+    public JsonVO<String> saveSchedule(@RequestBody AddScheduleDTO addScheduleDTO) {
         return null;
     }
 
+    @ApiOperation("修改排班设置")
+    @PostMapping("updateSchedule")
     @Override
-    public JsonVO<String> updateSchedule(AddScheduleDTO addScheduleDTO) {
+    public JsonVO<String> updateSchedule(@RequestBody AddScheduleDTO addScheduleDTO) {
         return null;
     }
 
