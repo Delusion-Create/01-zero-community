@@ -64,7 +64,7 @@ public interface PropertyManagementApis {
      * @param dto
      * @return
      */
-    JsonVO<String> addCompany(CompanyDTO dto);
+    JsonVO<CompanyVO> addCompany(CompanyDTO dto);
 
     /**
      * 修改物业公司

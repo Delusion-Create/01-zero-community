@@ -44,4 +44,7 @@ public class CompanyDTO implements Serializable {
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate createDate;
+
+
+
 }
