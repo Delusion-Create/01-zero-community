@@ -17,6 +17,8 @@
 		".env": ".env*",
 		// 折叠 vercel 部署配置
 		"vercel.null.def.json": "vercel.*.json",
+		// 折叠 git配置
+		".gitignore": ".gitignore, .gitattributes",
 	},
 	/** 忽略特定的文件夹 不予搜索 */
 	"search.exclude": {

@@ -25,7 +25,6 @@
     "lint:prettier": "prettier --config=../../prettier.config.js --write \"src/**/*.{js,ts,json,tsx,css,scss,vue,html,md}\"",
     "lint:stylelint": "stylelint --cache --fix \"**/*.{html,vue,css,scss}\" --cache-location node_modules/.cache/stylelint/",
     "lint": "pnpm lint:eslint && pnpm lint:prettier && pnpm lint:stylelint",
-    "prepare": "husky",
     "preinstall": "npx only-allow pnpm",
     "format": "pnpm lint:prettier",
     "up-ruan-cat": "pnpm update '@ruan-cat/*' --latest"
@@ -158,7 +157,6 @@
     "eslint-plugin-prettier": "^5.2.6",
     "eslint-plugin-vue": "^10.1.0",
     "gradient-string": "^3.0.0",
-    "husky": "^9.1.7",
     "lint-staged": "^15.5.1",
     "postcss": "^8.5.3",
     "postcss-html": "^1.8.0",
