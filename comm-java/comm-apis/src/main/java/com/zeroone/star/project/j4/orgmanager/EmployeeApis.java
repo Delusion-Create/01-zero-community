@@ -2,6 +2,7 @@ package com.zeroone.star.project.j4.orgmanager;
 
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
 import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
@@ -66,5 +67,12 @@ public interface EmployeeApis {
      * @return 员工列表
      */
     JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery);
+
+    /**
+     * 获得员工排班信息
+     * @param userId 员工id
+     * @return 员工排班信息
+     */
+    JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId);
 
 }

@@ -2,6 +2,7 @@ package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
 import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.j4.orgmanager.EmployeeApis;
@@ -74,6 +75,14 @@ public class EmployeeController implements EmployeeApis {
     @ResponseBody
     @Override
     public JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery) {
+        return null;
+    }
+
+    @ApiOperation(value = "获得员工排班信息")
+    @GetMapping("get-emp-scheduling")
+    @ResponseBody
+    @Override
+    public JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId) {
         return null;
     }
 }
