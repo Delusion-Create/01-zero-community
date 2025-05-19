@@ -1,0 +1,28 @@
+package com.zeroone.star.project.query.j5.community.renovation;
+
+import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+/**
+ * <p>
+ * 描述：房屋装修记录分页查询
+ * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 天干物燥
+ * @version 1.0.0
+ */
+@Data
+@ApiModel(description = "房屋装修记录分页查询")
+public class RenovationRecordQuery extends PageQuery {
+
+    @ApiModelProperty(value = "装修id",example = "172024021999103211")
+    private String rId;
+
+    @ApiModelProperty(value = "房屋名称",example = "1-1-1002")
+    private String roomName;
+
+
+}
