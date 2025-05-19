@@ -23,7 +23,6 @@ public class Message implements Serializable {
      * 组编号
      */
     @TableField(fill = FieldFill.INSERT)
-
     private String groupId;
 
     /**

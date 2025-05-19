@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 @Data
 @ApiModel("报表信息添加")
 public class MessageAddDTO {
-
     @ApiModelProperty(value = "组编号", example = "GROUP_20210001")
     private String groupId;
 
@@ -22,9 +21,4 @@ public class MessageAddDTO {
     @ApiModelProperty(value = "描述", example = "这是2021年11月的销售报表")
     private String remark;
 
-    @ApiModelProperty(value = "创建时间", example = "2021-11-12 10:00:00")
-    private LocalDateTime createTime;
-
-    @ApiModelProperty(value = "数据状态", example = "1", notes = "1-有效, 0-无效")
-    private String statusCd;
 }
