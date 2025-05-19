@@ -1,14 +1,17 @@
 package com.zeroone.star.project.query.j3.reportconfiguration.message;
 
+import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModelProperty;
 
-import javax.validation.constraints.Min;
+public class MessageQuery extends PageQuery {
 
-public class MessageQuery {
-    @Min(value = 1, message = "页码最小值为1")
-    @ApiModelProperty(value = "查询页码", example = "1")
-    private long pageIndex;
-    @Min(value = 1, message = "条数最小值为1")
-    @ApiModelProperty(value = "查询条数", example = "10")
-    private long pageSize;
+    @ApiModelProperty(value = "报表编号", example = "1020211112807918355")
+    private String customId;
+
+    @ApiModelProperty(value = "组编号", example = "报修报表")
+    private String groupId;
+
+    @ApiModelProperty(value = "选项标题", example = "报修分项表")
+    private String title;
+
 }
