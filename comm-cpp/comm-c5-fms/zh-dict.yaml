@@ -67,7 +67,7 @@ blue:
   fee_state: 费用状态
   item: 费用项
   object: 费用对象
-  history: 获取缴费历史列表
+  history: 获取退费历史列表
   begin: 开始时间
   end: 结束时间
   submit: 缴费方式
