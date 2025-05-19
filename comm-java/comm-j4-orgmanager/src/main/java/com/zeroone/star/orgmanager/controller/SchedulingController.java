@@ -68,7 +68,8 @@ public class SchedulingController implements SchedulingApis {
     }
 
     @Override
-    public JsonVO<PersonVO> deleteAssociatedPersonnel(AssociatedPersonnelDTO dto) {
+    public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
         return null;
     }
+
 }
