@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/reportcomponent")
 @Api(tags = "报表组件")
-public class ReportComponentController implements ReportComponentApis {
+public class ReportComponentController  {
 
 }
