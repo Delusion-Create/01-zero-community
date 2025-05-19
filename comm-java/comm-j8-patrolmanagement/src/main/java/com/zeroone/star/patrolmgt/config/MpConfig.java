@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
  * @version 1.0.0
  */
 @Configuration
-@ComponentScan("com.zeroone.star.project.config.mybatis")
+@ComponentScan("com.zeroone.star.patrolmgt.mapper")
 public class MpConfig {
 
     @Resource
