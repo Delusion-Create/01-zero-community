@@ -3,6 +3,7 @@ package com.zeroone.star.reportconfiguration.controller.component;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCCDTO;
+import com.zeroone.star.project.j3.reportconfiguration.component.ReportComponentApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCCVO;
@@ -24,12 +25,12 @@ import java.util.List;
 //TODO 未在api端口添加相关接口
 @RestController
 @RequestMapping("/reportcomponent/Condition")
-public class ReportCustomComponentConditionController  {
+public class ReportCustomComponentConditionController implements ReportComponentApis {
 
     @Autowired
     private IReportCustomComponentConditionService reportCustomComponentConditionService;
     //获取条件列表（条件+分页）
-    @ApiOperation(value = "获取条件列表（条件+分页）")
+    @ApiOperation(value = "获取条件列表（条件+分页）" )
     @GetMapping
 
     public JsonVO<PageDTO<RCCCVO>> queryAll(@RequestBody RCCCQuery query)

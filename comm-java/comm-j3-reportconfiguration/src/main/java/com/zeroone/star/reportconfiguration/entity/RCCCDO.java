@@ -78,7 +78,8 @@ public class RCCCDO implements Serializable {
     /**
      * 排序
      */
-    private Integer seq;
+    private Integer seq=1;
+     //1 ? "desc" : "asc"
 
 
 }
