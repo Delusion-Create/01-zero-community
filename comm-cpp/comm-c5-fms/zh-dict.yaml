@@ -1,0 +1,13 @@
+﻿arrears_reminders:
+ get:
+  summary: 分页查询催缴数据
+ post:
+  summary: 催缴登记
+ field:
+ owner_name: 业主名称
+ fee_name: 费用名称
+ callable_way: 催收方式
+ staff_name: 处理人
+ state: 状态
+ payer_obj_name: 付费对象名称
+ remark:   说明
