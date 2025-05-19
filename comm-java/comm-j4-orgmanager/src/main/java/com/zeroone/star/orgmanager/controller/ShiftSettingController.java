@@ -10,8 +10,8 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassManagerVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ShiftSettingVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,18 +23,21 @@ import java.util.List;
 @RequestMapping("/orgmanager/shiftSetting")
 @Api(tags = "班次设置接口")
 public class ShiftSettingController implements ShiftSettingApis {
-    @Override
+    @ApiOperation(value = "班次名称列表")
+    @GetMapping("/listShiftSettingName")
     public JsonVO<List<ShiftSettingDTO>> listShiftSettingName() {
         return null;
     }
 
-    @Override
+    @ApiOperation(value = "班次列表")
+    @GetMapping("/listShiftSetting")
     public JsonVO<PageDTO<ShiftSettingVO>> listShiftSetting(ShiftSettingQuery query) {
         return null;
     }
 
-    @Override
-    public JsonVO<String> addShiftSetting(AddShiftSettingDTO addShiftSettingDTO) {
+    @ApiOperation(value = "添加班次")
+    @PostMapping("/addShiftSetting")
+    public JsonVO<String> addShiftSetting(@RequestBody AddShiftSettingDTO addShiftSettingDTO) {
         return null;
     }
 
