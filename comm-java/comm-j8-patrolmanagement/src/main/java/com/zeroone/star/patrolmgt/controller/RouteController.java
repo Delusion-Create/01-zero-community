@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.RouteApis;
+import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -24,5 +25,10 @@ public class RouteController implements RouteApis {
     public JsonVO<PageDTO<RouteQuery>> queryRouteList(RouteQuery query) {
         return null;
     }
-
+    @ApiOperation( value = "按照名称查询巡检路线")
+    @GetMapping("/rout")
+    @Override
+    public JsonVO<PageDTO<RouteNameQuery>> queryRouteNameList(RouteNameQuery query) {
+        return null;
+    }
 }
