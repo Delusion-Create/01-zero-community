@@ -1,9 +1,18 @@
 package com.zeroone.star.communityinfo.controller;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j5.info.communityinfo.CommunityInfoQueryApis;
+import com.zeroone.star.project.query.j5.info.communityinfo.CommunityInfoQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j5.info.communityinfo.CommunityInfoVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * <p>
@@ -16,4 +25,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/info/communityinfo")
 @Api(tags = "小区信息-查询")
 public class CommunityInfoQueryController implements CommunityInfoQueryApis {
+
+    @ApiOperation("获取小区列表（条件+分页）")
+    @GetMapping("/query")
+    @Override
+    public JsonVO<PageDTO<CommunityInfoVO>> queryCommunityInfoList(CommunityInfoQuery query) {
+        return JsonVO.success(null);
+    }
+
+    @ApiOperation("获取未入驻物业的小区名称列表")
+    @GetMapping("/query-not-entered")
+    @Override
+    public JsonVO<List<String>> queryNotEnteredCommunityNameList() {
+        List<String> communityNames = Arrays.asList("小区A", "小区B", "小区C");
+        return JsonVO.success(communityNames);
+    }
 }
