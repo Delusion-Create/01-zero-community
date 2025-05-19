@@ -1,0 +1,11 @@
+﻿owneraccount: 
+  ownerdetail: 
+    link: 必填，请填写业主手机号
+    owner_name: 必填，请选择业主
+    receivable_amount: 预存金额
+    prime_rate: 必填，请选择支付方式
+    acct_type: 必填，请选择账户类型
+    remark: 可填，请填写备注
+    arid: ar_id
+    acctid: acct_id
+    query-all-summary: 账户详细信息分页查询
