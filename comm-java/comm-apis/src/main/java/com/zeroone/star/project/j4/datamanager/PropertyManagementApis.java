@@ -45,16 +45,35 @@ public interface PropertyManagementApis {
      * @param query
      * @return
      */
-    @ApiOperation("获取未加入小区列表")
     PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
-    @ApiOperation("成为加入小区")
+    /**
+     * 成为加入小区
+     * @param dto
+     * @return ok
+     */
+
     JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
-    @ApiOperation("退出小区")
+
+    /**
+     * 退出小区
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
-    @ApiOperation("获取小区属性")
+
+    /**
+     * 获取小区属性
+     * @param query
+     * @return 小区属性
+     */
     JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query);
-    @ApiOperation("修改小区属性")
+
+    /**
+     * 修改小区属性
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
     //玺朽
 
