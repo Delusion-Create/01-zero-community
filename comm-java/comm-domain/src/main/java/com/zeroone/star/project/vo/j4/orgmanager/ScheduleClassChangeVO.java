@@ -1,5 +1,6 @@
 package com.zeroone.star.project.vo.j4.orgmanager;
 
+import com.zeroone.star.project.dto.j4.orgmanager.StaffWorkTime;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -40,6 +41,6 @@ public class ScheduleClassChangeVO {
      * 排班时间段
      */
     @ApiModelProperty(value = "排班时间段",example = "9:00-11:00")
-    private List timeList;
+    private List<StaffWorkTime> timeList;
 
 }
