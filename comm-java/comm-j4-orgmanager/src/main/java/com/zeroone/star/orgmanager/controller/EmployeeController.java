@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.*;
 public class EmployeeController implements EmployeeApis {
     @ApiOperation(value = "删除员工")
     @DeleteMapping("delete-emp")
-    @ResponseBody
     @Override
     public JsonVO<String> deleteEmployee(String userId) {
         return null;
@@ -28,7 +27,6 @@ public class EmployeeController implements EmployeeApis {
 
     @ApiOperation(value = "获取员工基础信息")
     @GetMapping("query-emp-base")
-    @ResponseBody
     @Override
     public JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
         return null;
@@ -36,7 +34,6 @@ public class EmployeeController implements EmployeeApis {
 
     @ApiOperation(value = "获取员工组织权限信息")
     @GetMapping("query-emp-orgAndAuth")
-    @ResponseBody
     @Override
     public JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId) {
         return null;
@@ -44,7 +41,6 @@ public class EmployeeController implements EmployeeApis {
 
     @ApiOperation(value = "添加员工")
     @PostMapping("add-emp")
-    @ResponseBody
     @Override
     public JsonVO<String> addEmployee(@ModelAttribute AddEmployeeDTO addEmployeeDTO) {
         return null;
@@ -52,7 +48,6 @@ public class EmployeeController implements EmployeeApis {
 
     @ApiOperation(value = "修改员工")
     @PutMapping("modify-emp")
-    @ResponseBody
     @Override
     public JsonVO<String> modifyEmployee(@ModelAttribute ModifyEmployeeDTO modifyEmployeeDTO) {
         return null;
@@ -60,7 +55,6 @@ public class EmployeeController implements EmployeeApis {
 
     @ApiOperation(value = "重置密码")
     @GetMapping("reset-password")
-    @ResponseBody
     @Override
     public JsonVO<String> resetPassword(String userId) {
         return null;
