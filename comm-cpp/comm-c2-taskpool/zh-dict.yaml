@@ -1,0 +1,18 @@
+﻿task-list:
+  field:
+    repair_id: "工单编号"
+    repair_phone: "报修电话"
+    repair_type: "报修类型"
+    repair_setting_type: "报修设置类型"
+    repair_obj_type: "报修位置"
+    maintenance_type: "维修类型"
+    start_time: "开始时间"
+    end_time: "结束时间"
+    repair_name: "报修人"
+    tel: "联系方式"
+    appointment_time: "预约时间"
+    context: "报修内容"
+    create_time: "提交时间"
+    state: "工单状态"
+  query:
+    summary: "工单分页查询"
