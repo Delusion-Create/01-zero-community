@@ -15,23 +15,24 @@ export default <Config>{
 	// vercelJsonPath: "./vercel.404.json",
 
 	deployTargets: [
-		// wms 主项目 预发布环境
+		// 11comm智慧社区 主项目 预发布环境
 		{
 			type: "userCommands",
-			targetCWD: "./origin",
+			targetCWD: "./apps/admin",
 			outputDirectory: "dist",
-			url: domains["10wms"] as unknown as string[],
-			userCommands: ["pnpm -C=./origin build"],
+			// TODO: 设置正式的地址
+			// url: domains["10wms"] as unknown as string[],
+			url: ["01s-11comm.ruancat6312.top", "01s-11.ruancat6312.top"],
+			userCommands: ["pnpm -C=./apps/admin build"],
 		},
 
-		// wms 前端技术文档
+		// 11comm智慧社区 前端技术文档
 		{
 			type: "userCommands",
-			targetCWD: "./origin/src",
+			targetCWD: "./apps/admin/src",
 			outputDirectory: ".vitepress/dist",
-			// url: domains["10wms"] as unknown as string[],
-			url: ["01s-10wms-frontend-docs.ruancat6312.top"],
-			userCommands: ["pnpm -C=./origin docs:build"],
+			url: ["01s-11comm-frontend-docs.ruancat6312.top"],
+			userCommands: ["pnpm -C=./apps/admin/src docs:build"],
 		},
 	],
 };

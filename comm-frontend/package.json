@@ -12,10 +12,11 @@
 		"node": ">=22.14.0"
 	},
 	"scripts": {
+		"commit": "git-cz",
+		"git:fetch": "git fetch -p",
 		"build": "turbo build",
 		"changeset:add": "changeset add",
 		"changeset:version": "changeset version && changeset tag",
-		"git:push": "git push --follow-tags",
 		"build:docs": "turbo build:docs",
 		"test": "vitest --ui --watch --api.port=4000",
 		"format": "pnpm -r format",
@@ -23,8 +24,6 @@
 		"deploy-vercel": "node --import=tsx ./scripts/deploy.ts",
 		"preinstall": "npx only-allow pnpm && npm run corepack:pnpm",
 		"corepack:pnpm": "corepack enable && corepack install",
-		"commit": "git-cz",
-		"git:fetch": "git fetch -p",
 		"clear": "pnpm run clear:deps && pnpm run clear:cache",
 		"clear:deps": "rimraf -g '**/{node_modules,package-lock.json,pnpm-lock.yaml}'",
 		"clear:cache": "rimraf -g '**/{dist,.turbo,.vercel,.cache,.temp}'",
@@ -32,6 +31,7 @@
 		"changeset:publish": "changeset publish",
 		"turbo:publish": "turbo do-publish",
 		"up-ruan-cat": "pnpm update '@ruan-cat/*' --latest && pnpm -r up-ruan-cat",
+		"git:push": "git push --follow-tags",
 		"format:*": "prettier --write . --ignore-path ./.config/.prettierignore --ignore-path .gitignore"
 	},
 	"devDependencies": {
