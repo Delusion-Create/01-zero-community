@@ -1,8 +1,7 @@
 package com.zeroone.star.reportconfiguration.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -25,7 +24,9 @@ public class ReportCustomComponentCondition implements Serializable {
 
     /**
      * 条件ID
+     *
      */
+    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
     private String conditionId;
 
     /**

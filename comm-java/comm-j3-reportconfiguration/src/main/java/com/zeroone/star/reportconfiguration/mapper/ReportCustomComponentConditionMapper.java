@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
- *  Mapper 接口
+ *  报表组件设置条件 Mapper 接口
  * </p>
  *
  * @author 丁香与醋栗
