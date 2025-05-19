@@ -15,11 +15,9 @@ import java.util.List;
 public class AddShiftSettingDTO {
     @ApiModelProperty(value = "班次名称", example = "早班1",required = true)
     private String name;
-    @ApiModelProperty(value = "上班时间", example = "04:30",required = true)
-    @NotBlank(message = "上班时间不能为空")
+    @ApiModelProperty(value = "上班时间", example = "[\"04:30\"]",required = true)
     private List<String> startTime;
-    @ApiModelProperty(value = "下班时间", example = "11:30",required = true)
-    @NotBlank(message = "下班时间不能为空")
+    @ApiModelProperty(value = "下班时间", example = "[\"11:30\"]",required = true)
     private List<String> endTime;
     @ApiModelProperty(value = "备注说明", example = "早班加点油",required = true)
     private String remark;
