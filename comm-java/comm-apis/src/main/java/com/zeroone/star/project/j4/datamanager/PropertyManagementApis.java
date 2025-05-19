@@ -46,10 +46,12 @@ public interface PropertyManagementApis {
 
     /**
      * 条件查询物业公司
-     * @param query
+     * @param storeId
+     * @param storeName
+     * @param tel
      * @return
      */
-    JsonVO<CompanyVO> queryCompany(CompanyQuery query);
+    JsonVO<CompanyVO> queryCompany(String storeId, String storeName, String tel);
 
     /**
      * 分页查询物业公司

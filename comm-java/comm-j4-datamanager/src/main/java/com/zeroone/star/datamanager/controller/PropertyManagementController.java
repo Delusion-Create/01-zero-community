@@ -60,7 +60,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "条件查询物业公司")
     @GetMapping(value = "queryCompany")
-    public JsonVO<CompanyVO> queryCompany(CompanyQuery query) {
+    public JsonVO<CompanyVO> queryCompany(@RequestParam("storeId") String storeId, @RequestParam("storeName") String storeName, @RequestParam("tel") String tel) {
         return null;
     }
 
