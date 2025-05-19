@@ -1,4 +1,20 @@
-﻿paymentaudit:
+supplementrecepit:
+ filed:
+  select: 查询补打收据
+  recepitid: 收据id
+  recepitcode: 收据编号
+  objtype: 费用类型
+  feename: 费用项
+  roomname: 房屋
+  ownername: 业主
+  carpark: 车位
+  receviableamount: 总金额
+  createtime: 创建时间
+ export:
+  reprint: 补打收据  
+  reprint2: 补打小票
+
+paymentaudit:
  list: 
   summary: 获取缴费审核列表
  detail: 

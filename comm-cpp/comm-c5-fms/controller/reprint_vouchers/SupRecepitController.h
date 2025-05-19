@@ -1,0 +1,72 @@
+#pragma once
+#ifndef _SUP_RECEPIT_CONTROLLER_
+#define _SUP_RECEPIT_CONTROLLER_
+
+#include "domain/vo/BaseJsonVO.h"
+#include "domain/query/reprint_vouchers/SupRecepitQuery.h"
+#include "domain/dto/reprint_vouchers/SupRecepitDTO.h"
+#include "domain/vo/reprint_vouchers/SupRecepitVO.h"
+
+// 0 定义API控制器使用宏
+#include OATPP_CODEGEN_BEGIN(ApiController)
+
+class SupRecepitController : public oatpp::web::server::api::ApiController {
+
+	API_ACCESS_DECLARE(SupRecepitController);
+	//查询补打收据信息
+	ENDPOINT_INFO(querySupRecepit) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("supplementrecepit.filed.select"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(SupRecepitPageJsonVO);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "recepitId", ZH_WORDS_GETTER("supplementrecepit.filed.recepitid"), "832025051582830021", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "recepitCode", ZH_WORDS_GETTER("supplementrecepit.filed.recepitcode"), "202505100", false);
+	}
+	// 定义查询补打收据接口处理
+	ENDPOINT(API_M_GET, "/SupRecepit", querySupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQuerySupRecepit(userQuery));
+	}
+	//补打收据
+	ENDPOINT_INFO(exportSupRecepit) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("supplementrecepit.export.reprint"), Void);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+	}
+	// 定义补打收据处理
+	ENDPOINT(API_M_GET, "/SupRecepit/export", exportSupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
+		// 呼叫执行函数响应结果
+		return execExportSupRecepit(userQuery);
+	}
+	//补打小票
+	ENDPOINT_INFO(exportSupRecepit2) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("supplementrecepit.export.reprint2"), Void);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+	}
+	// 定义补打小票处理
+	ENDPOINT(API_M_GET, "/SupRecepit/export2", exportSupRecepit2, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
+		// 呼叫执行函数响应结果
+		return execExportSupRecepit2(userQuery);
+	}
+private:
+	SupRecepitPageJsonVO::Wrapper execQuerySupRecepit(const SupRecepitQuery::Wrapper & query);
+	std::shared_ptr<OutgoingResponse> execExportSupRecepit(const SupRecepitQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExportSupRecepit2(const SupRecepitQuery::Wrapper& query);
+};
+
+#include OATPP_CODEGEN_END(ApiController) 
+#endif 
