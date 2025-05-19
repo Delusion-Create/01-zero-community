@@ -1,6 +1,6 @@
 {
   "name": "@01s-11comm/admin",
-  "description": "基于vue-pure-admin的10WMS项目主应用",
+  "description": "基于vue-pure-admin的管理后台。",
   "version": "6.0.0",
   "private": true,
   "type": "module",
@@ -22,7 +22,7 @@
     "svgo": "svgo -f . -r",
     "clean:cache": "rimraf .eslintcache && rimraf pnpm-lock.yaml && rimraf node_modules && pnpm store prune && pnpm install",
     "lint:eslint": "eslint --cache --max-warnings 0  \"{src,mock,build}/**/*.{vue,js,ts,tsx}\" --fix",
-    "lint:prettier": "prettier --config=../prettier.config.js --write \"src/**/*.{js,ts,json,tsx,css,scss,vue,html,md}\"",
+    "lint:prettier": "prettier --config=../../prettier.config.js --write \"src/**/*.{js,ts,json,tsx,css,scss,vue,html,md}\"",
     "lint:stylelint": "stylelint --cache --fix \"**/*.{html,vue,css,scss}\" --cache-location node_modules/.cache/stylelint/",
     "lint": "pnpm lint:eslint && pnpm lint:prettier && pnpm lint:stylelint",
     "prepare": "husky",
