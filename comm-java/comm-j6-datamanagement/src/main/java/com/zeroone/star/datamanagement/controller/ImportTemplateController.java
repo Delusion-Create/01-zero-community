@@ -14,16 +14,31 @@ import org.springframework.web.multipart.MultipartFile;
  */
 @RestController
 public class ImportTemplateController implements ImportTemplateApis {
+    /**
+     * 获取模板列表（条件+分页）
+     * @param templatePageQuery 分页条件
+     * @return
+     */
     @Override
     public JsonVO<TemplatePageResult<TemplateVO>> pageQuery(TemplatePageQuery templatePageQuery) {
         return null;
     }
 
+    /**
+     * 获取模板下载地址
+     * @param id 模板id
+     * @return
+     */
     @Override
     public JsonVO<String> queryById(String id) {
         return null;
     }
 
+    /**
+     * 添加模板
+     * @param file 文件数据
+     * @return
+     */
     @Override
     public JsonVO<String> addTemplate(MultipartFile file) {
         return null;

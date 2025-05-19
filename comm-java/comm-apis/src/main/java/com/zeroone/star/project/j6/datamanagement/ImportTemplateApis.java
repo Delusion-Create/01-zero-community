@@ -13,7 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 public interface ImportTemplateApis {
 
     /**
-     * 分页条件查询模板
+     * 获取合同类型名称列表
      * @param templatePageQuery 分页条件
      * @return 模板数据
      */
@@ -21,7 +21,7 @@ public interface ImportTemplateApis {
 
 
     /**
-     * 根据id查询模板
+     * 获取模板下载地址
      * @param id 模板id
      * @return 模板下载路径
      */
@@ -30,7 +30,7 @@ public interface ImportTemplateApis {
 
 
     /**
-     * 新增模板
+     * 添加模板
      * @param file 文件数据
      * @return 文件id
      */

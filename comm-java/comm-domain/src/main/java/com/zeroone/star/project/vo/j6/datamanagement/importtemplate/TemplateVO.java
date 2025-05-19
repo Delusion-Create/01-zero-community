@@ -23,7 +23,7 @@ public class TemplateVO implements Serializable {
      * 文件md5值
      */
     @ApiModelProperty(value = "文件md5值", example = "1")
-    private Integer id;
+    private String id;
 
     /**
      * 文件名

@@ -30,6 +30,7 @@ public class ContractTypeVO {
     /**
      * 是否需要审核，1001 需要审核 2002 不需要审核 3003 需要admin审核  4004 需要 代理商审核
      */
+
     @ApiModelProperty(value = "审核状态",example = "1001")
     private String audit;
 
