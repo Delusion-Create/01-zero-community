@@ -15,8 +15,7 @@ import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -29,32 +28,38 @@ import java.util.Map;
 @RequestMapping("/datamanager")
 public class PropertyManagementController implements PropertyManagementApis {
     @Override
-    public ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
+    @GetMapping("/joinCommunityList/{communityMemberId}")
+    public PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
         return null;
     }
 
     @Override
-    public ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
+    @GetMapping("/noJoinCommunityList/{communityMemberId}")
+    public PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
         return null;
     }
 
     @Override
+    @PutMapping("/becomeJoinCommunity/{communityId}")
     public JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto) {
         return null;
     }
 
     @Override
+    @PutMapping("/quitJoinCommunity/{communityId}")
     public JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto) {
         return null;
     }
 
     @Override
-    public JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query) {
+    @GetMapping("/getCommunityAttrList/{communityId}")
+    public JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query) {
         return null;
     }
 
     @Override
-    public JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto) {
+    @PutMapping("/updateCommunityAttr")
+    public JsonVO<String> updateCommunityAttr(@RequestBody CommunityAttrDTO dto) {
         return null;
     }
 

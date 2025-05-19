@@ -30,20 +30,30 @@ import java.util.Map;
  * 负责人：
  * 慢慢升空、叶落孤城、玺朽
  */
-@Api(tags = "物业公司接口")
 public interface PropertyManagementApis {
     // 玺朽
-    @ApiOperation("获取加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+
+    /**
+     * 获取加入小区列表
+     * @param query
+     * @return 获取加入小区列表
+     */
+    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+
+    /**
+     * 获取未加入小区列表
+     * @param query
+     * @return
+     */
     @ApiOperation("获取未加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
     @ApiOperation("成为加入小区")
     JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
     @ApiOperation("退出小区")
     JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
     @ApiOperation("获取小区属性")
-    JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query);
+    JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query);
     @ApiOperation("修改小区属性")
     JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
     //玺朽
