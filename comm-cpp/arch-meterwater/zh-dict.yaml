@@ -1,0 +1,14 @@
+﻿watermeter:
+  feetype: 费用类型
+  feeproject: 收费项目
+  metertype: 抄表类型
+  buildingid: 楼栋号
+  unitid: 单元号
+  roomid: 房间号
+  predegrees: 上期度数
+  curdegrees: 本期度数
+  prereadtime: 上期读表时间
+  curreadtime: 本期读表时间
+  remark: 备注
+  meterid: 表id
+  createtime: 创建时间
