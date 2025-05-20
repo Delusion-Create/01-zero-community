@@ -1,6 +1,7 @@
 package com.zeroone.star.project.query.j4.orgmanager.orgmessage;
 
 import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -23,7 +24,8 @@ import lombok.ToString;
 @Getter
 @ApiModel("组织员工信息查询对象")
 public class OrgStaffQuery extends PageQuery {
-    @ApiModelProperty(value = "组织ID",example = "102022072555770001")
+
+    @ApiModelProperty(value = "组织ID",example = "102022072555770001",required = true)
     private String orgId;
 
     @ApiModelProperty(value = "用户名称",example = "阿姨")
