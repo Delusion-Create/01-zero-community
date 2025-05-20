@@ -8,6 +8,7 @@ import com.zeroone.star.patrolmgt.service.impl.MsInspectionItemTitleValueMapper;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleValueDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.inspection.InspectionTitleValueApis;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -34,6 +35,7 @@ public class InspectionItemTitleValueController implements InspectionTitleValueA
 
     @Override
     @PostMapping("/add")
+    @ApiOperation(value = "添加巡检题目选项")
     public JsonVO<String> addInspectionTitleValue(@RequestBody InspectionTitleValueDTO dto) {
         InspectionItemTitleValue value = msInspectionItemTitleValueMapper.addDoTODo(dto);
         inspectionItemTitleValueService.save(value);
@@ -42,6 +44,7 @@ public class InspectionItemTitleValueController implements InspectionTitleValueA
 
     @Override
     @DeleteMapping("/delete/{valueId}")
+    @ApiOperation(value = "删除巡检题目选项")
     public JsonVO<String> deleteInspectionTitleValue(@PathVariable("valueId") String valueId) {
         if (inspectionItemTitleValueService.removeById(valueId)) {
             return JsonVO.success(valueId);
@@ -51,6 +54,7 @@ public class InspectionItemTitleValueController implements InspectionTitleValueA
 
     @Override
     @PutMapping("/update")
+    @ApiOperation(value = "修改巡检题目选项")
     public JsonVO<String> updateInspectionTitleValue(@RequestBody InspectionTitleValueDTO dto) {
         InspectionItemTitleValue value = msInspectionItemTitleValueMapper.dtoToDo(dto);
         if (inspectionItemTitleValueService.updateById(value)) {
@@ -61,19 +65,34 @@ public class InspectionItemTitleValueController implements InspectionTitleValueA
 
     @Override
     @GetMapping("/list/{titleId}")
+    @ApiOperation(value = "获取巡检题目选项列表")
     public JsonVO<List<InspectionTitleValueDTO>> listInspectionTitleValues(@PathVariable("titleId") String titleId) {
-        List<InspectionItemTitleValue> values = inspectionItemTitleValueService.list(
-                new LambdaQueryWrapper<InspectionItemTitleValue>()
-                        .eq(InspectionItemTitleValue::getTitleId, titleId)
-        );
+        LambdaQueryWrapper<InspectionItemTitleValue> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(InspectionItemTitleValue::getTitleId,titleId);
+        List<InspectionItemTitleValue> values = inspectionItemTitleValueService.list(queryWrapper);
+
         List<InspectionTitleValueDTO> dtos = values.stream()
-                .map(msInspectionItemTitleValueMapper::inspectionTitleValueToDTO)
+                .map(value -> {
+                    InspectionTitleValueDTO dto = msInspectionItemTitleValueMapper.inspectionTitleValueToDTO(value);
+                    return dto;
+                })
                 .collect(Collectors.toList());
         return JsonVO.success(dtos);
+
+
+//        List<InspectionItemTitleValue> values = inspectionItemTitleValueService.list(
+//                new LambdaQueryWrapper<InspectionItemTitleValue>()
+//                        .eq(InspectionItemTitleValue::getTitleId, titleId)
+//        );
+//        List<InspectionTitleValueDTO> dtos = values.stream()
+//                .map(msInspectionItemTitleValueMapper::inspectionTitleValueToDTO)
+//                .collect(Collectors.toList());
+//        return JsonVO.success(dtos);
     }
 
     @Override
     @GetMapping("/detail/{valueId}")
+    @ApiOperation(value = "获取单个巡检题目选项详情")
     public JsonVO<InspectionTitleValueDTO> getInspectionTitleValueDetail(@PathVariable("valueId") String valueId) {
         InspectionItemTitleValue value = inspectionItemTitleValueService.getById(valueId);
         if (value == null) {

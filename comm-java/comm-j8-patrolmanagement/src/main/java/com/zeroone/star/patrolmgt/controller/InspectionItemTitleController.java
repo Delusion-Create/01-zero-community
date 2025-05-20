@@ -13,6 +13,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitle
 import com.zeroone.star.project.j8.patrolmgt.item.inspection.InspectionTitleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,6 +47,7 @@ public class InspectionItemTitleController implements InspectionTitleApis {
 
     @PostMapping("/add-inspection-item")
     @Override
+    @ApiOperation(value = "增加巡检题目")
     public JsonVO<String> addInspectionTitle(@Validated @RequestBody InspectionTitleAddDTO addDTO) {
 //        InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
 //        if (service.save(inspectionItemTitle)){
@@ -72,6 +74,7 @@ public class InspectionItemTitleController implements InspectionTitleApis {
 
     @Override
     @PutMapping("/modify-inspection-item")
+    @ApiOperation(value = "修改巡检题目")
     public JsonVO<String> modifyInspectionTitle(@Validated @RequestBody InspectionTitleDTO dto) {
 
 //        System.out.println(dto.getCommunityId());
@@ -106,6 +109,7 @@ public class InspectionItemTitleController implements InspectionTitleApis {
 
     @Override
     @DeleteMapping("/{titleId}")
+    @ApiOperation(value = "删除巡检题目")
     @ApiImplicitParam(name = "titleId",value = "题目id",required = true,example = "123456")
     public JsonVO<String> removeInspectionTitle(@PathVariable("titleId") String titleId) {
         if (service.removeById(titleId)){

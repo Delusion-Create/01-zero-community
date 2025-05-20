@@ -9,23 +9,23 @@ import java.util.List;
 @Api(tags = "巡检项目选项管理")
 @RequestMapping("/inspectionTitle/inspection-item-title-value")
 public interface InspectionTitleValueApis {
-    @ApiOperation(value = "添加巡检项目选项")
+    @ApiOperation(value = "添加巡检题目选项")
     @PostMapping("/add")
     JsonVO<String> addInspectionTitleValue(@RequestBody InspectionTitleValueDTO dto);
 
-    @ApiOperation(value = "删除巡检项目选项")
+    @ApiOperation(value = "删除巡检题目选项")
     @DeleteMapping("/delete/{valueId}")
     JsonVO<String> deleteInspectionTitleValue(@PathVariable("valueId") String valueId);
 
-    @ApiOperation(value = "修改巡检项目选项")
+    @ApiOperation(value = "修改巡检题目选项")
     @PutMapping("/update")
     JsonVO<String> updateInspectionTitleValue(@RequestBody InspectionTitleValueDTO dto);
 
-    @ApiOperation(value = "获取巡检项目选项列表")
+    @ApiOperation(value = "获取巡检题目选项列表")
     @GetMapping("/list/{titleId}")
     JsonVO<List<InspectionTitleValueDTO>> listInspectionTitleValues(@PathVariable("titleId") String titleId);
 
-    @ApiOperation(value = "获取单个巡检项目选项详情")
+    @ApiOperation(value = "获取单个巡检题目选项详情")
     @GetMapping("/detail/{valueId}")
     JsonVO<InspectionTitleValueDTO> getInspectionTitleValueDetail(@PathVariable("valueId") String valueId);
 
