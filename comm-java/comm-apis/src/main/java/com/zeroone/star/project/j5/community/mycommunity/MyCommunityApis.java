@@ -1,7 +1,7 @@
 package com.zeroone.star.project.j5.community.mycommunity;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.community.mycommunity.ModifyMycommunityDTO;
+import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
 import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MycommunityVO;
@@ -23,8 +23,8 @@ public interface MyCommunityApis {
 
     /**
      * 修改入住小区
-     * @param modifyMycommunityDTO 修改我的小区数据模型
+     * @param mycommunityDTO 修改我的小区数据模型
      * @return 修改结果
      */
-    JsonVO<String> modifyMyCommunity(ModifyMycommunityDTO modifyMycommunityDTO);
+    JsonVO<String> modifyMyCommunity(MyCommunityDTO mycommunityDTO);
 }

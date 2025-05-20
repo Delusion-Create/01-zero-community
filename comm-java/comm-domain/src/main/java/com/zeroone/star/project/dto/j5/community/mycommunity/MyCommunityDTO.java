@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @ApiModel("修改我的小区数据模型")
-public class ModifyMycommunityDTO {
+public class MyCommunityDTO {
     @ApiModelProperty(value = "小区编码",example = "2024012252790005")
     private String communityId;
     @ApiModelProperty(value = "小区名称",example = "物联网同步小区")

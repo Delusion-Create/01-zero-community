@@ -1,7 +1,7 @@
 package com.zeroone.star.mycommunity.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.community.mycommunity.ModifyMycommunityDTO;
+import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
 import com.zeroone.star.project.j5.community.mycommunity.MyCommunityApis;
 import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -26,7 +26,7 @@ public class MyCommunityController implements MyCommunityApis {
      * @param query 分页查询条件
      * @return 我的小区数据展示模型
      */
-    @GetMapping
+    @GetMapping("query-my-community")
     @ApiOperation("查看入驻小区")
     @Override
     public JsonVO<PageDTO<MycommunityVO>> queryMyCommunity(PageQuery query) {
@@ -35,13 +35,13 @@ public class MyCommunityController implements MyCommunityApis {
 
     /**
      * 修改入驻小区
-     * @param modifyMycommunityDTO 修改我的小区数据模型
+     * @param myCommunityDTO 修改我的小区数据模型
      * @return 修改结果
      */
-    @PutMapping
+    @PutMapping("modify-my-community")
     @Override
     @ApiOperation("修改入驻小区")
-    public JsonVO<String> modifyMyCommunity(@RequestBody ModifyMycommunityDTO modifyMycommunityDTO) {
+    public JsonVO<String> modifyMyCommunity(@RequestBody MyCommunityDTO myCommunityDTO) {
         return null;
     }
 }
