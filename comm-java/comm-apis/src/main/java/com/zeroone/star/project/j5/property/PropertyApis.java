@@ -1,5 +1,9 @@
 package com.zeroone.star.project.j5.property;
 
+import com.zeroone.star.project.j5.dto.property.PropertyAddDto;
+import com.zeroone.star.project.j5.dto.property.PropertyDto;
+import com.zeroone.star.project.vo.JsonVO;
+
 /**
  * <p>
  * 描述：产权登记接口
@@ -10,4 +14,39 @@ package com.zeroone.star.project.j5.property;
  * @version 1.0.0
  */
 public interface PropertyApis {
+    /**
+     * 添加房屋产权
+     * @param addDto
+     * @return
+     */
+    JsonVO<String> addProperty(PropertyAddDto addDto);
+
+    /**
+     * 删除房屋产权
+     * @param prr_id
+     * @return
+     */
+    JsonVO<String> deleteProperty(String prr_id);
+
+    /**
+     * 修改房屋产权
+     * @param propertyDto
+     * @return
+     */
+    JsonVO<String> updateProperty(PropertyDto propertyDto);
+
+
+    /**
+     * 修改附件项
+     * @param propertyDto
+     * @return
+     */
+    JsonVO<String> updateFileRel(PropertyDto propertyDto);
+
+    /**
+     * 审核房屋产权
+     * @param propertyDto
+     * @return
+     */
+    JsonVO<String> checkProperty(PropertyDto propertyDto);
 }
