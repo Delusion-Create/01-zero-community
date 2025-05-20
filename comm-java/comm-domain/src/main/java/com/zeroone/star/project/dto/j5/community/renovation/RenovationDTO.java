@@ -12,7 +12,7 @@ import lombok.Data;
  * @description: 装修数据传输对象
  */
 @Data
-@ApiModel("")
+@ApiModel("装修模型")
 public class RenovationDTO extends RenovationAddDTO{
     @ApiModelProperty(value = "主键id", example = "172021092826300043")
     private String rId;

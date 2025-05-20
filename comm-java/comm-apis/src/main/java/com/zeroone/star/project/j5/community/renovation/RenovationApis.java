@@ -41,7 +41,7 @@ public interface RenovationApis {
      * @param rId 删除装修对象的rId
      * @return 删除结果
      */
-    JsonVO<String> deleteRenovation(String rId);
+    JsonVO<String> removeRenovation(String rId);
 
     /**
      * 审核装修(修改装修部分条件)

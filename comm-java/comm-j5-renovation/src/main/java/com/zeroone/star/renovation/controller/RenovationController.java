@@ -47,7 +47,7 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @DeleteMapping("/delete-by-id")
     @Override
-    public JsonVO<String> deleteRenovation(String rId) {
+    public JsonVO<String> removeRenovation(String rId) {
         return null;
     }
 
