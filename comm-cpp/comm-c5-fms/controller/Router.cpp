@@ -19,6 +19,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "payment_reviews/RefundAndAuditController.h"
 #include "controller/arrears_reminders/Arrears_RemindersController.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
 #include "../controller/refund_reviews/YyycReviewsController.h"
@@ -61,6 +62,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(RefundAndAuditController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
 	ROUTER_SIMPLE_BIND(Arrears_RemindersController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
