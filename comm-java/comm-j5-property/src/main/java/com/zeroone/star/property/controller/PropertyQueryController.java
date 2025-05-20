@@ -1,7 +1,14 @@
 package com.zeroone.star.property.controller;
 
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.j5.community.property.PropertyQueryApis;
+import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,4 +23,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/community/property")
 @Api(tags = "产权登记-查询")
 public class PropertyQueryController implements PropertyQueryApis {
+    @ApiOperation("查询房屋产权列表")
+    @GetMapping("property")
+    @Override
+    public JsonVO<PageDTO<PropertyDTO>> queryPropertyList(PropertyQuery query) {
+        return null;
+    }
+    @ApiOperation("查看房屋产权详情")
+    @GetMapping("detail")
+    @Override
+    public JsonVO<String> propertyDetail(PropertyDetailDTO propertydetaildto) {
+        return null;
+    }
 }
