@@ -40,6 +40,9 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 ## 导入封装好的接口请求工具
 
+1. 阅读鉴权逻辑
+2. 迁移接口请求工具
+
 ## 改造验证码插件
 
 目前项目的验证码是前端验证码，需要改造成后端验证码。
