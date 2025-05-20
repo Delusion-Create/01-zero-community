@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @ApiModel("楼栋结构图显示对象")
-public class BuildingRoomVO {
+public class BuildingRoomVo {
 
     @ApiModelProperty(value = "户型", example = "10102")
     private String apartment;
