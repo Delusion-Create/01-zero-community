@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import java.util.List;
+
 /**
  * @Author: dashuai
  * @Description: 组织信息接口
@@ -24,21 +26,6 @@ import java.util.List;
 @RequestMapping("/orgmanager/organization")
 @Api(tags = "组织信息接口")
 public class OrganizationController implements OrganizationApis {
-    /*@Override
-    public List<ClassOrganizationDTO> getOrganizationTree() {
-        return null;
-    }
-
-    @Override
-    public ClassOrganizationVO addOrganization(ClassOrganizationDTO organizationDTO) {
-        return null;
-    }
-
-    @Override
-    public ClassOrganizationVO updateOrganization(int orgId, ClassOrganizationDTO organizationDTO) {
-        return null;
-    }*/
-
     @GetMapping("/get-tree")
     @ApiOperation(value = "获取组织名称树")
     @Override

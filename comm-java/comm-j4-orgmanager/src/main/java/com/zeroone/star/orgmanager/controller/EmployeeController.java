@@ -1,12 +1,14 @@
 package com.zeroone.star.orgmanager.controller;
 
-import com.zeroone.star.project.dto.j4.orgmanager.EmpOrgAuthorityDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.EmployeeBaseInfoDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.j4.orgmanager.EmployeeApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @Author: dashuai
@@ -16,18 +18,45 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/orgmanager/employee")
 @Api(tags = "员工信息接口")
 public class EmployeeController implements EmployeeApis {
+    @ApiOperation(value = "删除员工")
+    @DeleteMapping("delete-emp")
     @Override
-    public JsonVO<String> deleteEmployee(int userId) {
+    public JsonVO<String> deleteEmployee(String userId) {
         return null;
     }
 
+    @ApiOperation(value = "获取员工基础信息")
+    @GetMapping("query-emp-base")
     @Override
-    public JsonVO<EmployeeBaseInfoDTO> getEmployeeBaseInfo(int userId) {
+    public JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
         return null;
     }
 
+    @ApiOperation(value = "获取员工组织权限信息")
+    @GetMapping("query-emp-orgAndAuth")
     @Override
-    public JsonVO<EmpOrgAuthorityDTO> getEmpOrgAuthority(int userId) {
+    public JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId) {
+        return null;
+    }
+
+    @ApiOperation(value = "添加员工")
+    @PostMapping("add-emp")
+    @Override
+    public JsonVO<String> addEmployee(@ModelAttribute AddEmployeeDTO addEmployeeDTO) {
+        return null;
+    }
+
+    @ApiOperation(value = "修改员工")
+    @PutMapping("modify-emp")
+    @Override
+    public JsonVO<String> modifyEmployee(@ModelAttribute ModifyEmployeeDTO modifyEmployeeDTO) {
+        return null;
+    }
+
+    @ApiOperation(value = "重置密码")
+    @GetMapping("reset-password")
+    @Override
+    public JsonVO<String> resetPassword(String userId) {
         return null;
     }
 }
