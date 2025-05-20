@@ -12,3 +12,12 @@
   createtime: 创建时间
 get:
   summary: 水电抄表分页查询
+
+remove:
+  summary: 删除水电抄表    
+
+put:
+  summary: 修改水电抄表    
+
+add:
+  summary: 添加水电抄表    

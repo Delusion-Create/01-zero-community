@@ -25,6 +25,8 @@
 #include "domain/dto/WaterMeterDTO.h"
 #include "domain/vo/WaterMeterVO.h"
 
+
+
 // 0 定义API控制器使用宏
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
@@ -33,16 +35,14 @@
  */
 class WaterMeterController : public oatpp::web::server::api::ApiController // 1 继承控制器
 {
-	// 2 定义控制器访问入口
+	// 定义控制器访问入口
 	API_ACCESS_DECLARE(WaterMeterController);
-	// 3 定义接口
+	// 定义接口
 public:
-	// 3.1 定义查询水电抄表接口描述
+	// 定义查询水电抄表接口描述
 	ENDPOINT_INFO(queryMeter) {
 		// 定义接口通用信息
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("get.summary"), WaterMeterPageJsonVO::Wrapper);
-		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(WaterMeterPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
@@ -50,13 +50,42 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "metertype", ZH_WORDS_GETTER("watermeter.metertype"), "xxx", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "roomid", ZH_WORDS_GETTER("watermeter.roomid"), "1-1-101", false);	
 	}
-	// 3.2 定义分页查询水电抄表接口处理
+	// 定义分页查询水电抄表接口处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));
 
-private:
-	// 3.3 演示分页查询数据
-	WaterMeterPageJsonVO::Wrapper executeQueryMeter(const WaterMeterQuery::Wrapper& query);
+	// 定义删除水电抄表接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("remove.summary"), removeMeter, ListJsonVO<String>::Wrapper);
+	// 定义删除水电抄表接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/watermeter/remove-meter", removeMeter, BODY_DTO(List<String>, remove), executeRemoveMeter(remove));
+
+	// 定义修改水电抄表接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("put.summary"), modifyMeter, StringJsonVO::Wrapper);
+	// 定义修改水电抄表接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/watermeter/modify-meter", modifyMeter, BODY_DTO(WaterMeterDTO::Wrapper, dto), executeModifyMeter(dto, authObject->getPayload()));
+
+	// 定义新增水电抄表接口描述
+	ENDPOINT_INFO(addMeter) {
+		// 定义接口通用信息
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("add.summary"), StringJsonVO::Wrapper);
+		// 定义默认授权参数
+		API_DEF_ADD_AUTH();
+	}
+	// 定义新增水电抄表接口处理
+	ENDPOINT(API_M_POST, "/watermeter/add-meter", addMeter, BODY_DTO(WaterMeterAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(executeAddMeter(dto, authObject->getPayload()));
+	}
 	
+
+private:
+	// 分页查询数据
+	WaterMeterPageJsonVO::Wrapper executeQueryMeter(const WaterMeterQuery::Wrapper& query);
+	// 删除抄表
+	ListJsonVO<String>::Wrapper executeRemoveMeter(const List<String>& remove);
+	// 修改抄表
+	StringJsonVO::Wrapper executeModifyMeter(const WaterMeterDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 添加抄表
+	StringJsonVO::Wrapper executeAddMeter(const WaterMeterAddDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 // 0 取消API控制器使用宏
