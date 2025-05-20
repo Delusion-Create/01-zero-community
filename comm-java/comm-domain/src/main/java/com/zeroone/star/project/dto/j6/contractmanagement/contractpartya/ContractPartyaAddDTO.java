@@ -36,4 +36,10 @@ public class ContractPartyaAddDTO {
     @Pattern(regexp = "^1[3-9]\\d{9}$", message = "联系电话格式不正确")
     private String ALink;
 
+    @ApiModelProperty(value = "商户ID", example = "18909711443")
+    private String storeId;
+    @ApiModelProperty(value = "甲方ID", example = "3339711443")
+    private String partyaId;
+    @ApiModelProperty(value = "社区ID", example = "23222323")
+    private String communityId;
 }

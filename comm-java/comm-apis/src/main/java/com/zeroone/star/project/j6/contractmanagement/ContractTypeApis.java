@@ -1,13 +1,13 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecPageQueryVO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 
@@ -31,6 +31,40 @@ public interface ContractTypeApis {
      * @return 返回合同类型名称列表
      */
         JsonVO<List<ContractTypeNameVO>> listContractTypeNames();
+
+
+
+    /**
+     * 新增合同类型
+     */
+    JsonVO<String> addContractType(ContractTypeDTO contractTypeDTO);
+
+    /**
+     * 修改合同类型
+     */
+    JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO);
+
+
+    /**
+     * 获取合同类型扩展信息（条件+分页）
+     * @param condition
+     * @return
+     */
+    JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition);
+
+    /**
+     * 添加合同扩展信息
+     * @param contractExtMetaDTO
+     * @return 保存是否成功
+     */
+    JsonVO<String> addCosntractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
+    /**
+     * 修改合同扩展信息
+     * @param contractExtMetaDTO
+     * @return 修改后完整的合同扩展信息
+     */
+    JsonVO<String> modifyContractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
+
     /**
      * 删除合同类型扩展信息
      * @param contractTypeId 合同类型编号
@@ -52,18 +86,12 @@ public interface ContractTypeApis {
      */
     JsonVO<String> modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO);
 
-    /**
-     * 获取合同类型扩展信息（条件+分页）
-     * @param condition
-     * @return
-     */
-    JsonVO<ContractTypeSpecPageQueryVO<ContractTypeSpecDO>> queryAll(ContractTypeSpecQuery condition);
 
     /**
      * 删除合同类型
      * @param contractDTO
      * @return
      */
-    JsonVO<?>  remove(ContractTypeDTO contractDTO);
+    JsonVO<String>  remove(ContractTypeDTO contractDTO);
 
 }

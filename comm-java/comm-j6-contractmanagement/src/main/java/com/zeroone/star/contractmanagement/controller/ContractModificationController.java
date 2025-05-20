@@ -4,10 +4,10 @@ import cn.hutool.db.PageResult;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractModificationApis;
-import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery1;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeQuery;
+import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 import io.swagger.annotations.Api;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,17 +24,17 @@ import java.util.List;
 @Api(tags = "合同变更")
 public class ContractModificationController implements ContractModificationApis {
     @Override
-    public PageResult<ContractVO> listContractChanges(ContractQuery1 query) {
+    public PageResult<ContractPrintVO> listContractChanges(ContractPrintQuery query) {
         return null;
     }
 
     @Override
-    public List<ContractVO> listChangeDetails(ContractQuery1 query) {
+    public List<ContractPrintVO> listChangeDetails(ContractPrintQuery query) {
         return Collections.emptyList();
     }
 
     @Override
-    public JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractQuery condition) {
+    public JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractChangeQuery condition) {
         return null;
     }
 

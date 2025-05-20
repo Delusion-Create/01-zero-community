@@ -17,7 +17,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ApiModel("查询合同变更对象")
-public class ContractQuery extends PageQuery {
+public class ContractChangeQuery extends PageQuery {
     @ApiModelProperty(value = "合同名称", example = "RC")
     private String contractNameLike;
 }

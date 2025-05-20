@@ -15,6 +15,7 @@ import org.springframework.beans.BeanUtils;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ContractTypeSpecVO {
+    
     @ApiModelProperty(value = "合同类型号",example = "812025051827870055")
     private Integer contractTypeId;
 
@@ -30,13 +31,11 @@ public class ContractTypeSpecVO {
     @ApiModelProperty(value = "是否必填", example = "Y")
     private String required;
 
-    @ApiModelProperty(value = "总条数", example = "100000")
-    protected Long total;
-
+    @ApiModelProperty(value = "规格id", example = "888888333222")
     private String specCd;
-
-    private Integer statusCd;
-
+    //    S 保存，0, 在用 1失效
+    @ApiModelProperty(value = "数据状态，", example = "S")
+    private String statusCd;
     @ApiModelProperty(value = "说明", example = "123")
     private String specHoldplace;
 
@@ -52,12 +51,4 @@ public class ContractTypeSpecVO {
     @ApiModelProperty(value = "商户号", example = "102024022637410237")
     private String storeId;
 
-
-    @ApiModelProperty(value = "当前页码数", example = "1")
-    protected Long page;
-    public ContractTypeSpecVO DtoToVo(ContractTypeSpecDTO contractTypeSpecDto){
-        ContractTypeSpecVO contractTypeSpecVO = new ContractTypeSpecVO();
-        BeanUtils.copyProperties(contractTypeSpecDto, contractTypeSpecVO);
-        return contractTypeSpecVO;
-    }
 }

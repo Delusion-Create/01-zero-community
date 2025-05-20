@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo.j6.contractmanagement.draftcontract;
+package com.zeroone.star.project.dto.j6.contractmanagement.draftcontract;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 
 /**
  * <p>
- * 描述：合同详情数据传输对象（根据ID获取）
+ * 描述：获取合同详情数据传输对象（根据ID获取）
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
@@ -24,8 +24,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @ToString
-@ApiModel("合同详情数据传输对象")
-public class ContractGetByIdVO {
+@ApiModel("获取合同详情数据传输对象")
+public class ContractDTO {
 
     @ApiModelProperty(value = "合同名称", required = true, example = "123")
     @NotBlank(message = "合同名称不能为空")
@@ -81,16 +81,17 @@ public class ContractGetByIdVO {
     // 时间信息组
     @ApiModelProperty(value = "开始时间", required = true, example = "2025-05-13 00:00")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime startTime;
 
     @ApiModelProperty(value = "结束时间", required = true, example = "2025-05-21 00:01")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime endTime;
 
     @ApiModelProperty(value = "签订时间", required = true, example = "2025-05-16 22:11")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime signingTime;
 
     /**

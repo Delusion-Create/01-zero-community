@@ -1,8 +1,7 @@
 package com.zeroone.star.contractmanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -26,6 +25,7 @@ public class ContractType implements Serializable {
     /**
      * ID
      */
+    @TableId(type = IdType.ASSIGN_UUID)
     private String contractTypeId;
 
     /**

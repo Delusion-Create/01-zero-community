@@ -1,9 +1,8 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaDTO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -12,6 +11,15 @@ import com.zeroone.star.project.vo.JsonVO;
  *Author:28768
  */
 public interface ContractPartyAApis {
+
+    /**
+     * 获取合同甲方列表（条件+分页）
+     * @param condition 查询条件
+     * @return 查询结果
+     */
+    JsonVO<PageDTO<ContractPartyaVO>> queryAll(ContractPartyaQuery condition);
+
+
     /**
      * 新增合同甲方
      * @param addDto 新增数据
@@ -19,23 +27,18 @@ public interface ContractPartyAApis {
      */
     JsonVO<String> addContractPartya(ContractPartyaAddDTO addDto);
 
-    /**
-     * 合同甲方分页查询
-     * @param condition 查询条件
-     * @return 查询结果
-     */
-    JsonVO<PageDTO<ContractPartyaDTO>> queryAll(ContractPartyaQuery condition);
 
     /**
      * 修改合同甲方
      * @param contractPartyDTO 修改的数据
      * @return 修改结果
      */
-    JsonVO<String> updateContractPartyDTO(ContractPartyDTO contractPartyDTO);
+    JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
     /**
      * 删除合同甲方
-     * @param party_id 合同甲方唯一标识ID
+     * @param contractPartyDTO
      * @return 删除结果
      */
-    JsonVO<String> deleteContractPartyDTO(Long party_id);
+    JsonVO<String> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
+
 }

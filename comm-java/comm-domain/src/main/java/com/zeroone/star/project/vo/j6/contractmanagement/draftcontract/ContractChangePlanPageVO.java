@@ -13,17 +13,17 @@ import java.time.LocalDateTime;
 
 /**
  * <p>
- * 描述：合同变更计划分页数据传输对象
+ * 描述：获取合同修改记录数据传输对象
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 阿伟学长
+ * @author 5544
  * @version 1.0.0
  */
 @Getter
 @Setter
 @ToString
-@ApiModel("合同变更计划分页数据传输对象")
+@ApiModel("获取合同修改记录数据传输对象")
 public class ContractChangePlanPageVO {
 
     @ApiModelProperty(value = "合同名称", required = true, example = "合同1")

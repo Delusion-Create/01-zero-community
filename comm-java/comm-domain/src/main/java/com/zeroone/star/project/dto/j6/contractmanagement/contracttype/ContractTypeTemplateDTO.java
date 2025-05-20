@@ -21,4 +21,7 @@ public class ContractTypeTemplateDTO {
     @ApiModelProperty(value = "合同模板内容", example = "<p>#甲方##乙方##合同名称##签订时间#<br></p>")
     private String context;
 
+    @ApiModelProperty(value = "合同模板id", example = "2222222")
+    private String templateId;
+
 }

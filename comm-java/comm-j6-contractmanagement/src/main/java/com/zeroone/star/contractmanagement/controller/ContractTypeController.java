@@ -1,15 +1,15 @@
 package com.zeroone.star.contractmanagement.controller;
 
 
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractTypeApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecPageQueryVO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 import io.swagger.annotations.Api;
@@ -60,12 +60,34 @@ public class ContractTypeController implements ContractTypeApis {
     }
 
     @Override
-    public JsonVO<ContractTypeSpecPageQueryVO<ContractTypeSpecDO>> queryAll(ContractTypeSpecQuery condition) {
+    public JsonVO<String> addContractType(ContractTypeDTO dto) {
+        return null;
+    }
+
+
+    @Override
+    public JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO) {
         return null;
     }
 
     @Override
-    public JsonVO<?> remove(ContractTypeDTO contractDTO) {
+    public JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition) {
+        return null;
+    }
+
+    @Override
+    public JsonVO<String> addCosntractExtInfo(ContractExtMetaDTO contractExtMetaDTO) {
+        return null;
+    }
+
+    @Override
+    public JsonVO<String> modifyContractExtInfo(ContractExtMetaDTO contractExtMetaDTO) {
+        return null;
+    }
+
+
+    @Override
+    public JsonVO<String> remove(ContractTypeDTO contractDTO) {
         return null;
     }
 }

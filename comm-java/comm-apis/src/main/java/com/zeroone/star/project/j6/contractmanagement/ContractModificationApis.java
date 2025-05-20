@@ -3,10 +3,10 @@ package com.zeroone.star.project.j6.contractmanagement;
 import cn.hutool.db.PageResult;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
-import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery1;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeQuery;
+import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 
 import java.util.List;
 
@@ -20,15 +20,12 @@ public interface ContractModificationApis {
     /**
      * 获取合同变更列表（条件+分页）
      */
-    public PageResult<ContractVO> listContractChanges(ContractQuery1 query);
+    public PageResult<ContractPrintVO> listContractChanges(ContractPrintQuery query);
 
     /**
      * 查看变更明细
      */
-    public List<ContractVO> listChangeDetails(ContractQuery1 query);
-
-
-
+    public List<ContractPrintVO> listChangeDetails(ContractPrintQuery query);
 
 
     /**
@@ -36,7 +33,7 @@ public interface ContractModificationApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractQuery condition);
+    JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractChangeQuery condition);
 
     /**
      * 租期调整
@@ -47,8 +44,8 @@ public interface ContractModificationApis {
 
     /**
      * 资产变更
-     * @param dto 修改数据
+     * @param contractChangePlanDTO 修改数据
      * @return 修改结果
      */
-    JsonVO<String> modifyContractChangePlan(ContractChangePlanDTO dto);
+    JsonVO<String> modifyContractChangePlan(ContractChangePlanDTO contractChangePlanDTO);
 }

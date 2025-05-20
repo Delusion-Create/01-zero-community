@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j6.contractmanagement.contractpartya;
+package com.zeroone.star.project.vo.j6.contractmanagement.contractpartya;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -16,7 +16,7 @@ import javax.validation.constraints.Pattern;
  */
 @Data
 @ApiModel("合同甲方数据传输对象")
-public class ContractPartyaDTO {
+public class ContractPartyaVO {
 
     @ApiModelProperty(value = "合同甲方联系人名称", example = "张菲菲")
     @NotBlank(message = "合同甲方联系人名称不能为空")

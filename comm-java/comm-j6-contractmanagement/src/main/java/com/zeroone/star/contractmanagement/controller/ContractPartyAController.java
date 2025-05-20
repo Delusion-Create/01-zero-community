@@ -1,9 +1,8 @@
 package com.zeroone.star.contractmanagement.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaDTO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
 import com.zeroone.star.project.j6.contractmanagement.ContractPartyAApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -37,6 +36,16 @@ public class ContractPartyAController implements ContractPartyAApis {
         return JsonVO.success(null);
     }
 
+    @Override
+    public JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO) {
+        return null;
+    }
+
+    @Override
+    public JsonVO<String> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO) {
+        return null;
+    }
+
     @GetMapping("/query-contract-partya")
     @ApiOperation(value = "查询合同甲方信息", notes = "根据分页参数和查询条件查询合同甲方信息")
     @ApiImplicitParams({
@@ -47,17 +56,9 @@ public class ContractPartyAController implements ContractPartyAApis {
             @ApiImplicitParam(name = "pageSize", value = "查询条数", required = true, example = "10", paramType = "query", dataType = "long")
     })
     @Override
-    public JsonVO<PageDTO<ContractPartyaDTO>> queryAll(@Validated ContractPartyaQuery condition) {
+    public JsonVO<PageDTO<ContractPartyaVO>> queryAll(@Validated ContractPartyaQuery condition) {
         return JsonVO.success(null);
     }
 
-    @Override
-    public JsonVO<String> updateContractPartyDTO(ContractPartyDTO contractPartyDTO) {
-        return null;
-    }
 
-    @Override
-    public JsonVO<String> deleteContractPartyDTO(Long party_id) {
-        return null;
-    }
 }
