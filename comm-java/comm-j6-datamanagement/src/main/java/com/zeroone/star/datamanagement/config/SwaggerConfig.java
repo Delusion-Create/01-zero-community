@@ -20,6 +20,6 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
 public class SwaggerConfig {
     @Bean
     Docket sampleApi(){
-        return SwaggerCore.defaultDocketBuilder("导入模块", "com.zeroone.star.sample.controller", "sample");
+        return SwaggerCore.defaultDocketBuilder("导入模块", "com.zeroone.star.sample.controller", "DataManagement");
     }
 }

@@ -1,10 +1,12 @@
 package com.zeroone.star.project.vo.j6.contractmanagement.draftcontract;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
@@ -58,6 +60,8 @@ public class ContractChangePlanPageVO {
     private String Operator;
 
     @ApiModelProperty(value = "申请时间", required = true, example = "2025-05-16 21:35:00")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createTime;
 
     @ApiModelProperty(value = "修改说明", required = true, example = "修改说明")

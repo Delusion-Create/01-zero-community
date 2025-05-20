@@ -12,6 +12,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,6 +27,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/contract/type")
+@Api(tags = "合同类型")
 public class ContractTypeController implements ContractTypeApis {
 
     @ApiOperation(value = "获取合同类型列表（条件+分页）")

@@ -1,13 +1,16 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractDTO1;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractBLDTO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangePlanPageVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractGetByIdVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPageVO;
+import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.GetContractVO;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery1;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractChangePlanPageQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPageQuery;
 import com.zeroone.star.project.vo.JsonVO;
+
+import java.util.List;
 
 /*
  *描述 ：起草合同接口
@@ -43,6 +46,13 @@ public interface DraftContractApis {
 
 
     /**
+     * 获取合同列表（条件+分页）
+     * @param getContractVO 查询条件（含分页参数）
+     * @return 分页列表数据
+     */
+    JsonVO<PageDTO<ContractListVO>> queryContractList(GetContractVO getContractVO);
+
+    /**
      * 修改合同
      */
 
@@ -60,4 +70,28 @@ public interface DraftContractApis {
      * 资产变更
      */
     JsonVO<String> modifyPropertyContract(ContractBLDTO dto);
+
+    /**
+     * 删除合同
+     */
+    JsonVO<String> deletePropertyContract(ContractBLDTO dto);
+
+
+    /**
+     * 打印合同
+     */
+
+    /**
+     * 提交打印任务
+     * @param dto
+     * @return
+     */
+    public ContractVO createPrintTask(ContractDTO1 dto);
+
+    /**
+     * 查询打印任务
+     * @param query
+     * @return
+     */
+    public List<ContractVO> listPrintTasks(ContractQuery1 query);
 }

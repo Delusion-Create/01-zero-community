@@ -7,6 +7,7 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.Contrac
 import com.zeroone.star.project.j6.contractmanagement.ContractPartyAApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/contract")
+@Api(tags = "合同甲方")
 public class ContractPartyAController implements ContractPartyAApis {
     @PostMapping("/save-contract-partya")
     @ApiOperation(value = "添加合同甲方", notes = "添加新的合同甲方信息")

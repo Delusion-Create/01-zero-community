@@ -1,15 +1,35 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
+import cn.hutool.db.PageResult;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractQuery1;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractVO;
+
+import java.util.List;
 
 /*
  *描述 ：合同变更接口
  *Author:28768
  */
 public interface ContractModificationApis {
+
+
+    /**
+     * 获取合同变更列表（条件+分页）
+     */
+    public PageResult<ContractVO> listContractChanges(ContractQuery1 query);
+
+    /**
+     * 查看变更明细
+     */
+    public List<ContractVO> listChangeDetails(ContractQuery1 query);
+
+
+
+
 
     /**
      * 主体变更
