@@ -16,3 +16,33 @@
     state: "工单状态"
   query:
     summary: "工单分页查询"
+    param:
+      pageIndex: "当前页码"
+      pageSize: "每页条数"
+      repairId: "工单编号"
+      repairName: "报修人姓名"
+      repairPhone: "报修联系电话"
+      repairType: "报修问题类型"
+      repairSettingType: "报修设备类型"
+      repairObjType: "报修位置详情"
+      maintenanceType: "维修方式"
+      startTime: "报修开始时间"
+      endTime: "报修结束时间"
+    example:
+      repairId: "GD20230001"
+      repairName: "张三"
+      repairPhone: "13800138000"
+      repairType: "日常报修"
+      repairSettingType: "空调设备"
+      repairObjType: "A栋101"
+      maintenanceType: "紧急维修"
+      startTime: "2023-01-01"
+      endTime: "2023-01-31"
+  update:
+    summary: "修改工单信息"
+    example:
+      repair_type: "日常报修"
+      repair_name: "李四"
+      tel: "13900139000"
+      appointment_time: "2023-02-01 10:00"
+      context: "水管漏水需要维修"

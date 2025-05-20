@@ -8,7 +8,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 工单分页查询对象（完全匹配图片表头）
+ * 工单分页查询对象
  */
 class TaskListQuery : public PageQuery
 {
