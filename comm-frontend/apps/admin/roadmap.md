@@ -40,6 +40,10 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 ## 导入封装好的接口请求工具
 
+## 改造验证码插件
+
+目前项目的验证码是前端验证码，需要改造成后端验证码。
+
 ## 改造后的注意事项
 
 本项目改造了 pure-admin，部分规则有所变化。
