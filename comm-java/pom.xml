@@ -38,6 +38,7 @@
         <module>comm-gateway</module>
         <module>comm-login</module>
         <module>comm-doc</module>
+        <module>comm-parking-space-j7-jinhaze</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
@@ -116,7 +117,7 @@
                 <artifactId>comm-domain</artifactId>
                 <version>${revision}</version>
             </dependency>
-            <!-- zo oauth2 cloud starter -->
+            <!-- zo parkingSpace cloud starter -->
             <dependency>
                 <groupId>com.zeroone.star</groupId>
                 <artifactId>zero-one-cloud-starter-oauth2</artifactId>

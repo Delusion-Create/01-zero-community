@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j7.jinhaze;
+package parkingSpace.entity;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;

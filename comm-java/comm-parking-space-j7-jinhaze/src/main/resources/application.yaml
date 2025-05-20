@@ -1,0 +1,5 @@
+server:
+  port: ${sp.parkingSpace}
+spring:
+  application:
+    name: ${sn.parkingSpace}
