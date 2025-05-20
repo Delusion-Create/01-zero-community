@@ -31,18 +31,48 @@ import java.util.Map;
  */
 public interface PropertyManagementApis {
     // 玺朽
-    @ApiOperation("获取加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
-    @ApiOperation("获取未加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
-    @ApiOperation("成为加入小区")
+    /**
+     * 获取加入小区列表
+     * @param query
+     * @return 获取加入小区列表
+     */
+    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+
+    /**
+     * 获取未加入小区列表
+     * @param query
+     * @return
+     */
+    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+
+    /**
+     * 成为加入小区
+     * @param dto
+     * @return ok
+     */
+
     JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
-    @ApiOperation("退出小区")
+
+    /**
+     * 退出小区
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
-    @ApiOperation("获取小区属性")
-    JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query);
-    @ApiOperation("修改小区属性")
+
+    /**
+     * 获取小区属性
+     * @param query
+     * @return 小区属性
+     */
+    JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query);
+
+    /**
+     * 修改小区属性
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
     //玺朽
 

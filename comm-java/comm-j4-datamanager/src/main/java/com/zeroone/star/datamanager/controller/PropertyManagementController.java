@@ -1,6 +1,5 @@
 package com.zeroone.star.datamanager.controller;
 
-import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
@@ -20,6 +19,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+
 /**
  * @Author: dashuai
  * @Description: 物业公司controller层
@@ -29,32 +29,44 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/datamanager")
 public class PropertyManagementController implements PropertyManagementApis {
     @Override
-    public ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
+    @ApiOperation("获取加入小区列表")
+    @GetMapping("/joinCommunityList/{communityMemberId}")
+    public PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
         return null;
     }
 
     @Override
-    public ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
+    @ApiOperation("获取未加入小区列表")
+    @GetMapping("/noJoinCommunityList/{communityMemberId}")
+    public PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
         return null;
     }
 
     @Override
+    @ApiOperation("成为加入小区")
+    @PutMapping("/becomeJoinCommunity/{communityId}")
     public JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto) {
         return null;
     }
 
     @Override
+    @ApiOperation("退出小区")
+    @PutMapping("/quitJoinCommunity/{communityId}")
     public JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto) {
         return null;
     }
 
     @Override
-    public JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query) {
+    @ApiOperation("获取小区属性")
+    @GetMapping("/getCommunityAttrList/{communityId}")
+    public JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query) {
         return null;
     }
 
     @Override
-    public JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto) {
+    @ApiOperation("修改小区属性")
+    @PutMapping("/updateCommunityAttr")
+    public JsonVO<String> updateCommunityAttr(@RequestBody CommunityAttrDTO dto) {
         return null;
     }
 
