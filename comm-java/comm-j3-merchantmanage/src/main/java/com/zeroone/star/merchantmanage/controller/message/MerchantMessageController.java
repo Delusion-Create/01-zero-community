@@ -16,8 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/merchantmessage")
 @Api(tags = "商户信息管理")
 public class MerchantMessageController implements MerchantMessageApis {
+    /**
+     * 查询商户信息
+     * @param query 查询条件
+     * @return 商户信息列表
+     */
     @Override
-    @ApiOperation("查询商户信息")
+    @ApiOperation("获取商户列表（条件+分页）")
     @GetMapping("/query")
     public JsonVO<PageDTO<MerchantDTO>> queryMerchant(MerchantQuery query) {
         return null;
