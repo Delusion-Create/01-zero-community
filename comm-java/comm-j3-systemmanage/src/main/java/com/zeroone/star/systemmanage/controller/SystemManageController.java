@@ -38,14 +38,14 @@ public class SystemManageController implements SystemManageApis {
 
     @PostMapping("updateSystemInfo")
     @ApiOperation("更新系统配置")
-    public JsonVO<String> updateSystemInfo(SystemInfoDto systemInfoDto){
+    public JsonVO<String> updateSystemInfo(@RequestBody SystemInfoDto systemInfoDto){
         return new JsonVO<String>();
     }
 
 
     @PostMapping("updateRegisterProtocol")
     @ApiOperation("更新注册协议")
-    public JsonVO<String> updateRegisterProtocol(RegisterProtocolDto registerProtocolDto){
+    public JsonVO<String> updateRegisterProtocol(@RequestBody RegisterProtocolDto registerProtocolDto){
         return new JsonVO<String>();
     }
 
