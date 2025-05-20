@@ -8,17 +8,16 @@ import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
 import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
+import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
-import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
+import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @Author: dashuai
@@ -59,22 +58,31 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    public JsonVO<CompanyListVO> getCompanyList(Map<String, Object> condition) {
+    @ApiOperation(value = "条件查询物业公司")
+    @GetMapping(value = "queryCompany")
+    public JsonVO<String> queryCompany(CompanyQuery query) {
         return null;
     }
 
     @Override
-    public JsonVO<PageDTO<CompanyDTO>> getPageCompanyList(Map<String, Object> condition) {
+    @ApiOperation(value = "分页查询物业公司")
+    @GetMapping(value = "queryPageCompany")
+    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query) {
         return null;
     }
 
     @Override
-    public JsonVO<CompanyListVO> saveCompany(CompanyDTO dto) {
+    @ApiOperation(value = "添加物业公司")
+    @PostMapping(value = "addCompany")
+    public JsonVO<String> addCompany(@RequestBody CompanyDTO dto) {
         return null;
     }
 
     @Override
-    public JsonVO<CompanyListVO> updateCompany(CompanyDTO dto) {
+    @ApiOperation(value = "修改物业公司")
+    @PutMapping(value = "modifyCompany")
+    public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
         return null;
     }
+
 }
