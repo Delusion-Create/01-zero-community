@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _GETREPAIRSETTINGDTO_H_
 #define _GETREPAIRSETTINGDTO_H_
 
@@ -6,38 +6,41 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
- * ¶¨ÒåÒ»¸ö»ñÈ¡±¨ĞŞÉèÖÃÀàĞÍÁĞ±íµÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªè·å–æŠ¥ä¿®è®¾ç½®ç±»å‹åˆ—è¡¨çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class GetRepairSettingDTO : public oatpp::DTO
 {
 	DTO_INIT(GetRepairSettingDTO, DTO);
-	// ÀàĞÍÃû³Æ
+	// ç±»å‹åç§°
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.get.retypename"));
-	// ÅÉµ¥·½Ê½ 100 ÇÀµ¥ 200 Ö¸ÅÉ 300 ÂÖÑµ
+	// æ´¾å•æ–¹å¼ 100 æŠ¢å• 200 æŒ‡æ´¾ 300 è½®è®­
 	API_DTO_FIELD_DEFAULT(String, repair_way, ZH_WORDS_GETTER("repairsetting.get.rway"));
-	// ±¨ĞŞÀàĞÍÉèÖÃ£¨Ìí¼Ó£©
+	// æŠ¥ä¿®ç±»å‹è®¾ç½®ï¼ˆæ·»åŠ ï¼‰
 	API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.get.retypesetting"));
-	// ÇøÓò£¨Ğ¡Çø·ÖÆ¬ID£©£¨ĞèÍâÁª£©
+	// åŒºåŸŸï¼ˆå°åŒºåˆ†ç‰‡IDï¼‰ï¼ˆéœ€å¤–è”ï¼‰
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.get.cid"));
-
-	// ÊÇ·ñ»Ø·Ã »Ø·Ã±êÊ¶ 001 ¶¼²»»Ø·Ã 002 ÒÑÆÀ¼Û²»»Ø·Ã 003 ¶¼»Ø·Ã
+	// æ˜¯å¦å›è®¿ å›è®¿æ ‡è¯† 001 éƒ½ä¸å›è®¿ 002 å·²è¯„ä»·ä¸å›è®¿ 003 éƒ½å›è®¿
 	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.get.rvisitflag"));
 };
 
+/**
+/* å®šä¹‰ä¸€ä¸ªè·å–è¯¦ç»†æŠ¥ä¿®è®¾ç½®ç±»å‹åˆ—è¡¨çš„æ•°æ®ä¼ è¾“æ¨¡å‹
+*/
 class GetDetailRepairSettingDTO : public GetRepairSettingDTO
 {
 	DTO_INIT(GetDetailRepairSettingDTO, DTO);
-	// ÒµÖ÷¶ËÕ¹Ê¾ Y ÊÇ  N ·ñ
+	// ä¸šä¸»ç«¯å±•ç¤º Y æ˜¯  N å¦
 	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.get.ishow"));
-	// Í¨Öª·½Ê½£¬SMS ¶ÌĞÅ WECHAT Î¢ĞÅ
+	// é€šçŸ¥æ–¹å¼ï¼ŒSMS çŸ­ä¿¡ WECHAT å¾®ä¿¡
 	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.get.nway"));
-}
+};
+
 /**
- * ¶¨ÒåÒ»¸ö»ñÈ¡±¨ĞŞÉèÖÃÀàĞÍÁĞ±í·ÖÒ³´«Êä¶ÔÏó
+ * å®šä¹‰ä¸€ä¸ªè·å–æŠ¥ä¿®è®¾ç½®ç±»å‹åˆ—è¡¨åˆ†é¡µä¼ è¾“å¯¹è±¡
  */
-class GetRepairSettingPage : public PageDTO<GetRepairSetting::Wrapper>
+class GetRepairSettingPageDTO : public PageDTO<GetDetailRepairSettingDTO::Wrapper>
 {
-	DTO_INIT(UserPageDTO, PageDTO<GetRepairSetting::Wrapper>);
+	DTO_INIT(GetRepairSettingPageDTO, PageDTO<GetDetailRepairSettingDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
