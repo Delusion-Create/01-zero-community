@@ -1,7 +1,15 @@
 package com.zeroone.star.publicity.controller;
 
+import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDto;
+import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDto;
+import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDto;
 import com.zeroone.star.project.j5.community.publicity.PublicityUpdateApis;
+import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,5 +23,42 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/community/property")
 @Api(tags = "小区公示-增删改")
+@Validated
 public class PublicityUpdateController implements PublicityUpdateApis {
+
+    /**
+     * @description: 添加公示的数据对象
+     * @title: addPublicity
+     * @param: [dto]
+     */
+    @Override
+    @PostMapping("/add-publicity")
+    @ApiOperation("添加公示的数据对象")
+    public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDto dto) {
+        return JsonVO.success("添加成功");
+    }
+
+    /**
+     * @description: 修改公示的数据对象
+     * @title: updatePublicity
+     * @param: [dto]
+     */
+    @Override
+    @PostMapping("/modify-publicity")
+    @ApiOperation("修改公示的数据对象")
+    public JsonVO<String> updatePublicity(@Validated @RequestBody UpdatePublicityDto dto) {
+        return JsonVO.success("修改成功");
+    }
+
+    /**
+     * @description: 删除公示的数据对象
+     * @title: deletePublicity
+     * @param: [dto]
+     */
+    @Override
+    @PostMapping("/delete-publicity")
+    @ApiOperation("删除公示的数据对象")
+    public JsonVO<String> deletePublicity(@Validated @RequestBody DeletePublicityDto dto) {
+        return JsonVO.success("删除成功");
+    }
 }
