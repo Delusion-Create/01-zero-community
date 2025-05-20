@@ -20,7 +20,7 @@
         ii.item_name AS item_name
         FROM
         inspection_point ip
-        LEFT JOIN   
+        LEFT JOIN
         t_dict td ON ip.point_obj_type = td.status_cd
         AND td.table_name = 'inspection_point'  -- Ensures correct dictionary entry
         AND td.table_columns = 'point_obj_type' -- Ensures correct dictionary entry

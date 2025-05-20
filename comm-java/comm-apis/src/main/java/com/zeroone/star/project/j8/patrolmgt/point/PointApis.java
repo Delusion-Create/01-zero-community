@@ -2,7 +2,9 @@ package com.zeroone.star.project.j8.patrolmgt.point; // 根据你的模块和业
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
@@ -23,9 +25,5 @@ public interface PointApis {
      */
     JsonVO<PageDTO<PointDTO>> queryPointList(PointQuery query);
 
-    // 如果后续还需要添加、修改、删除巡检点的接口，可以在这里继续声明
-    // 例如：
-    // JsonVO<String> addPoint(PointAddDTO addDto);
-    // JsonVO<String> modifyPoint(PointDTO pointDto);
-    // JsonVO<String> removePoint(String pointId);
+    JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query); // 新增接口方法
 }

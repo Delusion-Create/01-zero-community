@@ -4,7 +4,9 @@ import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -47,7 +49,12 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         return JsonVO.success(pageResult);
     }
 
-    // TODO 后续添加、修改、删除等接口方法将在这里实现，并同样实现 PointApis 接口中声明的方法
-    // 例如，如果添加接口的路径也是 /patrolmgt/point，则使用 @PostMapping("/point")
+    @ApiOperation(value = "获取可选巡检点列表（用于选择，分页）")
+    @GetMapping("/select-points") // 定义新的路径
+    @Override
+    public JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(@Validated SelectPointQuery query) {
+        PageDTO<SelectPointDTO> pageResult = patrolPointService.listSelectablePoints(query);
+        return JsonVO.success(pageResult);
+    }
 
 }

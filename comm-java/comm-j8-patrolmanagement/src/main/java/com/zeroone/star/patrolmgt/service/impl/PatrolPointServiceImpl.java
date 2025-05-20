@@ -9,7 +9,9 @@ import com.zeroone.star.patrolmgt.mapper.MsPointMapper;
 import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -85,6 +87,31 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
         // 这里直接调用 PageDTO.create 的单参数版本进行封装
         return PageDTO.create(pageResultWithJoin);
 
+    }
+
+    @Override
+    public PageDTO<SelectPointDTO> listSelectablePoints(SelectPointQuery query) {
+        // 1. 构建分页查询对象
+        Page<InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
+
+        // 2. 构建查询条件
+        QueryWrapper<InspectionPoint> wrapper = new QueryWrapper<>();
+        if (StringUtils.hasText(query.getInspectionName())) {
+            // 直接查询 InspectionPoint 表的 inspection_name 字段
+            wrapper.like("inspection_name", query.getInspectionName());
+        }
+        // 可选：添加默认排序
+        wrapper.orderByAsc("inspection_name"); // 例如按名称升序
+
+        // 3. 查询数据 (直接使用 Mybatis-Plus 的 selectPage)
+        // baseMapper 是 ServiceImpl<M, T> 提供的，可以直接调用 M (InspectionPointMapper) 的方法
+        // selectPage 会查询出 Page<InspectionPoint>
+        Page<InspectionPoint> inspectionPointPageResult = baseMapper.selectPage(page, wrapper);
+
+        // 4. 将 Page<InspectionPoint> 转换为 PageDTO<SelectPointDTO>
+        //    这里使用 PageDTO.create 的一个重载版本，它接受一个转换函数
+        //    你需要确保 MsPointMapper 中有 InspectionPoint -> SelectPointDTO 的转换方法
+        return PageDTO.create(inspectionPointPageResult, src -> msPointMapper.inspectionPointToSelectPointDTO(src));
     }
 
     // TODO 实现 IPatrolPointService 接口中的其他方法

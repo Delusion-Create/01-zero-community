@@ -4,7 +4,9 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.patrolmgt.entity.InspectionPoint;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 
 /**
  * <p>
@@ -25,9 +27,6 @@ public interface IPatrolPointService extends IService<InspectionPoint> { // 继�
      */
     PageDTO<PointDTO> listPatrolPoints(PointQuery query);
 
-    // TODO 后续添加、修改、删除等业务方法将在这里声明
-    // 例如：
-    // boolean addPatrolPoint(PointAddDTO addDto);
-    // boolean modifyPatrolPoint(PointDTO pointDto);
-    // boolean removePatrolPoint(String pointId);
+    PageDTO<SelectPointDTO> listSelectablePoints(SelectPointQuery query);
+
 }
