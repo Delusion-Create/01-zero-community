@@ -13,3 +13,8 @@ StringJsonVO::Wrapper Arrears_RemindersController::execaddReminder(const Arrears
 {
 	return StringJsonVO::Wrapper();
 }
+
+StringJsonVO::Wrapper Arrears_RemindersController::execaddnewReminder(const Arrears_RemindersnewaddDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+	return StringJsonVO::Wrapper();
+}

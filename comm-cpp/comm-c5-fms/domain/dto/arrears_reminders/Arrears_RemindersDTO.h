@@ -34,6 +34,24 @@ class Arrears_RemindersaddDTO : public oatpp::DTO
 	// 催缴说明
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("arrears_reminders.field.remark"));
 };
+/*
+新增催缴
+*/
+class Arrears_RemindersnewaddDTO : public oatpp::DTO
+{
+	DTO_INIT(Arrears_RemindersnewaddDTO, DTO);
+	// 催缴方式
+	API_DTO_FIELD_DEFAULT(String, callable_way, ZH_WORDS_GETTER("arrears_reminders.field.callable_way"));
+	// 费用名称
+	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("arrears_reminders.field.fee_name"));
+	//欠费房屋
+	API_DTO_FIELD_DEFAULT(String, payer_obj_name, ZH_WORDS_GETTER("arrears_reminders.field.payer_obj_name"));
+	//应收时间段
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("arrears_reminders.field.start_time"));
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("arrears_reminders.field.end_time"));
+
+};
+
 class Arrears_RemindersPageDTO : public PageDTO<Arrears_RemindersDTO::Wrapper>
 {
 	DTO_INIT(Arrears_RemindersPageDTO, PageDTO<Arrears_RemindersDTO::Wrapper>);
