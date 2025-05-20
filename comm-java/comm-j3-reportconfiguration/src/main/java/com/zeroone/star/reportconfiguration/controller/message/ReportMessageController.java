@@ -1,6 +1,7 @@
 package com.zeroone.star.reportconfiguration.controller.message;
 
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.j3.reportconfiguration.message.ReportMessageApis;
 import com.zeroone.star.project.query.PageQuery;
@@ -9,6 +10,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.spring.web.json.Json;
 
@@ -42,5 +44,19 @@ public class ReportMessageController implements ReportMessageApis {
     @Override
     public JsonVO<String> deleteComponentRel(@RequestBody ReportComponentRelDTO componentRelDTO) {
         return JsonVO.success("删除成功");
+    }
+
+    @ApiOperation(value = "修改报表信息")
+    @PutMapping("/modify-reportmessage")
+    @Override
+    public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
+        return JsonVO.success("修改报表信息成功");
+    }
+
+    @ApiOperation(value = "删除报表信息")
+    @DeleteMapping("delete-reportmessage")
+    @Override
+    public JsonVO<String> removeReportMessage(String customId) {
+        return JsonVO.success("删除报表信息成功");
     }
 }
