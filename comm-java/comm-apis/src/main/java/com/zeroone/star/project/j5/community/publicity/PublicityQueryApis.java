@@ -21,7 +21,8 @@ public interface PublicityQueryApis {
      * @param query 查询条件
      * @return 房屋产权列表
      */
+    JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto);
     JsonVO<PageDTO<PublicityDTO>> queryPublicityList(PublicityQuery query);
 
-    JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto);
+
 }

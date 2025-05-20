@@ -16,8 +16,6 @@ import lombok.Data;
 @ApiModel("公示列表传输模型")
 @Data
 public class PublicityDTO {
-
     @ApiModelProperty(value="公示标题", example = "财务公开1",required = true)
     private  String title;
-
 }

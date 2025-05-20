@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/property")
+@RequestMapping("/community/publicity")
 @Api(tags = "小区公示-查询")
 public class PublicityQueryController implements PublicityQueryApis {
     @ApiOperation("查询公示列表")
