@@ -12,9 +12,9 @@ public interface InvoiceTitleApis {
     /**
      * 发票抬头删除
      *
-     * @param applyId 申请ID
+     * @param oiId 业主发票ID
      * @return 删除结果
      */
 
-    JsonVO<String> removeInvoice(String applyId);
+    JsonVO<String> removeInvoice(String oiId);
 }

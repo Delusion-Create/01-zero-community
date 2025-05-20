@@ -1,5 +1,6 @@
 package com.zeroone.star.propertymanage.controller;
 
+import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
@@ -21,10 +22,19 @@ import org.springframework.web.bind.annotation.RestController;
 @Api(tags = "发票")
 public class InvoiceController implements InvoiceApis {
 
-    @ApiOperation(value = "查询发票信息")
+    @ApiOperation(value = "查询发票信息列表")
     @GetMapping("/query-invoice")
     @Override
     public JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query) {
          return null;
     }
+
+    @ApiOperation(value = "发票详情")
+    @GetMapping("/query-invoice-detail")
+    @Override
+    public JsonVO<String> queryInvoiceDetail(String applyId) {
+        return null;
+    }
+
+
 }

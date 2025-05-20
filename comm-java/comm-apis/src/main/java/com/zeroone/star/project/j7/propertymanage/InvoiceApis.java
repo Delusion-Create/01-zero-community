@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import springfox.documentation.spring.web.json.Json;
 
 /**
  * @author neko
@@ -20,6 +21,12 @@ public interface InvoiceApis {
      */
     JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query);
 
-
+    /**
+     * 获取发票详细
+     *
+     * @param applyId 申请Id
+     * @return 详细发票信息
+     */
+    JsonVO<String> queryInvoiceDetail(String applyId);
 
 }

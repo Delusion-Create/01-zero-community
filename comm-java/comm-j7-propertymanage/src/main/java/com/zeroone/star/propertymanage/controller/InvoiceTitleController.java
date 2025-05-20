@@ -20,10 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class InvoiceTitleController implements InvoiceTitleApis {
 
     @ApiOperation(value = "删除发票抬头")
-    @ApiImplicitParam(name = "applyId", value = "申请Id", required = true)
+    @ApiImplicitParam(name = "oiId", value = "业主发票Id", required = true)
     @DeleteMapping("/remove-invoicetitle")
     @Override
-    public JsonVO<String> removeInvoice(String applyId) {
+    public JsonVO<String> removeInvoice(String oiId) {
         return null;
     }
 }
