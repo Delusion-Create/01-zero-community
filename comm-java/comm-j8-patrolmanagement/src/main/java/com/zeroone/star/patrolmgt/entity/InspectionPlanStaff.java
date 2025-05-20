@@ -1,5 +1,9 @@
 package com.zeroone.star.patrolmgt.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -12,7 +16,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
 * 
@@ -33,6 +37,7 @@ public class InspectionPlanStaff implements Serializable {
     @Size(max= 30,message="编码长度不能超过30")
     @ApiModelProperty("主键ID")
     @Length(max= 30,message="编码长度不能超过30")
+    @TableId(type= IdType.ASSIGN_ID)
     private String ipStaffId;
     /**
     * 巡检计划ID
@@ -94,7 +99,8 @@ public class InspectionPlanStaff implements Serializable {
     */
     @NotNull(message="[]不能为空")
     @ApiModelProperty("")
-    private Date createTime;
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
     /**
     * 数据状态
     */
@@ -103,146 +109,4 @@ public class InspectionPlanStaff implements Serializable {
     @ApiModelProperty("数据状态")
     @Length(max= 30,message="编码长度不能超过30")
     private String statusCd;
-
-    /**
-    * 主键ID
-    */
-    private void setIpStaffId(String ipStaffId){
-    this.ipStaffId = ipStaffId;
-    }
-
-    /**
-    * 巡检计划ID
-    */
-    private void setInspectionPlanId(String inspectionPlanId){
-    this.inspectionPlanId = inspectionPlanId;
-    }
-
-    /**
-    * 业务ID
-    */
-    private void setBId(String bId){
-    this.bId = bId;
-    }
-
-    /**
-    * 小区ID
-    */
-    private void setCommunityId(String communityId){
-    this.communityId = communityId;
-    }
-
-    /**
-    * 巡检人
-    */
-    private void setStaffId(String staffId){
-    this.staffId = staffId;
-    }
-
-    /**
-    * 巡检人名称
-    */
-    private void setStaffName(String staffName){
-    this.staffName = staffName;
-    }
-
-    /**
-    * 开始时间
-    */
-    private void setStartTime(String startTime){
-    this.startTime = startTime;
-    }
-
-    /**
-    * 结束时间
-    */
-    private void setEndTime(String endTime){
-    this.endTime = endTime;
-    }
-
-    /**
-    * 
-    */
-    private void setCreateTime(Date createTime){
-    this.createTime = createTime;
-    }
-
-    /**
-    * 数据状态
-    */
-    private void setStatusCd(String statusCd){
-    this.statusCd = statusCd;
-    }
-
-
-    /**
-    * 主键ID
-    */
-    private String getIpStaffId(){
-    return this.ipStaffId;
-    }
-
-    /**
-    * 巡检计划ID
-    */
-    private String getInspectionPlanId(){
-    return this.inspectionPlanId;
-    }
-
-    /**
-    * 业务ID
-    */
-    private String getBId(){
-    return this.bId;
-    }
-
-    /**
-    * 小区ID
-    */
-    private String getCommunityId(){
-    return this.communityId;
-    }
-
-    /**
-    * 巡检人
-    */
-    private String getStaffId(){
-    return this.staffId;
-    }
-
-    /**
-    * 巡检人名称
-    */
-    private String getStaffName(){
-    return this.staffName;
-    }
-
-    /**
-    * 开始时间
-    */
-    private String getStartTime(){
-    return this.startTime;
-    }
-
-    /**
-    * 结束时间
-    */
-    private String getEndTime(){
-    return this.endTime;
-    }
-
-    /**
-    * 
-    */
-    private Date getCreateTime(){
-    return this.createTime;
-    }
-
-    /**
-    * 数据状态
-    */
-    private String getStatusCd(){
-    return this.statusCd;
-    }
-
 }

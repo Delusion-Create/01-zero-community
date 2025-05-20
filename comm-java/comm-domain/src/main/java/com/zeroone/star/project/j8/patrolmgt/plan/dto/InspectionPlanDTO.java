@@ -1,13 +1,5 @@
 package com.zeroone.star.project.j8.patrolmgt.plan.dto;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
-import javax.validation.constraints.NotNull;
-
-import java.io.Serializable;
-
-import java.util.Date;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -15,6 +7,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import java.io.Serializable;
+import java.util.Date;
 
 /**
 * @author su
@@ -27,12 +25,22 @@ import org.hibernate.validator.constraints.Length;
 public class InspectionPlanDTO implements Serializable {
 
     /**
+     * 巡检计划ID
+     */
+    @NotBlank(message="[巡检计划ID]不能为空")
+    @Size(max= 30,message="编码长度不能超过30")
+    @ApiModelProperty("巡检计划ID")
+    @Length(max= 30,message="编码长度不能超过30")
+    private String inspectionPlanId;
+
+    /**
     * 业务ID
     */
     @Size(max= 30,message="编码长度不能超过30")
     @ApiModelProperty("业务ID")
     @Length(max= 30,message="编码长度不能超过30")
     private String bId;
+
     /**
     * 巡检计划名称
     */
@@ -41,6 +49,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("巡检计划名称")
     @Length(max= 100,message="编码长度不能超过100")
     private String inspectionPlanName;
+
     /**
     * 巡检路线ID
     */
@@ -49,6 +58,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("巡检路线ID")
     @Length(max= 300,message="编码长度不能超过300")
     private String inspectionRouteId;
+
     /**
     * 小区ID
     */
@@ -57,18 +67,39 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("小区ID")
     @Length(max= 30,message="编码长度不能超过30")
     private String communityId;
+
+    /**
+     * 巡检人
+     */
+    @NotBlank(message="[巡检人]不能为空")
+    @Size(max= 30,message="编码长度不能超过30")
+    @ApiModelProperty("巡检人")
+    @Length(max= 30,message="编码长度不能超过30")
+    private String staffId;
+
+    /**
+     * 巡检人名称
+     */
+    @NotBlank(message="[巡检人名称]不能为空")
+    @Size(max= 200,message="编码长度不能超过200")
+    @ApiModelProperty("巡检人名称")
+    @Length(max= 200,message="编码长度不能超过200")
+    private String staffName;
+
     /**
     * 开始日期
     */
     @NotNull(message="[开始日期]不能为空")
     @ApiModelProperty("开始日期")
     private Date startDate;
+
     /**
     * 结束日期
     */
     @NotNull(message="[结束日期]不能为空")
     @ApiModelProperty("结束日期")
     private Date endDate;
+
     /**
     * 开始时间
     */
@@ -77,6 +108,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("开始时间")
     @Length(max= 12,message="编码长度不能超过12")
     private String startTime;
+
     /**
     * 结束时间
     */
@@ -85,6 +117,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("结束时间")
     @Length(max= 12,message="编码长度不能超过12")
     private String endTime;
+
     /**
     * 任务提前
     */
@@ -93,6 +126,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("任务提前")
     @Length(max= 12,message="编码长度不能超过12")
     private String beforeTime;
+
     /**
     * 执行周期
     */
@@ -101,6 +135,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("执行周期")
     @Length(max= 12,message="编码长度不能超过12")
     private String inspectionPlanPeriod;
+
     /**
     * 月份
     */
@@ -109,6 +144,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("月份")
     @Length(max= 64,message="编码长度不能超过64")
     private String inspectionMonth;
+
     /**
     * 天
     */
@@ -117,6 +153,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("天")
     @Length(max= 128,message="编码长度不能超过128")
     private String inspectionDay;
+
     /**
     * 周
     */
@@ -125,6 +162,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("周")
     @Length(max= 64,message="编码长度不能超过64")
     private String inspectionWorkday;
+
     /**
     * 签到方式
     */
@@ -133,6 +171,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("签到方式")
     @Length(max= 12,message="编码长度不能超过12")
     private String signType;
+
     /**
     * 允许补检  1000不允许  2000允许
     */
@@ -141,6 +180,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("允许补检  1000不允许  2000允许")
     @Length(max= 4,message="编码长度不能超过4")
     private String canReexamine;
+
     /**
     * 当前状态
     */
@@ -148,6 +188,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("当前状态")
     @Length(max= 12,message="编码长度不能超过12")
     private String state;
+
     /**
     * 制定人员ID
     */
@@ -156,6 +197,7 @@ public class InspectionPlanDTO implements Serializable {
     @ApiModelProperty("制定人员ID")
     @Length(max= 30,message="编码长度不能超过30")
     private String createUserId;
+
     /**
     * 制定人员姓名
     */

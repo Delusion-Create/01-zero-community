@@ -28,21 +28,23 @@ public class InspectionPlanController implements InspectionPlanApis {
     @PostMapping("/modify-inspection-plan")
     @Override
     public JsonVO<ResultStatus> modifyInspectionPlan(@RequestBody InspectionPlanDTO inspectionPlanDTO) {
-        inspectionPlanService.addInspectionPlan(inspectionPlanDTO);
+        inspectionPlanService.updateInspectionPlan(inspectionPlanDTO);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
 
     @ApiOperation(value = "删除巡检计划")
-    @DeleteMapping("/remove-inspection-plan")
+    @DeleteMapping("/remove-inspection-plan/{id}")
     @Override
-    public JsonVO<ResultStatus> removeInspectionPlan(String id) {
-        return null;
+    public JsonVO<ResultStatus> removeInspectionPlan(@PathVariable String id) {
+        inspectionPlanService.removeInspectionPlan(id);
+        return JsonVO.success(ResultStatus.SUCCESS);
     }
 
     @ApiOperation(value = "停用巡检计划")
-    @GetMapping("/modify-inspection-plan-state")
+    @GetMapping("/modify-inspection-plan-state/{state}")
     @Override
-    public JsonVO<ResultStatus> modifyInspectionPlanState(String id, String state) {
-        return null;
+    public JsonVO<ResultStatus> modifyInspectionPlanState(String id, @PathVariable String state) {
+        inspectionPlanService.updateInspectionPlanState(id,state);
+        return JsonVO.success(ResultStatus.SUCCESS);
     }
 }

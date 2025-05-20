@@ -1,5 +1,9 @@
 package com.zeroone.star.patrolmgt.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -32,6 +36,7 @@ public class InspectionPlan implements Serializable {
     @Size(max= 30,message="编码长度不能超过30")
     @ApiModelProperty("巡检计划ID")
     @Length(max= 30,message="编码长度不能超过30")
+    @TableId(type=IdType.ASSIGN_ID)
     private String inspectionPlanId;
     /**
     * 业务ID
@@ -183,6 +188,7 @@ public class InspectionPlan implements Serializable {
     */
     @NotNull(message="[创建时间]不能为空")
     @ApiModelProperty("创建时间")
+    @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
     /**
     * 数据状态
