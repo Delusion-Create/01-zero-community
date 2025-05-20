@@ -1,7 +1,5 @@
 package com.zeroone.star.property.service.impl;
 
-import com.zeroone.star.project.j5.dto.property.PropertyDto;
-import com.zeroone.star.property.entity.Property;
 import org.mapstruct.Mapper;
 
 /**
