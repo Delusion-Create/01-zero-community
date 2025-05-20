@@ -54,7 +54,7 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("delete-reportmessage")
+    @DeleteMapping("/delete-reportmessage")
     @Override
     public JsonVO<String> removeReportMessage(String customId) {
         return JsonVO.success("删除报表信息成功");
