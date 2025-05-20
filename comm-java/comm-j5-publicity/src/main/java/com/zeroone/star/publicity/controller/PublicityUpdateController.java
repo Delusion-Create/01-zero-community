@@ -34,7 +34,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/add-publicity")
     @ApiOperation("添加公示的数据对象")
-    public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDTO dto) {
+    public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDTO addPublicityDTO) {
         return JsonVO.success("添加成功");
     }
 
@@ -46,7 +46,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/modify-publicity")
     @ApiOperation("修改公示的数据对象")
-    public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDTO dto) {
+    public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDTO updatePublicityDTO) {
         return JsonVO.success("修改成功");
     }
 
@@ -58,7 +58,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/remove-publicity")
     @ApiOperation("删除公示的数据对象")
-    public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDTO dto) {
+    public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDTO deletePublicityDTO) {
         return JsonVO.success("删除成功");
     }
 }
