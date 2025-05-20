@@ -23,5 +23,11 @@ public interface PropertyQueryApis {
     */
     JsonVO<PageDTO<PropertyDTO>> queryPropertyList(PropertyQuery query);
 
-    JsonVO<String> propertyDetail(PropertyDetailDTO  propertydetaildto);
+    /**
+     * 获取房屋产权详情
+     * @param propertydetaildto 详情数据
+     * @return 房屋产权详情
+     */
+
+    JsonVO<String> queryPropertyDetail(PropertyDetailDTO  propertydetaildto);
 }
