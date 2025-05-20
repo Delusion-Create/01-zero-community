@@ -367,6 +367,18 @@ function getTopMenu(tag = false): menuType {
 	return topMenu;
 }
 
+/**
+ * 404错误报错页面 路由匹配语法
+ * @see https://pure-admin.cn/pages/routerMenu/#禁止修改或删除的路由
+ */
+export const errorRouteGlob = `./modules/**/error.ts`;
+
+/**
+ * 首页 路由匹配语法
+ * @see https://pure-admin.cn/pages/routerMenu/#禁止修改或删除的路由
+ */
+export const homeRouteGlob = `./modules/**/home.ts`;
+
 export {
 	hasAuth,
 	getAuths,
