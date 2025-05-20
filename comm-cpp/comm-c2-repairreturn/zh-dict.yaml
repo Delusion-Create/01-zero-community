@@ -1,0 +1,6 @@
+﻿repairreturn:
+  query-repairreturn-summary: 回访单信息查询
+  setting_id: 工单编码
+  repair_type_name: 报修类型
+  repair_name: 报修人
+  repair_obj_name: 报修位置

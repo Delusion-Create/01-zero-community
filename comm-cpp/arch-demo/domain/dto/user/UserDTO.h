@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 /*
  Copyright Zero One Star. All rights reserved.
 
@@ -24,21 +24,21 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
- * ¶¨ÒåÒ»¸öĞŞ¸ÄÓÃ»§ĞÅÏ¢µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªä¿®æ”¹ç”¨æˆ·ä¿¡æ¯çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class UserDTO : public oatpp::DTO
 {
 	DTO_INIT(UserDTO, DTO);
-	// êÇ³Æ
+	// æ˜µç§°
 	API_DTO_FIELD_DEFAULT(String, nickname, ZH_WORDS_GETTER("user.field.nickname"));
-	// ÄêÁä
+	// å¹´é¾„
 	API_DTO_FIELD_DEFAULT(Int32, age, ZH_WORDS_GETTER("user.field.age"));
-	// Éí·İÖ¤ºÅ
+	// èº«ä»½è¯å·
 	API_DTO_FIELD_DEFAULT(String, idCard, ZH_WORDS_GETTER("user.field.idCard"));
 };
 
 /**
- * ¶¨ÒåÒ»¸öÓÃ»§ĞÅÏ¢·ÖÒ³´«Êä¶ÔÏó
+ * å®šä¹‰ä¸€ä¸ªç”¨æˆ·ä¿¡æ¯åˆ†é¡µä¼ è¾“å¯¹è±¡
  */
 class UserPageDTO : public PageDTO<UserDTO::Wrapper>
 {

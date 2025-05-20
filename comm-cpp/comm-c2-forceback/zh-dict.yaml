@@ -1,0 +1,5 @@
+﻿forceback:
+  query-forceback-summary: 强制回单信息查询
+  repair_type_name: 报修类型
+  repair_name: 报修人
+  repair_obj_name: 报修位置
