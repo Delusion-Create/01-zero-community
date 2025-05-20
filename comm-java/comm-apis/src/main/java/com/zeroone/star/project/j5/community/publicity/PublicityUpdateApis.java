@@ -27,12 +27,12 @@ public interface PublicityUpdateApis {
      * @param dto 修改公示的数据对象
      * @return 操作结果
      */
-    JsonVO<String> updatePublicity(UpdatePublicityDto dto);
+    JsonVO<String> modifyPublicity(UpdatePublicityDto dto);
 
     /**
      * 删除公示信息（逻辑删除）
      * @param dto 删除公示的数据对象
      * @return 操作结果
      */
-    JsonVO<String> deletePublicity(DeletePublicityDto dto);
+    JsonVO<String> removePublicity(DeletePublicityDto dto);
 }
