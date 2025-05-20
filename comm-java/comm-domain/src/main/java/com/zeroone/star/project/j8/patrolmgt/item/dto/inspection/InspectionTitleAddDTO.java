@@ -18,6 +18,7 @@ import java.util.List;
 @ToString
 @Data
 @ApiModel("添加巡检题目")
+@Valid
 public class InspectionTitleAddDTO {
 
     @ApiModelProperty(value = "关联项目ID", required = true, example = "102025051504330004")
@@ -46,7 +47,7 @@ public class InspectionTitleAddDTO {
     @NotBlank(message = "题目类型不能为空1")
     private String titleType;
 
-    @Valid
+
     @ApiModelProperty(value = "选项列表(简答题可为空)")
     private List<InspectionTitleValueDTO> values;
 }

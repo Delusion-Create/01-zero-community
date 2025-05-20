@@ -18,8 +18,4 @@ public class InspectionTitleDTO extends InspectionTitleAddDTO{
     @NotBlank(message = "项目编号不能为空2")
     private String itemId;
 
-    @NotBlank(message = "小区ID不能为空")
-    @ApiModelProperty(value = "小区ID", required = true)
-    private String communityId;
-
 }
