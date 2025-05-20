@@ -16,12 +16,9 @@ import com.zeroone.star.project.vo.JsonVO;
  * @version 1.0.0
  */
 public interface PublicityQueryApis {
-    /**
-     * 获取房屋产权列表
-     * @param query 查询条件
-     * @return 房屋产权列表
-     */
+
     JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto);
+
     JsonVO<PageDTO<PublicityDTO>> queryPublicityList(PublicityQuery query);
 
 

@@ -28,11 +28,11 @@ public class PublicityDetailDTO {
     @ApiModelProperty(value="公示图片地址", example = "https://java110.oss-cn-beijing.aliyuncs.com/hc/img/20230407/cce91692-430f-444c-8e8b-365f231ea090.jpg",required = true)
     private  String headerImg;
 
-    @ApiModelProperty(value="小区id", example = "2023052267100146",required = true)
-    private  String communityId;
-
     @ApiModelProperty(value="公示内容", example = "<p>大刀的</p>",required = true)
     private  String context;
+
+    @ApiModelProperty(value="小区id", example = "2023052267100146",required = true)
+    private  String communityId;
 
 
 }
