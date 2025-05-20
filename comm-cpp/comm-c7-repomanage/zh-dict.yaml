@@ -1,0 +1,6 @@
+repair_report: 
+ classificationtable: 
+  download: 下载
+  public_area: 公共区域
+  repair_type: 维修类型
+  num: 数量
