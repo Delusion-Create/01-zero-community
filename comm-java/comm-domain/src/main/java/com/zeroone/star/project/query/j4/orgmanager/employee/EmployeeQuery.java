@@ -1,16 +1,20 @@
-package com.zeroone.star.project.query.j4.orgmanager;
+package com.zeroone.star.project.query.j4.orgmanager.employee;
 
+import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@ApiModel("员工列表请求类")
+/**
+ * 员工信息查询数据模型
+ */
+@ApiModel("员工信息查询数据模型")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class EmployeeQuery {
+public class EmployeeQuery extends PageQuery {
 
     /**
      * 员工id

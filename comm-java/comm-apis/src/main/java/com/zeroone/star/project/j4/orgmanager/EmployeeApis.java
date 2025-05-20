@@ -2,9 +2,12 @@ package com.zeroone.star.project.j4.orgmanager;
 
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
+import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 
 /**
  * @Author: dashuai
@@ -58,4 +61,17 @@ public interface EmployeeApis {
      */
     JsonVO<String> resetPassword(String userId);
 
+    /**
+     * 获取员工列表
+     * @param employeeQuery  查询信息
+     * @return 员工列表
+     */
+    JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery);
+
+    /**
+     * 获得员工排班信息
+     * @param userId 员工id
+     * @return 员工排班信息
+     */
+    JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId);
 }

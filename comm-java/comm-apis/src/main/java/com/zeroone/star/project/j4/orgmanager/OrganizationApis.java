@@ -1,19 +1,13 @@
 package com.zeroone.star.project.j4.orgmanager;
 
-<<<<<<< HEAD
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
-=======
-
->>>>>>> j4-heavydrink
 import com.zeroone.star.project.dto.j4.orgmanager.ClassOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
-import java.util.List;
-
 import java.util.List;
 
 /**
