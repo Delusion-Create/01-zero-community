@@ -19,7 +19,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-#include "WaterMeterController/WaterMeterController.h"
+#include "meterwater/WaterMeterController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "WaterMeterController.h"
