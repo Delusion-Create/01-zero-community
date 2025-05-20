@@ -56,20 +56,20 @@ public class InspectionItemTitleController implements InspectionTitleApis {
 //        return JsonVO.fail(null);
         // 保存主表
         InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
-        service.save(inspectionItemTitle);
-
-        // 保存选项列表（如果有）
-        if (addDTO.getValues() != null && !addDTO.getValues().isEmpty()) {
-            List<InspectionItemTitleValue> values = addDTO.getValues().stream()
-                    .map(dto -> {
-                        InspectionItemTitleValue value = msInspectionItemTitleValueMapper.addDoTODo(dto);
-                        value.setTitleId(inspectionItemTitle.getTitleId());
-                        return value;
-                    }).collect(Collectors.toList());
-            inspectionItemTitleValueService.saveBatch(values);
+        if (service.save(inspectionItemTitle)){
+            // 保存选项列表（如果有）
+            if (addDTO.getValues() != null && !addDTO.getValues().isEmpty()) {
+                List<InspectionItemTitleValue> values = addDTO.getValues().stream()
+                        .map(dto -> {
+                            InspectionItemTitleValue value = msInspectionItemTitleValueMapper.addDoTODo(dto);
+                            value.setTitleId(inspectionItemTitle.getTitleId());
+                            return value;
+                        }).collect(Collectors.toList());
+                inspectionItemTitleValueService.saveBatch(values);
+            }
+            return JsonVO.success(inspectionItemTitle.getTitleId());
         }
-
-        return JsonVO.success(inspectionItemTitle.getTitleId());
+        return JsonVO.fail(null);
     }
 
     @Override

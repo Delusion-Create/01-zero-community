@@ -39,7 +39,7 @@ public class InspectionTitleAddDTO {
 
 //
     @ApiModelProperty(value = "小区ID", required = true)
-    @NotNull(message = "小区id不能为空")
+    @NotBlank(message = "小区id不能为空")
     private String communityId;
 
     @ApiModelProperty(value = "题目类型",example = "1001")
