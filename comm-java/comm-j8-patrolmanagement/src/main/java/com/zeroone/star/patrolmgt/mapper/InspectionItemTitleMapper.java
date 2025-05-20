@@ -16,5 +16,5 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface InspectionItemTitleMapper extends BaseMapper<InspectionItemTitle> {
 
-    boolean exists(LambdaQueryWrapper<InspectionItemTitle> eq);
+
 }

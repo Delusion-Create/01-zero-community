@@ -13,5 +13,4 @@ import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
  */
 public interface IInspectionItemTitleService extends IService<InspectionItemTitle> {
 
-    boolean existsById(String titleId);
 }

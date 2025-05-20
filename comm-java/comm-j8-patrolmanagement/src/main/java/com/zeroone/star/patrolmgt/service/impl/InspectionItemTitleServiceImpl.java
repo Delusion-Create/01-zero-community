@@ -19,12 +19,5 @@ import org.springframework.stereotype.Service;
 @Service
 public class InspectionItemTitleServiceImpl extends ServiceImpl<InspectionItemTitleMapper, InspectionItemTitle> implements IInspectionItemTitleService {
 
-    @Override
-    public boolean existsById(String titleId) {
-        if (StringUtils.isBlank(titleId)) {
-            return false;
-        }
-        return this.baseMapper.exists(new LambdaQueryWrapper<InspectionItemTitle>()
-                .eq(InspectionItemTitle::getTitleId, titleId));
-    }
+
 }

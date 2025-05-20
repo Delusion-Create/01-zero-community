@@ -31,6 +31,7 @@ public class InspectionTitleValueDTO{
     @NotNull(message = "选项顺序不能为空3")
     private Integer seq;
 
+    @NotBlank(message = "小区id不能为空")
     @ApiModelProperty(value = "小区ID", required = true)
     private String communityId;
 
