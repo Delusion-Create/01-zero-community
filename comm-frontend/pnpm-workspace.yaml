@@ -6,3 +6,5 @@ packages:
   - "apps/*"
   # 用于参考的例子 交给AI阅读并动态拼接
   - "examples/*"
+  # 忽略掉不需要的文件夹
+  - "!.vercel/**"
