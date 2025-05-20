@@ -22,6 +22,7 @@ public class CacheManageController implements CacheManageApis {
      */
     @GetMapping("/queryAllCaches")
     @ApiOperation(value = "获取全部缓存操作列表（条件+分页）")
+    @Override
     public JsonVO<PageDTO<CacheVo>> queryAllCaches(PageQuery pageQuery){
         return null;
     }
@@ -33,12 +34,14 @@ public class CacheManageController implements CacheManageApis {
      */
     @GetMapping("/queryOneCache")
     @ApiOperation(value = "根据ID获取缓存操作列表（条件+分页）")
+    @Override
     public JsonVO<PageDTO<CacheVo>> queryOneCaches(CacheQuery cacheQuery){
         return null;
     }
 
     @PostMapping("/flushCache")
     @ApiOperation(value = "刷新缓存")
+    @Override
     public JsonVO flushCache(@RequestBody CacheDto cacheDto){
         return null;
     }
