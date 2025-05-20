@@ -50,7 +50,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
     /**
      * @author 岚图
-     * @param dto
+     * @param file
      * @return
      */
     @ApiOperation("导入车辆")

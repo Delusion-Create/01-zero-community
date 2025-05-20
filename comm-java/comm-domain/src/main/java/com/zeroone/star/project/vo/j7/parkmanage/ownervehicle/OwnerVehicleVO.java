@@ -13,6 +13,7 @@ import lombok.Data;
 @ApiModel("车辆基础信息")
 @Data
 public class OwnerVehicleVO {
+
     @ApiModelProperty(value = "车牌号", example = "AW2222")
     private String carNumber;
 

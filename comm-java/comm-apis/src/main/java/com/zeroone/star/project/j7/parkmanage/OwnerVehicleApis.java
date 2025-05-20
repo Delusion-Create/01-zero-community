@@ -17,6 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
 public interface OwnerVehicleApis {
 
 
+
+
     /**
      * 获取车辆信息
      * @param query

@@ -13,6 +13,8 @@ import lombok.Data;
 @ApiModel("导入车辆模型")
 @Data
 public class ImportVehicleDTO {
+
+
     @ApiModelProperty(value = "车牌号", example = "AW2222")
     private String carNumber;
 

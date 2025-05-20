@@ -12,6 +12,7 @@ import lombok.Data;
 @ApiModel("车辆信息查询参数")
 @Data
 public class OwnerVehicleQuery {
+
     @ApiModelProperty(value = "车牌号", example = "AW2222")
     private String carNumber;
 } 
