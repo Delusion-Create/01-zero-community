@@ -24,9 +24,9 @@
     
 type:
  get:
-  summary: 分页查询示例数据
+  summary: 获取优惠类型列表
  post:
-  summary: 新增一条示例数据
+  summary: 添加优惠类型
  update:
   summary: 修改优惠类型
  delete:
