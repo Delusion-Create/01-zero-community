@@ -5,6 +5,8 @@ packages:
   # 当前的主项目
   - "apps/*"
   # 用于参考的例子 交给AI阅读并动态拼接
-  - "examples/*"
+  # 放弃将 examples 作为工作区
+  # 避免在云环境安装依赖时 速度过慢
+  - "!examples/*"
   # 忽略掉不需要的文件夹
   - "!.vercel/**"
