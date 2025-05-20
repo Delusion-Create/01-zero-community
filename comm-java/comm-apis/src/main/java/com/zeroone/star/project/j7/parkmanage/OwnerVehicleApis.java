@@ -39,6 +39,8 @@ public interface OwnerVehicleApis {
 
 
 
+
+
     /**
      * 获取车辆信息
      * @param query
