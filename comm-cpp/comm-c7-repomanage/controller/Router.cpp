@@ -20,6 +20,8 @@
 #include "Router.h"
 #include "ApiHelper.h"
 
+
+#include"report_management\inspection_report\InspectionReportController.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
 #include "sample/SampleController.h"
@@ -51,7 +53,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-
+	ROUTER_SIMPLE_BIND(InspectionReportController);
 }
 
 #ifdef HTTP_SERVER_DEMO
