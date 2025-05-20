@@ -26,17 +26,7 @@ class WaterMeterAddDTO : public oatpp::DTO
 	DTO_FIELD_INFO(metertype) {
 		info->description = ZH_WORDS_GETTER("watermeter.metertype");
 	}
-	//楼栋
-	DTO_FIELD(String, buildingid);
-	DTO_FIELD_INFO(buildingid) {
-		info->description = ZH_WORDS_GETTER("watermeter.buildingid");
-	}
-	//单元
-	DTO_FIELD(String, unitid);
-	DTO_FIELD_INFO(unitid) {
-		info->description = ZH_WORDS_GETTER("watermeter.unitid");
-	}
-	//房屋
+	//房屋名称（楼栋-单元-房间号）
 	DTO_FIELD(String, roomid);
 	DTO_FIELD_INFO(roomid) {
 		info->description = ZH_WORDS_GETTER("watermeter.roomid");
