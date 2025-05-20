@@ -16,6 +16,7 @@ import lombok.Data;
 @ApiModel("新增发票领域模型")
 @Data
 public class AddInvoiceDTO {
+    //
     @ApiModelProperty(value = "业主发票id", example = "102023100981180008")
     private String oiId;
     @ApiModelProperty(value = "发票类型", example = "1001")

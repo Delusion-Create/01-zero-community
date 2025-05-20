@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/property-manage/invoice")
 @Api(tags = "发票")
 public class InvoiceController implements InvoiceApis {
-
+    //
     @ApiOperation(value = "申请发票")
     @PutMapping
     @Override

@@ -9,6 +9,7 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:58
  */
 public interface InvoiceApis {
+    //
     /**
      * 添加发票信息
      *
