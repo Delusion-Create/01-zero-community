@@ -1,0 +1,8 @@
+﻿RepairTodo:
+ query:
+  getState: 获取报修状态
+ field:
+  state: 报修状态
+ show:
+  finish: 办结
+  suspend: 暂停
