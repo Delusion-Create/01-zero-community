@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class PointController implements PointApis {
 
     @ApiOperation(value = "巡检点查询")
-    @GetMapping("/point")
+    @GetMapping("/query-point-list")
     @Override
     public JsonVO<PageDTO<PointQuery>> queryPointList(PointQuery query) {
         return null;
