@@ -1,4 +1,27 @@
-﻿arrears_reminders:
+﻿type:
+ get:
+  summary: 分页查询示例数据
+ post:
+  summary: 新增一条示例数据
+ update:
+  summary: 修改优惠类型
+ delete:
+  summary: 删除优惠类型
+ field:
+  type_name: 类型名称
+  type_desc: 类型描述
+  type_id: 类型id
+  type_comm_id: 小区id
+  creat_time: 创建时间
+  status: 数据状态
+
+refund:
+ field:
+  review_state: 审核状态
+  revies_reason: 审核原因
+ post:
+  summary: 审核退费  
+arrears_reminders:
  get:
   summary: 分页查询催缴数据
  post1:

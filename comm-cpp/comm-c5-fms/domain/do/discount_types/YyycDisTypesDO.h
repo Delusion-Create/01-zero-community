@@ -1,0 +1,36 @@
+#pragma once
+#ifndef _YYYCDISTYPESDO_
+#define _YYYCDISTYPESDO_
+#include "../DoInclude.h"
+
+/**
+ * 示例数据库实体类
+ */
+class YyycDisTypesDO
+{
+	// 类型名称
+	CC_SYNTHESIZE(string, name, Name);
+	// 类型描述
+	CC_SYNTHESIZE(string, describe, Describe);
+	// 类型id
+	CC_SYNTHESIZE(string, typeId, TypeId);
+	// 小区id
+	CC_SYNTHESIZE(int, communityId, CommunityId);
+	// 创建时间
+	CC_SYNTHESIZE(string, createTime, CreateTime);
+	// 数据状态
+	CC_SYNTHESIZE(string, status, Status);
+public:
+	YyycDisTypesDO() {
+		name = "";
+		describe = "";
+		typeId = "";
+		//communityId = "";
+		createTime = "";
+		status = "";
+	}
+};
+
+// 给YyycDisTypesDO智能指针设定一个别名方便使用
+typedef std::types_ptr<YyycDisTypesDO> PtrTypesDO;
+#endif 
