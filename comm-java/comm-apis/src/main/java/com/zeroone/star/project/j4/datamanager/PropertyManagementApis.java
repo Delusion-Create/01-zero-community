@@ -12,9 +12,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -65,15 +63,15 @@ public interface PropertyManagementApis {
 
     //叶落孤城
     @ApiOperation("删除物业公司")
-    @GetMapping("/deleteCompany")
+    @DeleteMapping("/deleteCompany")
     JsonVO<CompanyListVO> deleteCompany(@RequestBody AllCompanyDTO dto);
 
     @ApiOperation("限制物业登录")
-    @GetMapping("/limitCompanyLogin")
+    @PutMapping("/limitCompanyLogin")
     JsonVO<CompanyListVO> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
 
     @ApiOperation("重置物业密码")
-    @GetMapping("/resetCompanyPassword")
+    @PutMapping("/resetCompanyPassword")
     JsonVO<CompanyListVO> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
     //叶落孤城
 }

@@ -12,6 +12,8 @@ import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -76,16 +78,19 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
+    @DeleteMapping("/updateCompany")
     public JsonVO<CompanyListVO> deleteCompany(AllCompanyDTO dto) {
         return null;
     }
 
     @Override
+    @PutMapping("/limitCompanyLogin")
     public JsonVO<CompanyListVO> limitCompanyLogin(LimitLoginCompanyDTO dto) {
         return null;
     }
 
     @Override
+    @PutMapping("/resetCompanyPassword")
     public JsonVO<CompanyListVO> resetCompanyPassword(RequstPasswordCompanyDTO dto) {
         return null;
     }
