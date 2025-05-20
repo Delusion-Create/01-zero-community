@@ -61,24 +61,24 @@ const modules: Record<string, any> = import.meta.glob(["./modules/**/*.ts", "!./
  * 导入框架自带的路由
  * 其他的路由均不导入
  */
-// const routerModulesPureAdmin: Record<string, any> = import.meta.glob(
-// 	["./modules/**/error.ts", "./modules/**/home.ts"],
-// 	{
-// 		eager: true,
-// 	},
-// );
+const routerModulesPureAdmin: Record<string, any> = import.meta.glob(
+	["./modules/**/error.ts", "./modules/**/home.ts"],
+	{
+		eager: true,
+	},
+);
 
 /** 原始静态路由（未做任何处理） */
 const routes = [];
 
 // 将框架的路由 导入到需要处理的路由中
-Object.keys(modules).forEach((key) => {
-	routes.push(modules[key].default);
-});
-// 仅导入框架必须的路由
-// Object.keys(routerModulesPureAdmin).forEach((key) => {
-// 	routes.push(routerModulesPureAdmin[key].default);
+// Object.keys(modules).forEach((key) => {
+// 	routes.push(modules[key].default);
 // });
+// 仅导入框架必须的路由
+Object.keys(routerModulesPureAdmin).forEach((key) => {
+	routes.push(routerModulesPureAdmin[key].default);
+});
 
 /** 扁平化的 自动路由 */
 const flattenAutoRoutes = formatFlatteningRoutes(buildHierarchyTree(ascending(autoRoutes.flat(Infinity))));
