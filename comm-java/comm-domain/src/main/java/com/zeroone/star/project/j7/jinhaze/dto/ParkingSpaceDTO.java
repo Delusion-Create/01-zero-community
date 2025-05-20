@@ -1,15 +1,18 @@
 package com.zeroone.star.project.j7.jinhaze.dto;
 
+import com.baomidou.mybatisplus.annotation.TableId;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @ApiModel("车位保存DTO")
 @Data
-public class ParkingSpaceSaveDTO {
+public class ParkingSpaceDTO {
+    @ApiModelProperty(value = "车位ID", example = "PS001", required = true)
+    @TableId
+    private String psId;
 
     @ApiModelProperty(value = "车位编号", example = "001", required = true)
     private String num;
