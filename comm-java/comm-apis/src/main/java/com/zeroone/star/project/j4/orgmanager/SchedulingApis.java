@@ -1,14 +1,12 @@
 package com.zeroone.star.project.j4.orgmanager;
 
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.scheduling.AddScheduleDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
-import com.zeroone.star.project.query.j4.orgmanager.PersonnelScheduleQuery;
-import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
+import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
+import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PaginationResultVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.RequestBody;
 
