@@ -32,7 +32,7 @@ public class PointDTO implements Serializable {
     private String pointType; // 对应 t_dict.name (通过 inspection_point.point_obj_type 关联)
 
     @ApiModelProperty(value = "巡检位置", example = "111")
-    private String pointLocation; // 对应 inspection_point.point_obj_name
+    private String pointObjName; // 对应 inspection_point.point_obj_name
 
     @ApiModelProperty(value = "巡检项目", example = "电饭锅")
     private String itemName; // 对应 inspection_item.item_name (通过 inspection_point.item_id 关联)
