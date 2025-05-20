@@ -1,8 +1,10 @@
 package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.service.MenuCatalogService;
+import com.zeroone.star.project.dto.j1.menumana.menudir.AddMenuCatalogDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
 import j1.menumana.menudir.MenuCatalogApis;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -25,23 +27,23 @@ public class MenuCatalogController implements MenuCatalogApis {
     @GetMapping("query-menucatalogpage")
     @ApiOperation(value = "分页查询菜单目录")
     public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery query) {
-        menuCatalogService.getMenuCatalogPage(query);
+        menuCatalogService.listMenuCatalogPage(query);
         return null;
     }
 
     @Override
     @PostMapping("add-menucatalog")
     @ApiOperation(value = "添加菜单目录")
-    public JsonVO<String> addMenuCatalog(@RequestBody MenuCatalogDTO menuCatalog) {
-        menuCatalogService.saveMenuCatalog(menuCatalog);
+    public JsonVO<String> addMenuCatalog(@RequestBody AddMenuCatalogDTO addMenuCatalogDTO) {
+        menuCatalogService.saveMenuCatalog(addMenuCatalogDTO);
         return null;
     }
 
     @Override
     @PutMapping("modify-menucatalog/{id}")
     @ApiOperation(value = "修改菜单目录")
-    public JsonVO<String> modifyMenuCatalog(@PathVariable String id, @RequestBody MenuCatalogDTO menuCatalogDTO) {
-        menuCatalogService.updateMenuCatalog(id, menuCatalogDTO);
+    public JsonVO<String> modifyMenuCatalog(@RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+        menuCatalogService.updateMenuCatalog(updateMenuCatalogDTO);
         return null;
     }
 

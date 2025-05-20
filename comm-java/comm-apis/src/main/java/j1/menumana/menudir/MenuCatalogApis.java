@@ -1,8 +1,10 @@
 package j1.menumana.menudir;
 
 
+import com.zeroone.star.project.dto.j1.menumana.menudir.AddMenuCatalogDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -19,18 +21,17 @@ public interface MenuCatalogApis {
     
     /**
      * 添加菜单目录
-     * @param menuCatalogDTO 菜单目录数据
+     * @param addMenuCatalogDTO 菜单目录数据
      * @return 操作结果
      */
-    JsonVO<String> addMenuCatalog(MenuCatalogDTO menuCatalogDTO);
+    JsonVO<String> addMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO);
     
     /**
      * 修改菜单目录
-     * @param id 菜单目录ID
-     * @param menuCatalogDTO 菜单目录数据
+     * @param updateMenuCatalogDTO 菜单目录数据
      * @return 操作结果
      */
-    JsonVO<String> modifyMenuCatalog(String id, MenuCatalogDTO menuCatalogDTO);
+    JsonVO<String> modifyMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO);
     
     /**
      * 删除菜单目录
