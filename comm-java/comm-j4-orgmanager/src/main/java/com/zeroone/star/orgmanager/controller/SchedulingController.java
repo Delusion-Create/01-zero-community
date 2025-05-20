@@ -86,13 +86,18 @@ public class SchedulingController implements SchedulingApis {
         return null;
     }
 
+    @ApiOperation("添加关联人员")
+    @GetMapping("/addAssociatedPersonnel")
     @Override
     public JsonVO<PersonVO> addAssociatedPersonnel(AssociatedPersonnelDTO dto) {
         return null;
     }
 
+    @ApiOperation("删除关联人员")
+    @GetMapping("/deleteAssociatedPersonnel")
     @Override
-    public JsonVO<PersonVO> deleteAssociatedPersonnel(AssociatedPersonnelDTO dto) {
+    public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
         return null;
     }
+
 }

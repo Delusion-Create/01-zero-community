@@ -131,11 +131,15 @@ public interface SchedulingApis {
      */
     JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
 
-    // 1.添加关联人员
-    @ApiOperation("添加关联人员")
+    /* 1. 添加关联人员
+    @param dto
+    *@return ture or false
+     */
     JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
 
-    // 2. 删除关联人员
-    @ApiOperation("删除关联人员")
-    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
+    /*2. 删除关联人员
+    *@param 工作人员id
+    *@return ture or false
+     */
+    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody String userID);
 }
