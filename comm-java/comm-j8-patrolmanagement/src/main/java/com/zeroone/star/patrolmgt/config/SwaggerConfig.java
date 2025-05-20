@@ -10,7 +10,9 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
 @EnableSwagger2WebMvc
 public class SwaggerConfig {
     @Bean
+    // 定义一个名为sampleApi的Bean
     Docket sampleApi(){
-        return SwaggerCore.defaultDocketBuilder("巡检管理业务模块", "com.zeroone.star.patrol.controller", "patrolmanagement");
+        // 返回一个SwaggerCore.defaultDocketBuilder实例，参数为"巡检管理业务模块"、"com.zeroone.star.patrol.controller"和"patrolmanagement"
+        return SwaggerCore.defaultDocketBuilder("巡检管理业务模块", "com.zeroone.star.patrolmgt.controller", "patrolmanagement");
     }
 }
