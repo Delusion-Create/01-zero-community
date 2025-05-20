@@ -1,7 +1,7 @@
 package com.zeroone.star.project.j5.property;
 
-import com.zeroone.star.project.j5.dto.property.PropertyAddDto;
-import com.zeroone.star.project.j5.dto.property.PropertyDto;
+import com.zeroone.star.project.j5.dto.property.PropertyAddDTO;
+import com.zeroone.star.project.j5.dto.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
@@ -19,7 +19,7 @@ public interface PropertyApis {
      * @param addDto
      * @return
      */
-    JsonVO<String> addProperty(PropertyAddDto addDto);
+    JsonVO<String> addProperty(PropertyAddDTO addDto);
 
     /**
      * 删除房屋产权
@@ -33,7 +33,7 @@ public interface PropertyApis {
      * @param propertyDto
      * @return
      */
-    JsonVO<String> updateProperty(PropertyDto propertyDto);
+    JsonVO<String> modifyProperty(PropertyDTO propertyDto);
 
 
     /**
@@ -41,12 +41,12 @@ public interface PropertyApis {
      * @param propertyDto
      * @return
      */
-    JsonVO<String> updateFileRel(PropertyDto propertyDto);
+    JsonVO<String> modifyFileRel(PropertyDTO propertyDto);
 
     /**
      * 审核房屋产权
      * @param propertyDto
      * @return
      */
-    JsonVO<String> checkProperty(PropertyDto propertyDto);
+    JsonVO<String> checkProperty(PropertyDTO propertyDto);
 }
