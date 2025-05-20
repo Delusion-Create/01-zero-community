@@ -19,6 +19,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "controller/arrears_reminders/Arrears_RemindersController.h"
 #include "controller/refund_reviews/BlueRefundAudit.h"
 #include"./controller/reprint_vouchers/SupRecepitController.h"
 #include "../controller/arrears_information/OweInformation.h"
@@ -56,6 +57,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(Arrears_RemindersController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
 	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
@@ -72,6 +74,8 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
+
+
 	
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
