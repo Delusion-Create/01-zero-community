@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @ApiModel("车位结构图显示对象")
-public class ParkingVo {
+public class ParkingVO {
 
     @ApiModelProperty(value = "停车场编码", example = "1")
     private String areaNum;
