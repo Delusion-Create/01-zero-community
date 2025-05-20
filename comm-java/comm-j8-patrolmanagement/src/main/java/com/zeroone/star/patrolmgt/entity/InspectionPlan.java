@@ -12,6 +12,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -182,7 +183,7 @@ public class InspectionPlan implements Serializable {
     */
     @NotNull(message="[创建时间]不能为空")
     @ApiModelProperty("创建时间")
-    private Date createTime;
+    private LocalDateTime createTime;
     /**
     * 数据状态
     */
