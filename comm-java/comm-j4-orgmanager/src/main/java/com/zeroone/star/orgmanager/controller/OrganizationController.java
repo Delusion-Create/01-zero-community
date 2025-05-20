@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/orgmanager/organization")
 @Api(tags = "组织信息接口")
 public class OrganizationController implements OrganizationApis {
-    @Override
+    /*@Override
     public List<ClassOrganizationDTO> getOrganizationTree() {
         return null;
     }
@@ -36,6 +36,27 @@ public class OrganizationController implements OrganizationApis {
 
     @Override
     public ClassOrganizationVO updateOrganization(int orgId, ClassOrganizationDTO organizationDTO) {
+        return null;
+    }*/
+
+    @GetMapping("/get-tree")
+    @ApiOperation(value = "获取组织名称树")
+    @Override
+    public JsonVO<List<ClassOrganizationDTO>> getOrganizationTree() {
+        return null;
+    }
+
+    @PostMapping("/add")
+    @ApiOperation(value = "添加组织")
+    @Override
+    public JsonVO<ClassOrganizationVO> addOrganization(@RequestBody ClassOrganizationDTO organizationDTO) {
+        return null;
+    }
+
+    @PostMapping("/update")
+    @ApiOperation(value = "修改组织")
+    @Override
+    public JsonVO<ClassOrganizationVO> updateOrganization(int orgId, ClassOrganizationDTO organizationDTO) {
         return null;
     }
 
