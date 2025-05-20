@@ -1,8 +1,8 @@
 package com.zeroone.star.project.j5.community.publicity;
 
-import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDto;
-import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDto;
-import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDto;
+import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
@@ -20,19 +20,19 @@ public interface PublicityUpdateApis {
      * @param dto 添加公示的数据对象
      * @return 操作结果
      */
-    JsonVO<String> addPublicity(AddPublicityDto dto);
+    JsonVO<String> addPublicity(AddPublicityDTO dto);
 
     /**
      * 修改公示信息
      * @param dto 修改公示的数据对象
      * @return 操作结果
      */
-    JsonVO<String> modifyPublicity(UpdatePublicityDto dto);
+    JsonVO<String> modifyPublicity(UpdatePublicityDTO dto);
 
     /**
      * 删除公示信息（逻辑删除）
      * @param dto 删除公示的数据对象
      * @return 操作结果
      */
-    JsonVO<String> removePublicity(DeletePublicityDto dto);
+    JsonVO<String> removePublicity(DeletePublicityDTO dto);
 }

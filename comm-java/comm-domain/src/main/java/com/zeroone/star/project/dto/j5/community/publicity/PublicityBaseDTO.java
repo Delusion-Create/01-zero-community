@@ -14,7 +14,7 @@ import javax.validation.constraints.NotBlank;
 
 @ApiModel(description = "公示基础字段")
 @Data
-public class PublicityBaseDto {
+public class PublicityBaseDTO {
     @NotBlank
     @ApiModelProperty(value = "小区ID", required = true, example = "2023052267100146")
     private String communityId;

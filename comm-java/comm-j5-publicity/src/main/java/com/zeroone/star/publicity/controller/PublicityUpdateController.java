@@ -1,8 +1,8 @@
 package com.zeroone.star.publicity.controller;
 
-import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDto;
-import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDto;
-import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDto;
+import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
 import com.zeroone.star.project.j5.community.publicity.PublicityUpdateApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -34,7 +34,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/add-publicity")
     @ApiOperation("添加公示的数据对象")
-    public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDto dto) {
+    public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDTO dto) {
         return JsonVO.success("添加成功");
     }
 
@@ -46,7 +46,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/modify-publicity")
     @ApiOperation("修改公示的数据对象")
-    public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDto dto) {
+    public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDTO dto) {
         return JsonVO.success("修改成功");
     }
 
@@ -58,7 +58,7 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/remove-publicity")
     @ApiOperation("删除公示的数据对象")
-    public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDto dto) {
+    public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDTO dto) {
         return JsonVO.success("删除成功");
     }
 }
