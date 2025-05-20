@@ -17,21 +17,21 @@ public interface RouteApis {
 
     /**
      * 添加巡检路线
-     * @param addRouteDTO 添加目录数据对象
+     * @param addRouteDTO 添加巡检路线数据对象
      * @return 添加结果
      */
     JsonVO<String> addRoute(AddRouteDTO addRouteDTO);
 
     /**
      * 修改巡检路线
-     * @param routeDTO 修改目录数据对象
+     * @param routeDTO 修改巡检路线数据对象
      * @return 修改结果
      */
     JsonVO<String> modifyRoute(RouteDTO routeDTO);
 
     /**
      * 删除巡检路线
-     * @param inspectionRouteId 目录编号
+     * @param inspectionRouteId 巡检路线编号
      * @return 删除结果
      */
     JsonVO<String> removeRoute(String inspectionRouteId);

@@ -5,6 +5,7 @@ import com.zeroone.star.project.j8.patrolmgt.route.dto.AddRouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,21 +23,22 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "巡检路线")
 public class RouteController implements RouteApis {
     @ApiOperation(value = "添加巡检路线")
-    @PostMapping("/route")
+    @PostMapping("/add-route")
     @Override
     public JsonVO<String> addRoute(AddRouteDTO addRouteDTO) {
         return null;
     }
 
     @ApiOperation(value = "修改巡检路线")
-    @PutMapping("/route")
+    @PutMapping("/modify-route")
     @Override
     public JsonVO<String> modifyRoute(RouteDTO routeDTO) {
         return null;
     }
 
     @ApiOperation(value = "删除巡检路线")
-    @DeleteMapping ("/route")
+    @DeleteMapping ("/remove-route")
+    @ApiImplicitParam(name = "inspectionRouteId", value = "巡检路线id", required = true, dataType = "String")
     @Override
     public JsonVO<String> removeRoute(String inspectionRouteId) {
         return null;
