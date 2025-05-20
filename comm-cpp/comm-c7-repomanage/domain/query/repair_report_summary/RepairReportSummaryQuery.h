@@ -34,20 +34,20 @@ class RepairReportSummaryQuery : public PageQuery
 	// 创建开始时间
 	DTO_FIELD(String, createStartTime);
 	DTO_FIELD_INFO(createStartTime) {
-		info->description = ZH_WORDS_GETTER("");
+		info->description = ZH_WORDS_GETTER("repair.time.create.begin");
 	}
 	// 创建结束时间
-	API_DTO_FIELD_DEFAULT(String, createEndTime, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, createEndTime, ZH_WORDS_GETTER("repair.time.create.end"));
 	//完结开始时间
-	API_DTO_FIELD_DEFAULT(String, finishStartTime, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, finishStartTime, ZH_WORDS_GETTER("repair.time.finish.begin"));
 	//完结结束时间
-	API_DTO_FIELD_DEFAULT(String, finishEndTime, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, finishEndTime, ZH_WORDS_GETTER("repair.time.finish.end"));
 	//选择小区
-	API_DTO_FIELD_DEFAULT(String, communityName, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, communityName, ZH_WORDS_GETTER("repair.select.community"));
 	//选择员工姓名
-	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER("repair.select.staffname"));
 	//选择状态
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repair.select.state"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
