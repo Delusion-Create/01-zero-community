@@ -3,7 +3,6 @@ package com.zeroone.star.reportconfiguration.controller.group;
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportConfigurationDTO;
 import com.zeroone.star.project.j3.reportconfiguration.group.ReportGroupApis;
-import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportConfigurationNameQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportConfigurationQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -27,7 +26,7 @@ public class ReportGroupController implements ReportGroupApis {
     @ApiOperation("报表组名分页查询")
     @GetMapping("query-reportcomponentname")
     @Override
-    public JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfigurationName(ReportConfigurationNameQuery query) {
+    public JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfigurationName() {
         return null;
     }
 }
