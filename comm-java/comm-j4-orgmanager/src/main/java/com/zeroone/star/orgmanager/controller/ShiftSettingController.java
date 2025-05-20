@@ -22,21 +22,21 @@ import java.util.List;
 @RequestMapping("/orgmanager/shiftSetting")
 @Api(tags = "班次设置接口")
 public class ShiftSettingController implements ShiftSettingApis {
-    @ApiOperation(value = "班次名称列表")
+    @ApiOperation(value = "获取班次名称列表")
     @GetMapping("/listShiftSettingName")
     @Override
     public JsonVO<List<ShiftSettingDTO>> listShiftSettingName() {
         return null;
     }
 
-    @ApiOperation(value = "班次列表")
+    @ApiOperation(value = "获取班次列表（条件+分页）")
     @GetMapping("/listShiftSetting")
     @Override
     public JsonVO<PageDTO<ShiftSettingVO>> listShiftSetting(ShiftSettingQuery query) {
         return null;
     }
 
-    @ApiOperation(value = "添加班次")
+    @ApiOperation(value = "添加班次信息")
     @PostMapping("/addShiftSetting")
     @Override
     public JsonVO<String> addShiftSetting(@RequestBody AddShiftSettingDTO addShiftSettingDTO) {
