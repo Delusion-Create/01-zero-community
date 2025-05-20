@@ -18,7 +18,7 @@ public interface ItemTitleApis {
      * @param query 查询数据对象
      * @return      查询结果
      */
-    JsonVO<PageDTO<ItemVO>> listItemTitle(ListItemTitleQuery query);
+    JsonVO<PageDTO<ItemTitleVO>> listItemTitle(ListItemTitleQuery query);
     
     /**
      * 分页查询巡检题目
