@@ -1,0 +1,17 @@
+﻿repair-worker:
+  field:
+    repair_type: 报修类型
+    repair_type_name: 报修类型名称
+    staff_name: 员工名称
+    community_id: 小区分片ID
+    state: 状态 9999 在线 8888 离线 t_dict 表
+    remark: 描述，一般为状态变更描述
+    staff_id: 员工ID
+  queryWorkName:
+    summary: 查询报修师傅名单
+    repair_type_name_sample: 测试打印类型
+    repair_type_name: 报修类型名称
+  put:
+    summary: 变更报修师傅状态
+  delete:
+    summary: 删除维修师傅
