@@ -6,6 +6,7 @@ import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
 import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -15,6 +16,9 @@ import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+
 
 /**
  * @Author: dashuai
@@ -76,5 +80,17 @@ public interface PropertyManagementApis {
     JsonVO<String> modifyCompany(CompanyDTO dto);
     // 慢慢升空
 
+    //叶落孤城
+    @ApiOperation("删除物业公司")
+    @DeleteMapping("/deleteCompany")
+    JsonVO<String> deleteCompany(@RequestBody AllCompanyDTO dto);
 
+    @ApiOperation("限制物业登录")
+    @PutMapping("/limitCompanyLogin")
+    JsonVO<String> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
+
+    @ApiOperation("重置物业密码")
+    @PutMapping("/resetCompanyPassword")
+    JsonVO<String> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
+    //叶落孤城
 }

@@ -2,10 +2,7 @@ package com.zeroone.star.datamanager.controller;
 
 import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
@@ -18,6 +15,10 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * @Author: dashuai
@@ -82,6 +83,24 @@ public class PropertyManagementController implements PropertyManagementApis {
     @ApiOperation(value = "修改物业公司")
     @PutMapping(value = "modifyCompany")
     public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
+        return null;
+    }
+
+    @Override
+    @DeleteMapping("/updateCompany")
+    public JsonVO<String> deleteCompany(AllCompanyDTO dto) {
+        return null;
+    }
+
+    @Override
+    @PutMapping("/limitCompanyLogin")
+    public JsonVO<String> limitCompanyLogin(LimitLoginCompanyDTO dto) {
+        return null;
+    }
+
+    @Override
+    @PutMapping("/resetCompanyPassword")
+    public JsonVO<String> resetCompanyPassword(RequstPasswordCompanyDTO dto) {
         return null;
     }
 
