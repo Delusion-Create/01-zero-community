@@ -5,9 +5,7 @@ import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author neko
@@ -22,7 +20,7 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "申请发票")
     @PutMapping
     @Override
-    public JsonVO<String> addInvoice(AddInvoiceDTO addInvoiceDTO) {
+    public JsonVO<String> addInvoice(@RequestBody AddInvoiceDTO addInvoiceDTO) {
         return null;
     }
 }
