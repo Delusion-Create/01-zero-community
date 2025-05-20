@@ -1,5 +1,5 @@
 server:
-  port: 10002 #${sp.datamanager}
+  port: ${sp.datamanager}
 spring:
   application:
-    name: datamanager #${sn.datamanager}
+    name: ${sn.datamanager}
