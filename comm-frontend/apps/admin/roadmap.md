@@ -24,6 +24,8 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 具体明细见 `use-unplugin-vue-router.prompt.md` 文件。
 
+已完成。
+
 ## view 目录下的特定组件也被认定为自动导入的全局组件
 
 ## 自己封装的组件归属在特定的目录内，避免冲突
