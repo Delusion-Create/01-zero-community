@@ -34,6 +34,8 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 ## 补全 vite 插件
 
+## 补全 element-plus 的全局导入
+
 ## 测试全局 vitest 测试套件
 
 ## 导入封装好的接口请求工具

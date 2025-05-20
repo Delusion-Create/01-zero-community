@@ -318,4 +318,13 @@ router.afterEach(() => {
 	NProgress.done();
 });
 
+/**
+ * This will update routes at runtime without reloading the page
+ * @see https://uvr.esm.is/guide/hmr.html#hot-module-replacement
+ */
+if (import.meta.hot) {
+	console.log(" 热更新 更新路由 ");
+	handleHotUpdate(router);
+}
+
 export default router;
