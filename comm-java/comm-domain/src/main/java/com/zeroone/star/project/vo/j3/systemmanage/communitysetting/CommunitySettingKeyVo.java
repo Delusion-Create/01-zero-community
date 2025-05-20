@@ -15,7 +15,7 @@ import java.io.Serializable;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Api("获取小区配置值")
+@ApiModel("获取小区配置值")
 public class CommunitySettingKeyVo implements Serializable {
 
     private static final long serialVersionUID = 949787676153998300L;

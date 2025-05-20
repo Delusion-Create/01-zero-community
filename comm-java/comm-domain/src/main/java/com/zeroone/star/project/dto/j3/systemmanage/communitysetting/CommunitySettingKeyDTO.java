@@ -1,6 +1,7 @@
 package com.zeroone.star.project.dto.j3.systemmanage.communitysetting;
 
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Api("字典设置数据传输模型")
+@ApiModel("字典设置数据传输模型")
 public class CommunitySettingKeyDTO {
     
     /**
