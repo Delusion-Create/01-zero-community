@@ -25,6 +25,7 @@
 #include "../controller/arrears_information/OweInformation.h"
 #include "../controller/refund_reviews/RefundReview.h"
 #include "payment_reviews/PaymentAuditController.h"
+#include "controller/fee_cancellations/CancellationFeeController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -63,6 +64,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	ROUTER_SIMPLE_BIND(OweInformationController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
+	ROUTER_SIMPLE_BIND(CancellationFeeController);
 }
 
 #ifdef HTTP_SERVER_DEMO
