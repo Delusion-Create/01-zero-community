@@ -51,6 +51,11 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-spring-boot-starter</artifactId>
+            <version>3.0.3</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
@@ -68,9 +73,9 @@
                     <!--  数据库连接信息配置  -->
                     <dbConfig>
                         <!--  数据库主机地址  -->
-                        <host>192.168.66.99</host>
+                        <host>192.168.43.100</host>
                         <!--  数据库端口  -->
-                        <port>3306</port>
+                        <port>3309</port>
                         <!--  数据库名称  -->
                         <dbname>zo_community</dbname>
                         <!--  数据库用户名  -->

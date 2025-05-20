@@ -1,0 +1,19 @@
+package com.zeroone.star.project.query.j2.orgmanager.functionAuth;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@ApiModel("获取菜单名称树对象")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class GetMenuTreeQuery {
+    @ApiModelProperty(value = "商户类型id", example = "111",required = true)
+    private String storeId;
+    @ApiModelProperty(value = "角色种类", example = "User",required = false)
+    private String role_type;
+}
+

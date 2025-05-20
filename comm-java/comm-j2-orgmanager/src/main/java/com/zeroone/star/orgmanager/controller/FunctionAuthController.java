@@ -1,0 +1,36 @@
+package com.zeroone.star.orgmanager.controller;
+
+import com.zeroone.star.project.j2.orgmanager.role_priviledge.function.FunctionAuthApis;
+import com.zeroone.star.project.query.j2.orgmanager.functionAuth.GetMenuTreeQuery;
+import com.zeroone.star.project.query.j2.orgmanager.functionAuth.GetRolePermissionQuery;
+import com.zeroone.star.project.query.j2.orgmanager.functionAuth.UpdateRolePeissionQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j2.orgmanager.functionAuth.GetMenuTreeVO;
+import com.zeroone.star.project.vo.j2.orgmanager.functionAuth.GetRolePermissionVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@Api(tags = "功能授权模块")
+@RestController
+@RequestMapping("/role")
+public class FunctionAuthController implements FunctionAuthApis {
+    @ApiOperation(value = "获取菜单名称树",notes = "根据商户id来查询菜单树")
+    @GetMapping("/tree")
+    public JsonVO<GetMenuTreeVO> getMenuTree(GetMenuTreeQuery getMenuTreeQuery) {
+        return JsonVO.success(null);
+    }
+    @ApiOperation(value = "获取指定角色分配的权限",notes = "根据权限组id来查询指定角色权限状态")
+    @GetMapping("/permissions")
+    public JsonVO<List<GetRolePermissionVO>> getRolePermission(@RequestParam GetRolePermissionQuery getRolePermissionQuery) {
+        return JsonVO.success(null);
+    }
+
+    @ApiOperation(value = "更新角色权限",notes = "根据权限组id来更新指定角色权限状态")
+    @PostMapping("/update-permissions")
+    public JsonVO<String> updateRolePermission(@RequestBody UpdateRolePeissionQuery updateRolePeissionQuery) {
+        return JsonVO.success(null);
+    }
+}
