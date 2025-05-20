@@ -40,15 +40,6 @@ import { createGetRoutes, setupLayouts } from "virtual:meta-layouts";
 
 import { disposalAutoRouter } from "@ruan-cat/utils/unplugin-vue-router";
 
-// 无法实现 需要现有路由对象 才有路由数组
-// const routesMetaLayouts = createGetRoutes();
-
-/**
- * 是否开启自动化路由？
- * FIXME: 开启自动化路由后 导致死循环 不清楚如何配置。
- */
-const isAutoRoutes = false;
-
 /** 自动导入全部静态路由，无需再手动引入！匹配 src/router/modules 目录（任何嵌套级别）中具有 .ts 扩展名的所有文件，除了 remaining.ts 文件
  * 如何匹配所有文件请看：https://github.com/mrmlnc/fast-glob#basic-syntax
  * 如何排除文件请看：https://cn.vitejs.dev/guide/features.html#negative-patterns
@@ -96,19 +87,8 @@ console.warn(" 查看增加数据后的路由 routes = ", routes);
 
 /** 导出处理后的静态路由（三级及以上的路由全部拍成二级） */
 export const constantRoutes: Array<RouteRecordRaw> = formatTwoStageRoutes(
-	// 在没有自动路由前的写法
 	formatFlatteningRoutes(buildHierarchyTree(ascending(routes.flat(Infinity)))),
-	// 增加自动路由后的写法
-	// formatFlatteningRoutes(
-	// 	buildHierarchyTree(
-	// 		ascending(
-	// 			// 根据自动化路由做判断
-	// 			(isAutoRoutes ? autoRoutes : routes).flat(Infinity),
-	// 		),
-	// 	),
-	// ),
 );
-consola.warn(" 修改后的常路由？ constantRoutes = ", constantRoutes);
 
 // 改造前
 // const initConstantRoutes: Array<RouteRecordRaw> = cloneDeep(constantRoutes);
@@ -125,11 +105,7 @@ const initConstantRoutes: Array<RouteRecordRaw> = cloneDeep(setupLayouts(constan
 consola.warn(" 增加布局组件的初始化路由？ initConstantRoutes = ", initConstantRoutes);
 
 /** 用于渲染菜单，保持原始层级 */
-export const constantMenus: Array<RouteComponent> = ascending(
-	routes.flat(Infinity),
-	// 根据自动化路由做判断
-	// (isAutoRoutes ? autoRoutes : routes).flat(Infinity),
-).concat(...remainingRouter);
+export const constantMenus: Array<RouteComponent> = ascending(routes.flat(Infinity)).concat(...remainingRouter);
 
 /** 不参与菜单的路由 */
 export const remainingPaths = Object.keys(remainingRouter).map((v) => {
@@ -167,15 +143,7 @@ export function resetRouter() {
 		router.addRoute(route);
 	}
 	router.options.routes = formatTwoStageRoutes(
-		formatFlatteningRoutes(
-			buildHierarchyTree(
-				ascending(
-					routes.flat(Infinity),
-					// 根据自动化路由做判断
-					// (isAutoRoutes ? autoRoutes : routes).flat(Infinity),
-				),
-			),
-		),
+		formatFlatteningRoutes(buildHierarchyTree(ascending(routes.flat(Infinity)))),
 	);
 	usePermissionStoreHook().clearAllCachePage();
 }
