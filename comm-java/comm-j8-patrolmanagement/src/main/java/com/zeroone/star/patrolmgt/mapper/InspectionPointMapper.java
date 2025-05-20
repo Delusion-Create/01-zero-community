@@ -1,8 +1,13 @@
 package com.zeroone.star.patrolmgt.mapper;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.patrolmgt.entity.InspectionPoint;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
@@ -20,5 +25,12 @@ public interface InspectionPointMapper extends BaseMapper<InspectionPoint> { // 
     // 例如，用于分页查询包含关联表字段的巡检点数据：
     // Page<PointDTO> selectPatrolPointDtoPage(@Param("page") Page<InspectionPoint> page, @Param("ew") QueryWrapper<InspectionPoint> queryWrapper);
     // 或者返回 Map 或自定义 VO 的分页方法，具体取决于你的关联查询结果映射方式
+    /**
+     * 分页查询巡检点列表，包含关联表的名称信息
+     * @param page 分页对象
+     * @param queryWrapper 查询条件包装器
+     * @return 包含 PointDTO 列表的分页结果
+     */
+    Page<PointDTO> selectPatrolPointPageWithJoin(Page<InspectionPoint> page, @Param("ew") QueryWrapper<InspectionPoint> queryWrapper, @Param("query") PointQuery query);
 
 }
