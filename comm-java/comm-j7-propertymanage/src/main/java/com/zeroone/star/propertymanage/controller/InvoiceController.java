@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class InvoiceController implements InvoiceApis {
 
     @ApiOperation(value = "查询发票信息")
-    @GetMapping("/queryinvoice")
+    @GetMapping("/query-invoice")
     @Override
     public JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query) {
          return null;

@@ -11,6 +11,7 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:58
  */
 public interface InvoiceApis {
+
     /**
      * 发票信息查询
      *

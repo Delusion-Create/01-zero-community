@@ -9,7 +9,6 @@ import com.zeroone.star.project.vo.JsonVO;
  */
 public interface InvoiceTitleApis {
 
-
     /**
      * 发票抬头删除
      *
