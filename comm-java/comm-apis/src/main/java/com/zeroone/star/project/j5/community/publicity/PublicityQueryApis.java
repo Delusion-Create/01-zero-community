@@ -18,8 +18,6 @@ import com.zeroone.star.project.vo.JsonVO;
 public interface PublicityQueryApis {
 
     JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto);
-
     JsonVO<PageDTO<PublicityDTO>> queryPublicityList(PublicityQuery query);
-
 
 }
