@@ -12,7 +12,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.ShiftSettingVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 /**
@@ -44,23 +43,31 @@ public class ShiftSettingController implements ShiftSettingApis {
         return null;
     }
 
+    @ApiOperation(value = "班次信息回显")
+    @GetMapping("/{classId}")
     @Override
-    public JsonVO<ClassManagerVO> queryByClassId(String classId) {
+    public JsonVO<ClassManagerVO> queryByClassId(@PathVariable String classId) {
         return null;
     }
 
+    @ApiOperation(value = "修改班次信息")
+    @PutMapping("/class")
     @Override
-    public JsonVO<String> modifyClass(ClassManagerDTO classManagerDTO) {
+    public JsonVO<String> modifyClass(@RequestBody ClassManagerDTO classManagerDTO) {
         return null;
     }
 
+    @ApiOperation(value = "删除班次")
+    @DeleteMapping("/{classId}")
     @Override
-    public JsonVO<String> removeByClassId(String classId) {
+    public JsonVO<String> removeByClassId(@PathVariable String classId) {
         return null;
     }
 
+    @ApiOperation("修改班次状态")
+    @PutMapping("/{classId}")
     @Override
-    public JsonVO<String> modifyClassStatus(String classId) {
+    public JsonVO<String> modifyClassStatus(@PathVariable String classId) {
         return null;
     }
 }

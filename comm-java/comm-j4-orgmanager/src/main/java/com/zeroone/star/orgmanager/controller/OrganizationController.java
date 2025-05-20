@@ -2,6 +2,7 @@ package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
+import java.util.List;
 import com.zeroone.star.project.dto.j4.orgmanager.ClassOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.j4.orgmanager.OrganizationApis;
@@ -13,12 +14,6 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
-
-
-import java.util.List;
-
-import java.util.List;
 
 /**
  * @Author: dashuai
