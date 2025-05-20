@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  */
 @ApiModel("巡检题目视图模型")
 @Data
-public class InspectionItemTitleVO {
+public class ItemTitleVO {
     @ApiModelProperty(value = "巡检题目编号", example = "102025051235020211")
     private String titleId;
     
