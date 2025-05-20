@@ -1,0 +1,37 @@
+﻿repairsettingtype:
+ delete:
+  summary: 删除维修设置类型
+ field:
+  repair_type_name: 维修类型名称
+  repair_way: 维修方式
+  is_shou: 是否展示
+  remark: 备注
+  repair_setting_type: 维修设置类型
+  public_area: 是否是公共区域
+  notify_type: 通知方式
+  return_visit_flag: 是否支持退回来访
+  repair_type: 维修类型
+  setting_id: 工单ID
+  b_id: 业务ID
+  community_id: 小区ID
+  status_cd: 状态编码
+  pay_fee_flag: 是否收费
+  price_scope: 收费范围
+repairworker:
+ query-summary: 维修工人查询
+ queryAll: 查询所有
+ add-summary: 添加维修工人
+ field:
+  name: 姓名
+  age: 年龄
+  tel: 手机号
+  sex: 性别
+  email: 邮箱
+  address: 地址
+  id: id
+  user_id: 用户ID
+  password: 密码
+  location_cd: 用户地区
+  level_cd: 用户级别
+  b_id: 业务ID
+  status_cd: 状态编码
