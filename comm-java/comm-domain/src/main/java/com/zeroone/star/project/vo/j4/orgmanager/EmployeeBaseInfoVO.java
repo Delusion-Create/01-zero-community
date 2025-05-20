@@ -5,6 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * <p>
@@ -48,4 +49,9 @@ public class EmployeeBaseInfoVO {
      */
     @ApiModelProperty(value = "住址", example = "甘南路")
     private String address;
+    /**
+     * 头像
+     */
+    @ApiModelProperty(value = "头像", example = "")
+    private MultipartFile picture;
 }
