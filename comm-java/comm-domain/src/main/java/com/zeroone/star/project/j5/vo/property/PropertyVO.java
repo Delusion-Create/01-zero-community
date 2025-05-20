@@ -1,6 +1,10 @@
 package com.zeroone.star.project.j5.vo.property;
 
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotBlank;
 
@@ -12,16 +16,18 @@ import javax.validation.constraints.NotBlank;
  * @author Jungle
  * @version 1.0.0
  */
+@ApiModel("房屋产权显示对象")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class PropertyVO {
-    @ApiModelProperty(value = "产权登记Id",example = "12323")
+    @ApiModelProperty(value = "房屋产权Id",example = "12323")
     @NotBlank(message = "不能为空")
     private String prr_id;
 
     @ApiModelProperty(value = "姓名",example = "Jungle")
     private String name;
 
-    @ApiModelProperty(value = "业务Id",example = "232")
-    private String bId;
 
     @ApiModelProperty(value = "房屋Id",example = "505")
     private String roomId;
@@ -35,19 +41,17 @@ public class PropertyVO {
     @ApiModelProperty(value = "地址",example = "北京中路999号")
     private String address;
 
-    @ApiModelProperty(value = "小区Id",example = "23422")
-    private String communityId;
 
-    @ApiModelProperty(value = "小区楼号",example = "12312")
+    @ApiModelProperty(value = "楼栋编号",example = "4号楼")
     private String floorNum;
 
     @ApiModelProperty(value = "楼号Id",example = "1311")
     private String floorId;
 
-    @ApiModelProperty(value = "单元编号",example = "13232")
+    @ApiModelProperty(value = "单元编号",example = "一单元")
     private String unitNum;
 
-    @ApiModelProperty(value = "房屋编号",example = "13131")
+    @ApiModelProperty(value = "房屋编号",example = "N好放")
     private String roomNum;
 
     @ApiModelProperty(value = "材料类型",example = "身份证")
