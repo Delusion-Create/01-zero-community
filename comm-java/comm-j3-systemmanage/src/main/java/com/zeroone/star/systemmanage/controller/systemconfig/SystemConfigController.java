@@ -1,6 +1,20 @@
 package com.zeroone.star.systemmanage.controller.systemconfig;
 
+import com.zeroone.star.project.dto.j3.systemmanage.systemconfig.SystemInfoDto;
 import com.zeroone.star.project.j3.systemmanage.systemconfig.SystemConfigApis;
+import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
+@RestController
+@RequestMapping("/systemconfig")
+@ApiOperation("系统配置")
 public class SystemConfigController implements SystemConfigApis {
+
+    @Override
+    @PutMapping("/updateSystemInfo")
+    @ApiOperation("修改系统配置")
+    public JsonVO<String> updateSystemInfo(@RequestBody SystemInfoDto systemInfoDto){
+        return new JsonVO<String>();
+    }
 }
