@@ -31,7 +31,7 @@ public class ReportMessageController implements ReportMessageApis {
 
 
     @GetMapping("/query-all")
-    @ApiOperation(value = "分页查询报表信息")
+    @ApiOperation(value = "获取报表信息列表")
     @Override
     public JsonVO<PageDTO<MessageDTO>> listReportMessage(@Validated MessageQuery query) {
         PageDTO<MessageDTO> objectPageDTO = new PageDTO<MessageDTO>();
