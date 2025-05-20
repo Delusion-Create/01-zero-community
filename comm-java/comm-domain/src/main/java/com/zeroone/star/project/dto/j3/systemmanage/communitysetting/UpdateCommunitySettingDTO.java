@@ -1,6 +1,6 @@
 package com.zeroone.star.project.dto.j3.systemmanage.communitysetting;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("更新小区配置值")
+@Api("提交配置项修改值模型")
 public class UpdateCommunitySettingDTO {
     @ApiModelProperty(value = "小区编号",  example = "2023052267100146")
     private String communityId;

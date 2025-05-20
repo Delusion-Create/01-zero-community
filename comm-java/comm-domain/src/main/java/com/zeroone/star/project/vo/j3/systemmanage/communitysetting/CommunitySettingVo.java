@@ -1,6 +1,6 @@
 package com.zeroone.star.project.vo.j3.systemmanage.communitysetting;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("修改小区相关设置")
+@Api("修改小区相关设置")
 public class CommunitySettingVo {
 
     @ApiModelProperty(value = "名称",  example = "收据开始编号")

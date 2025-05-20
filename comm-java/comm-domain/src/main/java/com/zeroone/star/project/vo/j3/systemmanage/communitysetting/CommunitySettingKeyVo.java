@@ -1,5 +1,6 @@
 package com.zeroone.star.project.vo.j3.systemmanage.communitysetting;
 
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -14,7 +15,7 @@ import java.io.Serializable;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("获取小区配置值")
+@Api("获取小区配置值")
 public class CommunitySettingKeyVo implements Serializable {
 
     private static final long serialVersionUID = 949787676153998300L;
