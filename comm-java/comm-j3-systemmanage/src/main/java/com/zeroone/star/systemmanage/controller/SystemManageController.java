@@ -1,6 +1,5 @@
 package com.zeroone.star.systemmanage.controller;
 
-import com.zeroone.star.project.j3.cachemanage.CacheManageApis;
 import com.zeroone.star.project.j3.systemmanage.SystemManageApis;
 import io.swagger.annotations.Api;
 import org.springframework.web.bind.annotation.RequestMapping;
