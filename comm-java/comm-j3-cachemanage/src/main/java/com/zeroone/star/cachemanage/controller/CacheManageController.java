@@ -21,7 +21,7 @@ public class CacheManageController implements CacheManageApis {
      * @return 查询后的信息
      */
     @GetMapping("/queryAllCaches")
-    @ApiOperation(value = "获取所有的缓存功能")
+    @ApiOperation(value = "获取全部缓存操作列表（条件+分页）")
     public JsonVO<PageDTO<CacheVo>> queryAllCaches(PageQuery pageQuery){
         return null;
     }
@@ -32,8 +32,8 @@ public class CacheManageController implements CacheManageApis {
      * @return 根据ID查询的信息
      */
     @GetMapping("/queryOneCache")
-    @ApiOperation(value = "根据id获取缓存")
-    public JsonVO<CacheVo> queryOneCaches(CacheQuery cacheQuery){
+    @ApiOperation(value = "根据ID获取缓存操作列表（条件+分页）")
+    public JsonVO<PageDTO<CacheVo>> queryOneCaches(CacheQuery cacheQuery){
         return null;
     }
 

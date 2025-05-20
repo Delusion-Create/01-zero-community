@@ -16,14 +16,15 @@ import java.io.Serializable;
 @Data
 @ApiModel("缓存")
 public class CacheQuery extends PageQuery  implements Serializable {
-    @ApiModelProperty(value="缓存ID",example = "1")
+    @ApiModelProperty(value="缓存ID",example = "1",required = true)
     @NotBlank(message = "ID不为空")
     private int id;
-    @ApiModelProperty(value="缓存编码",example="1001")
+    @ApiModelProperty(value="缓存编码",example="1001",required = true)
     @NotBlank(message = "缓存编码不为空")
     @Min(1001)
     private String cacheCode;
-    @ApiModelProperty(value="前台显示名称",example = "映射缓存（c_mapping表）")
+    @ApiModelProperty(value="前台显示名称",example = "映射缓存（c_mapping表）",required = true)
     @NotBlank(message = "前台显示名称不为空")
     private String name;
+
 }
