@@ -24,14 +24,14 @@
 		"clear:cache": "rimraf -g '**/{dist,.turbo,.vercel,.cache,.temp}'",
 		"changeset:add": "changeset add",
 		"changeset:version": "changeset version && changeset tag",
-		"up-ruan-cat": "pnpm update '@ruan-cat/*' --latest",
 		"lint": "eslint --fix .",
 		"corepack:pnpm": "corepack enable && corepack prepare pnpm@9.5.0 --activate",
 		"notuse-preinstall": "npx only-allow pnpm && npm run corepack:pnpm",
 		"rm:types": "node --import=tsx ./scripts/del-types.ts",
 		"typedoc": "typedoc --options typedoc.config.mjs --tsconfig tsconfig.typedoc.json",
 		"do-docs-dev": "vitepress dev src --port 8080",
-		"do-docs-build": "vitepress build src"
+		"do-docs-build": "vitepress build src",
+		"up-ruan-cat": "pnpm update '@ruan-cat/*' --latest"
 	},
 	"dependencies": {
 		"@antfu/utils": "^9.2.0",
@@ -62,11 +62,11 @@
 	"devDependencies": {
 		"@antfu/eslint-config": "^4.11.0",
 		"@changesets/cli": "^2.28.1",
-		"@ruan-cat/commitlint-config": "^1.0.7",
+		"@ruan-cat/commitlint-config": "^1.0.8",
 		"@ruan-cat/domains": "^0.4.1",
-		"@ruan-cat/utils": "^4.3.1",
-		"@ruan-cat/vercel-deploy-tool": "^0.8.14",
-		"@ruan-cat/vitepress-preset-config": "^0.11.1",
+		"@ruan-cat/utils": "^4.3.2",
+		"@ruan-cat/vercel-deploy-tool": "^0.8.15",
+		"@ruan-cat/vitepress-preset-config": "^0.11.2",
 		"@types/eslint-config-prettier": "^6.11.3",
 		"@types/lodash-es": "^4.17.12",
 		"@types/qs": "^6.9.18",
