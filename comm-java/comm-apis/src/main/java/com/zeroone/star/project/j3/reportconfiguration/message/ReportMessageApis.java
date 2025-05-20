@@ -8,20 +8,22 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
 
+import java.util.List;
+
 public interface ReportMessageApis {
     /**
      * 分页查询报表对应组件信息
      * @param query 查询条件
      * @return
      */
-    public JsonVO<ReportComponentRelVo> ComponentRelPageList(ReportComponentRelQuery query);
+    public JsonVO<List<ReportComponentRelVo>> ComponentRelPageList(ReportComponentRelQuery query);
 
     /**
      * 查询所有组件
      * @param pageQuery 分页查询
      * @return
      */
-    public JsonVO<ReportComponentVo> ComponentPageList(PageQuery pageQuery);
+    public JsonVO<List<ReportComponentVo>> ComponentPageList(PageQuery pageQuery);
 
     /**
      * 对报表添加组件关系
