@@ -1,0 +1,30 @@
+ repairtodo_user:
+   field:
+   repair_id: 必填，请填写工单编号
+   repair_name: 必填，请输入报修人姓名
+   tel: 必填，请输入报修人电话
+   repair_type: 必填，请输入报修类型
+   state: 必填，请选择报修状态
+   create_time: 选填，请填写提交时间
+   start_time: 选填，请填写开始时间
+   end_time: 选填，请填写结束时间
+   context: 选填，请填写具体操作
+
+
+
+   user:
+   query-all:
+   summary: 分页查询
+
+
+   user_r:   
+   fieldd:
+   require: 获取工单编号 
+
+   repairtodo:
+   put:
+   summaryy: 进行改单处理
+   
+   repair:
+   delete:
+   suummary: 删单处理 
