@@ -2,6 +2,7 @@ package com.zeroone.star.project.dto.j7.propertymanage.invoice;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import io.swagger.annotations.ApiOperation;
 import lombok.Data;
 
 /**
@@ -15,7 +16,8 @@ import lombok.Data;
 @ApiModel("新增发票领域模型")
 @Data
 public class AddInvoiceDTO {
-    //注意还有发票抬头
+    @ApiModelProperty(value = "业主发票id", example = "102023100981180008")
+    private String oiId;
     @ApiModelProperty(value = "发票类型", example = "1001")
     private String invoiceType;
     @ApiModelProperty(value = "业主", example = "qq2")
