@@ -12,7 +12,7 @@ import javax.validation.constraints.NotBlank;
  * @author Jungle
  * @version 1.0.0
  */
-public class PropertyDto {
+public class PropertyDTO {
     @ApiModelProperty(value = "产权登记Id",example = "12323")
     @NotBlank(message = "不能为空")
     private String prr_id;
