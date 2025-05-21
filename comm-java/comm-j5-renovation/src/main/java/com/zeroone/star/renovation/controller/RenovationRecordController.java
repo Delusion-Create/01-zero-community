@@ -31,19 +31,19 @@ public class RenovationRecordController implements RenovationRecordApis {
     public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecord(RenovationRecordQuery query) {
         return null;
     }
-    @ApiModelProperty(value = "添加跟进记录")
+    @ApiOperation(value = "添加跟进记录")
     @PutMapping("/add")
     @Override
     public JsonVO<String> addRenovationRecord(@RequestBody AddRenovationRecordDTO dto) {
         return null;
     }
-    @ApiModelProperty(value = "删除跟进记录")
+    @ApiOperation(value = "删除跟进记录")
     @DeleteMapping("/delete")
     @Override
     public JsonVO<String> deleteRenovationRecord(String recordId) {
         return null;
     }
-    @ApiModelProperty(value = "查看跟进记录详情")
+    @ApiOperation(value = "查看跟进记录详情")
     @ApiImplicitParam(name = "recordId", value = "跟进记录id", required = true)
     @GetMapping("/query-detail")
     @Override

@@ -18,7 +18,7 @@ import lombok.Data;
 @Data
 public class AddRenovationRecordDTO {
     @ApiModelProperty(value = "装修id",example = "172024021999103211")
-    private String Rid;
+    private String rid;
     @ApiModelProperty(value = "状态",example = "3000")
     private String state;
     @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
