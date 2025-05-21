@@ -5,6 +5,7 @@ import com.zeroone.star.project.query.j5.community.parking.ParkingQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.parking.ParkingVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,7 +26,8 @@ import java.util.List;
 public class ParkingController implements ParkingApis {
 
     @Override
-    @GetMapping("query-parkingvo")
+    @GetMapping("query-parking")
+    @ApiOperation("查询车位结构图")
     public JsonVO<List<ParkingVO>> queryParking(ParkingQuery query) {
         List<ParkingVO> parkingVos = new ArrayList<>();
         return JsonVO.success(parkingVos);
