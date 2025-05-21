@@ -2,7 +2,7 @@ package com.zeroone.star.dashboard.controller;
 
 
 import com.zeroone.star.dashboard.service.RegistrationStatService;
-import com.zeroone.star.project.dto.dashboard.data.RegistrationStatDTO;
+import com.zeroone.star.project.dto.j1.dashboard.data.RegistrationStatDTO;
 import com.zeroone.star.project.vo.RegistrationStatVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

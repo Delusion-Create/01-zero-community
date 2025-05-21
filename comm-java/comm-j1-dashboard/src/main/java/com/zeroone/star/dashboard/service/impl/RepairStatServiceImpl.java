@@ -2,7 +2,7 @@ package com.zeroone.star.dashboard.service.impl;
 
 
 import com.zeroone.star.dashboard.service.RepairStatService;
-import com.zeroone.star.project.dto.dashboard.data.RepairStatDTO;
+import com.zeroone.star.project.dto.j1.dashboard.data.RepairStatDTO;
 import com.zeroone.star.project.vo.RepairStatVO;
 import org.springframework.stereotype.Service;
 

@@ -1,18 +1,22 @@
 package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.service.MenuCatalogService;
-import com.zeroone.star.project.dto.j1.menumana.menudir.AddMenuCatalogDTO;
-import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
-import j1.menumana.menudir.MenuCatalogApis;
+import com.zeroone.star.project.j1.menumana.menudir.MenuCatalogApis;
+import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogGroupQuery;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.menumana.MenuCatalogAddVO;
+import com.zeroone.star.project.vo.menumana.MenuCatalogDelVO;
+import com.zeroone.star.project.vo.menumana.MenuCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("meunmana")
@@ -55,12 +59,11 @@ public class MenuCatalogController implements MenuCatalogApis {
         return null;
     }
 
-
     @Override
     @GetMapping("/query")
     @ApiOperation(value = "条件与分页查询菜单组")
-    public JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogQuery menuCatalogQuery) {
-        menuCatalogService.listMenuCatalog(menuCatalogQuery);
+    public JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogGroupQuery menuCatalogQuery) {
+        menuCatalogService.listMenuCatalogGroup(null);
         return null;
     }
 
@@ -68,7 +71,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @PutMapping("/add")
     @ApiOperation("添加对应菜单组")
     public JsonVO<MenuCatalogAddVO> addMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO) {
-        menuCatalogService.saveMenuCatalog(menuCatalogAddDTO);
+        menuCatalogService.saveMenuCatalogGroup(menuCatalogAddDTO);
         return null;
     }
 
@@ -76,7 +79,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @DeleteMapping("/delete")
     @ApiOperation("删除对应菜单组")
     public JsonVO<MenuCatalogDelVO> removeMenuCatalog(MenuCatalogDelDTO menuCatalogDelDTO) {
-        menuCatalogService.removeMenuCatalog(menuCatalogDelDTO);
+        menuCatalogService.removeMenuCatalogGroup(menuCatalogDelDTO);
         return null;
     }
 }

@@ -1,7 +1,7 @@
 package com.zeroone.star.dashboard.service.impl;
 
 import com.zeroone.star.dashboard.service.RegistrationStatService;
-import com.zeroone.star.project.dto.dashboard.data.RegistrationStatDTO;
+import com.zeroone.star.project.dto.j1.dashboard.data.RegistrationStatDTO;
 import com.zeroone.star.project.vo.RegistrationStatVO;
 import org.springframework.stereotype.Service;
 

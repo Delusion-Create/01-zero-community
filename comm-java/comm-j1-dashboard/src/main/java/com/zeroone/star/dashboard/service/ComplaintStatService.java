@@ -1,6 +1,6 @@
 package com.zeroone.star.dashboard.service;
 
-import com.zeroone.star.project.dto.dashboard.data.ComplaintStatDTO;
+import com.zeroone.star.project.dto.j1.dashboard.data.ComplaintStatDTO;
 import com.zeroone.star.project.vo.ComplaintStatVO;
 
 import java.util.List;

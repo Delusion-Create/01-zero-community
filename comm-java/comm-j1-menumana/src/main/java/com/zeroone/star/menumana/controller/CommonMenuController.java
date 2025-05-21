@@ -1,10 +1,10 @@
 package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j1.menu.commonmenu.AddCommonMenuDTO;
-import com.zeroone.star.project.dto.j1.menu.commonmenu.CommonMenuDTO;
-import com.zeroone.star.project.dto.j1.menu.commonmenu.MixMenuDTO;
-import com.zeroone.star.project.j1.menu.commonmenu.CommonMenuApis;
+import com.zeroone.star.project.dto.j1.menumana.commonmenu.AddCommonMenuDTO;
+import com.zeroone.star.project.dto.j1.menumana.commonmenu.CommonMenuDTO;
+import com.zeroone.star.project.dto.j1.menumana.commonmenu.MixMenuDTO;
+import com.zeroone.star.project.j1.menumana.commonmenu.CommonMenuApis;
 import com.zeroone.star.project.query.j1.menu.commonmenu.CommonMenuQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;

@@ -1,6 +1,6 @@
 package com.zeroone.star.dashboard.service;
 
-import com.zeroone.star.project.dto.dashboard.data.RegistrationStatDTO;
+import com.zeroone.star.project.dto.j1.dashboard.data.RegistrationStatDTO;
 import com.zeroone.star.project.vo.RegistrationStatVO;
 
 import java.util.List;

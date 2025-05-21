@@ -3,8 +3,8 @@ package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menugroup.MenuGroupDTO;
-import com.zeroone.star.project.j1.menumana.MenuGroupApis;
-import com.zeroone.star.project.query.j1.menumana.menumana.MenuGroupQuery;
+import com.zeroone.star.project.j1.menumana.menugroup.MenuGroupApis;
+import com.zeroone.star.project.query.j1.menumana.menugroup.MenuGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupNameVO;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupVO;

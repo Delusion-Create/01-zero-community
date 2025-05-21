@@ -1,8 +1,7 @@
 package com.zeroone.star.dashboard.service;
 
 
-import com.zeroone.star.project.dto.dashboard.data.RepairStatDTO;
-import com.zeroone.star.project.query.RepairStatQuery;
+import com.zeroone.star.project.dto.j1.dashboard.data.RepairStatDTO;
 import com.zeroone.star.project.vo.RepairStatVO;
 
 import java.util.List;
