@@ -3,6 +3,7 @@ package com.zeroone.star.patrolmgt.controller; // 包名保持原样，符合模
 import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
@@ -16,6 +17,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+//
 /**
  * <p>
  * 描述：巡检点控制器
@@ -77,6 +83,18 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
     public JsonVO<String> removePoint(String inspectionId) {
+        return null;
+    }
+
+    /**renyifei
+     * 添加巡检点
+     * @param addPointDTO
+     * @return
+     */
+    @ApiOperation(value="添加巡检点")
+    @PostMapping("/add-point")
+    @Override
+    public JsonVO<String> addPoint(@RequestBody AddPointDTO addPointDTO) {
         return null;
     }
 }

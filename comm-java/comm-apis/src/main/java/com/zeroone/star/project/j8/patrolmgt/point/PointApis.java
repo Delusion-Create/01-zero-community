@@ -1,20 +1,22 @@
 package com.zeroone.star.project.j8.patrolmgt.point; // 根据你的模块和业务功能调整包名，应位于 comm-apis 模块中
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import org.springframework.validation.annotation.Validated;
-
+import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
+import com.zeroone.star.project.vo.JsonVO;
 /**
  * <p>
  * 描述：巡检点接口
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author Susu Niu
+ * @author Susu Niu renyifei
  * @version 1.0.0
  */
 //
@@ -48,4 +50,11 @@ public interface PointApis {
      */
     ////
     JsonVO<String> removePoint(String inspectionId);
+
+    /**renyifei
+     * 添加巡检点
+     * @param addPointDTO
+     * @return
+     */
+    JsonVO<String> addPoint(AddPointDTO addPointDTO);
 }
