@@ -1,9 +1,8 @@
 package com.zeroone.star.patrolmgt.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
-import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
-import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.RoutePointApis;
+import com.zeroone.star.project.j8.patrolmgt.point.query.RoutePointQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -14,12 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/patrol")
 @Api(tags = "巡检点目录")
-public class PointController implements PointApis {
+public class RouteRoutePointController implements RoutePointApis {
 
     @ApiOperation(value = "巡检点查询")
-    @GetMapping("/query-point-list")
+    @GetMapping("/query-route-point-list")
     @Override
-    public JsonVO<PageDTO<PointQuery>> queryPointList(PointQuery query) {
+    public JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query) {
         return null;
     }
 }
