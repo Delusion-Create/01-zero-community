@@ -22,10 +22,4 @@ public class ListItemTitleQuery extends PageQuery {
     
     @ApiModelProperty(value = "巡检项目编号", example = "102025051235020211")
     private String itemId;
-    
-    @ApiModelProperty(value = "题目顺序", example = "1")
-    private String seq;
-    
-    @ApiModelProperty(value = "题目创建时间", example = "2025-05-12 09:16:37")
-    private LocalDateTime createTime;
 }
