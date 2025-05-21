@@ -1,0 +1,31 @@
+tell-repair:
+ field:
+  repair_id: 报修ID
+  b_id: 业务ID
+  community_id: 小区ID
+  repair_type: 报修类型
+  repair_name: 报修人姓名
+  tel: 报修人电话
+  context: 报修内容
+  create_time: 创建时间
+  state: 报修状态，请查看state表
+  status_cd: 数据状态
+  repair_obj_type: 报修对象类型,001小区,002楼栋,003单元,004 房屋
+  repair_obj_id: 报修对象ID
+  repair_obj_name: 报修对象名称
+  appointment_time: 预约时间
+  maintenance_type: 维修类型,1001有偿服务,1002无偿服务
+  repair_channel: 报修渠道,D员工代客报修,T电话报修,Z业主自主保修
+  repair_materials: 维修材料
+  repair_fee: 费用明细:单价*数量=总价
+  pay_type: 支付方式1、现金2、微信转账3、微信公众号4支付宝
+  building: 归属楼栋
+  unit: 归属单元
+  house: 归属房屋
+ api:
+  queryAll: 分页查询报修列表
+  queryById: 通过ID查询报修详情
+  add: 新增报修
+  modify: 修改报修
+  remove: 删除报修
+    

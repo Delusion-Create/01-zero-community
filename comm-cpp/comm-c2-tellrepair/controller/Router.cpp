@@ -19,12 +19,10 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "tell-repair/TellRepairController.h"
 
 #ifdef HTTP_SERVER_DEMO
-#include "user/UserController.h"
-#include "sample/SampleController.h"
-#include "file/FileController.h"
-#include "ws/WSController.h"
+#include "tell-repair/TellRepairController.h"
 #endif
 
 // 如果定义了关闭Swagger文档宏
@@ -51,7 +49,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-
+	ROUTER_SIMPLE_BIND(TellRepairController);
 }
 
 #ifdef HTTP_SERVER_DEMO
@@ -66,5 +64,6 @@ void Router::createSampleRouter()
 	
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
+	router->addController(TellRepairController::createShared());
 }
 #endif
