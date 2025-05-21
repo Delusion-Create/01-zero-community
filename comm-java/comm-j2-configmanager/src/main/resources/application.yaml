@@ -2,11 +2,6 @@ server:
   port: ${sp.configmanager}
 spring:
   application:
-<<<<<<< HEAD
     name: ${sn.configmanager}
-=======
-    name: ${sn.configmanager}
-mybatis-plus:
-  configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
->>>>>>> remotes/origin/j2-Orangezz513
+
+

@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j2.sys.dictionary;
+package com.zeroone.star.project.dto.j2.configmanager.sys.dictionary;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
