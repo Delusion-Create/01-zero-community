@@ -1,0 +1,20 @@
+package com.zeroone.star.project.dto.j1.menuitem;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+
+/**
+ * @Description
+ * @Author eu
+ * @Date 2025/5/21
+ */
+@Data
+@ApiModel("删除菜单项数据传输对象")
+public class DeleteMenuItemDTO {
+    @NotBlank(message = "菜单项ID不能为空")
+    @ApiModelProperty(value = "菜单项ID", example = "1",required = true)
+    private String mid;
+}
