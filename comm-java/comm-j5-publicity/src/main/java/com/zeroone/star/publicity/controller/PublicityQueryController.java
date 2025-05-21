@@ -1,7 +1,15 @@
 package com.zeroone.star.publicity.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.PublicityDTO;
+import com.zeroone.star.project.dto.j5.community.publicity.PublicityDetailDTO;
 import com.zeroone.star.project.j5.community.publicity.PublicityQueryApis;
+
+import com.zeroone.star.project.query.j5.community.publicity.PublicityQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,7 +21,19 @@ import org.springframework.web.bind.annotation.RestController;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/property")
+@RequestMapping("/community/publicity")
 @Api(tags = "小区公示-查询")
 public class PublicityQueryController implements PublicityQueryApis {
+    @ApiOperation("查询公示列表")
+    @GetMapping("query-publicity-list")
+    @Override
+    public JsonVO<PageDTO<PublicityDTO>>  queryPublicityList(PublicityQuery query) {
+        return null;
+    }
+    @ApiOperation("查看公示详情")
+    @GetMapping("query-publicity-detail")
+    @Override
+    public JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto) {
+        return null;
+    }
 }
