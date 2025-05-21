@@ -25,6 +25,11 @@ buttons:
   del: Delete
   cancel: Cancel
   save: Save
+  order: Order
+  return: Return
+  binding: Binding
+  revisit: Revisit
+  account: Account
 search:
   pureTotal: Total
   pureHistory: History
