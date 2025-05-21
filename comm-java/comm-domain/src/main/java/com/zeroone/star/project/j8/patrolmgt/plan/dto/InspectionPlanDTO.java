@@ -12,7 +12,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDate;
 
 /**
 * @author su
@@ -91,14 +91,14 @@ public class InspectionPlanDTO implements Serializable {
     */
     @NotNull(message="[开始日期]不能为空")
     @ApiModelProperty("开始日期")
-    private Date startDate;
+    private LocalDate startDate;
 
     /**
     * 结束日期
     */
     @NotNull(message="[结束日期]不能为空")
     @ApiModelProperty("结束日期")
-    private Date endDate;
+    private LocalDate endDate;
 
     /**
     * 开始时间

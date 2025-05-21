@@ -5,12 +5,14 @@ import com.zeroone.star.project.j8.patrolmgt.plan.InspectionPlanApis;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/patrolmgt")
+@Api(tags = "巡检管理")
 public class InspectionPlanController implements InspectionPlanApis {
 
     @Autowired
