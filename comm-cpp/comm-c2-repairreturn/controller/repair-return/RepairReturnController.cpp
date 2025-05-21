@@ -5,3 +5,10 @@ RepairReturnPageJsonVO::Wrapper RepairReturnController::execQueryRepairReturn(co
 {
     return{};
 }
+
+StringJsonVO::Wrapper RepairReturnController::execAddRepairReturnDetail(const RepairReturnAddDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+    return {};
+}
+
+

@@ -3,6 +3,16 @@
 #define _FORCEBACKDTO_H_
 #include "../../GlobalInclude.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
+
+// 添加强制回单结果
+class ForceBackAddDTO : public oatpp::DTO
+{
+	DTO_INIT(ForceBackAddDTO, DTO);
+	//提交时间
+	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("forceback.create_time"));
+	//状态
+	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("forceback.status_cd"));
+};
 /**
  * 定义一个强制回单的数据传输模型
  */
@@ -25,13 +35,8 @@ class ForceBackDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("forceback.create_time"));
 	//状态
 	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("forceback.status_cd"));
-	//备注
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("forceback.remark"));
-	//业务id
-	//API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("forceback.b_id"));
-	//报修类型id
-	//API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.repair_type"));
 };
+
 /**
  * 定义一个强制回单分页传输对象
  */
