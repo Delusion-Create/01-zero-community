@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.j3.reportconfiguration.message.ReportMessageApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
@@ -15,6 +16,8 @@ import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponen
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+<<<<<<<<< Temporary merge branch 1
+=========
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import jdk.nashorn.internal.runtime.arrays.ArrayLikeIterator;
@@ -47,9 +50,10 @@ public class ReportMessageController implements ReportMessageApis {
         return JsonVO.success("新增报表信息成功");
     }
 
-    @PostMapping("/component-rel/pageList")
+    @GetMapping("/component-rel/pageList")
+    @ApiOperation("获取关联组件列表")
     @Override
-    public JsonVO<List<ReportComponentRelVo>> ComponentRelPageList(@RequestBody ReportComponentRelQuery query) {
+    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(@RequestBody ReportComponentRelQuery query) {
         ReportComponentRelVo result = new ReportComponentRelVo();
         result.setComponentId("123456");
         List<ReportComponentRelVo> list = new ArrayList();
@@ -57,22 +61,15 @@ public class ReportMessageController implements ReportMessageApis {
         return JsonVO.success(list);
     }
 
-    @PostMapping("/component/pageList")
-    @Override
-    public JsonVO<List<ReportComponentVo>> ComponentPageList(PageQuery pageQuery) {
-        ReportComponentVo result = new ReportComponentVo();
-        List<ReportComponentVo> list = new ArrayList();
-        list.add(result);
-        return JsonVO.success(list);
-    }
-
     @PutMapping("/save-component-rel")
+    @ApiOperation("关联组件")
     @Override
     public JsonVO<String> saveComponentRel(@RequestBody ComponentRelDTO componentRelDTO) {
         return JsonVO.success("保存成功");
     }
 
     @DeleteMapping("/delete-component-rel")
+    @ApiOperation("删除关联组件")
     @Override
     public JsonVO<String> deleteComponentRel(@RequestBody ReportComponentRelDTO componentRelDTO) {
         return JsonVO.success("删除成功");
