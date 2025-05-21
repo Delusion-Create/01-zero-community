@@ -241,6 +241,29 @@ export function getPluginsList(
 					],
 					type: true,
 				},
+
+				// 全局导入 表单组件
+				{
+					from: "plus-pro-components",
+					imports: [
+						/**
+						 * 搜索栏
+						 * @see https://plus-pro-components.com/components/search.html
+						 */
+						"PlusSearch",
+					],
+				},
+				// 全局导入 表单组件类型
+				{
+					from: "plus-pro-components",
+					imports: [
+						// 表单每一项的表列配置
+						"PlusColumn",
+						// 搜索栏 组件类型
+						"PlusSearchProps",
+					],
+					type: true,
+				},
 			],
 			ignore: ["vue-router", "src/views/**/svg/**"],
 			dirs: [

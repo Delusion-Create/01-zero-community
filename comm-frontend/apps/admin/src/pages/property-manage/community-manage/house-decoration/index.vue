@@ -41,12 +41,14 @@ const tableDataItem: 房屋装修_列表数据 = {
 	备注: "备注",
 };
 
+/** 表格数据 */
 const tableData = ref<房屋装修_列表数据[]>(
 	Array(35)
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
