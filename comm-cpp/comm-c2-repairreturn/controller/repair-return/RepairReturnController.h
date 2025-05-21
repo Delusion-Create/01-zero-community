@@ -32,9 +32,27 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryRepairReturn(query));
 	}
+	
+	// 回访接口描述
+	ENDPOINT_INFO(addRepairReturnDetail) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairreturn.add-repairreturn-detail"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+	}
+	// 定义回访接口处理
+	ENDPOINT(API_M_POST, "/repairreturn-detail-Add", addRepairReturnDetail, BODY_DTO(RepairReturnAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execAddRepairReturnDetail(dto, authObject->getPayload()));
+	}
+	
 private:
 	//  分页查询数据
 	RepairReturnPageJsonVO::Wrapper execQueryRepairReturn(const RepairReturnQuery::Wrapper& query);
+	// 新增回访数据
+	StringJsonVO::Wrapper execAddRepairReturnDetail(const RepairReturnAddDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 #include OATPP_CODEGEN_END(ApiController)
 #endif // !_REPAIRRETURNCONTROLLER_H_

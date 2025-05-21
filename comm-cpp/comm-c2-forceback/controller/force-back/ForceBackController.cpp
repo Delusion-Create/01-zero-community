@@ -6,4 +6,9 @@ ForceBackPageJsonVO::Wrapper ForceBackController::execQueryForceBack(const Force
     return{};
 }
 
+StringJsonVO::Wrapper ForceBackController::execAddForceBackDetail(const ForceBackAddDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+    return{};
+}
+
 

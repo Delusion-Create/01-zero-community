@@ -8,3 +8,6 @@
   return_visit_flag: 回访状态
   timestamp: 预约时间
   remark: 备注
+  add-repairreturn-detail: 添加回访结果
+  visit_type: 满意度
+  context: 回访内容
