@@ -165,7 +165,7 @@ owe:
 
 cancellationfee:
  get:
-  summary: 获取取消费用列表
+  summary: 获取取消费用列表（条件+分页）
  post:
   apply: 申请取消
   audit: 审核取消

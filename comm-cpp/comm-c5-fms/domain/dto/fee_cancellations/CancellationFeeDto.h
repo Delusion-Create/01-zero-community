@@ -44,7 +44,7 @@ class CancellationFeeDTO :public oatpp::DTO
 */
 class CancellationFeePageDTO : public PageDTO<CancellationFeeDTO::Wrapper>
 {
-	DTO_INIT(CancellationFeePageDTO, PageDTO<CancellationFeePageDTO::Wrapper>);
+	DTO_INIT(CancellationFeePageDTO, PageDTO<CancellationFeeDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
