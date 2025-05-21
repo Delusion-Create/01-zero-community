@@ -8,7 +8,7 @@ import java.util.Optional;
 
 
 public class AssociatedPersonnelDTO {
-    //员工编号
+
     @NotNull(message = "员工性别不能为空")
     @ApiModelProperty(value = "性别", required = true, example = "男")
     private String sex;

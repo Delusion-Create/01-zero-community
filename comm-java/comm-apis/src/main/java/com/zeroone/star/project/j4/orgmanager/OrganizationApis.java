@@ -1,7 +1,15 @@
 package com.zeroone.star.project.j4.orgmanager;
 
-import com.sun.tools.javac.util.List;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddOrganizationDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
+import java.util.List;
 import com.zeroone.star.project.dto.j4.orgmanager.ClassOrganizationDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
+import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
+import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
+import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrganizationQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
 
 /**
@@ -14,28 +22,56 @@ import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
  * 负责人：Alisa、Altolia Pandragong
  */
 
-public interface OrganizationApis {
+public interface OrganizationApis<string> {
     /**
-            * 获取组织名称树
-     * 从缓存或数据库中获取组织的树形结构信息
-     * @return 包括组织ID、层级和父组织ID的DTO列表，以 JsonVO 包装
+     * @param query 获取组织的树形结构信息
+     * @return 包括组织ID、层级和父组织ID的DTO列表
      */
-    JsonVO<List<ClassOrganizationDTO>> getOrganizationTree();
+    JsonVO<List<ClassOrganizationVO>> queryRoomStructure(OrganizationQuery query);
+
 
     /**
-            * 添加组织
-     * 将给定的组织DTO信息保存到数据库，并返回保存后的组织VO信息，
-     * @param organizationDTO 包含组织ID、层级和父组织ID等信息的DTO对象
+     * 添加组织
+     * @param addOrganizationDTO  包含组织ID、层级和父组织ID等信息的DTO对象
      * @return 保存后组织的VO对象，包含组织ID、层级和父组织ID
      */
-    JsonVO<ClassOrganizationVO> addOrganization(ClassOrganizationDTO organizationDTO);
+    JsonVO<string> addOrganization(AddOrganizationDTO addOrganizationDTO);
 
     /**
-            * 修改组织
-     * 根据给定的组织ID，更新数据库中对应的组织信息，并返回更新后的组织VO信息
-     * @param orgId 要修改的组织的ID
-     * @param organizationDTO 包含更新后组织信息的DTO对象
-     * @return 更新后组织的VO对象，包含组织ID、层级和父组织ID；如果组织ID不存在则返回null
+     * 修改组织
+     * 根据给定的组织ID，更新数据库中对应的组织信息，并返回更新后的组织信息
+     * @paramorgId 要修改的组织的ID
+     * @return 修改后组织的组织名称，上级组织，描述，如果组织ID不存在则返回null
      */
-    JsonVO<ClassOrganizationVO> updateOrganization(int orgId, ClassOrganizationDTO organizationDTO);
+//    JsonVO<string> modifyOrganization(String orgId);
+
+    //
+    /**
+     * 根据组织id删除组织
+     * @param orgId
+     * @return 返回String “删除成功” "删除失败" 等字段
+     */
+    JsonVO<String> removeOrganization(String orgId);
+
+    /**
+     * 分页查询组织员工信息
+     * @param orgStaffQuery
+     * @return 组织员工列表
+     */
+    JsonVO<PageDTO<OrgStaffDTO>> queryOrgStaff(OrgStaffQuery orgStaffQuery);
+
+    /**
+     * 点击关联员工时，根据组织id获取相应组织下可添加的员工信息
+     * 同时也有通过名称查询，所以这里封装query对象
+     * @param associatedStaffQuery
+     * @return 组织员工列表 字段与上面不同
+     */
+    JsonVO<PageDTO<AssociatedStaffDTO>>  queryAllStaffs(AssociatedStaffQuery associatedStaffQuery);
+
+    /**
+     * 点击关联员工后,选择员工列表
+     * @param   userId
+     * @return
+     */
+    JsonVO<String> addStaffs(List<String> userId);
 }

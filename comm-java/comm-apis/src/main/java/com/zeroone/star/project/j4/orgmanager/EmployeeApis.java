@@ -1,8 +1,13 @@
 package com.zeroone.star.project.j4.orgmanager;
 
-import com.zeroone.star.project.dto.j4.orgmanager.EmpOrgAuthorityDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.EmployeeBaseInfoDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
+import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
+import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 
 /**
  * @Author: dashuai
@@ -19,19 +24,54 @@ public interface EmployeeApis {
      * @param userId 员工的user_id字段
      * @return 执行结果 true or false
      */
-    JsonVO<String> deleteEmployee(int userId);
+    JsonVO<String> deleteEmployee(String userId);
 
     /**
      * 获取员工基础信息
      * @param userId 员工的user_id字段
      * @return 响应基础信息
      */
-    JsonVO<EmployeeBaseInfoDTO> getEmployeeBaseInfo(int userId);
+    JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
 
     /**
      * 获取员工组织权限信息
-     * @param userId
+     * @param userId 员工id
      * @return 员工组织权限信息
      */
-    JsonVO<EmpOrgAuthorityDTO> getEmpOrgAuthority(int userId);
+    JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId);
+
+    /**
+     * 添加员工
+     * @param addEmployeeDTO 添加员工信息
+     * @return 相应数据
+     */
+    JsonVO<String> addEmployee(AddEmployeeDTO addEmployeeDTO);
+
+    /**
+     * 修改员工
+     * @param modifyEmployeeDTO 修改员工信息
+     * @return 响应数据
+     */
+    JsonVO<String> modifyEmployee(ModifyEmployeeDTO modifyEmployeeDTO);
+
+    /**
+     * 重置密码
+     * @param userId 员工id
+     * @return 新密码
+     */
+    JsonVO<String> resetPassword(String userId);
+
+    /**
+     * 获取员工列表
+     * @param employeeQuery  查询信息
+     * @return 员工列表
+     */
+    JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery);
+
+    /**
+     * 获得员工排班信息
+     * @param userId 员工id
+     * @return 员工排班信息
+     */
+    JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId);
 }

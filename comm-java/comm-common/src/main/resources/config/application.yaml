@@ -13,11 +13,11 @@ zo:
         # 管理端客户端名称
         mgr-id: comm-manager
         # 管理端客户端密钥
-        mgr-password: 123456
+        mgr-password: 1234
         # 用户端客户端名称
         user-id: comm-app
         # 用户端客户端密钥
-        user-password: 123456
+        user-password: 1234
 
 spring:
   # 全局jackson配置
@@ -43,3 +43,4 @@ management:
   endpoint:
     health:
       show-details: always
+

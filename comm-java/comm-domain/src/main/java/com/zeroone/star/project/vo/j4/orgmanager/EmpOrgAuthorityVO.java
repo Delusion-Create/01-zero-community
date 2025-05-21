@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j4.orgmanager;
+package com.zeroone.star.project.vo.j4.orgmanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -19,7 +19,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class EmpOrgAuthorityDTO {
+public class EmpOrgAuthorityVO {
     /**
      * 组织
      */
@@ -28,7 +28,7 @@ public class EmpOrgAuthorityDTO {
     /**
      * 岗位
      */
-    @ApiModelProperty(value = "工作", example = "总公司总经理")
+    @ApiModelProperty(value = "岗位", example = "总公司总经理")
     String job;
     /**
      * 关联角色

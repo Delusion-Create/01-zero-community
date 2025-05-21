@@ -15,7 +15,10 @@ import io.swagger.annotations.ApiOperation;
  * 頹
  */
 public interface SchedulingTableApis {
-    // 获取人员排班列表（条件+分页）
+    /*获取人员排班列表（条件+分页）
+     *@param schedule
+     *@return
+     */
     @ApiOperation("分页获取人员排班列表")
     JsonVO<PaginationResultVO<PersonVO>> getpagePersonnelSchedulingList(PersonnelScheduleQuery schedule);
 }
