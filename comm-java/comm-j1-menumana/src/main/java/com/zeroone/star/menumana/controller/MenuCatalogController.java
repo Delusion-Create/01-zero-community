@@ -1,27 +1,60 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.service.IMenuCatalogService;
-import com.zeroone.star.project.dto.menumana.MenuCatalogAddDTO;
-import com.zeroone.star.project.dto.menumana.MenuCatalogDelDTO;
-import com.zeroone.star.project.menumana.MenuCatalogApis;
-import com.zeroone.star.project.query.menumana.MenuCatalogQuery;
+import com.zeroone.star.menumana.service.MenuCatalogService;
+import com.zeroone.star.project.dto.j1.menumana.menudir.AddMenuCatalogDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
+import j1.menumana.menudir.MenuCatalogApis;
+import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogAddVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogDelVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/catalogs")
-@Api(value = "菜单管理-菜单目录")
+@RequestMapping("meunmana")
+@Api(tags = "meunmana")
+@Slf4j
 public class MenuCatalogController implements MenuCatalogApis {
+
     @Autowired
-    IMenuCatalogService menuCatalogService;
+    private MenuCatalogService menuCatalogService;
+
+    @Override
+    @GetMapping("query-menucatalogpage")
+    @ApiOperation(value = "分页查询菜单目录")
+    public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery query) {
+        menuCatalogService.listMenuCatalogPage(query);
+        return null;
+    }
+
+    @Override
+    @PostMapping("add-menucatalog")
+    @ApiOperation(value = "添加菜单目录")
+    public JsonVO<String> addMenuCatalog(@RequestBody AddMenuCatalogDTO addMenuCatalogDTO) {
+        menuCatalogService.saveMenuCatalog(addMenuCatalogDTO);
+        return null;
+    }
+
+    @Override
+    @PutMapping("modify-menucatalog/{id}")
+    @ApiOperation(value = "修改菜单目录")
+    public JsonVO<String> modifyMenuCatalog(@RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+        menuCatalogService.updateMenuCatalog(updateMenuCatalogDTO);
+        return null;
+    }
+
+    @Override
+    @DeleteMapping("remove-menucatalog/{id}")
+    @ApiOperation(value = "删除菜单目录")
+    public JsonVO<String> removeMenuCatalog(@PathVariable String id) {
+        menuCatalogService.removeMenuCatalog(id);
+        return null;
+    }
+
 
     @Override
     @GetMapping("/query")

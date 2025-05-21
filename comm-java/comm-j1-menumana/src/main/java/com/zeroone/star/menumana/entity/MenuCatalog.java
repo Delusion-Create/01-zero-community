@@ -3,10 +3,12 @@ package com.zeroone.star.menumana.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
 import java.time.LocalDateTime;
 
-@ApiModel(value = "菜单目录实体类")
+@ApiModel(value = "菜单目录")
+@Data
 public class MenuCatalog {
     /**
      * 编号
@@ -53,10 +55,10 @@ public class MenuCatalog {
      * 状态
      */
     @ApiModelProperty(value = "状态",example = "0")
-    private Integer status_cd;
+    private Integer statusCd;
     /**
      *权限编号
      */
     @ApiModelProperty(value = "权限编号",example = "502020101335250026")
-    private String priv_id;
+    private String privId;
 }

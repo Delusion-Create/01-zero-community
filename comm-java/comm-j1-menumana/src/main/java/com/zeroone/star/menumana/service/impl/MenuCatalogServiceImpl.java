@@ -1,49 +1,33 @@
 package com.zeroone.star.menumana.service.impl;
 
-import com.zeroone.star.menumana.entity.MenuCatalog;
-import com.zeroone.star.menumana.mapper.IMenuCatalogMapper;
-import com.zeroone.star.menumana.service.IMenuCatalogService;
-import com.zeroone.star.project.dto.menumana.MenuCatalogAddDTO;
-import com.zeroone.star.project.dto.menumana.MenuCatalogDelDTO;
-import com.zeroone.star.project.query.menumana.MenuCatalogQuery;
-import com.zeroone.star.project.vo.menumana.MenuCatalogAddVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogDelVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogQueryVO;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.zeroone.star.menumana.service.MenuCatalogService;
+import com.zeroone.star.project.dto.j1.menumana.menudir.AddMenuCatalogDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
+import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
+import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class MenuCatalogServiceImpl implements IMenuCatalogService {
-    @Autowired
-    IMenuCatalogMapper menuCatalogMapper;
-
+public class MenuCatalogServiceImpl implements MenuCatalogService {
     @Override
-    public List<MenuCatalogQueryVO> listMenuCatalog(MenuCatalogQuery menuCatalogQuery) {
-        List<MenuCatalog> menuCatalogs = menuCatalogMapper.selectByConditions(menuCatalogQuery);
-        /*
-            之后根据数据库中查询的结果
-            封装为List<MenuCatalogQueryVO>对象返回
-         */
+    public List<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) {
         return null;
     }
 
     @Override
-    public MenuCatalogAddVO saveMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO) {
-        Integer affectedRows = menuCatalogMapper.insertMenuCatalog(menuCatalogAddDTO);
-        /*
-            之后封装为MenuCatalogAddVO对象返回
-         */
-        return null;
+    public String saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) {
+        return "";
     }
 
     @Override
-    public MenuCatalogDelVO removeMenuCatalog(MenuCatalogDelDTO menuCatalogDelDTO) {
-        Integer affectedRows = menuCatalogMapper.deleteMenuCatalog(menuCatalogDelDTO);
-        /*
-            之后封装为MenuCatalogDelVO对象返回
-         */
-        return null;
+    public String updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+        return "";
+    }
+
+    @Override
+    public String removeMenuCatalog(String id) {
+        return "";
     }
 }
