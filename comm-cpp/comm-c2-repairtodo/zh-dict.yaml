@@ -9,7 +9,7 @@
     start_time: 选填，请填写开始时间
     end_time: 选填，请填写结束时间
     context: 选填，请填写具体操作
-user:
+repairdodo:
   query-all:
     summary: 报修管理-报修代办--分页查询
 user_r:   

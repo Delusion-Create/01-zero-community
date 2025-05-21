@@ -20,7 +20,7 @@ public:
 	// 定义查询所有用户信息接口端点描述
 	ENDPOINT_INFO(queryAll) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("user.query-all.summary"), RepairToDoPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairdodo.query-all.summary"), RepairToDoPageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
