@@ -27,7 +27,7 @@ public class InspectionPlanController implements InspectionPlanApis {
     }
 
     @ApiOperation(value = "修改巡检计划")
-    @PostMapping("/modify-inspection-plan")
+    @PutMapping("/modify-inspection-plan")
     @Override
     public JsonVO<ResultStatus> modifyInspectionPlan(@RequestBody InspectionPlanDTO inspectionPlanDTO) {
         inspectionPlanService.updateInspectionPlan(inspectionPlanDTO);
