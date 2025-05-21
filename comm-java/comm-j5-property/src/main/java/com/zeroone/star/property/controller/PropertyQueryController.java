@@ -1,7 +1,7 @@
 package com.zeroone.star.property.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.j5.community.property.PropertyQueryApis;
 import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
@@ -27,7 +27,7 @@ public class PropertyQueryController implements PropertyQueryApis {
     @ApiOperation("查询房屋产权列表")
     @GetMapping("query-property-list")
     @Override
-    public JsonVO<PageDTO<PropertyDTO>> queryPropertyList(PropertyQuery query) {
+    public JsonVO<PageDTO<PropertyPageDTO>> queryPropertyList(PropertyQuery query) {
         return null;
     }
     @ApiOperation("查看房屋产权详情")

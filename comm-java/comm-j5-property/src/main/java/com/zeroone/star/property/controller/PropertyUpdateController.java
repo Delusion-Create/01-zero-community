@@ -1,8 +1,8 @@
 package com.zeroone.star.property.controller;
 
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
-import com.zeroone.star.project.j5.dto.property.PropertyAddDTO;
-import com.zeroone.star.project.j5.dto.property.PropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyAddDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
