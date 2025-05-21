@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRRETURNCONTROLLER_H_
 #define _REPAIRRETURNCONTROLLER_H_ 
 #include "domain/vo/BaseJsonVO.h"
@@ -8,30 +8,32 @@
 #include OATPP_CODEGEN_BEGIN(ApiController)
 class RepairReturnController : public oatpp::web::server::api::ApiController
 {
-	// Ìí¼Ó·ÃÎÊ¶¨Òå
+	// æ·»åŠ è®¿é—®å®šä¹‰
 	API_ACCESS_DECLARE(RepairReturnController);
 public:
-	// ½Ó¿ÚÃèÊö
+	// æ¥å£æè¿°
 	ENDPOINT_INFO(queryRepairReturn) {
-		// ¶¨ÒåÍ¨ÓÃÃèÊö
+		// å®šä¹‰é€šç”¨æè¿°
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairreturn.query-repairreturn-summary"), RepairReturnJsonVO::Wrapper);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "setting_id", ZH_WORDS_GETTER("repairreturn.setting_id"), "822025050557230017", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairreturn.repair_type_name"), "daily", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("repairreturn.repair_name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("repairreturn.tel"), "17317091543", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "return_visit_flag", ZH_WORDS_GETTER("repairreturn.return_visit_flag"), "0", false);
 	}
 
-	// ½Ó¿Ú´¦Àí
+	// æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/repair-return-query", queryRepairReturn, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(query, RepairReturnQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryRepairReturn(query));
 	}
 private:
-	//  ·ÖÒ³²éÑ¯Êı¾İ
+	//  åˆ†é¡µæŸ¥è¯¢æ•°æ®
 	RepairReturnPageJsonVO::Wrapper execQueryRepairReturn(const RepairReturnQuery::Wrapper& query);
 };
 #include OATPP_CODEGEN_END(ApiController)

@@ -17,6 +17,10 @@ class RepairReturnQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairreturn.repair_type_name"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair_name"));
+	// 联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.tel"));
+	// 回访状态
+	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairreturn.return_visit_flag"));
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRRETURNQUERY_H_

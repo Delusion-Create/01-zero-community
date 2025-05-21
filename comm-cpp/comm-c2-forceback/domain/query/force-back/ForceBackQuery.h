@@ -15,8 +15,8 @@ class ForceBackQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("forceback.repair_type_name"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.repair_name"));
-	//位置
-	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.repair_obj_name"));
+	//报修电话
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.tel"));
 	
 };
 

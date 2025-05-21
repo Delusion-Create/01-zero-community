@@ -11,19 +11,21 @@ class RepairReturnDTO : public oatpp::DTO
 	DTO_INIT(RepairReturnDTO, DTO);
 	// 工单编码
 	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("repairreturn.setting_id"));
+	//位置
+	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("repairreturn.repair_obj_name"));
 	// 报修类型 
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairreturn.repair_type_name"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair_name"));
-	//位置
-	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("repairreturn.repair_obj_name"));
-	//业务id
-	//API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("repairreturn.b_id"));
-	//手机号
-	//API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.tel"));
-	//报修类型id
-	//API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair_type"));
+	// 联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.tel"));
+	// 预约时间
+	API_DTO_FIELD_DEFAULT(Int64, timestamp, ZH_WORDS_GETTER("repairreturn.timestamp"));
+	// 备注
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("repairreturn.remark"));
 };
+	
+	
 /**
  * 定义一个报修回访单分页传输对象
  */

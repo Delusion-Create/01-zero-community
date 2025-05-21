@@ -11,16 +11,24 @@ class ForceBackDTO : public oatpp::DTO
 	DTO_INIT(ForceBackDTO, DTO);
 	// 工单编码
 	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("forceback.setting_id"));
+	//位置
+	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.repair_obj_name"));
 	// 报修类型 
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("forceback.repair_type_name"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.repair_name"));
-	//位置
-	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.repair_obj_name"));
+	//联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.tel"));
+	//预约时间
+	API_DTO_FIELD_DEFAULT(Int64, timestamp, ZH_WORDS_GETTER("forceback.timestamp"));
+	//提交时间
+	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("forceback.create_time"));
+	//状态
+	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("forceback.status_cd"));
+	//备注
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("forceback.remark"));
 	//业务id
 	//API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("forceback.b_id"));
-	//手机号
-	//API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.tel"));
 	//报修类型id
 	//API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.repair_type"));
 };

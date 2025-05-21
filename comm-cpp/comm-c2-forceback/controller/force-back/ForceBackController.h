@@ -20,6 +20,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("forceback.repair_type_name"), "daily", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("forceback.repair_name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("forceback.tel"), "17017391543", false);
 	}
 	
 	// 接口处理
