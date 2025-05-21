@@ -115,6 +115,12 @@ const pureTableProps = ref<PureTableProps>({
 			prop: "违规说明",
 			width: 120,
 		},
+		{
+			label: transformI18n($t("table.operation")),
+			minWidth: 120,
+			fixed: "right",
+			slot: "operation",
+		},
 	],
 });
 </script>
@@ -123,7 +129,6 @@ const pureTableProps = ref<PureTableProps>({
 	<section class="index-root">
 		<h2>房屋装修</h2>
 
-		<!-- <PureTable :data="pureTableProps.data" :columns="pureTableProps.columns"> </PureTable> -->
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 		<PureTable :="pureTableProps"> </PureTable>
 	</section>
