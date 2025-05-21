@@ -3,17 +3,14 @@ package com.zeroone.star.configmanager.controller;
 
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainAddDTO;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainDTO;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainNameDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.*;
 import com.zeroone.star.project.j2.configmanager.MappingDomainApis;
 import com.zeroone.star.project.query.j2.configmanager.MappingDomainQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -54,18 +51,44 @@ public class CMappingDomainController implements MappingDomainApis {
         return null;
     }
 
+
+    /**
+     * 添加配置项
+     * @param addConfigDTO 添加配置项数据对象
+     * @return 添加结果
+     */
+    @ApiOperation("添加配置项")
+    @PostMapping("/add")
     @Override
-    public JsonVO<String> addMappingDomain(MappingDomainAddDTO addDTO) {
+    public JsonVO<String> addConfig(@RequestBody AddConfigDTO addConfigDTO) {
         return null;
     }
 
+
+    /**
+     * 修改配置项
+     * @param configDTO 修改配置项数据对象
+     * @return 修改结果
+     */
+    @ApiOperation("修改配置项")
+    @PutMapping("/update")
     @Override
-    public JsonVO<String> modifyMappingDomain(MappingDomainDTO dto) {
+    public JsonVO<String> modifyConfig(@RequestBody ConfigDTO configDTO) {
         return null;
     }
 
+
+
+    /**
+     * 删除配置项
+     * @param id 配置项编号
+     * @return 删除结果
+     */
+    @ApiOperation("删除配置项")
+    @ApiImplicitParam(name = "id", value = "配置项编号", required = true)
+    @DeleteMapping("/delete")
     @Override
-    public JsonVO<String> deleteMappingDomain(String id) {
+    public JsonVO<String> removeConfig(String id) {
         return null;
     }
 

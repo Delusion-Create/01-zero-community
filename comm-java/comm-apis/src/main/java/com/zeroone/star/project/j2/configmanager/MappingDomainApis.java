@@ -1,7 +1,8 @@
 package com.zeroone.star.project.j2.configmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.AddConfigDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.ConfigDTO;
 import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainDTO;
 import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainNameDTO;
 import com.zeroone.star.project.query.j2.configmanager.MappingDomainQuery;
@@ -28,19 +29,23 @@ public interface MappingDomainApis {
 
     /**
      * 添加配置项
+     * @param addConfigDTO 添加配置项数据对象
+     * @return 添加结果
      */
-    JsonVO<String> addMappingDomain(MappingDomainAddDTO addDTO);
+    JsonVO<String> addConfig(AddConfigDTO addConfigDTO);
 
     /**
      * 修改配置项
+     * @param configDTO 修改配置项数据对象
+     * @return 修改结果
      */
-    JsonVO<String> modifyMappingDomain(MappingDomainDTO dto);
+    JsonVO<String> modifyConfig(ConfigDTO configDTO);
 
     /**
      * 删除配置项
-     * @param id 配置项id
+     * @param id 配置项编号
      * @return 删除结果
      */
-    JsonVO<String> deleteMappingDomain(String id);
+    JsonVO<String> removeConfig(String id);
 
 }
