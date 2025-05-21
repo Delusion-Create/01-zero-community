@@ -1,6 +1,7 @@
 package com.zeroone.star.patrolmgt.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.zeroone.star.project.components.user.UserDTO;
 import com.zeroone.star.project.components.user.UserHolder;
 import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.context.annotation.Bean;
@@ -31,23 +32,33 @@ public class MpConfig {
         return new MetaObjectHandler() {
             @Override
             public void insertFill(MetaObject metaObject) {
-                // 插入时填充
+                // 必须填充的字段（无用户信息也能工作）
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
+
+                // 尝试填充用户信息（有则填充，无则跳过）
                 try {
-                    this.strictInsertFill(metaObject, "createBy", String.class, uh.getCurrentUser().getUsername());
-                } catch (Exception e) {
-                    e.printStackTrace();
+                    UserDTO user = uh.getCurrentUser();
+                    if (user != null && user.getUsername() != null) {
+                        this.strictInsertFill(metaObject, "createBy", String.class, user.getUsername());
+                    }
+                } catch (Exception ignored) {
+                    // 静默失败（不记录日志）
                 }
             }
 
             @Override
             public void updateFill(MetaObject metaObject) {
-                // 更新时填充
+                // 必须填充的字段
                 this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
+
+                // 尝试填充用户信息
                 try {
-                    this.strictUpdateFill(metaObject, "updateBy", String.class, uh.getCurrentUser().getUsername());
-                } catch (Exception e) {
-                    e.printStackTrace();
+                    UserDTO user = uh.getCurrentUser();
+                    if (user != null && user.getUsername() != null) {
+                        this.strictUpdateFill(metaObject, "updateBy", String.class, user.getUsername());
+                    }
+                } catch (Exception ignored) {
+                    // 静默失败（不记录日志）
                 }
             }
         };
