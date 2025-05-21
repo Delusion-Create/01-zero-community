@@ -3,6 +3,7 @@ package com.zeroone.star.systemmanage.controller.register;
 import com.zeroone.star.project.j3.systemmanage.register.RegisterApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.Api;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.zeroone.star.project.dto.j3.systemmanage.register.RegisterProtocolDto;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/register")
-@ApiOperation("注册协议")
+@Api("注册协议")
 public class RegisterController implements RegisterApis {
 
     @Override
