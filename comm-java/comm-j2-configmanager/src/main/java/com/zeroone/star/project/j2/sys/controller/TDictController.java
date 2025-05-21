@@ -30,7 +30,7 @@ public class TDictController implements TDictApis {
     MSTDictMapper ms;
 
     @ApiOperation(value = "获取字典名称列表")
-    @GetMapping("/dictionary")
+    @GetMapping("/query-dictionary")
     @Override
     public JsonVO<PageDTO<DictionaryDTO>> queryDictionary(
             @Validated DictionaryQuery query) {
@@ -38,7 +38,7 @@ public class TDictController implements TDictApis {
     }
 
     @ApiOperation(value = "获取字典列表(条件+分页)")
-    @GetMapping("/tDict")
+    @GetMapping("/query-t_dict")
     @Override
     public JsonVO<PageDTO<TDictDTO>> queryTDict(
             @Validated TDictQuery condition) {
