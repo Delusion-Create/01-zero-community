@@ -5,6 +5,7 @@ import com.zeroone.star.project.dto.j5.community.publicity.PublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.PublicityDetailDTO;
 import com.zeroone.star.project.j5.community.publicity.PublicityQueryApis;
 
+import com.zeroone.star.project.query.j5.community.publicity.PublicityDetailQuery;
 import com.zeroone.star.project.query.j5.community.publicity.PublicityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -33,7 +34,7 @@ public class PublicityQueryController implements PublicityQueryApis {
     @ApiOperation("查看公示详情")
     @GetMapping("query-publicity-detail")
     @Override
-    public JsonVO<String> queryPublicityDetail(PublicityDetailDTO query) {
+    public JsonVO<PageDTO<PublicityDetailDTO>> queryPublicityDetail(PublicityDetailQuery query) {
         return null;
     }
 }
