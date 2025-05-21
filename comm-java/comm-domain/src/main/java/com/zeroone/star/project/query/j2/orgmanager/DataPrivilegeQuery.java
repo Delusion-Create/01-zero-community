@@ -2,6 +2,7 @@ package com.zeroone.star.project.query.j2.orgmanager;
 
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -9,6 +10,7 @@ import lombok.Data;
  * 查询数据权限
  * @author: zake
  */
+@ApiModel(value = "查询数据权限模型")
 @Data
 public class DataPrivilegeQuery extends PageQuery {
 
