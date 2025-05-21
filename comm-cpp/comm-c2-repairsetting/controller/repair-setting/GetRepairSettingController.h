@@ -19,7 +19,7 @@ public:
 	ENDPOINT_INFO(GetRepairSettingQueryAll) {
 		// 定义接口通用信息
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.controller.getrsetting"), GetRepairSettingPageJsonVO::Wrapper);
-		// 定义其他查询参数描述
+		// 定义类型名称查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.get.rway"), ZH_WORDS_GETTER("repairsetting.get.type"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
