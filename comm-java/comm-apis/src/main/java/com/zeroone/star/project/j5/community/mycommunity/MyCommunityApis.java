@@ -4,7 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
 import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j5.community.mycommunity.MycommunityVO;
+import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
 
 /**
  * <p>
@@ -19,12 +19,12 @@ public interface MyCommunityApis {
      * 根据当前登录用户获取我的小区信息
      * @return 我的小区数据展示模型
      */
-    JsonVO<PageDTO<MycommunityVO>> queryMyCommunity(PageQuery query);
+    JsonVO<PageDTO<MyCommunityVO>> queryMyCommunity(PageQuery query);
 
     /**
      * 修改入住小区
-     * @param mycommunityDTO 修改我的小区数据模型
+     * @param myCommunityDTO 修改我的小区数据模型
      * @return 修改结果
      */
-    JsonVO<String> modifyMyCommunity(MyCommunityDTO mycommunityDTO);
+    JsonVO<String> modifyMyCommunity(MyCommunityDTO myCommunityDTO);
 }
