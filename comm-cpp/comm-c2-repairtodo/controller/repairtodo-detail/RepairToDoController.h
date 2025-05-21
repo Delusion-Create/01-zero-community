@@ -3,10 +3,10 @@
 #ifndef _REPAIRTODOCONTROLLER_H_
 #define _REPAIRTODOCONTROLLER_H_
 #include "oatpp-swagger/Types.hpp"
-#include "domain/query/owner-detail/RepairToDoQuery.h"
+#include "domain/query/repairtodo-detail/RepairToDoQuery.h"
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/vo/owner-detail/RepairToDOVO.h"
-#include "domain/dto/owner-detail/RepairToDoDTO.h"
+#include "domain/vo/repairtodo-detail/RepairToDOVO.h"
+#include "domain/dto/repairtodo-detail/RepairToDoDTO.h"
 using namespace oatpp;
 
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
@@ -33,12 +33,12 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.put.summaryy"), modifySample, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repairtodo", modifySample, BODY_DTO(RepairToDoDetailDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repairtodo/change", modifySample, BODY_DTO(RepairToDoDetailDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
 
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repair.delete.suummary"), removeRepairToDo, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repairtodo", removeRepairToDo, BODY_DTO(List<String>, ids), execRemoveSample(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repairtodo/delete", removeRepairToDo, BODY_DTO(List<String>, ids), execRemoveSample(ids));
 
 
 private:
