@@ -29,16 +29,4 @@ public class NotepadDetailDTO  {
     @ApiModelProperty(value = "数据状态，详细参考c_status表，S 保存，0 在用，1 失效", example = "1")
     private String statusCd;
 
-
-    private String page;
-
-
-    private String records;
-
-
-    private String row;
-
-
-    private String total;
-
 }

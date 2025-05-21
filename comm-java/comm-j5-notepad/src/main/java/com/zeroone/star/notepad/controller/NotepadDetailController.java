@@ -1,5 +1,6 @@
 package com.zeroone.star.notepad.controller;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.*;
 import com.zeroone.star.project.j5.community.notepad.NotepadDetailApis;
 import com.zeroone.star.project.query.j5.community.notepad.ListNotepadDetailQuery;
@@ -24,13 +25,14 @@ public class NotepadDetailController implements NotepadDetailApis {
 
     /**
      * 获取跟进进度列表（条件+分页）
+     *
      * @param notepadQuery 查询参数
      * @return 分页数据结果
      */
     @Override
     @GetMapping("/query-notepad")
     @ApiOperation("获取跟进进度列表（条件+分页）")
-    public JsonVO<ListNotepadDetailDTO> query(@ModelAttribute ListNotepadDetailQuery notepadQuery) {
+    public JsonVO<PageDTO<NotepadDetailDTO>> query(@ModelAttribute ListNotepadDetailQuery notepadQuery) {
         return null;
     }
     /**

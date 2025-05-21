@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j5.community.notepad;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.*;
 import com.zeroone.star.project.query.j5.community.notepad.ListNotepadDetailQuery;
 import com.zeroone.star.project.query.j5.community.notepad.RepairTypeQuery;
@@ -22,7 +23,7 @@ public interface NotepadDetailApis {
      * @param notepadDTO 查询参数
      * @return 分页数据结果
      */
-    JsonVO<ListNotepadDetailDTO> query(ListNotepadDetailQuery notepadDTO);
+    JsonVO<PageDTO<NotepadDetailDTO>> query(ListNotepadDetailQuery notepadDTO);
 
     /**
      * 添加跟进进度
