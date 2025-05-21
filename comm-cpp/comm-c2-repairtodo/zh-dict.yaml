@@ -1,6 +1,6 @@
 ﻿RepairTodo:
  query:
-  getState: 获取报修状态
+  getState: 输入repair_id获取报修状态
  field:
   state: 报修状态
  show:
