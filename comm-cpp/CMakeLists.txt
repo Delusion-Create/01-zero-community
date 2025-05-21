@@ -171,3 +171,5 @@ endif()
 add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("comm-sample")
+#房屋增加修改与删除
+add_subdirectory ("comm-house")
