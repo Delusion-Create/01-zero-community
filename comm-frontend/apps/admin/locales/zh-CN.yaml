@@ -19,6 +19,12 @@ buttons:
   pureBackTop: 回到顶部
   pureOpenText: 开
   pureCloseText: 关
+  add: 添加
+  edit: 修改
+  info: 详情
+  del: 删除
+  cancel: 取消
+  save: 保存
 search:
   pureTotal: 共
   pureHistory: 搜索历史

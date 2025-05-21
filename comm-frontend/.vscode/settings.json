@@ -172,7 +172,7 @@
 			}
 		}
 	},
-	"i18n-ally.localesPaths": "main/locales",
+	"i18n-ally.localesPaths": "apps/admin/locales",
 	"i18n-ally.keystyle": "nested",
 	"i18n-ally.sortKeys": true,
 	"i18n-ally.namespace": true,

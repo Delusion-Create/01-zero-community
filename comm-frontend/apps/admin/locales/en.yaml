@@ -19,6 +19,12 @@ buttons:
   pureBackTop: BackTop
   pureOpenText: Open
   pureCloseText: Close
+  add: Add
+  edit: Edit
+  info: Info
+  del: Delete
+  cancel: Cancel
+  save: Save
 search:
   pureTotal: Total
   pureHistory: History
