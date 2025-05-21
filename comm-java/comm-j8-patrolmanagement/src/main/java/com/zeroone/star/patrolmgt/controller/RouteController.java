@@ -59,7 +59,7 @@ public class RouteController implements RouteApis {
     }
 
     //2
-    @ApiOperation(value = "查询巡检路线")
+    @ApiOperation(value = "获取巡检路线列表（条件+分页）")
     @GetMapping("/query-rout-list")
     @Override
     public JsonVO<PageDTO<RouteQuery>> queryRouteList(RouteQuery query) {
@@ -67,7 +67,7 @@ public class RouteController implements RouteApis {
     }
 
     //2
-    @ApiOperation( value = "按照名称查询巡检路线")
+    @ApiOperation( value = "获取巡检路线名称列表")
     @GetMapping("/query-name-rout")
     @Override
     public JsonVO<PageDTO<RouteNameQuery>> queryRouteNameList(RouteNameQuery query) {
