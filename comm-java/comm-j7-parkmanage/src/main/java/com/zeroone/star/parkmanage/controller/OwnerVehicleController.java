@@ -19,6 +19,16 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.CarDTO;
+import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
+import com.zeroone.star.project.query.PageQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author neko
@@ -100,5 +110,25 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Override
     public JsonVO<String> exportVehicle(String carNumber) {
         return JsonVO.success("导出成功，文件地址：http://example.com/export.xlsx");
+    }
+    @PostMapping("/add-car")
+    @ApiOperation("添加车辆")
+    @Override
+    public JsonVO<String> addCar(@RequestBody AddCarDTO addCarDTO) {
+        return JsonVO.success(null);
+    }
+
+    @PostMapping("/modify-car")
+    @ApiOperation("修改车辆")
+    @Override
+    public JsonVO<String> modifyCar(@RequestBody CarDTO carDTO) {
+        return JsonVO.success(null);
+    }
+
+    @GetMapping("/query-all")
+    @ApiOperation("分页查询车辆列表")
+    @Override
+    public JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery) {
+        return JsonVO.success(null);
     }
 }
