@@ -5,11 +5,7 @@ import com.zeroone.star.project.dto.j1.menumana.menudir.DeleteMenuCatalogDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.MenuCatalogDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.UpdateMenuCatalogDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
-import org.mapstruct.Mapper;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
