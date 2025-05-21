@@ -21,5 +21,13 @@ class TaskPageJsonVO : public JsonVO<TaskListPageDTO::Wrapper>
 	DTO_INIT(TaskPageJsonVO, JsonVO<TaskListPageDTO::Wrapper>);
 };
 
+/**
+ * 定义一个工单列表显示JsonVO对象，用于响应给前端
+ */
+class TaskListJsonVO : public JsonVO<TaskListDTO::Wrapper> {
+	DTO_INIT(TaskListJsonVO, JsonVO<TaskListDTO::Wrapper>);
+};
+
 #include OATPP_CODEGEN_END(DTO)
+
 #endif // !_TASKLISTVO_H_

@@ -1,4 +1,31 @@
-﻿task-list:
+﻿task-detail:
+ query-by-id: 
+  summary: 获取工单池工单详情
+ add: 
+  summary: 派单
+ field:
+  staff_name: 处理人
+  circulation_state: 工单流转状态
+  start_time: 处理开始时间
+  end_time: 处理结束时间
+  cost: 耗时
+  user_context: 工单流转意见
+task-list:
+ field: 
+  repair_id: 工单编号
+  repair_type: 报修类型
+  repair_name: 报修人
+  tel: 联系方式
+  repair_obj_name: 位置
+  appointment_time: 预约时间
+  task_state: 工单详情状态
+  task_context: 报修内容
+  maintenance_type: 维修类型
+ delete:
+  summary: 删除工单池工单
+test:
+ satff_name: 小张
+ user_context: 尽快处理！task-list:
   field:
     repair_id: "工单编号"
     repair_phone: "报修电话"
