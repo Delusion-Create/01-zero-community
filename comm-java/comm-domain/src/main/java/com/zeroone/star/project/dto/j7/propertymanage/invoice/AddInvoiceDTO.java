@@ -1,0 +1,42 @@
+package com.zeroone.star.project.dto.j7.propertymanage.invoice;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import io.swagger.annotations.ApiOperation;
+import lombok.Data;
+
+/**
+ * <p>
+ * 添加发票信息模型
+ * </p>
+ *
+ * @author wp
+ * @since 2023-06-01
+ */
+@ApiModel("新增发票领域模型")
+@Data
+public class AddInvoiceDTO {
+    //
+    @ApiModelProperty(value = "业主发票id", example = "102023100981180008")
+    private String oiId;
+    @ApiModelProperty(value = "发票类型", example = "1001")
+    private String invoiceType;
+    @ApiModelProperty(value = "业主", example = "qq2")
+    private String ownerName;
+    @ApiModelProperty(value = "申请人", example = "douya")
+    private String createUserName;
+    @ApiModelProperty(value = "申请人电话", example = "18899995566")
+    private String applyTel;
+    @ApiModelProperty(value = "申请金额", example = "233.00")
+    private double invoiceAmount;
+    @ApiModelProperty(value = "社区id", example = "2025051506460033")
+    private String communityId;
+    @ApiModelProperty(value = "用户id", example = "1")
+    private String createUserId;
+    @ApiModelProperty(value = "审核状态", example = "W")
+    private String state;
+    @ApiModelProperty(value = "备注", example = "无")
+    private String remark;
+    @ApiModelProperty(value = "发票状态", example = "1")
+    private String statusCd;
+}
