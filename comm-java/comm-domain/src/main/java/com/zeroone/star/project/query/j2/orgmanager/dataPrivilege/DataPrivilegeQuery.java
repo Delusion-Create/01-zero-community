@@ -1,4 +1,4 @@
-package com.zeroone.star.project.query.j2.orgmanager;
+package com.zeroone.star.project.query.j2.orgmanager.dataPrivilege;
 
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.Api;

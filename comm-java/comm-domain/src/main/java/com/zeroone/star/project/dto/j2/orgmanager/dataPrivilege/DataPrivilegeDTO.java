@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j2.orgmanager;
+package com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

@@ -1,9 +1,9 @@
 package com.zeroone.star.project.login.j2.orgmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.DataPrivilegeAddDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.DataPrivilegeDTO;
-import com.zeroone.star.project.query.j2.orgmanager.DataPrivilegeQuery;
+import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.DataPrivilegeAddDTO;
+import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.DataPrivilegeDTO;
+import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.DataPrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
