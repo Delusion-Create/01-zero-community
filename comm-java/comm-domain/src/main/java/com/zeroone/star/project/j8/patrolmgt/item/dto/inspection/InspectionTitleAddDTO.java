@@ -48,6 +48,4 @@ public class InspectionTitleAddDTO {
     private String titleType;
 
 
-    @ApiModelProperty(value = "选项列表(简答题可为空)")
-    private List<InspectionTitleValueDTO> values;
 }
