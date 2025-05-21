@@ -12,6 +12,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
 import io.swagger.annotations.Api;
@@ -35,9 +36,9 @@ public class ReportMessageController implements ReportMessageApis {
     @GetMapping("/query-all")
     @ApiOperation(value = "获取报表信息列表")
     @Override
-    public JsonVO<PageDTO<MessageDTO>> listReportMessage(@Validated MessageQuery query) {
-        PageDTO<MessageDTO> objectPageDTO = new PageDTO<MessageDTO>();
-        return JsonVO.success(objectPageDTO);
+    public JsonVO<PageDTO<List<MessageVo>>> listReportMessage(@Validated MessageQuery query) {
+
+        return null;
     }
 
     @PostMapping("/add-reportmessage")
