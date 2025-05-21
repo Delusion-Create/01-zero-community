@@ -51,7 +51,7 @@ under the License.
    |
    | Default: ${user.home}/.m2/repository
   -->
-  <localRepository>D:\software\Maven\repository</localRepository>
+  <localRepository>D:\GoogleDownload\maven\apache-maven-3.6.3\repo</localRepository>
   
 
   <!-- interactiveMode

@@ -11,7 +11,7 @@
     <groupId>com.zeroone.star</groupId>
     <artifactId>comm-java</artifactId>
     <version>${revision}</version>
-    <packaging>pom</packaging>
+    <packaging>pom</packaging>v
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
