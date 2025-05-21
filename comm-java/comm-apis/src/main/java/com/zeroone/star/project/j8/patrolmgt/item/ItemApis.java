@@ -1,6 +1,8 @@
 package com.zeroone.star.project.j8.patrolmgt.item;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.j8.patrolmgt.item.dto.AddItemDTO;
+import com.zeroone.star.project.j8.patrolmgt.item.dto.ItemDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.query.ItemQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemVO;
 import com.zeroone.star.project.vo.JsonVO;
@@ -13,7 +15,7 @@ import com.zeroone.star.project.vo.JsonVO;
 public interface ItemApis {
     /**1
      * 获取巡检项目列表
-     * @param query 查询数据对象
+     * @param communityId 查询数据对象
      * @return      查询结果
      */
     JsonVO<PageDTO<ItemVO>> listItem(String communityId);
