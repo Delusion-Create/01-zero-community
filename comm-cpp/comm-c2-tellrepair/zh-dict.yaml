@@ -1,4 +1,4 @@
-tell-repair:
+﻿tell-repair:
  field:
   repair_id: 报修ID
   b_id: 业务ID

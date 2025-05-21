@@ -16,3 +16,16 @@ ListRepairToDoPageJsonVO<String>::Wrapper  RepairToDoController:: execRemoveSamp
 {
 	return {};
 }
+
+// ÐÞ¸Ä±¨ÐÞ×´Ì¬¡ª¡ª¡·°ì½á
+RepairTodoJsonVO::Wrapper RepairToDoController::executeModifyToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
+{
+	auto jvo = RepairTodoJsonVO::createShared();
+	return jvo;
+}
+// ÐÞ¸Ä±¨ÐÞ×´Ì¬¡ª¡ª¡·ÔÝÍ£
+RepairTodoJsonVO::Wrapper RepairToDoController::executeModifyToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
+{
+	auto jvo = RepairTodoJsonVO::createShared();
+	return jvo;
+}

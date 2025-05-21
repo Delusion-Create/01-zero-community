@@ -36,5 +36,21 @@ public:
 	}
 };
 
+/**
+ * 定义报修状态显示JsonVO对象，用于响应给客户端
+ */
+class RepairTodoJsonVO : public JsonVO<RepairToDoDTO::Wrapper>
+{
+	DTO_INIT(RepairTodoJsonVO, JsonVO<RepairToDoDTO::Wrapper>);
+};
+
+/**
+ * 定义报修状态分页显示JsonVO对象，用于响应给客户端
+ */
+class RepairTodoPageJsonVO : public JsonVO<RepairToDoDTO::Wrapper>
+{
+	DTO_INIT(RepairTodoPageJsonVO, JsonVO<RepairToDoDTO::Wrapper>);
+};
+
 #include OATPP_CODEGEN_END(DTO)
 #endif // ! _REPAIRTODOVO_H_

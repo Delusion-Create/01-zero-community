@@ -2,7 +2,6 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "RepairDoneController.h"
-#include "Master/MasterController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
