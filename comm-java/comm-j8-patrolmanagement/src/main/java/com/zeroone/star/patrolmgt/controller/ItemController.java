@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/item")
+@RequestMapping("patrolmgt/item")
 @Api(tags = "巡检项目")
 public class ItemController implements ItemApis {
 

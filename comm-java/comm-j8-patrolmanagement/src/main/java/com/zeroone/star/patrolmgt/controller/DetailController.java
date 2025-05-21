@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/detail")
+@RequestMapping("patrolmgt/detail")
 @Api(tags = "巡检明细")
 public class DetailController implements DetailApis {
     @ApiOperation("获取巡检明细列表（条件+分页）")

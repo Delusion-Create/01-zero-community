@@ -9,6 +9,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitle
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.inspection.InspectionTitleApis;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -27,7 +28,8 @@ import java.util.stream.Collectors;
  * @since 2025-05-16
  */
 @RestController
-@RequestMapping("/inspection-item-titles")
+@RequestMapping("patrolmgt/inspection-item-titles")
+@Api(tags = "巡检项目")
 public class InspectionItemTitleController implements InspectionTitleApis {
 
 

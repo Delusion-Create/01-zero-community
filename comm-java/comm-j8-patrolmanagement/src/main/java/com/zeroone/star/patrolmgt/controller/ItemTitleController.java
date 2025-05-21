@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/patrolmgt/item-title")
-@Api(tags = "巡检题目管理")
+@Api(tags = "巡检项目")
 public class ItemTitleController implements ItemTitleApis {
     @Override
     @PostMapping

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController // 标记这是一个 RESTful 控制器
 @RequestMapping("/patrolmgt") // 定义Controller的根路径，第一级模块名称
-@Api(tags = "巡检点管理") // Swagger API 分组名称
+@Api(tags = "巡检点") // Swagger API 分组名称
 public class PointController implements PointApis { // 类名修改为 PointController，并实现 APIs 接口
 
     @Autowired // 注入 Service 层接口
