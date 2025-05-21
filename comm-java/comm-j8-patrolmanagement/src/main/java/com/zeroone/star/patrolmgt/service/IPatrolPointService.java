@@ -27,6 +27,20 @@ public interface IPatrolPointService extends IService<InspectionPoint> { // 继�
      */
     PageDTO<PointDTO> listPatrolPoints(PointQuery query);
 
+    /**
+     * 选择巡检点时分页查询巡检点列表
+     * 根据查询条件和分页参数，获取巡检点列表数据，包含巡检点类型和项目名称。
+     * @param query 查询条件和分页参数
+     * @return 封装了分页信息和 PointDTO 列表的 PageDTO
+     */
     PageDTO<SelectPointDTO> listSelectablePoints(SelectPointQuery query);
+
+    /**
+     * 更新已存在的巡检点信息。
+     * @param pointDto 包含更新信息的巡检点DTO
+     * @return 受影响的行数 (例如 1 表示成功, 0 表示未找到或无变化, <0 表示错误 - though updateById usually returns 0 or 1)
+     * Or throw business exceptions for specific error conditions.
+     */
+    int updateExistingPatrolPoint(PointDTO pointDto);
 
 }

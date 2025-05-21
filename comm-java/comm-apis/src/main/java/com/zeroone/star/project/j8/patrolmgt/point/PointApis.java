@@ -6,6 +6,7 @@ import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * <p>
@@ -25,5 +26,18 @@ public interface PointApis {
      */
     JsonVO<PageDTO<PointDTO>> queryPointList(PointQuery query);
 
+    /**
+     * 选择巡检点时分页查询巡检点列表
+     * @param query 查询条件和分页参数对象
+     * @return 查询结果，包含分页信息和巡检点数据列表
+     */
     JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query); // 新增接口方法
+
+    /**
+     * 修改巡检点信息
+     * @param pointDto 包含巡检点ID和待更新的字段信息的PointDTO对象
+     * @return 操作结果消息
+     */
+    JsonVO<String> modifyPoint(@Validated PointDTO pointDto); // Using @Validated
+
 }

@@ -8,13 +8,12 @@ import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -22,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
+ *
  * @author 你的名字 // TODO 修改为你的名字
  * @version 1.0.0
  */
@@ -35,6 +35,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
 
     /**
      * 获取巡检点列表（条件+分页）
+     *
      * @param query 查询条件和分页参数对象
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
@@ -55,6 +56,18 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     public JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(@Validated SelectPointQuery query) {
         PageDTO<SelectPointDTO> pageResult = patrolPointService.listSelectablePoints(query);
         return JsonVO.success(pageResult);
+    }
+
+    @ApiOperation(value = "修改巡检点信息")
+    @PutMapping("/point")
+    @Override
+    public JsonVO<String> modifyPoint(@RequestBody @Validated PointDTO pointDto) {
+        int updatedCount = patrolPointService.updateExistingPatrolPoint(pointDto);
+        if (updatedCount == 1) {
+            return JsonVO.success("巡检点信息修改成功");
+        } else {
+            return JsonVO.fail("巡检点信息修改失败");
+        }
     }
 
 }

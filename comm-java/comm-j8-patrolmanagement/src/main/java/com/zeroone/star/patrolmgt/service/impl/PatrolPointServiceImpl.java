@@ -3,9 +3,13 @@ package com.zeroone.star.patrolmgt.service.impl; // 请根据你的实际包结�
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.patrolmgt.entity.InspectionItem;
 import com.zeroone.star.patrolmgt.entity.InspectionPoint;
+import com.zeroone.star.patrolmgt.entity.TDict;
+import com.zeroone.star.patrolmgt.mapper.InspectionItemMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPointMapper;
 import com.zeroone.star.patrolmgt.mapper.MsPointMapper;
+import com.zeroone.star.patrolmgt.mapper.TDictMapper;
 import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
@@ -13,9 +17,11 @@ import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
 // import java.util.function.Function; // 如果不直接使用 Function.identity()，可以移除此引入
 
 /**
@@ -33,6 +39,11 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
 
     @Resource // 注入 MapStruct Mapper (在此方法中不直接用于分页结果转换，但其他方法可能需要)
     MsPointMapper msPointMapper; // TODO 确保你创建了 MsPointMapper 接口
+
+    @Resource
+    private TDictMapper tDictMapper;
+    @Resource
+    private InspectionItemMapper inspectionItemMapper;
 
     @Override
     public PageDTO<PointDTO> listPatrolPoints(PointQuery query) {
@@ -115,4 +126,86 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
     }
 
     // TODO 实现 IPatrolPointService 接口中的其他方法
+    @Transactional
+    @Override
+    public int updateExistingPatrolPoint(PointDTO pointDto) {
+        if (!StringUtils.hasText(pointDto.getInspectionId())) {
+            log.error("修改巡检点失败：巡检点ID不能为空。"); // 使用LOGGER
+            return -1;
+        }
+
+        InspectionPoint existingPoint = baseMapper.selectById(pointDto.getInspectionId());
+        if (existingPoint == null) {
+            log.warn("修改巡检点失败：未找到ID为 {} 的巡检点。"); // 使用LOGGER
+            return 0;
+        }
+
+        // 巡检点名称 (假设是必填项，DTO层面应有@NotBlank)
+        if (StringUtils.hasText(pointDto.getInspectionName())) {
+            existingPoint.setInspectionName(pointDto.getInspectionName());
+        } else {
+            log.error("修改巡检点失败：巡检点名称不能为空。巡检点ID");
+            return -1; // 或者更具体的错误码，如-4
+        }
+
+        if (StringUtils.hasText(pointDto.getPointType())) {
+            QueryWrapper<TDict> tDictQuery = new QueryWrapper<TDict>()
+                    .eq("name", pointDto.getPointType())
+                    .eq("table_name", "inspection_point")
+                    .eq("table_columns", "point_obj_type")
+                    .select("status_cd");
+            TDict dictEntry = tDictMapper.selectOne(tDictQuery); // 使用注入的tDictMapper
+            if (dictEntry != null && StringUtils.hasText(dictEntry.getStatusCd())) {
+                existingPoint.setPointObjType(dictEntry.getStatusCd());
+            } else {
+                log.warn("修改巡检点失败：提供的巡检点类型名称 '{}' 无效。巡检点ID: {}"); // 使用LOGGER
+                return -1; // 类型无效，中断操作
+            }
+        } else {
+            existingPoint.setPointObjType(null); // 允许通过传入空类型名称来清空类型
+        }
+
+        if (StringUtils.hasText(pointDto.getItemName())) {
+            QueryWrapper<InspectionItem> itemQuery = new QueryWrapper<InspectionItem>()
+                    .eq("item_name", pointDto.getItemName())
+                    .eq("community_id", existingPoint.getCommunityId())
+                    .select("item_id");
+            InspectionItem itemEntry = inspectionItemMapper.selectOne(itemQuery); // 使用注入的inspectionItemMapper
+            if (itemEntry != null && StringUtils.hasText(itemEntry.getItemId())) {
+                existingPoint.setItemId(itemEntry.getItemId());
+            } else {
+                log.warn("修改巡检点失败：提供的巡检项目名称 '{}' 在小区ID '{}' 下无效。巡检点ID: {}"); // 使用LOGGER
+                return -1; // 项目无效，中断操作
+            }
+        } else {
+            existingPoint.setItemId(null); // 允许通过传入空项目名称来清空项目
+        }
+
+        if (pointDto.getPointObjName() != null) {
+            existingPoint.setPointObjName(pointDto.getPointObjName());
+        } else { // 如果DTO中为null，则将数据库字段也设为null (清空)
+            existingPoint.setPointObjName(null);
+        }
+
+        if (pointDto.getNfcCode() != null) {
+            existingPoint.setNfcCode(pointDto.getNfcCode());
+        } else {
+            existingPoint.setNfcCode(null);
+        }
+
+        if (pointDto.getRemark() != null) {
+            existingPoint.setRemark(pointDto.getRemark());
+        } else {
+            existingPoint.setRemark(null);
+        }
+
+
+        int rowsAffected = baseMapper.updateById(existingPoint);
+        if (rowsAffected > 0) {
+            System.out.println("成功===============");//
+        } else {
+            log.warn("巡检点信息修改操作执行后，影响行数为0。ID: {}。可能数据无变化或记录已被删除。"); //
+        }
+        return rowsAffected;
+    }
 }
