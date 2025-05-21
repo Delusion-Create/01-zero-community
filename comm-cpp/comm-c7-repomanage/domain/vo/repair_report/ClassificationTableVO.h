@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef _CLASSIFICATIONTABlE_VO_
-#define _CLASSIFICATIONTABlE_VO_
+#ifndef _CLASSIFICATIONTABlE_VO_H_
+#define _CLASSIFICATIONTABlE_VO_H_
 
 #include "../../GlobalInclude.h"
 #include "../../dto/repair_report/ClassificationTableDTO.h"

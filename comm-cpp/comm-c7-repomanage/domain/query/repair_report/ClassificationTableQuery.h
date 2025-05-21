@@ -1,6 +1,6 @@
 #pragma once
-#ifndef _CLASSIFICATIONTABlE_QUERY_
-#define _CLASSIFICATIONTABlE_QUERY_
+#ifndef _CLASSIFICATIONTABlE_QUERY_H_
+#define _CLASSIFICATIONTABlE_QUERY_H_
 
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"

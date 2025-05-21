@@ -1,6 +1,6 @@
 #pragma once
-#ifndef _CLASSIFICATIONTABlE_DTO_
-#define _CLASSIFICATIONTABlE_DTO_
+#ifndef _CLASSIFICATIONTABlE_DTO_H_
+#define _CLASSIFICATIONTABlE_DTO_H_
 
 #include "../../GlobalInclude.h"
 

@@ -1,6 +1,8 @@
 repair_report: 
  classificationtable: 
-  download: 下载
-  public_area: 公共区域
-  repair_type: 维修类型
-  num: 数量
+  download: 涓嬭浇
+  public_area: 鍏叡鍖哄煙
+  repair_type: 缁翠慨绫诲瀷
+  num: 鏁伴噺
+  query: 缁翠慨鎶ヨ〃鍒嗛」鍒楄〃鏌ヨ
+  export: 缁翠慨鎶ヨ〃鍒嗛」鍒楄〃瀵煎嚭

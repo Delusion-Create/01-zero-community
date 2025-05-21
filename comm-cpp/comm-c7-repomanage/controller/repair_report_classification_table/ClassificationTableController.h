@@ -16,7 +16,7 @@ class ClassificationTableController : public oatpp::web::server::api::ApiControl
 public:
 	ENDPOINT_INFO(queryClassificationTable) {
 		// 定义接口标题
-		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("sample.get.summary"));
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repair_report.classificationtable.query"));
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
@@ -39,7 +39,7 @@ public:
 	 */
 	ENDPOINT_INFO(exportClassificationTable) {
 		// 定义通用描述
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("sample.export.summary"), Void);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
