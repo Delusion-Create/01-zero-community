@@ -18,10 +18,10 @@ import lombok.Data;
 @ApiModel(description = "房屋装修记录分页查询")
 public class RenovationRecordQuery extends PageQuery {
 
-    @ApiModelProperty(value = "装修id",example = "172024021999103211")
-    private String rId;
+    @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
+    private String renovationId;
 
-    @ApiModelProperty(value = "房屋名称",example = "1-1-1002")
+    @ApiModelProperty(value = "房屋名称",example = "1-1-1002",required = true)
     private String roomName;
 
 

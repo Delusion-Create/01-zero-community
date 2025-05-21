@@ -17,13 +17,13 @@ import lombok.Data;
 @ApiModel("添加房屋装修记录模型")
 @Data
 public class AddRenovationRecordDTO {
-    @ApiModelProperty(value = "装修id",example = "172024021999103211")
-    private String rId;
-    @ApiModelProperty(value = "状态",example = "3000")
+    @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
+    private String renovationId;
+    @ApiModelProperty(value = "状态",example = "3000",required = true)
     private String state;
     @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
     private String remark;
-    @ApiModelProperty(value = "是否违规",example = "true")
+    @ApiModelProperty(value = "是否违规",example = "true",required = true)
     private String isTure;
     @ApiModelProperty(value = "图片地址或视频地址")
     private String url;
