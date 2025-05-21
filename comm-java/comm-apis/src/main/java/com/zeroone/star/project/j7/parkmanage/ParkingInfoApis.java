@@ -7,6 +7,10 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 
 import java.util.List;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.BatchAddParkingSpacesDTO;
+import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingInfoQuery;
+import com.zeroone.star.project.vo.JsonVO;
 
 /**
  * @author neko
@@ -38,4 +42,17 @@ public interface ParkingInfoApis {
      * @Return JsonVo<List<ParkingAreaVo>>> 返回包含停车场简单信息的ResultVo
      */
     public JsonVO<List<ParkingAreaVO>> listParkingAreas(ParkingAreaQuery requestParam);
+    /**
+     * 分页查询车位信息
+     * @param query 查询参数
+     * @return 车位信息
+     */
+    JsonVO<PageDTO<BatchAddParkingSpacesDTO>> queryParkingInfo(ParkingInfoQuery query);
+
+    /**
+     * 批量添加车位
+     * @param batchAddParkingSpacesDTO 批量添加车位参数
+     * @return 添加结果
+     */
+    JsonVO<String> batchAddParkingSpaces(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO);
 }
