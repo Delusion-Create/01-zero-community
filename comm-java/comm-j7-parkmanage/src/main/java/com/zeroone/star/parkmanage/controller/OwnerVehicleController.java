@@ -31,20 +31,20 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * @author neko
- * #Description：车位申请控制器
+ * #Description：业主车辆控制器
  * #Date: 2025/5/19 18:23
  */
 @RestController
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 public class OwnerVehicleController implements OwnerVehicleApis {
-    @ApiOperation(value = "查询汽车修改记录列表")
+    @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
     public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carNum) {
         return null;
     }
-    @ApiOperation(value = "查询成员车辆记录列表")
+    @ApiOperation(value = "获取成员车辆列表（条件+分页）")
     @GetMapping("member-vehicle")
     @Override
     public JsonVO<PageDTO<ModifyRecordDTO>> queryMemberVehicleList(String car_num) {
@@ -125,7 +125,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     }
 
     @GetMapping("/query-all")
-    @ApiOperation("分页查询车辆列表")
+    @ApiOperation("获取车辆列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery) {
         return JsonVO.success(null);

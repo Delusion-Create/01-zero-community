@@ -36,7 +36,23 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/property-manage/invoice")
 @Api(tags = "发票")
 public class InvoiceController implements InvoiceApis {
-    //
+
+    @ApiOperation(value = "获取发票列表 (条件+分页)")
+    @GetMapping("/query-invoice")
+    @Override
+    public JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query) {
+        return null;
+    }
+
+    @ApiOperation(value = "获取发票详情")
+    @GetMapping("/query-invoice-detail")
+    @ApiImplicitParam(name = "applyId", value = "申请ID", required = true)
+    @Override
+    public JsonVO<String> queryInvoiceDetail(String applyId) {
+        return null;
+    }
+
+
     @ApiOperation(value = "申请发票")
     @PostMapping
     @Override
@@ -57,21 +73,14 @@ public class InvoiceController implements InvoiceApis {
     public JsonVO<String> deleteInvoice(String invoiceId) {
         return null;
     }
-    @ApiOperation(value = "查询发票列表")
-    @GetMapping("/query-invoice")
-    @Override
-    public JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query) {
-         return null;
-    }
 
-    @ApiOperation(value = "获取发票详情")
-    @GetMapping("/query-invoice-detail")
-    @ApiImplicitParam(name = "applyId", value = "申请ID", required = true)
+
+    @ApiOperation(value = "上传发票")
+    @PostMapping("uploadPhoto")
     @Override
-    public JsonVO<String> queryInvoiceDetail(String applyId) {
+    public JsonVO uploadInvoicePhoto(@RequestBody InvoicePhotoUploadQuery requestParam) {
         return null;
     }
-
 
     @ApiOperation(value = "登记发票")
     @PostMapping("register")
@@ -81,10 +90,4 @@ public class InvoiceController implements InvoiceApis {
         return null;
     }
 
-    @ApiOperation(value = "上传发票")
-    @PostMapping("uploadPhoto")
-    @Override
-    public JsonVO uploadInvoicePhoto(@RequestBody InvoicePhotoUploadQuery requestParam) {
-        return null;
-    }
 }

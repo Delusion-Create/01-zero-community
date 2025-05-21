@@ -36,12 +36,7 @@ public interface ParkingInfoApis {
 	 */
 	JsonVO<Void> remove(Long psId);
 
-    /**
-     * @Description 查询停车场名称列表 (不涉及分页)
-     * @Param ParkingAreaQuery 包含停车场编号和类型的查询条件DTO
-     * @Return JsonVo<List<ParkingAreaVo>>> 返回包含停车场简单信息的ResultVo
-     */
-    public JsonVO<List<ParkingAreaVO>> listParkingAreas(ParkingAreaQuery requestParam);
+
     /**
      * 分页查询车位信息
      * @param query 查询参数

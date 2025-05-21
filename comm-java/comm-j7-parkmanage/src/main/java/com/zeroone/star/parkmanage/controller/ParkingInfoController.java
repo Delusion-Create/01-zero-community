@@ -32,7 +32,7 @@ import java.util.List;
 
 /**
  * @author neko
- * #Description：车位申请控制器
+ * #Description：车位信息控制器
  * #Date: 2025/5/19 18:23
  */
 @RestController
@@ -40,7 +40,7 @@ import java.util.List;
 @Api(tags = "车位信息")
 public class ParkingInfoController implements ParkingInfoApis {
 
-	@ApiOperation(value = "新增车位")
+	@ApiOperation(value = "添加车位")
 	@PostMapping
 	@Override
 	public JsonVO<Void> save(ParkingSpaceDTO parkingSpaceDTO) {
@@ -61,12 +61,8 @@ public class ParkingInfoController implements ParkingInfoApis {
 		return null;
 	}
 
-    @ApiOperation(value = "获取停车场名称列表")
-    @GetMapping("list")
-    public JsonVO<List<ParkingAreaVO>> listParkingAreas(ParkingAreaQuery requestParam) {
-        return null;
-    }
-    @ApiOperation("获取车位列表")
+
+    @ApiOperation("获取车位列表 (条件+分页)")
     @GetMapping
     @Override
     public JsonVO<PageDTO<BatchAddParkingSpacesDTO>> queryParkingInfo(ParkingInfoQuery query) {
