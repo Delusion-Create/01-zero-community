@@ -6,3 +6,9 @@ RepairReportPageJsonVO::Wrapper RepairReportController::execQueryAll(const Repai
 {
 	return {};
 }
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> RepairReportController::execExport(const RepairReportQuery::Wrapper& query)
+{
+	return nullptr;
+}
+
