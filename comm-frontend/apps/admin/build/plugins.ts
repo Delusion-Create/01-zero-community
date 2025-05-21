@@ -248,6 +248,14 @@ export function getPluginsList(
 					glob: "src/**/*,!src/views/**/svg/**",
 					types: true,
 				},
+				// 手动导入 插件
+				{
+					glob: "src/plugins/**/*",
+				},
+				// 手动导入 工具
+				{
+					glob: "src/utils/**/*",
+				},
 			],
 			dts: "./types/auto-imports.d.ts",
 
