@@ -24,7 +24,7 @@ public class ItemController implements ItemApis {
     
     @Override
     @GetMapping
-    @ApiOperation(value = "获取巡检项目列表")
+    @ApiOperation(value = "获取巡检项目名称列表")
     @ApiImplicitParam(name = "communityId", value = "小区编号", required = true, dataType = "String", paramType = "query")
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
         return JsonVO.success(null);
@@ -32,7 +32,7 @@ public class ItemController implements ItemApis {
     
     @Override
     @PostMapping("/query")
-    @ApiOperation(value = "分页查询巡检项目信息")
+    @ApiOperation(value = "获取巡检项目列表（条件＋分页）")
     public JsonVO<PageDTO<ItemVO>> queryItemList(@RequestBody ItemQuery query) {
         return JsonVO.success(null);
     }
