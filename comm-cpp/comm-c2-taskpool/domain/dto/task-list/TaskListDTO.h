@@ -11,13 +11,13 @@ class TaskListUpdateDTO : public oatpp::DTO
 {
 	DTO_INIT(TaskListUpdateDTO, DTO);
 	// 报修类型
-	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("task-list.field.repair_type"));
+	API_DTO_FIELD_DEFAULT(String, repairType, ZH_WORDS_GETTER("task-list.field.repair_type"));
 	// 报修人
-	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("task-list.field.repair_name"));
+	API_DTO_FIELD_DEFAULT(String, repairName, ZH_WORDS_GETTER("task-list.field.repair_name"));
 	// 联系方式
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("task-list.field.tel"));
 	// 预约时间
-	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("task-list.field.appointment_time"));
+	API_DTO_FIELD_DEFAULT(String, appointmenTime, ZH_WORDS_GETTER("task-list.field.appointment_time"));
 	// 保修内容
 	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("task-list.field.context"));
 };
@@ -29,19 +29,19 @@ class TaskListItemDTO : public TaskListUpdateDTO {
 	DTO_INIT(TaskListItemDTO, DTO);
 
 	// 工单编码（唯一标识）
-	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("task-list.field.repair_id"));
+	API_DTO_FIELD_DEFAULT(String, repairId, ZH_WORDS_GETTER("task-list.field.repair_id"));
 
 	// 位置信息
-	API_DTO_FIELD_DEFAULT(String, repair_obj_type, ZH_WORDS_GETTER("task-list.field.repair_obj_type"));
+	API_DTO_FIELD_DEFAULT(String, repairObjType, ZH_WORDS_GETTER("task-list.field.repair_obj_type"));
 
 	// 维修类型
-	API_DTO_FIELD_DEFAULT(String, maintenance_type, ZH_WORDS_GETTER("task-list.field.maintenance_type"));
+	API_DTO_FIELD_DEFAULT(String, maintenanceType, ZH_WORDS_GETTER("task-list.field.maintenance_type"));
 
 	// 提交时间
-	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("task-list.field.create_time"));
+	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("task-list.field.create_time"));
 
 	// 完成时间
-	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("task-list.field.end_time"));
+	API_DTO_FIELD_DEFAULT(String, endTime, ZH_WORDS_GETTER("task-list.field.end_time"));
 
 	// 状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("task-list.field.status"));

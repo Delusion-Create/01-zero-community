@@ -23,5 +23,3 @@ class TaskPageJsonVO : public JsonVO<TaskListPageDTO::Wrapper>
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_TASKLISTVO_H_
-
-

@@ -46,3 +46,26 @@
       tel: "13900139000"
       appointment_time: "2023-02-01 10:00"
       context: "水管漏水需要维修"
+task-detail:
+  field:
+    repair_id: "无需手动填写"
+    repair_name: "报修人"
+    tel: "联系方式"
+    repair_obj_type: "报修位置"
+    context: "报修内容"
+    staff_name: "处理人"
+    state: "工单状态"
+    remark: "处理意见"
+    start_time: "处理时间"
+    end_time: "结束时间"
+    duration: "处理耗时"
+  print:
+    summary: "工单详情打印"
+    example:
+      repairName: "张三"
+      tel: "13800138000"
+      repairObjType: "A栋101室"
+      context: "空调不制冷"
+      staff_name: "李维修"
+      state: "已完成"
+      remark: "已更换制冷剂，问题解决"

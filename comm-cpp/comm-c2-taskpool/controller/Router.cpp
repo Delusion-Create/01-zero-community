@@ -20,6 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "task-list/TaskListController.h"
+#include "task-detail/TaskDetailController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -53,6 +54,7 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(TaskListController);
+	ROUTER_SIMPLE_BIND(TaskDetailController);
 }
 
 #ifdef HTTP_SERVER_DEMO
