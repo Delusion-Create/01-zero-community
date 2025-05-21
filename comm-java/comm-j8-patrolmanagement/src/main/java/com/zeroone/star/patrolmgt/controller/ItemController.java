@@ -6,9 +6,8 @@ import com.zeroone.star.project.j8.patrolmgt.item.query.ItemQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemVO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -24,12 +23,15 @@ public class ItemController implements ItemApis {
     
     @Override
     @GetMapping
-    public JsonVO<PageDTO<ItemVO>> listItem(String communityId) {
-        return null;
+    @ApiOperation(value = "获取巡检项目列表")
+    public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
+        return JsonVO.success(null);
     }
     
     @Override
-    public JsonVO<PageDTO<ItemVO>> queryItemList(ItemQuery query) {
-        return null;
+    @PostMapping("/query")
+    @ApiOperation(value = "分页查询巡检项目信息")
+    public JsonVO<PageDTO<ItemVO>> queryItemList(@RequestBody ItemQuery query) {
+        return JsonVO.success(null);
     }
 }
