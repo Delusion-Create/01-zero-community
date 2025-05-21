@@ -1,0 +1,101 @@
+package com.zeroone.star.project.dto.contract;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import org.hibernate.validator.constraints.Length;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 描述：合同详情数据传输对象（根据ID获取）
+ * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 554461614
+ * @version 1.0.0
+ */
+@Getter
+@Setter
+@ToString
+@ApiModel("合同详情数据传输对象")
+public class ContractGetByIdDTO {
+
+    @ApiModelProperty(value = "合同名称", required = true, example = "123")
+    @NotBlank(message = "合同名称不能为空")
+    private String contractName;
+
+    @ApiModelProperty(value = "合同编号", required = true, example = "123213")
+    @NotBlank(message = "合同编号不能为空")
+    private String contractCode;
+
+    @ApiModelProperty(value = "合同类型", required = true, example = "类型2")
+    @NotBlank(message = "合同类型不能为空")
+    private String contractType;
+
+    // 甲方信息组
+    @ApiModelProperty(value = "甲方名称", required = true, example = "甲方1")
+    @NotBlank(message = "甲方名称不能为空")
+    private String partyA;
+
+    @ApiModelProperty(value = "甲方联系人", required = true, example = "甲方联系人1")
+    @NotBlank(message = "甲方联系人不能为空")
+    private String aContacts;
+
+    @ApiModelProperty(value = "甲方联系电话", required = true, example = "18812117833")
+    @NotBlank(message = "甲方联系电话不能为空")
+    private String aLink;
+
+    // 乙方信息组
+    @ApiModelProperty(value = "乙方名称", required = true, example = "业主1")
+    @NotBlank(message = "乙方名称不能为空")
+    private String partyB;
+
+    @ApiModelProperty(value = "乙方联系人", required = true, example = "业主1")
+    @NotBlank(message = "乙方联系人不能为空")
+    private String bContacts;
+
+    @ApiModelProperty(value = "乙方联系电话", required = true, example = "18812117888")
+    @NotBlank(message = "乙方联系电话不能为空")
+    private String bLink;
+
+    // 经办信息组
+    @ApiModelProperty(value = "经办人", required = true, example = "经办人3")
+    @NotBlank(message = "经办人不能为空")
+    private String operator;
+
+    @ApiModelProperty(value = "经办人电话", required = true, example = "18812117777")
+    @NotBlank(message = "经办人电话不能为空")
+    private String operatorLink;
+
+    @ApiModelProperty(value = "合同金额", required = true, example = "123.00")
+    @NotBlank(message = "合同金额不能为空")
+    private BigDecimal amount;
+
+    // 时间信息组
+    @ApiModelProperty(value = "开始时间", required = true, example = "2025-05-13 00:00")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    private LocalDateTime startTime;
+
+    @ApiModelProperty(value = "结束时间", required = true, example = "2025-05-21 00:01")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    private LocalDateTime endTime;
+
+    @ApiModelProperty(value = "签订时间", required = true, example = "2025-05-16 22:11")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    private LocalDateTime signingTime;
+
+    /**
+     * 合同附件需要单独查
+     */
+    // 附件信息
+    @ApiModelProperty(value = "合同附件URL列表")
+    private String[] attachments;
+}

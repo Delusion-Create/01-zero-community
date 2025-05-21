@@ -8,6 +8,8 @@ import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.Contract
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,17 +31,22 @@ public class DraftContractController  implements DraftContractApis {
         return null;
     }
 
+    @ApiOperation(value = "选择合同列表（条件+分页）")
+    @GetMapping("/query-contract-select")
     @Override
     public JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition) {
         return null;
     }
 
+    @ApiOperation(value = "获取合同详情")
+    @GetMapping("/query-by-id")
     @Override
     public JsonVO<ContractDTO> queryById(String id) {
         return null;
     }
 
-    @Override
+    @ApiOperation(value = "获取合同修改记录（条件+分页）")
+    @GetMapping("/query-contract-change-plan-by-id")
     public JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition) {
         return null;
     }
