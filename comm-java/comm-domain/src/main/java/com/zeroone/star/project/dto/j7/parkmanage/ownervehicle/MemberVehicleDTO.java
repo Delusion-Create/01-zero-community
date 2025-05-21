@@ -1,0 +1,28 @@
+package com.zeroone.star.project.dto.j7.parkmanage.ownervehicle;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+@Data
+@ApiModel(value = "成员车辆模型")
+public class MemberVehicleDTO {
+    @ApiModelProperty(value = "车牌号",example = "京A411111")
+    private String carNum;
+    @ApiModelProperty(value = "房屋号",example = "2-1-1")
+    private String roomNum;
+    @ApiModelProperty(value = "车辆品牌",example = "宝马")
+    private String carBrand;
+    @ApiModelProperty(value = "车辆类型",example = "家用小汽车")
+    private String carType;
+    @ApiModelProperty(value = "车辆颜色",example = "白色")
+    private String carColor;
+    @ApiModelProperty(value = "业主名字",example = "asasddddd")
+    private String name;
+    @ApiModelProperty(value = "业主电话",example = "19803252837")
+    private String tel;
+    @ApiModelProperty(value = "车场编号",example = "999999999")
+    private String psNum;
+    @ApiModelProperty(value = "车位编号",example = "9876543200")
+    private String paNum;
+}
