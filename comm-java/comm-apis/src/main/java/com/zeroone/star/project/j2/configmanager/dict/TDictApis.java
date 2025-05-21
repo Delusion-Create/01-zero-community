@@ -1,7 +1,6 @@
-package com.zeroone.star.project.j2.configmanager;
+package com.zeroone.star.project.j2.configmanager.dict;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.AddTDictDTO;
 import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.DictionaryDTO;
 import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.TDictDTO;
 import com.zeroone.star.project.query.j2.configmanager.sys.dictionary.DictionaryQuery;
