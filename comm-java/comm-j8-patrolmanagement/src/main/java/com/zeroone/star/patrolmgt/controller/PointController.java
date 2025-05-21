@@ -10,6 +10,7 @@ import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -70,4 +71,12 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         }
     }
 
+    //Niu
+    @ApiOperation(value = "删除巡检点")
+    @DeleteMapping("/remove-point")
+    @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
+    @Override
+    public JsonVO<String> removePoint(String inspectionId) {
+        return null;
+    }
 }

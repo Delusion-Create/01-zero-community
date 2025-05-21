@@ -14,30 +14,37 @@ import org.springframework.validation.annotation.Validated;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author Susu // TODO 修改为你的名字
+ * @author Susu Niu
  * @version 1.0.0
  */
 public interface PointApis {
 
-    /**
+    /**su
      * 分页查询巡检点列表
      * @param query 查询条件和分页参数对象
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
     JsonVO<PageDTO<PointDTO>> queryPointList(PointQuery query);
 
-    /**
+    /**su
      * 选择巡检点时分页查询巡检点列表
      * @param query 查询条件和分页参数对象
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
     JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query); // 新增接口方法
 
-    /**
+    /**su
      * 修改巡检点信息
      * @param pointDto 包含巡检点ID和待更新的字段信息的PointDTO对象
      * @return 操作结果消息
      */
     JsonVO<String> modifyPoint(@Validated PointDTO pointDto); // Using @Validated
 
+    /**Niu
+     * 删除巡检点
+     * @param inspectionId 巡检点编号
+     * @return 删除结果
+     */
+    ////
+    JsonVO<String> removePoint(String inspectionId);
 }
