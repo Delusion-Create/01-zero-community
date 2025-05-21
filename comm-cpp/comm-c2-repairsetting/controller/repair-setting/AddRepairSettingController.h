@@ -18,21 +18,21 @@ public:
 	ENDPOINT_INFO(addRepairSettingModify) {
 		// 定义接口通用信息
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.controller.addrsetting"), AddRepairSettingPageJsonVo::Wrapper);
-		// 定义修改查询参数描述
+		// 定义修改参数描述
 		// 类型名称
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.get.rway"), ZH_WORDS_GETTER("repairsetting.defaultname.typename"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairsetting.get.retypename"), ZH_WORDS_GETTER("repairsetting.get.retypename"), true);
 		// 报修类型设置
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairsetting.get.retypesetting"), ZH_WORDS_GETTER("repairsetting.get.retypesetting"), true);
-		//// 派单方式 100 抢单 200 指派 300 轮训
-		//API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.get.rway"), ZH_WORDS_GETTER("repairsetting.get.cid"), true);
-		//// 区域（小区分片ID）（需外联）
-		//API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.get.cid"), ZH_WORDS_GETTER("repairsetting.get.cid"), true);
-		//// 业主端展示 Y 是  N 否
-		//API_DEF_ADD_QUERY_PARAMS(String, "is_show", ZH_WORDS_GETTER("repairsetting.get.ishow"), ZH_WORDS_GETTER("repairsetting.get.ishow"), true);
-		//// 通知方式，SMS 短信 WECHAT 微信
-		//API_DEF_ADD_QUERY_PARAMS(String, "notify_way", ZH_WORDS_GETTER("repairsetting.get.nway"), ZH_WORDS_GETTER("repairsetting.get.nway"), true);
-		//// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-		//API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.get.rvisitflag"), ZH_WORDS_GETTER("repairsetting.get.rvisitflag"), true);
+		// 派单方式 100 抢单 200 指派 300 轮训
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.get.rway"), ZH_WORDS_GETTER("repairsetting.get.cid"), true);
+		// 区域（小区分片ID）（需外联）
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.get.cid"), ZH_WORDS_GETTER("repairsetting.get.cid"), true);
+		// 业主端展示 Y 是  N 否
+		API_DEF_ADD_QUERY_PARAMS(String, "is_show", ZH_WORDS_GETTER("repairsetting.get.ishow"), ZH_WORDS_GETTER("repairsetting.get.ishow"), true);
+		// 通知方式，SMS 短信 WECHAT 微信
+		API_DEF_ADD_QUERY_PARAMS(String, "notify_way", ZH_WORDS_GETTER("repairsetting.get.nway"), ZH_WORDS_GETTER("repairsetting.get.nway"), true);
+		// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
+		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.get.rvisitflag"), ZH_WORDS_GETTER("repairsetting.get.rvisitflag"), true);
 		// 定义二进制流请求方式，用于选择上传文件
 		info->addConsumes<oatpp::swagger::Binary>("application/octet-stream");
 	}

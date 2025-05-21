@@ -1,5 +1,4 @@
 ﻿repairsetting:
- # 后面很多要调这个中文词典，先不改get这个名字
  get:
   retypename: 请输入类型名称
   rway: 请选择派单方式
@@ -15,5 +14,5 @@
   addrsetting: 添加报修设置类型
   revisersetting: 修改报修设置类型
 # 暂时没用
- defaultname:
-  typename: 修水管
+# defaultname:
+#  typename: 修水管
