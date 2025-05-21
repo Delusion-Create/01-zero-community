@@ -13,9 +13,9 @@ import lombok.Data;
  */
 @ApiModel("房屋产权详情模型")
 @Data
-public class PropertyDetailDTO extends PropertyDTO {
+public class PropertyDetailDTO  {
     @ApiModelProperty(value="产权登记详情身份证", example = "112022122438600864",required = true)
-    private  String prrrId;
+    private  String prrdId;
 
     @ApiModelProperty(value="材料类型", example = "001",required = true)
     private  String security;//00sec1身份证,002购房合同,003维修基金,004契税

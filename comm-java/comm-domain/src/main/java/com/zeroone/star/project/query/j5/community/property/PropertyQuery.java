@@ -7,11 +7,11 @@ import lombok.Data;
 
 /**
  * <p>
- * 描述：查询房屋产权的参数
+ * 描述：查询房屋产权列表的参数
  * </p>
  * @author 苏坡man
  */
-@ApiModel("分页查询房屋产权")
+@ApiModel("分页查询房屋产权列表")
 @Data
 public class PropertyQuery extends PageQuery {
 
