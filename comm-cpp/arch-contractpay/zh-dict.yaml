@@ -1,0 +1,10 @@
+﻿contractpay:
+ get:
+  query: 获取合同费用列表
+ post:
+  add: 创建合同费用
+ field:
+  idle: 合同收费
+  code: 合同编码  
+  name: 合同名称
+  type: 合同类型  

@@ -4,10 +4,10 @@
 cmake_minimum_required (VERSION 3.8)
 
 # 标记是否是示例架构模块，业务模块需要将此致修改为false
-set(IS_ARCH_DEMO true)
+set(IS_ARCH_DEMO false)
 
 # 设置文件名称
-set (appName arch-demo)
+set (appName arch-contractpay)
 
 # 包含库目录
 include_directories ("./")
@@ -24,7 +24,7 @@ if(UNIX)
 	link_directories (${PROJECT_SOURCE_DIR}/lib-common/lib64)
 	link_directories (${PROJECT_SOURCE_DIR}/lib-oatpp/lib64)
 	link_directories (${PROJECT_SOURCE_DIR}/lib-dy/lib64)
-# 如果是Windows环境
+# 如果是Windows环境 
 elseif(WIN32)
 	link_directories (${PROJECT_SOURCE_DIR}/lib-common/${ZO_LB_NAME}/${ZO_LBT_NAME})
 	link_directories (${PROJECT_SOURCE_DIR}/lib-oatpp/${ZO_LB_NAME}/openssl)
