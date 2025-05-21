@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRWORKERVO_H_
 #define _REPAIRWORKERVO_H_
 
@@ -7,8 +7,15 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+class RepairWorkerJsonVO : public JsonVO<RepairWorkerNameDTO::Wrapper> {
+	DTO_INIT(RepairWorkerJsonVO, JsonVO<RepairWorkerNameDTO::Wrapper>);
+};
+//class SampleJsonVO : public JsonVO<SampleDTO::Wrapper> {
+//	DTO_INIT(SampleJsonVO, JsonVO<SampleDTO::Wrapper>);
+//};
+
 /**
- * ¶¨ÒåÒ»¸öÓÃ»§ĞÅÏ¢ÏÔÊ¾JsonVO¶ÔÏó£¬ÓÃÓÚÏìÓ¦¸ø¿Í»§¶Ë
+ * å®šä¹‰ä¸€ä¸ªç”¨æˆ·ä¿¡æ¯æ˜¾ç¤ºJsonVOå¯¹è±¡ï¼Œç”¨äºå“åº”ç»™å®¢æˆ·ç«¯
  */
 class RepairWorkerJsonVO : public JsonVO<RepairWorkerDTO::Wrapper>
 {
@@ -16,7 +23,7 @@ class RepairWorkerJsonVO : public JsonVO<RepairWorkerDTO::Wrapper>
 };
 
 /**
- * ¶¨ÒåÒ»¸öÓÃ»§ĞÅÏ¢·ÖÒ³ÏÔÊ¾JsonVO¶ÔÏó£¬ÓÃÓÚÏìÓ¦¸ø¿Í»§¶Ë
+ * å®šä¹‰ä¸€ä¸ªç”¨æˆ·ä¿¡æ¯åˆ†é¡µæ˜¾ç¤ºJsonVOå¯¹è±¡ï¼Œç”¨äºå“åº”ç»™å®¢æˆ·ç«¯
  */
 class RepairWorkerPageJsonVO : public JsonVO<RepairWorkerPageDTO::Wrapper>
 {

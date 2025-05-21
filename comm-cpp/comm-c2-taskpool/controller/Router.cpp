@@ -55,7 +55,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 
 	ROUTER_SIMPLE_BIND(TaskListController);
-	ROUTER_SIMPLE_BIND(TaskDetailController)
+	ROUTER_SIMPLE_BIND(TaskDetailController);
 }
 
 #ifdef HTTP_SERVER_DEMO
