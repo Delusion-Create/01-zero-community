@@ -40,6 +40,9 @@ type:
   status: 数据状态
 
 refund:
+ download:
+   summary1: 导出退费审核
+   summary2: 退费审核报表
  field:
   review_state: 审核状态
   revies_reason: 审核原因
@@ -60,6 +63,7 @@ arrears_reminders:
  state: 状态
  payer_obj_name: 付费对象名称
  remark:   说明
+
 supplementrecepit:
  filed:
   select: 查询补打收据
@@ -158,10 +162,6 @@ owe:
     summary1: 导出欠费列表
     summary2: 欠费报表
 
-refund:
-  download:
-    summary1: 导出退费审核
-    summary2: 退费审核报表
 
 cancellationfee:
  get:
