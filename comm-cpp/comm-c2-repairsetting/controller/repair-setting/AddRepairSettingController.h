@@ -17,7 +17,7 @@ public:
 	// 定义修改用户信息端点描述
 	ENDPOINT_INFO(addRepairSettingModify) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair-setting.addRepairSettingModify"), AddRepairSettingPageJsonVo::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.controller.addrsetting"), AddRepairSettingPageJsonVo::Wrapper);
 		// 定义修改查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(Int32, "age", ZH_WORDS_GETTER("aaa"), 100, false);
 		API_DEF_ADD_QUERY_PARAMS(String, "nickname", ZH_WORDS_GETTER("bbb"), "cccc", false);

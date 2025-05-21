@@ -10,3 +10,7 @@
   nway:
   rvisitflag: 请选择是否回访
   type: 修水管
+ controller:
+  getrsetting: 获取报修设置类型
+  addrsetting: 添加报修设置类型
+  revisersetting: 修改报修设置类型

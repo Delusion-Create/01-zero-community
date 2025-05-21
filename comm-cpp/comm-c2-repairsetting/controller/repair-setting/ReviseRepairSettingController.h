@@ -13,11 +13,12 @@ class ReviseRepairSettingController : public oatpp::web::server::api::ApiControl
 	API_ACCESS_DECLARE(ReviseRepairSettingController);
 public:
 	// 3.1 定义修改接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("aaa"), reviseRepairSettingmodify, ReviseRepairSettingJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.controller.revisersetting"), reviseRepairSettingmodify, ReviseRepairSettingJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/ReviseRepairSettingController", reviseRepairSettingmodify, BODY_DTO(ReviseRepairSettingDTO::Wrapper, dto), execModifySample(dto, authObject->getPayload()));
+	
 private:
-	// 3.3 演示修改数据
+	// 修改数据
 	ReviseRepairSettingJsonVO::Wrapper execModifySample(const ReviseRepairSettingDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
