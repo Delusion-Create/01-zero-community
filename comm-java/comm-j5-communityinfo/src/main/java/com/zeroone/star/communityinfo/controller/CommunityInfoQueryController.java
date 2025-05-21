@@ -23,7 +23,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/info/communityinfo")
-@Api(tags = "小区信息-查询")
+@Api(tags = "小区信息")
 public class CommunityInfoQueryController implements CommunityInfoQueryApis {
 
     @ApiOperation("获取小区列表（条件+分页）")

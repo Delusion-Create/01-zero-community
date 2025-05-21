@@ -20,17 +20,17 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/community/notepad/owner")
-@Api(tags = "业务受理-业主反馈")
+@Api(tags = "业务受理")
 public class NotepadOwnerController implements NotepadOwnerApis {
 
-    @ApiOperation("分页查询业主反馈")
+    @ApiOperation("获取业主反馈列表（条件+分页）")
     @GetMapping("query-page")
     @Override
     public JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query) {
         return null;
     }
 
-    @ApiOperation("新增业主反馈")
+    @ApiOperation("添加业主反馈")
     @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {

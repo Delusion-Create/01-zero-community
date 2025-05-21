@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/community/renovation-record")
-@Api(tags = "房屋装修-跟进记录")
+@Api(tags = "房屋装修")
 public class RenovationRecordController implements RenovationRecordApis {
 
     @ApiOperation(value = "获取跟进记录列表（条件+分页）")

@@ -40,7 +40,7 @@ public class MyCommunityController implements MyCommunityApis {
      */
     @PutMapping("modify-my-community")
     @Override
-    @ApiOperation("修改入驻小区")
+    @ApiOperation("修改入驻小区（部分信息）")
     public JsonVO<String> modifyMyCommunity(@RequestBody MyCommunityDTO myCommunityDTO) {
         return null;
     }

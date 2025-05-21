@@ -19,27 +19,27 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RestController
 @RequestMapping("/community/property")
-@Api(tags = "产权登记-增删改")
+@Api(tags = "产权登记")
 public class PropertyUpdateController implements PropertyUpdateApis {
     @PostMapping("/add-property")
-    @ApiOperation(value = "添加产权")
+    @ApiOperation(value = "添加房屋产权")
     public JsonVO<String> addProperty(@Validated  @RequestBody PropertyAddDTO addDto) {
         return JsonVO.success("1");
     }
 
-    @ApiOperation(value = "根据产权Id删除")
+    @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
     public JsonVO<String> deleteProperty( String prrId) {
         return JsonVO.success("1");
     }
 
-    @ApiOperation(value = "修改产权")
+    @ApiOperation(value = "修改房屋产权")
     @PutMapping("/modify-property")
     public JsonVO<String> modifyProperty(@Validated @RequestBody PropertyDTO propertyDto) {
         return JsonVO.success("1");
     }
 
-    @ApiOperation(value = "修改附件" )
+    @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
     public JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDTO propertyDto) {
         return JsonVO.success("1");

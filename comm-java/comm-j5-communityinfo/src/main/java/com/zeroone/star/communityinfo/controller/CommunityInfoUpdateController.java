@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/info/communityinfo")
-@Api(tags = "小区信息-增删改")
+@Api(tags = "小区信息")
 public class CommunityInfoUpdateController implements CommunityInfoUpdateApis {
     @ApiOperation("添加小区")
     @PostMapping("/add-community")

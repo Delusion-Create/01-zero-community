@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/community/renovation")
-@Api(tags = "房屋装修-基础接口")
+@Api(tags = "房屋装修")
 public class RenovationController implements RenovationApis {
     @ApiOperation(value = "获取装修列表(条件+分页)")
     @GetMapping("/query")

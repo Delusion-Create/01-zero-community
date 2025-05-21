@@ -23,15 +23,15 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/community/publicity")
-@Api(tags = "小区公示-查询")
+@Api(tags = "小区公示")
 public class PublicityQueryController implements PublicityQueryApis {
-    @ApiOperation("查询公示列表")
+    @ApiOperation("获取公示列表（条件+分页）")
     @GetMapping("query-publicity-list")
     @Override
     public JsonVO<PageDTO<PublicityDTO>>  queryPublicityList(PublicityQuery query) {
         return null;
     }
-    @ApiOperation("查看公示详情")
+    @ApiOperation("获取公示详情")
     @GetMapping("query-publicity-detail")
     @Override
     public JsonVO<PageDTO<PublicityDetailDTO>> queryPublicityDetail(PublicityDetailQuery query) {

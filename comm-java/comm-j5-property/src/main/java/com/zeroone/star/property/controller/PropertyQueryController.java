@@ -22,15 +22,15 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/community/property")
-@Api(tags = "产权登记-查询")
+@Api(tags = "产权登记")
 public class PropertyQueryController implements PropertyQueryApis {
-    @ApiOperation("查询房屋产权列表")
+    @ApiOperation("获取房屋产权列表（条件+分页）")
     @GetMapping("query-property-list")
     @Override
     public JsonVO<PageDTO<PropertyPageDTO>> queryPropertyList(PropertyQuery query) {
         return null;
     }
-    @ApiOperation("查看房屋产权详情")
+    @ApiOperation("获取房屋产权详情")
     @GetMapping("query-property-detail")
     @Override
     public JsonVO<PageDTO<PropertyDetailDTO>> queryPropertyDetail(PropertyDetailQuery query) {return null;}

@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/community/building")
 @Api(tags = "楼栋结构图")
 public class BuildingController implements BuildingApis {
-    @ApiOperation("查询楼栋结构图")
+    @ApiOperation("获取指定单元楼栋结构")
     @Override
     @GetMapping("query-building-room")
     public JsonVO<List<BuildingRoomVO>> queryRoomStructure(BuildingRoomQuery query) {

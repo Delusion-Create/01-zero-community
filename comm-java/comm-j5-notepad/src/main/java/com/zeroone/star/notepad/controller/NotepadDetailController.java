@@ -20,7 +20,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/community/notepad/detail")
-@Api(tags = "业务受理-跟进记录")
+@Api(tags = "业务受理")
 public class NotepadDetailController implements NotepadDetailApis {
 
     /**
