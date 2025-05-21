@@ -14,11 +14,11 @@ public class AddCommitteeDTO {
     @ApiModelProperty(value = "姓名", example = "张三", required = true)
     private String name;
 
-    @ApiModelProperty(value = "性别", example = "男", required = true)
-    private String gender;
+    @ApiModelProperty(value = "性别", example = "B", required = true)
+    private String sex;
 
-    @ApiModelProperty(value = "电话", example = "13333333333", required = true)
-    private String phone;
+    @ApiModelProperty(value = "联系方式", example = "13333333333", required = true)
+    private String link;
 
     @ApiModelProperty(value = "身份证号", example = "420403199911117323", required = true)
     private String idCard;
@@ -32,18 +32,21 @@ public class AddCommitteeDTO {
     @ApiModelProperty(value = "岗位", example = "保安", required = true)
     private String post;
 
-    @ApiModelProperty(value = "届期", example = "2021", required = true)
-    private Integer period;
-
-    @ApiModelProperty(value = "任期（年）", example = "2", required = true)
-    private Integer term;
-
-    @ApiModelProperty(value = "状态", example = "在职", required = true)
-    private String status;
-
     @ApiModelProperty(value = "岗位描述", example = "负责小区门口安全巡逻", required = false)
     private String postDesc;
 
+    @ApiModelProperty(value = "任职时间", example = "2022", required = true)
+    private String appointTime;
+
+    @ApiModelProperty(value = "任期", example = "1", required = true)
+    private String curTime;
+
+    @ApiModelProperty(value = "状态", example = "1000", required = true)
+    private String state;
+
     @ApiModelProperty(value = "备注", example = "无", required = false)
     private String remark;
+
+    //@ApiModelProperty(value = "所属社区", example = "2024022655510404", required = true)
+    //private String communityId;
 }

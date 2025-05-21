@@ -20,6 +20,6 @@ public interface CommitteeApis {
     JsonVO<String> modifyCommittee(CommitteeDTO committeeDTO);
 
     @ApiOperation("删除业委会")
-    @ApiImplicitParam(name = "committeeId", value = "业委会编号", required = true, dataType = "String", paramType = "query")
-    JsonVO<String> removeCommittee(String committeeId);
+    @ApiImplicitParam(name = "ocId", value = "业委会编号（oc_id）", required = true, dataType = "String", paramType = "query")
+    JsonVO<String> removeCommittee(String ocId);
 }

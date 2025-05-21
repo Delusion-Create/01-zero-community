@@ -12,5 +12,5 @@ import lombok.Data;
 public class CommitteeDTO extends AddCommitteeDTO {
 
     @ApiModelProperty(value = "业委会编号", example = "102025025155370004", required = true)
-    private String committeeId;
+    private String ocId;
 }

@@ -34,9 +34,9 @@ public class CommitteeController implements CommitteeApis {
 
     @Override
     @ApiOperation("删除业委会")
-    @ApiImplicitParam(name = "committeeId", value = "业委会编号", required = true, dataType = "String", paramType = "query")
+    @ApiImplicitParam(name = "ocId", value = "业委会编号（oc_id）", required = true, dataType = "String", paramType = "query")
     @DeleteMapping
-    public JsonVO<String> removeCommittee(@RequestParam String committeeId) {
+    public JsonVO<String> removeCommittee(@RequestParam String ocId) {
         return null;
     }
 
