@@ -1,7 +1,8 @@
-package parkingSpace.controller;
+package com.zeroone.star.parkmanage.controller;
 
-import com.zeroone.star.project.j1.parkingarea.ParkingAreaApis;
-import com.zeroone.star.project.j7.jinhaze.dto.ParkingSpaceDTO;
+
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
+import com.zeroone.star.project.j7.parkmanage.ParkingInfoApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/parkingSpace")
 @Api(tags = "parkingSpace")
-public class ParkingSpaceController implements ParkingAreaApis {
+public class ParkingSpaceController implements ParkingInfoApis {
 	@ApiOperation(value = "新增车位")
 	@PostMapping
 	@Override

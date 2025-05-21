@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j7.jinhaze.dto;
+package com.zeroone.star.project.dto.j7.parkmanage.parkinginfo;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import io.swagger.annotations.ApiModel;
