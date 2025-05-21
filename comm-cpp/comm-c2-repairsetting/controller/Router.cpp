@@ -28,6 +28,7 @@
 #endif
 #include "repair-setting/GetRepairSettingController.h"
 #include "repair-setting/AddRepairSettingController.h"
+#include "repair-setting/ReviseRepairSettingController.h"
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
@@ -55,6 +56,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(GetRepairSettingController);
 	ROUTER_SIMPLE_BIND(AddRepairSettingController);
+	ROUTER_SIMPLE_BIND(ReviseRepairSettingController);
 }
 
 #ifdef HTTP_SERVER_DEMO
