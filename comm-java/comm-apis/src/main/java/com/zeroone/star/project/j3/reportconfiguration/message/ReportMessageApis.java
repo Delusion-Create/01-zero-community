@@ -43,14 +43,8 @@ public interface ReportMessageApis {
      * @param query 查询条件
      * @return
      */
-    public JsonVO<List<ReportComponentRelVo>> ComponentRelPageList(ReportComponentRelQuery query);
+    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(ReportComponentRelQuery query);
 
-    /**
-     * 查询所有组件
-     * @param pageQuery 分页查询
-     * @return
-     */
-    public JsonVO<List<ReportComponentVo>> ComponentPageList(PageQuery pageQuery);
 
     /**
      * 对报表添加组件关系
