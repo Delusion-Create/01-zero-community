@@ -23,6 +23,8 @@ repairworker:
  add-summary: 添加维修工人
  field:
   name: 姓名
+  photo_path: 照片路径
+  org_id: 组织ID
   age: 年龄
   tel: 手机号
   sex: 性别
