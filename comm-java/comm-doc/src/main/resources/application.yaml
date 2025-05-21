@@ -3,7 +3,7 @@ server:
 spring:
   application:
     name: ${sn.doc}
-#knife4j:
+#  knife4j:
 #  enableAggregation: true
 #  nacos:
 #    enable: true
