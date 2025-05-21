@@ -1,0 +1,9 @@
+depositReport:
+ get:
+  summary: 查询押金报表
+ number: 报表编号
+ id: 编号
+ group:
+  number: 组编号
+ option:
+  title: 选项标题
