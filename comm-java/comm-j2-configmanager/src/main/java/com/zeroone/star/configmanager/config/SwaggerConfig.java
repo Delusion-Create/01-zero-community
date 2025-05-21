@@ -24,6 +24,6 @@ public class SwaggerConfig {
     @Bean
     Docket sampleApi(){
         // 根据controller包下的注解构建 Swagger 配置
-        return SwaggerCore.defaultDocketBuilder("字典类型模块", "com.zeroone.star.configmanager.controller", "configmanager");
+        return SwaggerCore.defaultDocketBuilder("配置管理模块", "com.zeroone.star.configmanager.controller", "configmanager");
     }
 }

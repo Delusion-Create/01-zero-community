@@ -1,6 +1,5 @@
 package com.zeroone.star.configmanager.controller;
 
-
 import com.zeroone.star.configmanager.entity.DictSpec;
 import com.zeroone.star.configmanager.service.IDictSpecService;
 import com.zeroone.star.configmanager.service.impl.MsDictSpecMapper;
@@ -12,14 +11,10 @@ import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 import javax.annotation.Resource;
-import javax.validation.constraints.NotNull;
 import java.util.List;
 
 /**
@@ -47,12 +42,13 @@ public class DictSpecController implements DictSpecApis {
     @ApiOperation(value = "添加字典类型")
     @Override
     public JsonVO<String> addDictSpec(@Validated @RequestBody DictSpecAddDTO addDto) {
-        if (service.save(ms.addDtoToDo(addDto)))
-            return JsonVO.success("添加成功");
+        DictSpec dictSpec = ms.addDtoToDo(addDto);
+        if (service.save(dictSpec))
+            return JsonVO.success(dictSpec.getSpecId());
         return JsonVO.fail("添加失败");
     }
 
-    @PostMapping("/modify-dict-spec")
+    @PutMapping ("/modify-dict-spec")
     @ApiOperation(value = "修改字典类型")
     @Override
     public JsonVO<String> modifyDictSpec(@Validated @RequestBody DictSpecDTO dto) {
