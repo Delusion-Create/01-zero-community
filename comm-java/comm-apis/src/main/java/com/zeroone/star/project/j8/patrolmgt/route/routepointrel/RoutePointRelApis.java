@@ -10,7 +10,7 @@ public interface RoutePointRelApis {
 
 
     //分页查询新可增巡检路线巡检点
-    JsonVO<List<String>> queryRoutePointRelList(AddRoutePointRelListDTO addRoutePointRelListDTO);
+    JsonVO<List<String>> addRoutePointRelList(AddRoutePointRelListDTO addRoutePointRelListDTO);
 
     // 根据传入的RoutePointRelImagesDTO对象，修改对应的路巡检点的，并返回修改后的JsonVO<String>对象
     JsonVO<String>  modifyRoutePointRelImages(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO,String PointRelId);
