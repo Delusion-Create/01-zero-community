@@ -15,19 +15,19 @@ import org.springframework.web.bind.annotation.*;
  */
 @Api(tags = "业委会")
 @RestController
-@RequestMapping("/committee")
+@RequestMapping("j8-housemgt/committee")
 public class CommitteeController implements CommitteeApis {
 
     @Override
     @ApiOperation("新增业委会")
-    @PostMapping
+    @PostMapping("/add-committee")
     public JsonVO<String> addCommittee(@RequestBody AddCommitteeDTO addCommitteeDTO) {
         return null;
     }
 
     @Override
     @ApiOperation("修改业委会")
-    @PutMapping
+    @PutMapping("/modify-committee")
     public JsonVO<String> modifyCommittee(@RequestBody CommitteeDTO committeeDTO) {
         return null;
     }
@@ -35,7 +35,7 @@ public class CommitteeController implements CommitteeApis {
     @Override
     @ApiOperation("删除业委会")
     @ApiImplicitParam(name = "ocId", value = "业委会编号（oc_id）", required = true, dataType = "String", paramType = "query")
-    @DeleteMapping
+    @DeleteMapping("/remove-committee")
     public JsonVO<String> removeCommittee(@RequestParam String ocId) {
         return null;
     }

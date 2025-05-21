@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.*;
 public class ItemController implements ItemApis {
 
     @Override
-    @GetMapping
+    @GetMapping("/query-item-name-list")
     @ApiOperation(value = "获取巡检项目名称列表")
     @ApiImplicitParam(name = "communityId", value = "小区编号", required = true, dataType = "String", paramType = "query")
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
@@ -37,7 +37,7 @@ public class ItemController implements ItemApis {
     }
 
     @Override
-    @PostMapping("/query")
+    @PostMapping("/query-item-list")
     @ApiOperation(value = "获取巡检项目列表（条件＋分页）")
     public JsonVO<PageDTO<ItemVO>> queryItemList(@RequestBody ItemQuery query) {
         return JsonVO.success(null);

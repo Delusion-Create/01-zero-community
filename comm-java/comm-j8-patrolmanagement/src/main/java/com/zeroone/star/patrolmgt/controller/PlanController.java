@@ -25,7 +25,7 @@ public class PlanController implements PlanApis {
     }
 
     @ApiOperation("获取巡检计划详情")
-    @GetMapping("/plan-plan-detail")
+    @GetMapping("/query-plan-detail")
     @Override
     public JsonVO<PlanHeadDetaiDTO> queryPlanDetail(String planId) {
         return null;

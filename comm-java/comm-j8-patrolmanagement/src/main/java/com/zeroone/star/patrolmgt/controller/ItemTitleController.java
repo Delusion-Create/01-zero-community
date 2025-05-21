@@ -20,11 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/patrolmgt/item-title")
+@RequestMapping("/patrolmgt/item")
 @Api(tags = "巡检项目")
 public class ItemTitleController implements ItemTitleApis {
     @Override
-    @PostMapping("/query")
+    @PostMapping("/query-inspection-item-list")
     @ApiOperation(value = "获取巡检题目列表（条件＋分页")
     public JsonVO<PageDTO<ItemTitleVO>> queryItemTitleList(@RequestBody ItemTitleQuery query) {
         return JsonVO.success(null);
