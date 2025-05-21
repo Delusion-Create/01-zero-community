@@ -1,4 +1,4 @@
-#ifndef _GETREPAIRSETTINGVO_H_
+ï»¿#ifndef _GETREPAIRSETTINGVO_H_
 #define _GETREPAIRSETTINGVO_H_
 
 #include "../../GlobalInclude.h"
@@ -7,7 +7,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * ¶¨ÒåÒ»¸ö»ñÈ¡ÏêÏ¸±¨ĞŞÉèÖÃÀàĞÍÁĞ±íµÄÊı¾İµÄJsonVO¶ÔÏó£¬ÓÃÓÚÏìÓ¦¸ø¿Í»§¶Ë
+ * å®šä¹‰ä¸€ä¸ªè·å–è¯¦ç»†æŠ¥ä¿®è®¾ç½®ç±»å‹åˆ—è¡¨çš„æ•°æ®çš„JsonVOå¯¹è±¡ï¼Œç”¨äºå“åº”ç»™å®¢æˆ·ç«¯
  */
 class GetDetailRepairSettingJsonVO : public JsonVO<GetDetailRepairSettingDTO::Wrapper>
 {
@@ -15,7 +15,7 @@ class GetDetailRepairSettingJsonVO : public JsonVO<GetDetailRepairSettingDTO::Wr
 };
 
 /**
- * ¶¨ÒåÒ»¸ö»ñÈ¡ÏêÏ¸±¨ĞŞÉèÖÃÀàĞÍÁĞ±íµÄÊı¾İµÄ·ÖÒ³ÏÔÊ¾JsonVO¶ÔÏó£¬ÓÃÓÚÏìÓ¦¸ø¿Í»§¶Ë
+ * å®šä¹‰ä¸€ä¸ªè·å–è¯¦ç»†æŠ¥ä¿®è®¾ç½®ç±»å‹åˆ—è¡¨çš„æ•°æ®çš„åˆ†é¡µæ˜¾ç¤ºJsonVOå¯¹è±¡ï¼Œç”¨äºå“åº”ç»™å®¢æˆ·ç«¯
  */
 class GetRepairSettingPageJsonVO : public JsonVO<GetRepairSettingPageDTO::Wrapper>
 {
