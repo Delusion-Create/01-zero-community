@@ -49,6 +49,8 @@ const tableData = ref<房屋装修_列表数据[]>(
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
+	adaptive: true,
+	highlightCurrentRow: true,
 	data: tableData.value,
 
 	columns: [
