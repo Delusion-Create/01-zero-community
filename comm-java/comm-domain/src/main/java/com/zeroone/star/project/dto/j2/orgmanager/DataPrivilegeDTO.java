@@ -7,7 +7,7 @@ import lombok.Data;
 
 @ApiModel(value = "数据权限传输模型")
 @Data
-public class DataPrivilegeDTO {
-    @ApiModelProperty(value = "数据权限ID",example = "102025051938291445")
+public class DataPrivilegeDTO extends DataPrivilegeAddDTO{
+    @ApiModelProperty(value = "数据权限ID",example = "102025051938291445",required = true)
     private String dpId;
 }
