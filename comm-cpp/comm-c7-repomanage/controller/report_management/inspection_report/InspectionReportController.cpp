@@ -19,8 +19,21 @@
 #include "stdafx.h"
 #include "InspectionReportController.h"
 
-InspectionPointStatisticPageJsonVO::Wrapper InspectionReportController::execQueryAll(const InspectionReportQuery::Wrapper& query)
+InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController::execQueryAll(const InspectionReportQuery::Wrapper& query)
 {
 
 	return InspectionPointStatisticPageJsonVO::Wrapper();
+}
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>InspectionReporStatisticsController::execExportInspectionStatisticsTable(const InspectionReportQuery::Wrapper& query)
+{
+	return nullptr;
+}
+InspectionPointStatisticPageJsonVO::Wrapper todayInspectionTableController::execQueryAll(const todayInspectionTableQuery::Wrapper& query)
+{
+
+	return InspectionPointStatisticPageJsonVO::Wrapper();
+}
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>todayInspectionTableController::execExportTodayInspectionTable(const todayInspectionTableQuery::Wrapper& query)
+{
+	return nullptr;
 }
