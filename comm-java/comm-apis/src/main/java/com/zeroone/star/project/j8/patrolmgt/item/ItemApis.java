@@ -13,7 +13,7 @@ import com.zeroone.star.project.vo.JsonVO;
 public interface ItemApis {
     /**
      * 获取巡检项目列表
-     * @param query 查询数据对象
+     * @param communityId 查询数据对象
      * @return      查询结果
      */
     JsonVO<PageDTO<ItemVO>> listItem(String communityId);
