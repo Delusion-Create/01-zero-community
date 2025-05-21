@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @ApiModel("我的小区数据展示模型")
-public class MycommunityVO {
+public class MyCommunityVO {
     @ApiModelProperty(value = "小区名称",example = "物联网同步小区")
     private String name;
     @ApiModelProperty(value = "小区编码",example = "2024012252790005")
