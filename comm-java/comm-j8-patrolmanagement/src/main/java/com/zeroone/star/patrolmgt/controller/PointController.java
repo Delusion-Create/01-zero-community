@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
  *
- * @author 你的名字 // TODO 修改为你的名字
+ * @author susu Niu renyifei
  * @version 1.0.0
  */
 @RestController // 标记这是一个 RESTful 控制器
@@ -40,7 +40,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     @Autowired // 注入 Service 层接口
     private IPatrolPointService patrolPointService; // TODO 确保你创建了 IPatrolPointService 接口和实现类
 
-    /**
+    /**susu
      * 获取巡检点列表（条件+分页）
      *
      * @param query 查询条件和分页参数对象
@@ -57,6 +57,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         return JsonVO.success(pageResult);
     }
 
+    //susu
     @ApiOperation(value = "获取可选巡检点列表（条件+分页）")
     @GetMapping("/select-points") // 定义新的路径
     @Override
@@ -65,6 +66,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         return JsonVO.success(pageResult);
     }
 
+    //susu
     @ApiOperation(value = "修改巡检点信息")
     @PutMapping("/modify-point")
     @Override
