@@ -14,9 +14,9 @@ class InspectionAreaDTO : public oatpp::DTO
 {
 	DTO_INIT(InspectionAreaDTO, DTO);
 	// Ñ²¼ìÇøÓòÃû³Æ
-	API_DTO_FIELD_DEFAULT(String, areaName, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(String, areaName, ZH_WORDS_GETTER("inspection-report.field.area-name"));
 	//Ñ²¼ì×´Ì¬
-	API_DTO_FIELD_DEFAULT(Int32, areaStatus, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(Int32, areaStatus, ZH_WORDS_GETTER("inspection-report.field.area-status"));
 
 };
 /**
@@ -26,9 +26,9 @@ class MaintenanceMasterDTO : public oatpp::DTO
 {
 	DTO_INIT(MaintenanceMasterDTO, DTO);
 	// Î¬ÐÞÊ¦¸µÃû×Ö
-	API_DTO_FIELD_DEFAULT(String, masterName, ZH_WORDS_GETTER("user.field.nickname"));
-		//Ñ²¼ì×´Ì¬
-	API_DTO_FIELD_DEFAULT(Int32, masterStatus, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(String, masterName, ZH_WORDS_GETTER("inspection-report.field.master-name"));
+	//Ñ²¼ì×´Ì¬
+	API_DTO_FIELD_DEFAULT(Int32, masterStatus, ZH_WORDS_GETTER("inspection-report.field.mater-status"));
 
 };
 /**
@@ -39,11 +39,11 @@ class InspectionPointStatisticDTO : public oatpp::DTO
 
 	DTO_INIT(InspectionPointStatisticDTO, DTO);
 	// Ñ²¼ìµã±êºÅ  //ÀýÈç1ºÅÑ²¼ìµã
-	API_DTO_FIELD_DEFAULT(String, inspectionPointsId, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(String, inspectionPointsId, ZH_WORDS_GETTER("inspection-report.field.point-id"));
 	//Ñ²¼ìµã°üÀ¨µÄÑ²¼ìÇøÓò
-	API_DTO_FIELD_DEFAULT(Vector<InspectionAreaDTO::Wrapper>, InspectionAreas, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(Vector<InspectionAreaDTO::Wrapper>, InspectionAreas, ZH_WORDS_GETTER("inspection-report.field.areas"));
 	//Ñ²¼ìµã°üÀ¨µÄÎ¬ÐÞÊ¦¸µ
-	API_DTO_FIELD_DEFAULT(Vector<MaintenanceMasterDTO::Wrapper>, MaintenanceMasters, ZH_WORDS_GETTER("user.field.nickname"));
+	API_DTO_FIELD_DEFAULT(Vector<MaintenanceMasterDTO::Wrapper>, MaintenanceMasters, ZH_WORDS_GETTER("inspection-report.field.masters"));
 };
 
 

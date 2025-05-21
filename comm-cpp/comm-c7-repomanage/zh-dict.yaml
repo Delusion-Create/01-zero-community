@@ -1,0 +1,27 @@
+today-inspection-table:
+ get:
+  summary: "分页查询今日巡检列表"
+ export:
+  summary: "导出今日巡检列表数据"
+
+
+inspection-statistics-table:
+ get:
+  summary: "分页查询巡检统计列表"
+ export:
+  summary: "导出巡检统计列表数据"
+
+
+
+insepction-report:
+ field:
+  area-name: 区域名称
+  area-status: 区域状态
+  master-name: 维修师傅姓名
+  mater-status: 维修师傅状态
+  point-id: 巡检点
+  areas: 巡检点包括的巡检区域
+  masters: 巡检点包括的维修师傅
+  today: 今天的日期
+  deadline: 截止日期
+  startdate: 开始日期
