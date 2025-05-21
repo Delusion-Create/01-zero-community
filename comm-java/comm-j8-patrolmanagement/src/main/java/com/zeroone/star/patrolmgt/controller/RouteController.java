@@ -43,4 +43,5 @@ public class RouteController implements RouteApis {
     public JsonVO<String> removeRoute(String inspectionRouteId) {
         return null;
     }
+
 }
