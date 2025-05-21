@@ -44,35 +44,4 @@ public class TDictController implements TDictApis {
             @Validated TDictQuery condition) {
         return JsonVO.success(service.listAll(condition));
     }
-
-    @ApiOperation(value = "添加字典")
-    @PostMapping("/tDict")
-    @Override
-    public JsonVO<Integer> addTDict(
-            @Validated @RequestBody AddTDictDTO addtDictDTO) {
-        TDict tDict = ms.addDtoToDo(addtDictDTO);
-        if (service.save(tDict)) {
-            return JsonVO.success(tDict.getId());
-        }
-        return JsonVO.fail(null);
-    }
-
-    @ApiOperation(value = "修改字典")
-    @PutMapping("/tDict")
-    @Override
-    public JsonVO<Integer> modifyTDict(
-            @Validated @RequestBody TDictDTO tDictDTO) {
-        if (service.updateById(ms.dtoToDo(tDictDTO))) {
-            return JsonVO.success(tDictDTO.getId());
-        }
-        return JsonVO.fail(null);
-    }
-
-    @ApiOperation(value = "删除字典")
-    @ApiImplicitParam(name = "id",required = true,value = "id")
-    @DeleteMapping("/tDict")
-    @Override
-    public JsonVO<String> removeTDict(String id) {
-        return JsonVO.success(id+"删除成功");
-    }
 }

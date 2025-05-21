@@ -29,30 +29,4 @@ public interface TDictApis {
      */
     JsonVO<PageDTO<TDictDTO>> queryTDict(
             TDictQuery query);
-
-    /**
-     * 添加目录
-     *
-     * @param addTDictDTO 添加目录参数
-     * @return 添加结果
-     */
-    JsonVO<Integer> addTDict(
-            AddTDictDTO addTDictDTO);
-
-    /**
-     * 修改目录
-     *
-     * @param tDictDTO 修改目录参数
-     * @return 修改结果
-     */
-    JsonVO<Integer> modifyTDict(
-            TDictDTO tDictDTO);
-
-    /**
-     * 删除目录
-     *
-     * @param id 目录id
-     * @return 删除结果
-     */
-    JsonVO<String> removeTDict(String id);
 }

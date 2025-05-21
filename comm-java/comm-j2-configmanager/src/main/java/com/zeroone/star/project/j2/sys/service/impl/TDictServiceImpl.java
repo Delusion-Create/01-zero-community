@@ -43,8 +43,8 @@ public class TDictServiceImpl
         List<TDictDTO> dtoList = tDictMapper.selectWithSpecName(
                 query.getName(),
                 query.getStatusCd(),
-                query.getTableColumns(),
-                query.getTableName()
+                query.getTableName(),
+                query.getTableColumns()
         );
 
         // 构造分页结果

@@ -12,7 +12,7 @@
                 AND d.name LIKE CONCAT('%', #{name}, '%')
             </if>
             <if test="status_cd != null and status_cd != ''">
-                AND d.name LIKE CONCAT('%', #{status_cd}, '%')
+                AND d.status_cd LIKE CONCAT('%', #{status_cd}, '%')
             </if>
             <if test="table_columns != null and table_columns != ''">
                 AND d.table_columns = #{table_columns}
