@@ -47,6 +47,16 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 目前项目的验证码是前端验证码，需要改造成后端验证码。
 
+## 给出一个具体的列表页模板
+
+给出一个具体的列表页模板，要求他们套模板实现业务。
+
+实现：
+
+1. 列表页
+2. 搜索栏
+3. 分页栏
+
 ## 改造后的注意事项
 
 本项目改造了 pure-admin，部分规则有所变化。
