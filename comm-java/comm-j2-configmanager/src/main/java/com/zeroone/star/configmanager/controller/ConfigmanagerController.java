@@ -1,23 +1,25 @@
 package com.zeroone.star.configmanager.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.config.ConfigAddDTO;
-import com.zeroone.star.project.dto.config.ConfigDTO;
-import com.zeroone.star.project.dto.config.ConfigUpdateDTO;
-import com.zeroone.star.project.j2.ConfigManagerApis;
-import com.zeroone.star.project.query.ConfigQuery;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigUpdateDTO;
+import com.zeroone.star.project.j2.configmanager.ConfigManagerApis;
+import com.zeroone.star.project.query.j2.configmanager.ConfigQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * 配置中心 控制器
+ */
 @RestController
 @RequestMapping("/config")
-@Api(tags = "配置项管理")
+@Api(tags = "配置管理-配置中心")
 @Validated
-public class configmanagerController implements ConfigManagerApis {
+public class ConfigmanagerController implements ConfigManagerApis {
 
     @ApiOperation(value = "配置查询")
     @GetMapping("/query")

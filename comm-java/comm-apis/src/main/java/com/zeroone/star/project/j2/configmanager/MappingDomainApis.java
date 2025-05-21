@@ -1,9 +1,9 @@
 package com.zeroone.star.project.j2.configmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainAddDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainNameDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainNameDTO;
 import com.zeroone.star.project.query.j2.configmanager.MappingDomainQuery;
 import com.zeroone.star.project.vo.JsonVO;
 

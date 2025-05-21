@@ -1,12 +1,16 @@
-package com.zeroone.star.project.j2;
+package com.zeroone.star.project.j2.configmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.config.ConfigAddDTO;
-import com.zeroone.star.project.dto.config.ConfigDTO;
-import com.zeroone.star.project.dto.config.ConfigUpdateDTO;
-import com.zeroone.star.project.query.ConfigQuery;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigUpdateDTO;
+import com.zeroone.star.project.query.j2.configmanager.ConfigQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+
+/**
+ * 配置中心接口
+ */
 public interface ConfigManagerApis {
 
     /**

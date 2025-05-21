@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j2.configmanager;
+package com.zeroone.star.project.dto.j2.configmanager.mappingdomain;
 
 
 import io.swagger.annotations.ApiModel;

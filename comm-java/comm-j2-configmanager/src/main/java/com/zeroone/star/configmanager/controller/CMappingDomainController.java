@@ -3,9 +3,9 @@ package com.zeroone.star.configmanager.controller;
 
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainAddDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainDTO;
-import com.zeroone.star.project.dto.j2.configmanager.MappingDomainNameDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainDTO;
+import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.MappingDomainNameDTO;
 import com.zeroone.star.project.j2.configmanager.MappingDomainApis;
 import com.zeroone.star.project.query.j2.configmanager.MappingDomainQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * <p>
- *  前端控制器
+ *  配置项
  * </p>
  *
  * @author hubery
