@@ -6,6 +6,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.query.ItemQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemVO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +25,7 @@ public class ItemController implements ItemApis {
     @Override
     @GetMapping
     @ApiOperation(value = "获取巡检项目列表")
+    @ApiImplicitParam(name = "communityId", value = "小区编号", required = true, dataType = "String", paramType = "query")
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
         return JsonVO.success(null);
     }
