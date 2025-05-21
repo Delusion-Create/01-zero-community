@@ -8,6 +8,14 @@ import com.zeroone.star.project.vo.JsonVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ImportVehicleDTO;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
+import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * @author neko
@@ -21,4 +29,30 @@ public interface OwnerVehicleApis {
 
     JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO);
 
+
+
+
+
+    /**
+     * 获取车辆信息
+     * @param query
+     * @return
+     */
+    JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query);
+
+
+    /**
+     * 导入车辆
+     * @param file
+     * @return
+     */
+    JsonVO<String> importVehicle(MultipartFile file);
+
+
+    /**
+     * 导出车辆
+     * @param carNumber
+     * @return
+     */
+    JsonVO<String> exportVehicle(@RequestParam(value = "carNumber", required = false, defaultValue = "AW2222") String carNumber);
 }
