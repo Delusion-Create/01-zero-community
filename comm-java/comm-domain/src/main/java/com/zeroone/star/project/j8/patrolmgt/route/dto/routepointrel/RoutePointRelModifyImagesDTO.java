@@ -4,9 +4,9 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-@ApiModel("巡检路线巡检点信息")
+@ApiModel("修改巡检路线巡检点信息")
 @Data
-public class RoutePointRelImagesDTO {
+public class RoutePointRelModifyImagesDTO {
 
     @ApiModelProperty(value = "巡检点开始时间",example = "06:30")
     private String pointStartTime;//巡检点开始时间

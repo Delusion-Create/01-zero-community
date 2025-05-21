@@ -1,15 +1,13 @@
 package com.zeroone.star.patrolmgt.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelImagesDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.query.routepointrel.AddRoutePointRelQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.routepointrel.RoutePointRelApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,7 +25,7 @@ public class RoutePointRelController implements RoutePointRelApis {
     @ApiOperation(value = "修改巡检路线巡检点")
     @PutMapping("/modify-routepointrel")
     @Override
-    public JsonVO<String> modifyRoutePointRelImages(@RequestBody RoutePointRelImagesDTO routePointRelImagesDTO) {
+    public JsonVO<String> modifyRoutePointRelImages(@RequestBody RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO, String routeId) {
         return null;
     }
     // 删除巡检路线巡检点
