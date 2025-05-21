@@ -17,6 +17,7 @@ import org.springframework.validation.annotation.Validated;
  * @author Susu Niu
  * @version 1.0.0
  */
+//
 public interface PointApis {
 
     /**su
