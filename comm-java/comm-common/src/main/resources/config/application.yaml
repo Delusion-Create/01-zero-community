@@ -4,6 +4,7 @@ application:
   version: 1.0.0-SNAPSHOT
   company: 01星球
 
+
 # 自定义starter配置
 zo:
   cloud:
@@ -43,3 +44,4 @@ management:
   endpoint:
     health:
       show-details: always
+
