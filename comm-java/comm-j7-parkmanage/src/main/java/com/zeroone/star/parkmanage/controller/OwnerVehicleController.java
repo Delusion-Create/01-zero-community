@@ -6,8 +6,7 @@ import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyRecordDTO;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -130,5 +129,25 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Override
     public JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery) {
         return JsonVO.success(null);
+    }
+    @ApiOperation(value = "删除车辆")
+    @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
+    @DeleteMapping("/remove-owner-vehicle")
+    public JsonVO<String> removeOwnerVehicle(String carId) {
+        return null;
+    }
+
+    @ApiOperation(value = "释放车位")
+    @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
+    @PutMapping("/release-parking-space")
+    public JsonVO<String> modifyOwnerVehicleByReleaseParkingSpace(String carId) {
+        return null;
+    }
+
+    @ApiOperation(value = "续租车位")
+    @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
+    @PutMapping("/renew-parking-space-lease")
+    public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(String carId) {
+        return null;
     }
 }

@@ -81,4 +81,24 @@ public interface OwnerVehicleApis {
      * @return 查询结果
      */
     JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery);
+    /**
+     * 删除车辆
+     * @param carId 业主车辆id
+     * @return 删除车辆返回的结果
+     */
+    JsonVO<String> removeOwnerVehicle(String carId);
+
+    /**
+     * 释放车位
+     * @param carId 业主车辆id
+     * @return 释放车位返回的结果
+     */
+    JsonVO<String> modifyOwnerVehicleByReleaseParkingSpace(String carId);
+
+    /**
+     * 续租车位
+     * @param carId 业主车辆id
+     * @return 续费车位返回的结果
+     */
+    JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(String carId);
 }
