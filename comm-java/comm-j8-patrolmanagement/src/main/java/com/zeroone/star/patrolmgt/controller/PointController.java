@@ -50,7 +50,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         return JsonVO.success(pageResult);
     }
 
-    @ApiOperation(value = "获取可选巡检点列表（用于选择，分页）")
+    @ApiOperation(value = "获取可选巡检点列表（条件+分页）")
     @GetMapping("/select-points") // 定义新的路径
     @Override
     public JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(@Validated SelectPointQuery query) {
