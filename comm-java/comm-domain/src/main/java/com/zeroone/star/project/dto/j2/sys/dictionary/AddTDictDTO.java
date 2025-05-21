@@ -6,6 +6,15 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+/**
+ * <p>
+ * 添加菜单目录模型
+ * </p>
+ *
+ * @author wp
+ * @since 2023-05-29
+ */
+
 @Getter
 @Setter
 @ToString
