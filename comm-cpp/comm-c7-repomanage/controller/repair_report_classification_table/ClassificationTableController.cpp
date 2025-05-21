@@ -9,7 +9,7 @@ ClassificationTablePageJsonVO::Wrapper ClassificationTableController::execQueryC
 {
 	return ClassificationTablePageJsonVO::createShared();
 }
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ClassificationTableController::execExportClassificationTable(const ClassificationTableQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ClassificationTableController::execExportExcel()
 {
 	return nullptr;
 }

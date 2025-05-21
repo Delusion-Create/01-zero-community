@@ -24,8 +24,8 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		//API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
-		//API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);
+		/*API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);*/
 	}
 	ENDPOINT(API_M_GET, "/ClassificationTable/query", queryClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -37,27 +37,18 @@ public:
 	/**
 	 * 导出报修分项报表接口
 	 */
-	ENDPOINT_INFO(exportClassificationTable) {
-		// 定义通用描述
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
-		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
-		// 定义其他查询参数描述
-		/*API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);*/
+	ENDPOINT_INFO(exportExcelClassificationTable) {
+		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
 	}
-	//定义导出接口处理
-	ENDPOINT(API_M_GET, "/ClassificationTable/export", exportClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(userQuery, ClassificationTableQuery, queryParams);
-		// 呼叫执行函数响应结果
-		return execExportClassificationTable(userQuery);
-	}
+	// 定义端点
+	ENDPOINT(API_M_GET, "/ClassificationTable/export", exportExcelClassificationTable) {
+		return execExportExcel();
+	};
 
 private:
 	// 执行文件导出处理
 	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query);
-	std::shared_ptr<OutgoingResponse> execExportClassificationTable(const ClassificationTableQuery::Wrapper& query);
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportExcel();
 };
 
 #include OATPP_CODEGEN_END(ApiController)
