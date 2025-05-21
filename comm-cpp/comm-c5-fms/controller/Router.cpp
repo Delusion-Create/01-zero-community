@@ -25,12 +25,10 @@
 #include "../controller/refund_reviews/YyycReviewsController.h"
 #include "controller/refund_reviews/BlueRefundAudit.h"
 #include"./controller/reprint_vouchers/SupRecepitController.h"
-//#include "../controller/refund_reviews/RefundReview.h"
 #include "../controller/arrears_information/OweInformation.h"
 #include "../controller/refund_reviews/RefundReview.h"
 #include "payment_reviews/PaymentAuditController.h"
 #include "controller/fee_cancellations/CancellationFeeController.h"
-#include "../controller/discount_types/RainDisTypesController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -73,7 +71,6 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(OweInformationController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
 	ROUTER_SIMPLE_BIND(CancellationFeeController);
-	ROUTER_SIMPLE_BIND(RainDisTypesController);
 }
 
 #ifdef HTTP_SERVER_DEMO
