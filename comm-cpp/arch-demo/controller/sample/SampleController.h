@@ -1,4 +1,5 @@
 #pragma once
+
 #ifndef _SAMPLE_CONTROLLER_
 #define _SAMPLE_CONTROLLER_
 
