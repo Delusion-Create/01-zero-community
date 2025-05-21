@@ -1,4 +1,11 @@
-﻿repairtodo_user:
+﻿RepairTodo:
+ query:
+  getState: 输入repair_id获取报修状态
+ field:
+  state: 报修状态
+ show:
+  finish: 办结
+  suspend: 暂停repairtodo_user:
   field:
     repair_id: 必填，请填写工单编号
     repair_name: 必填，请输入报修人姓名
