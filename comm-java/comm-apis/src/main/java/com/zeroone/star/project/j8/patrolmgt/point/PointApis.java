@@ -1,14 +1,12 @@
-package com.zeroone.star.project.j8.patrolmgt.point;
-
-
-import com.zeroone.star.project.vo.JsonVO;
+package com.zeroone.star.project.j8.patrolmgt.point; // 根据你的模块和业务功能调整包名，应位于 comm-apis 模块中
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
 import com.zeroone.star.project.vo.JsonVO;
-
-import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
-import com.zeroone.star.project.vo.JsonVO;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * <p>
@@ -16,36 +14,30 @@ import com.zeroone.star.project.vo.JsonVO;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author Niu - 1,zhangyvsen - 2,3-renyifei
+ * @author Susu // TODO 修改为你的名字
  * @version 1.0.0
  */
 public interface PointApis {
-    /**
-     * 1
-     * 删除巡检点
-     *
-     * @param inspectionId 巡检点编号
-     * @return 删除结果
-     */
-    JsonVO<String> removePoint(String inspectionId);
-
-/**
- *描述：巡检点查询接口
- *
- */
 
     /**
-     * 2
-     *
-     * @param query 查询对象
-     * @return
+     * 分页查询巡检点列表
+     * @param query 查询条件和分页参数对象
+     * @return 查询结果，包含分页信息和巡检点数据列表
      */
-    JsonVO<PageDTO<PointQuery>> queryPointList(PointQuery query);
+    JsonVO<PageDTO<PointDTO>> queryPointList(PointQuery query);
 
-    /**3
-     * 添加巡检点
-     * @param addPointDTO
-     * @return
+    /**
+     * 选择巡检点时分页查询巡检点列表
+     * @param query 查询条件和分页参数对象
+     * @return 查询结果，包含分页信息和巡检点数据列表
      */
-    JsonVO<String> addPoint(AddPointDTO addPointDTO);
+    JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query); // 新增接口方法
+
+    /**
+     * 修改巡检点信息
+     * @param pointDto 包含巡检点ID和待更新的字段信息的PointDTO对象
+     * @return 操作结果消息
+     */
+    JsonVO<String> modifyPoint(@Validated PointDTO pointDto); // Using @Validated
+
 }
