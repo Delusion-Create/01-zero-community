@@ -5,6 +5,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.dto.AddItemDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.ItemDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,6 +48,7 @@ public class ItemController implements ItemApis {
      */
     @DeleteMapping(value="/remove-item/{itemId}")
     @ApiOperation("删除巡检项目")
+    @ApiImplicitParam(name="itemId",value="巡检项目的主键id",required=true,example="102022050608420018")
     @Override
     public JsonVO<String> removeItem(@PathVariable("itemId")String itemId) {
         return null;

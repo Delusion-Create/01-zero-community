@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 添加巡检项目模型
+ * 添加巡检项目模型类
  */
 @ApiModel("添加巡检项目模型类")
 @Data
@@ -14,4 +14,6 @@ public class AddItemDTO {
     private String itemName;
     @ApiModelProperty(value="备注",example="电梯日巡",required = true)
     private String remark;
+    @ApiModelProperty(value="小区ID",example="2024022692080516",required = true)
+    private String communityId;
 }
