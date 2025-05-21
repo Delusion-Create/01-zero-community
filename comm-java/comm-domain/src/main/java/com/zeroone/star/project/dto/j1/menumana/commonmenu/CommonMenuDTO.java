@@ -1,6 +1,5 @@
 package com.zeroone.star.project.dto.j1.menumana.commonmenu;
 
-import com.zeroone.star.project.dto.PageDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;

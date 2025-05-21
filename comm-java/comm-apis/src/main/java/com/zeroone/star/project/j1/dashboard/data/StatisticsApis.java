@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j1.dashboard;
+package com.zeroone.star.project.j1.dashboard.data;
 
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.dashboard.CommunityPaymentStatisticsVO;
@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 平台数据统计API接口
  */
-public interface DashboardApis {
+public interface StatisticsApis {
 
     /**
      * 获取平台统计数据

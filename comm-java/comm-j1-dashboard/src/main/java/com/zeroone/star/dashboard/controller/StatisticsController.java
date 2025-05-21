@@ -1,7 +1,7 @@
 package com.zeroone.star.dashboard.controller;
 
 import com.zeroone.star.dashboard.service.DashboardService;
-import com.zeroone.star.project.j1.dashboard.DashboardApis;
+import com.zeroone.star.project.j1.dashboard.data.StatisticsApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.dashboard.CommunityPaymentStatisticsVO;
 import com.zeroone.star.project.vo.j1.dashboard.CommunityRepairStatisticsVO;
@@ -21,7 +21,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/dashboard/statistics")
 @Api(tags = "平台数据统计")
-public class DashboardController implements DashboardApis {
+public class StatisticsController implements StatisticsApis {
 
     @Resource
     private DashboardService dashboardService;
