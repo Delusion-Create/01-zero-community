@@ -16,8 +16,19 @@ import com.zeroone.star.project.vo.JsonVO;
  * @version 1.0.0
  */
 public interface PublicityQueryApis {
-
-    JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto);
+    /**
+     * 获取公示列表
+     *
+     * @param query 查询条件
+     * @return 公示列表
+     */
+    JsonVO<String> queryPublicityDetail(PublicityDetailDTO query);
+    /**
+     * 获取公示详情
+     *
+     * @param query 查询条件
+     * @return 公示详情
+     */
     JsonVO<PageDTO<PublicityDTO>> queryPublicityList(PublicityQuery query);
 
 }
