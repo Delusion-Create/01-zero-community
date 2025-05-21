@@ -1,23 +1,37 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRWORKERQUERY_H_
 #define _REPAIRWORKERQUERY_H_
 
 #include "../../GlobalInclude.h"
+#include "../../dto/repair-worker/RepairWorkerDTO.h"
 #include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * ¶¨ÒåÒ»¸ö²éÑ¯ÓÃ»§ĞÅÏ¢µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªæŸ¥è¯¢ç”¨æˆ·ä¿¡æ¯çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class RepairWorkerQuery : public PageQuery
 {
-	// ¶¨Òå³õÊ¼»¯
+	// å®šä¹‰åˆå§‹åŒ–
 	DTO_INIT(RepairWorkerQuery, PageQuery);
-	// Ãû³Æ
+	// åç§°
 	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("repairworker.field.name"));
-	// ±¨ĞŞÀàĞÍ
+	// æŠ¥ä¿®ç±»å‹
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repair-worker.field.repair_type_name"));
+};
+
+/**
+ * å®šä¹‰ä¸€ä¸ªæ˜¾ç¤ºç»´ä¿®å¸ˆå‚…åç§°çš„æ•°æ®ä¼ è¾“æ¨¡å‹
+ */
+class RepairWorkerNameQuery : public oatpp::DTO
+{
+	// å®šä¹‰åˆå§‹åŒ–
+	DTO_INIT(RepairWorkerNameQuery, DTO);
+	// æŠ¥ä¿®ç±»å‹åç§°
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repair-worker.field.repair_type_name"));
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repair-worker.field.community_id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
-#endif // !_REPAIRWORKERQUERY_H_
+#endif // _REPAIRWORKERQUERY_H_
