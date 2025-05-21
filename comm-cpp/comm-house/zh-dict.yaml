@@ -1,3 +1,24 @@
-house:
- upload:
-  summary: ���뷿���ļ�    
+﻿house:
+ file:
+  upload:
+   summary: 导入房产文件    
+  download:
+   summary: 下载房产文件  
+  field:
+   filename: 文件名
+   img-url: 图片src
+   img-alt: 图片文字描述
+   img-href: 图片链接地址
+ home:
+  address:
+   summary: 房屋地址
+  id: 
+   summary: 房屋编号
+  name: 
+   summary: 房屋名称
+  age: 
+   summary: 户主年龄
+  area: 
+   summary: 房屋面积
+  creattime: 
+   summary: 购房时间
