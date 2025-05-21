@@ -38,10 +38,10 @@ void parseServerArgs(int argc, char* argv[]) {
 	// 服务器端口
 	std::string serverPort = "8090";
 	// 数据库连接信息
-	std::string dbUsername = "";
-	std::string dbPassword = "";
-	std::string dbName = "";
-	std::string dbHost = "";
+	std::string dbUsername = "root";
+	std::string dbPassword = "123456";
+	std::string dbName = "tt";
+	std::string dbHost = "localhost";
 	int dbPort = -1;
 	int dbMax = -1;
 #ifdef LINUX
