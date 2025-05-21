@@ -25,6 +25,8 @@ public:
 		// 定义参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", 
 			ZH_WORDS_GETTER("repair-worker.queryWorkName.repair_type_name"), ZH_WORDS_GETTER("repair-worker.queryWorkName.repair_type_name_sample"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
+			ZH_WORDS_GETTER("repair-worker.queryWorkName.community_id"), "2024022154856948", true);
 	}
 	// 3.2 定义ID查询接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/repair-worker/query-by-typeName", 
@@ -41,7 +43,7 @@ public:
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repair-worker.delete.summary"), removeRepairWorker, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/sample", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-worker/delete", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
 private:
 	RepairWorkerJsonVO::Wrapper execQueryByRepairTypeName(const String& repair_type_name);
 	// 修改报修师傅

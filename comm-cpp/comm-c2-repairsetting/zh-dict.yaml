@@ -9,8 +9,10 @@
     staff_id: 员工ID
   queryWorkName:
     summary: 查询报修师傅名单
+    community_id: 小区分片id
     repair_type_name_sample: 测试打印类型
     repair_type_name: 报修类型名称
+   
   put:
     summary: 变更报修师傅状态
   delete:
