@@ -7,12 +7,9 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-class RepairWorkerJsonVO : public JsonVO<RepairWorkerNameDTO::Wrapper> {
-	DTO_INIT(RepairWorkerJsonVO, JsonVO<RepairWorkerNameDTO::Wrapper>);
+class RepairWorkerNameJsonVO : public JsonVO<RepairWorkerNameDTO::Wrapper> {
+	DTO_INIT(RepairWorkerNameJsonVO, JsonVO<RepairWorkerNameDTO::Wrapper>);
 };
-//class SampleJsonVO : public JsonVO<SampleDTO::Wrapper> {
-//	DTO_INIT(SampleJsonVO, JsonVO<SampleDTO::Wrapper>);
-//};
 
 /**
  * 定义一个用户信息显示JsonVO对象，用于响应给客户端

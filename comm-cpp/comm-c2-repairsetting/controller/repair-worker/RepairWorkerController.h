@@ -6,6 +6,9 @@
 #include "domain/query/repair-worker/RepairWorkerQuery.h"
 #include "domain/dto/repair-worker/RepairWorkerDTO.h"
 #include "domain/vo/repair-worker/RepairWorkerVO.h"
+#include "domain/vo/repair-setting-type/RepairSettingTypeVO.h"
+#include "domain/dto/repair-setting-type/RepairSettingTypeDTO.h"
+#include "domain/query/repair-setting-type/RepairSettingTypeQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 /**
@@ -44,22 +47,7 @@ public:
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repair-worker.delete.summary"), removeRepairWorker, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-worker/delete", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
-private:
-	RepairWorkerJsonVO::Wrapper execQueryByRepairTypeName(const String& repair_type_name);
-	// 修改报修师傅
-	StringJsonVO::Wrapper execModifyWorker(const ModifyRepairWorkerDTO::Wrapper& dto, const PayloadDTO& payload);
-	// 3.3 演示删除数据
-	ListJsonVO<String>::Wrapper execRemoveRepairWorker(const List<String>& ids);
-};
 
-/**
-* 添加维修师傅控制器
-*/
-class RepairWorkerController : public oatpp::web::server::api::ApiController
-{
-	// 添加访问定义
-	API_ACCESS_DECLARE(RepairWorkerController);
-public:
 	// 定义查询接口描述
 	ENDPOINT_INFO(queryAll) {
 		// 定义接口通用信息
@@ -95,13 +83,15 @@ public:
 	}
 
 private:
+	RepairWorkerNameJsonVO::Wrapper execQueryByRepairTypeName(const String& repair_type_name);
+	// 修改报修师傅
+	StringJsonVO::Wrapper execModifyWorker(const ModifyRepairWorkerDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 3.3 演示删除数据
+	ListJsonVO<String>::Wrapper execRemoveRepairWorker(const List<String>& ids);
 	// 分页查询数据
 	RepairWorkerPageJsonVO::Wrapper execQueryAll(const RepairWorkerQuery::Wrapper& query);
-
 	// 新增数据
 	StringJsonVO::Wrapper execAddRepairWorker(const RepairWorkerAddDTO::Wrapper& dto, const PayloadDTO& payload);
-
-
 };
 
 #include OATPP_CODEGEN_END(ApiController)

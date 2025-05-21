@@ -2,7 +2,7 @@
 #include "stdafx.h"
 #include "RepairWorkerController.h"
 
-RepairWorkerJsonVO::Wrapper RepairWorkerController::execQueryByRepairTypeName(const String& repair_type_name)
+RepairWorkerNameJsonVO::Wrapper RepairWorkerController::execQueryByRepairTypeName(const String& repair_type_name)
 {
 	return {};
 }
