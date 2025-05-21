@@ -1,5 +1,6 @@
 # Logs
-logs
+# 忽略日志文件夹 避免出现重名的业务组件被减少提交
+# logs
 *.log
 npm-debug.log*
 yarn-debug.log*

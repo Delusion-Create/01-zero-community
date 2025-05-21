@@ -36,6 +36,8 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 
 ## 补全 element-plus 的全局导入
 
+已经全局注册了，但是没有全局组件类型，需要补全。
+
 ## 测试全局 vitest 测试套件
 
 ## 导入封装好的接口请求工具

@@ -224,6 +224,23 @@ export function getPluginsList(
 				{
 					"lodash-es": ["isUndefined", "isEmpty", "cloneDeep", "merge", "uniqueId"],
 				},
+
+				// 全局导入 表格组件
+				{
+					"@pureadmin/table": ["PureTable"],
+				},
+				// 全局导入 表格组件类型
+				{
+					from: "@pureadmin/table",
+					// TODO: 后续逐步补充表格组件所需要的类型
+					imports: [
+						// 表格列每一项的表列配置
+						"TableColumns",
+						// 表格组件整体的props配置
+						"PureTableProps",
+					],
+					type: true,
+				},
 			],
 			ignore: ["vue-router", "src/views/**/svg/**"],
 			dirs: [
