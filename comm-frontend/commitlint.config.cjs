@@ -58,6 +58,11 @@ const otherScopesConfigs = [
 		value: "vsc",
 		desc: "vscode配置",
 	},
+	{
+		code: "i18n",
+		value: "i18n",
+		desc: "国际化",
+	},
 ];
 
 /**
