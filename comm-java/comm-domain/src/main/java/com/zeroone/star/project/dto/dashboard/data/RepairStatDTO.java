@@ -2,14 +2,20 @@ package com.zeroone.star.project.dto.dashboard.data;
 
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.util.Date;
 
-//报修统计传输对象
+
 @Data
+@ApiModel(value = "报修统计传输对象")
+@AllArgsConstructor
+@NoArgsConstructor
 public class RepairStatDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
