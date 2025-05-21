@@ -27,6 +27,13 @@ import AutoImport from "unplugin-auto-import/vite";
 import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 import { VueRouterAutoImports } from "unplugin-vue-router";
 
+/**
+ * 组件导入插件
+ * @see https://plus-pro-components.com/ecosystem/resolver.html
+ */
+import Components from "unplugin-vue-components/vite";
+import { PlusProComponentsResolver } from "@plus-pro-components/resolver";
+
 // 开发调试插件
 import vueDevTools from "vite-plugin-vue-devtools";
 import consola from "consola";
@@ -285,6 +292,15 @@ export function getPluginsList(
 			// TODO: 稍后补充安装element-plus
 			// resolvers: [ElementPlusResolver()],
 		}),
+
+		// FIXME: 这里的配置会导致自动导入的组件无法使用 项目无法正常启动
+		// Components({
+		// 	dts: "./types/components.d.ts",
+		// 	resolvers: [
+		// 		/** @see https://plus-pro-components.com/ecosystem/resolver.html */
+		// 		PlusProComponentsResolver({ importStyle: "css" }),
+		// 	],
+		// }),
 
 		// jsx、tsx语法支持
 		vueJsx(),

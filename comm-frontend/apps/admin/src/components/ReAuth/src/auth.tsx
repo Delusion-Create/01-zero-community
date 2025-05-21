@@ -2,7 +2,8 @@ import { defineComponent, Fragment } from "vue";
 import { hasAuth } from "@/router/utils";
 
 export default defineComponent({
-	name: "Auth",
+	// name: "Auth",
+	name: "ReAuth",
 	props: {
 		value: {
 			type: undefined,

@@ -132,6 +132,19 @@ const pureTableProps = ref<PureTableProps>({
 	<section class="index-root">
 		<h2>房屋装修</h2>
 
+		<PlusSearch></PlusSearch>
+
+		<!-- <PlusSearch
+			v-model="state"
+			:columns="columns"
+			:show-number="2"
+			label-width="80"
+			label-position="right"
+			@change="handleChange"
+			@search="handleSearch"
+			@reset="handleRest"
+		/> -->
+
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
