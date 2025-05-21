@@ -10,6 +10,7 @@ import java.util.List;
 public interface TDictMapper extends BaseMapper<TDict> {
     List<TDictDTO> selectWithSpecName(
             @Param("name") String name,
+            @Param("status_cd") String statusCd,
             @Param("table_name") String tableName,
             @Param("table_columns") String tableColumns);
 }

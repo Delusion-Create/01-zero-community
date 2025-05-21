@@ -49,7 +49,7 @@
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | schema |
 | -------- | -------- | ----- | -------- | -------- | ------ |
-|name|名称|query|true|string||
+|name|员工岗位|query|true|string||
 |tableName|表名|query|true|string||
 |pageIndex|查询页码|query|false|integer(int64)||
 |pageSize|查询条数|query|false|integer(int64)||
@@ -137,12 +137,13 @@
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | schema |
 | -------- | -------- | ----- | -------- | -------- | ------ |
-|name|名称|query|false|string||
+|name|名称|query|true|string||
+|specName|字典类型|query|true|string||
+|statusCd|值|query|true|string||
 |pageIndex|查询页码|query|false|integer(int64)||
 |pageSize|查询条数|query|false|integer(int64)||
-|specName|类型|query|false|string||
-|tableColumns||query|false|string||
-|tableName||query|false|string||
+|tableColumns|无意义,仅配合两表共享数据用|query|false|string||
+|tableName|无意义,仅配合两表共享数据用|query|false|string||
 
 
 **响应状态**:

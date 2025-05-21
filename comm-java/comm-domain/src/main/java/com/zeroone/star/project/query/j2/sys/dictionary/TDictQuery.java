@@ -17,13 +17,21 @@ import javax.validation.constraints.Pattern;
 @Data
 public class TDictQuery extends PageQuery {
 
-    @ApiModelProperty(value = "类型", example = "访客事由类型")
+    @ApiModelProperty(value = "字典类型", example = "访客事由类型",
+        required = true)
     private String specName;
 
-    @ApiModelProperty(value = "名称", example = "上门服务")
+    @ApiModelProperty(value = "名称", example = "上门服务",
+            required = true)
     private String name;
 
+    @ApiModelProperty(value = "值", example = "3",
+            required = true)
+    private String statusCd;
+
     //仅配合两表共享数据用
+    @ApiModelProperty(value = "无意义,仅配合两表共享数据用")
     private String tableColumns;
+    @ApiModelProperty(value = "无意义,仅配合两表共享数据用")
     private String tableName;
 }
