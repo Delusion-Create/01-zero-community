@@ -9,7 +9,7 @@
  You may obtain a copy of the License at
 
 	  https://www.apache.org/licenses/LICENSE-2.0
-
+	  
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -19,6 +19,11 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+
+#include "experem/ExperemController.h"
+#include "arredet/ArredetController.h"
+#include "datastat/DatastatController.h"
+#include "expesum/ExpesumController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -51,7 +56,10 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-
+	ROUTER_SIMPLE_BIND(ExperemController);
+	ROUTER_SIMPLE_BIND(ArredetController);
+	ROUTER_SIMPLE_BIND(DatastatController);
+	ROUTER_SIMPLE_BIND(FeeRateController);
 }
 
 #ifdef HTTP_SERVER_DEMO
@@ -63,7 +71,7 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
-	
+
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
 }

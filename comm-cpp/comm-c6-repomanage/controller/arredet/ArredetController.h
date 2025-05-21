@@ -1,1 +1,78 @@
 #pragma once
+/*
+ Copyright Zero One Star. All rights reserved.
+
+ @Author: awei
+ @Date: 2025/05/17 20:01:27
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+	  https://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+#ifndef _MENUCATALOGCONTROLLER_H_
+#define _MENUCATALOGCONTROLLER_H_
+
+#include "domain/vo/arredet/ArreDetVO.h"
+#include "domain/dto/arredet/ArredetDTO.h"
+#include "domain/query/arredet/ArredetQuery.h"
+#include "domain/vo/BaseJsonVO.h"
+
+#include OATPP_CODEGEN_BEGIN(ApiController)
+
+class ArredetController : public oatpp::web::server::api::ApiController
+{
+	// 定义控制器访问入口
+	API_ACCESS_DECLARE(ArredetController);
+public: // 定义接口
+	// 3.1 定义分页查询接口描述
+	ENDPOINT_INFO(queryAll) {
+		// 定义接口描述和响应格式
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("arredet.query"), ArredetPageJsonVO::Wrapper);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("menu-catalog.field.name"), "index", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "storeType", ZH_WORDS_GETTER("menu-catalog.field.storeType"), "800900000003", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "isShow", ZH_WORDS_GETTER("menu-catalog.field.isShow"), "Y", false);
+	}
+	// 3.2 定义分页查询接口处理
+	ENDPOINT(API_M_GET, "/arredet-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(query, ArredetQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryAll(query));
+	}
+
+	ENDPOINT_INFO(downloadFile) {
+		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("arredet.export"), Void);
+
+		// 定义授权参数
+		API_DEF_ADD_AUTH();
+
+		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("file.field.filename"), "quality_codes", true);
+	}
+	// 定义端点
+	ENDPOINT(API_M_GET, "/arredet-export", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+		return execDownloadFile(filename);
+	}
+
+private: // 定义接口执行函数
+	// 3.3 分页查询数据
+	ArredetPageJsonVO::Wrapper execQueryAll(const ArredetQuery::Wrapper& query);
+
+
+	// 3.3导出数据
+	std::shared_ptr<OutgoingResponse> execDownloadFile(const String& filename);
+};
+
+#include OATPP_CODEGEN_END(ApiController)
+
+#endif 
