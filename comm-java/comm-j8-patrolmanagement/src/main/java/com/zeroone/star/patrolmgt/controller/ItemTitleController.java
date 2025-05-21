@@ -28,7 +28,7 @@ public class ItemTitleController implements ItemTitleApis {
     @Override
     @PostMapping
     @ApiOperation(value = "获取巡检题目列表")
-    public JsonVO<PageDTO<ItemVO>> listItemTitle(@RequestBody ListItemTitleQuery query) {
+    public JsonVO<PageDTO<ItemTitleVO>> listItemTitle(@RequestBody ListItemTitleQuery query) {
         return JsonVO.success(null);
     }
     
