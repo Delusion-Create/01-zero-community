@@ -5,7 +5,6 @@ import com.zeroone.star.project.j8.patrolmgt.item.ItemTitleApis;
 import com.zeroone.star.project.j8.patrolmgt.item.query.ItemTitleQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.query.ListItemTitleQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
-import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemVO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
