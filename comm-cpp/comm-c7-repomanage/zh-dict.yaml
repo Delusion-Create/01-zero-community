@@ -1,0 +1,10 @@
+analysis-arrears:
+  summary:
+    query-basic: "获取未收情况列表"
+    query-detail: "获取未收明细列表"
+    query-month: "获取当月收费情况列表"
+  field:
+    fee-type: "收费类型"
+    building-id: "楼栋"
+  field-example:
+    electricity-fee: "电费"  
