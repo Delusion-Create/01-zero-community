@@ -19,6 +19,8 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "controller/fee_summary_report/SummfeeController.h"
+#include "controller/arrears_reminders/ExRmremindersController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -51,6 +53,8 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(SummfeeController);
+	ROUTER_SIMPLE_BIND(RmremindersController);
 
 }
 
@@ -63,6 +67,8 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
+
+	
 	
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
