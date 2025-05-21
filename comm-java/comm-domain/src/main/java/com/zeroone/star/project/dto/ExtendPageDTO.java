@@ -15,7 +15,7 @@ import java.util.List;
  * @author 阿伟学长
  * @version 1.0.0
  */
-@EqualsAndHashCode(callSuper = true)
+@EqualsAndHashCode(callSuper = true)//自动生成equals()和hashCode()方法，并且callSuper=true表示在生成的方法中调用父类的equals()和hashCode()
 @Data
 public class ExtendPageDTO<T> extends PageDTO<T> {
     /**

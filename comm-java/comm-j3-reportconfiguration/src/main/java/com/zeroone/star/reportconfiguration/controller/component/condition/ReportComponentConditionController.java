@@ -8,6 +8,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentConditionService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +26,7 @@ import java.util.List;
 //TODO 未在api端口添加相关接口
 @RestController
 @RequestMapping("/reportcomponent/Condition")
+@Api(tags = "报表组件条件设置")
 public class ReportComponentConditionController implements ReportComponentConditionApis {
 
     @Autowired
@@ -58,13 +60,6 @@ public class ReportComponentConditionController implements ReportComponentCondit
             return JsonVO.success(condition.getConditionId());
         }
         return JsonVO.fail(null);
-    }
-    @ApiOperation(value = "查询Id")
-    @GetMapping("/{id}")
-    //查询Id
-    public JsonVO<RCCCVO> queryId(@PathVariable(value="id",required = true)String id)
-    {
-        return JsonVO.success(reportCustomComponentConditionService.queryId(id));
     }
 
     @ApiOperation(value = "删除条件")
