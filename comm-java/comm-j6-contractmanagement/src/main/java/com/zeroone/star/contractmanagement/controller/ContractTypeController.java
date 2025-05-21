@@ -44,16 +44,22 @@ public class ContractTypeController implements ContractTypeApis {
         return null;
     }
 
+    @ApiOperation(value = "删除合同类型扩展信息")
+    @GetMapping("/delete-contract-type-extend")
     @Override
     public JsonVO<String> deleteContractTypeExtend(String contractTypeId) {
         return null;
     }
 
+    @ApiOperation(value = "获取合同类型模板")
+    @GetMapping("/query-template")
     @Override
     public JsonVO<ContractTypeTemplateVO> getContractTypeTemplate(String contractTypeId) {
         return null;
     }
 
+    @ApiOperation(value = "修改合同类型模板")
+    @GetMapping("/modify-template")
     @Override
     public JsonVO<String> modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {
         return null;
