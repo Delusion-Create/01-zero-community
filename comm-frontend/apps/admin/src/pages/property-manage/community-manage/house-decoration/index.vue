@@ -7,6 +7,7 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
+import { transformI18n } from "@/plugins/i18n";
 
 interface 房屋装修_列表数据 {
 	房屋: string;
@@ -117,7 +118,7 @@ const pureTableProps = ref<PureTableProps>({
 		},
 		{
 			label: transformI18n($t("table.operation")),
-			minWidth: 120,
+			minWidth: 240,
 			fixed: "right",
 			slot: "operation",
 		},
@@ -130,7 +131,13 @@ const pureTableProps = ref<PureTableProps>({
 		<h2>房屋装修</h2>
 
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps"> </PureTable>
+		<PureTable :="pureTableProps">
+			<template #operation="{ row }">
+				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
+				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+			</template>
+		</PureTable>
 	</section>
 </template>
 
