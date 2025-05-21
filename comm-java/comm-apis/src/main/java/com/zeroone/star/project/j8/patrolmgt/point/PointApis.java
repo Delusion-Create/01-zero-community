@@ -18,5 +18,6 @@ public interface PointApis {
      * @param inspectionId 巡检点编号
      * @return 删除结果
      */
+    //
     JsonVO<String> removePoint(String inspectionId);
 }
