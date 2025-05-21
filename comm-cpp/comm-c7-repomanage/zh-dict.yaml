@@ -25,5 +25,8 @@
   staffname: 选择员工姓名
  get:
   summary: 报修汇总查询
+ export:
+  summary: 报修汇总导出
+
 
      

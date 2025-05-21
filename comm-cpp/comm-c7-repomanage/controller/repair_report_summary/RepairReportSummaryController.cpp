@@ -23,3 +23,8 @@ RepairReportSummaryPageJsonVO::Wrapper RepairReportSummaryController::execQueryA
 {
 	return RepairReportSummaryPageJsonVO::Wrapper();
 }
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> RepairReportSummaryController::execExportRepairReportSummary(const RepairReportSummaryQuery::Wrapper& query)
+{
+	return nullptr;
+}
