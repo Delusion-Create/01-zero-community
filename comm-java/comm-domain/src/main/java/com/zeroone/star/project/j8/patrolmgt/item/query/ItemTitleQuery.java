@@ -23,4 +23,10 @@ public class ItemTitleQuery extends PageQuery {
     
     @ApiModelProperty(value = "题目类型", example = "1001")
     private String titleType;
+    
+    @ApiModelProperty(value = "小区编号", example = "2024022692080516")
+    private String communityId;
+    
+    @ApiModelProperty(value = "巡检项目编号", example = "102025051235020211")
+    private String itemId;
 }
