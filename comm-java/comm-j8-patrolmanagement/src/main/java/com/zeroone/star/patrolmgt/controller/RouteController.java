@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/patrolmgt")
+@RequestMapping("/patrolmgt/route")
 @Api(tags = "巡检路线")
 public class RouteController implements RouteApis {
     //1

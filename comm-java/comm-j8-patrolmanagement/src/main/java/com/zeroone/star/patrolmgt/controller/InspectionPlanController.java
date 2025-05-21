@@ -11,8 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/patrolmgt")
-@Api(tags = "巡检管理")
+@RequestMapping("/patrolmgt/plan")
+@Api(tags = "巡检计划")
 public class InspectionPlanController implements InspectionPlanApis {
 
     @Autowired
