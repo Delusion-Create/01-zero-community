@@ -18,17 +18,17 @@ import java.util.List;
 @RequestMapping("/role")
 public class FunctionAuthController implements FunctionAuthApis {
     @ApiOperation(value = "获取菜单名称树",notes = "根据商户id来查询菜单树")
-    @GetMapping("/tree")
+    @GetMapping
     public JsonVO<GetMenuTreeVO> getMenuTree(GetMenuTreeQuery getMenuTreeQuery) {
         return JsonVO.success(null);
     }
     @ApiOperation(value = "获取指定角色分配的权限",notes = "根据权限组id来查询指定角色权限状态")
     @GetMapping("/permissions")
-    public JsonVO<List<GetRolePermissionVO>> getRolePermission(@RequestParam GetRolePermissionQuery getRolePermissionQuery) {
+    public JsonVO<List<GetRolePermissionVO>> getRolePermission(GetRolePermissionQuery getRolePermissionQuery) {
         return JsonVO.success(null);
     }
 
-    @ApiOperation(value = "更新角色权限",notes = "根据权限组id来更新指定角色权限状态")
+    @ApiOperation(value = "修改角色权限",notes = "根据权限组id来更新指定角色权限状态")
     @PostMapping("/update-permissions")
     public JsonVO<String> updateRolePermission(@RequestBody UpdateRolePeissionQuery updateRolePeissionQuery) {
         return JsonVO.success(null);

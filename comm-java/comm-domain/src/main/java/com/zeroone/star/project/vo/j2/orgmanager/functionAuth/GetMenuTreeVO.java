@@ -24,10 +24,10 @@ public class GetMenuTreeVO {
     @ApiModelProperty(value = "菜单名称", example = "员工信息")
     private String name;
 
-    @ApiModelProperty(value = "父菜单ID", example = "5002019040001")
+    @ApiModelProperty(value = "权限ID", example = "5002019040001")
     private String pId;
 
-    @ApiModelProperty(value = "组ID", example = "8002019040001")
+    @ApiModelProperty(value = "菜单组ID", example = "8002019040001")
     private String gId;
 
     @ApiModelProperty(value = "菜单URL", example = "/admin.html#/staff")
@@ -36,14 +36,10 @@ public class GetMenuTreeVO {
     @ApiModelProperty(value = "排序", example = "2")
     private Integer seq;
 
-    @ApiModelProperty(value = "描述", example = "员工信息")
-    private String description;
 
     @ApiModelProperty(value = "创建时间", example = "2019-04-01 02:19:51")
     private String createTime;
 
-    @ApiModelProperty(value = "状态代码（0=有效，1=无效）", example = "0")
-    private String statusCd;
 
     @ApiModelProperty(value = "是否显示（Y=显示，N=不显示）", example = "Y")
     private String isShow;
