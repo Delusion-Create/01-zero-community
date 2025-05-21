@@ -33,7 +33,7 @@ public class PublicityQueryController implements PublicityQueryApis {
     @ApiOperation("查看公示详情")
     @GetMapping("query-publicity-detail")
     @Override
-    public JsonVO<String> queryPublicityDetail(PublicityDetailDTO publicitydetaildto) {
+    public JsonVO<String> queryPublicityDetail(PublicityDetailDTO query) {
         return null;
     }
 }
