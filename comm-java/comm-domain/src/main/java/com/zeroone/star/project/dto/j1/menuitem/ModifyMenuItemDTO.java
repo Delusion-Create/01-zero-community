@@ -8,6 +8,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+import java.io.Serializable;
 
 /**
  * @Description
@@ -16,7 +17,7 @@ import javax.validation.constraints.Size;
  */
 @Data
 @ApiModel("修改菜单项数据传输对象")
-public class ModifyMenuItemDTO {
+public class ModifyMenuItemDTO implements Serializable {
     /* 菜单项编号*/
     @NotBlank(message = "菜单项ID不能为空")
     @Size(max=30, message = "菜单项ID长度不能超过30")

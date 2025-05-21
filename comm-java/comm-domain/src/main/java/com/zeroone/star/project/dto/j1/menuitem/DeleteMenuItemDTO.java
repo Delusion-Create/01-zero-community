@@ -5,6 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
+import java.io.Serializable;
 
 /**
  * @Description
@@ -13,7 +14,7 @@ import javax.validation.constraints.NotBlank;
  */
 @Data
 @ApiModel("删除菜单项数据传输对象")
-public class DeleteMenuItemDTO {
+public class DeleteMenuItemDTO implements Serializable {
     @NotBlank(message = "菜单项ID不能为空")
     @ApiModelProperty(value = "菜单项ID", example = "1",required = true)
     private String mid;

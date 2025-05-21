@@ -11,12 +11,13 @@ import org.hibernate.validator.constraints.Range;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+import java.io.Serializable;
 
 @ToString
 @Getter
 @Setter
 @ApiModel("添加菜单项数据传输对象")
-public class AddMenuItemDTO {
+public class AddMenuItemDTO implements Serializable {
     /* 菜单项名称*/
     @NotBlank(message = "菜单项名称不能为空")
     @Size(max=10, message = "菜单项名称长度不能超过10")
