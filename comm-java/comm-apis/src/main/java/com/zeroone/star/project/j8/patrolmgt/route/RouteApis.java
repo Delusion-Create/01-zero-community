@@ -6,7 +6,6 @@ import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
