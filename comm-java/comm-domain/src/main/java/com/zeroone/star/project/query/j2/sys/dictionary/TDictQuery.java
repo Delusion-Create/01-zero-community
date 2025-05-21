@@ -17,9 +17,9 @@ import javax.validation.constraints.Pattern;
 @Data
 public class TDictQuery extends PageQuery {
 
-//    @ApiModelProperty(value = "字典类型", example = "访客事由类型",
-//        required = true)
-//    private String specName;
+    @ApiModelProperty(value = "字典类型", example = "访客事由类型",
+        required = true)
+    private String specName;
 
     @ApiModelProperty(value = "名称", example = "上门服务",
             required = true)

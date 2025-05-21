@@ -41,6 +41,7 @@ public class TDictServiceImpl
     public PageDTO<TDictDTO> listAll(TDictQuery query) {
         Page<TDict> page = new Page<>(query.getPageIndex(), query.getPageSize());
         List<TDictDTO> dtoList = tDictMapper.selectWithSpecName(
+                query.getSpecName(),
                 query.getName(),
                 query.getStatusCd(),
                 query.getTableName(),
