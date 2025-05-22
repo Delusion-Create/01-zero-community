@@ -14,6 +14,6 @@ carpayment:
   formula: 公式
   unit_price: 缴费单价
   sur_fix_fee: 附加固定费用
-  payer_obj_name: 停车场,车位名称
-  car_num: 车牌号
-  owner_name: 业主名称
+  payer_obj_name: 请填写停车场-车位，如1-101
+  car_num: 请填写车牌号
+  owner_name: 请填写业主名称
