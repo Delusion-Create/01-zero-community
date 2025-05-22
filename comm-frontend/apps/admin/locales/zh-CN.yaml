@@ -252,6 +252,9 @@ repairs:
   return: 强制回单
   binding: 绑定维修师傅
   revisit: 回访
+  registration: 登记
+  doc: 文档
+  add: 添加
 # 房产管理
 houses:
   account: 账户明细
