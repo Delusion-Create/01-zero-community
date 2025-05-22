@@ -48,93 +48,101 @@ const tableData = ref<房屋装修_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
-/** 表格配置 */
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "房屋",
+		prop: "房屋",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "联系人",
+		prop: "联系人",
+		width: 120,
+	},
+	{
+		label: "联系电话",
+		prop: "联系电话",
+		width: 120,
+	},
+	{
+		label: "装修时间",
+		prop: "装修时间",
+		width: 120,
+	},
+	{
+		label: "申请时间",
+		prop: "申请时间",
+		width: 120,
+	},
+	{
+		label: "装修单位",
+		prop: "装修单位",
+		width: 120,
+	},
+	{
+		label: "负责人电话",
+		prop: "负责人电话",
+		width: 120,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 120,
+	},
+	{
+		label: "是否延期",
+		prop: "是否延期",
+		width: 120,
+	},
+	{
+		label: "延期时间",
+		prop: "延期时间",
+		width: 120,
+	},
+	{
+		label: "是否违规",
+		prop: "是否违规",
+		width: 120,
+	},
+	{
+		label: "违规说明",
+		prop: "违规说明",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "房屋",
-			prop: "房屋",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "联系人",
-			prop: "联系人",
-			width: 120,
-		},
-		{
-			label: "联系电话",
-			prop: "联系电话",
-			width: 120,
-		},
-		{
-			label: "装修时间",
-			prop: "装修时间",
-			width: 120,
-		},
-		{
-			label: "申请时间",
-			prop: "申请时间",
-			width: 120,
-		},
-		{
-			label: "装修单位",
-			prop: "装修单位",
-			width: 120,
-		},
-		{
-			label: "负责人电话",
-			prop: "负责人电话",
-			width: 120,
-		},
-		{
-			label: "状态",
-			prop: "状态",
-			width: 120,
-		},
-		{
-			label: "是否延期",
-			prop: "是否延期",
-			width: 120,
-		},
-		{
-			label: "延期时间",
-			prop: "延期时间",
-			width: 120,
-		},
-		{
-			label: "是否违规",
-			prop: "是否违规",
-			width: 120,
-		},
-		{
-			label: "违规说明",
-			prop: "违规说明",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "房屋装修",
+	columns: columns.value,
+});
+
+function handleReSearch() {
+	console.log("重新搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>房屋装修</h2>
-
-		<PureTableBar></PureTableBar>
-		<PlusSearch></PlusSearch>
-
+		<!-- <PlusSearch></PlusSearch> -->
 		<!-- <PlusSearch
 			v-model="state"
 			:columns="columns"
@@ -146,14 +154,22 @@ const pureTableProps = ref<PureTableProps>({
 			@reset="handleRest"
 		/> -->
 
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
