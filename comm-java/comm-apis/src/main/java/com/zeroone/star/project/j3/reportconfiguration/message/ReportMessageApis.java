@@ -10,6 +10,7 @@ import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportCompo
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -33,13 +34,12 @@ public interface ReportMessageApis {
     JsonVO<String> addReportMessage(MessageAddDTO addDto);
 
 
-
     /**
-     * 分页查询报表对应组件信息
-     * @param query 查询条件
+     *
+     * @param query
      * @return
      */
-    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(ReportComponentRelQuery query);
+    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList( ReportComponentRelQuery query);
 
 
     /**
