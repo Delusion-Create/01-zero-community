@@ -11,15 +11,15 @@ using namespace oatpp;
 /*
 * 获取报修设置类型列表（条件+分页）
  */
-class GetRepairSettingController : public oatpp::web::server::api::ApiController
+class RepairSettingGetController : public oatpp::web::server::api::ApiController
 {
 	// 添加访问定义
-	API_ACCESS_DECLARE(GetRepairSettingController);
+	API_ACCESS_DECLARE(RepairSettingGetController);
 public:
 	// 定义查询所有用户信息接口端点描述
-	ENDPOINT_INFO(GetRepairSettingQueryAll) {
+	ENDPOINT_INFO(RepairSettingGetQueryAll) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.get"), GetRepairSettingPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.get"), RepairSettingGetPageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义类型名称查询参数描述
@@ -35,56 +35,56 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", GetRepairSettingQueryAll, GetDetailRepairSettingQuery, executeQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, GetDetailRepairSettingQuery, executeQueryAll(query));
 private:
 	// 查询所有
-	GetRepairSettingPageJsonVO::Wrapper executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery);
+	RepairSettingGetPageJsonVO::Wrapper executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery);
 };
 
 /*
 	添加报修设置类型
 */
-class AddRepairSettingController : public oatpp::web::server::api::ApiController
+class RepairSettingAddController : public oatpp::web::server::api::ApiController
 {
 	// 添加访问定义
-	API_ACCESS_DECLARE(AddRepairSettingController);
+	API_ACCESS_DECLARE(RepairSettingAddController);
 public:
-	// 定义修改用户信息端点描述
-	ENDPOINT_INFO(addRepairSettingModify) {
-		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.add"), AddRepairSettingPageJsonVo::Wrapper);
-		// 定义二进制流请求方式，用于选择上传文件
-		info->addConsumes<oatpp::swagger::Binary>("application/octet-stream");
+	// 定义报修设置描述
+	ENDPOINT_INFO(RepairSettingAdd) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairsetting.repair-controller.add"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(RepairSettingAddJsonVo);
 	}
-	// 定义修改用户信息端点处理（注意：此方式只支持单文件上传，并且更新字段不是很多的场景使用）
-	ENDPOINT(API_M_POST, "/repair-setting/add", addRepairSettingModify, BODY_STRING(String, fileBody), QUERIES(QueryParams, qps), API_HANDLER_AUTH_PARAME) {
-		// 解析查询参数
-		API_HANDLER_QUERY_PARAM(dto, AddRepairSettingPageDTO, qps);
-		// 执行文件保存逻辑
-		API_HANDLER_RESP_VO(executeModifyUser(fileBody, dto));
+	// 定义报修设置处理
+	ENDPOINT(API_M_POST, "/repair-setting/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execAddSample(dto, authObject->getPayload()));
 	}
 private:
 	// 修改用户信息
-	AddRepairSettingPageJsonVo::Wrapper executeModifyUser(const String& fileBody, const AddRepairSettingPageDTO::Wrapper& dto);
+	RepairSettingAddJsonVo::Wrapper execAddSample(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 /*
 	修改报修设置类型
 */
-class ReviseRepairSettingController : public oatpp::web::server::api::ApiController
+class RepairSettingReviseController : public oatpp::web::server::api::ApiController
 {
 	// 添加访问定义
-	API_ACCESS_DECLARE(ReviseRepairSettingController);
+	API_ACCESS_DECLARE(RepairSettingReviseController);
 public:
 	// 3.1 定义修改报修接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), reviseRepairSettingmodify, ReviseRepairSettingJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, RepairSettingModifyJsonVO::Wrapper);
 
 	// 3.2 定义修改报修接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", reviseRepairSettingmodify, BODY_DTO(ReviseRepairSettingDTO::Wrapper, dto), execModifySample(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execModifySample(dto, authObject->getPayload()));
 
 private:
 	// 修改报修数据
-	ReviseRepairSettingJsonVO::Wrapper execModifySample(const ReviseRepairSettingDTO::Wrapper& dto, const PayloadDTO& payload);
+	RepairSettingModifyJsonVO::Wrapper execModifySample(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen

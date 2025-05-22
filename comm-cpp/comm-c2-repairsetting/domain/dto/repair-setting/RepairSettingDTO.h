@@ -8,9 +8,9 @@
 /**
  * 定义一个获取报修设置类型列表的数据传输模型
  */
-class GetRepairSettingDTO : public oatpp::DTO
+class RepairSettingGetDTO : public oatpp::DTO
 {
-	DTO_INIT(GetRepairSettingDTO, DTO);
+	DTO_INIT(RepairSettingGetDTO, DTO);
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 派单方式 100 抢单 200 指派 300 轮训
@@ -26,9 +26,9 @@ class GetRepairSettingDTO : public oatpp::DTO
 /**
 /* 定义一个获取详细报修设置类型列表的数据传输模型
 */
-class GetDetailRepairSettingDTO : public GetRepairSettingDTO
+class DetailRepairSettingGetDTO : public RepairSettingGetDTO
 {
-	DTO_INIT(GetDetailRepairSettingDTO, DTO);
+	DTO_INIT(DetailRepairSettingGetDTO, DTO);
 	// 业主端展示 Y 是  N 否
 	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 	// 通知方式，SMS 短信 WECHAT 微信
@@ -38,17 +38,17 @@ class GetDetailRepairSettingDTO : public GetRepairSettingDTO
 /**
  * 定义一个获取报修设置类型列表分页传输对象
  */
-class GetRepairSettingPageDTO : public PageDTO<GetDetailRepairSettingDTO::Wrapper>
+class RepairSettingGetPageDTO : public PageDTO<DetailRepairSettingGetDTO::Wrapper>
 {
-	DTO_INIT(GetRepairSettingPageDTO, PageDTO<GetDetailRepairSettingDTO::Wrapper>);
+	DTO_INIT(RepairSettingGetPageDTO, PageDTO<DetailRepairSettingGetDTO::Wrapper>);
 };
 
 /**
  * 定义一个添加报修设置类型的数据传输模型
  */
-class AddRepairSettingDTO : public oatpp::DTO
+class RepairSettingAddDTO : public oatpp::DTO
 {
-	DTO_INIT(AddRepairSettingDTO, DTO);
+	DTO_INIT(RepairSettingAddDTO, DTO);
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 报修类型设置（添加）
@@ -70,17 +70,17 @@ class AddRepairSettingDTO : public oatpp::DTO
 /**
  * 定义一个添加报修设置类型分页传输对象
  */
-class AddRepairSettingPageDTO : public PageDTO<AddRepairSettingDTO::Wrapper>
+class RepairSettingAddPageDTO : public PageDTO<RepairSettingAddDTO::Wrapper>
 {
-	DTO_INIT(AddRepairSettingPageDTO, PageDTO<AddRepairSettingDTO::Wrapper>);
+	DTO_INIT(RepairSettingAddPageDTO, PageDTO<RepairSettingAddDTO::Wrapper>);
 };
 
 /**
  * 定义一个修改报修类型的数据传输模型
  */
-class ReviseRepairSettingDTO : public oatpp::DTO
+class RepairSettingModifyDTO : public oatpp::DTO
 {
-	DTO_INIT(ReviseRepairSettingDTO, DTO);
+	DTO_INIT(RepairSettingModifyDTO, DTO);
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.get.retypename"));
 	// 报修类型设置（添加）
@@ -100,9 +100,9 @@ class ReviseRepairSettingDTO : public oatpp::DTO
 /**
  * 定义一个修改报修类型的分页传输对象
  */
-class ReviseRepairSettingPageDTO : public PageDTO<ReviseRepairSettingDTO::Wrapper>
+class RepairSettingModifyPageDTO : public PageDTO<RepairSettingModifyDTO::Wrapper>
 {
-	DTO_INIT(ReviseRepairSettingPageDTO, PageDTO<ReviseRepairSettingDTO::Wrapper>);
+	DTO_INIT(RepairSettingModifyPageDTO, PageDTO<RepairSettingModifyDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

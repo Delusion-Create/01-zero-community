@@ -1,17 +1,19 @@
 #include "stdafx.h"
 #include "RepairSettingController.h"
 
-GetRepairSettingPageJsonVO::Wrapper GetRepairSettingController::executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery)
+RepairSettingGetPageJsonVO::Wrapper RepairSettingGetController::executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery)
 {
 	return {};
 }
 
-AddRepairSettingPageJsonVo::Wrapper AddRepairSettingController::executeModifyUser(const String& fileBody, const AddRepairSettingPageDTO::Wrapper& dto)
+RepairSettingAddJsonVo::Wrapper RepairSettingAddController::execAddSample(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	return {};
 }
 
-ReviseRepairSettingJsonVO::Wrapper ReviseRepairSettingController::execModifySample(const ReviseRepairSettingDTO::Wrapper& dto, const PayloadDTO& payload)
+RepairSettingModifyJsonVO::Wrapper RepairSettingReviseController::execModifySample(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	return {};
 }
+
+

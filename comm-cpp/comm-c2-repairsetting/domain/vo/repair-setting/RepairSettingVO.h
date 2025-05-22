@@ -10,49 +10,49 @@
 /**
  * 定义一个获取详细报修设置类型列表的数据的JsonVO对象，用于响应给客户端
  */
-class GetDetailRepairSettingJsonVO : public JsonVO<GetDetailRepairSettingDTO::Wrapper>
+class DetailRepairSettingGetJsonVO : public JsonVO<DetailRepairSettingGetDTO::Wrapper>
 {
-	DTO_INIT(GetDetailRepairSettingJsonVO, JsonVO<GetDetailRepairSettingDTO::Wrapper>);
+	DTO_INIT(DetailRepairSettingGetJsonVO, JsonVO<DetailRepairSettingGetDTO::Wrapper>);
 };
 
 /**
  * 定义一个获取详细报修设置类型列表的数据的分页显示JsonVO对象，用于响应给客户端
  */
-class GetRepairSettingPageJsonVO : public JsonVO<GetRepairSettingPageDTO::Wrapper>
+class RepairSettingGetPageJsonVO : public JsonVO<RepairSettingGetPageDTO::Wrapper>
 {
-	DTO_INIT(GetRepairSettingPageJsonVO, JsonVO<GetRepairSettingPageDTO::Wrapper>);
+	DTO_INIT(RepairSettingGetPageJsonVO, JsonVO<RepairSettingGetPageDTO::Wrapper>);
 };
 
 /**
  * 定义一个添加报修设置的JsonVO对象，用于响应给客户端
  */
-class AddRepairSettingJsonVo : public JsonVO<AddRepairSettingDTO::Wrapper>
+class RepairSettingAddJsonVo : public JsonVO<RepairSettingAddDTO::Wrapper>
 {
-	DTO_INIT(AddRepairSettingJsonVo, JsonVO<AddRepairSettingDTO::Wrapper>);
+	DTO_INIT(RepairSettingAddJsonVo, JsonVO<RepairSettingAddDTO::Wrapper>);
 };
 
 /**
  * 定义一个添加报修设置的分页显示JsonVO对象，用于响应给客户端
  */
-class AddRepairSettingPageJsonVo : public JsonVO<AddRepairSettingPageDTO::Wrapper>
+class RepairSettingPageAddJsonVo : public JsonVO<RepairSettingAddPageDTO::Wrapper>
 {
-	DTO_INIT(AddRepairSettingPageJsonVo, JsonVO<AddRepairSettingPageDTO::Wrapper>);
+	DTO_INIT(RepairSettingPageAddJsonVo, JsonVO<RepairSettingAddPageDTO::Wrapper>);
 };
 
 /**
  * 定义一个修改报修设置JsonVO对象，用于响应给客户端
  */
-class ReviseRepairSettingJsonVO : public JsonVO<ReviseRepairSettingDTO::Wrapper>
+class RepairSettingModifyJsonVO : public JsonVO<RepairSettingModifyDTO::Wrapper>
 {
-	DTO_INIT(ReviseRepairSettingJsonVO, JsonVO<ReviseRepairSettingDTO::Wrapper>);
+	DTO_INIT(RepairSettingModifyJsonVO, JsonVO<RepairSettingModifyDTO::Wrapper>);
 };
 
 /**
  * 定义一个修改报修设置分页显示JsonVO对象，用于响应给客户端
  */
-class ReviseRepairSettingPageJsonVo : public JsonVO<ReviseRepairSettingPageDTO::Wrapper>
+class RepairSettingModifyPageJsonVo : public JsonVO<RepairSettingModifyPageDTO::Wrapper>
 {
-	DTO_INIT(ReviseRepairSettingPageJsonVo, JsonVO<ReviseRepairSettingPageDTO::Wrapper>);
+	DTO_INIT(RepairSettingModifyPageJsonVo, JsonVO<RepairSettingModifyPageDTO::Wrapper>);
 };
 
 
