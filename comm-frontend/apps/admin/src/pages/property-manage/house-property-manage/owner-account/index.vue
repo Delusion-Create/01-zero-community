@@ -107,7 +107,7 @@ const pureTableProps = ref<PureTableProps>({
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
-				<ElButton type="default"> {{ transformI18n($t("buttons.account")) }} </ElButton>
+				<ElButton type="default"> {{ transformI18n($t("houses.account")) }} </ElButton>
 				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
 			</template>
 		</PureTable>

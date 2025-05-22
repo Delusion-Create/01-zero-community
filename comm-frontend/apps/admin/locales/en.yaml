@@ -25,11 +25,6 @@ buttons:
   del: Delete
   cancel: Cancel
   save: Save
-  order: Order
-  return: Return
-  binding: Binding
-  revisit: Revisit
-  account: Account
 search:
   pureTotal: Total
   pureHistory: History
@@ -251,3 +246,12 @@ login:
   purePassWordUpdateReg: Password has been updated
 table:
   operation: Operation
+# 报修管理:
+repairs:
+  order: Order
+  return: Return
+  binding: Binding
+  revisit: Revisit
+# 房产管理
+houses:
+  account: Account

@@ -121,7 +121,7 @@ const pureTableProps = ref<PureTableProps>({
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
 				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="default"> {{ transformI18n($t("buttons.binding")) }} </ElButton>
+				<ElButton type="default"> {{ transformI18n($t("repairs.binding")) }} </ElButton>
 				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
 			</template>
 		</PureTable>
