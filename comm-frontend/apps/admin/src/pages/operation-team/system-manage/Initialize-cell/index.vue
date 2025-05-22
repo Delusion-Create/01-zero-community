@@ -78,14 +78,21 @@ const pureTableProps = ref<PureTableProps>({
 </script>
 
 <template>
+	 
 	<section class="index-root">
+		   
 		<h2>初始化小区</h2>
+		   
 		<!-- @vue-ignore-->
+		   
 		<PureTable :="pureTableProps">
+			     
 			<template #operation="{ row }">
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+				        <ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>      
 			</template>
+			   
 		</PureTable>
+		 
 	</section>
 </template>
 
