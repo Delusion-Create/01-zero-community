@@ -10,7 +10,7 @@
 #include OATPP_CODEGEN_BEGIN(ApiController)
 class CancellationFeeController : public oatpp::web::server::api::ApiController
 {
-API_ACCESS_DECLARE(CancellationFeeController);
+	API_ACCESS_DECLARE(CancellationFeeController);
 public://定义接口
 
 	// 定义查询接口描述和相应格式
@@ -23,8 +23,8 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("cancellationfee.field.state"), "2006001", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "createUserName", ZH_WORDS_GETTER("cancellationfee.field.createUserName"), "wuwx", false);
 	}
-	 //定义查询接口处理
-	ENDPOINT(API_M_GET, "/CancellationFee/query-by-batch", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	//定义查询接口处理
+	ENDPOINT(API_M_GET, "/cancellationfee/query-by-batch", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, CancellationFeeQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -36,7 +36,7 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.apply"), StringJsonVO::Wrapper);
 	}
 	//  定义申请取消接口处理
-	ENDPOINT(API_M_POST, "/CancellationFee/add-applycancel", addApplyCancel, BODY_DTO(CancellationFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/cancellationfee/apply-cancel", addApplyCancel, BODY_DTO(CancellationFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddApplyCancel(dto, authObject->getPayload()));
 	}
@@ -46,14 +46,14 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.audit"), StringJsonVO::Wrapper);
 	}
 	//  定义审核取消接口处理
-	ENDPOINT(API_M_POST, "/CancellationFee/add-auditcancel", addAuditCancel, BODY_DTO(CancellationFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/cancellationfee/audit-cancel", addAuditCancel, BODY_DTO(CancellationFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddAuditCancel(dto, authObject->getPayload()));
 	}
 
 
 private://定义接口执行函数
-	CancellationFeePageJsonVO::Wrapper execQueryAll(const CancellationFeeQuery::Wrapper& query );
+	CancellationFeePageJsonVO::Wrapper execQueryAll(const CancellationFeeQuery::Wrapper& query);
 	StringJsonVO::Wrapper execAddApplyCancel(const CancellationFeeDTO::Wrapper& dto, const PayloadDTO& payload);
 	StringJsonVO::Wrapper execAddAuditCancel(const CancellationFeeDTO::Wrapper& dto, const PayloadDTO& payload);
 };
