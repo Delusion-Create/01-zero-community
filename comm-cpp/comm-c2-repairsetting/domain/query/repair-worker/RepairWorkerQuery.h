@@ -9,9 +9,9 @@
 /**
  * 定义一个变更报修师傅状态的Query
  */
-class ModifyRepairWorkerQuery : public oatpp::DTO
+class RepairWorkerModifyQuery : public oatpp::DTO
 {
-	DTO_INIT(ModifyRepairWorkerQuery, DTO);
+	DTO_INIT(RepairWorkerModifyQuery, DTO);
 	//维修师傅id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 };
