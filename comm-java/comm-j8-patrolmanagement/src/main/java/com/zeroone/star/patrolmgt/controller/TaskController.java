@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "巡检任务管理")
 public class TaskController implements TaskApi {
     @Override
-    @GetMapping
+    @GetMapping("/query-task-list")
     @ApiOperation("分页查询巡检任务信息")
     public JsonVO<PageDTO<TaskDTO>> queryTaskList(@RequestBody TaskQuery taskQuery) {
         return JsonVO.success(null);
@@ -34,7 +34,7 @@ public class TaskController implements TaskApi {
     }
 
     @Override
-    @GetMapping("/{taskId}")
+    @GetMapping("/query-task-detail/{taskId}")
     @ApiOperation("查询巡检任务详情")
     @ApiImplicitParam(name = "taskId", value = "巡检任务id", required = true)
     public JsonVO<TaskDTO> queryTaskDetail(@PathVariable Integer taskId) {
