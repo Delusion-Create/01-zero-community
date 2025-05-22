@@ -24,9 +24,9 @@ class IntoHouseAddDTO : public oatpp::DTO
 	// 备注
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("IntoHouse.field.remark"));
 	// 创建时间
-	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("IntoHouse.field.create"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("IntoHouse.field.create_time"));
 	// 数据状态
-	API_DTO_FIELD_DEFAULT(String, status, ZH_WORDS_GETTER("IntoHouse.field.status"));
+	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("IntoHouse.field.status_cd"));
 	// 起租时间
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("IntoHouse.field.start_time"));
 	// 结束时间
