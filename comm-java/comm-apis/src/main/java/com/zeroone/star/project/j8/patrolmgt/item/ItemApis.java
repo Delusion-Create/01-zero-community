@@ -7,23 +7,22 @@ import com.zeroone.star.project.vo.JsonVO;
 
 /**
  * <p>
- *  描述: 查询巡检项目接口
+ *  描述: 巡检项目接口
  * </p>
- * @author  panzhire
- * @version 1.0.0
+ * @author 1-panzhire,2-renyifei
  */
 public interface ItemApis {
-    /**
-     * 获取巡检项目名称列表
-     * @param communityId 小区编号
-     * @return            查询结果
+    /**1
+     * 获取巡检项目列表
+     * @param communityId 查询数据对象
+     * @return 查询结果
      */
     JsonVO<PageDTO<ItemVO>> listItem(String communityId);
     
-    /**
-     * 获取巡检项目列表（条件＋分页）
+    /**1
+     * 分页查询巡检项目
      * @param query 查询数据对象
-     * @return      查询结果
+     * @return 查询结果
      */
     JsonVO<PageDTO<ItemVO>> queryItemList(ItemQuery query);
 }

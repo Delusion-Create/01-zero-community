@@ -15,9 +15,9 @@ import lombok.Data;
 @ApiModel("巡检项目查询模型")
 @Data
 public class ItemQuery extends PageQuery {
-    @ApiModelProperty(value = "巡检项目编号", example = "102025051235020211")
+    @ApiModelProperty(value = "巡检项目编号", example = "102025051235020211", required = false)
     private String itemId;
     
-    @ApiModelProperty(value = "巡检项目名称", example = "空调")
+    @ApiModelProperty(value = "巡检项目名称", example = "空调", required = false)
     private String itemName;
 }

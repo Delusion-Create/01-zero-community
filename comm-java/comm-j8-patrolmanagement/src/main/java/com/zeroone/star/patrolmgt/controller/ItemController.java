@@ -12,18 +12,18 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
- *  描述: 巡检项目控制器
+ * 描述: 巡检项目控制器
  * </p>
- * @author  panzhire
+ * @author  1-panzhire,2-renyifei
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/patrolmgt/item")
-@Api(tags = "巡检项目管理")
+@RequestMapping("patrolmgt/item")
+@Api(tags = "巡检项目")
 public class ItemController implements ItemApis {
     
     @Override
-    @GetMapping
+    @GetMapping("/query-item-name-list")
     @ApiOperation(value = "获取巡检项目名称列表")
     @ApiImplicitParam(name = "communityId", value = "小区编号", required = true, dataType = "String", paramType = "query")
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
@@ -31,9 +31,9 @@ public class ItemController implements ItemApis {
     }
     
     @Override
-    @PostMapping("/query")
+    @GetMapping("/query-item-list")
     @ApiOperation(value = "获取巡检项目列表（条件＋分页）")
-    public JsonVO<PageDTO<ItemVO>> queryItemList(@RequestBody ItemQuery query) {
+    public JsonVO<PageDTO<ItemVO>> queryItemList(ItemQuery query) {
         return JsonVO.success(null);
     }
 }
