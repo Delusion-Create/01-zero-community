@@ -1,5 +1,6 @@
 ﻿repairsetting:
- get:
+ # DTO等跟数据库相关需要的中文
+ repair-mysql:
   retypename: 请输入类型名称
   rway: 请选择派单方式
   retypesetting: 请选择报修类型设置
@@ -17,3 +18,4 @@
 # 暂时没用
 # defaultname:
 #  typename: 修水管
+ repair-common: 

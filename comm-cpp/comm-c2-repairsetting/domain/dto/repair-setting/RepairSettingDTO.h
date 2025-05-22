@@ -1,0 +1,47 @@
+#pragma once
+#ifndef _REPAIRSETTINGDTO_H_
+#define _REPAIRSETTINGDTO_H_
+
+#include "../../GlobalInclude.h"
+
+#include OATPP_CODEGEN_BEGIN(DTO)
+/**
+ * 定义一个获取报修设置类型列表的数据传输模型
+ */
+class GetRepairSettingDTO : public oatpp::DTO
+{
+	DTO_INIT(GetRepairSettingDTO, DTO);
+	// 类型名称
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
+	// 派单方式 100 抢单 200 指派 300 轮训
+	API_DTO_FIELD_DEFAULT(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"));
+	// 报修类型设置（添加）
+	API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"));
+	// 区域（小区分片ID）（需外联）
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
+	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
+	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"));
+};
+
+/**
+/* 定义一个获取详细报修设置类型列表的数据传输模型
+*/
+class GetDetailRepairSettingDTO : public GetRepairSettingDTO
+{
+	DTO_INIT(GetDetailRepairSettingDTO, DTO);
+	// 业主端展示 Y 是  N 否
+	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	// 通知方式，SMS 短信 WECHAT 微信
+	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"));
+};
+
+/**
+ * 定义一个获取报修设置类型列表分页传输对象
+ */
+class GetRepairSettingPageDTO : public PageDTO<GetDetailRepairSettingDTO::Wrapper>
+{
+	DTO_INIT(GetRepairSettingPageDTO, PageDTO<GetDetailRepairSettingDTO::Wrapper>);
+};
+
+#include OATPP_CODEGEN_END(DTO)
+#endif // _REPAIRSETTINGDTO_H_
