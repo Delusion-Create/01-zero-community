@@ -29,6 +29,7 @@ class IntoHouseDO
 	CC_SYNTHESIZE(string, end_time, End_time);
 public:
 	IntoHouseDO() {
+		rel_id = "";
 		owner_id = "";
 		room_id = "";
 		b_id = "";
