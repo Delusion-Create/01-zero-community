@@ -37,14 +37,14 @@ public class ReportGroupController implements ReportGroupApis {
         return null;
     }
     @ApiOperation(value = "添加报表组")
-    @PostMapping ("group")
+    @PostMapping ("/add-group")
     @Override
     public JsonVO<String> addGroup(@RequestBody AddGroupDTO addGroupDTO) {
         return null;
     }
 
     @ApiOperation(value = "修改报表组")
-    @PutMapping("group")
+    @PutMapping("/modify-group")
     @Override
     public JsonVO<String> modifyGroup(@RequestBody GroupDTO groupDTO) {
         return null;
@@ -52,7 +52,7 @@ public class ReportGroupController implements ReportGroupApis {
 
     @ApiOperation(value = "删除报表组")
     @ApiImplicitParam(name = "groupId", value = "组ID", required = true)
-    @DeleteMapping("group")
+    @DeleteMapping("/remove-group")
     @Override
     public JsonVO<String> removeGroup(String groupId) {
         return null;
