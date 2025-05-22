@@ -2,7 +2,7 @@
  community: 
   id: 小区id
  repair:
-  statistics: 报修统计
+  statistics: 获取报修统计
   public_count: 公共区总数量
   private_count: 非公共区总数量
   assigned_count: 已派单数

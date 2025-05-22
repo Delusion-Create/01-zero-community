@@ -1,6 +1,6 @@
 #pragma once
-#ifndef _QueryRepairStatistics_QUERY_
-#define _QueryRepairStatistics_QUERY_
+#ifndef _RepairStatistics_QUERY_
+#define _RepairStatistics_QUERY_
 
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
@@ -43,4 +43,4 @@ class QueryRepairStatisticsQuery : public PageQuery
 };
 
 #include OATPP_CODEGEN_END(DTO)
-#endif // !_QueryRepairStatistics_QUERY_
+#endif // !_RepairStatistics_QUERY_

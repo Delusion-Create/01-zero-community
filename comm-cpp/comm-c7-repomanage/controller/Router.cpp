@@ -20,7 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 
-#include "repair_report/QueryRepairStatisticsController.h"
+#include "repair_report/RepairStatisticsController.h"
 
 
 // 如果定义了关闭Swagger文档宏
@@ -47,5 +47,5 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(QueryRepairStatisticsController);
+	ROUTER_SIMPLE_BIND(RepairStatisticsController);
 }

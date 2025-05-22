@@ -4,7 +4,7 @@
 #define _QueryRepairStatistics_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/repair_report/QueryRepairStatisticsDTO.h"
+#include "../../dto/repair_report/RepairStatisticsDTO.h"
 //#include <oatpp/core/Types.hpp> 
 
 #include OATPP_CODEGEN_BEGIN(DTO)
