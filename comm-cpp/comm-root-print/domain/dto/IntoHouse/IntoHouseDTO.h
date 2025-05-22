@@ -53,7 +53,7 @@ class IntoHouseDTO : public IntoHouseAddDTO
 */
 class IntoHousePageDTO : public PageDTO<IntoHouseDTO::Wrapper>
 {
-	DTO_INIT(IntoHousePageDTO, PageDTO<IntoHouseDTO::Wrapper>)
+	DTO_INIT(IntoHousePageDTO, PageDTO<IntoHouseDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
