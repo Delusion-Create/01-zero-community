@@ -15,9 +15,9 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
-<<<<<<<<< Temporary merge branch 1
-=========
+
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import jdk.nashorn.internal.runtime.arrays.ArrayLikeIterator;
@@ -76,14 +76,15 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "修改报表信息")
-    @PutMapping("/modify-reportmessage")
+    @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
         return JsonVO.success("修改报表信息成功");
     }
 
+    @ApiImplicitParam(name = "customId", value = "报表编号", required = true)
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("/delete-reportmessage")
+    @DeleteMapping("/delete-report-message")
     @Override
     public JsonVO<String> removeReportMessage(String customId) {
         return JsonVO.success("删除报表信息成功");
