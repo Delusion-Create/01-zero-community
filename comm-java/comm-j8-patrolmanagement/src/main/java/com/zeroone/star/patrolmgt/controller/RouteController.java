@@ -12,17 +12,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/patrol")
-@Api( tags = "巡检路线目录")
+@RequestMapping("/patrolmgt/route")
+@Api( tags = "巡检路线")
 public class RouteController implements RouteApis {
 
-    @ApiOperation(value = "查询巡检路线")
+    @ApiOperation(value = "获取巡检路线列表（条件+分页）")
     @GetMapping("/query-rout-list")
     @Override
     public JsonVO<PageDTO<RouteQuery>> queryRouteList(RouteQuery query) {
         return null;
     }
-    @ApiOperation( value = "按照名称查询巡检路线")
+    @ApiOperation( value = "获取巡检路线名称列表")
     @GetMapping("/query-name-rout")
     @Override
     public JsonVO<PageDTO<RouteNameQuery>> queryRouteNameList(RouteNameQuery query) {

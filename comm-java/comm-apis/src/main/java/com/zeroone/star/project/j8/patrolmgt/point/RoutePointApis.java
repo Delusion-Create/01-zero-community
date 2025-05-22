@@ -14,7 +14,7 @@ public interface RoutePointApis {
      *
      * @param query 查询对象
      *
-     * @return
+     * @return 查询结果
      */
     JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query);
 }
