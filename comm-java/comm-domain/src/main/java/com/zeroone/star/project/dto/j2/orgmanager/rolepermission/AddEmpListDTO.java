@@ -11,10 +11,10 @@ import lombok.Data;
 @Data
 @ApiModel("员工列表查询数据模型")
 public class AddEmpListDTO {
-    @ApiModelProperty(value ="员工编号")
+    @ApiModelProperty(value ="员工编号",required = true)
     private String userId;
-    @ApiModelProperty(value ="员工名称")
+    @ApiModelProperty(value ="员工名称",required = true)
     private String name;
-    @ApiModelProperty(value ="员工地址")
+    @ApiModelProperty(value ="员工地址",required = true)
     private String address;
 }
