@@ -11,7 +11,7 @@
  */
 class ModifyRepairWorkerQuery : public oatpp::DTO
 {
-	DTO_INIT(ModifyRepairWorkerDTO, DTO);
+	DTO_INIT(ModifyRepairWorkerQuery, DTO);
 	//维修师傅id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 };

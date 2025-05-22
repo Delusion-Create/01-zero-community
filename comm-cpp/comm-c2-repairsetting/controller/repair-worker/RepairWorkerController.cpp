@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "RepairWorkerController.h"
 
-StringJsonVO::Wrapper RepairWorkerController::execModifyRepairWorker(const ModifyRepairWorkerDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper RepairWorkerController::execModifyRepairWorker(const RepairWorkerModifyDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	return {};
 }

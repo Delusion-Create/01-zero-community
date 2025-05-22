@@ -8,9 +8,9 @@
 /**
  * 定义一个变更报修师傅状态的数据传输模型
  */
-class ModifyRepairWorkerDTO : public oatpp::DTO
+class RepairWorkerModifyDTO : public oatpp::DTO
 {
-	DTO_INIT(ModifyRepairWorkerDTO, DTO);
+	DTO_INIT(RepairWorkerModifyDTO, DTO);
 	//维修师傅状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairsetting.repair-worker.state"));
 	//维修师傅id

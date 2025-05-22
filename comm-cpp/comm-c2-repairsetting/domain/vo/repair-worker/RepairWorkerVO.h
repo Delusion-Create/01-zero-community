@@ -7,8 +7,8 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 //修改师傅状态VO
-class ModifyRepairWorkerJsonVO : public JsonVO<ModifyRepairWorkerDTO::Wrapper> {
-	DTO_INIT(ModifyRepairWorkerJsonVO, JsonVO<ModifyRepairWorkerDTO::Wrapper>);
+class RepairWorkerModifyJsonVO : public JsonVO<RepairWorkerModifyDTO::Wrapper> {
+	DTO_INIT(RepairWorkerModifyJsonVO, JsonVO<RepairWorkerModifyDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

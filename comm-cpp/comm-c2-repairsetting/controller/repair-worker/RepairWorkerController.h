@@ -22,7 +22,7 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-modify"), modifyRepairWorker, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-worker/modify-state", modifyRepairWorker, BODY_DTO(ModifyRepairWorkerDTO::Wrapper, dto),
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-worker/modify-state", modifyRepairWorker, BODY_DTO(RepairWorkerModifyDTO::Wrapper, dto),
 		execModifyRepairWorker(dto, authObject->getPayload()));
 	
 	//定义维修师傅删除接口
@@ -33,7 +33,7 @@ public:
 
 private:
 	// 修改维修师傅状态
-	StringJsonVO::Wrapper execModifyRepairWorker(const ModifyRepairWorkerDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execModifyRepairWorker(const RepairWorkerModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 删除维修师傅
 	ListJsonVO<String>::Wrapper execRemoveRepairWorker(const List<String>& ids);
 };
