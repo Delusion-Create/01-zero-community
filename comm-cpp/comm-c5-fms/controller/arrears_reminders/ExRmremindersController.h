@@ -20,9 +20,9 @@ class RmremindersController : public oatpp::web::server::api::ApiController // 1
 public:  // 定义接口
 	
 	// 3.1 定义删除接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("fee.delete.arrears_reminders"), removeSample, ListJsonVO<String>::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("axing.delete"), removeSample, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/arrears_reminders", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/payremind/delete-payremind", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
 
 
 

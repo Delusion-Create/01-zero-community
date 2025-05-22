@@ -22,7 +22,7 @@ public:  // 定义接口
 	ENDPOINT_INFO(queryAll) {
 	
 		// 定义接口描述和响应格式
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("fee.get.summary"), FeeSummaryPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("axing.summary"), FeeSummaryPageJsonVO::Wrapper);
 
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
@@ -40,7 +40,7 @@ public:  // 定义接口
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/fee-summary-report", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/feesum/get-feesum", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, SummfeeQuery, queryParams);
 		// 呼叫执行函数响应结果
