@@ -3,7 +3,6 @@ package com.zeroone.star.project.j8.patrolmgt.item;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.AddItemDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.ItemDTO;
 import com.zeroone.star.project.vo.JsonVO;
-import springfox.documentation.spring.web.json.Json;
 
 /**
  * 巡检项目接口
