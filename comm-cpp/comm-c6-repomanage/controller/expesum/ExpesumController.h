@@ -26,7 +26,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(Float32, "paymentRate", ZH_WORDS_GETTER("fee-summary.field.paymentRate"), 80.0, false);
     }
     // 分页查询接口处理
-    ENDPOINT(API_M_GET, "/building-rates", queryBuildingRates,
+    ENDPOINT(API_M_GET, "/reportmanage/building-rates-query", queryBuildingRates,
         QUERIES(QueryParams, params))
     {
         API_HANDLER_QUERY_PARAM(query, BuildingRateQuery, params);
@@ -42,7 +42,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "feeTypes", ZH_WORDS_GETTER("fee-summary.field.feeTypes"), "物业费,水电费", false);
         API_DEF_ADD_QUERY_PARAMS(Int32, "dimensionType", ZH_WORDS_GETTER("fee-summary.field.dimensionType"), 1, false);
     }
-    ENDPOINT(API_M_GET, "/fee-item-rates", queryFeeItemRates,
+    ENDPOINT(API_M_GET, "/reportmanage/fee-item-rates-query", queryFeeItemRates,
         QUERIES(QueryParams, params))
     {
         API_HANDLER_QUERY_PARAM(query, FeeItemRateQuery, params);

@@ -1,20 +1,8 @@
 ﻿experem:
  get:
-  summary: 获取预缴费用提醒列表分表数据
- post:
-  summary: 新增一条示例数据
- put:
-  summary: 修改一条示例数据
- delete:
-  summary: 删除数据支持批量
- query-by-id:
-  summary: 通过ID获取单条数据
+  summary: 获取预缴费用提醒列表
  export:
-  summary: 导出预缴费用提醒表
- query-one:
-  summary: 使用声明式服务查询一条数据
- query-all:
-  summary: 使用声明式服务查询多条数据
+  summary: 导出预缴费用提醒
  field:
   id: 编号
   assets: 房号/车辆/合同
@@ -33,10 +21,11 @@
   status: 状态
   note: 备注
   operation: 操作
+  daysToStart: 距离费用开始时间（天）
 
 arredet:
- query: 查询欠费明细表 
- export: 导出欠费明细表
+ query: 获取欠费明细列表 
+ export: 导出欠费明细
  id: 费用编号
  room: 房号 
  ow: 业主
@@ -109,10 +98,6 @@ datastat:
   houseReturnCount: 退房数
   pointsUsed: 积分使用数
  field:
-  expenseStat: 费用统计类
-  workOrderStat: 工单统计类
-  accessStat: 出入统计类
-  otherStat: 其他统计类
   startDate: 开始日期
   endDate: 结束日期
   type: 查询类型
@@ -151,9 +136,10 @@ datastat:
   endtime: 结束时间
   phone: 手机号
  get:
-  summary: 获取数据统计
- export:
-  summary: 导出所有数据
+  expense: 费用类统计
+  workOrder: 工单类统计
+  access: 出入类统计
+  other: 其他类统计
  query-shishou: 
   summary: 实收统计
  query-shishou-detail: 
@@ -165,5 +151,5 @@ datastat:
  optional: 可选查询条件
 
 test:
-     inf1: 楼栋收费率查询
-     inf2: 费用项收费率查询
+ inf1: 楼栋收费率
+ inf2: 费用项收费率

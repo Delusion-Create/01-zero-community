@@ -56,9 +56,9 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(DatastatController);
 	ROUTER_SIMPLE_BIND(ExperemController);
 	ROUTER_SIMPLE_BIND(ArredetController);
-	ROUTER_SIMPLE_BIND(DatastatController);
 	ROUTER_SIMPLE_BIND(FeeRateController);
 }
 

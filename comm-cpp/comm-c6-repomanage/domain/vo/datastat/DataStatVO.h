@@ -26,17 +26,59 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /*
- * 数据统计显示的JsonVO
+ * 费用统计显示对象JsonVO
  */
-class DataStatJsonVO : public JsonVO<DataStatDTO::Wrapper> {
-	DTO_INIT(DataStatJsonVO, JsonVO<DataStatDTO::Wrapper>);
+class ExpenseStatJsonVO : public JsonVO<ExpenseStatDTO::Wrapper> {
+	DTO_INIT(ExpenseStatJsonVO, JsonVO<ExpenseStatDTO::Wrapper>);
 };
 
 /*
- * 数据统计显示的JsonVO(分页版本)
+ * 费用统计显示对象JsonVO(分页版本)
  */
-class DataStatPageJsonVO : public JsonVO<DataStatPageDTO::Wrapper> {
-	DTO_INIT(DataStatPageJsonVO, JsonVO<DataStatPageDTO::Wrapper>);
+class ExpenseStatPageJsonVO : public JsonVO<ExpenseStatPageDTO::Wrapper> {
+	DTO_INIT(ExpenseStatPageJsonVO, JsonVO<ExpenseStatPageDTO::Wrapper>);
+};
+
+/*
+ * 工单统计显示对象JsonVO
+ */
+class WorkOrderStatJsonVO : public JsonVO<WorkOrderStatDTO::Wrapper> {
+	DTO_INIT(WorkOrderStatJsonVO, JsonVO<WorkOrderStatDTO::Wrapper>);
+};
+
+/*
+ * 工单统计显示对象JsonVO(分页版本)
+ */
+class WorkOrderStatPageJsonVO : public JsonVO<WorkOrderStatPageDTO::Wrapper> {
+	DTO_INIT(WorkOrderStatPageJsonVO, JsonVO<WorkOrderStatPageDTO::Wrapper>);
+};
+
+/*
+ * 出入统计显示对象JsonVO
+ */
+class AccessStatJsonVO : public JsonVO<AccessStatDTO::Wrapper> {
+	DTO_INIT(AccessStatJsonVO, JsonVO<AccessStatDTO::Wrapper>);
+};
+
+/*
+ * 出入统计显示对象JsonVO(分页版本)
+ */
+class AccessStatPageJsonVO : public JsonVO<AccessStatPageDTO::Wrapper> {
+	DTO_INIT(AccessStatPageJsonVO, JsonVO<AccessStatPageDTO::Wrapper>);
+};
+
+/*
+ * 其他统计显示对象JsonVO
+ */
+class OtherStatJsonVO : public JsonVO<OtherStatDTO::Wrapper> {
+	DTO_INIT(OtherStatJsonVO, JsonVO<OtherStatDTO::Wrapper>);
+};
+
+/*
+ * 其他统计显示对象JsonVO(分页版本)
+ */
+class OtherStatPageJsonVO : public JsonVO<OtherStatPageDTO::Wrapper> {
+	DTO_INIT(OtherStatPageJsonVO, JsonVO<OtherStatPageDTO::Wrapper>);
 };
 
 

@@ -37,6 +37,8 @@ class ExpeRemAddDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, item, ZH_WORDS_GETTER("experem.field.item"));
 	// 费用开始时间
 	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("experem.field.createTime"));
+	// 距离费用开始时间（天）
+	API_DTO_FIELD_DEFAULT(Int32, daysToStart, ZH_WORDS_GETTER("experem.field.daysToStart"));
 };
 
 /**
@@ -45,8 +47,6 @@ class ExpeRemAddDTO : public oatpp::DTO
 class ExpeRemDTO : public ExpeRemAddDTO
 {
 	DTO_INIT(ExpeRemDTO, ExpeRemAddDTO);
-	// 编号
-	API_DTO_FIELD_DEFAULT(String, id, ZH_WORDS_GETTER("experem.field.id"));
 };
 
 /**

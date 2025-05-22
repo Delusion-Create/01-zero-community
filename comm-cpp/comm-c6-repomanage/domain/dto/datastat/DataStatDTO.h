@@ -27,6 +27,9 @@
 /*
  * 费用类统计DTO
  */
+ /*
+  * 费用类统计DTO
+  */
 class ExpenseStatDTO final : public oatpp::DTO {
     DTO_INIT(ExpenseStatDTO, DTO);
 
@@ -294,7 +297,7 @@ class AccessStatDTO final : public oatpp::DTO {
 };
 
 /**
- * 其他统计类DTO
+ * 其他类统计DTO
  */
 class OtherStatDTO final : public oatpp::DTO {
     DTO_INIT(OtherStatDTO, DTO);
@@ -384,43 +387,35 @@ class OtherStatDTO final : public oatpp::DTO {
     }
 };
 
-/**
- * 数据统计综合DTO
+/*
+ * 费用统计分页DTO
  */
-class DataStatDTO final : public oatpp::DTO {
-    DTO_INIT(DataStatDTO, DTO);
-
-    // 费用统计
-    DTO_FIELD(Object<ExpenseStatDTO>, expenseStat);
-    DTO_FIELD_INFO(expenseStat) {
-        info->description = ZH_WORDS_GETTER("datastat.field.expenseStat");
-    }
-
-    // 工单统计
-    DTO_FIELD(Object<WorkOrderStatDTO>, workOrderStat);
-    DTO_FIELD_INFO(workOrderStat) {
-        info->description = ZH_WORDS_GETTER("datastat.field.workOrderStat");
-    }
-
-    // 出入统计
-    DTO_FIELD(Object<AccessStatDTO>, accessStat);
-    DTO_FIELD_INFO(accessStat) {
-        info->description = ZH_WORDS_GETTER("datastat.field.accessStat");
-    }
-
-    // 其他统计
-    DTO_FIELD(Object<OtherStatDTO>, otherStat);
-    DTO_FIELD_INFO(otherStat) {
-        info->description = ZH_WORDS_GETTER("datastat.field.otherStat");
-    }
+class ExpenseStatPageDTO final : public PageDTO<ExpenseStatDTO::Wrapper> {
+    DTO_INIT(ExpenseStatPageDTO, PageDTO<ExpenseStatDTO::Wrapper>);
 };
 
 /*
- * 数据统计分页DTO
+ * 工单统计分页DTO
  */
-class DataStatPageDTO final : public PageDTO<DataStatDTO::Wrapper> {
-    DTO_INIT(DataStatPageDTO, PageDTO<DataStatDTO::Wrapper>);
+class WorkOrderStatPageDTO final : public PageDTO<WorkOrderStatDTO::Wrapper> {
+    DTO_INIT(WorkOrderStatPageDTO, PageDTO<WorkOrderStatDTO::Wrapper>);
 };
+
+/*
+ * 出入统计分页DTO
+ */
+class AccessStatPageDTO final : public PageDTO<AccessStatDTO::Wrapper> {
+    DTO_INIT(AccessStatPageDTO, PageDTO<AccessStatDTO::Wrapper>);
+};
+
+/*
+ * 其他统计分页DTO
+ */
+class OtherStatPageDTO final : public PageDTO<OtherStatDTO::Wrapper> {
+    DTO_INIT(OtherStatPageDTO, PageDTO<OtherStatDTO::Wrapper>);
+};
+
+
 
 /**
  * 定义一个费用统计（不含欠费以及实收的所有费用传输）类数据传输模型
