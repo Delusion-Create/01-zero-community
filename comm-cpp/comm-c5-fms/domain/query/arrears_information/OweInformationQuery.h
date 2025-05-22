@@ -21,6 +21,22 @@ class OweInformationQuery : public PageQuery
 	DTO_FIELD_INFO(home) {
 		info->description = ZH_WORDS_GETTER("owe.home");
 	}
+	DTO_FIELD(String, b_type);
+	DTO_FIELD_INFO(b_type) {
+		info->description = ZH_WORDS_GETTER("owe.b_type");
+	}
+	DTO_FIELD(String, owner_name);
+	DTO_FIELD_INFO(owner_name) {
+		info->description = ZH_WORDS_GETTER("owe.owner_name");
+	}
+	DTO_FIELD(String, payer_obj_type);
+	DTO_FIELD_INFO(payer_obj_type) {
+		info->description = ZH_WORDS_GETTER("owe.payer_obj_type");
+	}
+	DTO_FIELD(String, fee);
+	DTO_FIELD_INFO(fee) {
+		info->description = ZH_WORDS_GETTER("owe.fee");
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)

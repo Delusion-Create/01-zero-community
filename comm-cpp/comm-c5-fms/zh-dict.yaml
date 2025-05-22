@@ -140,6 +140,14 @@ blue:
   submittime: 缴费时间
   beginsubmittime: 缴费起始时间
 owe:
+  b_type: 房屋类型
+  owner_name: 业主
+  payer_obj_type: 付费对象
+  type: 住宅
+  name: 演示业主
+  ob: 房屋
+  fe: 水费
+  fee: 费用项
   lou: 101楼栋
   uu: 1单元
   rr: 101-1房间
