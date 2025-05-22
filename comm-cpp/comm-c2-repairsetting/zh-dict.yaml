@@ -1,0 +1,15 @@
+﻿repairsetting:
+  repair-worker-name:
+    repair-type: 维修类型id 
+    repair-type-name: 维修类型名称 
+    community_id: 小区id
+    staff-name: 维修师傅姓名
+    summary-query-all: 查询符合条件的所有维修师傅的名字
+    default-repair-type-name: 请输入维修类型名称
+    default-community-id: 请输入小区分片id
+  repair-worker:
+    state: 维修师傅状态
+    staff_id: 维修师傅id
+    remark: 备注
+    summary-modify: 修改维修师傅状态
+    summary-remove: 删除维修师傅
