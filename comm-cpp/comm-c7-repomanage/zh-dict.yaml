@@ -1,0 +1,16 @@
+jiusui: 
+ community: 
+  id: 小区id
+ repair:
+  statistics: 报修统计
+  public_count: 公共区总数量
+  private_count: 非公共区总数量
+  assigned_count: 已派单数
+  revisit_count: 回访数
+  unrevisit_count: 未回访数
+  public_incomplete: 公共区未完成
+  private_incomplete: 非公共区未完成
+  repair_pay: 维修应收
+  repair_payed: 维修实收
+  private_incomplete_average: 非公区完成平均值
+  public_incomplete_average: 公区完成平均值
