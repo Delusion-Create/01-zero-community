@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/patrol")
-@Api(tags = "巡检点目录")
+@Api(tags = "巡检路线目录")
 public class RouteRoutePointController implements RoutePointApis {
 
-    @ApiOperation(value = "巡检点查询")
+    @ApiOperation(value = "巡检路线巡检点查询")
     @GetMapping("/query-route-point-list")
     @Override
     public JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query) {
