@@ -15,11 +15,6 @@ import lombok.EqualsAndHashCode;
 @ApiModel("获取合同类型列表分页对象")
 public class ContractTypeQuery extends PageQuery  {
 
-    /**
-     * ID
-     */
-    @ApiModelProperty(value = "合同类型编号", example = "1")
-    private String contractTypeId;
 
     /**
      * 合同类型名称

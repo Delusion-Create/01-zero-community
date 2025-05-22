@@ -11,17 +11,16 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 /*
  *描述 ：合同甲方的代码实现
  *Author:28768
  */
 @RestController
-@RequestMapping("/contract")
+@RequestMapping("/contract/partya")
 @Api(tags = "合同甲方")
 public class ContractPartyAController implements ContractPartyAApis {
     @PostMapping("/save-contract-partya")
@@ -32,17 +31,21 @@ public class ContractPartyAController implements ContractPartyAApis {
             @ApiImplicitParam(name = "ALink", value = "合同甲方联系人联系电话", required = true, example = "18909711443", paramType = "body", dataType = "string")
     })
     @Override
-    public JsonVO<String> addContractPartya(@Validated ContractPartyaAddDTO addDto) {
+    public JsonVO<String> addContractPartya(@RequestBody @Valid ContractPartyaAddDTO addDto) {
         return JsonVO.success(null);
     }
 
+    @PostMapping("/update-contract-partya")
+    @ApiOperation(value = "修改合同甲方")
     @Override
-    public JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO) {
+    public JsonVO<String> updateContractPartyDTO(@RequestBody @Valid  ContractPartyaAddDTO contractPartyDTO) {
         return null;
     }
 
+    @DeleteMapping("/delete-contract-partya")
+    @ApiOperation(value = "删除合同甲方")
     @Override
-    public JsonVO<String> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO) {
+    public JsonVO<String> deleteContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
         return null;
     }
 
@@ -55,8 +58,7 @@ public class ContractPartyAController implements ContractPartyAApis {
             @ApiImplicitParam(name = "pageIndex", value = "查询页码", required = true, example = "1", paramType = "query", dataType = "long"),
             @ApiImplicitParam(name = "pageSize", value = "查询条数", required = true, example = "10", paramType = "query", dataType = "long")
     })
-    @Override
-    public JsonVO<PageDTO<ContractPartyaVO>> queryAll(@Validated ContractPartyaQuery condition) {
+    public JsonVO<PageDTO<ContractPartyaVO>> queryAll(@Valid ContractPartyaQuery condition) {
         return JsonVO.success(null);
     }
 

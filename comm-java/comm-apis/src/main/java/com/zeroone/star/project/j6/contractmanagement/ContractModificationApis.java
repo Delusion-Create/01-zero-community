@@ -20,12 +20,12 @@ public interface ContractModificationApis {
     /**
      * 获取合同变更列表（条件+分页）
      */
-    public PageResult<ContractPrintVO> listContractChanges(ContractPrintQuery query);
+    public JsonVO<PageResult<ContractPrintVO>> listContractChanges(ContractPrintQuery query);
 
     /**
      * 查看变更明细
      */
-    public List<ContractPrintVO> listChangeDetails(ContractPrintQuery query);
+    public JsonVO<List<ContractPrintVO>> listChangeDetails(ContractPrintQuery query);
 
 
     /**

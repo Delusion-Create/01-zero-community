@@ -36,7 +36,18 @@ public interface ImportTemplateApis {
      */
     JsonVO<String> addTemplate(MultipartFile file);
 
+    /**
+     * 修改模版
+     * @param file
+     * @return
+     */
+    JsonVO<String> modifyTemplate(MultipartFile file);
 
-
+    /**
+     * 删除模版
+     * @param id
+     * @return
+     */
+    JsonVO<String> deleteTemplate(String id);
 
 }

@@ -14,11 +14,9 @@ import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTy
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RestController;
-
+import javax.validation.Valid;
 import java.util.List;
 
 /*
@@ -43,51 +41,61 @@ public class ContractTypeController implements ContractTypeApis {
     public JsonVO<List<ContractTypeNameVO>> listContractTypeNames() {
         return null;
     }
-
+    @DeleteMapping("/delete-contract-type-extend-info")
+    @ApiOperation("删除合同类型扩展信息")
     @Override
     public JsonVO<String> deleteContractTypeExtend(String contractTypeId) {
         return null;
     }
-
+    @GetMapping("/get-contact-template")
+    @ApiOperation("获取合同类型模板")
     @Override
     public JsonVO<ContractTypeTemplateVO> getContractTypeTemplate(String contractTypeId) {
         return null;
     }
-
+    @PutMapping("/modify-contract-type-template")
+    @ApiOperation("修改合同类型模板")
     @Override
-    public JsonVO<String> modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {
+    public JsonVO<String> modifyContractTypeTemplate(@RequestBody ContractTypeTemplateDTO contractTypeTemplateDTO) {
+        return null;
+    }
+    @PostMapping("/add-contract-type")
+    @ApiOperation(value = "新增合同类型")
+    @Override
+    public JsonVO<String> addContractType(@RequestBody @Valid ContractTypeDTO dto) {
         return null;
     }
 
+    @PutMapping("/update-contract-type")
+    @ApiOperation("修改合同类型")
     @Override
-    public JsonVO<String> addContractType(ContractTypeDTO dto) {
+    public JsonVO<String> updateContractType(@RequestBody @Valid ContractTypeDTO contractTypeDTO) {
         return null;
     }
-
-
-    @Override
-    public JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO) {
-        return null;
-    }
-
+    @ApiOperation(value = "获取合同类型扩展信息列表（条件+分页）",notes = "需要分页查询的条件")
+    @GetMapping("/queryAll-contract-type-info")
     @Override
     public JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition) {
         return null;
     }
 
+    @PostMapping("/add-extend-info")
+    @ApiOperation("添加合同扩展信息")
     @Override
-    public JsonVO<String> addCosntractExtInfo(ContractExtMetaDTO contractExtMetaDTO) {
+    public JsonVO<String> addCosntractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
+        return null;
+    }
+    @PutMapping("/modify-extend-info")
+    @ApiOperation("修改合同扩展信息")
+    @Override
+    public JsonVO<String> modifyContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
         return null;
     }
 
+    @ApiOperation(value = "删除合同类型",notes = "需要传入合同类型数据")
+    @DeleteMapping("/remove-contract-type")
     @Override
-    public JsonVO<String> modifyContractExtInfo(ContractExtMetaDTO contractExtMetaDTO) {
-        return null;
-    }
-
-
-    @Override
-    public JsonVO<String> remove(ContractTypeDTO contractDTO) {
+    public JsonVO<String> remove(@RequestBody @Valid ContractTypeDTO contractDTO) {
         return null;
     }
 }

@@ -9,9 +9,10 @@ import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.Contra
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.Collections;
 import java.util.List;
 
@@ -20,31 +21,41 @@ import java.util.List;
  *Author:28768
  */
 @RestController
-@RequestMapping("/contract")
+@RequestMapping("/contract/change")
 @Api(tags = "合同变更")
 public class ContractModificationController implements ContractModificationApis {
+    @ApiOperation("获取合同变更列表（条件+分页）")
+    @GetMapping("/get-contract-change")
     @Override
-    public PageResult<ContractPrintVO> listContractChanges(ContractPrintQuery query) {
+    public JsonVO<PageResult<ContractPrintVO>> listContractChanges(ContractPrintQuery query) {
         return null;
     }
 
+    @GetMapping("/get-change-detail")
+    @ApiOperation("查看变更明细")
     @Override
-    public List<ContractPrintVO> listChangeDetails(ContractPrintQuery query) {
-        return Collections.emptyList();
+    public JsonVO<List<ContractPrintVO>> listChangeDetails(ContractPrintQuery query) {
+        return null;
     }
 
+    @GetMapping("/get-subject-change")
+    @ApiOperation("主体变更")
     @Override
     public JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractChangeQuery condition) {
         return null;
     }
 
+    @GetMapping("/get-tenancy-adjust")
+    @ApiOperation("租期调整")
     @Override
     public JsonVO<ContractChangePlanDTO> queryByNameLike(String contractNameLike) {
         return null;
     }
 
+    @PutMapping("/modify-asset-change")
+    @ApiOperation("资产变更")
     @Override
-    public JsonVO<String> modifyContractChangePlan(ContractChangePlanDTO dto) {
+    public JsonVO<String> modifyContractChangePlan(@RequestBody @Valid ContractChangePlanDTO dto) {
         return null;
     }
 }
