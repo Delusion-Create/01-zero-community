@@ -22,19 +22,19 @@ public interface ParkingInfoApis {
 	 * 新增车位接口
 	 * @param parkingSpaceDTO 保存的数据
 	 */
-	JsonVO<Void> save(ParkingSpaceDTO parkingSpaceDTO);
+	JsonVO<String> save(ParkingSpaceDTO parkingSpaceDTO);
 
 	/**
 	 * 修改车位信息
 	 * @param parkingSpaceDTO 新修改的数据
 	 */
-	JsonVO<Void> update(ParkingSpaceDTO parkingSpaceDTO);
+	JsonVO<String> update(ParkingSpaceDTO parkingSpaceDTO);
 
 	/**
 	 * 删除车位接口
 	 * @param psId 车位id
 	 */
-	JsonVO<Void> remove(Long psId);
+	JsonVO<String> remove(Long psId);
 
 
     /**

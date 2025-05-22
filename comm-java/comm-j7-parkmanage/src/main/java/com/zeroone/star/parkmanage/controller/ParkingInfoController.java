@@ -41,24 +41,24 @@ import java.util.List;
 public class ParkingInfoController implements ParkingInfoApis {
 
 	@ApiOperation(value = "添加车位")
-	@PostMapping
+	@PostMapping("/save")
 	@Override
-	public JsonVO<Void> save(ParkingSpaceDTO parkingSpaceDTO) {
-		return null;
+	public JsonVO<String> save(@RequestBody ParkingSpaceDTO parkingSpaceDTO) {
+		return JsonVO.success("success");
 	}
 
 	@ApiOperation(value = "修改车位")
-	@PutMapping
+	@PutMapping("/edit")
 	@Override
-	public JsonVO<Void> update(ParkingSpaceDTO parkingSpaceDTO) {
-		return null;
+	public JsonVO<String> update(@RequestBody ParkingSpaceDTO parkingSpaceDTO) {
+		return JsonVO.success("success");
 	}
 
 	@ApiOperation(value = "删除车位")
-	@DeleteMapping("{psId}")
+	@DeleteMapping("/{psId}")
 	@Override
-	public JsonVO<Void> remove(@PathVariable("psId") Long psId) {
-		return null;
+	public JsonVO<String> remove(@PathVariable("psId") Long psId) {
+		return JsonVO.success("success");
 	}
 
 
