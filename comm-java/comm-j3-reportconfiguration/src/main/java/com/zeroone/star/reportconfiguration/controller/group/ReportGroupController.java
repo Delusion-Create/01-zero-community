@@ -26,7 +26,7 @@ public class ReportGroupController implements ReportGroupApis {
     @ApiOperation("获取报表组列表（条件+分页）")
     @GetMapping
     @Override
-    public JsonVO<PageDTO<ReportConfigurationDTO>> queryAll(ReportConfigurationQuery query) {
+    public JsonVO<PageDTO<ReportConfigurationDTO>> queryAll(@RequestBody ReportConfigurationQuery query) {
         return null;
     }
 
