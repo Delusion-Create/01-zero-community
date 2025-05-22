@@ -11,7 +11,7 @@ class YyycDisTypesDO
 	// 类型名称
 	CC_SYNTHESIZE(string, name, Name);
 	// 类型描述
-	CC_SYNTHESIZE(string, describe, Describe);
+	CC_SYNTHESIZE(string, desc, Desc);
 	// 类型id
 	CC_SYNTHESIZE(string, typeId, TypeId);
 	// 小区id
@@ -23,7 +23,7 @@ class YyycDisTypesDO
 public:
 	YyycDisTypesDO() {
 		name = "";
-		describe = "";
+		desc = "";
 		typeId = "";
 		//communityId = "";
 		createTime = "";
@@ -32,5 +32,5 @@ public:
 };
 
 // 给YyycDisTypesDO智能指针设定一个别名方便使用
-typedef std::types_ptr<YyycDisTypesDO> PtrTypesDO;
+//typedef std::types_ptr<YyycDisTypesDO> PtrTypesDO;
 #endif 

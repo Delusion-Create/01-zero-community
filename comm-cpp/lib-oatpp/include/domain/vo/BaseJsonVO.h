@@ -31,6 +31,7 @@ using namespace oatpp;
 class StringJsonVO : public JsonVO<String>
 {
 	DTO_INIT(StringJsonVO, JsonVO<String>);
+
 };
 
 /**
