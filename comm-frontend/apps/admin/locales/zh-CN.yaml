@@ -25,11 +25,6 @@ buttons:
   del: 删除
   cancel: 取消
   save: 保存
-  order: 派单
-  return: 强制回单
-  binding: 绑定维修师傅
-  revisit: 回访
-  account: 账户明细
 search:
   pureTotal: 共
   pureHistory: 搜索历史
@@ -251,3 +246,12 @@ login:
   purePassWordUpdateReg: 修改密码成功
 table:
   operation: 操作
+# 报修管理
+repairs:
+  order: 派单
+  return: 强制回单
+  binding: 绑定维修师傅
+  revisit: 回访
+# 房产管理
+houses:
+  account: 账户明细
