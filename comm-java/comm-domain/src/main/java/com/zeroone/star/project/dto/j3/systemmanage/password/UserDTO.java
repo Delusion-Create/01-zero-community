@@ -12,7 +12,7 @@ import java.io.Serializable;
 @Setter
 @ToString
 @ApiModel("修改密码数据对象")
-public class UserDto implements Serializable {
+public class UserDTO implements Serializable {
 
     @ApiModelProperty(value = "用户ID", example = "U123456")
     private String userId;

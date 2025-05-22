@@ -14,7 +14,7 @@ import java.util.Date;
 @Setter
 @ToString
 @ApiModel("注册协议修改数据对象")
-public class RegisterProtocolDto implements Serializable {
+public class RegisterProtocolDTO implements Serializable {
     @ApiModelProperty(value = "商家注册协议",example = "注册协议条款的确认和接受...")
     private String merchantProtocol;
     @ApiModelProperty(value = "用户注册协议",example = "注册协议条款的确认和接受...")

@@ -1,6 +1,6 @@
 package com.zeroone.star.systemmanage.controller.password;
 
-import com.zeroone.star.project.dto.j3.systemmanage.password.UserDto;
+import com.zeroone.star.project.dto.j3.systemmanage.password.UserDTO;
 import com.zeroone.star.project.j3.systemmanage.password.PasswordApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -15,7 +15,7 @@ public class PasswordController implements PasswordApis {
     @Override
     @PutMapping("/modify-staff-pwd")
     @ApiOperation("修改密码")
-    public JsonVO<String> modifyStaffPwd(@RequestBody UserDto userDto){
+    public JsonVO<String> modifyStaffPwd(@RequestBody UserDTO userDto){
         return new JsonVO<String>();
     }
 }
