@@ -15,7 +15,7 @@ public class AddOrganizationDTO {
     private String orgname;              // 组织名称（必填）
 
     @ApiModelProperty(value = "上级组织", example = "物业")
-    private String parentorgid;
+    private String parentOrgId;
 
     @ApiModelProperty(value = "描述", example = "添加组织")
     private String description;

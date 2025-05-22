@@ -4,6 +4,8 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
 import java.util.List;
+
+import com.zeroone.star.project.dto.j4.orgmanager.ModifyOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.j4.orgmanager.OrganizationApis;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
@@ -39,12 +41,14 @@ public class OrganizationController implements OrganizationApis {
         return null;
     }
 
+    @PutMapping("/put")
     @ApiOperation(value = "修改组织")
-    @ApiImplicitParam(name = "userId",value = "用户Id列表")
+    @ApiImplicitParam(name = "userId", value = "用户Id列表")
     @Override
-    public JsonVO modifyOrganization(String orgId) {
-        return null;
+    public JsonVO<String> modifyOrganization(@RequestBody ModifyOrganizationDTO modifyOrganizationDTO) {
+        return  null;
     }
+
 
     //Ai
     @DeleteMapping("/delete")

@@ -4,6 +4,8 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
 import java.util.List;
+
+import com.zeroone.star.project.dto.j4.orgmanager.ModifyOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
@@ -39,12 +41,11 @@ public interface OrganizationApis {
     /**
      * 修改组织
      * 根据给定的组织ID，更新数据库中对应的组织信息，并返回更新后的组织信息
-     * @paramorgId 要修改的组织的ID
+     * @param modifyOrganizationDTO 要修改的组织信息
      * @return 修改后组织的组织名称，上级组织，描述，如果组织ID不存在则返回null
      */
-    JsonVO<String> modifyOrganization(String orgId);
+    JsonVO<String> modifyOrganization(ModifyOrganizationDTO modifyOrganizationDTO);
 
-    //
     /**
      * 根据组织id删除组织
      * @param orgId
