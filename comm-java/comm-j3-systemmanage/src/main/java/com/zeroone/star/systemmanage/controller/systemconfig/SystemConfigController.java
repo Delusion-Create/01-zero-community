@@ -8,7 +8,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/systemconfig")
+@RequestMapping("/system-config")
 @Api(tags = "系统配置")
 public class SystemConfigController implements SystemConfigApis {
 
