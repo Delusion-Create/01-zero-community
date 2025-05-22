@@ -26,9 +26,7 @@
 #include "file/FileController.h"
 #include "ws/WSController.h"
 #endif
-#include "repair-setting/GetRepairSettingController.h"
-#include "repair-setting/AddRepairSettingController.h"
-#include "repair-setting/ReviseRepairSettingController.h"
+#include "repair-setting/RepairSettingController.h"
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
