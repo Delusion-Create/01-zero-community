@@ -63,14 +63,14 @@ public class ParkingInfoController implements ParkingInfoApis {
 
 
     @ApiOperation("获取车位列表 (条件+分页)")
-    @GetMapping
+    @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<BatchAddParkingSpacesDTO>> queryParkingInfo(ParkingInfoQuery query) {
         return null;
     }
 
     @ApiOperation("批量添加车位")
-    @GetMapping("/batch-add")
+    @PostMapping("/batch-add")
     @Override
     public JsonVO<String> batchAddParkingSpaces(@RequestBody BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
         return null;
