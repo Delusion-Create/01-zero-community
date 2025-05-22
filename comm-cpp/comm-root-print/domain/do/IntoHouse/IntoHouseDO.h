@@ -3,7 +3,7 @@
 #define _INTOHOUSE_DO_
 #include "../DoInclude.h"
 
-class intoHouseDO
+class IntoHouseDO
 {
 	// 业主ID
 	CC_SYNTHESIZE(string, owner_id, Owner_Id);
@@ -26,7 +26,7 @@ class intoHouseDO
 	// 结束时间
 	CC_SYNTHESIZE(string, end_time, End_Time);
 public:
-	intoHouseDO() {
+	IntoHouseDO() {
 		owner_id = "";
 		room_id = "";
 		b_id = "";
@@ -40,5 +40,5 @@ public:
 	}
 };
 
-typedef std::shared_ptr<inyoHouse> PtrintoHouseDO;
+typedef std::shared_ptr<IntoHouseDO> PtrIntoHouseDO;
 #endif

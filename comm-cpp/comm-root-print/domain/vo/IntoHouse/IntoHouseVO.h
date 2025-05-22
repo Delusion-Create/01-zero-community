@@ -20,8 +20,8 @@
 #ifndef _INTOHOUSE_VO_
 #define _INTOHOUSE_VO_
 
-#incoude "../../GlobalInclude.h"
-#include "../../dto/intoHouse/IntoHouseDTO.h"
+#include "../../GlobalInclude.h"
+#include "../../dto/IntoHouse/IntoHouseDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
@@ -35,7 +35,9 @@ class IntoHouseJsonVO : public JsonVO<IntoHouseDTO::Wrapper> {
 /**
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
-class IntoHousePageJsonVO : public JsonVO<IntoHousePageDTO::Wrapper>);
+class IntoHousePageJsonVO : public JsonVO<IntoHousePageDTO::Wrapper> {
+	DTO_INIT(IntoHousePageJsonVO, JsonVO <IntoHousePageDTO::Wrapper>);
+};
 
 #include OATPP_CODEGEN_END(DTO)
 
