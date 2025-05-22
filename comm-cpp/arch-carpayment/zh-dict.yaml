@@ -1,19 +1,27 @@
 carpayment:
  field:
   car_name: 车辆
-  fee_type: 费用类型
-  fee_name: 收费项目
+  fee_type: 必填，请选择费用类型
+  fee_name: 必填，请选择收费项目
   amount: 收费金额
-  start_time: 计费起始时间
-  end_time: 计费结束时间
+  start_time: 必填,请选择计费起始时间
+  end_time: 必填,请选择计费结束时间
+  
   fee_item_id: 费用项ID
   fee_flag: 费用标识
   call_type: 催缴类型
   pay_type: 付款类型
-  pay_cycle: 缴费周期
+  pay_cycle: 请选择缴费周期
   formula: 公式
   unit_price: 缴费单价
   sur_fix_fee: 附加固定费用
   payer_obj_name: 请填写停车场-车位，如1-101
   car_num: 请填写车牌号
-  owner_name: 请填写业主名称
+  owner_name: 业主名称
+  text: 可填，请填写备注
+  pay_way: 必填，请选择支付
+
+create:
+ create_time: 必填,请填写建帐时间
+ start_time: 必填,请填写应收开始时间
+ end_time: 必填,请填写应收结束时间
