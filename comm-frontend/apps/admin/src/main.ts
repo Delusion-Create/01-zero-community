@@ -50,6 +50,10 @@ import "tippy.js/themes/light.css";
 import VueTippy from "vue-tippy";
 app.use(VueTippy);
 
+// 全局注册常用的组件
+import { PureTableBar } from "@/components/RePureTableBar";
+app.component("PureTableBar", PureTableBar);
+
 getPlatformConfig(app).then(async (config) => {
 	setupStore(app);
 	app.use(router);
