@@ -9,6 +9,35 @@ declare module "vue" {
 		Auth: (typeof import("../src/components/ReAuth"))["Auth"];
 		Perms: (typeof import("../src/components/RePerms"))["Perms"];
 		ReAnimateSelector: (typeof import("../src/components/ReAnimateSelector"))["default"];
+		ReAuth: (typeof import("../src/components/ReAuth"))["Auth"];
+		ReBarcode: (typeof import("../src/components/ReBarcode"))["default"];
+		ReCol: (typeof import("../src/components/ReCol"))["default"];
+		ReNormalCountTo: (typeof import("../src/components/ReCountTo"))["ReNormalCountTo"];
+		ReboundCountTo: (typeof import("../src/components/ReCountTo"))["ReboundCountTo"];
+		ReCropper: (typeof import("../src/components/ReCropper"))["default"];
+		ReCropperPreview: (typeof import("../src/components/ReCropperPreview"))["default"];
+		ReDialog: (typeof import("../src/components/ReDialog"))["ReDialog"];
+		ReDrawer: (typeof import("../src/components/ReDrawer"))["ReDrawer"];
+		ReFlop: (typeof import("../src/components/ReFlop"))["default"];
+		Control: (typeof import("../src/components/ReFlowChart"))["Control"];
+		NodePanel: (typeof import("../src/components/ReFlowChart"))["NodePanel"];
+		DataDialog: (typeof import("../src/components/ReFlowChart"))["DataDialog"];
+		IconifyIconOffline: (typeof import("../src/components/ReIcon"))["IconifyIconOffline"];
+		IconifyIconOnline: (typeof import("../src/components/ReIcon"))["IconifyIconOnline"];
+		IconSelect: (typeof import("../src/components/ReIcon"))["IconSelect"];
+		FontIcon: (typeof import("../src/components/ReIcon"))["FontIcon"];
+		ReImageVerify: (typeof import("../src/components/ReImageVerify"))["default"];
+		Amap: (typeof import("../src/components/ReMap"))["default"];
+		PureTableBar: (typeof import("../src/components/RePureTableBar"))["PureTableBar"];
+		ReQrcode: (typeof import("../src/components/ReQrcode"))["default"];
+		ReSeamlessScroll: (typeof import("../src/components/ReSeamlessScroll"))["default"];
+		ReSegmented: (typeof import("../src/components/ReSegmented"))["default"];
+		ReSelector: (typeof import("../src/components/ReSelector"))["default"];
+		SplitPane: (typeof import("../src/components/ReSplitPane/index"))["default"];
+		ReText: (typeof import("../src/components/ReText"))["default"];
+		ReTreeLine: (typeof import("../src/components/ReTreeLine"))["default"];
+		TypeIt: (typeof import("../src/components/ReTypeit"))["default"];
+		VxeTableBar: (typeof import("../src/components/ReVxeTableBar"))["default"];
 	}
 }
 
