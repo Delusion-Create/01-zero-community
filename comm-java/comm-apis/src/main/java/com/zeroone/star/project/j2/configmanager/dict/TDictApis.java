@@ -7,7 +7,6 @@ import com.zeroone.star.project.query.j2.configmanager.sys.dictionary.Dictionary
 import com.zeroone.star.project.query.j2.configmanager.sys.dictionary.TDictQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
-
 /**
  * 菜单目录接口定义
  */
