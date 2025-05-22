@@ -1,7 +1,7 @@
 import App from "./App.vue";
 import router from "./router";
 import { setupStore } from "@/store";
-import { useI18n } from "@/plugins/i18n";
+import { useI18n, i18n } from "@/plugins/i18n";
 import { getPlatformConfig } from "./config";
 import { MotionPlugin } from "@vueuse/motion";
 import { useEcharts } from "@/plugins/echarts";
@@ -63,7 +63,14 @@ getPlatformConfig(app).then(async (config) => {
 		.use(MotionPlugin)
 		.use(useI18n)
 		.use(useElementPlus)
-		.use(Table)
+		/**
+		 * 使用表格组件时 应该同步地设置 i18n 实例
+		 * @see https://github.com/pure-admin/vue-pure-admin/issues/926
+		 * @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/main.ts#L17-L19
+		 */
+		.use(Table, {
+			i18n,
+		})
 		.use(useVxeTable)
 		.use(PureDescriptions)
 		.use(useEcharts);

@@ -112,7 +112,9 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -158,8 +160,11 @@ const plusSearchModel = ref<房屋装修_列表查询_VO>({
 	装修申请结束时间: "",
 });
 
-/** 表格搜索栏组件 表单配置  */
-const plusSearchColumns = ref<PlusColumn[]>([
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 房屋编号
 	{
 		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
