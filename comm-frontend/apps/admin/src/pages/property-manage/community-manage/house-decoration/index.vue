@@ -162,7 +162,6 @@ const plusSearchModel = ref<房屋装修_列表查询_VO>({
 const plusSearchColumns = ref<PlusColumn[]>([
 	// 房屋编号
 	{
-		// TODO: 实现i18n的语言分治策略
 		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
 		prop: "房屋编号",
 		valueType: "input",
@@ -212,8 +211,6 @@ const plusSearchProps = ref<PlusSearchProps>({
 	showNumber: 3,
 	columns: [],
 });
-// PlusColumn
-// PlusSearchProps
 
 async function handleReSearch() {
 	console.log("重新搜索");
