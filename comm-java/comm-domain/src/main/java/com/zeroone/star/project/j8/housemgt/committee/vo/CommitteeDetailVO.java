@@ -37,10 +37,10 @@ public class CommitteeDetailVO {
     private String post_desc;
 
     @ApiModelProperty(value = "届期", example = "1年")
-    private String cur_time;
+    private String appoint_time;
 
     @ApiModelProperty(value = "任期", example = "1")
-    private String appoint_time;
+    private String cur_time;
 
     @ApiModelProperty(value = "状态", example = "1000")
     private String state;

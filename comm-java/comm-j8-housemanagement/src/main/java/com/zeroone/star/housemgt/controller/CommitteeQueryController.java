@@ -14,8 +14,8 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
-@RequestMapping("/query")
-@Api(tags = "业委会成员管理")
+@RequestMapping("j8-housemgt/committee")
+@Api(tags = "业委会成员查询")
 public class CommitteeQueryController implements CommitteeQueryApis{
     /**
      * 查询业委会成员列表
