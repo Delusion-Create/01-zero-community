@@ -14,10 +14,10 @@ import javax.validation.constraints.Pattern;
 @ToString
 @ApiModel("添加报表统计传输对象")
 public class CountAddDTO {
-    @ApiModelProperty(value = "名称", example = "报表统计测试-1")
+    @ApiModelProperty(value = "名称", example = "报表统计测试-1",required = true)
     @NotBlank(message = "必填，请填写名称")
     private String name;
-    @ApiModelProperty(value = "查询方式", example = "sql")
+    @ApiModelProperty(value = "查询方式", example = "sql",required = true)
     @NotBlank(message = "必填，请填写查询方式")
     @Pattern(regexp = "[sql,java]", message = "只能是sql或者java")
     private String queryModel;
