@@ -10,6 +10,7 @@ import com.zeroone.star.project.j2.sys.service.ITDictService;
 import com.zeroone.star.project.query.j2.sys.dictionary.DictionaryQuery;
 import com.zeroone.star.project.query.j2.sys.dictionary.TDictQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -43,5 +44,31 @@ public class TDictController implements TDictApis {
     public JsonVO<PageDTO<TDictDTO>> queryTDict(
             @Validated TDictQuery condition) {
         return JsonVO.success(service.listAll(condition));
+    }
+
+    @ApiOperation(value = "添加字典")
+    @PostMapping("/add-t_dict")
+    @Override
+    public JsonVO<Boolean> addTDict(
+            @Validated @RequestBody AddTDictDTO dto) {
+        ResultStatus result = service.addTDict(dto);
+        return JsonVO.create(result.getCode() == 10000, result);
+    }
+
+    @ApiOperation(value = "修改字典")
+    @PutMapping("/modify-t_dict")
+    @Override
+    public JsonVO<Boolean> modifyTDict(@Validated @RequestBody AddTDictDTO tDictDTO) {
+        ResultStatus result = service.modifyTDict(tDictDTO);
+        return JsonVO.create(result.getCode() == 10000, result);
+    }
+
+    @ApiOperation(value = "删除字典")
+    @ApiImplicitParam(name = "id",required = true,value = "id")
+    @DeleteMapping("/remove-t_dict")
+    @Override
+    public JsonVO<String> removeTDict(Integer id) {
+        Boolean result = service.removeById(id);
+        return result?JsonVO.success("删除成功"):JsonVO.fail("删除失败");
     }
 }

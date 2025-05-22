@@ -6,6 +6,15 @@ import com.zeroone.star.project.j2.sys.entity.TDictSpec;
 import java.util.List;
 
 public interface TDictSpecMapper extends BaseMapper<TDictSpec> {
-    List<String> selectAllTableNames(); // 查询所有 table_name
-    boolean existsByTableName(String tableName); // 判断某个 table_name 是否存在
+    // 查询所有t_dict_spec表中的table_name
+    List<String> selectAllTableNames();
+
+    // 判断t_dict_spec表中某个table_name是否存在
+    boolean existsByTableName(String tableName);
+
+    //根据spec_name查询t_dict_spec表中的对应字段
+    TDictSpec selectBySpecName(String specName);
+
+    //获取t_dict_spec表内的所有spec_name
+    List<String> getAllSpecNames();
 }

@@ -7,6 +7,8 @@ import com.zeroone.star.project.dto.j2.sys.dictionary.TDictDTO;
 import com.zeroone.star.project.query.j2.sys.dictionary.DictionaryQuery;
 import com.zeroone.star.project.query.j2.sys.dictionary.TDictQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RequestBody;
 
 
 /**
@@ -29,4 +31,29 @@ public interface TDictApis {
      */
     JsonVO<PageDTO<TDictDTO>> queryTDict(
             TDictQuery query);
+
+    /**
+     * 添加目录
+     *
+     * @param addTDictDTO 添加目录参数
+     * @return 添加结果
+     */
+    JsonVO<Boolean> addTDict(
+            AddTDictDTO addTDictDTO);
+
+    /**
+     * 修改目录
+     *
+     * @param tDictDTO 修改目录参数
+     * @return 修改结果
+     */
+    JsonVO<Boolean> modifyTDict(AddTDictDTO tDictDTO);
+
+    /**
+     * 删除目录
+     *
+     * @param id 目录id
+     * @return 删除结果
+     */
+    JsonVO<String> removeTDict(Integer id);
 }

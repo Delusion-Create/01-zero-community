@@ -9,4 +9,10 @@
     <select id="existsByTableName" parameterType="string" resultType="boolean">
         SELECT COUNT(*) > 0 FROM t_dict_spec WHERE table_name = #{tableName}
     </select>
+    <select id="selectBySpecName" resultType="com.zeroone.star.project.j2.sys.entity.TDictSpec">
+        SELECT * FROM t_dict_spec WHERE spec_name = #{specName}
+    </select>
+    <select id="getAllSpecNames" resultType="java.lang.String">
+        SELECT DISTINCT spec_name FROM t_dict_spec
+    </select>
 </mapper>

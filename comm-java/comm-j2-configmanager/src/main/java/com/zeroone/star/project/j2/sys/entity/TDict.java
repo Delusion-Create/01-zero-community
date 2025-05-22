@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -12,7 +13,7 @@ import java.io.Serializable;
 public class TDict implements Serializable {
     private static final long serialVersionUID = 1L;
     //id
-    @TableId(value = "id")
+    @TableId(value = "id",type = IdType.ASSIGN_ID)
     private Integer id;
 
     //表字段状态 取值
@@ -25,8 +26,7 @@ public class TDict implements Serializable {
     private String description;
 
     //创建时间
-    @TableField(fill = FieldFill.INSERT)
-    private String createTime;
+    private LocalDateTime createTime;
 
     //表名称
     private String tableName;
