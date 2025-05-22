@@ -1,3 +1,4 @@
+# amo
 repair:
  summary:
   id: 报修编号
@@ -29,22 +30,17 @@ repair:
   summary: 报修汇总导出
 
 
-
+# amin
 today-inspection-table:
  get:
   summary: 分页查询今日巡检列表
  export:
   summary: 导出今日巡检列表数据
-
-
 inspection-statistics-table:
  get:
   summary: 分页查询巡检统计列表
  export:
   summary: 导出巡检统计列表数据
-
-
-
 insepction-report:
  field:
   area-name: 区域名称
@@ -58,6 +54,7 @@ insepction-report:
   deadline: 截止日期
   startdate: 开始日期
 
+# cat
 test:
  summary: 这是一个测试接口
 owner-payment-detail:
@@ -83,6 +80,8 @@ owner-payment-exrort:
   createTime: 下载时间
   statusCd: 状态
   remark: 备注
+
+# aba
 analysis-arrears:
   summary:
     query-basic: "获取未收情况列表"
@@ -92,7 +91,10 @@ analysis-arrears:
     fee-type: "收费类型"
     building-id: "楼栋"
   field-example:
-    electricity-fee: "电费"  repair_report: 
+    electricity-fee: "电费"  
+
+# oo
+repair_report: 
  classificationtable: 
   download: 下载
   public_area: 公共区域
