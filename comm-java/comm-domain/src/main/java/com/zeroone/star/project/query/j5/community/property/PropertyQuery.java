@@ -15,7 +15,7 @@ import lombok.Data;
 @Data
 public class PropertyQuery extends PageQuery {
 
-    @ApiModelProperty(value="房屋ID", example = "752022121911900401")
+    @ApiModelProperty(value="房屋ID", example = "752022121911900401",required = true)
     private  String roomId;
 
     @ApiModelProperty(value="房屋编号", example = "3-201")

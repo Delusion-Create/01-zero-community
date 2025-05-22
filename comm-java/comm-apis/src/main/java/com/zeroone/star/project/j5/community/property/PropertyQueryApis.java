@@ -1,11 +1,17 @@
+
+
 package com.zeroone.star.project.j5.community.property;
 
-import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
-import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
-import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
-import com.zeroone.star.project.vo.JsonVO;
+        import com.zeroone.star.project.dto.PageDTO;
+        import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+        import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
+        import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
+        import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
+        import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
+        import com.zeroone.star.project.vo.JsonVO;
+        import io.swagger.annotations.ApiOperation;
+        import javafx.beans.property.Property;
+        import org.springframework.web.bind.annotation.GetMapping;
 
 /**
  * <p>

@@ -29,6 +29,6 @@ public class PropertyDetailDTO  {
     @ApiModelProperty(value="创建时间", example = "2022-12-24 16:16:45",required = true)
     private  String createTime;
 
-    @ApiModelProperty(value="操作", example = "MOD")
+    @ApiModelProperty(value="操作", example = "MOD",required = true)
     private  String modify;
 }
