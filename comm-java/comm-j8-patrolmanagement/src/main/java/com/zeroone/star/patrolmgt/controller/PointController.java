@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+//
 /**
  * 巡检点控制器
  */
 @RestController
 @RequestMapping("/patrolmgt/point")
 @Api(tags="巡检点")
-public class PointController implements PointApis {
+public class  PointController implements PointApis {
     /**
      * 添加巡检点
      * @param addPointDTO
