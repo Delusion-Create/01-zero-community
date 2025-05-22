@@ -48,7 +48,7 @@ public: // 定义接口
 
 	}
 	// 获取缴费审核列表接口端点
-	ENDPOINT(API_M_GET, "/paymentaudit/list", queryPaymentAuditList, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/paymentaudit/get-list", queryPaymentAuditList, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(listQuery, PaymentAuditListQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -63,7 +63,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id"), "902025051894710014", true);
 	}
 	// 获取缴费审核详情接口端点
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/paymentaudit/detail", queryPaymentAuditDetail, QUERY(String, fee_id), execQueryPaymentAuditDetail(fee_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/paymentaudit/get-detail", queryPaymentAuditDetail, QUERY(String, fee_id), execQueryPaymentAuditDetail(fee_id));
 
 
 	// 获取缴费历史列表接口端点描述
@@ -82,7 +82,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id"), "902025051894710014", false);
 	}
 	// 获取缴费历史列表接口端点
-	ENDPOINT(API_M_GET, "/paymentaudit/history", queryPaymentAuditHistory, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/paymentaudit/get-history", queryPaymentAuditHistory, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(historyQuery, PaymentAuditHistoryQuery, queryParams);
 		// 呼叫执行函数响应结果

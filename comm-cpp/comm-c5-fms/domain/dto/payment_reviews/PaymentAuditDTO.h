@@ -78,11 +78,11 @@ class PaymentAuditDetailDTO : public oatpp::DTO
 	//批次
 	API_DTO_FIELD_DEFAULT(String, batch_id, ZH_WORDS_GETTER("paymentaudit.field.batch_id"));
 	//面积
-	API_DTO_FIELD_DEFAULT(String, area, ZH_WORDS_GETTER("paymentaudit.field.area"));
+	API_DTO_FIELD_DEFAULT(Int64, area, ZH_WORDS_GETTER("paymentaudit.field.area"));
 	//单价
-	API_DTO_FIELD_DEFAULT(String, square_price, ZH_WORDS_GETTER("paymentaudit.field.square_price"));
+	API_DTO_FIELD_DEFAULT(Int64, square_price, ZH_WORDS_GETTER("paymentaudit.field.square_price"));
 	//附加费
-	API_DTO_FIELD_DEFAULT(String, fee_addition, ZH_WORDS_GETTER("paymentaudit.field.fee_addition"));//没找到
+	API_DTO_FIELD_DEFAULT(Int64, fee_addition, ZH_WORDS_GETTER("paymentaudit.field.fee_addition"));//没找到
 
 };
 /*新增缴费历史列表传输对象*/
