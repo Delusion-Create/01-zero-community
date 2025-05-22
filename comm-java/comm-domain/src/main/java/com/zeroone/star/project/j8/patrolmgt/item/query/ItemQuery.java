@@ -20,4 +20,7 @@ public class ItemQuery extends PageQuery {
     
     @ApiModelProperty(value = "巡检项目名称", example = "空调", required = false)
     private String itemName;
+    
+    @ApiModelProperty(value = "小区编号", example = "2024022692080516", required = true)
+    private String communityId;
 }
