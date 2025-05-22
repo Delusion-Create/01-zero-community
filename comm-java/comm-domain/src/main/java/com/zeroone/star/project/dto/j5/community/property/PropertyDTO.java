@@ -40,7 +40,7 @@ public class PropertyDTO {
     @ApiModelProperty(value="状态", example = "0",required = true)
     private  boolean state;//state=0,代表未审核
 
-    @ApiModelProperty(value="操作", example = "DEL")
+    @ApiModelProperty(value="操作", example = "DEL",required = true)
     private  String operate;
 
 }
