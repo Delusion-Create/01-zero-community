@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
  * 巡检项目控制器
  */
 @RestController
-@RequestMapping("/item")
+@RequestMapping("/patrolmgt/item")
 @Api(tags="巡检项目")
 public class ItemController implements ItemApis {
 

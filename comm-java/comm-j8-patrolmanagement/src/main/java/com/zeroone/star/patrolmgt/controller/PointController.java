@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 巡检点控制器
  */
 @RestController
-@RequestMapping("/point")
+@RequestMapping("/patrolmgt/point")
 @Api(tags="巡检点")
 public class PointController implements PointApis {
     /**
