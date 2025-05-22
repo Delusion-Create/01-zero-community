@@ -13,7 +13,7 @@ public interface RoutePointRelApis {
     JsonVO<List<String>> addRoutePointRelList(AddRoutePointRelListDTO addRoutePointRelListDTO);
 
     // 根据传入的RoutePointRelImagesDTO对象，修改对应的路巡检点的，并返回修改后的JsonVO<String>对象
-    JsonVO<String>  modifyRoutePointRelImages(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO,String PointRelId);
+    JsonVO<String>  modifyRoutePointRelImages(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
     //根据传入的RoutePointRelImagesDTO对象，删除对应的路巡检点的，并返回删除后的JsonVO<String>对象
     JsonVO<String>removeRoutePointRelImages(String inspectionId);
 

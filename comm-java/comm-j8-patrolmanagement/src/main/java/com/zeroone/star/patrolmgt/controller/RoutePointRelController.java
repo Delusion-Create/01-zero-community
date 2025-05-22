@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/RoutePointRel")
+@RequestMapping("/patrolmgt/route")
 @Api(tags="巡检路线巡检点")
 public class RoutePointRelController implements RoutePointRelApis {
 
     @ApiOperation(value = "新增巡检路线巡检点")
-    @PostMapping("/routepointrel-addpointlist")
+    @PostMapping("/addpointlist-routepointrel")
     @Override
     public JsonVO<List<String>> addRoutePointRelList(@RequestBody AddRoutePointRelListDTO addRoutePointRelListDTO) {
         return null;
@@ -26,7 +26,7 @@ public class RoutePointRelController implements RoutePointRelApis {
     @ApiOperation(value = "修改巡检路线巡检点")
     @PutMapping("/modify-routepointrel")
     @Override
-    public JsonVO<String> modifyRoutePointRelImages(@RequestBody RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO, String routeId) {
+    public JsonVO<String> modifyRoutePointRelImages(@RequestBody RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO) {
         return null;
     }
 
