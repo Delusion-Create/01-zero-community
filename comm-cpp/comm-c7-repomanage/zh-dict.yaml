@@ -1,4 +1,4 @@
-﻿repair:
+repair:
  summary:
   id: 报修编号
  staff:
@@ -57,3 +57,29 @@ insepction-report:
   today: 今天的日期
   deadline: 截止日期
   startdate: 开始日期
+
+test:
+ summary: 这是一个测试接口
+owner-payment-detail:
+ get:
+  summary: 分页查询业主缴费明细
+ field:
+  ownerName: 业主
+  roomNum: 房屋编号
+  configName: 费用项目
+  pfMonth: 不同月份费用
+  totalAmount: 合计费用
+  receivableAmount: 应收费用
+  receivedAmount: 预收费用
+  feeTypeCd: 收费大类
+  pfYear: 年份
+owner-payment-exrort:
+ export:
+  summary: 分页导出业主缴费明细
+ field:
+  fileName: 文件名称
+  fileType: 文件类型
+  downloadUserName: 下载人
+  createTime: 下载时间
+  statusCd: 状态
+  remark: 备注
