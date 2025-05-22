@@ -8,7 +8,7 @@ import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportCompo
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.reportconfiguration.entity.ReportCustomComponentRel;
 import com.zeroone.star.reportconfiguration.mapper.ReportCustomComponentRelMapper;
-import com.zeroone.star.reportconfiguration.service.ReportMessageService;
+import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRel;
 import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -18,8 +18,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @Service
-public class ReportMessageServiceImpl implements ReportMessageService {
-
+public class IReportCustomComponentRelImpl implements IReportCustomComponentRel {
     @Resource
     private ReportCustomComponentRelMapper reportCustomComponentRelMapper;
 
