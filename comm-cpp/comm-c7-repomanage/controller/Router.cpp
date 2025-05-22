@@ -21,6 +21,7 @@
 #include "ApiHelper.h"
 #include "owner_payment_mgr/payment_detail/OwnerPayController.h"
 #include "owner_payment_mgr/payment_export/OwnerPayExpController.h"
+#include "controller/analysis_arrears/AnalysisArrearsController.h"
 
 #include "repair_report_summary/RepairReportSummaryController.h"
 #include"report_management\inspection_report\InspectionReportController.h"
@@ -59,6 +60,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(InspectionReporStatisticsController);
 	ROUTER_SIMPLE_BIND(todayInspectionTableController);
 
+	ROUTER_SIMPLE_BIND(AnalysisArrearsController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentExpController);
 }
