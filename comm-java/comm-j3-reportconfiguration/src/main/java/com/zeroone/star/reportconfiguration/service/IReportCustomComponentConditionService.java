@@ -2,8 +2,10 @@ package com.zeroone.star.reportconfiguration.service;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
+import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 
 import java.util.List;
 /**
@@ -36,7 +38,7 @@ public interface IReportCustomComponentConditionService {
      * @param condition 包含更新数据的 DTO 对象
      * @return 操作是否成功（true 成功，false 失败）
      */
-    boolean updateCondition(RCCCDTO condition);
+    String updateCondition(RCCCDTO condition);
 
     /**
      * 新增条件信息
@@ -46,7 +48,7 @@ public interface IReportCustomComponentConditionService {
      * @param condition 包含新增数据的 DTO 对象
      * @return 操作是否成功（true 成功，false 失败）
      */
-    boolean saveCondition(RCCCDTO condition);
+    String saveCondition(RCCCDTO condition);
 
     /**
      * 查询指定 ID 的条件详情
@@ -56,7 +58,7 @@ public interface IReportCustomComponentConditionService {
      * @param id 条件唯一标识符
      * @return 返回对应的视图对象 RCCCVO
      */
-    RCCCVO queryId(String id);
+    RCCCVO getId(String id);
 
     /**
      * 批量删除条件记录
@@ -65,5 +67,5 @@ public interface IReportCustomComponentConditionService {
      *
      * @param ids 需要删除的条件ID列表
      */
-    void deleteCondition(List<String> ids);
+    void removeCondition(RCCCDeleteDTO ids);
 }

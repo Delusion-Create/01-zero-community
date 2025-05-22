@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.PageDTO;
 
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCCDO;
@@ -45,26 +46,26 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
     }
 
     @Override
-    public boolean updateCondition(RCCCDTO condition)
+    public String updateCondition(RCCCDTO condition)
     {
-        QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
-        wrapper.eq("conditionId",condition.getConditionId());
         RCCCDO rcccdo = ms.RCCCDO_DTO_DO(condition);
+        QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
+        wrapper.eq("conditionId",rcccdo.getConditionId());
         baseMapper.update(rcccdo, wrapper);
-        return true;
+        return rcccdo.getConditionId();
     }
 
     @Override
-    public boolean saveCondition(RCCCDTO condition)
+    public String saveCondition(RCCCDTO condition)
     {
 
         RCCCDO rcccdo = ms.RCCCDO_DTO_DO(condition);
         baseMapper.insert(rcccdo);
-        return true;
+        return rcccdo.getConditionId();
     }
 
     @Override
-    public RCCCVO queryId(String id)
+    public RCCCVO getId(String id)
     {
         RCCCDO condition = baseMapper.selectById(id);
         RCCCVO vo = ms.RCCCDO_DO_VO(condition);
@@ -72,9 +73,9 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
     }
 
     @Override
-    public void deleteCondition(List<String> ids) {
+    public void removeCondition(RCCCDeleteDTO ids) {
 
-        baseMapper.delete(new QueryWrapper<RCCCDO>().in("conditionId",ids));
+        baseMapper.delete(new QueryWrapper<RCCCDO>().in("conditionId",ids.getIds()));
 
     }
 

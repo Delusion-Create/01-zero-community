@@ -18,7 +18,6 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface MsRCCCMapper {
     //将DTO转换为DO
-    RCCCDO RCCCDO_Qu_DO(RCCCQuery dto);
 
     RCCCDO RCCCDO_DTO_DO(RCCCDTO dto);
 
