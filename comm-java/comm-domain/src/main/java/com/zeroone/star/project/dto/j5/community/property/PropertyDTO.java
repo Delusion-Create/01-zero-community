@@ -20,8 +20,10 @@ import javax.validation.constraints.NotBlank;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PropertyDTO extends PropertyAddDTO{
+public class PropertyDTO extends AddPropertyDTO {
     @ApiModelProperty(value = "房屋产权Id",example = "12323")
-    @NotBlank(message = "房屋产权Id不能为空")
     private String prrId;
+
+    @NotBlank(message = "业务Id不能为空")
+    private String bId;
 }

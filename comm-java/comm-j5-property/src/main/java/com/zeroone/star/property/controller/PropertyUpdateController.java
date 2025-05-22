@@ -1,7 +1,7 @@
 package com.zeroone.star.property.controller;
 
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
-import com.zeroone.star.project.dto.j5.community.property.PropertyAddDTO;
+import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 public class PropertyUpdateController implements PropertyUpdateApis {
     @PostMapping("/add-property")
     @ApiOperation(value = "添加房屋产权")
-    public JsonVO<String> addProperty(@Validated  @RequestBody PropertyAddDTO addDto) {
+    public JsonVO<String> addProperty(@Validated  @RequestBody AddPropertyDTO addDto) {
         return JsonVO.success("1");
     }
 
