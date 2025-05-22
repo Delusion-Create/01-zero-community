@@ -4,7 +4,6 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
 import java.util.List;
-import com.zeroone.star.project.dto.j4.orgmanager.ClassOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
@@ -22,12 +21,12 @@ import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
  * 负责人：Alisa、Altolia Pandragong
  */
 
-public interface OrganizationApis<string> {
+public interface OrganizationApis {
     /**
      * @param query 获取组织的树形结构信息
      * @return 包括组织ID、层级和父组织ID的DTO列表
      */
-    JsonVO<List<ClassOrganizationVO>> queryRoomStructure(OrganizationQuery query);
+    JsonVO<List<ClassOrganizationVO>> getOrganizationTree(OrganizationQuery query);
 
 
     /**
@@ -35,7 +34,7 @@ public interface OrganizationApis<string> {
      * @param addOrganizationDTO  包含组织ID、层级和父组织ID等信息的DTO对象
      * @return 保存后组织的VO对象，包含组织ID、层级和父组织ID
      */
-    JsonVO<string> addOrganization(AddOrganizationDTO addOrganizationDTO);
+    JsonVO<String> addOrganization(AddOrganizationDTO addOrganizationDTO);
 
     /**
      * 修改组织
@@ -43,7 +42,7 @@ public interface OrganizationApis<string> {
      * @paramorgId 要修改的组织的ID
      * @return 修改后组织的组织名称，上级组织，描述，如果组织ID不存在则返回null
      */
-//    JsonVO<string> modifyOrganization(String orgId);
+    JsonVO<String> modifyOrganization(String orgId);
 
     //
     /**
