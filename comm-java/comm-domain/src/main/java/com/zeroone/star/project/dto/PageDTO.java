@@ -20,20 +20,20 @@ import java.util.List;
  * @author 阿伟学长
  * @version 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class PageDTO<T> implements Serializable {
+@Data//getset方法
+@AllArgsConstructor//lombok的全参构造方法
+@NoArgsConstructor//无参构造方法
+public class PageDTO<T> implements Serializable {//标记对象可被序列化，可用于redis缓存
     /**
      * 当前页码
      */
-    @ApiModelProperty(value = "当前页码", example = "1")
+    @ApiModelProperty(value = "当前页码", example = "1",required = true)//API模型属性的注解
     protected Long pageIndex;
 
     /**
      * 每页显示最大数据条数
      */
-    @ApiModelProperty(value = "每页显示最大数据条数", example = "10")
+    @ApiModelProperty(value = "每页显示最大数据条数", example = "10",required = true)
     protected Long pageSize;
 
     /**
@@ -112,10 +112,10 @@ public class PageDTO<T> implements Serializable {
      */
     public static <T, D> PageDTO<T> create(Page<D> page, Class<T> tClass) {
         //使用BeanUtil进行属性复制
-        DataTransCallBack<T, D> defaultTransCallBack = src -> {
+        DataTransCallBack<T, D> defaultTransCallBack = src -> {//函数式接口，接收一个D类型的对象src，并返回一个T类型的对象
             try {
-                T t = tClass.newInstance();
-                BeanUtil.copyProperties(src, t);
+                T t = tClass.newInstance();// 使用反射创建一个新的 T 类型实例（通常是 DTO）
+                BeanUtil.copyProperties(src, t);// 将 src（DO）属性拷贝到 t（DTO）
                 return t;
             } catch (InstantiationException | IllegalAccessException e) {
                 throw new RuntimeException(e);
