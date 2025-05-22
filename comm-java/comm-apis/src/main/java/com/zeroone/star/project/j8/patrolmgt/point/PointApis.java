@@ -19,25 +19,26 @@ import org.springframework.validation.annotation.Validated;
  */
 public interface PointApis {
 
-    /**
+    /**Susu
      * 分页查询巡检点列表
      * @param query 查询条件和分页参数对象
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
     JsonVO<PageDTO<PointDTO>> queryPointList(PointQuery query);
 
-    /**
+    /**Susu
      * 选择巡检点时分页查询巡检点列表
      * @param query 查询条件和分页参数对象
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
-    JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query); // 新增接口方法
+    JsonVO<PageDTO<SelectPointDTO>> querySelectablePoints(SelectPointQuery query);
 
-    /**
+
+    /**Susu
      * 修改巡检点信息
      * @param pointDto 包含巡检点ID和待更新的字段信息的PointDTO对象
      * @return 操作结果消息
      */
-    JsonVO<String> modifyPoint(@Validated PointDTO pointDto); // Using @Validated
+    JsonVO<String> modifyPoint(@Validated PointDTO pointDto);
 
 }

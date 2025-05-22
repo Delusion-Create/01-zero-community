@@ -26,8 +26,8 @@ import org.springframework.web.bind.annotation.*;
  * @version 1.0.0
  */
 @RestController // 标记这是一个 RESTful 控制器
-@RequestMapping("/patrolmgt") // 定义Controller的根路径，第一级模块名称
-@Api(tags = "巡检点管理") // Swagger API 分组名称
+@RequestMapping("/patrolmgt/point") // 定义Controller的根路径，第一级模块名称
+@Api(tags = "巡检点") // Swagger API 分组名称
 public class PointController implements PointApis { // 类名修改为 PointController，并实现 APIs 接口
 
     @Autowired // 注入 Service 层接口
@@ -40,7 +40,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
      * @return 查询结果，包含分页信息和巡检点数据列表
      */
     @ApiOperation(value = "获取巡检点列表（条件+分页）") // Swagger 方法描述
-    @GetMapping("/point") // 映射 GET 请求到 /patrolmgt/point 路径，第二级资源名称
+    @GetMapping("/query-point-list") // 映射 GET 请求到 /patrolmgt/point 路径，第二级资源名称
     @Override // 实现 PointApis 接口中的方法
     public JsonVO<PageDTO<PointDTO>> queryPointList(@Validated PointQuery query) { // @Validated 开启参数校验
         // 调用 Service 层方法处理业务逻辑
@@ -59,7 +59,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     }
 
     @ApiOperation(value = "修改巡检点信息")
-    @PutMapping("/point")
+    @PutMapping("//modify-point")
     @Override
     public JsonVO<String> modifyPoint(@RequestBody @Validated PointDTO pointDto) {
         int updatedCount = patrolPointService.updateExistingPatrolPoint(pointDto);
