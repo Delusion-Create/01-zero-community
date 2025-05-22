@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
  */
 
 @RestController
-@RequestMapping("/patrolmgt")
+@RequestMapping("/patrolmgt/point")
 @Api(tags = "巡检点")
 public class PointController implements PointApis {
 
