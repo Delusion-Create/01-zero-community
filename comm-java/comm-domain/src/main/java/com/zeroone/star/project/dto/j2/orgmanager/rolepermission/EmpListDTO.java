@@ -7,6 +7,10 @@ import lombok.Data;
 @Data
 @ApiModel("员工列表传输数据模型")
 public class EmpListDTO {
+    @ApiModelProperty(value ="主键ID",required = true)
+    private String id;
+    @ApiModelProperty(value ="用户ID",required = true)
+    private String userId;
     @ApiModelProperty(value ="名称",required = true)
     private String name;
     @ApiModelProperty(value ="手机号",required = true)
