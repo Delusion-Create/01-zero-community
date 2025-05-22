@@ -30,6 +30,9 @@ buttons:
   binding: Binding
   revisit: Revisit
   account: Account
+  manageCommunity: Manage Community
+  limitLogin: Limit Login
+  resetPassword: Reset Password
 search:
   pureTotal: Total
   pureHistory: History
