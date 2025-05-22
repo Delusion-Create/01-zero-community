@@ -102,3 +102,19 @@ repair_report:
   num: 数量
   query: 维修报表分项列表查询
   export: 维修报表分项列表导出
+
+# qiu
+Unrepair:
+ repairId: 订单号
+ StartDate: 报修开始日期
+ repairName: 报修人
+ repairTel: 报修电话
+ repairLocated: 报修位置
+ NowRepairName: 当前处理人
+ endDate: 结单时间
+ state: 订单状态
+ repairStartDate: 报修开始时间
+ repairEndDate: 报修结束时间
+ get:
+  summary: 报修未完成
+  export: 导出
