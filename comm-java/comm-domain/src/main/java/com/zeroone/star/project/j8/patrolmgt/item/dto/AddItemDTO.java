@@ -14,6 +14,6 @@ public class AddItemDTO {
     private String itemName;
     @ApiModelProperty(value="备注",example="电梯日巡",required = true)
     private String remark;
-    @ApiModelProperty(value="小区ID",example="2024022692080516",required = true)
+    @ApiModelProperty(value="小区ID(隐藏条件)",example="2024022692080516",required = true,notes = "该字段前端无需展示输入框,但是需要传递给后端")
     private String communityId;
 }
