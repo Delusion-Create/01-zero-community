@@ -273,10 +273,20 @@ export function getPluginsList(
 				{
 					glob: "src/utils/**/*",
 				},
+				/**
+				 * 手动导入 组件内部对外暴露出来的类型
+				 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
+				 */
+				// src/components/{RePureTableBar,ReDialog}/**/index.ts
+				{
+					glob: "src/components/{RePureTableBar,ReDialog}/**/index.ts",
+					types: true,
+				},
 			],
+
 			dts: "./types/auto-imports.d.ts",
 
-			// TODO: 稍后补充安装element-plus
+			// 警告 不需要补充安装element-plus 本框架已经手写实现了全局导入
 			// resolvers: [ElementPlusResolver()],
 		}),
 
