@@ -249,17 +249,6 @@ export function getPluginsList(
 					type: true,
 				},
 
-				// 全局导入 表单组件
-				{
-					from: "plus-pro-components",
-					imports: [
-						/**
-						 * 搜索栏
-						 * @see https://plus-pro-components.com/components/search.html
-						 */
-						"PlusSearch",
-					],
-				},
 				// 全局导入 表单组件类型
 				{
 					from: "plus-pro-components",
