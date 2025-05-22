@@ -12,8 +12,7 @@ class IntoHouseAddDTO : public oatpp::DTO
 {
 	DTO_INIT(IntoHouseAddDTO, DTO);
 	// 业主ID
-	//API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("IntoHouse.field.owner_id"));
-	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("hi"));
+	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("IntoHouse.field.owner_id"));
 	// 房间ID
 	API_DTO_FIELD_DEFAULT(String, room_id, ZH_WORDS_GETTER("IntoHouse.field.room_id"));
 	// 业务ID
@@ -38,7 +37,7 @@ class IntoHouseAddDTO : public oatpp::DTO
 };
 
 /**
- * 示例传输对象
+ * 入住房屋传输对象
  */
 class IntoHouseDTO : public IntoHouseAddDTO
 {
