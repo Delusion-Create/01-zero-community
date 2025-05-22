@@ -112,7 +112,7 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("table.operation")),
+		label: transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -163,13 +163,14 @@ const plusSearchColumns = ref<PlusColumn[]>([
 	// 房屋编号
 	{
 		// TODO: 实现i18n的语言分治策略
-		label: "",
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
 		prop: "房屋编号",
 		valueType: "input",
 	},
 
 	// 联系人
 	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
 		prop: "联系人",
 	},
 
@@ -229,16 +230,16 @@ async function handleSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>
