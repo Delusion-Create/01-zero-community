@@ -66,3 +66,16 @@ pnpm -F=@ruan-cat-10wms/main i -D unplugin-vue-router vite-plugin-vue-meta-layou
 ### 实现业务的页面一律在 pages 文件夹下
 
 pages 文件夹将会使用自动路由功能。views 文件夹下面的页面，仅仅被当做是案例页面，未来不会被打包。
+
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReBarcode/src/index.vue) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReCropper/src/index.tsx) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReCropperPreview/src/index.vue) has naming conflicts with other components, ignored.  
+ [unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReFlop/src/index.vue) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReImageVerify/src/index.vue) has naming conflicts with other components, ignored.  
+ [unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReQrcode/src/index.tsx) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReSeamlessScroll/src/index.vue) has naming conflicts with other components, ignored.  
+ [unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReSegmented/src/index.tsx) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReSelector/src/index.tsx) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReText/src/index.vue) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Src"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReTypeit/src/index.tsx) has naming conflicts with other components, ignored.
+[unplugin-vue-components] component "Bar"(D:/code/01s/202505-11community/01s-11comm/comm-frontend/apps/admin/src/components/ReVxeTableBar/src/bar.tsx) has naming conflicts with other components, ignored.

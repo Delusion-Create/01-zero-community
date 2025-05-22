@@ -132,7 +132,7 @@ const pureTableProps = ref<PureTableProps>({
 	<section class="index-root">
 		<h2>房屋装修</h2>
 
-		<!-- <PureTableBar></PureTableBar> -->
+		<PureTableBar></PureTableBar>
 		<PlusSearch></PlusSearch>
 
 		<!-- <PlusSearch

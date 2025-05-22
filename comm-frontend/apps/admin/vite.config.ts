@@ -1,4 +1,4 @@
-import { getPluginsList } from "./build/plugins";
+import { getPluginsList } from "./build/plugins/index";
 import { include, exclude } from "./build/optimize";
 import { type UserConfigExport, type ConfigEnv, loadEnv } from "vite";
 import { root, alias, wrapperEnv, pathResolve, __APP_INFO__ } from "./build/utils";
