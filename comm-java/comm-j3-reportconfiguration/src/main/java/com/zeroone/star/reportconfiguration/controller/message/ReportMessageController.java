@@ -10,7 +10,7 @@ import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuer
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
-import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRel;
+import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -25,7 +25,7 @@ public class ReportMessageController implements ReportMessageApis {
 
 
     @Resource
-    private IReportCustomComponentRel  reportCustomComponentRel;
+    private IReportCustomComponentRelService reportCustomComponentRel;
 
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")

@@ -7,7 +7,7 @@ import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponen
 
 import java.util.List;
 
-public interface IReportCustomComponentRel {
+public interface IReportCustomComponentRelService {
     List<ReportComponentRelVo> ComponentRelPageList(ReportComponentRelQuery query);
 
     String saveComponentRel(ComponentRelDTO componentRelDTO);
