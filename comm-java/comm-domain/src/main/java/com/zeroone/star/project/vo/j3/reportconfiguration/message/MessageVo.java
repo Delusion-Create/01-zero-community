@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 @Data
-@ApiModel(value="报表组列表")
+@ApiModel(value="报表信息")
 public class MessageVo {
     @ApiModelProperty(value = "报表编号", example = "102021111204870302")
     private String customId;
