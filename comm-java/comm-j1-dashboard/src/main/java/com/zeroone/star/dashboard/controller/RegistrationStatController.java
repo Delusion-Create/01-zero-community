@@ -3,7 +3,7 @@ package com.zeroone.star.dashboard.controller;
 
 import com.zeroone.star.dashboard.service.RegistrationStatService;
 import com.zeroone.star.project.dto.j1.dashboard.data.RegistrationStatDTO;
-import com.zeroone.star.project.vo.RegistrationStatVO;
+import com.zeroone.star.project.vo.j1.dashboard.console.RegistrationStatVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;

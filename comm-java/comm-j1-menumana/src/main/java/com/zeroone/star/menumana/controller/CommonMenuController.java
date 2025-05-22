@@ -5,7 +5,7 @@ import com.zeroone.star.project.dto.j1.menumana.commonmenu.AddCommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.CommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.MixMenuDTO;
 import com.zeroone.star.project.j1.menumana.commonmenu.CommonMenuApis;
-import com.zeroone.star.project.query.j1.menu.commonmenu.CommonMenuQuery;
+import com.zeroone.star.project.query.j1.menumana.commonmenu.CommonMenuQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

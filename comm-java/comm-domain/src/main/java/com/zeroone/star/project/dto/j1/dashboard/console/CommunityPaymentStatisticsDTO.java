@@ -1,15 +1,15 @@
-package com.zeroone.star.project.vo.j1.dashboard;
+package com.zeroone.star.project.dto.j1.dashboard.console;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 小区缴费统计数据VO
+ * 小区缴费统计数据DTO
  */
 @Data
-@ApiModel(value = "小区缴费统计VO", description = "小区缴费统计数据")
-public class CommunityPaymentStatisticsVO {
+@ApiModel(value = "小区缴费统计", description = "小区缴费统计数据")
+public class CommunityPaymentStatisticsDTO {
     @ApiModelProperty(value = "小区名称", example = "星湖花园")
     private String communityName;
 

@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo.menumana;
+package com.zeroone.star.project.vo.j1.menumana.menudir;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;

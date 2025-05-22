@@ -1,9 +1,9 @@
 package com.zeroone.star.project.j1.dashboard.data;
 
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j1.dashboard.CommunityPaymentStatisticsVO;
-import com.zeroone.star.project.vo.j1.dashboard.CommunityRepairStatisticsVO;
-import com.zeroone.star.project.vo.j1.dashboard.PlatformStatisticsVO;
+import com.zeroone.star.project.vo.j1.dashboard.data.CommunityPaymentStatisticsVO;
+import com.zeroone.star.project.vo.j1.dashboard.data.CommunityRepairStatisticsVO;
+import com.zeroone.star.project.vo.j1.dashboard.data.PlatformStatisticsVO;
 
 import java.util.List;
 

@@ -4,7 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.AddCommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.CommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.MixMenuDTO;
-import com.zeroone.star.project.query.j1.menu.commonmenu.CommonMenuQuery;
+import com.zeroone.star.project.query.j1.menumana.commonmenu.CommonMenuQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 public interface CommonMenuApis {

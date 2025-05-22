@@ -3,7 +3,7 @@ package com.zeroone.star.dashboard.controller;
 
 import com.zeroone.star.dashboard.service.ComplaintStatService;
 import com.zeroone.star.project.dto.j1.dashboard.data.ComplaintStatDTO;
-import com.zeroone.star.project.vo.ComplaintStatVO;
+import com.zeroone.star.project.vo.j1.dashboard.console.ComplaintStatVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;

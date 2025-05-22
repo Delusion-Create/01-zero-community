@@ -6,9 +6,9 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogGroupQuery;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogAddVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogDelVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogQueryVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogAddVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogDelVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogQueryVO;
 
 import java.util.List;
 

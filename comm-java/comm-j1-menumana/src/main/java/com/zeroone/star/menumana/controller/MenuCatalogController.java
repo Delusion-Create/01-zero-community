@@ -7,9 +7,9 @@ import com.zeroone.star.project.j1.menumana.menudir.MenuCatalogApis;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogGroupQuery;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogAddVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogDelVO;
-import com.zeroone.star.project.vo.menumana.MenuCatalogQueryVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogAddVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogDelVO;
+import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +20,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("meunmana")
-@Api(tags = "meunmana")
+@Api(tags = "菜单目录")
 @Slf4j
 public class MenuCatalogController implements MenuCatalogApis {
 

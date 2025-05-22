@@ -5,7 +5,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
-import com.zeroone.star.project.query.j1.menuitem.MenuItemQuery;
+import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 import javax.validation.Valid;

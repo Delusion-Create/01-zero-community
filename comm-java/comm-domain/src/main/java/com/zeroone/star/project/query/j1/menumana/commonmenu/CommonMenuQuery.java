@@ -1,4 +1,4 @@
-package com.zeroone.star.project.query.j1.menu.commonmenu;
+package com.zeroone.star.project.query.j1.menumana.commonmenu;
 
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
