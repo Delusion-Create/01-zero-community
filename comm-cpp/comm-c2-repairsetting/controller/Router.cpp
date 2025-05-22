@@ -52,9 +52,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(RepairSettingGetController);
-	ROUTER_SIMPLE_BIND(RepairSettingAddController);
-	ROUTER_SIMPLE_BIND(RepairSettingReviseController);
+	ROUTER_SIMPLE_BIND(RepairSettingController);
 }
 
 #ifdef HTTP_SERVER_DEMO

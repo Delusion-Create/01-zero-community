@@ -11,10 +11,10 @@ using namespace oatpp;
 /*
 * 获取报修设置类型列表（条件+分页）
  */
-class RepairSettingGetController : public oatpp::web::server::api::ApiController
+class RepairSettingController : public oatpp::web::server::api::ApiController
 {
 	// 添加访问定义
-	API_ACCESS_DECLARE(RepairSettingGetController);
+	API_ACCESS_DECLARE(RepairSettingController);
 public:
 	// 定义查询所有用户信息接口端点描述
 	ENDPOINT_INFO(RepairSettingGetQueryAll) {
@@ -36,19 +36,7 @@ public:
 	}
 	// 定义查询所有用户信息接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetDetailQuery, executeQueryAll(query));
-private:
-	// 查询所有
-	RepairSettingGetPageJsonVO::Wrapper executeQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery);
-};
 
-/*
-	添加报修设置类型
-*/
-class RepairSettingAddController : public oatpp::web::server::api::ApiController
-{
-	// 添加访问定义
-	API_ACCESS_DECLARE(RepairSettingAddController);
-public:
 	// 定义报修设置描述
 	ENDPOINT_INFO(RepairSettingAdd) {
 		// 定义接口标题
@@ -63,26 +51,17 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddSample(dto, authObject->getPayload()));
 	}
-private:
-	// 修改用户信息
-	RepairSettingAddJsonVo::Wrapper execAddSample(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
-};
 
-/*
-	修改报修设置类型
-*/
-class RepairSettingReviseController : public oatpp::web::server::api::ApiController
-{
-	// 添加访问定义
-	API_ACCESS_DECLARE(RepairSettingReviseController);
-public:
-	// 3.1 定义修改报修接口描述
+	// 定义修改报修接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, RepairSettingModifyJsonVO::Wrapper);
 
-	// 3.2 定义修改报修接口处理
+	// 定义修改报修接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execModifySample(dto, authObject->getPayload()));
-
 private:
+	// 查询所有
+	RepairSettingGetPageJsonVO::Wrapper executeQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery);
+	// 修改用户信息
+	RepairSettingAddJsonVo::Wrapper execAddSample(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改报修数据
 	RepairSettingModifyJsonVO::Wrapper execModifySample(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 };
