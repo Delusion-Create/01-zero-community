@@ -7,7 +7,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO);
 
 /*
-* 
+* 报修未完成的数据类型
 */
 class UnrepairDTO:public oatpp::DTO {
 	DTO_INIT(UnrepairDTO,DTO);

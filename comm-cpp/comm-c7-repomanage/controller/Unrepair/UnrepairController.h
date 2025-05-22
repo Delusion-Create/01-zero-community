@@ -20,8 +20,8 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "2023-08-02", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "2023-08-02", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "N", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
 	}
 	// 3.2 定义分页查询接口处理
 	ENDPOINT(API_M_GET, "/Unrepair", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -38,8 +38,8 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "2023-08-02", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "2023-08-02", false);
+		/*API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "2023-08-02", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "2023-08-02", false);*/
 	}
 	// 3.2 定义导出接口处理
 	ENDPOINT(API_M_GET, "/export", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
