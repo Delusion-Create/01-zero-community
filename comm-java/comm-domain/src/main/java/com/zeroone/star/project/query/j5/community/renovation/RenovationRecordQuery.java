@@ -21,8 +21,10 @@ public class RenovationRecordQuery extends PageQuery {
     @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
     private String renovationId;
 
-    @ApiModelProperty(value = "房屋名称",example = "1-1-1002",required = true)
-    private String roomName;
+    @ApiModelProperty(value = "房屋id",example = "752024010438310020",required = true)
+    private String roomId;
 
+    @ApiModelProperty(value = "小区id",example = "2023052267100146",required = true)
+    private String communityId;
 
 }
