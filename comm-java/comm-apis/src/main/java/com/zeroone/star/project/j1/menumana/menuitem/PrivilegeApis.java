@@ -1,4 +1,4 @@
-package com.zeroone.star.project.j1.menumana.privilege;
+package com.zeroone.star.project.j1.menumana.menuitem;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.privilege.PrivilegeAddDTO;

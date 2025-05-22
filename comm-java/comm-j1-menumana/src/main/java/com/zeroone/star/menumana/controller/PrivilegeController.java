@@ -1,4 +1,4 @@
-package com.zeroone.star.menumana.controller.privilege;
+package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.entity.privilege.Privilege;
 import com.zeroone.star.menumana.service.impl.privilege.MsPrivilegeMapper;
@@ -6,9 +6,10 @@ import com.zeroone.star.menumana.service.privilege.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.privilege.PrivilegeDTO;
-import com.zeroone.star.project.j1.menumana.privilege.PrivilegeApis;
+import com.zeroone.star.project.j1.menumana.menuitem.PrivilegeApis;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +22,7 @@ import javax.annotation.Resource;
  * \
  */
 @RestController
+@Api(tags = "菜单项")
 @RequestMapping("/menumana/privilege")
 public class PrivilegeController implements PrivilegeApis {
 

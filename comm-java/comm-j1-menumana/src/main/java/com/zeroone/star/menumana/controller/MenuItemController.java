@@ -10,55 +10,42 @@ import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("meunmana")
+@RequestMapping("/meunmana/menuitem")
 @Api(tags = "菜单项")
 @Slf4j
 public class MenuItemController implements MenuItemApis {
     @Override
     @ApiOperation(value = "获取菜单列表（条件+分页）")
-    public JsonVO<PageDTO<MenuItemDTO>> queryMenuItemAll(MenuItemQuery query) {
-        return null;
-    }
-
-    @Override
-    @ApiOperation(value = "获取菜单列表（id）")
-    public JsonVO<MenuItemDTO> queryMenuItemById(String id) {
+    @GetMapping("get-menulist")
+    public JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(MenuItemQuery query) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "添加菜单")
+    @PostMapping("add-menu")
     public JsonVO<String> addMenuItem(AddMenuItemDTO menuItemDTO) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "修改菜单")
+    @PostMapping("update-menu")
     public JsonVO<String> modifyMenuItem(ModifyMenuItemDTO menuItemDTO) {
         return null;
     }
 
-    @Override
-    @ApiOperation(value = "删除菜单")
-    public JsonVO<String> deleteMenuItem(String id) {
-        return null;
-    }
 
     @Override
     @ApiOperation(value = "批量删除")
+    @DeleteMapping("del-menu")
     public JsonVO<String> deleteMenuItems(List<String> ids) {
         return null;
     }
 
-    @Override
-    @ApiOperation(value = "获取菜单名称树")
-    public JsonVO<List<MenuItemDTO>> queryMenuItemsByIds(List<String> ids) {
-        return null;
-    }
 }
