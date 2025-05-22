@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 业委会数据传输模型（修改）
+ * 业委会数据传输模型
  */
 @ApiModel("业委会模型")
 @Data
