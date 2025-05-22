@@ -1,3 +1,17 @@
 ﻿axing:
   delete: 删除催缴
   summary: 获取费用汇总列表(条件+分页)
+  payremind: 导出催缴
+  download:
+    summary: 催缴报表名
+  ofc_id: 编号
+  owner_name: 业主名称
+  payer_obj_name: 付费对象
+  fee_name: 费用名称
+  amountd_owed: 催缴金额
+  callable_way: 缴费方式
+  start_time: 欠费时间段
+  staff_name: 催缴人
+  state: 状态
+  create_time: 创建时间
+  remark: 说明
