@@ -38,6 +38,6 @@ class IntoHouseQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("IntoHouse.field.end_time"));
 };
 
-#include OATPP_CODEGEN_BEGIN(DTO)
+#include OATPP_CODEGEN_END(DTO)
 
 #endif
