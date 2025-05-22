@@ -54,48 +54,48 @@ const pureTableProps = ref<PureTableProps>({
 		{
 			label: "编号",
 			prop: "编号",
-			width: 120,
+			width: 100,
 			fixed: true,
 		},
 		{
 			label: "名称",
 			prop: "名称",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "地址",
 			prop: "地址",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "管理员",
 			prop: "管理员",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "电话",
 			prop: "电话",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "公司法人",
 			prop: "公司法人",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "成立日期",
 			prop: "成立日期",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "地标",
 			prop: "地标",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: "创建时间",
 			prop: "创建时间",
-			width: 120,
+			width: 100,
 		},
 		{
 			label: transformI18n($t("table.operation")),
@@ -111,28 +111,15 @@ const pureTableProps = ref<PureTableProps>({
 	<section class="index-root">
 		<h2>物业公司</h2>
 
-		<!-- <PlusSearch></PlusSearch> -->
-
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
-
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
 				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
 				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.manageCommunity")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.pureLogin")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.limitLogin")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.resetPassword")) }} </ElButton>
+				<ElButton type="info"> {{ transformI18n($t("buttons.manageCommunity")) }} </ElButton>
+				<ElButton type="info"> {{ transformI18n($t("buttons.pureLogin")) }} </ElButton>
+				<ElButton type="warning"> {{ transformI18n($t("buttons.limitLogin")) }} </ElButton>
+				<ElButton type="warning"> {{ transformI18n($t("buttons.resetPassword")) }} </ElButton>
 			</template>
 		</PureTable>
 	</section>

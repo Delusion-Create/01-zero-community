@@ -10,33 +10,21 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 interface 商户信息_列表数据 {
-	商铺ID: string;
-	商铺编号: string;
-	楼层: string;
-	业主租方: string;
+	商户名称: string;
+	商户地址: string;
 	联系电话: string;
-	建筑面积: string;
-	室内面积: string;
-	起租时间: string;
-	截租时间: string;
-	租金: string;
-	算费系数: string;
-	商铺状态: string;
+	商户类型: string;
+	企业法人: string;
+	成立日期: string;
 }
 
 const tableDataItem: 商户信息_列表数据 = {
-	商铺ID: "商铺ID",
-	商铺编号: "商铺编号",
-	楼层: "楼层",
-	业主租方: "业主/租方",
+	商户名称: "商户名称",
+	商户地址: "商户地址",
 	联系电话: "联系电话",
-	建筑面积: "建筑面积",
-	室内面积: "室内面积",
-	起租时间: "起租时间",
-	截租时间: "截租时间",
-	租金: "租金",
-	算费系数: "算费系数",
-	商铺状态: "商铺状态",
+	商户类型: "商户类型",
+	企业法人: "企业法人",
+	成立日期: "成立日期",
 };
 
 /** 表格数据 */
@@ -56,25 +44,15 @@ const pureTableProps = ref<PureTableProps>({
 
 	columns: [
 		{
-			label: "商铺ID",
-			prop: "商铺ID",
-			width: 100,
+			label: "商户名称",
+			prop: "商户名称",
+			width: 150,
 			fixed: true,
 		},
 		{
-			label: "商铺编号",
-			prop: "商铺编号",
-			width: 120,
-		},
-		{
-			label: "楼层",
-			prop: "楼层",
-			width: 80,
-		},
-		{
-			label: "业主/租方",
-			prop: "业主租方",
-			width: 120,
+			label: "商户地址",
+			prop: "商户地址",
+			width: 200,
 		},
 		{
 			label: "联系电话",
@@ -82,39 +60,19 @@ const pureTableProps = ref<PureTableProps>({
 			width: 120,
 		},
 		{
-			label: "建筑面积",
-			prop: "建筑面积",
-			width: 100,
-		},
-		{
-			label: "室内面积",
-			prop: "室内面积",
-			width: 100,
-		},
-		{
-			label: "起租时间",
-			prop: "起租时间",
+			label: "商户类型",
+			prop: "商户类型",
 			width: 120,
 		},
 		{
-			label: "截租时间",
-			prop: "截租时间",
+			label: "企业法人",
+			prop: "企业法人",
 			width: 120,
 		},
 		{
-			label: "租金",
-			prop: "租金",
-			width: 100,
-		},
-		{
-			label: "算费系数",
-			prop: "算费系数",
-			width: 100,
-		},
-		{
-			label: "商铺状态",
-			prop: "商铺状态",
-			width: 100,
+			label: "成立日期",
+			prop: "成立日期",
+			width: 120,
 		},
 		{
 			label: transformI18n($t("table.operation")),
@@ -129,6 +87,7 @@ const pureTableProps = ref<PureTableProps>({
 <template>
 	<section class="index-root">
 		<h2>商户信息</h2>
+		<!-- @vue-ignore -->
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
 				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
@@ -141,5 +100,6 @@ const pureTableProps = ref<PureTableProps>({
 
 <style lang="scss" scoped>
 .index-root {
+	padding: 20px;
 }
 </style>

@@ -25,6 +25,10 @@ buttons:
   del: 删除
   cancel: 取消
   save: 保存
+  manageCommunity: 管理小区
+  limitLogin: 限制登录
+  resetPassword: 重置密码
+
 search:
   pureTotal: 共
   pureHistory: 搜索历史
