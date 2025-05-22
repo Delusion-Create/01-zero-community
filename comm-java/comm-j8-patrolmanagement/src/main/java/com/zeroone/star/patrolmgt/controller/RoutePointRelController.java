@@ -19,7 +19,7 @@ public class RoutePointRelController implements RoutePointRelApis {
     @ApiOperation(value = "新增巡检路线巡检点")
     @PostMapping("/addpointlist-routepointrel")
     @Override
-    public JsonVO<List<String>> addRoutePointRelList(@RequestBody AddRoutePointRelListDTO addRoutePointRelListDTO) {
+    public JsonVO<List<String>> addRoutePointRelList(@RequestBody List<AddRoutePointRelListDTO> addRoutePointRelListDTO) {
         return null;
     }
 
