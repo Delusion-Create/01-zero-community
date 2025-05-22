@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.SchedulingService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
@@ -11,6 +12,7 @@ import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
@@ -30,17 +32,21 @@ import java.util.List;
 @Api(tags = "排班设置接口")
 public class SchedulingController implements SchedulingApis {
 
+    @Autowired
+    private SchedulingService schedulingService;
+
     @ApiOperation("获取排班设置名称列表")
-    @GetMapping("/listName")
+    @GetMapping("/queryName")
     @Override
-    public JsonVO<List<SettingNameDTO>> listName() {
-        return null;
+    public JsonVO<List<SettingNameDTO>> queryName() {
+        List<SettingNameDTO> list=schedulingService.listName();
+        return JsonVO.success(list);
     }
 
     @ApiOperation("获取排版设置列表（条件+分页）")
     @GetMapping("/listSchedule")
     @Override
-    public JsonVO<List<ScheduleVO>> listSchedule(@RequestBody ScheduleQuery query) {
+    public JsonVO<List<ScheduleVO>> querySchedule(@RequestBody ScheduleQuery query) {
         return null;
     }
 

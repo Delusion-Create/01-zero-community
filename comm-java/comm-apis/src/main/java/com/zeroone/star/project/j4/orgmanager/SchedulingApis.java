@@ -40,7 +40,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库查到的所有的排班设置的名称
      */
-    JsonVO<List<SettingNameDTO> > listName();
+    JsonVO<List<SettingNameDTO> > queryName();
 
     /**
      * 功能：
@@ -58,7 +58,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库中查询与统计的排版设置列表
      */
-    JsonVO<List<ScheduleVO>> listSchedule(ScheduleQuery query);
+    JsonVO<List<ScheduleVO>> querySchedule(ScheduleQuery query);
 
 
     /**
