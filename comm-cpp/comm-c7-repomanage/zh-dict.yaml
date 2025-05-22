@@ -1,27 +1,27 @@
 today-inspection-table:
  get:
-  summary: "·ÖÒ³²éÑ¯½ñÈÕÑ²¼ìÁĞ±í"
+  summary: åˆ†é¡µæŸ¥è¯¢ä»Šæ—¥å·¡æ£€åˆ—è¡¨
  export:
-  summary: "µ¼³ö½ñÈÕÑ²¼ìÁĞ±íÊı¾İ"
+  summary: å¯¼å‡ºä»Šæ—¥å·¡æ£€åˆ—è¡¨æ•°æ®
 
 
 inspection-statistics-table:
  get:
-  summary: "·ÖÒ³²éÑ¯Ñ²¼ìÍ³¼ÆÁĞ±í"
+  summary: åˆ†é¡µæŸ¥è¯¢å·¡æ£€ç»Ÿè®¡åˆ—è¡¨
  export:
-  summary: "µ¼³öÑ²¼ìÍ³¼ÆÁĞ±íÊı¾İ"
+  summary: å¯¼å‡ºå·¡æ£€ç»Ÿè®¡åˆ—è¡¨æ•°æ®
 
 
 
 insepction-report:
  field:
-  area-name: ÇøÓòÃû³Æ
-  area-status: ÇøÓò×´Ì¬
-  master-name: Î¬ĞŞÊ¦¸µĞÕÃû
-  mater-status: Î¬ĞŞÊ¦¸µ×´Ì¬
-  point-id: Ñ²¼ìµã
-  areas: Ñ²¼ìµã°üÀ¨µÄÑ²¼ìÇøÓò
-  masters: Ñ²¼ìµã°üÀ¨µÄÎ¬ĞŞÊ¦¸µ
-  today: ½ñÌìµÄÈÕÆÚ
-  deadline: ½ØÖ¹ÈÕÆÚ
-  startdate: ¿ªÊ¼ÈÕÆÚ
+  area-name: åŒºåŸŸåç§°
+  area-status: åŒºåŸŸçŠ¶æ€
+  master-name: ç»´ä¿®å¸ˆå‚…å§“å
+  mater-status: ç»´ä¿®å¸ˆå‚…çŠ¶æ€
+  point-id: å·¡æ£€ç‚¹
+  areas: å·¡æ£€ç‚¹åŒ…æ‹¬çš„å·¡æ£€åŒºåŸŸ
+  masters: å·¡æ£€ç‚¹åŒ…æ‹¬çš„ç»´ä¿®å¸ˆå‚…
+  today: ä»Šå¤©çš„æ—¥æœŸ
+  deadline: æˆªæ­¢æ—¥æœŸ
+  startdate: å¼€å§‹æ—¥æœŸ
