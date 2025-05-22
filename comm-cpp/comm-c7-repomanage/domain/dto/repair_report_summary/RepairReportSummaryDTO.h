@@ -32,26 +32,26 @@ class RepairReportSummaryDTO : public oatpp::DTO
 	//报修编号
 	DTO_FIELD(Int32, repairId);
 	DTO_FIELD_INFO(repairId) {
-		info->description = ZH_WORDS_GETTER("");
+		info->description = ZH_WORDS_GETTER("repair.summary.id");
 	}
 	//员工ID
-	API_DTO_FIELD_DEFAULT(String, staffId, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, staffId, ZH_WORDS_GETTER("repair.staff.id"));
 	//员工姓名
-	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER("repair.staff.name"));
 	//处理中(条)
-	API_DTO_FIELD_DEFAULT(Int32, deal, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, deal, ZH_WORDS_GETTER("repair.list.deal"));
 	//派单(条)
-	API_DTO_FIELD_DEFAULT(Int32, sendList, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, sendList, ZH_WORDS_GETTER("repair.list.send"));
 	//转单(条)
-	API_DTO_FIELD_DEFAULT(Int32, transferList, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, transferList, ZH_WORDS_GETTER("repair.list.transfer"));
 	//退单(条)
-	API_DTO_FIELD_DEFAULT(Int32, chargeback, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, chargeback, ZH_WORDS_GETTER("repair.list.back"));
 	//已回访(条)
-	API_DTO_FIELD_DEFAULT(Int32, returnVisit, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, returnVisit, ZH_WORDS_GETTER("repair.list.returnVisit"));
 	//已完结(条)
-	API_DTO_FIELD_DEFAULT(Int32, finish, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, finish, ZH_WORDS_GETTER("repair.list.finish"));
 	//员工评分
-	API_DTO_FIELD_DEFAULT(Int32, staffGrade, ZH_WORDS_GETTER(""));
+	API_DTO_FIELD_DEFAULT(Int32, staffGrade, ZH_WORDS_GETTER("repair.staff.grade"));
 };
 
 /**

@@ -1,3 +1,35 @@
+﻿repair:
+ summary:
+  id: 报修编号
+ staff:
+  id: 员工ID
+  name: 员工姓名
+  grade: 员工评分
+ list:
+  deal: 处理中(条)
+  send: 派单(条)
+  transfer: 转单(条)
+  back: 退单(条)
+  returnVisit: 已回访(条)
+  finish: 已完结(条)
+ time:
+  create:
+   begin: 创建开始时间
+   end: 创建结束时间
+  finish:
+   begin: 完结开始时间
+   end: 完结结束时间
+ select:
+  state: 选择状态
+  community: 选择小区
+  staffname: 选择员工姓名
+ get:
+  summary: 报修汇总查询
+ export:
+  summary: 报修汇总导出
+
+
+
 today-inspection-table:
  get:
   summary: 分页查询今日巡检列表
