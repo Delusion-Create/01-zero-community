@@ -10,10 +10,10 @@
 /**
  * 定义一个获取报修设置的数据传输模型
  */
-class GetDetailRepairSettingQuery : public PageQuery
+class RepairSettingGetDetailQuery : public PageQuery
 {
 	// 定义初始化
-	DTO_INIT(GetDetailRepairSettingQuery, PageQuery);
+	DTO_INIT(RepairSettingGetDetailQuery, PageQuery);
 	// 报修类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 派单方式 100 抢单 200 指派 300 轮训
@@ -29,10 +29,10 @@ class GetDetailRepairSettingQuery : public PageQuery
 /**
  * 定义一个获取报修设置的数据传输模型
  */
-class AddRepairSettingQuery : public PageQuery
+class RepairSettingAddQuery : public PageQuery
 {
 	// 定义初始化
-	DTO_INIT(AddRepairSettingQuery, PageQuery);
+	DTO_INIT(RepairSettingAddQuery, PageQuery);
 	// 报修类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 };
@@ -40,10 +40,10 @@ class AddRepairSettingQuery : public PageQuery
 /**
  * 定义一个修改报修设置的数据传输模型
  */
-class ReviseRepairSettingQuery : public PageQuery
+class RepairSettingReviseQuery : public PageQuery
 {
 	// 定义初始化
-	DTO_INIT(ReviseRepairSettingQuery, PageQuery);
+	DTO_INIT(RepairSettingReviseQuery, PageQuery);
 	// 报修类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 };

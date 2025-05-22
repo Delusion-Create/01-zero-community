@@ -24,21 +24,21 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义类型名称查询参数描述
 		// 类型名称
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairsetting.repair-controller.typename"), ZH_WORDS_GETTER("repairsetting.repair-controller.typename"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairsetting.repair-controller.outtypename"), ZH_WORDS_GETTER("repairsetting.repair-controller.typename"), true);
 		// 派单方式 100 抢单 200 指派 300 轮训
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.repair-controller.way"), ZH_WORDS_GETTER("repairsetting.repair-controller.way"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.repair-controller.outway"), ZH_WORDS_GETTER("repairsetting.repair-controller.way"), true);
 		// 报修类型设置
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairsetting.repair-controller.set"), ZH_WORDS_GETTER("repairsetting.repair-controller.set"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairsetting.repair-controller.outset"), ZH_WORDS_GETTER("repairsetting.repair-controller.set"), true);
 		// 区域（小区分片ID）（需外联）
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.repair-controller.id"), ZH_WORDS_GETTER("repairsetting.repair-controller.id"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.repair-controller.outid"), ZH_WORDS_GETTER("repairsetting.repair-controller.id"), true);
 		// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, GetDetailRepairSettingQuery, executeQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetDetailQuery, executeQueryAll(query));
 private:
 	// 查询所有
-	RepairSettingGetPageJsonVO::Wrapper executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery);
+	RepairSettingGetPageJsonVO::Wrapper executeQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery);
 };
 
 /*

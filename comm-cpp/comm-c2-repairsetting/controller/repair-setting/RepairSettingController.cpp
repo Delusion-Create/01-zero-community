@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "RepairSettingController.h"
 
-RepairSettingGetPageJsonVO::Wrapper RepairSettingGetController::executeQueryAll(const GetDetailRepairSettingQuery::Wrapper& userQuery)
+RepairSettingGetPageJsonVO::Wrapper RepairSettingGetController::executeQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery)
 {
 	return {};
 }

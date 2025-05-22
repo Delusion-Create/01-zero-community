@@ -55,6 +55,7 @@ class SampleAddDTO : public oatpp::DTO
 class SampleDTO : public SampleAddDTO
 {
 	DTO_INIT(SampleDTO, SampleAddDTO);
+
 	// ±àºÅ
 	DTO_FIELD(String, id);
 	DTO_FIELD_INFO(id) {
