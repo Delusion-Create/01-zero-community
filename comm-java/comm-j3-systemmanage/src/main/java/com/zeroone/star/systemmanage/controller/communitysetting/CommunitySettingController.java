@@ -6,6 +6,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.systemmanage.communitysetting.CommunitySettingKeyVo;
 import com.zeroone.star.project.vo.j3.systemmanage.communitysetting.CommunitySettingVo;
 import com.zeroone.star.systemmanage.service.CommunitySettingKeyService;
+import com.zeroone.star.systemmanage.service.CommunitySettingService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -21,9 +22,11 @@ public class CommunitySettingController implements CommunitySettingApis {
 
     @Resource
     private CommunitySettingKeyService communitySettingKeyService;
+    @Resource
+    private CommunitySettingService communitySettingService;
 
     @ApiOperation(value = "获取配置项列表")
-    @GetMapping("/communitySettingKey")
+    @GetMapping("/query-communitysettingkey")
     @Override
     public JsonVO<List<CommunitySettingKeyVo>> queryCommunitySettingKeyList(
             @ApiParam(value = "小区ID", required = true) @RequestParam String communityId,
@@ -33,16 +36,20 @@ public class CommunitySettingController implements CommunitySettingApis {
     }
 
     @ApiOperation(value = "获取配置项数据")
-    @GetMapping("/communitySetting")
+    @GetMapping("/query-communitysetting")
     @Override
-    public JsonVO<List<CommunitySettingVo>> queryCommunitySettingList(String communityId, String settingType) {
-        return null;
+    public JsonVO<List<CommunitySettingVo>> queryCommunitySettingList(
+            @ApiParam(value = "小区ID", required = true) @RequestParam String communityId,
+            @ApiParam(value = "设置类型", required = true) @RequestParam String settingType) {
+        List<CommunitySettingVo> result = communitySettingService.queryCommunitySettingList(communityId, settingType);
+        return JsonVO.success(result);
     }
 
     @ApiOperation(value = "提交配置项修改")
-    @PutMapping("/communitySetting")
+    @PutMapping("/modify-communitysetting")
     @Override
     public JsonVO<String> modifyCommunitySetting(@RequestBody List<UpdateCommunitySettingDTO> updateCommunitySettingDTO) {
-        return null;
+        boolean success = communitySettingService.updateCommunitySetting(updateCommunitySettingDTO);
+        return success ? JsonVO.success("修改成功") : JsonVO.fail("修改失败");
     }
 }
