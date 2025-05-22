@@ -16,7 +16,7 @@ public interface RoutePointApis {
      * zhangyvsen
      * @param query 查询对象
      *
-     * @return
+     * @return 查询结果
      */
     @ApiOperation(value = "巡检点查询")
     @GetMapping("/query-route-point-list")
