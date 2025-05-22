@@ -1,0 +1,12 @@
+apply-discount:
+ remove: 删除优惠申请
+ state: 修改优惠申请状态
+ record:
+  ardr-id: 空置房验房跟踪记录id
+  room-name: 房屋名称
+  create-user-name: 操作人员
+  create-time: 创建时间
+  state: 审核状态
+  is-true: 是否违规
+  ard-id: 空置房申请id
+  summary: 跟踪记录

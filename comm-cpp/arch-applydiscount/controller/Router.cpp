@@ -20,11 +20,8 @@
 #include "Router.h"
 #include "ApiHelper.h"
 
-#ifdef HTTP_SERVER_DEMO
-#include "user/UserController.h"
-#include "sample/SampleController.h"
-#include "file/FileController.h"
-#include "ws/WSController.h"
+#ifndef __APPLY_DISCOUNT_CONTROLLER_H__
+#include "ApplyDiscount/ApplyDiscountController.h"
 #endif
 
 // 如果定义了关闭Swagger文档宏
@@ -51,20 +48,5 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-
+	ROUTER_SIMPLE_BIND(ApplyDiscountController);
 }
-
-#ifdef HTTP_SERVER_DEMO
-void Router::createSampleRouter()
-{
-	// 绑定示例控制器
-	ROUTER_SIMPLE_BIND(SampleController);
-	// 绑定用户控制器
-	ROUTER_SIMPLE_BIND(UserController);
-	// 绑定文件控制器
-	ROUTER_SIMPLE_BIND(FileController);
-	
-	// 绑定WebSocket控制器
-	router->addController(WSContorller::createShared());
-}
-#endif
