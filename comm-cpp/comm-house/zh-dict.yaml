@@ -22,3 +22,7 @@
    summary: 房屋面积
   creattime: 
    summary: 购房时间
+  post :
+   summary: 交房，购入房产
+  delete:
+   summart: 退房，出售房产

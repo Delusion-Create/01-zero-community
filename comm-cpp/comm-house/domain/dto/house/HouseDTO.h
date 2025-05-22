@@ -34,16 +34,6 @@ class HouseAddDTO : public oatpp::DTO
 	DTO_FIELD_INFO(name) {
 		info->description = ZH_WORDS_GETTER("house.home.name");
 	}
-	// 年龄
-	DTO_FIELD(Int32, age);
-	DTO_FIELD_INFO(age) {
-		info->description = ZH_WORDS_GETTER("house.home.age");
-	}
-	// 编号
-	DTO_FIELD(String, id);
-	DTO_FIELD_INFO(id) {
-		info->description = ZH_WORDS_GETTER("house.home.id");
-	}
 
 	// 地址
 	DTO_FIELD(String, address);
@@ -52,7 +42,7 @@ class HouseAddDTO : public oatpp::DTO
 	}
 
 	// 面积
-	DTO_FIELD(Double, area);
+	DTO_FIELD(Int32, area);
 	DTO_FIELD_INFO(area) {
 		info->description = ZH_WORDS_GETTER("house.home.area");
 	}
@@ -64,9 +54,9 @@ class HouseAddDTO : public oatpp::DTO
 /**
  * 示例传输对象
  */
-class SampleDTO : public SampleAddDTO
+class HouseDTO : public HouseAddDTO
 {
-	DTO_INIT(SampleDTO, SampleAddDTO);
+	DTO_INIT(HouseDTO, HouseAddDTO);
 	// 编号
 	DTO_FIELD(String, id);
 	DTO_FIELD_INFO(id) {

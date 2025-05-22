@@ -7,6 +7,7 @@
 #include "NacosClient.h"
 #include "FastDfsClient.h"
 #include "SimpleDateTimeFormat.h"
+#include "../../service/hosue/HouseService.h"
 
 
 StringJsonVO::Wrapper HouseController::execUploadOne(std::shared_ptr<IncomingRequest> request)
@@ -89,4 +90,28 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> HouseC
 
 	// 影响成功结果
 	return response;
+}
+
+ListJsonVO<String>::Wrapper HouseController::execRemoveHouse(const List<String>& ids)
+{
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	HouseService service;
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
 }

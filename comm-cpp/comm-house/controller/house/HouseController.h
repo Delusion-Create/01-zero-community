@@ -21,6 +21,8 @@
 #define _HOUSECONTROLLER_H_H
 
 #include "domain/vo/BaseJsonVO.h"
+#include "domain/dto/house/HouseDTO.h"
+#include "domain/vo/house/HouseVO.h"
 #include "ApiHelper.h"
 #include "ServerInfo.h"
 
@@ -50,11 +52,25 @@ public:
 		return execDownloadFile(filename);
 	}
 
+	// 定义退房（删除）接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.home.delete.summary"), removeHouse, ListJsonVO<String>::Wrapper);
+	// 定义退房（删除）接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
+
+	// 新增交房（添加）接口描述
+	ENDPOINT(API_M_POST, "/sample", addSample, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));
+	}
 private: // 定义接口执行函数
 	// 执行单文件上传处理
 	StringJsonVO::Wrapper execUploadOne(std::shared_ptr<IncomingRequest> request);
 	// 执行文件下载处理
 	std::shared_ptr<OutgoingResponse> execDownloadFile(const String& filename);
+	// 退房删除房产信息
+	ListJsonVO<String>::Wrapper execRemoveHouse(const List<String>& ids);
+	// 新增房产信息
+	StringJsonVO::Wrapper execAddHouse(const HouseAddDTO::Wrapper& dto, const PayloadDTO& payload);
 
 };
 

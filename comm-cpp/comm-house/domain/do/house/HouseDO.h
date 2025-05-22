@@ -30,12 +30,10 @@ class HouseDO
 	CC_SYNTHESIZE(string, id, Id);
 	// 户主姓名
 	CC_SYNTHESIZE(string, name, Name);
-	// 户主年龄
-	CC_SYNTHESIZE(int, age, Age);
 	// 房屋位置
 	CC_SYNTHESIZE(string, address, Address);
 	// 房屋面积
-	CC_SYNTHESIZE(double, area, Area);
+	CC_SYNTHESIZE(int, area, Area);
 	// 购房时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
 	
@@ -44,8 +42,7 @@ public:
 		id = "";
 		name = "";
 		address = "";
-		area = -1.0;
-		age = -1;
+		area = -1;
 	}
 };
 
