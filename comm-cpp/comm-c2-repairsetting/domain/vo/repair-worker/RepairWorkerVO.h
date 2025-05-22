@@ -10,9 +10,6 @@
 class ModifyRepairWorkerJsonVO : public JsonVO<ModifyRepairWorkerDTO::Wrapper> {
 	DTO_INIT(ModifyRepairWorkerJsonVO, JsonVO<ModifyRepairWorkerDTO::Wrapper>);
 };
-//class SampleJsonVO : public JsonVO<SampleDTO::Wrapper> {
-//	DTO_INIT(SampleJsonVO, JsonVO<SampleDTO::Wrapper>);
-//};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // _REPAIRWORKERVO_H_

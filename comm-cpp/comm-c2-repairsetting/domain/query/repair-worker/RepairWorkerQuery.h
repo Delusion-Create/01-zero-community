@@ -15,5 +15,6 @@ class ModifyRepairWorkerQuery : public oatpp::DTO
 	//维修师傅id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 };
+
 #include OATPP_CODEGEN_END(DTO)
 #endif // _REPAIRWORKERQUERY_H_
