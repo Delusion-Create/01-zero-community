@@ -46,6 +46,8 @@
       "unplugin-vue-router/client",
       // 自动化布局插件 准备类型识别
       "vite-plugin-vue-meta-layouts/client",
+      // 全局组件类型
+      "plus-pro-components/global.d.ts"
     ]
   },
   "include": [
