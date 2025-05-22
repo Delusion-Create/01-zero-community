@@ -37,6 +37,10 @@ const props = {
 	},
 };
 
+import type { ExtractPropTypes } from "vue";
+
+export type PureTableBarProps = Partial<ExtractPropTypes<typeof props>>;
+
 export default defineComponent({
 	name: "PureTableBar",
 	props,
