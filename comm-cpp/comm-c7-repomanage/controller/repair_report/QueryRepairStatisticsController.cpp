@@ -2,7 +2,12 @@
 #include "QueryRepairStatisticsController.h"
 
 
-QueryRepairStatisticsVO::Wrapper execQueryRepairStatistics(const QueryRepairStatisticsQuery::Wrapper& query)
+QueryRepairStatisticsJsonVO::Wrapper QueryRepairStatisticsController::execQueryRepairStatistics(const QueryRepairStatisticsQuery::Wrapper& query)
+{
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> QueryRepairStatisticsController::execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query)
 {
 	return {};
 }

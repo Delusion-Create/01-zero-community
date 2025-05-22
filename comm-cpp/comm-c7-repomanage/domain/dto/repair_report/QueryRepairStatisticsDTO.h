@@ -40,9 +40,9 @@ class QueryRepairStatisticsDTO : public QueryRepairStatisticsListDTO
 /**
  * 报修统计传输对象
  */
-class QueryRepairStatisticsAllDTO : public PageDTO<QueryRepairStatisticsListDTO::Wrapper>
+class QueryRepairStatisticsAllDTO : public QueryRepairStatisticsListDTO
 {
-	DTO_INIT(QueryRepairStatisticsAllDTO, PageDTO<QueryRepairStatisticsListDTO::Wrapper>);
+	DTO_INIT(QueryRepairStatisticsAllDTO, QueryRepairStatisticsListDTO);
 };
 
 #include OATPP_CODEGEN_END(DTO)

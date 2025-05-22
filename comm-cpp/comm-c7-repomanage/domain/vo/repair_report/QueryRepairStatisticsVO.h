@@ -12,8 +12,8 @@
 /**
  * 显示报修统计JsonVO，用于响应给客户端的Json对象
  */
-class QueryRepairStatisticsVO : public JsonVO<QueryRepairStatisticsAllDTO::Wrapper> {
-	DTO_INIT(QueryRepairStatisticsVO, JsonVO<QueryRepairStatisticsAllDTO::Wrapper>);
+class QueryRepairStatisticsJsonVO : public JsonVO<QueryRepairStatisticsAllDTO::Wrapper> {
+	DTO_INIT(QueryRepairStatisticsJsonVO, JsonVO<QueryRepairStatisticsAllDTO::Wrapper>);
 };
 
 

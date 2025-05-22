@@ -1,16 +1,17 @@
-jiusui: 
+ï»¿jiusui: 
  community: 
-  id: Ğ¡Çøid
+  id: å°åŒºid
  repair:
-  statistics: ±¨ĞŞÍ³¼Æ
-  public_count: ¹«¹²Çø×ÜÊıÁ¿
-  private_count: ·Ç¹«¹²Çø×ÜÊıÁ¿
-  assigned_count: ÒÑÅÉµ¥Êı
-  revisit_count: »Ø·ÃÊı
-  unrevisit_count: Î´»Ø·ÃÊı
-  public_incomplete: ¹«¹²ÇøÎ´Íê³É
-  private_incomplete: ·Ç¹«¹²ÇøÎ´Íê³É
-  repair_pay: Î¬ĞŞÓ¦ÊÕ
-  repair_payed: Î¬ĞŞÊµÊÕ
-  private_incomplete_average: ·Ç¹«ÇøÍê³ÉÆ½¾ùÖµ
-  public_incomplete_average: ¹«ÇøÍê³ÉÆ½¾ùÖµ
+  statistics: æŠ¥ä¿®ç»Ÿè®¡
+  public_count: å…¬å…±åŒºæ€»æ•°é‡
+  private_count: éå…¬å…±åŒºæ€»æ•°é‡
+  assigned_count: å·²æ´¾å•æ•°
+  revisit_count: å›è®¿æ•°
+  unrevisit_count: æœªå›è®¿æ•°
+  public_incomplete: å…¬å…±åŒºæœªå®Œæˆ
+  private_incomplete: éå…¬å…±åŒºæœªå®Œæˆ
+  repair_pay: ç»´ä¿®åº”æ”¶
+  repair_payed: ç»´ä¿®å®æ”¶
+  private_incomplete_average: éå…¬åŒºå®Œæˆå¹³å‡å€¼
+  public_incomplete_average: å…¬åŒºå®Œæˆå¹³å‡å€¼
+  export: å¯¼å‡ºä¿ä¿®ç»Ÿè®¡æŠ¥è¡¨
