@@ -1,8 +1,20 @@
 <script lang="ts" setup>
 definePage({
 	meta: {
-		title: "合同管理",
+		title: "费用管理",
 		icon: "f7:menu",
 	},
 });
+import { ref, computed, watch } from "vue";
 </script>
+
+<template>
+	<section class="index-root">
+		<h2>费用管理</h2>
+	</section>
+</template>
+
+<style lang="scss" scoped>
+.index-root {
+}
+</style>
