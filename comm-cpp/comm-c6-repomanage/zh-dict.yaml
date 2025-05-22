@@ -149,7 +149,56 @@ datastat:
  query-qianfei: 
   summary: 欠费统计
  optional: 可选查询条件
+ export:
+  summary: 导出
 
 test:
  inf1: 楼栋收费率
  inf2: 费用项收费率
+
+expedet:
+ get: 
+  summary: 获取费用明细列表
+ field:
+  startTime: 开始时间
+  endTime: 结束时间
+  HourseID: 房屋编号
+  ContractName: 合同名称
+  ProprietorName: 业主姓名
+  PlateNumber: 车牌号
+ export: 
+  summary: 导出费用明细
+
+oerpaydet-catalog:
+ get: 
+  summary: 获取业主缴费明细列表 
+ field:
+  feeCategory: 项目大类
+  feeItem: 收费项目
+  roomNumber: 房屋编号
+  ownerName: 业主名称
+  year: 年份
+oerpaydet-export:
+ export:
+  summary: 导出业主缴费明细
+ field:
+  feeItem: 收费项目
+  roomNumber: 房屋编号
+  ownerName: 业主名称
+  total: 合计
+  receivable: 应收
+  prepaid: 预收
+  month1: 1月
+  month2: 2月
+  month3: 3月
+  month4: 4月
+  month5: 5月
+  month6: 6月
+  month7: 7月
+  month8: 8月
+  month9: 9月
+  month10: 10月
+  month11: 11月
+  month12: 12月
+
+ 

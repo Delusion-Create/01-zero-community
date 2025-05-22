@@ -125,6 +125,16 @@ public:
     //处理
     API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/reportmanage/datastat/arrears-query", queryQianfei, BODY_DTO(oatpp::Object<DataStatALLSearchQuery>, query), executeQueryQianfei(query));
 
+    // Excel导出业主明细
+    //定义导出接口描述
+    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary"), exportShishouDetail, Void);
+    //处理
+    ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-detail-export", exportShishouDetail, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+        // 解析查询参数为Query领域模型
+        API_HANDLER_QUERY_PARAM(DetailQuery, oatpp::Object<DataStatDetailSearchQuery>, queryDetail);
+        // 呼叫执行函数响应结果
+        return executeExportShishouDetail(DetailQuery);
+    }
 
 private:
     // 查询费用统计数据
@@ -150,6 +160,9 @@ private:
 
     //实收明细
     DataStatDetailCostVO::Wrapper executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
+
+    // 导出函数
+    std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper & query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
