@@ -26,8 +26,8 @@ public class InitCommunityController implements InitCommunityApis {
      */
     @ApiOperation("获取小区列表（分页+条件）")
     @Override
-    @GetMapping("/listCoummunities")
-    public JsonVO<PageDTO<InitializedCommunityDTO>> listInitializedCommunities(InitializedCommunityPageQuery query) {
+    @GetMapping("/query-coummunities")
+    public JsonVO<PageDTO<InitializedCommunityDTO>> queryCommunities(InitializedCommunityPageQuery query) {
         return null;
     }
 
@@ -38,15 +38,15 @@ public class InitCommunityController implements InitCommunityApis {
      * @param password 用户密码
      * @return
      */
-    @ApiOperation("格式化小区数据")
+    @ApiOperation("格式化数据")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "communityId",value = "小区ID",required = true),
             @ApiImplicitParam(name = "userId",value = "用户ID",required = true),
             @ApiImplicitParam(name = "password",value = "用户密码",required = true)
     })
     @Override
-    @DeleteMapping("/deleteCommunityData")
-    public JsonVO<String> deleteCommunityData(String communityId, String userId, String password) {
+    @DeleteMapping("/remove-data")
+    public JsonVO<String> removeData(String communityId, String userId, String password) {
         return null;
     }
 }
