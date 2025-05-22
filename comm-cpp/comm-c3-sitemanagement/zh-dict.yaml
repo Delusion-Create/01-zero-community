@@ -1,0 +1,58 @@
+﻿space:
+ add-space:
+  summary: 添加场地接口
+ delete-space: 
+  summary: 删除场地接口
+ modify-space:
+  summary: 修改场地接口
+ field:
+  name: 场地名称
+  feeMoney: 每小时费用
+  adminName: 管理员
+  adminTel: 管理员电话
+  state: 场地状态
+  spaceId: 场地ID
+  startTime: 预约开始时间
+  endTime: 预约结束时间
+  communityId: 小区ID
+  createTime: 创建时间
+  statusCd: 数据状态
+  venueId: 场馆Id
+CommunitySpaceMgr:
+ get:
+  summary: 获取场地列表  
+  time: 获取场地开放时间
+ put:
+  summary: 修改场地开放时间
+ field:
+  name: 场地名称
+  space_id: 场地编号
+  community_id: 场馆编号
+  start_time: 开始时间
+  end_time: 结束时间
+  admin_name: 管理员
+  tel: 管理员电话
+  t0: 0点
+  t1: 1点
+  t2: 2点
+  t3: 3点
+  t4: 4点
+  t5: 5点
+  t6: 6点
+  t7: 7点
+  t8: 8点
+  t9: 9点
+  t10: 10点
+  t11: 11点
+  t12: 12点
+  t13: 13点
+  t14: 14点
+  t15: 15点
+  t16: 16点
+  t17: 17点
+  t18: 18点
+  t19: 19点
+  t20: 20点
+  t21: 21点
+  t22: 22点
+  t23: 23点

@@ -1,0 +1,43 @@
+﻿pay-fee :
+ get:
+  summary : 分页查询费用项列表
+  getItem : 获取费用项名称列表
+ field:
+  configId : 编号(如:922025051946850015)
+  feeType: 费用类型
+  feeItem: 收费项目
+  feeIcon: 费用标识(如:一次性费用)
+  urgeType: 催缴类型
+  payType: 付费类型(如:预付费)
+  payCycle: 缴费周期(单位:月)
+  validDate: 有效期
+  computingFormula: 公式
+  squarePrice: 计费单价(单位:元)
+  additionalAmount: 附加/固定费用(单位:元)
+  deductFrom: 账户抵扣(是/否)
+fee-itemlog:
+ get:
+  summary: 分页查询费用
+ post:
+  summary: 添加一条费用
+ put:
+  summary: 修改一条费用
+ delete:
+  summary: 删除费用
+ field:
+feeName: 费用类型
+feeIcon: 费用标识
+paymentCycle: 缴费周期（单位：月）
+chargeItem: 收费项目
+payType: 付费类型（周期性、一次性）
+prepaymentDays: 预付期（单位：天）
+startTime: 开始时间（建议格式：yyyy-MM-dd HH:mm:ss）
+endTime: 结束时间（建议格式：yyyy-MM-dd HH:mm:ss）
+unit: 单位（元、平方米等）
+accountDeductible: 是否支持账户抵扣（Y/N）
+mobilePay: 是否支持手机缴费（Y/N）
+roundingType: 进位方式（四舍五入、向上取整等）
+decimal-place: 保留小数位（如 0、1、2）
+formula: 计算公式（公式编码或表达式）
+unitPrice: 计费单价（如 2.5 元/平方米）
+fixedFee: 是否固定费用（Y/N）

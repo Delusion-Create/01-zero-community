@@ -1,0 +1,13 @@
+﻿VenueReservationMgr:
+    get:
+        summary: 获取场馆场地预约列表
+    add:
+        summary: 添加预约
+    field:
+        venueName: 场馆名称
+        customer_id: 预约人ID
+        customerName: 预约人姓名
+        reservation_id: 预约ID
+        reservationTime: 预约时间
+        reservationStatus: 预约状态
+        

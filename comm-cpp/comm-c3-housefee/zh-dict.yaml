@@ -1,0 +1,55 @@
+﻿house_fee: 
+ add: 
+  fee_type: 费用类型
+  charge_project: 收费项目
+  start_time: 开始时间
+  end_time: 结束时间
+  house_id: 房屋号
+  amount: 进入
+  community_id: 社区id
+  title: 增加房屋费用
+ modify:
+  fee_id : 费用id
+  create_time: 建账时间
+  start_time: 应收开始时间
+  end_time: 应收结束时间
+  title: 修正房屋费用
+ pay:
+   pay_fee_time: 缴费时间
+   cycle: 缴费周期
+   amount: 实收款
+   remark: 备注
+   pay_fee_start_time: 收费开始时间
+   pay_fee_end_time: 收费截至时间
+   title: 支付房屋费用
+ reduce:
+  title: 取消房屋费用s
+
+account:
+ info:
+  type: 账户类型
+  name: 账户名
+  amount: 账户金额
+
+HouseFeeMgr:
+ query: 
+  summary: 分页查询房屋费用
+ query-by-fee_id: 
+  summary: 费用id查询详细房屋费用
+ query-by-roomNum: 
+  summary: 房屋号查询业主和订单(用于电话申请优惠)
+ field: 
+  fee_id: 费用id
+  fee_name: 费用项目
+  fee_flag: 费用标识
+  fee_type: 费用类型
+  fee_pay: 应收金额
+  makeTime: 建帐时间
+  startTime: 计费起始时间
+  endTime: 计费结束时间
+  owner_id: 业主id
+  ownerNameLike: 业主名称
+  owner_phone: 业主联系方式
+  roomNum: 房屋号
+  fee_order: 费用批次
+  status: 状态
