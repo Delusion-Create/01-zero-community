@@ -5,10 +5,8 @@
   rway: 请选择派单方式
   retypesetting: 请选择报修类型设置
   cid: 请选择区域
-  # （这个查询没有先空着）
-  ishow: 
-  # （这个也是查询没有先空着）
-  nway:
+  ishow: 选填，请填写说明
+  nway: 必填，请填写通知方式
   rvisitflag: 请选择是否回访
  # controller接口需要的中文
  repair-controller:
