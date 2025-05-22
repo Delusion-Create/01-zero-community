@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 definePage({
 	meta: {
-		title: "折扣申请",
+		title: "优惠申请",
 		icon: "f7:menu",
 	},
 });
@@ -11,7 +11,7 @@ import { ref, computed, watch } from "vue";
 
 <template>
 	<section class="index-root">
-		<h2>折扣申请</h2>
+		<h2>优惠申请</h2>
 	</section>
 </template>
 
