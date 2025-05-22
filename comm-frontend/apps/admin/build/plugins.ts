@@ -293,14 +293,18 @@ export function getPluginsList(
 			// resolvers: [ElementPlusResolver()],
 		}),
 
-		// FIXME: 这里的配置会导致自动导入的组件无法使用 项目无法正常启动
-		// Components({
-		// 	dts: "./types/components.d.ts",
-		// 	resolvers: [
-		// 		/** @see https://plus-pro-components.com/ecosystem/resolver.html */
-		// 		PlusProComponentsResolver({ importStyle: "css" }),
-		// 	],
-		// }),
+		/**
+		 * 有疑惑 在本框架内 似乎不需要本插件实现组件导入。
+		 */
+		Components({
+			dts: "./types/components.d.ts",
+			// 避免全局注册组件 覆盖掉默认的全局导入逻辑
+			dirs: [],
+			resolvers: [
+				/** @see https://plus-pro-components.com/ecosystem/resolver.html */
+				PlusProComponentsResolver({ importStyle: "css" }),
+			],
+		}),
 
 		// jsx、tsx语法支持
 		vueJsx(),
