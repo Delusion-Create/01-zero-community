@@ -30,3 +30,31 @@ OutHouse:
   status_cd: 数据状态
   start_time: 起租时间
   end_time: 结束时间
+PrintRpt:
+ post:
+  summary: 打印预存小票
+ field:
+  detail_id: 费用明细id
+  b_id: 业务id
+  fee_id: 费用id
+  community_id: 小区id
+  cycles: 周期，以月为单位
+  receivable_amount: 应收金额
+  received_amount: 应收金额
+  prime_rate: 支付方式
+  remark: 备注
+  create_time: 创建时间 
+  status_cd: 数据状态
+  state: 用于退费状态参考字典表
+  start_time: 费用开始时间
+  end_time: 费用结束时间
+  payable_amount: 应缴金额
+  pay_order_id: 支付订单id
+  cashier_id: 收银员id，员工id
+  cashier_name: 收银员，员工
+  open_invoice: 是否开票 Y 已开票 N 未开票
+  acct_amount: 账户折扣金额
+  discount_amount: 优惠打折金额
+  deduction_amount: 优惠见面金额
+  late_amount: 滞纳金
+  gift_amount: 赠送金额

@@ -21,8 +21,9 @@
 #include "ApiHelper.h"
 
 #include "test/TestContorller.h"
-#include "IntoHouse/IntoHouseController.h"		//入住房屋
-#include "OutHouse/OutHouseController.h"		//退出房屋
+#include "IntoHouse/IntoHouseController.h"		// 入住房屋
+#include "OutHouse/OutHouseController.h"		// 退出房屋
+#include "PrintRpt/PrintRptController.h"		// 打印预存收据
 
 
 // 如果定义了关闭Swagger文档宏
@@ -46,7 +47,8 @@ void Router::initRouter()
 {
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(TestController);
+	//ROUTER_SIMPLE_BIND(TestController);
 	ROUTER_SIMPLE_BIND(IntoHouseController);
 	ROUTER_SIMPLE_BIND(OutHouseController);
+	ROUTER_SIMPLE_BIND(PrintRptController);
 }
