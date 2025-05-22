@@ -8,14 +8,63 @@ import { storageLocal, isObject } from "@pureadmin/utils";
 import enLocale from "element-plus/es/locale/lang/en";
 import zhLocale from "element-plus/es/locale/lang/zh-cn";
 
+/**
+ * 语言表
+ * @description
+ * 和目录强耦合的语言表
+ */
+const langs = ["zh-CN", "en"] as const;
+type Langs = (typeof langs)[number];
+
+const zhCNGlob = import.meta.glob("../../locales/zh-CN/**/*.y(a)?ml", {
+	eager: true,
+});
+const enGlob = import.meta.glob("../../locales/en/**/*.y(a)?ml", {
+	eager: true,
+});
+
 const siphonI18n = (function () {
-	// 仅初始化一次国际化配置
-	const cache = Object.fromEntries(
-		Object.entries(import.meta.glob("../../locales/*.y(a)?ml", { eager: true })).map(([key, value]: any) => {
-			const matched = key.match(/([A-Za-z0-9-_]+)\./i)[1];
-			return [matched, value.default];
-		}),
-	);
+	/** @deprecated */
+	function getOldCache() {
+		// 仅初始化一次国际化配置
+		const cache = Object.fromEntries(
+			Object.entries(import.meta.glob("../../locales/**/*.y(a)?ml", { eager: true })).map(([key, value]: any) => {
+				const matched = key.match(/([A-Za-z0-9-_]+)\./i)[1];
+				return [matched, value.default];
+			}),
+		);
+		return cache;
+	}
+
+	function getNewCache() {
+		/**
+		 * 生成匹配语法的模板 根据语言分区来分别地获取i18n配置文件
+		 * @deprecated 匹配语法无法使用变量 只能用 字符串字面量
+		 */
+		function getGlobTemplate(lang: Langs) {
+			return `"../../locales/${lang}/**/*.y(a)?ml"` as const;
+		}
+
+		const langsKeyI18nValue = langs.map((lang) => {
+			/** @deprecated 根据语言生成的 匹配模板 */
+			const globTemplate = getGlobTemplate(lang);
+
+			/** 根据语言来分别获取的 i18n 配置对象 */
+			const i18nValue = Object.fromEntries(
+				Object.entries(lang === "zh-CN" ? zhCNGlob : enGlob).map(([key, value]: any) => {
+					const matched = key.match(/([A-Za-z0-9-_]+)\./i)[1];
+					return [matched, value.default];
+				}),
+			);
+			// console.log(` 当前语言 ${lang} 下的配置？ `, i18nValue);
+			return [lang, i18nValue] as const;
+		});
+
+		const cache = Object.fromEntries(langsKeyI18nValue);
+		return cache;
+	}
+
+	const cache = getNewCache();
 	return (prefix = "zh-CN") => {
 		return cache[prefix];
 	};
@@ -52,7 +101,6 @@ function getObjectKeys(obj) {
 			}
 		}
 	}
-
 	return keys;
 }
 
