@@ -33,7 +33,7 @@ public class ParkingVO {
     private String records;*/
 
     @ApiModelProperty(value = "欠费金额", example = "0.00")
-    private String oweAmount;
+    private Double oweAmount;
 
     /*@ApiModelProperty(value = "业主id", example = "772023120586090338")
     private String ownerId;*/
