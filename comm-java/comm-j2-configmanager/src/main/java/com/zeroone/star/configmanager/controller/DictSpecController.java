@@ -38,7 +38,7 @@ public class DictSpecController implements DictSpecApis {
     private IDictSpecService service;
 
 
-    @PostMapping("/add-dict-spec")
+    @PostMapping("/add")
     @ApiOperation(value = "添加字典类型")
     @Override
     public JsonVO<String> addDictSpec(@Validated @RequestBody DictSpecAddDTO addDto) {
@@ -48,7 +48,7 @@ public class DictSpecController implements DictSpecApis {
         return JsonVO.fail("添加失败");
     }
 
-    @PutMapping ("/modify-dict-spec")
+    @PutMapping ("/modify")
     @ApiOperation(value = "修改字典类型")
     @Override
     public JsonVO<String> modifyDictSpec(@Validated @RequestBody DictSpecDTO dto) {
@@ -59,7 +59,7 @@ public class DictSpecController implements DictSpecApis {
         return JsonVO.fail("修改失败");
     }
 
-    @DeleteMapping("/delete-dict-spec")
+    @DeleteMapping("/delete")
     @ApiOperation(value = "删除字典类型")
     @ApiImplicitParam( name = "id", value = "字典类型编号", required = true, dataType = "String" )
     @Override
@@ -72,14 +72,14 @@ public class DictSpecController implements DictSpecApis {
         return JsonVO.fail("删除失败");
     }
 
-    @GetMapping("/query-dict-spec-names")
+    @GetMapping("/query-names")
     @ApiOperation(value = "查询字典类型名称列表")
     @Override
     public JsonVO<List<Object>> queryListNames() {
         return JsonVO.success(service.queryListNames());
     }
 
-    @GetMapping("/query-dict-spec-all")
+    @GetMapping("/query-all")
     @ApiOperation(value = "分页查询字典类型列表")
     @Override
     public JsonVO<PageDTO<DictSpecDTO>> queryAll(@Validated DictSpecQuery condition) {

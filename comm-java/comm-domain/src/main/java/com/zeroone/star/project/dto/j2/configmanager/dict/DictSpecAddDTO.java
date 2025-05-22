@@ -25,7 +25,7 @@ import javax.validation.constraints.NotNull;
 @ApiModel("字典类型添加数据传输对象")
 public class DictSpecAddDTO {
 
-    @ApiModelProperty(value = "规格名称", example = "员工岗位")
+    @ApiModelProperty(value = "规格名称", example = "员工岗位",required = true)
     @NotNull(message = "不能为空")
     private String specName;
 
