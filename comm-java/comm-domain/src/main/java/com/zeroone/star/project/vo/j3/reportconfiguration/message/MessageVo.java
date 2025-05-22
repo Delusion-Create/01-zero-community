@@ -2,7 +2,9 @@ package com.zeroone.star.project.vo.j3.reportconfiguration.message;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
+@Data
 @ApiModel(value="报表组列表")
 public class MessageVo {
     @ApiModelProperty(value = "报表编号", example = "102021111204870302")
