@@ -19,6 +19,30 @@ class ContractpayPageJsonVO : public JsonVO<ContractpayPageDTO::Wrapper> {
 	DTO_INIT(ContractpayPageJsonVO, JsonVO<ContractpayPageDTO::Wrapper>);
 };
 
+// 变更合同收费显示JsonVO，用于响应给客户端的Json对象
+class ChangeContractcostJsonVO : public JsonVO<ChangeContractcostDTO::Wrapper> {
+	DTO_INIT(ChangeContractcostJsonVO, JsonVO<ChangeContractcostDTO::Wrapper>);
+};
+
+// 取消合同收费显示JsonVO，用于响应给客户端的Json对象
+class CancelContractcostJsonVO : public JsonVO<CancelContractcostDTO::Wrapper> {
+	DTO_INIT(CancelContractcostJsonVO, JsonVO<CancelContractcostDTO::Wrapper>);
+};
+
+// 缴纳合同收费显示JsonVO，用于响应给客户端的Json对象
+class ContractcostChargeJsonVO : public JsonVO<ContractcostChargeDTO::Wrapper> {
+	DTO_INIT(ContractcostChargeJsonVO, JsonVO<ContractcostChargeDTO::Wrapper>);
+};
+
+// 合同缴费记录显示JsonVO，用于响应给客户端的Json对象
+class ContractcostChargeRecordJsonVO : public JsonVO<ContractcostChargeRecordDTO::Wrapper> {
+	DTO_INIT(ContractcostChargeRecordJsonVO, JsonVO<ContractcostChargeRecordDTO::Wrapper>);
+};
+
+// 合同缴费记录分页显示JsonVO，用于响应给客户端的Json对象
+class GetContractcostChargeRecordPageJsonVO : public JsonVO<GetContractcostChargeRecordPageDTO::Wrapper> {
+	DTO_INIT(GetContractcostChargeRecordPageJsonVO, JsonVO<GetContractcostChargeRecordPageDTO::Wrapper>);
+};
 #include OATPP_CODEGEN_END(DTO)
 
 

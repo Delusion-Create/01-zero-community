@@ -19,6 +19,90 @@ class ContractpayPageDTO : public PageDTO<ContractpayAddDTO::Wrapper>
 	DTO_INIT(ContractpayPageDTO, PageDTO<ContractpayAddDTO::Wrapper>);
 };
 
+/**
+ * 缴纳合同费用数据传输对象
+ */
+class ContractcostChargeDTO : public oatpp::DTO
+{
+	//定义初始化
+	DTO_INIT(ContractcostChargeDTO, DTO);
+	//费用id
+	API_DTO_FIELD_DEFAULT(Int32, costid, ZH_WORDS_GETTER("contractcost.charge.costid"));
+	// 费用项目
+	API_DTO_FIELD_DEFAULT(String, costobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
+	// 费用类型
+	API_DTO_FIELD_DEFAULT(String, costtype, ZH_WORDS_GETTER("contractcost.charge.costtype"));
+	// 计费起始时间
+	API_DTO_FIELD_DEFAULT(String, coststarttime, ZH_WORDS_GETTER("contractcost.charge.coststarttime"));
+	// 缴费时间
+	API_DTO_FIELD_DEFAULT(String, chargetime, ZH_WORDS_GETTER("contractcost.charge.chargetime"));
+	// 缴费周期
+	API_DTO_FIELD_DEFAULT(String, chargecycle, ZH_WORDS_GETTER("contractcost.charge.chargecycle"));
+	// 备注
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("contractcost.charge.remark"));
+	// 面积
+	API_DTO_FIELD_DEFAULT(Int32, area, ZH_WORDS_GETTER("contractcost.charge.area"));
+	//单价
+	API_DTO_FIELD_DEFAULT(Int32, unitprice, ZH_WORDS_GETTER("contractcost.charge.unitprice"));
+	//附加费
+	API_DTO_FIELD_DEFAULT(Int32, extra, ZH_WORDS_GETTER("contractcost.charge.extra"));
+	//应收款
+	API_DTO_FIELD_DEFAULT(Int32, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
+	//支付方式
+	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
+	//实收款
+	API_DTO_FIELD_DEFAULT(Int32, received, ZH_WORDS_GETTER("contractcost.charge.received"));
+	//应缴金额
+	API_DTO_FIELD_DEFAULT(Int32, payable, ZH_WORDS_GETTER("contractcost.charge.payable"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+
+};
+
+/**
+ * 定义一个变更合同费用数据传输模型
+ */
+class ChangeContractcostDTO : public ContractcostChargeDTO
+{
+	// 定义初始化
+	DTO_INIT(ChangeContractcostDTO, DTO);
+	//建账时间
+	API_DTO_FIELD_DEFAULT(String, createtime, ZH_WORDS_GETTER("contractcost.change.createtime"));
+	//应收开始时间
+	API_DTO_FIELD_DEFAULT(String, needchargetime, ZH_WORDS_GETTER("contractcost.change.needchargetime"));
+
+};
+
+/**
+ * 取消合同费用数据传输模型
+ */
+class CancelContractcostDTO : public ContractcostChargeDTO
+{
+	DTO_INIT(CancelContractcostDTO, DTO);
+};
+
+/**
+ * 获取合同缴费记录详情
+ */
+class ContractcostChargeRecordDTO : public ChangeContractcostDTO
+{
+	DTO_INIT(ContractcostChargeRecordDTO, DTO);
+	//请选择开始时间
+	API_DTO_FIELD_DEFAULT(String, choosestarttime, ZH_WORDS_GETTER("contractcost.charge.choosestarttime"));
+	//请选择结束时间
+	API_DTO_FIELD_DEFAULT(String, chooseendtime, ZH_WORDS_GETTER("contractcost.charge.chooseendtime"));
+
+};
+
+/**
+ * 获取合同缴费记录（条件 + 分页）
+ */
+class GetContractcostChargeRecordPageDTO : public PageDTO<ContractcostChargeDTO::Wrapper>
+{
+	DTO_INIT(GetContractcostChargeRecordPageDTO, PageDTO<ContractcostChargeDTO::Wrapper>);
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 

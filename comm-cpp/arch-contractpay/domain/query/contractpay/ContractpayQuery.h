@@ -17,6 +17,14 @@ class ContractpayQuery : public PageQuery {
 	API_DTO_FIELD_DEFAULT(String, contract_type, ZH_WORDS_GETTER("contractpay.field.type")); // 合同类型
 };
 
+// 获取合同缴费记录分页查询对象
+class ContractpayRecordQuery : public PageQuery {
+	DTO_INIT(ContractpayRecordQuery, PageQuery);
+	API_DTO_FIELD_DEFAULT(String, contract_code, ZH_WORDS_GETTER("contractpay.field.code")); // 合同编码
+	API_DTO_FIELD_DEFAULT(String, contract_name, ZH_WORDS_GETTER("contractpay.field.name")); // 合同名称
+	API_DTO_FIELD_DEFAULT(String, contract_type, ZH_WORDS_GETTER("contractpay.field.type")); // 合同类型
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 
