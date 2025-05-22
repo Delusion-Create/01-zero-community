@@ -41,15 +41,6 @@ public interface ReportComponentConditionApis {
      */
     public JsonVO<String> updateCondition(@RequestBody RCCCDTO condition);
 
-    /**
-     * 根据 ID 查询单条记录
-     *
-     * 该方法用于根据指定的 ID 查询一条 RCCC 记录，并返回对应的视图对象 RCCCVO。
-     *
-     * @param id 要查询的记录的唯一标识符
-     * @return 返回一个 JsonVO 对象，其中包含查询到的 RCCCVO 数据
-     */
-    public JsonVO<RCCCVO> queryId(@PathVariable(value = "id", required = true) String id);
 
     /**
      * 删除多条条件

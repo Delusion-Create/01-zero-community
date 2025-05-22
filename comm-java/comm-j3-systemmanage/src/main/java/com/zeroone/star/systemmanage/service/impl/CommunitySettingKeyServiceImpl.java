@@ -1,8 +1,8 @@
 package com.zeroone.star.systemmanage.service.impl;
 
 
+import com.zeroone.star.project.dto.j3.systemmanage.communitysetting.CommunitySettingKeyDTO;
 import com.zeroone.star.project.vo.j3.systemmanage.communitysetting.CommunitySettingKeyVo;
-import com.zeroone.star.systemmanage.dto.DictSettingDTO;
 import com.zeroone.star.systemmanage.mapper.CommunitySettingKeyMapper;
 import com.zeroone.star.systemmanage.service.CommunitySettingKeyService;
 import org.slf4j.Logger;
@@ -27,6 +27,8 @@ import java.util.stream.Collectors;
 public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyService{
 
     private static final Logger log = LoggerFactory.getLogger(CommunitySettingKeyServiceImpl.class);
+
+    private CommunitySettingKeyDTO communitySettingKeyDTO;
 
     @Resource
     private CommunitySettingKeyMapper communitySettingKeyMapper;
@@ -69,29 +71,29 @@ public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyServic
             if (dto != null) {
                 List<CommunitySettingKeyVo> result = new ArrayList<>();
                 result.add(dto);
-//                return result;
+                return result;
             }
         }
         
         // 缓存未命中，使用Mapper直接执行SQL查询
-        List<DictSettingDTO> dictSettings = communitySettingKeyMapper.queryDictSettings();
+        List<CommunitySettingKeyDTO> communitySettings = communitySettingKeyMapper.queryDictSettings();
         
-        if (dictSettings.isEmpty()) {
+        if (communitySettings.isEmpty()) {
             return new ArrayList<>();
         }
         
         // 转换为DTO，增加settingType字段
-        List<CommunitySettingKeyVo> dtoList = dictSettings.stream().map(dict -> {
+        List<CommunitySettingKeyVo> dtoList = communitySettings.stream().map(settings -> {
             CommunitySettingKeyVo dto = new CommunitySettingKeyVo();
             // 设置字典表中的name
-            dto.setName(dict.getName());
+            dto.setName(settings.getName());
             // 设置字典表中的status_cd作为statusCd
-            dto.setStatusCd(dict.getStatusCd());
+            dto.setStatusCd(settings.getStatusCd());
             return dto;
         }).collect(Collectors.toList());
         
         // 更新缓存
-        for (DictSettingDTO dict : dictSettings) {
+        for (CommunitySettingKeyDTO dict : communitySettings) {
             CommunitySettingKeyVo dto = new CommunitySettingKeyVo();
             // 设置字典表中的name
             dto.setName(dict.getName());
