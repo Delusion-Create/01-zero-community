@@ -3,7 +3,7 @@ package com.zeroone.star.project.j8.patrolmgt.point.dto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-//
+
 /**
  * 添加巡检点模型类
  */
