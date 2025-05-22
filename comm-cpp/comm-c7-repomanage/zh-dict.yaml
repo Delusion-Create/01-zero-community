@@ -92,4 +92,11 @@ analysis-arrears:
     fee-type: "收费类型"
     building-id: "楼栋"
   field-example:
-    electricity-fee: "电费"  
+    electricity-fee: "电费"  repair_report: 
+ classificationtable: 
+  download: 下载
+  public_area: 公共区域
+  repair_type: 维修类型
+  num: 数量
+  query: 维修报表分项列表查询
+  export: 维修报表分项列表导出

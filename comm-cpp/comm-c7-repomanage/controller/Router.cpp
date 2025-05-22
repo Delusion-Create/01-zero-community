@@ -19,6 +19,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "repair_report_classification_table/ClassificationTableController.h"
 #include "owner_payment_mgr/payment_detail/OwnerPayController.h"
 #include "owner_payment_mgr/payment_export/OwnerPayExpController.h"
 #include "controller/analysis_arrears/AnalysisArrearsController.h"
@@ -31,7 +32,6 @@
 #include "file/FileController.h"
 #include "ws/WSController.h"
 #endif
-
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
 // 简化绑定控制器宏定义
@@ -59,7 +59,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(RepairReportSummaryController);
 	ROUTER_SIMPLE_BIND(InspectionReporStatisticsController);
 	ROUTER_SIMPLE_BIND(todayInspectionTableController);
-
+	ROUTER_SIMPLE_BIND(ClassificationTableController);
 	ROUTER_SIMPLE_BIND(RepairReportController);
 	ROUTER_SIMPLE_BIND(AnalysisArrearsController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentController);
@@ -75,7 +75,7 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
-	
+
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
 }
