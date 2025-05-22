@@ -1,6 +1,6 @@
 package com.zeroone.star.reportconfiguration.controller.group;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportConfigurationDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.AddGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
@@ -23,14 +23,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/reportgroup")
 @Api(tags = "报表组")
 public class ReportGroupController implements ReportGroupApis {
-    @ApiOperation("分页查询报表组")
-    @GetMapping("query-reportcomponent")
+    @ApiOperation("获取报表组列表（条件+分页）")
+    @GetMapping
     @Override
-    public JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfiguration(ReportConfigurationQuery query) {
+    public JsonVO<PageDTO<ReportConfigurationDTO>> queryAll(ReportConfigurationQuery query) {
         return null;
     }
 
-    @ApiOperation("报表组名分页查询")
+    @ApiOperation("获取报表组名称列表")
     @GetMapping("query-reportcomponentname")
     @Override
     public JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfigurationName() {
