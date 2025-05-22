@@ -25,9 +25,6 @@ buttons:
   del: Delete
   cancel: Cancel
   save: Save
-  manageCommunity: Manage Community
-  limitLogin: Limit Login
-  resetPassword: Reset Password
 search:
   pureTotal: Total
   pureHistory: History
@@ -258,3 +255,8 @@ repairs:
 # 房产管理
 houses:
   account: Account
+# 数据管理
+datas:
+  manageCommunity: Manage Community
+  limitLogin: Limit Login
+  resetPassword: Reset Password
