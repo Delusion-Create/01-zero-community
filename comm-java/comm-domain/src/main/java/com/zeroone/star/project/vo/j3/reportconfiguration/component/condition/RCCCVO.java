@@ -1,5 +1,7 @@
 package com.zeroone.star.project.vo.j3.reportconfiguration.component.condition;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,46 +20,54 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@ApiModel("报表自定义组件条件VO")
 public class RCCCVO {
+
     /**
      * 条件唯一标识符
      * 用于标识每一条条件记录的唯一ID
      */
+    @ApiModelProperty(value = "条件唯一标识符", example = "102021111302592101")
     private String conditionId;
 
     /**
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      */
+    @ApiModelProperty(value = "组件ID", example = "1")
     private String componentId;
 
     /**
      * 名称
      * 显示在前端的条件字段名或标签
      */
+    @ApiModelProperty(value = "名称", example = "开始时间")
     private String name;
 
     /**
      * 提示文本
      * 输入框中显示的占位符说明文字
      */
+    @ApiModelProperty(value = "提示文本", example = "请填写开始时间YYYY-MM-DD格式")
     private String holdpace;
 
     /**
      * 参数值
      * 保存条件对应的参数表达式或配置值
      */
+    @ApiModelProperty(value = "参数", example = "startTime")
     private String param;
 
     /**
      * 条件类型
-     * 如 input 输入框、select 下拉选择等，控制前端渲染方式
      */
+    @ApiModelProperty(value = "条件类型", example = "日期")
     private String type;
 
     /**
      * 描述信息
      * 对当前条件的详细说明，可为空
      */
+    @ApiModelProperty(value = "描述信息", example = "可为空")
     private String remark;
 }
