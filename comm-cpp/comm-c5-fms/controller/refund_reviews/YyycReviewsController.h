@@ -27,7 +27,7 @@ public: // 定义接口
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT(API_M_POST, "/refund/review", addRefundCancel, BODY_DTO(ReviewsRefundDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/refund/post-refund", addRefundCancel, BODY_DTO(ReviewsRefundDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddRefundCancel(dto, authObject->getPayload()));
 	}

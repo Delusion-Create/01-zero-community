@@ -38,7 +38,23 @@ RefundAndAudit:
   fee: 审核费用
   
 
-    
+discount-type:
+ get:
+  summary: 获取优惠类型名称列表
+  page: 获取优惠类型列表（条件 + 分页）
+ post:
+  summary: 添加优惠类型
+ update:
+  summary: 修改优惠类型
+ delete:
+  summary: 删除优惠类型
+ field:
+  type_name: 类型名称
+  type_desc: 类型描述
+  type_id: 类型id
+  type_comm_id: 小区id
+  creat_time: 创建时间
+  status: 数据状态   
 type:
  get:
   summary: 获取优惠类型列表
@@ -83,7 +99,7 @@ arrears_reminders:
 
 supplementrecepit:
  filed:
-  select: 查询补打收据
+  select: 获取补打凭据列表(条件+分页)
   recepitid: 收据id
   recepitcode: 收据编号
   objtype: 费用类型
@@ -94,8 +110,8 @@ supplementrecepit:
   receviableamount: 总金额
   createtime: 创建时间
  export:
-  reprint: 补打收据  
-  reprint2: 补打小票
+  reprint: 打印收据  
+  reprint2: 打印小票
 
 paymentaudit:
  list: 
