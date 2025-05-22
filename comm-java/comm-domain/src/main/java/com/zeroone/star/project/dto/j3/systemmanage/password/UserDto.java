@@ -14,7 +14,7 @@ import java.io.Serializable;
 @ApiModel("修改密码数据对象")
 public class UserDto implements Serializable {
 
-    @ApiModelProperty(value = "用户ID", example = "U123456",required = true)
+    @ApiModelProperty(value = "用户ID", example = "U123456")
     private String userId;
 
     @ApiModelProperty(value = "旧密码", example = "123456",required = true)
