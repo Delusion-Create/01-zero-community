@@ -42,86 +42,106 @@ const tableData = ref<我的小区_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
-/** 表格配置 */
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "省份",
+		prop: "省份",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "市州",
+		prop: "市州",
+		width: 120,
+	},
+	{
+		label: "区县",
+		prop: "区县",
+		width: 120,
+	},
+	{
+		label: "小区名称",
+		prop: "小区名称",
+		width: 120,
+	},
+	{
+		label: "小区编码",
+		prop: "小区编码",
+		width: 120,
+	},
+	{
+		label: "客服电话",
+		prop: "客服电话",
+		width: 120,
+	},
+	{
+		label: "面积",
+		prop: "面积",
+		width: 120,
+	},
+	{
+		label: "开始时间",
+		prop: "开始时间",
+		width: 120,
+	},
+	{
+		label: "结束时间",
+		prop: "结束时间",
+		width: 120,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "省份",
-			prop: "省份",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "市州",
-			prop: "市州",
-			width: 120,
-		},
-		{
-			label: "区县",
-			prop: "区县",
-			width: 120,
-		},
-		{
-			label: "小区名称",
-			prop: "小区名称",
-			width: 120,
-		},
-		{
-			label: "小区编码",
-			prop: "小区编码",
-			width: 120,
-		},
-		{
-			label: "客服电话",
-			prop: "客服电话",
-			width: 120,
-		},
-		{
-			label: "面积",
-			prop: "面积",
-			width: 120,
-		},
-		{
-			label: "开始时间",
-			prop: "开始时间",
-			width: 120,
-		},
-		{
-			label: "结束时间",
-			prop: "结束时间",
-			width: 120,
-		},
-		{
-			label: "状态",
-			prop: "状态",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "我的小区",
+	columns: columns.value,
+});
+
+function handleReSearch() {
+	console.log("重新搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>我的小区</h2>
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
