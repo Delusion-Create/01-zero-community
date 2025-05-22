@@ -18,6 +18,9 @@ import lombok.*;
 @NoArgsConstructor
 @ApiModel("排班信息视图对象")
 public class ScheduleVO {
+    @ApiModelProperty(value = "排班ID", example = "1", notes = "对应 schedule_classes.schedule_id 主键字段")
+    private String scheduleId; // 排班ID（主键）
+
     @ApiModelProperty(value = "班次名称", example = "早班")
     private String name; // 班次名称
 

@@ -4,6 +4,7 @@ import com.zeroone.star.orgmanager.service.SchedulingService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.j4.orgmanager.SchedulingApis;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
@@ -35,6 +36,10 @@ public class SchedulingController implements SchedulingApis {
     @Autowired
     private SchedulingService schedulingService;
 
+    /**
+     * 获取排班设置名称列表
+     * @return
+     */
     @ApiOperation("获取排班设置名称列表")
     @GetMapping("/queryName")
     @Override
@@ -43,25 +48,38 @@ public class SchedulingController implements SchedulingApis {
         return JsonVO.success(list);
     }
 
+    /**
+     * 获取排版设置列表（条件+分页）
+     * @param query
+     * @return
+     */
     @ApiOperation("获取排版设置列表（条件+分页）")
-    @GetMapping("/listSchedule")
+    @PostMapping("/listSchedule")
     @Override
     public JsonVO<List<ScheduleVO>> querySchedule(@RequestBody ScheduleQuery query) {
-        return null;
+        List<ScheduleVO> list=schedulingService.listSchedule(query);
+        return JsonVO.success(list);
     }
 
+    /**
+     * 添加排班设置
+     * @param addScheduleDTO
+     * @return
+     */
     @ApiOperation("添加排班设置")
     @PostMapping("saveSchedule")
     @Override
-    public JsonVO<String> saveSchedule(@RequestBody AddScheduleDTO addScheduleDTO) {
-        return null;
+    public JsonVO<String> addSchedule(@RequestBody AddScheduleDTO addScheduleDTO) {
+        schedulingService.addSchedule(addScheduleDTO);
+        return JsonVO.success("success");
     }
 
     @ApiOperation("修改排班设置")
     @PostMapping("updateSchedule")
     @Override
-    public JsonVO<String> updateSchedule(@RequestBody AddScheduleDTO addScheduleDTO) {
-        return null;
+    public JsonVO<String> modifySchedule(@RequestBody SaveScheduleDTO saveScheduleDTO) {
+        schedulingService.updateSchedule(saveScheduleDTO);
+        return JsonVO.success("success");
     }
 
     @Override
