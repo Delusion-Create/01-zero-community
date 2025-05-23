@@ -13,6 +13,14 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:55
  */
 public interface OwnerVehicleApis {
+
+    /**
+     * 分页查询车辆列表
+     * @param carQuery 查询数据对象
+     * @return 查询结果
+     */
+    JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery);
+
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象
@@ -26,11 +34,4 @@ public interface OwnerVehicleApis {
      * @return 修改结果
      */
     JsonVO<String> modifyCar(CarDTO carDTO);
-
-    /**
-     * 分页查询车辆列表
-     * @param carQuery 查询数据对象
-     * @return 查询结果
-     */
-    JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery);
 }
