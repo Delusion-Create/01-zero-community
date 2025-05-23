@@ -5,23 +5,12 @@ import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddMemberVehicleD
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyRecordDTO;
 import com.zeroone.star.project.vo.JsonVO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ImportVehicleDTO;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import cn.hutool.db.Page;
-import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.CarDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
-import com.zeroone.star.project.vo.JsonVO;
 
 /**
  * @author neko
@@ -43,10 +32,11 @@ public interface OwnerVehicleApis {
 
     /**
      * 获取车辆信息
+     *
      * @param query
      * @return
      */
-    JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query);
+    JsonVO<String> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query);
 
 
     /**

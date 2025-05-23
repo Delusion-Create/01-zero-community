@@ -1,9 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddMemberVehicleDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyRecordDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.*;
@@ -11,23 +9,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ImportVehicleDTO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
-import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.CarDTO;
-import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
-import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * @author neko
@@ -60,29 +49,15 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
 
     /**
-     * @author 岚图
      * @param query
      * @return
+     * @author 岚图
      */
     @ApiOperation("获取车辆基础信息")
-    @PostMapping("/info")
+    @PostMapping("/query-vehicle-info")
     @Override
-    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(OwnerVehicleQuery query) {
-        // 返回测试数据
-        OwnerVehicleVO vo = new OwnerVehicleVO();
-        vo.setCarNumber("AW2222");
-        vo.setCarBrand("保时捷");
-        vo.setCarType("家用小汽车");
-        vo.setType("出售车");
-        vo.setColor("黑黑色");
-        vo.setStartTime("2025-05-16 00:00:00");
-        vo.setEndTime("2050-01-01 00:00:00");
-        vo.setRemark("www1241");
-        vo.setParkId(1);
-        vo.setParkingSpace(2);
-        vo.setStatus("车位释放");
-        vo.setRoom("-");
-        return JsonVO.success(vo);
+    public JsonVO<String> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
+        return JsonVO.success("查询成功");
     }
 
 
