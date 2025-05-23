@@ -24,7 +24,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/Unrepair", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-report/Unrepair-summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -32,27 +32,30 @@ public:
 	}
 
 	// 3.1 定义导出接口描述
-	ENDPOINT_INFO(exportAll) {
+	ENDPOINT_INFO(exportUnrepair) {
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Unrepair.get.export"), Void);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		/*API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "2023-08-02", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "2023-08-02", false);*/
+		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "N", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
 	}
+
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/export", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-report/Unreport-export", exportUnrepair, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(userQuery, UnrepairQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(UserQuery, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果
-		return execExportAll(userQuery);
+		return execExportAll(UserQuery);
 	}
 private:
 	// 3.3 演示分页查询数据
 	UnrepairPageJsonVO::Wrapper execQueryAll(const UnrepairQuery::Wrapper& query);
-
+	// 导出报修未完成数据
 	std::shared_ptr<OutgoingResponse> execExportAll(const UnrepairQuery::Wrapper& query);
+
+
 };
 
 #include OATPP_CODEGEN_END(ApiController) 

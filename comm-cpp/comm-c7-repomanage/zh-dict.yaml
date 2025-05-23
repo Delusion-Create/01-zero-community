@@ -10,5 +10,5 @@ Unrepair:
  repairStartDate: 报修开始时间
  repairEndDate: 报修结束时间
  get:
-  summary: 报修未完成
-  export: 导出
+  summary: 报修未完成分页查询
+  export: 导出报修未完成
