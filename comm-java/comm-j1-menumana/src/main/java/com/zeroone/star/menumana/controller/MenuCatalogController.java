@@ -62,7 +62,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @Override
     @GetMapping("/query")
     @ApiOperation(value = "条件与分页查询菜单组")
-    public JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogGroupQuery menuCatalogQuery) {
+    public JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(@RequestBody MenuCatalogGroupQuery menuCatalogQuery) {
         menuCatalogService.listMenuCatalogGroup(null);
         return null;
     }
@@ -70,7 +70,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @Override
     @PutMapping("/add")
     @ApiOperation("添加对应菜单组")
-    public JsonVO<MenuCatalogAddVO> addMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO) {
+    public JsonVO<MenuCatalogAddVO> addMenuCatalog(@RequestBody MenuCatalogAddDTO menuCatalogAddDTO) {
         menuCatalogService.saveMenuCatalogGroup(menuCatalogAddDTO);
         return null;
     }
@@ -78,7 +78,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @Override
     @DeleteMapping("/delete")
     @ApiOperation("删除对应菜单组")
-    public JsonVO<MenuCatalogDelVO> removeMenuCatalog(MenuCatalogDelDTO menuCatalogDelDTO) {
+    public JsonVO<MenuCatalogDelVO> removeMenuCatalog(@RequestBody MenuCatalogDelDTO menuCatalogDelDTO) {
         menuCatalogService.removeMenuCatalogGroup(menuCatalogDelDTO);
         return null;
     }
