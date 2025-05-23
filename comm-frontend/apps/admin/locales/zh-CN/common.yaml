@@ -250,7 +250,7 @@ login:
   purePassWordUpdateReg: 修改密码成功
 table:
   operation: 操作
-# 报修管理
+# TODO: 单独定义文件夹 报修管理
 repairs:
   order: 派单
   return: 强制回单
