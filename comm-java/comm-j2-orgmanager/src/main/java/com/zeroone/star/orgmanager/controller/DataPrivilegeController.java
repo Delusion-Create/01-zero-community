@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
  * @since 2025-05-21
  */
 @RestController
-@RequestMapping("/orgmanager")
+@RequestMapping("/orgmanager/data")
 @Api(tags = "组织管理-数据权限")
 public class DataPrivilegeController implements DataPrivilegeApis {
 

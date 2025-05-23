@@ -14,7 +14,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/role")
+@RequestMapping("/orgmanager/role")
 @Api("组织管理-角色权限-小区授权")
 public class RolePermissionController implements CommunityAuthApis {
 

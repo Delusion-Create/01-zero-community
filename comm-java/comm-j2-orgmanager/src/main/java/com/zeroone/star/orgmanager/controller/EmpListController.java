@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Api(tags = "组织管理-角色权限-员工关联")
 @RestController
-@RequestMapping("/role")
+@RequestMapping("/orgmanager/group/role")
 public class EmpListController implements EmpListApis {
 
     @ApiOperation(value = "获取已关联员工列表（条件+分页）",notes = "根据角色查询列表")

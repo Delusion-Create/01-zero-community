@@ -15,7 +15,7 @@ import java.util.List;
 
 @Api(tags = "组织管理-角色权限-功能授权")
 @RestController
-@RequestMapping("/role")
+@RequestMapping("/orgmanager/role/func")
 public class FunctionAuthController implements FunctionAuthApis {
     @ApiOperation(value = "获取菜单名称树",notes = "根据商户id来查询菜单树")
     @GetMapping
