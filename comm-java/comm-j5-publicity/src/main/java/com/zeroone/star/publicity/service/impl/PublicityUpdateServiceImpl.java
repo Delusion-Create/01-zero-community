@@ -5,10 +5,10 @@ import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
 import com.zeroone.star.publicity.mapper.PublicityUpdateMapper;
 import com.zeroone.star.publicity.service.PublicityUpdateService;
+import com.zeroone.star.publicity.utils.IdUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.UUID;
 
 
 /**
@@ -28,9 +28,8 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
      */
     @Override
     public void add(AddPublicityDTO addPublicityDTO) {
-        String pubId = "";
         // 1.获取用户名与其id和公示id（雪花算法）
-        pubId = UUID.randomUUID().toString();
+        String pubId = IdUtil.getSnowflakeId();
         // 2.为用户名、用户名id、是否存在的状态赋值
         addPublicityDTO.setCreateUserId("3456754");
         addPublicityDTO.setCreateUserName("测试用例");
