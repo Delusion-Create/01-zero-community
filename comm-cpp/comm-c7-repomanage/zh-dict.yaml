@@ -132,7 +132,8 @@ Unrepair:
    summary: 报修不满意
   export: 导出
 
-# siyiunpaid-house:
+# siyi
+unpaid-house:
  get:
   summary: 获取未收费房屋列表（条件+分页）
  export:
