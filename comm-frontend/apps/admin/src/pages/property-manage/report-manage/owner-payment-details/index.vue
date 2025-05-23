@@ -57,6 +57,105 @@ const tableData = ref<报表管理_业主缴费明细[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
+const columns = ref<TableColumnList>([
+	{
+		label: "业主",
+		prop: "业主",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "房屋",
+		prop: "房屋",
+		width: 120,
+	},
+	{
+		label: "费用项目",
+		prop: "费用项目",
+		width: 120,
+	},
+	{
+		label: "1月",
+		prop: "一",
+		width: 120,
+	},
+	{
+		label: "2月",
+		prop: "二",
+		width: 120,
+	},
+	{
+		label: "3月",
+		prop: "三",
+		width: 120,
+	},
+	{
+		label: "4月",
+		prop: "四",
+		width: 120,
+	},
+	{
+		label: "5月",
+		prop: "五",
+		width: 120,
+	},
+	{
+		label: "6月",
+		prop: "六",
+		width: 120,
+	},
+	{
+		label: "7月",
+		prop: "七",
+		width: 120,
+	},
+	{
+		label: "8月",
+		prop: "八",
+		width: 120,
+	},
+	{
+		label: "9月",
+		prop: "九",
+		width: 120,
+	},
+	{
+		label: "10月",
+		prop: "十",
+		width: 120,
+	},
+	{
+		label: "11月",
+		prop: "十一",
+		width: 120,
+	},
+	{
+		label: "12月",
+		prop: "十二",
+		width: 120,
+	},
+	{
+		label: "合计",
+		prop: "合计",
+		width: 120,
+	},
+	{
+		label: "应收",
+		prop: "应收",
+		width: 120,
+	},
+	{
+		label: "预收",
+		prop: "预收",
+		width: 120,
+	},
+	// {
+	// 	label: transformI18n($t("table.operation")),
+	// 	minWidth: 240,
+	// 	fixed: "right",
+	// 	slot: "operation",
+	// },
+]);
 
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
@@ -65,134 +164,40 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "业主",
-			prop: "业主",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "房屋",
-			prop: "房屋",
-			width: 120,
-		},
-		{
-			label: "费用项目",
-			prop: "费用项目",
-			width: 120,
-		},
-		{
-			label: "1月",
-			prop: "一",
-			width: 120,
-		},
-		{
-			label: "2月",
-			prop: "二",
-			width: 120,
-		},
-		{
-			label: "3月",
-			prop: "三",
-			width: 120,
-		},
-		{
-			label: "4月",
-			prop: "四",
-			width: 120,
-		},
-		{
-			label: "5月",
-			prop: "五",
-			width: 120,
-		},
-		{
-			label: "6月",
-			prop: "六",
-			width: 120,
-		},
-		{
-			label: "7月",
-			prop: "七",
-			width: 120,
-		},
-		{
-			label: "8月",
-			prop: "八",
-			width: 120,
-		},
-		{
-			label: "9月",
-			prop: "九",
-			width: 120,
-		},
-		{
-			label: "10月",
-			prop: "十",
-			width: 120,
-		},
-		{
-			label: "11月",
-			prop: "十一",
-			width: 120,
-		},
-		{
-			label: "12月",
-			prop: "十二",
-			width: 120,
-		},
-		{
-			label: "合计",
-			prop: "合计",
-			width: 120,
-		},
-		{
-			label: "应收",
-			prop: "应收",
-			width: 120,
-		},
-		{
-			label: "预收",
-			prop: "预收",
-			width: 120,
-		},
-		// {
-		// 	label: transformI18n($t("table.operation")),
-		// 	minWidth: 240,
-		// 	fixed: "right",
-		// 	slot: "operation",
-		// },
-	],
+	columns: [],
 });
+
+// 表格操作栏组件配置
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "缴费明细表",
+	columns: columns.value,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>业主缴费明细</h2>
+		<!-- <PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" /> -->
 
-		<!-- <PlusSearch></PlusSearch> -->
-
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
-
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<!-- <ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton> -->
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
