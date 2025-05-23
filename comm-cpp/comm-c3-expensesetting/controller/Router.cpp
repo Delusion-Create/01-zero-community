@@ -21,6 +21,7 @@
 #include "ApiHelper.h"
 #include "fee-mgr/set/FeeItemController.h"
 #include "feeMgr/PayFeeController.h"
+#include "Fee/FeeController.h"
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
@@ -44,7 +45,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(PayFeeController);
 	ROUTER_SIMPLE_BIND(FeeItemController);
-	
+	ROUTER_SIMPLE_BIND(FeeController);
 }
 
 

@@ -1,4 +1,17 @@
-﻿pay-fee :
+﻿FeeMgr:
+ query: 
+  summary: 分页查询折扣信息
+ query-by-fee_id: 
+  summary: 折扣id查询详细折扣费用
+ 
+ field: 
+  fee_id: 费用id
+  fee_name: 费用项目
+  fee_flag: 费用标识
+  fee_type: 费用类型
+  fee_pay: 应收金额
+  status: 状态
+pay-fee :
  get:
   summary : 分页查询费用项列表
   getItem : 获取费用项名称列表
