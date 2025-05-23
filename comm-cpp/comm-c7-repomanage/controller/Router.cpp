@@ -48,13 +48,15 @@
 #include "repair_report_summary/RepairReportSummaryController.h"
 #include"report_management\inspection_report\InspectionReportController.h"
 #include "controller/Unrepair/UnrepairController.h"
-
+#include "report_mgr/repair_report/DissatisfiedRepairController.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
 #include "sample/SampleController.h"
 #include "file/FileController.h"
 #include "ws/WSController.h"
 #endif
+
+
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
 // 简化绑定控制器宏定义
@@ -88,6 +90,8 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(OwnerPaymentController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentExpController);
 	ROUTER_SIMPLE_BIND(UnrepairController);
+	ROUTER_SIMPLE_BIND(DissatisfiedRepairController);
+
 }
 
 #ifdef HTTP_SERVER_DEMO
