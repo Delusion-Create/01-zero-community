@@ -28,7 +28,6 @@ public class SCommunity implements Serializable {
     /**
      * 小区ID
      */
-    @TableId
     private String communityId;
 
     /**
@@ -69,7 +68,7 @@ public class SCommunity implements Serializable {
     /**
      * 创建时间
      */
-    // @TableField(fill = FieldFill.INSERT)
+    @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**

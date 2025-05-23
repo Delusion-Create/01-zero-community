@@ -37,9 +37,9 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
 
     @Override
     public PageDTO<CommunityInfoVO> listCommunityInfo(CommunityInfoQuery query) {
+
         // 构建分页查询对象
         Page<SCommunity> page = new Page<>(query.getPageIndex(), query.getPageSize());
-        // 构建查询条件
         QueryWrapper<SCommunity> wrapper = new QueryWrapper<>();
         wrapper.like(!StringUtils.isEmpty(query.getCommunityId()),"community_id",query.getCommunityId());
         wrapper.like(!StringUtils.isEmpty(query.getCityCode()),"city_code",query.getCityCode());
@@ -55,7 +55,7 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
 
     @Override
     public List<CommunityNameVO> listNotEnteredCommunityName() {
-        return null;
+        return mapper.selectNotEnteredCommunityName();
     }
 
     @Override
