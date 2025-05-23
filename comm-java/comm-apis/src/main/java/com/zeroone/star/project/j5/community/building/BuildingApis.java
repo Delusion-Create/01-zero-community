@@ -1,5 +1,11 @@
 package com.zeroone.star.project.j5.community.building;
 
+import com.zeroone.star.project.query.j5.community.building.BuildingRoomQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
+
+import java.util.List;
+
 /**
  * <p>
  * 描述：楼栋结构图API接口
@@ -9,4 +15,12 @@ package com.zeroone.star.project.j5.community.building;
  * @version 1.0.0
  */
 public interface BuildingApis {
+
+    /**
+     * 获取楼栋结构图接口
+     * @param query 接受前面传的数据
+     * @return
+     */
+
+    public JsonVO<List<BuildingRoomVO>> queryRoomStructure(BuildingRoomQuery query);
 }

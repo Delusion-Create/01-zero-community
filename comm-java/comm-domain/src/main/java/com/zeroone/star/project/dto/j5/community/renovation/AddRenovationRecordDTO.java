@@ -1,0 +1,30 @@
+package com.zeroone.star.project.dto.j5.community.renovation;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+/**
+ * <p>
+ * 描述：添加房屋装修记录模型
+ * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 天干物燥
+ * @version 1.0.0
+ */
+@ApiModel("添加房屋装修记录模型")
+@Data
+public class AddRenovationRecordDTO {
+    @ApiModelProperty(value = "装修id",example = "172024021999103211")
+    private String rId;
+    @ApiModelProperty(value = "状态",example = "3000")
+    private String state;
+    @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
+    private String remark;
+    @ApiModelProperty(value = "是否违规",example = "true")
+    private String isTure;
+    @ApiModelProperty(value = "图片地址或视频地址")
+    private String url;
+}
