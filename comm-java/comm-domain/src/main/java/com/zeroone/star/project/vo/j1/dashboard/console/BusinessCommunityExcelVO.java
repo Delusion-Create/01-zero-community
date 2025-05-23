@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo;
+package com.zeroone.star.project.vo.j1.dashboard.console;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.fasterxml.jackson.annotation.JsonFormat;

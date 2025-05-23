@@ -1,4 +1,4 @@
-package com.zeroone.star.project.query;
+package com.zeroone.star.project.query.j1.dashboard.console;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

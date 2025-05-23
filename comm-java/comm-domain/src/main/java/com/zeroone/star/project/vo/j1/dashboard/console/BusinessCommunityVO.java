@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo;
+package com.zeroone.star.project.vo.j1.dashboard.console;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
