@@ -131,3 +131,23 @@ Unrepair:
   get:
    summary: 报修不满意
   export: 导出
+
+# siyiunpaid-house:
+ get:
+  summary: 获取未收费房屋列表（条件+分页）
+ export:
+  summary: 导出未收费房屋
+ field:
+  floor-id: 楼栋ID
+  floor-num: 楼栋编号
+  unit-id: 单元ID
+  unit-num: 单元编号
+  room-id: 房屋ID
+  room-num: 房屋编号
+  owner-id: 业主ID
+  owner-name: 业主名称
+  link: 联系电话
+  community-id: 小区ID
+  status-cd: 数据状态
+  records: 不知道是什么
+  page-path: 标签页

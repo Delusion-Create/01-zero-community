@@ -16,11 +16,6 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#include "stdafx.h"
-#include "Router.h"
-#include "ApiHelper.h"
-/*
- Copyright Zero One Star. All rights reserved.
 
  @Author: awei
  @Date: 2022/12/03 14:58:34
@@ -40,6 +35,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "unpaid_house/UnpaidHouseController.h"
 #include "repair_report_classification_table/ClassificationTableController.h"
 #include "owner_payment_mgr/payment_detail/OwnerPayController.h"
 #include "owner_payment_mgr/payment_export/OwnerPayExpController.h"
@@ -92,6 +88,8 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(UnrepairController);
 	ROUTER_SIMPLE_BIND(DissatisfiedRepairController);
 
+	// 绑定未收费房屋控制器
+	ROUTER_SIMPLE_BIND(UnpaidHouseController);
 }
 
 #ifdef HTTP_SERVER_DEMO
