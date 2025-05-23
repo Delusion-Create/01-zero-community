@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j1.privilege;
+package com.zeroone.star.project.dto.j1.menumana.privilege;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -25,7 +25,7 @@ public class PrivilegeAddDTO {
     private String description;
     @ApiModelProperty(value="资源路径",example = "/staff")
     private String resource;
-    @ApiModelProperty(value="菜单ID",example = "700201904008")
+    @ApiModelProperty(name = "mId",value="菜单ID",example = "700201904008")
     @NotBlank(message = "菜单Id不能为空")
     private String mId;
     @ApiModelProperty(value="权限域",example = "80090000003")

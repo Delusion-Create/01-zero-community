@@ -22,10 +22,10 @@ import javax.validation.constraints.NotBlank;
 @Setter
 @ApiModel("权限查询对象")
 public class PrivilegeQuery extends PageQuery {
-    @ApiModelProperty(value="权限ID",example = "1fse51sdv684vd4rg1s3fe5")
+    @ApiModelProperty(name = "pId",value="权限ID",example = "1fse51sdv684vd4rg1s3fe5")
     private String pId;
 
-    @ApiModelProperty(value="菜单ID",example = "700201904008")
+    @ApiModelProperty(name = "mId",value="菜单ID",example = "700201904008")
     @NotBlank
     private String mId;
 

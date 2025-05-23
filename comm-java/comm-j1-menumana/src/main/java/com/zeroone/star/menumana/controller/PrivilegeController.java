@@ -4,8 +4,8 @@ import com.zeroone.star.menumana.entity.privilege.Privilege;
 import com.zeroone.star.menumana.service.impl.privilege.MsPrivilegeMapper;
 import com.zeroone.star.menumana.service.privilege.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j1.privilege.PrivilegeAddDTO;
-import com.zeroone.star.project.dto.j1.privilege.PrivilegeDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.j1.menumana.menuitem.PrivilegeApis;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -55,7 +55,7 @@ public class PrivilegeController implements PrivilegeApis {
 
     @Override
     @GetMapping("/query-condition")
-    @ApiOperation(value = "分页查询")
+    @ApiOperation(value = "权限查询（条件与分页）")
     public JsonVO<PageDTO<PrivilegeDTO>> queryAll(PrivilegeQuery condition) {
         return JsonVO.success(service.listByCondition(condition));
     }

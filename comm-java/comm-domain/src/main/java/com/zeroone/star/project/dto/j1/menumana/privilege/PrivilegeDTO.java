@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j1.privilege;
+package com.zeroone.star.project.dto.j1.menumana.privilege;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -19,6 +19,6 @@ import java.time.LocalDateTime;
 @Setter
 @ApiModel("权限传输数据对象")
 public class PrivilegeDTO extends PrivilegeAddDTO {
-    @ApiModelProperty(value="权限ID",example = "1fse51sdv684vd4rg1s3fe5")
+    @ApiModelProperty(name = "pId",value="权限ID",example = "1fse51sdv684vd4rg1s3fe5")
     private String pId;
 }
