@@ -23,10 +23,10 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-StringJsonVO::Wrapper OutHouseController::execModifyOutHouse(const OutHouseDTO::Wrapper& dto, const PayloadDTO& payload)
+ListJsonVO<String>::Wrapper OutHouseController::execRemoveOutHouse(const List<String>& ids)
 {
 	// 定义返回数据对象
-	auto jvo = StringJsonVO::createShared();
+	auto jvo = ListJsonVO<String>::createShared();
 
 
 	return jvo;

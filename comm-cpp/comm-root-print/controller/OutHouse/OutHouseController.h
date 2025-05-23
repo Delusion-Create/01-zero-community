@@ -33,12 +33,12 @@ class OutHouseController : public oatpp::web::server::api::ApiController
 	API_ACCESS_DECLARE(OutHouseController);
 public:
 	// 定义修改接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OutHouse.put.summary"), queryOutHouse, StringJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OutHouse.delete.summary"), removeOutHouse, ListJsonVO<String>::Wrapper);
 	// 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/OutHouse/modify-tuichu", queryOutHouse, BODY_DTO(OutHouseDTO::Wrapper, dto), execModifyOutHouse(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/OutHouse/modify-tuichu", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
 private: // 定义执行函数
 	// 执行修改数据
-	StringJsonVO::Wrapper execModifyOutHouse(const OutHouseDTO::Wrapper& dto, const PayloadDTO& payload);
+	ListJsonVO<String>::Wrapper execRemoveOutHouse(const List<String>& ids);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
