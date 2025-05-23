@@ -1,5 +1,7 @@
 package com.zeroone.star.project.query.j7.propertymanage.invoice;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,33 +17,19 @@ import java.io.Serializable;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@ApiModel("登记发票请求模型")
 public class RegisterInvoiceQuery implements Serializable {
 
-    /**
-     * 发票申请ID
-     * 对应后端处理时需要操作的申请记录
-     */
+    @ApiModelProperty("发票申请ID")
     private String applyId;
 
-    /**
-     * 操作说明/备注
-     * 例如：已核销，备注信息等
-     * 必填字段
-     */
+    @ApiModelProperty("操作说明")
     private String remark;
 
-    /**
-     * 事件类型
-     * 例如：表示是“领用”还是“核销”操作，通常用代码表示
-     * 可能的值参考 InvoiceEventDto.STATE_XXX
-     */
+    @ApiModelProperty("事件类型")
     private String eventType;
 
-    /**
-     * 社区ID
-     * 操作所属的社区
-     * 必填字段
-     */
+    @ApiModelProperty("社区Id")
     private String communityId;
 
 }

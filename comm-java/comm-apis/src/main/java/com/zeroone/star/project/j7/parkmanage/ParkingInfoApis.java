@@ -2,15 +2,10 @@ package com.zeroone.star.project.j7.parkmanage;
 
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingAreaQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 
-import java.util.List;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.BatchAddParkingSpacesDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingInfoQuery;
-import com.zeroone.star.project.vo.JsonVO;
 
 /**
  * @author neko

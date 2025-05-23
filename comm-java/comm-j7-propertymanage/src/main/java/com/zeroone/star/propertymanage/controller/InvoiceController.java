@@ -76,14 +76,14 @@ public class InvoiceController implements InvoiceApis {
 
 
     @ApiOperation(value = "上传发票")
-    @PostMapping("uploadPhoto")
+    @PostMapping("upload-invoice")
     @Override
     public JsonVO uploadInvoicePhoto(@RequestBody InvoicePhotoUploadQuery requestParam) {
         return null;
     }
 
     @ApiOperation(value = "登记发票")
-    @PostMapping("register")
+    @PostMapping("register-invoice")
     @Override
     public JsonVO registerInvoiceApply(@RequestBody RegisterInvoiceQuery requestParam) {
         // TODO: 业务逻辑未实现，会触发更新invoice_apply表和记录invoice_event

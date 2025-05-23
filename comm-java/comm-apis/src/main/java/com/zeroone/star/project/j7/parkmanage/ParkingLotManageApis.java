@@ -1,12 +1,12 @@
 package com.zeroone.star.project.j7.parkmanage;
 
-import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingAreaQuery;
+import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ListParkingAreaQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -18,11 +18,11 @@ import java.util.List;
 public interface ParkingLotManageApis {
 
     /**
-     * @Description 查询停车场名称列表 (不涉及分页)
-     * @Param ParkingAreaQuery 包含停车场编号和类型的查询条件DTO
-     * @Return JsonVo<List<ParkingAreaVo>>> 返回包含停车场简单信息的ResultVo
+     *  获取停车场名称列表
+      * @param requestParam 请求参数
+     * @return 停车场名称
      */
-    public JsonVO<List<ParkingAreaVO>> listParkingAreas(ParkingAreaQuery requestParam);
+    JsonVO<ParkingAreaVO> listParkingAreaName(ListParkingAreaQuery requestParam);
 
     /**
      * 删除停车场

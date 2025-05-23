@@ -1,11 +1,14 @@
 package com.zeroone.star.project.vo.j7.parkmanage.parkinginfo;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * 简化的停车场信息VO (用于不分页列表展示)
@@ -14,25 +17,9 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@ApiModel("停车场名称VO模型")
 public class ParkingAreaVO implements Serializable {
-    private String paId; // 停车场ID
-    private String num; // 停车场编号 (即名称)
 
-    // Getter和Setter方法
-
-    public String getPaId() {
-        return paId;
-    }
-
-    public void setPaId(String paId) {
-        this.paId = paId;
-    }
-
-    public String getNum() {
-        return num;
-    }
-
-    public void setNum(String num) {
-        this.num = num;
-    }
+    @ApiModelProperty("停车场名称列表")
+    private List<String> names;
 }

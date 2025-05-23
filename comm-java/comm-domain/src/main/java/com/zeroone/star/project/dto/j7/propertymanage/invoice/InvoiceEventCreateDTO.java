@@ -1,5 +1,7 @@
 package com.zeroone.star.project.dto.j7.propertymanage.invoice;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,25 +13,27 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@ApiModel("发票事件新增模型")
 public class InvoiceEventCreateDTO implements Serializable {
-    //事件ID, 由 GenerateCodeFactory.getGeneratorId() 生成
+    //由 GenerateCodeFactory.getGeneratorId() 生成
+    @ApiModelProperty(value = "事件ID")
     private String eventId;
 
-    //关联的发票申请ID
+    @ApiModelProperty(value = "发票申请ID")
     private String applyId;
 
-    //小区ID
+    @ApiModelProperty(value = "社区ID")
     private String communityId;
 
-    //事件类型
+    @ApiModelProperty(value = "事件类型")
     private String eventType;
 
-    //创建人ID
+    @ApiModelProperty(value = "创建人Id")
     private String createUserId;
 
-    //创建人名称
+    @ApiModelProperty(value = "创建人名称")
     private String createUserName;
 
-    //备注
+    @ApiModelProperty(value = "备注")
     private String remark;
 }
