@@ -29,12 +29,8 @@
 #include"report_management\inspection_report\InspectionReportController.h"
 #include "controller/Unrepair/UnrepairController.h"
 #include "report_mgr/repair_report/DissatisfiedRepairController.h"
-#ifdef HTTP_SERVER_DEMO
-#include "user/UserController.h"
-#include "sample/SampleController.h"
-#include "file/FileController.h"
-#include "ws/WSController.h"
-#endif
+#include "repair_report/RepairStatisticsController.h"
+
 
 
 // 如果定义了关闭Swagger文档宏
@@ -72,6 +68,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(UnrepairController);
 	ROUTER_SIMPLE_BIND(DissatisfiedRepairController);
 
+	ROUTER_SIMPLE_BIND(RepairStatisticsController);
 	// 绑定未收费房屋控制器
 	ROUTER_SIMPLE_BIND(UnpaidHouseController);
 }
