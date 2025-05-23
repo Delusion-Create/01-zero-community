@@ -11,6 +11,20 @@
 // 添加合同收费数据传输对象
 class ContractpayAddDTO : public oatpp::DTO {
 	DTO_INIT(ContractpayAddDTO, DTO);
+	// 合同编码
+	API_DTO_FIELD_DEFAULT(String, contract_code, ZH_WORDS_GETTER("contractpay.field.code"));
+	// 合同名称
+	API_DTO_FIELD_DEFAULT(String, contract_name, ZH_WORDS_GETTER("contractpay.field.name"));
+	// 合同类型
+	API_DTO_FIELD_DEFAULT(String, contract_type, ZH_WORDS_GETTER("contractpay.field.type"));
+	// 乙方
+	API_DTO_FIELD_DEFAULT(String, party_b, ZH_WORDS_GETTER("contractpay.field.party_b"));
+	// 合同金额
+	API_DTO_FIELD_DEFAULT(Int32, amount, ZH_WORDS_GETTER("contractpay.field.amount"));
+	// 合同开始时间
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("contractpay.field.start_time"));
+	// 合同结束时间
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("contractpay.field.end_time"));
 };
 
 // 合同收费分页数据传输对象

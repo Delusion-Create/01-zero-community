@@ -13,11 +13,16 @@
   code: 合同编码  
   name: 合同名称
   type: 合同类型
+  party_b: 乙方
+  amount: 合同金额
+  start_time: 合同开始时间
+  end_time:	合同结束时间
  delete: 
   remove: 取消合同费用
  put:
   modify: 更改合同费用
   charge: 缴纳合同费用
+
 contractcost:
  charge:
   chargeobj: 收费对象
