@@ -1,4 +1,10 @@
 # 房屋装修
 house-decoration:
-  houseNumber: houseNumber
+  houseNumber: house number
   contacts: contacts
+  phone: phone
+  houseState: house state
+  deferredStatus: deferred status
+  renovationTime: renovation time
+  startTimeForDecorationApplication: start time for decoration application
+  endTimeForDecorationApplication: end time for decoration application
