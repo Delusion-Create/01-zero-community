@@ -1,5 +1,5 @@
 server:
-  port: ${sp.datamanagement}
+  port: ${sp.template}
 spring:
   application:
-    name: ${sn.datamanagement}
+    name: ${sn.template}

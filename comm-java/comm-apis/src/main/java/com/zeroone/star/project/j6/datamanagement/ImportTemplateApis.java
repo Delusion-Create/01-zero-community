@@ -12,6 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
  */
 public interface ImportTemplateApis {
 
+
     /**
      * 获取合同类型名称列表
      * @param templatePageQuery 分页条件
@@ -36,18 +37,20 @@ public interface ImportTemplateApis {
      */
     JsonVO<String> addTemplate(MultipartFile file);
 
-    /**
-     * 修改模版
-     * @param file
-     * @return
-     */
-    JsonVO<String> modifyTemplate(MultipartFile file);
 
     /**
-     * 删除模版
-     * @param id
-     * @return
+     * 修改模板
+     * @param file 文件数据
+     * @return 文件id
      */
-    JsonVO<String> deleteTemplate(String id);
+    JsonVO<String> modifyTemplate(MultipartFile file,String id);
+
+
+    /**
+     * 删除模板
+     * @param id 模板id
+     * @return 模板id
+     */
+    JsonVO<String> removeTemplate(String id);
 
 }

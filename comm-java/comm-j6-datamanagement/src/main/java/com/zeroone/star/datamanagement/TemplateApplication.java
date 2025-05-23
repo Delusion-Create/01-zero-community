@@ -2,7 +2,6 @@ package com.zeroone.star.datamanagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
  * <p>
@@ -10,15 +9,15 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 阿伟学长
+ *
+ * @author 落
  * @version 1.0.0
  */
 @SpringBootApplication
-@EnableDiscoveryClient
-public class DataManagementApplication {
+public class TemplateApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(DataManagementApplication.class, args);
+        SpringApplication.run(TemplateApplication.class, args);
     }
 
 }
