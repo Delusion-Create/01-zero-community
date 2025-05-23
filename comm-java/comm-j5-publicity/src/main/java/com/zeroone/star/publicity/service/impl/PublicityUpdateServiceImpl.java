@@ -8,6 +8,8 @@ import com.zeroone.star.publicity.service.PublicityUpdateService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.UUID;
+
 
 /**
  * @description: 小区公示服务层的实现类
@@ -26,12 +28,14 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
      */
     @Override
     public void add(AddPublicityDTO addPublicityDTO) {
-        // 1.获取用户名和其id
-
+        String pubId = "";
+        // 1.获取用户名与其id和公示id（雪花算法）
+        pubId = UUID.randomUUID().toString();
         // 2.为用户名、用户名id、是否存在的状态赋值
-
+        addPublicityDTO.setCreateUserId("3456754");
+        addPublicityDTO.setCreateUserName("测试用例");
         // 3.调用mapper层进行数据的插入
-        publicityUpdateMapper.save(addPublicityDTO);
+        publicityUpdateMapper.save(addPublicityDTO, pubId);
     }
 
     /**

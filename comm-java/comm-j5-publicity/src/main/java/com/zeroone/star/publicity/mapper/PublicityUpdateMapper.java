@@ -19,8 +19,10 @@ public interface PublicityUpdateMapper {
      * @title: save
      * @param: [addPublicityDTO]
      */
-    @Insert("")
-    void save(AddPublicityDTO addPublicityDTO);
+    @Insert("insert into community_publicity(pub_id, title, pub_type, header_img, context, community_id, create_user_id, create_user_name) " +
+            "values " +
+            "(#{pubId}, #{title}, #{pubType}, #{headerImg}, #{context}, #{communityId}, #{createUserId}, #{createUserName})")
+    void save(AddPublicityDTO addPublicityDTO, String pubId);
 
     /**
      * @description: 修改小区公示
