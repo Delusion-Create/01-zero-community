@@ -2,6 +2,12 @@ package com.zeroone.star.contractmanagement.service;
 
 import com.zeroone.star.contractmanagement.entity.ContractType;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +19,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IContractTypeService extends IService<ContractType> {
 
+    JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query);
+
+    JsonVO<List<ContractTypeNameVO>> listContractTypeNames();
 }

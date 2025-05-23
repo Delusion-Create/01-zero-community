@@ -1,6 +1,7 @@
 package com.zeroone.star.contractmanagement.controller;
 
 
+import com.zeroone.star.contractmanagement.service.IContractTypeService;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
@@ -16,6 +17,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.validation.Valid;
 import java.util.List;
 
@@ -28,18 +30,20 @@ import java.util.List;
 @Api(tags = "合同类型")
 public class ContractTypeController implements ContractTypeApis {
 
+    @Resource
+     IContractTypeService contractTypeService;
     @ApiOperation(value = "获取合同类型列表（条件+分页）")
     @GetMapping("/query-contract-types")
     @Override
     public JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query) {
-        return null;
+        return contractTypeService.listContractTypes(query);
     }
 
     @ApiOperation(value = "获取合同类型名称列表")
     @GetMapping("/list-contract-type-names")
     @Override
     public JsonVO<List<ContractTypeNameVO>> listContractTypeNames() {
-        return null;
+        return contractTypeService.listContractTypeNames();
     }
     @DeleteMapping("/delete-contract-type-extend-info")
     @ApiOperation("删除合同类型扩展信息")
