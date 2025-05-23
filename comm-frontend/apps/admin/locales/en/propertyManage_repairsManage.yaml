@@ -1,0 +1,9 @@
+# 报修管理:
+repairs:
+  order: Order
+  return: Return
+  binding: Binding
+  revisit: Revisit
+  registration: Registration
+  doc: Doc
+  add: Add

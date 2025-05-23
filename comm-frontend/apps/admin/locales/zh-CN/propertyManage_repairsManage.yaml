@@ -1,0 +1,9 @@
+# 单独定义文件夹 报修管理
+repairs:
+  order: 派单
+  return: 强制回单
+  binding: 绑定维修师傅
+  revisit: 回访
+  registration: 登记
+  doc: 文档
+  add: 添加

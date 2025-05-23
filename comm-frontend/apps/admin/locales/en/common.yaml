@@ -246,18 +246,6 @@ login:
   purePassWordUpdateReg: Password has been updated
 table:
   operation: Operation
-# 报修管理:
-repairs:
-  order: Order
-  return: Return
-  binding: Binding
-  revisit: Revisit
-  registration: Registration
-  doc: Doc
-  add: Add
-# 房产管理
-houses:
-  account: Account
 # 数据管理
 datas:
   manageCommunity: Manage Community
