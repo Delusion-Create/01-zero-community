@@ -168,7 +168,18 @@ datastat:
 test:
  inf1: 楼栋收费率
  inf2: 费用项收费率
-
+fee-summary.field:
+ buildingIds: 楼栋号
+ periodRange: 查询范围
+ aymentRate: 付费率
+ ownerName: 业主名字
+ ownerPhone: 业主手机号
+ communityIds: 小区号
+ feeTypes: 费用类型
+ roomIds: 房间号
+ totalAmount: 应收总金额
+ paidAmount: 实收总金额
+ reportTime: 数据生成时间
 expedet:
  get: 
   summary: 查询费用明细

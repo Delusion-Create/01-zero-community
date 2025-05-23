@@ -21,9 +21,14 @@ public:
 
 
         API_DEF_ADD_PAGE_PARAMS();  // 继承分页参数^[6]^
-        API_DEF_ADD_QUERY_PARAMS(String, "buildingIds", ZH_WORDS_GETTER("fee-summary.field.buildingIds"), "A1,B2", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "periodRange", ZH_WORDS_GETTER("fee-summary.field.periodRange"), "2025-01,2025-06", false);
-        API_DEF_ADD_QUERY_PARAMS(Float32, "paymentRate", ZH_WORDS_GETTER("fee-summary.field.paymentRate"), 80.0, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildingIds", ZH_WORDS_GETTER("fee-summary.field.buildingIds"), "A1,B2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "periodRange", ZH_WORDS_GETTER("fee-summary.field.periodRange"), "2025-01,2025-06", false);
+		API_DEF_ADD_QUERY_PARAMS(Float32, "paymentRate", ZH_WORDS_GETTER("fee-summary.field.paymentRate"), 80.0, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("fee-summary.field.ownerName"), "ZhangSan", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerPhone", ZH_WORDS_GETTER("fee-summary.field.ownerPhone"), "158****4503", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityIds", ZH_WORDS_GETTER("fee-summary.field.communityIds"), "HC community", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeTypes", ZH_WORDS_GETTER("fee-summary.field.feeTypes"), ZH_WORDS_GETTER("test.manager"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "roomIds", ZH_WORDS_GETTER("fee-summary.field.roomIds"), "1001", false);
     }
     // 分页查询接口处理
     ENDPOINT(API_M_GET, "/reportmanage/building-rates-query", queryBuildingRates,
@@ -39,8 +44,13 @@ public:
         // info->addSecurityRequirement("BearerAuth");
 
 
-        API_DEF_ADD_QUERY_PARAMS(String, "feeTypes", ZH_WORDS_GETTER("fee-summary.field.feeTypes"), "物业费,水电费", false);
-        API_DEF_ADD_QUERY_PARAMS(Int32, "dimensionType", ZH_WORDS_GETTER("fee-summary.field.dimensionType"), 1, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeTypes", ZH_WORDS_GETTER("fee-summary.field.feeTypes"), ZH_WORDS_GETTER("test.manager"), false);
+		API_DEF_ADD_QUERY_PARAMS(Int32, "dimensionType", ZH_WORDS_GETTER("fee-summary.field.dimensionType"), 1, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("fee-summary.field.ownerName"), "ZhangSan", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerPhone", ZH_WORDS_GETTER("fee-summary.field.ownerPhone"), "158****4503", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityIds", ZH_WORDS_GETTER("fee-summary.field.communityIds"), "HC community", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildingIds", ZH_WORDS_GETTER("fee-summary.field.buildingIds"), "A1,B2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "roomIds", ZH_WORDS_GETTER("fee-summary.field.roomIds"), "1001", false);
     }
     ENDPOINT(API_M_GET, "/reportmanage/fee-item-rates-query", queryFeeItemRates,
         QUERIES(QueryParams, params))

@@ -22,8 +22,7 @@ class BuildingRateDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Float32, paymentRate, ZH_WORDS_GETTER("fee-summary.field.paymentRate"));
 
 	// 统计周期（格式：YYYY-MM）
-	//API_DTO_FIELD_DEFAULT(string, period, ZH_WORDS_GETTER("fee-summary.field.period"));
-
+	API_DTO_FIELD_DEFAULT(String, period, ZH_WORDS_GETTER("fee-summary.field.periodRange"));
 	// 应收总金额（单位：元）
 	//API_DTO_FIELD(Float32, totalAmount, ZH_WORDS_GETTER("fee-summary.field.totalAmount"));
 
@@ -59,7 +58,7 @@ class FeeItemRateDTO : public oatpp::DTO
 	//API_DTO_FIELD(DEFAULT(Float32, 0.0), overdueRatio, ZH_WORDS_GETTER("fee-summary.field.overdueRatio"));
 
 	// 分层统计维度（如按住户数/建筑面积分摊^[4]^）
-	API_DTO_FIELD_DEFAULT(String, dimensionType, ZH_WORDS_GETTER("fee-summary.field.dimensionType"));
+	//API_DTO_FIELD_DEFAULT(String, dimensionType, ZH_WORDS_GETTER("fee-summary.field.dimensionType"));
 
 	// 历史同比增幅（支持趋势分析）
 	//API_DTO_FIELD(DEFAULT(Float32, 0.0), yoyGrowth, ZH_WORDS_GETTER("fee-summary.field.yoyGrowth"));
