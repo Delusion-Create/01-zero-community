@@ -46,11 +46,23 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
-
+//#ifdef HTTP_SERVER_DEMO
+	createSampleRouter();
+//#endif
 	//#TIP :系统扩展路由定义，写在这个后面
 	//ROUTER_SIMPLE_BIND(TestController);
+}
+
+//#ifdef HTTP_SERVER_DEMO
+void Router::createSampleRouter()
+{
+	// 绑定入住房屋控制器
 	ROUTER_SIMPLE_BIND(IntoHouseController);
+	// 绑定退出房屋控制器
 	ROUTER_SIMPLE_BIND(OutHouseController);
+	// 绑定打印预存收据
 	ROUTER_SIMPLE_BIND(PrintRptController);
+	// 绑定打印预存小票
 	ROUTER_SIMPLE_BIND(PrintSlipController);
 }
+//#endif
