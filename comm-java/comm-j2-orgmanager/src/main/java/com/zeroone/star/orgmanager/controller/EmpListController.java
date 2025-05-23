@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.AddEmpListDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.EmpListDTO;
 import com.zeroone.star.project.j2.orgmanager.rolepermission.EmpListApis;
+import com.zeroone.star.project.query.j2.orgmanager.rolepermission.EmpListQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -22,7 +23,7 @@ public class EmpListController implements EmpListApis {
     @ApiOperation(value = "获取已关联员工列表（条件+分页）",notes = "根据角色查询列表")
     @Override
     @GetMapping("/emplist")
-    public JsonVO<PageDTO<EmpListDTO>> queryEmpList(String name) {
+    public JsonVO<PageDTO<EmpListDTO>> queryEmpList(EmpListQuery query) {
         return null;
     }
 
