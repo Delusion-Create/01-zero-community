@@ -6,9 +6,9 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-class UnitAddDTO : public oatpp::DTO 
+class UnitDTO : public oatpp::DTO 
 {
-	DTO_INIT(UnitAddDTO, DTO);
+	DTO_INIT(UnitDTO, DTO);
 	
 	//业务ID
 	DTO_FIELD(String, b_id);
@@ -53,16 +53,6 @@ class UnitAddDTO : public oatpp::DTO
   
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
-};
-
-class UnitDTO : public UnitAddDTO
-{
-	DTO_INIT(UnitDTO, UnitAddDTO);
-	//单元ID
-	DTO_FIELD(String, unit_id);
-	DTO_FIELD_INFO(unit_id) {
-		info->description = ZH_WORDS_GETTER("unit.field.unit_id");
-	}
 };
 
 class UnitPageDTO : public PageDTO<UnitDTO::Wrapper>
