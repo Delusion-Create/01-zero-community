@@ -59,6 +59,10 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.zeroone.star</groupId>
+            <artifactId>comm-apis</artifactId>
+        </dependency>
 
     </dependencies>
     <build>
