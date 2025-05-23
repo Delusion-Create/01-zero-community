@@ -1,0 +1,15 @@
+﻿forceback:
+  force-back:
+    summary-query-all: 分页查询强制回单数据
+    repair_type_name: 报修类型
+    repair_name: 报修人姓名
+    repair_obj_name: 报修位置
+    tel: 报修人电话
+    timestamp: 预约时间
+    create_time: 提交时间
+    status_cd: 状态
+    remark: 备注
+    summary-add: 新增一条强制回单结果数据
+    default-repair_type_name: 请输入报修类型
+    default-repair_name: 请输入报修人姓名
+    default-tel: 请输入报修人电话

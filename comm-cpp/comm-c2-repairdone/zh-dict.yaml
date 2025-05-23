@@ -1,0 +1,24 @@
+﻿comm-c2-repairdone:
+  repair-done:
+    query-all: 报修管理-报修已办-分页查询已办单列表业务
+    field:
+      setting-id: 工单编号
+      community-id: 位置
+      repair-type: 报修类型
+      maintenance-type: 维修类型
+      repair-name: 报修人
+      tel: 联系方式
+      appointment-time: 预约时间
+      state: 报修状态
+      operation: 操作
+    show:
+      setting-id: 工单编号
+      community-id: 位置
+      repair-type: 请输入报修类型：102023053136440010
+      maintenance-type: 请输入维修类型：1001
+      repair-name: 请输入报修人：王麻子
+      tel: 请输入联系方式：12345678901
+      appointment-time: 预约时间
+      state: 请输入报修状态：1100
+      operation: 操作
+     
