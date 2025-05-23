@@ -1,13 +1,23 @@
 ﻿contractpay:
  get:
   query: 获取合同费用列表
+  queryRecordPage: 合同缴费记录分页查询
+  start: 请选择开始时间
+  end: 请选择结束时间
+  id: 费用id
+  queryRecordDetailPage: 合同缴费记录详情
  post:
   add: 创建合同费用
  field:
   idle: 合同收费
   code: 合同编码  
   name: 合同名称
-  type: 合同类型  
+  type: 合同类型
+ delete: 
+  remove: 取消合同费用
+ put:
+  modify: 更改合同费用
+  charge: 缴纳合同费用
 contractcost:
  charge:
   chargeobj: 收费对象
