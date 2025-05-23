@@ -1,5 +1,6 @@
 package com.zeroone.star.notepad.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModel;
@@ -61,7 +62,7 @@ public class NotePad {
     private String state;
 
     @ApiModelProperty(value = "创建时间", example = "2025-04-05 10:00:00", required = true)
-    @TableField(value ="create_time")
+    @TableField(value ="create_time" , fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     @ApiModelProperty(value = "数据状态（S保存，0在用，1失效）", example = "0", required = true)
