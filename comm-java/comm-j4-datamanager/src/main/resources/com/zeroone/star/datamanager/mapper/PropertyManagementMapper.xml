@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.datamanager.mapper.PropertyManagementMapper">
+    
+    
+    <select id="queryCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        select
+            s.store_id,
+            s.name,
+            s.address,
+            s.tel as administrator,
+            s.tel,
+            u.name as userName,
+            s.create_data as createDate,
+            s.nearby_landmarks,
+            s.create_time
+        from
+            s_store s left join u_user u on s.tel = u.tel
+            <trim prefix="where" prefixOverrides="OR">
+                <if test="company.storeId != null">
+                    OR s.store_id = #{company.storeId}
+                </if>
+                <if test="company.storeName != null and company.storeName != ''">
+                    OR s.store_name = #{company.storeName}
+                </if>
+                <if test="company.tel != null and company.tel != ''">
+                    OR s.tel = #{company.tel}
+                </if>
+            </trim>
+    </select>
+
+    <select id="selectCount" resultType="java.lang.Long">
+        select
+            count(1)
+        from
+            s_store s left join u_user u on s.tel = u.tel
+        <where>
+            <if test="query.storeId != null and query.storeId != ''">
+                AND s.store_id = #{query.storeId}
+            </if>
+            <if test="query.storeName != null and query.storeName != ''">
+                AND s.store_name = #{query.storeName}
+            </if>
+            <if test="query.tel != null and query.tel != ''">
+                AND s.tel = #{query.tel}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectPage" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        select
+            s.store_id,
+            s.name,
+            s.address,
+            s.tel as administrator,
+            s.tel,
+            u.name as userName,
+            s.create_data as createDate,
+            s.nearby_landmarks,
+            s.create_time
+        from
+        s_store s left join u_user u on s.tel = u.tel
+        <where>
+            <if test="query.storeId != null and query.storeId != ''">
+                AND s.store_id = #{query.storeId}
+            </if>
+            <if test="query.storeName != null and query.storeName != ''">
+                AND s.store_name = #{query.storeName}
+            </if>
+            <if test="query.tel != null and query.tel != ''">
+                AND s.tel = #{query.tel}
+            </if>
+        </where>
+        order by s.create_time desc
+        limit #{offest}, #{pageSize}
+    </select>
+
+    <insert id="insert">
+        insert into s_store values (
+                     #{storeId},
+                     #{storeName},
+                     #{address},
+                     #{tel},
+                     #{userName},
+                     <choose>
+                         <when test="createDate != null">
+                             #{createDate}
+                         </when>
+                         <otherwise>
+                             curdate()
+                         </otherwise>
+                     </choose>,
+                     #{nearbyLandmarks},
+                     now()
+                 )
+    </insert>
+
+
+    <select id="selectByName" resultType="com.zeroone.star.entity.SStore">
+        select
+            s.store_id,
+            s.name,
+            s.address,
+            s.tel as administrator,
+            s.tel,
+            u.name as userName,
+            s.create_data as createDate,
+            s.nearby_landmarks,
+            s.create_time
+        from
+            s_store s left join u_user u on s.tel = u.tel
+        where
+            store_id = #{storeId}
+    </select>
+
+    <update id="update">
+         <![CDATA[
+        UPDATE u_user
+        SET user_name = #{userName}
+        WHERE user_id = (
+            SELECT user_id
+            FROM s_store
+            WHERE store_id = #{storeId}
+        );
+
+        UPDATE s_store
+        SET
+            name = #{storeName},
+            address = #{address},
+            tel = #{tel},
+            nearby_landmarks = #{nearbyLandmarks}
+        WHERE store_id = #{storeId};
+        ]]>
+    </update>
+
+
+</mapper>
