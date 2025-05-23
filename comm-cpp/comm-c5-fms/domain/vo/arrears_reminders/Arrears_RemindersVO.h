@@ -8,8 +8,8 @@
 /**
  * 获取催缴列表显示JsonVO，用于响应给客户端的Json对象
  */
-class Arrears_RemindersJsonVO : public JsonVO<Arrears_RemindersDTO::Wrapper> {
-	DTO_INIT(Arrears_RemindersJsonVO, JsonVO<Arrears_RemindersDTO::Wrapper>);
+class Arrears_RemindersJsonVO : public JsonVO<Arrears_RemindersreturnDTO::Wrapper> {
+	DTO_INIT(Arrears_RemindersJsonVO, JsonVO<Arrears_RemindersreturnDTO::Wrapper>);
 };
 
 /**

@@ -232,3 +232,19 @@ cancellationfee:
   state: 当前状态
   msg: 审核说明
   remark: 备注
+
+payremind:
+ get:
+  summary: 分页查询催缴数据
+ post1:
+  summary: 催缴登记
+ post2:
+  summary: 新增催缴
+ field:
+ owner_name: 业主名称
+ fee_name: 费用名称
+ callable_way: 催收方式
+ staff_name: 处理人
+ state: 状态
+ payer_obj_name: 付费对象名称
+ remark:   说明
