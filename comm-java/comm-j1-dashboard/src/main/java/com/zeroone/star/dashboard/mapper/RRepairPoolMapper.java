@@ -3,6 +3,9 @@ package com.zeroone.star.dashboard.mapper;
 import com.zeroone.star.dashboard.entity.RRepairPool;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 /**
  * <p>
@@ -14,5 +17,10 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface RRepairPoolMapper extends BaseMapper<RRepairPool> {
+
+
+    @Select("SELECT repair_id , state FROM r_repair_pool")
+    List<RRepairPool> selectAll();
+
 
 }
