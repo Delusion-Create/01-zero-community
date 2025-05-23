@@ -17,7 +17,6 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 @EnableDiscoveryClient
 public class ParkManageApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(ParkManageApplication.class, args);
     }

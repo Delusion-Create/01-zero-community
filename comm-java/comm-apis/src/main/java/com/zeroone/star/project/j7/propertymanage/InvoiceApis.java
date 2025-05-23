@@ -1,10 +1,16 @@
 package com.zeroone.star.project.j7.propertymanage;
 
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import springfox.documentation.spring.web.json.Json;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
+import com.zeroone.star.project.vo.JsonVO;
 
 /**
  * @author neko
@@ -14,6 +20,30 @@ import springfox.documentation.spring.web.json.Json;
 public interface InvoiceApis {
 
     /**
+     * 添加发票信息
+     *
+     * @param addInvoiceDTO 添加发票信息
+     * @return 添加发票信息
+     */
+    JsonVO<String> addInvoice(AddInvoiceDTO addInvoiceDTO);
+
+    /**
+     * 修改发票信息
+     *
+     * @param invoiceDTO 修改发票信息
+     * @return 修改发票信息
+     */
+    JsonVO<String> auditInvoice(InvoiceDTO invoiceDTO);
+
+    /**
+     * 删除发票信息
+     *
+     * @param invoiceId 删除发票信息
+     * @return 删除发票信息
+     */
+    JsonVO<String> deleteInvoice(String invoiceId);
+
+    /*
      * 发票信息查询
      *
      * @param query 查询条件
@@ -29,4 +59,8 @@ public interface InvoiceApis {
      */
     JsonVO<String> queryInvoiceDetail(String applyId);
 
+    public JsonVO registerInvoiceApply(RegisterInvoiceQuery requestParam);
+
+
+    public JsonVO uploadInvoicePhoto(InvoicePhotoUploadQuery requestParam);
 }
