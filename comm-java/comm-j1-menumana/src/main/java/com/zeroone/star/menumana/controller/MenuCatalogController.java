@@ -1,6 +1,8 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.service.MenuCatalogService;
+import com.zeroone.star.menumana.entity.MenuCatalog;
+import com.zeroone.star.menumana.service.IMenuCatalogService;
+import com.zeroone.star.menumana.service.impl.MsMenuCatalogMapper;
 import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j1.menumana.menudir.MenuCatalogApis;
@@ -12,58 +14,65 @@ import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogDelVO;
 import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("meunmana")
+@RequestMapping("/menumana")
 @Api(tags = "菜单目录")
-@Slf4j
 public class MenuCatalogController implements MenuCatalogApis {
 
-    @Autowired
-    private MenuCatalogService menuCatalogService;
+    @Resource
+    private IMenuCatalogService service;
+
+    @Resource
+    private MsMenuCatalogMapper ms;
 
     @Override
-    @GetMapping("query-menucatalogpage")
+    @GetMapping("/query-menucatalogpage")
     @ApiOperation(value = "分页查询菜单目录")
-    public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery query) {
-        menuCatalogService.listMenuCatalogPage(query);
-        return null;
+    public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery condition) {
+        return JsonVO.success(service.listMenuCatalogPage(condition));
     }
 
     @Override
-    @PostMapping("add-menucatalog")
+    @PostMapping("/add-menucatalog")
     @ApiOperation(value = "添加菜单目录")
     public JsonVO<String> addMenuCatalog(@RequestBody AddMenuCatalogDTO addMenuCatalogDTO) {
-        menuCatalogService.saveMenuCatalog(addMenuCatalogDTO);
-        return null;
+        MenuCatalog menuCatalog = ms.addDtoToDo(addMenuCatalogDTO);
+        if (service.save(menuCatalog)) {
+            return JsonVO.success(menuCatalog.getCaId());
+        }
+        return JsonVO.fail(null);
     }
 
     @Override
-    @PutMapping("modify-menucatalog/{id}")
+    @PutMapping("/modify-menucatalog/{id}")
     @ApiOperation(value = "修改菜单目录")
     public JsonVO<String> modifyMenuCatalog(@RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
-        menuCatalogService.updateMenuCatalog(updateMenuCatalogDTO);
-        return null;
+        if (service.updateById(ms.updateDtoToDo(updateMenuCatalogDTO))) {
+            return JsonVO.success(updateMenuCatalogDTO.getCaId());
+        }
+        return JsonVO.fail(null);
     }
 
     @Override
-    @DeleteMapping("remove-menucatalog/{id}")
+    @DeleteMapping("/remove-menucatalog/{id}")
     @ApiOperation(value = "删除菜单目录")
     public JsonVO<String> removeMenuCatalog(@PathVariable String id) {
-        menuCatalogService.removeMenuCatalog(id);
-        return null;
+        if (service.removeById(id)) {
+            return JsonVO.success(id);
+        }
+        return JsonVO.fail(null);
     }
 
     @Override
     @GetMapping("/query")
     @ApiOperation(value = "条件与分页查询菜单组")
     public JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogGroupQuery menuCatalogQuery) {
-        menuCatalogService.listMenuCatalogGroup(null);
+        service.listMenuCatalogGroup(null);
         return null;
     }
 
@@ -71,7 +80,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @PutMapping("/add")
     @ApiOperation("添加对应菜单组")
     public JsonVO<MenuCatalogAddVO> addMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO) {
-        menuCatalogService.saveMenuCatalogGroup(menuCatalogAddDTO);
+        service.saveMenuCatalogGroup(menuCatalogAddDTO);
         return null;
     }
 
@@ -79,7 +88,7 @@ public class MenuCatalogController implements MenuCatalogApis {
     @DeleteMapping("/delete")
     @ApiOperation("删除对应菜单组")
     public JsonVO<MenuCatalogDelVO> removeMenuCatalog(MenuCatalogDelDTO menuCatalogDelDTO) {
-        menuCatalogService.removeMenuCatalogGroup(menuCatalogDelDTO);
+        service.removeMenuCatalogGroup(menuCatalogDelDTO);
         return null;
     }
 }

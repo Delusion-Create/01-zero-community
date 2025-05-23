@@ -48,10 +48,12 @@ public interface MenuCatalogApis {
      * 获取对应菜单组列表(条件+分页)
      */
     JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogGroupQuery menuCatalogQuery);
+
     /**
      * 添加对应菜单组
      */
     JsonVO<MenuCatalogAddVO> addMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO);
+
     /**
      * 删除对应菜单组
      */

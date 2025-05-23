@@ -13,6 +13,11 @@ import lombok.NoArgsConstructor;
 public class UpdateMenuCatalogDTO {
 
     /**
+     * 编号
+     */
+    private String caId;
+
+    /**
      * 组名称
      */
     @ApiModelProperty(value = "组名称", example = "设置", required = true)
