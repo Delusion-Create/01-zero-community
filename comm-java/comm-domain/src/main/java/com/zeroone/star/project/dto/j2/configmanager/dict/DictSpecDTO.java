@@ -21,11 +21,11 @@ import javax.validation.constraints.Pattern;
 @ApiModel("字典类型传输数据对象")
 public class DictSpecDTO extends DictSpecAddDTO {
 
-    @ApiModelProperty(value = "编号", example = "4")
+    @ApiModelProperty(value = "编号", example = "4", required = true)
     @NotNull(message = "编号不能为空")
     private String specId;
 
-    @ApiModelProperty(value = "状态", example = "0")
+    @ApiModelProperty(value = "状态", example = "0", required = true)
     @Pattern(regexp = "[01]", message = "性别只能是0或1")
     private String statusCd;
 
