@@ -3,6 +3,7 @@
   summary: 获取预缴费用提醒列表
  export:
   summary: 导出预缴费用提醒
+  summary2: 导出到期费用提醒
  field:
   id: 编号
   assets: 房号/车辆/合同
@@ -22,6 +23,14 @@
   note: 备注
   operation: 操作
   daysToStart: 距离费用开始时间（天）
+  BuildingNo: 房屋编号/合同  
+  Name: 业主名称
+  Telephone: 业主手机号
+  Expenses: 费用项
+ query:
+  summary: 获取到期费用提醒列表
+  Expenses: 物业费
+  Name: 张三
 
 arredet:
  query: 查询欠费明细表 
@@ -39,6 +48,7 @@ arredet:
  fwbh: 房屋编号
  st: 开始时间
  et: 结束时间
+ filename: 欠费明细文件名
 
 datastat:
  costs:

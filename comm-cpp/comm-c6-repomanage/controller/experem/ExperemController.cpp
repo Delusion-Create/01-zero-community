@@ -20,6 +20,11 @@
 #include "ExperemController.h"
 #include "../ApiDeclarativeServicesHelper.h"
 
+#include "ExcelComponent.h"
+
+#include "oatpp/web/protocol/http/outgoing/Response.hpp"
+#include "oatpp/web/server/api/ApiController.hpp"
+
 ExpeRemPageJsonVO::Wrapper ExperemController::execQueryAll(const ExpeRemQuery::Wrapper& query)
 {
 	return{};
@@ -29,6 +34,25 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Expere
 {
 	return NULL;
 }
+
+///////////////////////
+
+ExpeRemPageJsonVO::Wrapper ExperemController::execQuery(const ExpeRemQuery::Wrapper& query)
+{
+	ExpeRemPageJsonVO::Wrapper test;
+	return test;
+}
+
+//std::shared_ptr<OutgoingResponse> ExperemController::execExportExperem(const ExpeRemQuery::Wrapper& query)
+//{
+//	return nullptr;
+//}
+
+std::shared_ptr<oatpp::web::protocol::http::outgoing::Response> ExperemController::execExportExperem(const ExpeRemQuery::Wrapper& query)
+{
+	return nullptr;
+}
+
 
 
 
