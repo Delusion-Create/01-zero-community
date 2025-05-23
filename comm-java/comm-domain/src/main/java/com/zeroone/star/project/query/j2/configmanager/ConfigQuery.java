@@ -13,4 +13,7 @@ public class ConfigQuery extends PageQuery {
 
     @ApiModelProperty(value = "键", example = "yidong_url")
     private String key;
+
+    @ApiModelProperty(value = "配置项",example = "环境配置")
+    private String domain;
 }

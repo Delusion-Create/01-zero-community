@@ -34,7 +34,7 @@ public class CMappingDomainController implements MappingDomainApis {
      * @return 查询结果
      */
     @GetMapping("/query-all")
-    @ApiOperation("查询所有配置项")
+    @ApiOperation("获取配置项列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<MappingDomainDTO>> queryAll(MappingDomainQuery query) {
         return null;
@@ -45,7 +45,7 @@ public class CMappingDomainController implements MappingDomainApis {
      * 查询所有的配置项名称
      */
     @GetMapping("/all-domain-name")
-    @ApiOperation("查询配置项名称")
+    @ApiOperation("获取配置项名称列表")
     @Override
     public JsonVO<List<MappingDomainNameDTO>> queryAllName() {
         return null;

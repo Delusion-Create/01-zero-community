@@ -16,17 +16,19 @@ import org.springframework.web.bind.annotation.*;
  * 配置中心 控制器
  */
 @RestController
-@RequestMapping("/config")
+@RequestMapping("/configmanager/config")
 @Api(tags = "配置管理-配置中心")
 @Validated
 public class ConfigmanagerController implements ConfigManagerApis {
 
-    @ApiOperation(value = "配置查询")
+    @ApiOperation(value = "获取配置列表（条件+分页）")
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<ConfigDTO>> queryConfig(@Validated ConfigQuery query) {
         return null;
     }
+
+
     @ApiOperation(value = "添加配置")
     @PostMapping("/add")
     @Override

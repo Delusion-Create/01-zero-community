@@ -13,14 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/orgmanager/role-manage")
-@Api(tags = "组织管理-角色权限")
+@Api(tags = "组织管理-角色权限-角色基础信息")
 public class RoleManagerController implements RoleManagerApis {
 
     /**
      * 根据传入条件分页查询角色
      * @return 查询结果
      */
-    @ApiOperation(value = "查询角色列表")
+    @ApiOperation(value = "获取角色列表")
     @GetMapping("/query")
     @Override
     public JsonVO<List<RoleDTO>> queryAllRole(String store_id) {
@@ -31,7 +31,7 @@ public class RoleManagerController implements RoleManagerApis {
      * 增加角色
      * @param addDTO
      */
-    @ApiOperation(value = "增加角色")
+    @ApiOperation(value = "添加角色")
     @PostMapping("/add")
     @Override
     public JsonVO<String> addRole(@RequestBody RoleAddDTO addDTO) {
