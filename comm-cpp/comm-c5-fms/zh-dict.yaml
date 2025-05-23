@@ -20,6 +20,9 @@
   download:
     summary1: 导出欠费列表
     summary2: 欠费报表
+  excel:
+    sheet:
+      s1: 欠费报表一
 
 refund:
   download:

@@ -22,7 +22,7 @@ class OweInformationDo
 	CC_SYNTHESIZE(int, community_id, Community_Id);
 	CC_SYNTHESIZE(std::string, state, State);
 	CC_SYNTHESIZE(std::string, create_time, Create_Time);
-	CC_SYNTHESIZE(std::string deadline_time, Deadline_Time);
+	CC_SYNTHESIZE(std::string, deadline_time, Deadline_Time);
 public:
 	OweInformationDo()
 		: owe_id(0),

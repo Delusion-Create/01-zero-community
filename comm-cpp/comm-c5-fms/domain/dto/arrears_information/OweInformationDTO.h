@@ -20,7 +20,7 @@ class OweInformationDTO : public oatpp::DTO
 	// 手机号
 	API_DTO_FIELD_DEFAULT(Int64, owner_tel, ZH_WORDS_GETTER("owe.owner_tel"));
 	// 开始时间
-	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("owe.create_time"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owe.create_time"));
 	// 结束时间
 	API_DTO_FIELD_DEFAULT(String, deadline_time, ZH_WORDS_GETTER("owe.deadline_time"));
 	//合计(单位:元)
