@@ -16,4 +16,6 @@ public class RelatedUnitQuery extends PageQuery {
     String floorNum;
     @ApiModelProperty(value = "单元编号",example = "1")
     String unitNum;
+    @ApiModelProperty(value = "数据状态",example = "1")
+    String statusCd;
 }
