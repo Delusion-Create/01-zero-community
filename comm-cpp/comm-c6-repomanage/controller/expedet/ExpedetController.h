@@ -24,10 +24,13 @@ public: // 定义接口
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "startTime", ZH_WORDS_GETTER("expedet.field.startTime"), "startTime", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("expedet.field.endTime"), "endTime", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "HourseID", ZH_WORDS_GETTER("expedet.field.HourseID"), "A1-0-02", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ContractName", ZH_WORDS_GETTER("expedet.field.ContractName"), "213213123(21321312312)	", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "options", ZH_WORDS_GETTER("expedet.field.options"), "A1-0-01/aaaaa(13412345678)/A999999", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "HourseID", ZH_WORDS_GETTER("expedet.field.HourseID"), "A1-0-02", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "ContractName", ZH_WORDS_GETTER("expedet.field.ContractName"), "213213123(21321312312)	", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "ProprietorName", ZH_WORDS_GETTER("expedet.field.ProprietorName"), "aaaaa(13412345678)", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "PlateNumber", ZH_WORDS_GETTER("expedet.field.PlateNumber"), "A999999", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "PlateNumber", ZH_WORDS_GETTER("expedet.field.PlateNumber"), "A999999", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "PhoneNumber", ZH_WORDS_GETTER("expedet.field.PhoneNumber"), "1008611", false);
+
 	}
 	// 定义查询接口处理
 	ENDPOINT(API_M_GET, "/reportmanage/expedet-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -51,6 +54,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "ContractName", ZH_WORDS_GETTER("expedet.field.ContractName"), "213213123(21321312312)	", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "ProprietorName", ZH_WORDS_GETTER("expedet.field.ProprietorName"), "aaaaa(13412345678)", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "PlateNumber", ZH_WORDS_GETTER("expedet.field.PlateNumber"), "A999999", false);
+
 	}
 	// 3.2 定义导出接口处理
 	ENDPOINT(API_M_GET, "/reportmanage/expedet-export", expedetExport, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {

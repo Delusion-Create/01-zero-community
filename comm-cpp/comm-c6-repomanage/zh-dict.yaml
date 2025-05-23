@@ -171,7 +171,7 @@ test:
 
 expedet:
  get: 
-  summary: 获取费用明细列表
+  summary: 查询费用明细
  field:
   startTime: 开始时间
   endTime: 结束时间
@@ -179,6 +179,8 @@ expedet:
   ContractName: 合同名称
   ProprietorName: 业主姓名
   PlateNumber: 车牌号
+  PhoneNumber: 手机号
+  options: 房屋编号/合同名称/车牌号
  export: 
   summary: 导出费用明细
 

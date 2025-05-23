@@ -61,6 +61,12 @@ class CostStateDTO : public CostStateQueryDTO
 	DTO_FIELD_INFO(PlateNumber) {
 		info->description = ZH_WORDS_GETTER("expedet.field.PlateNumber");
 	}
+
+	//根据业主手机号插叙
+	DTO_FIELD(String, PhoneNumber);
+	DTO_FIELD_INFO(PhoneNumber) {
+		info->description = ZH_WORDS_GETTER("expedet.field.PhoneNumber");
+	}
 };
 
 /**
