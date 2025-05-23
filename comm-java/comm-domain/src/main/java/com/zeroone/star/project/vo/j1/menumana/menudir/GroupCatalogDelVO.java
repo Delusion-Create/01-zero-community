@@ -7,23 +7,18 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-@ApiModel(value = "删除菜单组响应数据")
+@ApiModel(value = "删除对应菜单组响应参数")
 @Data
-public class MenuCatalogDelVO {
+public class GroupCatalogDelVO {
     /**
-     * 删除编号
+     * 删除菜单组目录编号
      */
-    @ApiModelProperty(value = "删除编号",example = "102022072889620013")
-    private String deletedId;
+    @ApiModelProperty(value = "删除菜单组目录编号",example = "102022022662880029")
+    private String deletedGcId;
     /**
      * 删除时间
      */
     @ApiModelProperty(value = "删除时间",example = "2022-07-28 21:31:15")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime deleteTime;
-    /**
-     * 影响行数
-     */
-    @ApiModelProperty(value = "影响行数",example = "1")
-    private Integer affectedRows;
 }

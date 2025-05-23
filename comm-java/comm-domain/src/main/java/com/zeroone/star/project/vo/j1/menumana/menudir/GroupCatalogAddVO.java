@@ -7,14 +7,14 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-@ApiModel(value = "添加菜单组响应参数")
+@ApiModel(value = "添加对应菜单组响应参数")
 @Data
-public class MenuCatalogAddVO {
+public class GroupCatalogAddVO {
     /**
-     * 编号
+     * 菜单组目录编号
      */
-    @ApiModelProperty(value = "编号",example = "102022072889620013")
-    private String caId;
+    @ApiModelProperty(value = "菜单组目录编号",example = "102022022662880029")
+    private String gcId;
     /**
      * 创建时间
      */

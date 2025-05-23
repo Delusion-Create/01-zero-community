@@ -3,12 +3,8 @@ package com.zeroone.star.project.j1.menumana.menudir;
 
 import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogGroupQuery;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogAddVO;
-import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogDelVO;
-import com.zeroone.star.project.vo.j1.menumana.menudir.MenuCatalogQueryVO;
 
 import java.util.List;
 
@@ -43,17 +39,4 @@ public interface MenuCatalogApis {
      * @return 操作结果
      */
     JsonVO<String> removeMenuCatalog(String id);
-
-    /**
-     * 获取对应菜单组列表(条件+分页)
-     */
-    JsonVO<List<MenuCatalogQueryVO>> queryMenuCatalog(MenuCatalogGroupQuery menuCatalogQuery);
-    /**
-     * 添加对应菜单组
-     */
-    JsonVO<MenuCatalogAddVO> addMenuCatalog(MenuCatalogAddDTO menuCatalogAddDTO);
-    /**
-     * 删除对应菜单组
-     */
-    JsonVO<MenuCatalogDelVO> removeMenuCatalog(MenuCatalogDelDTO menuCatalogDelDTO);
 }

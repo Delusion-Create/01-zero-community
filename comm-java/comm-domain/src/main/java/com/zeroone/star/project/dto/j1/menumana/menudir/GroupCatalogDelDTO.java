@@ -6,14 +6,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@ApiModel(value = "删除菜单组请求参数")
+@ApiModel(value = "删除对应菜单组请求参数")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class MenuCatalogDelDTO {
+public class GroupCatalogDelDTO {
     /**
-     * 编号
+     * 菜单组目录编号
      */
-    @ApiModelProperty(value = "编号",example = "102022072889620013",required = true)
-    private String caId;
+    @ApiModelProperty(value = "菜单组目录编号",example = "102022022662880029",required = true)
+    private String gcId;
 }
