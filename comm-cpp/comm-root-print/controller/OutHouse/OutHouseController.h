@@ -35,7 +35,7 @@ public:
 	// 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OutHouse.delete.summary"), removeOutHouse, ListJsonVO<String>::Wrapper);
 	// 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/OutHouse/modify-tuichu", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/OutHouse/delete-tuichu", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
 private: // 定义执行函数
 	// 执行修改数据
 	ListJsonVO<String>::Wrapper execRemoveOutHouse(const List<String>& ids);
