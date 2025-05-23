@@ -24,18 +24,21 @@
   daysToStart: 距离费用开始时间（天）
 
 arredet:
- query: 获取欠费明细列表 
- export: 导出欠费明细
+ query: 查询欠费明细表 
+ export: 导出欠费明细表
  id: 费用编号
  room: 房号 
  ow: 业主
  owt: 业主电话
  area: 面积
  ei: 费用项
+ ad: 欠费时长
+ aa: 欠费金额  
+ dool: 栋
+ dan: 单元
+ fwbh: 房屋编号
  st: 开始时间
  et: 结束时间
- ad: 欠费时长
- aa: 欠费金额 
 
 datastat:
  costs:
