@@ -42,7 +42,7 @@ if(WIN32)
 endif()
 
 # 编译可执行文件
-add_executable (${appName} ${SC_FILES} "controller/report_management/inspection_report/InspectionReportController.cpp" "controller/report_management/inspection_report/InspectionReportController.h" "domain/query/inspection_report/InspectionReportQuery.h" "domain/vo/inspection_report/InspectionReportVO.h")
+add_executable (${appName} ${SC_FILES})
 
 # 给架构示例项目添加特有的宏
 if(${IS_ARCH_DEMO})

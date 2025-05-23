@@ -3,9 +3,9 @@
 #define _CLASSIFICATIONTABLECONTROLLER_H_
 
 #include "domain/vo/BaseJsonVO.h"
-#include "../../domain/vo/repair_report/ClassificationTableVO.h"
-#include "../../domain/dto/repair_report/ClassificationTableDTO.h"
-#include "../../domain/query/repair_report/ClassificationTableQuery.h"
+#include "domain/vo/repair_report/ClassificationTableVO.h"
+#include "domain/dto/repair_report/ClassificationTableDTO.h"
+#include "domain/query/repair_report/ClassificationTableQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 

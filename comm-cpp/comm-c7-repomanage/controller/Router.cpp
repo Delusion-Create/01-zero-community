@@ -19,19 +19,26 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-#include "unpaid_house/UnpaidHouseController.h"
-#include "repair_report_classification_table/ClassificationTableController.h"
-#include "owner_payment_mgr/payment_detail/OwnerPayController.h"
-#include "owner_payment_mgr/payment_export/OwnerPayExpController.h"
-#include "controller/analysis_arrears/AnalysisArrearsController.h"
-#include "report-mgr/repair/RepairReportController.h"
-#include "repair_report_summary/RepairReportSummaryController.h"
-#include"report_management\inspection_report\InspectionReportController.h"
-#include "controller/Unrepair/UnrepairController.h"
-#include "report_mgr/repair_report/DissatisfiedRepairController.h"
-#include "repair_report/RepairStatisticsController.h"
 
-#include "controller/deposit_report/DepositReportController.h"
+#include "report_management/unpaid_house/UnpaidHouseController.h"
+
+#include "report_management/owner_payment_mgr/payment_detail/OwnerPayController.h"
+#include "report_management/owner_payment_mgr/payment_export/OwnerPayExpController.h"
+#include "report_management/analysis_arrears/AnalysisArrearsController.h"
+#include"report_management/inspection_report/InspectionReportController.h"
+#include "report_management/deposit_report/DepositReportController.h"
+#include "report_management/repair_report_summary/RepairReportSummaryController.h"
+
+#include "report_management/repair_report/UnrepairController.h"
+#include "report_management/repair_report/ClassificationTableController.h"
+#include "report_management/repair_report/RepairReportController.h"
+#include "report_management/repair_report/RepairStatisticsController.h"
+#include "report_management/repair_report/DissatisfiedRepairController.h"
+
+
+
+
+
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"

@@ -170,7 +170,8 @@ jiusui:
   public_incomplete_average: 公区完成平均值
   export: 导出保修统计报表
 
-# johandepositReport:
+# johan
+depositReport:
  get:
   summary: 查询押金报表
  number: 报表编号
