@@ -44,7 +44,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义创建接口处理
-	ENDPOINT(API_M_POST, "/PrintSlip/add-dayin", queryPrintSlip, BODY_DTO(PrintSlipAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/PrintSlip/modify-dayin", queryPrintSlip, BODY_DTO(PrintSlipAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应接口
 		API_HANDLER_RESP_VO(execAddPrintSlip(dto, authObject->getPayload()));
 	}

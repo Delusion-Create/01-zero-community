@@ -45,7 +45,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义创建接口处理
-	ENDPOINT(API_M_POST, "/IntoHouse/add-ruzhu", queryIntoHouse, BODY_DTO(IntoHouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/IntoHouse/modify-ruzhu", queryIntoHouse, BODY_DTO(IntoHouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddIntoHouse(dto, authObject->getPayload()));
 	}
