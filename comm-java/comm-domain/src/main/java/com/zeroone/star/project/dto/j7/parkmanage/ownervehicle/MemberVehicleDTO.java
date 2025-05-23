@@ -25,4 +25,10 @@ public class MemberVehicleDTO {
     private String psNum;
     @ApiModelProperty(value = "车位编号",example = "9876543200")
     private String paNum;
+    @ApiModelProperty(value = "有效期", example = "2025-12-31")
+    private String validityPeriod;
+    @ApiModelProperty(value = "状态", example = "有效")
+    private String status;
+    @ApiModelProperty(value = "备注", example = "长期停放")
+    private String remark;
 }

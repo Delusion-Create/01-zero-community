@@ -10,8 +10,16 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:55
  */
 public interface OwnerVehicleApis {
-
-    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO reviewApplicationDTO);
-
+  /**
+     * 修改业主车辆信息
+     * @param modifyownermehicleDTO 修改业主车辆信息参数
+     * @return 修改业主车辆信息结果
+     */
+    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO modifyownermehicleDTO);
+   /**
+     * 删除业主车辆信息
+     * @param car_id 车辆id
+     * @return 删除业主车辆信息结果
+     */
     JsonVO<String> deleteOwnerVehicle(String car_id);
 }

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class ParkingApplyController implements ParkingApplyApis {
 
     @ApiOperation(value = "查询申请列表")
-    @GetMapping("AddApply")
+    @GetMapping("query")
     @Override
     public JsonVO<PageDTO<AddApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query){
         return null;

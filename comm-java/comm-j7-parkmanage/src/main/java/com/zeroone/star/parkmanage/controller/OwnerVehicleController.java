@@ -5,10 +5,8 @@ import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicl
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author neko
@@ -19,15 +17,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 public class OwnerVehicleController implements OwnerVehicleApis {
-    @PutMapping("owner-vehicle")
+    @ApiOperation(value = "修改成员车辆")
+    @PutMapping("add-owner-vehicle")
     @Override
-    public JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO reviewApplicationDTO){
+    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO reviewApplicationDTO){
         return null;
     }
 
-    @DeleteMapping("owner-vehicle")
+    @ApiOperation(value = "删除成员车辆")
+    @DeleteMapping("delete-owner-vehicle")
     @Override
-    public JsonVO<String> deleteOwnerVehicle(String car_id){
+    public JsonVO<String> deleteOwnerVehicle(String carId){
         return null;
     }
 }

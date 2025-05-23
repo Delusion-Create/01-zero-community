@@ -13,16 +13,16 @@ import com.zeroone.star.project.vo.JsonVO;
  */
 public interface  ParkingApplyApis {
 
-    /**
+   /**
      * 审核申请
-     * @param reviewApplicationDTO 审核申请模型
-     * @return 操作结果
+     * @param reviewApplicationDTO 审核模型
+     * @return 审核结果
      */
     JsonVO<String> reviewApplication(ReviewApplicationDTO reviewApplicationDTO);
 
    /**
      * 获取申请列表
-     * @param query 查询参数
+     * @param query 查询模型
      * @return 申请列表
      */
     JsonVO<PageDTO<AddApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query);
