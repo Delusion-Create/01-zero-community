@@ -8,7 +8,9 @@ import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportCompone
 import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 
@@ -21,8 +23,8 @@ public interface ReportMessageApis {
      * @return
      */
 
-    JsonVO<PageDTO<MessageDTO>> listReportMessage(MessageQuery query);
 
+    JsonVO<PageDTO<MessageVo>> listReportMessage(@Validated MessageQuery query);
     /**
      * 新增报表信息
      *

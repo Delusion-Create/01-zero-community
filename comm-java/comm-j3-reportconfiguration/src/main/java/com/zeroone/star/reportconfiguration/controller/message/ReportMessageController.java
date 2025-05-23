@@ -1,20 +1,22 @@
 package com.zeroone.star.reportconfiguration.controller.message;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.j3.reportconfiguration.message.ReportMessageApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import javax.annotation.Resource;
 import java.util.List;
 
@@ -30,9 +32,9 @@ public class ReportMessageController implements ReportMessageApis {
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")
     @Override
-    public JsonVO<PageDTO<MessageDTO>> listReportMessage(@Validated MessageQuery query) {
-        PageDTO<MessageDTO> objectPageDTO = new PageDTO<MessageDTO>();
-        return JsonVO.success(objectPageDTO);
+    public JsonVO<PageDTO<MessageVo>> listReportMessage(@Validated MessageQuery query) {
+
+        return null;
     }
 
     @PostMapping("/add-reportmessage")
