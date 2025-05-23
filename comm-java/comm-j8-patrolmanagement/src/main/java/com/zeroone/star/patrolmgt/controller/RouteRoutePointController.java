@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/patrol")
+@RequestMapping("/patrolmgt")
 @Api(tags = "巡检路线目录")
 public class RouteRoutePointController implements RoutePointApis {
 
