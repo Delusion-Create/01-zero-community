@@ -20,6 +20,10 @@ import lombok.ToString;
 @ToString
 @ApiModel("添加菜单目录模型")
 public class AddTDictDTO {
+    //id
+    @ApiModelProperty(value = "id", example = "1",
+            required = true)
+    private Integer id;
     //类型
     @ApiModelProperty(value = "类型", example = "访客事由类型",
         required = true)
