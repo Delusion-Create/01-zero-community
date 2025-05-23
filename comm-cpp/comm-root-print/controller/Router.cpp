@@ -24,6 +24,7 @@
 #include "IntoHouse/IntoHouseController.h"		// 入住房屋
 #include "OutHouse/OutHouseController.h"		// 退出房屋
 #include "PrintRpt/PrintRptController.h"		// 打印预存收据
+#include "PrintSlip/PrintSlipController.h"		// 打印预存小票
 
 
 // 如果定义了关闭Swagger文档宏
@@ -51,4 +52,5 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(IntoHouseController);
 	ROUTER_SIMPLE_BIND(OutHouseController);
 	ROUTER_SIMPLE_BIND(PrintRptController);
+	ROUTER_SIMPLE_BIND(PrintSlipController);
 }
