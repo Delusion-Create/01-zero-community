@@ -145,9 +145,8 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     }
 
     @ApiOperation(value = "续租车位")
-    @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @PutMapping("/renew-parking-space-lease")
-    public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(String carId) {
+    public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(@RequestBody RenewParkingSpaceLeaseDTO dto) {
         return null;
     }
 }
