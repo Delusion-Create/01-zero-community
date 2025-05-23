@@ -55,7 +55,7 @@ public class ParkingInfoController implements ParkingInfoApis {
 	}
 
 	@ApiOperation(value = "删除车位")
-	@DeleteMapping("/{psId}")
+	@DeleteMapping("/remove/{psId}")
 	@Override
 	public JsonVO<String> remove(@PathVariable("psId") Long psId) {
 		return JsonVO.success("success");
