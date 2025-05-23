@@ -13,15 +13,5 @@ import lombok.Data;
  * @version 1.0
  */
 @Data
-public class InvoiceDTO {
-    @ApiModelProperty(value = "发票抬头",example = "阿斯顿")
-    private String invoiceName;
-    @ApiModelProperty(value = "发票类型",example = "1001")
-    private String invoiceType;
-    @ApiModelProperty(value = "业主名称",example = "孙悟空")
-    private String ownerName;
-    @ApiModelProperty(value = "纳税人识别号",example = "123456")
-    private String invoiceNum;
-    @ApiModelProperty(value = "地址、电话",example = "北京、123456")
-    private String invoiceAddress;
+public class InvoiceDTO extends AddInvoiceDTO {
 }

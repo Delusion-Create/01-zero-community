@@ -2,6 +2,7 @@ package com.zeroone.star.project.j7.propertymanage;
 
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
@@ -49,15 +50,16 @@ public interface InvoiceApis {
      * @param query 查询条件
      * @return 发票信息列表
      */
-    JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query);
+    JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query);
 
     /**
      * 获取发票详细
      *
      * @param applyId 申请Id
+     * @param communityId 小区Id
      * @return 详细发票信息
      */
-    JsonVO<String> queryInvoiceDetail(String applyId);
+    JsonVO<String> queryInvoiceDetail(String applyId,String communityId);
 
     public JsonVO registerInvoiceApply(RegisterInvoiceQuery requestParam);
 
