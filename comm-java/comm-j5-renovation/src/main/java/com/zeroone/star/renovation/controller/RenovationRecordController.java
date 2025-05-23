@@ -11,6 +11,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -23,18 +24,19 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/community/renovation-record")
 @Api(tags = "房屋装修")
+@Validated
 public class RenovationRecordController implements RenovationRecordApis {
 
     @ApiOperation(value = "获取跟进记录列表（条件+分页）")
     @GetMapping("/query-page")
     @Override
-    public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecord(RenovationRecordQuery query) {
+    public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecord(@Validated  RenovationRecordQuery query) {
         return null;
     }
     @ApiOperation(value = "添加跟进记录")
     @PutMapping("/add")
     @Override
-    public JsonVO<String> addRenovationRecord(@RequestBody AddRenovationRecordDTO dto) {
+    public JsonVO<String> addRenovationRecord(@Validated @RequestBody AddRenovationRecordDTO dto) {
         return null;
     }
     @ApiOperation(value = "删除跟进记录")

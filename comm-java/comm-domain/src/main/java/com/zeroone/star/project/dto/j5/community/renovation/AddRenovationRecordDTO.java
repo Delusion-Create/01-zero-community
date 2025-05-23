@@ -4,6 +4,10 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import org.springframework.lang.NonNull;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
 
 /**
  * <p>
@@ -18,19 +22,33 @@ import lombok.Data;
 @Data
 public class AddRenovationRecordDTO {
     @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
+    @NotBlank(message = "装修id不能为空")
     private String renovationId;
+
     @ApiModelProperty(value = "房屋id",example = "172024021592960348",required = true)
+    @NotBlank(message = "房屋id不能为空")
     private String roomId;
+
     @ApiModelProperty(value = "房屋名称",example = "1-1-1002",required = true)
+    @NotBlank(message = "房屋名称不能为空")
     private String roomName;
+
     @ApiModelProperty(value = "小区id",example = "2023052267100146",required = true)
+    @NotBlank(message = "小区id不能为空")
     private String communityId;
+
     @ApiModelProperty(value = "状态",example = "3000",required = true)
+    @NotBlank(message = "状态不能为空")
+    @Pattern(regexp = "3000",message = "状态只能为装修中(3000)")
     private String state;
+
     @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
     private String remark;
+
     @ApiModelProperty(value = "是否违规",example = "true",required = true)
+    @NotBlank(message = "是否违规不能为空")
     private String isTure;
+
     @ApiModelProperty(value = "图片地址或视频地址")
     private String url;
 }
