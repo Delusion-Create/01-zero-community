@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 @ApiModel("添加小区模型")
 @Data
 public class AddCommunityDTO {
@@ -18,9 +20,9 @@ public class AddCommunityDTO {
     @ApiModelProperty(value = "客服电话", example = "12345678901", required = true)
     private String tel;
     @ApiModelProperty(value = "缴费周期", example = "12", required = true)
-    private Integer payFeeMonth;
+    private Long payFeeMonth;
     @ApiModelProperty(value = "每月单价", example = "0.00", required = true)
-    private Double feePrice;
+    private BigDecimal feePrice;
     @ApiModelProperty(value = "社区编码", example = "221221", required = true)
     private String value;
 }
