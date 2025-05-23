@@ -2,6 +2,7 @@ package com.zeroone.star.communityinfo.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.communityinfo.entity.SCommunity;
+import com.zeroone.star.project.vo.j5.info.communityinfo.CityAreaVO;
 import com.zeroone.star.project.vo.j5.info.communityinfo.CommunityNameVO;
 
 import java.util.List;
@@ -16,4 +17,6 @@ import java.util.List;
  */
 public interface CommunityInfoMapper extends BaseMapper<SCommunity> {
     List<CommunityNameVO> selectNotEnteredCommunityName();
+
+    List<CityAreaVO> selectCityAreas();
 }

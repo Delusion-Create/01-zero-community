@@ -40,7 +40,7 @@ public class CommunityInfoQueryController implements CommunityInfoQueryApis {
     @ApiOperation("获取小区列表（条件+分页）")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<CommunityInfoVO>> queryCommunityInfoList(CommunityInfoQuery query) {
+    public JsonVO<PageDTO<CommunityInfoVO>> queryCommunityInfoList(@Validated CommunityInfoQuery query) {
         return JsonVO.success(queryService.listCommunityInfo(query));
     }
 
@@ -54,7 +54,7 @@ public class CommunityInfoQueryController implements CommunityInfoQueryApis {
     @ApiOperation("获取城市地名列表")
     @GetMapping("/query-areas")
     @Override
-    public JsonVO<List<CityAreaVO>> queryCityAreas(CityAreaQuery query) {
-        return null;
+    public JsonVO<List<CityAreaVO>> queryCityAreas(@Validated CityAreaQuery query) {
+        return JsonVO.success(queryService.listCityAreas(query));
     }
 }

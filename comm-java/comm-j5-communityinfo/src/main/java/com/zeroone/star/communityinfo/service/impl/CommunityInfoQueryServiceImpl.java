@@ -1,12 +1,14 @@
 package com.zeroone.star.communityinfo.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.zeroone.star.communityinfo.entity.CityArea;
 import com.zeroone.star.communityinfo.entity.SCommunity;
+import com.zeroone.star.communityinfo.mapper.CityAreaMapper;
 import com.zeroone.star.communityinfo.mapper.CommunityInfoMapper;
 import com.zeroone.star.communityinfo.service.CommunityInfoQueryService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityDTO;
 import com.zeroone.star.project.query.j5.info.communityinfo.CityAreaQuery;
 import com.zeroone.star.project.query.j5.info.communityinfo.CommunityInfoQuery;
 import com.zeroone.star.project.vo.j5.info.communityinfo.CityAreaVO;
@@ -17,6 +19,7 @@ import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -30,10 +33,16 @@ import java.util.List;
 public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService {
 
     @Resource
-    CommunityInfoMapper mapper;
+    CommunityInfoMapper communityInfoMapper;
 
     @Resource
-    MsCommunityInfoMapper ms;
+    CityAreaMapper cityAreaMapper;
+
+    @Resource
+    MsCommunityInfoMapper msCommunityInfoMapper;
+
+    @Resource
+    MsCityAreaMapper msCityAreaMapper;
 
     @Override
     public PageDTO<CommunityInfoVO> listCommunityInfo(CommunityInfoQuery query) {
@@ -49,17 +58,22 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
         wrapper.orderBy(true,false,"community_id");
 
         // 查询数据
-        Page<SCommunity> pageResult = mapper.selectPage(page, wrapper);
-        return PageDTO.create(pageResult, src -> ms.sCommunityToVO(src));
+        Page<SCommunity> pageResult = communityInfoMapper.selectPage(page, wrapper);
+        return PageDTO.create(pageResult, src -> msCommunityInfoMapper.sCommunityToVO(src));
     }
 
     @Override
     public List<CommunityNameVO> listNotEnteredCommunityName() {
-        return mapper.selectNotEnteredCommunityName();
+        return communityInfoMapper.selectNotEnteredCommunityName();
     }
 
     @Override
     public List<CityAreaVO> listCityAreas(CityAreaQuery query) {
-        return null;
+        LambdaQueryWrapper<CityArea> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper
+                .like(!StringUtils.isEmpty(query.getAreaLevel()),CityArea::getAreaLevel,query.getAreaLevel())
+                .like(!StringUtils.isEmpty(query.getParentAreaCode()), CityArea::getParentAreaCode, query.getParentAreaCode());
+        List<CityArea> cityAreas = cityAreaMapper.selectList(queryWrapper);
+        return cityAreas.stream().map(src -> msCityAreaMapper.cityAreaToVO(src)).collect(Collectors.toList());
     }
 }
