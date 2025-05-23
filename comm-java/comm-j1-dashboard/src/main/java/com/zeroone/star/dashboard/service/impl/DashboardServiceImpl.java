@@ -1,9 +1,11 @@
 package com.zeroone.star.dashboard.service.impl;
 
+import com.zeroone.star.dashboard.mapper.RRepairPoolMapper;
 import com.zeroone.star.dashboard.service.DashboardService;
 import com.zeroone.star.project.vo.j1.dashboard.data.CommunityPaymentStatisticsVO;
 import com.zeroone.star.project.vo.j1.dashboard.data.CommunityRepairStatisticsVO;
 import com.zeroone.star.project.vo.j1.dashboard.data.PlatformStatisticsVO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -14,6 +16,10 @@ import java.util.List;
  */
 @Service
 public class DashboardServiceImpl implements DashboardService {
+
+
+    @Autowired
+    private RRepairPoolMapper rRepairPoolMapper;
 
 
     @Override
@@ -30,4 +36,7 @@ public class DashboardServiceImpl implements DashboardService {
     public List<CommunityRepairStatisticsVO> getCommunityRepairStatistics() {
         return Collections.emptyList();
     }
+
+
+
 }
