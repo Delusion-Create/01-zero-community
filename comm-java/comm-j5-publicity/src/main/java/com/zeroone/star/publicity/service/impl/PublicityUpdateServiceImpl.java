@@ -15,7 +15,7 @@ import javax.annotation.Resource;
  * @data 2025年05月23日 09:36
  */
 @Service
-public class PublicityUpdateImpl implements PublicityUpdateService {
+public class PublicityUpdateServiceImpl implements PublicityUpdateService {
     @Resource
     PublicityUpdateMapper publicityUpdateMapper;
 
