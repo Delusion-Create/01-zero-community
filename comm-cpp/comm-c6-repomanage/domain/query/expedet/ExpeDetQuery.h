@@ -28,7 +28,6 @@ class CostStateQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, PhoneNumber, ZH_WORDS_GETTER("expedet.field.PhoneNumber"));
 
 };
-
 #include OATPP_CODEGEN_END(DTO)
 
 #endif

@@ -64,6 +64,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(FeeRateController);
 	ROUTER_SIMPLE_BIND(ExpedetController);
 	ROUTER_SIMPLE_BIND(OerPayDetController);
+	ROUTER_SIMPLE_BIND(ExpeSumController);
 }
 
 #ifdef HTTP_SERVER_DEMO

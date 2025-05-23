@@ -55,5 +55,89 @@ private:
     FeeItemRatePageJsonVO::Wrapper execQueryFeeItemRates(const FeeItemRateQuery::Wrapper& query);
 };
 
+/////////////
+
+/**
+* 费用汇总控制器
+*/
+class ExpeSumController : public oatpp::web::server::api::ApiController {
+	// 定义控制器访问入口
+	API_ACCESS_DECLARE(ExpeSumController);
+public:
+	//定义查询接口描述
+	ENDPOINT_INFO(queryExpesum)
+	{
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("expesum.searchsum"));
+		API_DEF_ADD_AUTH();
+
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(ExpeSumJsonVO);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+
+		API_DEF_ADD_QUERY_PARAMS(String, "time", ZH_WORDS_GETTER("expesum.time"), "2025.1.1", false);
+		API_DEF_ADD_QUERY_PARAMS(Int64, "feeItemId", ZH_WORDS_GETTER("expesum.feeItemId"), 123456, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeItemName", ZH_WORDS_GETTER("expesum.feeItemName"), "propertycost", false);
+		API_DEF_ADD_QUERY_PARAMS(Float64, "receivableAmount", ZH_WORDS_GETTER("expesum.receivableAmount"), 12.34, false);
+		API_DEF_ADD_QUERY_PARAMS(Float64, "receivedAmount", ZH_WORDS_GETTER("expesum.receivedAmount"), 12.33, false);
+
+	}
+	// 定义查询接口
+	ENDPOINT(API_M_GET, "/reportmanage/expesum-query", queryExpesum, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
+	{
+		//解析查询参数
+		API_HANDLER_QUERY_PARAM(query, ExpeSumQuery, params);
+		// 响应结果
+		API_HANDLER_RESP_VO(execQueryExpeSum(query));
+	}
+
+
+	//=========================================
+	//// 3.1 定义导出接口描述
+	//ENDPOINT_INFO(exportSample) {
+	//	// 定义通用描述
+	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("sample.export.summary"), Void);
+	//	// 定义分页查询参数描述
+	//	API_DEF_ADD_PAGE_PARAMS();
+	//	// 定义其他查询参数描述
+	//	API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
+	//	API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);
+	//}
+	//// 3.2 定义导出接口处理
+	//ENDPOINT(API_M_GET, "/sample/export", exportSample, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	//	// 解析查询参数为Query领域模型
+	//	API_HANDLER_QUERY_PARAM(userQuery, SampleQuery, queryParams);
+	//	// 呼叫执行函数响应结果
+	//	return execExportSample(userQuery);
+	//}
+	//=========================================
+
+	ENDPOINT_INFO(exportExpesum)
+	{
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("expesum.export"), Void);
+
+		API_DEF_ADD_PAGE_PARAMS();
+
+		API_DEF_ADD_QUERY_PARAMS(String, "time", ZH_WORDS_GETTER("expesum.time"), "2025.1.1", false);
+		API_DEF_ADD_QUERY_PARAMS(Int64, "feeItemId", ZH_WORDS_GETTER("expesum.feeItemId"), 123456, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeItemName", ZH_WORDS_GETTER("expesum.feeItemName"), "propertycost", false);
+		API_DEF_ADD_QUERY_PARAMS(Float64, "receivableAmount", ZH_WORDS_GETTER("expesum.receivableAmount"), 12.34, false);
+		API_DEF_ADD_QUERY_PARAMS(Float64, "receivedAmount", ZH_WORDS_GETTER("expesum.receivedAmount"), 12.33, false);
+	}
+	//定义导出接口
+	ENDPOINT(API_M_GET, "/reportmanage/expesum-export", exportExpesum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	{
+		API_HANDLER_QUERY_PARAM(exportQuery, ExpeSumQuery, queryParams);
+		return execExport(exportQuery);
+	}
+
+private:
+	//定义接口执行函数
+	ExpeSumJsonVO::Wrapper execQueryExpeSum(const ExpeSumQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExport(const ExpeSumQuery::Wrapper& query);
+};
+
+
 #include OATPP_CODEGEN_END(ApiController)
 #endif // !_FEERATECONTROLLER_H_
