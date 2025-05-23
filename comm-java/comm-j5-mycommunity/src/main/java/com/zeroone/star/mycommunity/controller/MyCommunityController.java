@@ -3,12 +3,14 @@ package com.zeroone.star.mycommunity.controller;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
 import com.zeroone.star.project.j5.community.mycommunity.MyCommunityApis;
-import com.zeroone.star.project.query.PageQuery;
+import com.zeroone.star.project.query.j5.community.mycommunity.MyCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * <p>
@@ -29,7 +31,7 @@ public class MyCommunityController implements MyCommunityApis {
     @GetMapping("query-my-community")
     @ApiOperation("查看入驻小区")
     @Override
-    public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunity(PageQuery query) {
+    public JsonVO<PageDTO<List<MyCommunityVO>>> queryMyCommunity(MyCommunityQuery query) {
         return null;
     }
 
