@@ -1,5 +1,11 @@
 package com.zeroone.star.project.j5.community.renovation;
 
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.AddRenovationRecordDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.RenovationRecordDTO;
+import com.zeroone.star.project.query.j5.community.renovation.RenovationRecordQuery;
+import com.zeroone.star.project.vo.JsonVO;
+
 /**
  * <p>
  * 描述：房屋装修接口
@@ -9,4 +15,29 @@ package com.zeroone.star.project.j5.community.renovation;
  * @version 1.0.0
  */
 public interface RenovationRecordApis {
+    /**
+     * 分页查询房屋装修记录
+     * @param query 查询数据对象
+     * @return 查询结果
+     */
+    JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecord(RenovationRecordQuery query);
+
+    /**
+     * 添加房屋装修记录
+     * @param dto 添加数据对象
+     * @return 添加结果
+     */
+    JsonVO<String> addRenovationRecord(AddRenovationRecordDTO dto);
+    /**
+     * 删除房屋装修记录
+     * @param recordId 删除数据对象
+     * @return 删除结果
+     */
+    JsonVO<String> deleteRenovationRecord(String recordId);
+    /**
+     * 查看房屋装修记录详情
+     * @param recordId 查询数据对象id
+     * @return 查询结果
+     */
+    JsonVO<RenovationRecordDTO> queryRenovationRecordDetail(String recordId);
 }

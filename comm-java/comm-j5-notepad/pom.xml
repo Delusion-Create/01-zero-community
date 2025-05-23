@@ -18,16 +18,19 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
         <!-- apis -->
         <dependency>
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-apis</artifactId>
         </dependency>
+
         <!-- common -->
         <dependency>
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-common</artifactId>
         </dependency>
+
         <!-- alibaba nacos discovery -->
         <dependency>
             <groupId>com.alibaba.cloud</groupId>

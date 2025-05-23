@@ -59,6 +59,22 @@
 
     <build>
         <plugins>
+            <!-- mp-code-->
+            <plugin>
+                <groupId>com.zeroone.star</groupId>
+                <artifactId>mp-code-generator-plugin</artifactId>
+                <version>1.0.0-SNAPSHOT</version>
+                <configuration>
+                    <dbConfig>
+                        <host>192.168.174.129</host>
+                        <username>root</username>
+                        <password>123456</password>
+                        <dbname>test</dbname>
+                        <port>3306</port>
+                    </dbConfig>
+                    <outDir>${project.basedir}/src/main/java</outDir>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
