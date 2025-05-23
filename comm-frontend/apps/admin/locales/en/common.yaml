@@ -255,6 +255,9 @@ repairs:
   return: Return
   binding: Binding
   revisit: Revisit
+  registration: Registration
+  doc: Doc
+  add: Add
 # 房产管理
 houses:
   account: Account
