@@ -27,14 +27,18 @@ public interface PublicityUpdateMapper {
      * @title: update
      * @param: [updatePublicityDTO]
      */
-    @Update("")
+    @Update("update community_publicity " +
+            "set title=#{title}, pub_type=#{pubType}, header_img=#{headerImg}, context=#{context} " +
+            "where pub_id=#{pubId}")
     void update(UpdatePublicityDTO updatePublicityDTO);
 
     /**
-     * @description: 删除小区公示
+     * @description: 逻辑删除小区公示
      * @title: remove
      * @param: [deletePublicityDTO]
      */
-    @Update("")
+    @Update("update publicity " +
+            "set status_cd = 1 " +
+            "where pub_id = #{pubId} and community_id = #{communityId}")
     void remove(DeletePublicityDTO deletePublicityDTO);
 }
