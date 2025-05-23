@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
 
 /**
  * <p>
@@ -26,4 +27,7 @@ public class PageQuery {
     @Min(value = 1, message = "条数最小值为1")
     @ApiModelProperty(value = "查询条数", example = "10")
     private long pageSize;
+    @ApiModelProperty(value = "组织id", example = "742023120517690335")
+    @NotBlank(message = "组织名称不能为空")
+    private String orgId;
 }
