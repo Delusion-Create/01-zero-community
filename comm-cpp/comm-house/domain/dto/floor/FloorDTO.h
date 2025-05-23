@@ -9,7 +9,11 @@
 class FloorAddDTO : public oatpp::DTO 
 {
 	DTO_INIT(FloorAddDTO, DTO);
-
+	//楼ID
+	DTO_FIELD(String, floor_id);
+	DTO_FIELD_INFO(floor_id) {
+		info->description = ZH_WORDS_GETTER("floor.field.floor_id");
+	}
 	//业务ID
 	DTO_FIELD(String, b_id);
 	DTO_FIELD_INFO(b_id) {
@@ -41,11 +45,15 @@ class FloorAddDTO : public oatpp::DTO
 		info->description = ZH_WORDS_GETTER("floor.field.community_id");
 	}
 	//建筑面积
-	DTO_FIELD(double, floor_area);
+	DTO_FIELD(Float64, floor_area);
 	DTO_FIELD_INFO(floor_area) {
 		info->description = ZH_WORDS_GETTER("floor.field.floor_area");
 	}
-
+	//楼栋加入顺序
+	DTO_FIELD(Int32, seq);
+	DTO_FIELD_INFO(seq) {
+		info->description = ZH_WORDS_GETTER("floor.field.seq");
+	}
 	//关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };

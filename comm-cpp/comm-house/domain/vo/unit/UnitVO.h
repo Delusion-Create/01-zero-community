@@ -3,18 +3,18 @@
 #define _UNIT_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/floor/UnitDTO.h"
+#include "../../dto/unit/UnitDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-class UnitJsonVO : public JsonVO<UnitDTO>
+class UnitJsonVO : public JsonVO<UnitDTO::Wrapper>
 {
-	DTO_INIT(UnitJsonVO, JsonVO<UnitDTO>)
+	DTO_INIT(UnitJsonVO, JsonVO<UnitDTO::Wrapper>)
 };
 
-class UnitPageJsonVO : public JsonVO<UnitDTO::PageWrapper>
+class UnitPageJsonVO : public JsonVO<UnitPageDTO::Wrapper>
 {
-	DTO_INIT(UnitPageJsonVO, JsonVO<UnitDTO::PageWrapper>)
+	DTO_INIT(UnitPageJsonVO, JsonVO<UnitPageDTO::Wrapper>)
 };
 
 #include OATPP_CODEGEN_END(DTO)

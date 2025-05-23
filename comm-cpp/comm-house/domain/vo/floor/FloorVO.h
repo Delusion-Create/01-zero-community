@@ -12,11 +12,6 @@ class FloorJsonVO : public JsonVO<FloorDTO::Wrapper>
 	DTO_INIT(FloorJsonVO, JsonVO<FloorDTO::Wrapper>)
 };
 
-class FloorPageJsonVO : public JsonVO<FloorDTO::PageWrapper>
-{
-	DTO_INIT(FloorPageJsonVO, JsonVO<FloorDTO::PageWrapper>)
-};
-
 #include OATPP_CODEGEN_END(DTO)
 
 #endif

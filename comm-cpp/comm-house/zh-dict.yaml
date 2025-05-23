@@ -1,21 +1,28 @@
-floor:
+ï»¿floor:
     field:
-        floor_id: Â¥ID
-        b_id: ÒµÎñID
-        floor_num: Â¥±àºÅ
-        name: Ğ¡ÇøÂ¥Ãû³Æ
-        user_id: ÓÃ»§ID
-        remark: ±¸×¢
-        community_id: Ğ¡ÇøID
-        floor_area: ½¨ÖşÃæ»ı
+        floor_id: æ¥¼ID
+        b_id: ä¸šåŠ¡ID
+        floor_num: æ¥¼ç¼–å·
+        name: å°åŒºæ¥¼åç§°
+        user_id: ç”¨æˆ·ID
+        remark: å¤‡æ³¨
+        community_id: å°åŒºID
+        floor_area: å»ºç­‘é¢ç§¯
+        seq: æ¥¼æ ‹åŠ å…¥é¡ºåº
+    delete:
+        summary: åˆ é™¤æ¥¼æ ‹æ”¯æŒæ‰¹é‡
 unit:
     field:
-        unit_id: µ¥ÔªID
-        b_id: ÒµÎñID
-        unit_num: µ¥Ôª±àºÅ
-        floor_id: Â¥ID
-        layer_num: ×Ü²ãÊı
-        lift: ÊÇ·ñÓĞµçÌİ
-        user_id: ÓÃ»§ID
-        remark: ±¸×¢
-        unit_area: µ¥ÔªÃæ»ı
+        unit_id: å•å…ƒID
+        b_id: ä¸šåŠ¡ID
+        unit_num: å•å…ƒç¼–å·
+        floor_id: æ¥¼ID
+        layer_num: æ€»å±‚æ•°
+        lift: æ˜¯å¦æœ‰ç”µæ¢¯
+        user_id: ç”¨æˆ·ID
+        remark: å¤‡æ³¨
+        unit_area: å•å…ƒé¢ç§¯
+    query-name:
+        summary: è·å–å•å…ƒåç§°
+    get:
+        summary: è·å–å•å…ƒ

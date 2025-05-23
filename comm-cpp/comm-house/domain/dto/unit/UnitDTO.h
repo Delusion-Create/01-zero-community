@@ -46,7 +46,7 @@ class UnitAddDTO : public oatpp::DTO
 		info->description = ZH_WORDS_GETTER("unit.field.remark");
 	}
 	//单元面积
-	DTO_FIELD(double, unit_area);
+	DTO_FIELD(Float64, unit_area);
 	DTO_FIELD_INFO(unit_area) {
 		info->description = ZH_WORDS_GETTER("unit.field.unit_area");
 	}
@@ -55,7 +55,7 @@ class UnitAddDTO : public oatpp::DTO
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
-class UnitDTO : puclic UnitAddDTO
+class UnitDTO : public UnitAddDTO
 {
 	DTO_INIT(UnitDTO, UnitAddDTO);
 	//单元ID
