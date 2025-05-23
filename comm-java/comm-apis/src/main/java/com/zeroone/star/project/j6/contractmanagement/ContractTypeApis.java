@@ -67,10 +67,10 @@ public interface ContractTypeApis {
 
     /**
      * 删除合同类型扩展信息
-     * @param contractTypeId 合同类型编号
+     * @param specCd 合同类型编号
      * @return 返回删除结果
      */
-    JsonVO<String> deleteContractTypeExtend(String contractTypeId);
+    JsonVO<String> deleteContractTypeExtend(String specCd);
 
     /**
      * 获取合同类型模板

@@ -1,12 +1,12 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.contractmanagement.entity.ContractTypeTemplate;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeTemplateMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeTemplateService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
-import org.mapstruct.Mapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -32,8 +32,13 @@ public class ContractTypeTemplateServiceImpl extends ServiceImpl<ContractTypeTem
     }
 
     @Override
-    public ContractTypeTemplate modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {
+    public boolean modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {
+        UpdateWrapper<ContractTypeTemplate> updateWrapper = new UpdateWrapper<>();
+        updateWrapper.eq("contract_type_id", contractTypeTemplateDTO.getContractTypeId())
+                .set("context", contractTypeTemplateDTO.getContext());
 
-        return null;
+
+        int update = contractTypeTemplateMapper.update(null, updateWrapper);
+        return update != 0;
     }
 }

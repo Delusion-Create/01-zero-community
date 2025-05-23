@@ -16,5 +16,5 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractT
 public interface IContractTypeTemplateService extends IService<ContractTypeTemplate> {
     public ContractTypeTemplate queryByContractTypeId(String contractTypeId);
 
-    public ContractTypeTemplate modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO);
+    public boolean modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO);
 }
