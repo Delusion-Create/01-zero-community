@@ -36,7 +36,7 @@ class IntoHouseController : public oatpp::web::server::api::ApiController // ¼Ì³
 	// ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
 	API_ACCESS_DECLARE(IntoHouseController);
 public: // ¶¨Òå½Ó¿Ú
-	ENDPOINT_INFO(IntoHouse) {
+	ENDPOINT_INFO(queryIntoHouse) {
 		// ¶¨Òå½Ó¿Ú±êÌâ
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("IntoHouse.post.summary"));
 		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊý
@@ -45,7 +45,7 @@ public: // ¶¨Òå½Ó¿Ú
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// ¶¨Òå´´½¨½Ó¿Ú´¦Àí
-	ENDPOINT(API_M_POST, "/ikun", IntoHouse, BODY_DTO(IntoHouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/IntoHouse/add-ruzhu", queryIntoHouse, BODY_DTO(IntoHouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// ºô½ÐÖ´ÐÐº¯ÊýÏìÓ¦½á¹û
 		API_HANDLER_RESP_VO(execAddIntoHouse(dto, authObject->getPayload()));
 	}

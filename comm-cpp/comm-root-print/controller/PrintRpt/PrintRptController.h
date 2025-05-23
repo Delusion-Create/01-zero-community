@@ -35,7 +35,7 @@ class PrintRptController : public oatpp::web::server::api::ApiController // 继承
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(PrintRptController);
 public: // 定义接口
-	ENDPOINT_INFO(PrintRpt) {
+	ENDPOINT_INFO(queryPrintRpt) {
 		// 定义接口标题
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("PrintRpt.post.summary"));
 		// 定义默认授权参数
@@ -44,7 +44,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义创建接口处理
-	ENDPOINT(API_M_POST, "ikun2", PrintRpt, BODY_DTO(PrintRptAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/PrintRpt/add-dayin", queryPrintRpt, BODY_DTO(PrintRptAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应接口
 		API_HANDLER_RESP_VO(execAddPrintRpt(dto, authObject->getPayload()));
 	}

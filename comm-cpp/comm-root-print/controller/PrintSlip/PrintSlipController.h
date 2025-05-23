@@ -35,7 +35,7 @@ class PrintSlipController : public oatpp::web::server::api::ApiController
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(PrintSlipController);
 public: // 定义接口
-	ENDPOINT_INFO(PrintSlip) {
+	ENDPOINT_INFO(queryPrintSlip) {
 		// 定义接口标题
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("PrintSlip.post.summary"));
 		// 定义默认授权参数
@@ -44,7 +44,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义创建接口处理
-	ENDPOINT(API_M_POST, "ikun3", PrintSlip, BODY_DTO(PrintSlipAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/PrintSlip/add-dayin", queryPrintSlip, BODY_DTO(PrintSlipAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应接口
 		API_HANDLER_RESP_VO(execAddPrintSlip(dto, authObject->getPayload()));
 	}

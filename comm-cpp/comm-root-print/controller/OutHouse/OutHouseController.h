@@ -33,9 +33,9 @@ class OutHouseController : public oatpp::web::server::api::ApiController
 	API_ACCESS_DECLARE(OutHouseController);
 public:
 	// 定义修改接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OutHouse.put.summary"), OutHouse, StringJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OutHouse.put.summary"), queryOutHouse, StringJsonVO::Wrapper);
 	// 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/ikun", OutHouse, BODY_DTO(OutHouseDTO::Wrapper, dto), execModifyOutHouse(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/OutHouse/modify-tuichu", queryOutHouse, BODY_DTO(OutHouseDTO::Wrapper, dto), execModifyOutHouse(dto, authObject->getPayload()));
 private: // 定义执行函数
 	// 执行修改数据
 	StringJsonVO::Wrapper execModifyOutHouse(const OutHouseDTO::Wrapper& dto, const PayloadDTO& payload);
