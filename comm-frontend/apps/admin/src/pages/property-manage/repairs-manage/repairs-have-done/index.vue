@@ -40,6 +40,57 @@ const tableData = ref<报修已办_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "工单编号",
+		prop: "工单编号",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "位置",
+		prop: "位置",
+		width: 120,
+	},
+	{
+		label: "报修类型",
+		prop: "报修类型",
+		width: 120,
+	},
+	{
+		label: "维修类型",
+		prop: "维修类型",
+		width: 120,
+	},
+	{
+		label: "报修人",
+		prop: "报修人",
+		width: 120,
+	},
+	{
+		label: "联系方式",
+		prop: "联系方式",
+		width: 120,
+	},
+	{
+		label: "预约时间",
+		prop: "预约时间",
+		width: 120,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
@@ -47,69 +98,44 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "工单编号",
-			prop: "工单编号",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "位置",
-			prop: "位置",
-			width: 120,
-		},
-		{
-			label: "报修类型",
-			prop: "报修类型",
-			width: 120,
-		},
-		{
-			label: "维修类型",
-			prop: "维修类型",
-			width: 120,
-		},
-		{
-			label: "报修人",
-			prop: "报修人",
-			width: 120,
-		},
-		{
-			label: "联系方式",
-			prop: "联系方式",
-			width: 120,
-		},
-		{
-			label: "预约时间",
-			prop: "预约时间",
-			width: 120,
-		},
-		{
-			label: "状态",
-			prop: "状态",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "报修已办",
+	columns: columns.value,
+});
+
+function handleReSearch() {
+	console.log("重新搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>报修已办</h2>
+		<!-- <PlusSearch></PlusSearch> -->
+		<!-- <PlusSearch
+			v-model="state"
+			:columns="columns"
+			:show-number="2"
+			label-width="80"
+			label-position="right"
+			@change="handleChange"
+			@search="handleSearch"
+			@reset="handleRest"
+		/> -->
 
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+					</template>
+				</PureTable>
 			</template>
-		</PureTable>
+		</PureTableBar>
 	</section>
 </template>
 
