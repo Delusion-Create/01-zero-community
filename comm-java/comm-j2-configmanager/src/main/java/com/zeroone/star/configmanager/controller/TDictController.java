@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/configmanager/sys")
-@Api("配置管理-字典")
+@Api(tags = "配置管理-字典")
 public class TDictController implements TDictApis {
 
     @ApiOperation(value = "获取字典名称列表")
