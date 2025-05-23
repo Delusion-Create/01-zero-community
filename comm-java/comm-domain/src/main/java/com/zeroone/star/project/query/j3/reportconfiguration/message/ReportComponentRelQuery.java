@@ -3,6 +3,7 @@ package com.zeroone.star.project.query.j3.reportconfiguration.message;
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 /**
@@ -10,6 +11,7 @@ import lombok.Data;
  */
 @ApiModel("关联组件查询条件")
 @Data
+@AllArgsConstructor
 public class ReportComponentRelQuery {
 
     @ApiModelProperty(value = "组件关系编号", example = "102025051509590009")

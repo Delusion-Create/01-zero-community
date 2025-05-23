@@ -2,10 +2,10 @@ package com.zeroone.star.project.j3.reportconfiguration.component.condition;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
@@ -39,8 +39,17 @@ public interface ReportComponentConditionApis {
      * @param condition 包含更新数据信息的对象
      * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
      */
-    public JsonVO<String> updateCondition(@RequestBody RCCCDTO condition);
+    public JsonVO<String> modifyCondition(@RequestBody RCCCDTO condition);
 
+    /**
+     * 根据 ID 查询单条记录
+     *
+     * 该方法用于根据指定的 ID 查询一条 RCCC 记录，并返回对应的视图对象 RCCCVO。
+     *
+     * @param id 要查询的记录的唯一标识符
+     * @return 返回一个 JsonVO 对象，其中包含查询到的 RCCCVO 数据
+     */
+    //public JsonVO<RCCCVO> queryId(@PathVariable(value = "id", required = true) String id);
 
     /**
      * 删除多条条件
@@ -50,5 +59,5 @@ public interface ReportComponentConditionApis {
      * @param ids 需要删除的记录的 ID 列表
      * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
      */
-    public JsonVO<String> deleteCondition(@RequestBody List<String> ids);
+    public JsonVO<String> removeCondition(@RequestBody RCCCDeleteDTO ids);
 }

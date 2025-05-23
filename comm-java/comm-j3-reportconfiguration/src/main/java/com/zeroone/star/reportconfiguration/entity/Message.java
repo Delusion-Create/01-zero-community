@@ -9,7 +9,11 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * MessageDo
+ * <p>
+ * 报表信息do,对应表 `report_custom`
+ * </p>
+ * @author maff
+ * @since 2023-04-04
  */
 
 @Getter
