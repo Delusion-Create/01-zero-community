@@ -1,9 +1,27 @@
 #pragma once
-#ifndef _INTOHOUSE_DO_
-#define _INTOHOUSE_DO_
+/*
+ Copyright Zero One Star. All rights reserved.
+
+ @Author: awei
+ @Date: 2022/10/25 11:52:32
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+	  https://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+#ifndef _BUILDING_OWNER_ROOM_REL_DO_H_
+#define _BUILDING_OWNER_ROOM_REL_DO_H_
 #include "../DoInclude.h"
 
-class IntoHouseDO
+class BuildingOwnerRoomRelDO
 {
 	// 关系ID
 	CC_SYNTHESIZE(string, rel_id, Rel_id);
@@ -28,7 +46,7 @@ class IntoHouseDO
 	// 结束时间
 	CC_SYNTHESIZE(string, end_time, End_time);
 public:
-	IntoHouseDO() {
+	BuildingOwnerRoomRelDO() {
 		rel_id = "";
 		owner_id = "";
 		room_id = "";
@@ -43,5 +61,5 @@ public:
 	}
 };
 
-typedef std::shared_ptr<IntoHouseDO> PtrIntoHouseDO;
+typedef std::shared_ptr<BuildingOwnerRoomRelDO> BuildingOwnerRoomRelDO;
 #endif
