@@ -60,9 +60,9 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(IntoHouseController);
 	// 绑定退出房屋控制器
 	ROUTER_SIMPLE_BIND(OutHouseController);
-	// 绑定打印预存收据
+	// 绑定打印预存收据控制器
 	ROUTER_SIMPLE_BIND(PrintRptController);
-	// 绑定打印预存小票
+	// 绑定打印预存小票控制器
 	ROUTER_SIMPLE_BIND(PrintSlipController);
 }
 //#endif
