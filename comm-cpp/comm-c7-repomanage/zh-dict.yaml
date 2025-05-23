@@ -1,4 +1,4 @@
-﻿# amo
+# amo
 repair:
  summary:
   id: 报修编号
@@ -169,3 +169,13 @@ jiusui:
   private_incomplete_average: 非公区完成平均值
   public_incomplete_average: 公区完成平均值
   export: 导出保修统计报表
+
+# johandepositReport:
+ get:
+  summary: 查询押金报表
+ number: 报表编号
+ id: 编号
+ group:
+  number: 组编号
+ option:
+  title: 选项标题
