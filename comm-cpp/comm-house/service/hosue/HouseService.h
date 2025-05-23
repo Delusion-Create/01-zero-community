@@ -32,8 +32,6 @@ public:
 	HouseDTO::Wrapper getById(std::string id);
 	// 保存数据
 	std::string saveData(const HouseAddDTO::Wrapper& dto);
-	// 修改数据
-	bool updateData(const HouseDTO::Wrapper& dto);
 	// 通过ID删除数据
 	bool removeData(const oatpp::List<oatpp::String>& ids);
 };

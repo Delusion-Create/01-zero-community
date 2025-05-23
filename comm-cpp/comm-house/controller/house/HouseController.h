@@ -58,10 +58,11 @@ public:
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
 
 	// 新增交房（添加）接口描述
-	ENDPOINT(API_M_POST, "/sample", addSample, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/house/home/post", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));
 	}
+
 private: // 定义接口执行函数
 	// 执行单文件上传处理
 	StringJsonVO::Wrapper execUploadOne(std::shared_ptr<IncomingRequest> request);

@@ -62,6 +62,12 @@ class HouseDTO : public HouseAddDTO
 	DTO_FIELD_INFO(id) {
 		info->description = ZH_WORDS_GETTER("house.home.id");
 	}
+
+	// ·¿ÎÝµØµã
+	DTO_FIELD(String, address);
+	DTO_FIELD_INFO(address) {
+		info->description = ZH_WORDS_GETTER("house.home.address");
+	}
 };
 
 

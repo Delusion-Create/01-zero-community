@@ -20,8 +20,11 @@
 #include "HouseService.h"
 #include "../../dao/house/HouseDAO.h"
 #include "id/UuidFacade.h"
-#include "HouseDateTimeFormat.h"
-#include "../../do/house/HouseDO.h"
+#include "../../domain/do/house/HouseDO.h"
+#include "ApiHelper.h"
+#include "Macros.h"
+//#include "HouseDateTimeFormat.h"
+
 
 
 HouseDTO::Wrapper HouseService::getById(std::string id)
@@ -36,7 +39,7 @@ HouseDTO::Wrapper HouseService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = HouseDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, sex, Sex, age, Age);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, address, Address, area, Area);
 	return dto;
 }
 
@@ -44,14 +47,14 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	HouseDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Sex, sex, Age, age);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Address, address);
 	// 生成ID
-	UuidFacade uf;
-	data.setId(uf.genUuid());
+	//UuidFacade uf;
+	//data.setId(uf.genUuid());
 	// 设置创建人
-	data.setCreateBy(dto->getPayload()->getUsername());
+	data.setName(dto->getPayload()->getUsername());
 	// 设置创建时间
-	data.setCreateTime(SimpleDateTimeFormat::format());
+	//data.setCreateTime(HouseDateTimeFormat::format());
 	// 执行数据添加
 	HouseDAO dao;
 	return dao.insert(data) == 1 ? data.getId() : "";
