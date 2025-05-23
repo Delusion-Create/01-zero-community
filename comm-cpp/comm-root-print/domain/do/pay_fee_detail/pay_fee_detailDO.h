@@ -17,14 +17,14 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _PRINTRPT_DO_
-#define _PRINTRPT_DO_
+#ifndef _PAY_FEE_DETAIL_DO_H_
+#define _PAY_FEE_DETAIL_DO_H_
 #include "../DoInclude.h"
 
 /**
  * 示例数据库实体类
  */
-class PrintRptDO
+class PayFeeDetailDO
 {
 	// 费用明细ID
 	CC_SYNTHESIZE(string, detail_id, Detail_id);
@@ -75,7 +75,7 @@ class PrintRptDO
 	// 赠送金额
 	CC_SYNTHESIZE(double, gift_amount, Gift_amount);
 public:
-	PrintRptDO() {
+	PayFeeDetailDO() {
 		detail_id = "";
 		b_id = "";
 		fee_id = "";
@@ -103,5 +103,5 @@ public:
 	}
 };
 
-typedef std::shared_ptr<PrintRptDO> PtrPrintRptDO;
+typedef std::shared_ptr<PayFeeDetailDO> PayFeeDetailDO;
 #endif
