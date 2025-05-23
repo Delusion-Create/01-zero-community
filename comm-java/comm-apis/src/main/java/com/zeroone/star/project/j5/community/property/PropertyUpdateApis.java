@@ -1,6 +1,6 @@
 package com.zeroone.star.project.j5.community.property;
 
-import com.zeroone.star.project.dto.j5.community.property.PropertyAddDTO;
+import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -18,7 +18,7 @@ public interface PropertyUpdateApis {
      * @param addDto
      * @return
      */
-    JsonVO<String> addProperty(PropertyAddDTO addDto);
+    JsonVO<String> addProperty(AddPropertyDTO addDto);
 
     /**
      * 删除房屋产权
