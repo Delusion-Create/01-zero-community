@@ -8,12 +8,14 @@ import com.zeroone.star.project.query.j2.orgmanager.rolePermission.PostRoleCommu
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j2.orgmanager.rolePermission.AssociatedRoleCommunityVO;
 import com.zeroone.star.project.vo.j2.orgmanager.rolePermission.UnassociatedRoleCommunityVO;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/role")
+@Api("组织管理-角色权限-小区授权")
 public class RolePermissionController implements CommunityAuthApis {
 
     @ApiOperation(value = "添加小区授权")
