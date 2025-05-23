@@ -112,7 +112,7 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("table.operation")),
+		label: transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -135,37 +135,108 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 房屋装修_列表查询_VO {
+	房屋编号?: string;
+	联系人?: string;
+	联系电话?: string;
+	房屋状态?: string;
+	延期状态?: string;
+	装修时间?: string;
+	装修申请开始时间?: string;
+	装修申请结束时间?: string;
+}
+
+/** 表格搜索栏变量 双向绑定的变量 */
+const plusSearchModel = ref<房屋装修_列表查询_VO>({
+	房屋编号: "",
+	联系人: "",
+	联系电话: "",
+	房屋状态: "",
+	延期状态: "",
+	装修时间: "",
+	装修申请开始时间: "",
+	装修申请结束时间: "",
+});
+
+/** 表格搜索栏组件 表单配置  */
+const plusSearchColumns = ref<PlusColumn[]>([
+	// 房屋编号
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		prop: "房屋编号",
+		valueType: "input",
+	},
+
+	// 联系人
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
+		prop: "联系人",
+	},
+
+	// 联系电话
+	{
+		prop: "联系电话",
+	},
+
+	// 房屋状态
+	{
+		prop: "房屋状态",
+	},
+
+	// 延期状态
+	{
+		prop: "延期状态",
+	},
+
+	// 装修时间
+	{
+		prop: "装修时间",
+	},
+
+	// 装修申请开始时间
+	{
+		prop: "装修申请开始时间",
+	},
+
+	// 装修申请结束时间
+	{
+		prop: "装修申请结束时间",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	labelWidth: 80,
+	labelPosition: "right",
+	showNumber: 3,
+	columns: [],
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>
