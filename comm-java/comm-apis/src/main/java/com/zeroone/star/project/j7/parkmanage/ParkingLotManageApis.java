@@ -1,5 +1,7 @@
 package com.zeroone.star.project.j7.parkmanage;
 
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingAreaQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -39,22 +41,16 @@ public interface ParkingLotManageApis {
 
     /**
      * 添加停车场
-     * @param num  停车场编号
-     * @param type  停车场类型
-     * @param out_num  外部编码
-     * @param remark  备注
+     * @param insertParkingLotDTO 添加停车场DTO
      * @return 提示信息
      */
-    JsonVO<String> insertParkingLot(String num,String type,String out_num,String remark);
+    JsonVO<String> insertParkingLot(InsertParkingLotDTO insertParkingLotDTO);
 
     /**
      * 修改停车场信息
-     * @param num  停车场编号
-     * @param type  停车场类型
-     * @param out_num  外部编码
-     * @param remark  备注
+     * @param updateParkingLotDTO 修改停车场DTO
      * @return 提示信息
      */
-    JsonVO<String> updateParkingLot(String num,String type,String out_num,String remark);
+    JsonVO<String> updateParkingLot(UpdateParkingLotDTO updateParkingLotDTO);
 
 }
