@@ -29,10 +29,23 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:55
  */
 public interface OwnerVehicleApis {
-    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String car_num);
-
-    JsonVO<PageDTO<ModifyRecordDTO>> queryMemberVehicleList(String car_num);
-
+    /**
+     * 获取车辆修改信息列表（条件+分页）
+     * @param carId
+     * @return
+     */
+    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId);
+    /**
+     * 获取成员车辆信息（条件+分页）
+     * @param carId
+     * @return
+     */
+    JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId);
+    /**
+     * 添加成员车辆
+     * @param memberVehicleDTO
+     * @return
+     */
     JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO);
 
 

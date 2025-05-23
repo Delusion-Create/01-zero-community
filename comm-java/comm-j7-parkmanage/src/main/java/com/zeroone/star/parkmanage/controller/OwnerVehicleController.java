@@ -41,17 +41,17 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
-    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carNum) {
+    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId) {
         return null;
     }
     @ApiOperation(value = "获取成员车辆列表（条件+分页）")
     @GetMapping("member-vehicle")
     @Override
-    public JsonVO<PageDTO<ModifyRecordDTO>> queryMemberVehicleList(String car_num) {
+    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId) {
         return null;
     }
     @ApiOperation(value = "添加成员车辆")
-    @GetMapping("add-member-vehicle")
+    @PostMapping("add-member-vehicle")
     @Override
     public JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO) {
         return null;

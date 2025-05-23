@@ -16,18 +16,18 @@ public class MemberVehicleDTO {
     private String carNum;
     @ApiModelProperty(value = "房屋号",example = "2-1-1")
     private String roomNum;
-    @ApiModelProperty(value = "车辆品牌",example = "宝马")
+    @ApiModelProperty(value = "车辆品牌",example = "宝马X6")
     private String carBrand;
     @ApiModelProperty(value = "车辆类型",example = "家用小汽车")
     private String carType;
     @ApiModelProperty(value = "车辆颜色",example = "白色")
     private String carColor;
-    @ApiModelProperty(value = "业主名字",example = "asasddddd")
+    @ApiModelProperty(value = "业主名字",example = "火娃")
     private String name;
-    @ApiModelProperty(value = "业主电话",example = "19803252837")
+    @ApiModelProperty(value = "业主电话",example = "13811111111")
     private String tel;
-    @ApiModelProperty(value = "车场编号",example = "999999999")
+    @ApiModelProperty(value = "车场编号",example = "1车场")
     private String psNum;
-    @ApiModelProperty(value = "车位编号",example = "9876543200")
+    @ApiModelProperty(value = "车位编号",example = "1车位")
     private String paNum;
 }

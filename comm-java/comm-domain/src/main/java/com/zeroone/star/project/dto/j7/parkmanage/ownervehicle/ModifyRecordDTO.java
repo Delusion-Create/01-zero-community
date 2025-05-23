@@ -13,20 +13,20 @@ import lombok.Data;
 @Data
 @ApiModel(value = "车辆修改记录模型")
 public class ModifyRecordDTO {
-    @ApiModelProperty(value = "车牌号",example = "冀B12121")
+    @ApiModelProperty(value = "车牌号",example = "川B88888",required = true)
     private String carNum;
-    @ApiModelProperty(value = "车牌类型",example = "月租车")
+    @ApiModelProperty(value = "车牌类型",example = "免费车",required = true)
     private String carBrand;
 
-    @ApiModelProperty(value = "车辆类型",example = "家用小汽车")
+    @ApiModelProperty(value = "车辆类型",example = "家用小汽车",required = true)
     private String carType;
     @ApiModelProperty(value = "车颜色",example = "黄色")
     private String carColor;
-    @ApiModelProperty(value = "业主名字",example = "asasddddd")
+    @ApiModelProperty(value = "业主名字",example = "火娃",required = true)
     private String name;
-    @ApiModelProperty(value = "业主电话",example = "19803252837")
+    @ApiModelProperty(value = "业主电话",example = "13811111111",required = true)
     private String tel;
-    @ApiModelProperty(value = "车位状态",example = "车位已释放")
+    @ApiModelProperty(value = "车位状态",example = "车位已释放",required = true)
     private String state;
 
 }
