@@ -34,4 +34,8 @@ public interface DashboardService {
      * @return 小区报修统计数据VO列表
      */
     List<CommunityRepairStatisticsVO> getCommunityRepairStatistics();
+
+
+
+
 }

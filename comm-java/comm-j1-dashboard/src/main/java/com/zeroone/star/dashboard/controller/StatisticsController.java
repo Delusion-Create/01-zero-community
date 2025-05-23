@@ -46,4 +46,5 @@ public class StatisticsController implements StatisticsApis {
     public JsonVO<List<CommunityRepairStatisticsVO>> getCommunityRepairStatistics() {
         return JsonVO.success(dashboardService.getCommunityRepairStatistics());
     }
+
 }
