@@ -21,6 +21,7 @@
 #include "ApiHelper.h"
 #include "space/SpaceMgrController.h"
 #include "CommunitySpaceMgr/SpaceController.h"
+#include "controller/communityvenue/CommunityVenueController.h"
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
 // 简化绑定控制器宏定义
@@ -42,7 +43,7 @@ void Router::initRouter()
 {
 	ROUTER_SIMPLE_BIND(SpaceMgrController);
 	ROUTER_SIMPLE_BIND(SpaceController);
-
+	ROUTER_SIMPLE_BIND(CommunityVenueController);
 }
 
 

@@ -1,4 +1,25 @@
-﻿space:
+﻿venue:
+  get:
+    summary: 分页查询场馆
+  query-by-id:
+    summary: 通过 ID 查询场馆
+  post:
+    summary: 新增场馆
+  put:
+    summary: 修改场馆信息
+  delete:
+    summary: 删除场馆支持批量
+  field:
+    venueId: 场馆编号                       # CommunityVenueDTO 中定义:contentReference[oaicite:9]{index=9}
+    name: 场馆名称                         # CommunityVenueAddDTO 中定义:contentReference[oaicite:10]{index=10}
+    remark: 备注／描述                     # CommunityVenueAddDTO 中定义:contentReference[oaicite:11]{index=11}
+    startTime: 开场时间                     # CommunityVenueAddDTO 中定义:contentReference[oaicite:12]{index=12}
+    endTime: 关场时间                       # CommunityVenueAddDTO 中定义:contentReference[oaicite:13]{index=13}
+    statusCd: 状态（可预约／不可预约）      # CommunityVenueDTO 中定义:contentReference[oaicite:14]{index=14}
+    communityId: 小区ID                     # CommunityVenueDTO 中定义:contentReference[oaicite:15]{index=15}
+    bId: 关联业务ID                         # CommunityVenueDTO 中定义:contentReference[oaicite:16]{index=16}
+    venueIds: 场馆编号列表                  # CommunityVenueDeleteDTO 中定义:contentReference[oaicite:17]{index=17}
+space:
  add-space:
   summary: 添加场地接口
  delete-space: 

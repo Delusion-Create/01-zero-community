@@ -1,4 +1,58 @@
-﻿house_fee: 
+﻿record:
+ get: 
+  receipt_id: 费用项
+  pay_obj: 收费对象
+  cycle: 周期
+  receivable_amount: 应收费用
+  amount: 实收费用 
+  pay_path: 缴费方式
+  pay_period: 缴费阶段
+  pay_time: 缴费时间
+  receive_id: 收银员
+  status_cd: 状态
+  remark: 备注
+  opt: 操作
+detail:
+ get:
+  fee_id: 缴费ID
+  cycle: 周期(单位:月)
+  pay_path: 缴费方式
+  receiveable_amount: 应收金额
+  amount: 实收金额
+  pay_time: 缴费时间
+  start_time: 缴费开始
+  end_time: 缴费结束
+  receive_id: 收银员
+  status_cd: 状态
+  remark: 备注
+  opt: 操作
+modify:
+ get:
+  fee_type: 费用类型
+  fee_project: 收费项目
+  fee_mark: 费用标识
+  pay_for_type: 催缴类型
+  pay_type: 付费类型
+  cycle: 缴费周期
+  useful_period: 有效期
+  fee_unit: 计费单价
+  fee_add: 附加费用
+  deduction: 账户抵扣
+  pay_mobile: 收集缴费
+  carring_method: 进位方式
+  decimal_points: 保留小数
+  actions: 动作
+  oporator: 操作人
+  opt_time: 操作时间
+menu-catalog:
+ record: 
+  summary: 获取缴纳记录（条件+分页）
+ detail: 
+  summary: 获取缴纳记录详情
+ modify: 
+  summary: 获取费用修改记录（条件+分页）
+
+house_fee: 
  add: 
   fee_type: 费用类型
   charge_project: 收费项目

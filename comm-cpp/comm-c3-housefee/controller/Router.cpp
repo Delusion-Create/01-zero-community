@@ -21,6 +21,9 @@
 #include "ApiHelper.h"
 #include "house_pay_fee/HousePayFeeController.h"
 #include "HouseFeeMgr/HouseFee/HouseFeeController.h"
+#include "menu-mgr/catalog/HouseFeeController.h"
+#include "menu-mgr/catalog/detailController.h"
+#include "menu-mgr/catalog/modifyController.h"
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
@@ -48,5 +51,8 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(HousePayFeeController);
 	ROUTER_SIMPLE_BIND(HouseFeeController);
+	ROUTER_SIMPLE_BIND(HouseFeeController);
+	ROUTER_SIMPLE_BIND(detailController);
+	ROUTER_SIMPLE_BIND(modifyController);
 }
 
