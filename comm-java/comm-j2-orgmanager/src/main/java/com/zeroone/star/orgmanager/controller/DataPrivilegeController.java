@@ -26,30 +26,30 @@ import org.springframework.web.bind.annotation.*;
 public class DataPrivilegeController implements DataPrivilegeApis {
 
     @Override
-    @ApiOperation(value = "查询数据权限分页类表")
+    @ApiOperation(value = "获取数据权限列表（条件+分页）")
     @GetMapping("/dataPrivilege")
-    public JsonVO<PageDTO<DataPrivilegeQuery>> queryDataPrivilege(DataPrivilegeQuery query) {
+    public JsonVO<PageDTO<DataPrivilegeQuery>> queryDataPrivilege( DataPrivilegeQuery query) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "添加数据权限")
-    @GetMapping
-    public JsonVO<String> addDataPrivilege(DataPrivilegeAddDTO addDTO) {
+    @PostMapping("/add")
+    public JsonVO<String> addDataPrivilege(@RequestBody DataPrivilegeAddDTO addDTO) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "修改数据权限")
-    @PostMapping()
-    public JsonVO<String> modifyDataPrivilege(DataPrivilegeDTO updateDTO) {
+    @PutMapping("/update")
+    public JsonVO<String> modifyDataPrivilege(@RequestBody DataPrivilegeDTO updateDTO) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "删除数据权限")
     @ApiImplicitParam(name = "dpId", value = "编号", required = true )
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete")
     public JsonVO<String> removeDataPrivilege(String dpId) {
         return null;
     }

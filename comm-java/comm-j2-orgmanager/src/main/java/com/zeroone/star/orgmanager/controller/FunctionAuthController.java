@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Api(tags = "组织管理-角色授权-功能授权")
+@Api(tags = "组织管理-角色权限-功能授权")
 @RestController
 @RequestMapping("/role")
 public class FunctionAuthController implements FunctionAuthApis {
