@@ -22,7 +22,7 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @ApiOperation("查询发票抬头数据")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(@RequestBody InvoicetitleQuery query) {
+    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(InvoicetitleQuery query) {
         return null;
     }
     @ApiOperation("添加发票抬头数据")
