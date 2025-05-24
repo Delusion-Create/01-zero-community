@@ -97,7 +97,7 @@ const { t, locale, translationCh, translationEn } = useTranslationLang();
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
-			<span class="set-icon navbar-bg-hover" :title="t('buttons.pureOpenSystemSet')" @click="onPanel">
+			<span class="set-icon navbar-bg-hover" :title="t('common.buttons.pureOpenSystemSet')" @click="onPanel">
 				<IconifyIconOffline :icon="Setting" />
 			</span>
 		</div>

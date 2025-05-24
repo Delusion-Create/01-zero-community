@@ -417,8 +417,8 @@ onUnmounted(() => removeMatchMedia);
 					<el-switch
 						v-model="settings.greyVal"
 						inline-prompt
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="greyChange"
 					/>
 				</li>
@@ -427,8 +427,8 @@ onUnmounted(() => removeMatchMedia);
 					<el-switch
 						v-model="settings.weakVal"
 						inline-prompt
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="weekChange"
 					/>
 				</li>
@@ -437,8 +437,8 @@ onUnmounted(() => removeMatchMedia);
 					<el-switch
 						v-model="settings.tabsVal"
 						inline-prompt
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="tagsChange"
 					/>
 				</li>
@@ -447,8 +447,8 @@ onUnmounted(() => removeMatchMedia);
 					<el-switch
 						v-model="settings.hideFooter"
 						inline-prompt
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="hideFooterChange"
 					/>
 				</li>
@@ -459,8 +459,8 @@ onUnmounted(() => removeMatchMedia);
 						inline-prompt
 						:active-value="true"
 						:inactive-value="false"
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="logoChange"
 					/>
 				</li>
@@ -471,8 +471,8 @@ onUnmounted(() => removeMatchMedia);
 					<el-switch
 						v-model="settings.multiTagsCache"
 						inline-prompt
-						:active-text="t('buttons.pureOpenText')"
-						:inactive-text="t('buttons.pureCloseText')"
+						:active-text="t('common.buttons.pureOpenText')"
+						:inactive-text="t('common.buttons.pureCloseText')"
 						@change="multiTagsCacheChange"
 					/>
 				</li>
