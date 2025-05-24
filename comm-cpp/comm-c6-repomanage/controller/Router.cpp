@@ -24,6 +24,9 @@
 #include "arredet/ArredetController.h"
 #include "datastat/DatastatController.h"
 #include "expesum/ExpesumController.h"
+#include "expedet/ExpedetController.h"
+#include "oerpaydet/OerpaydetController.h"
+#include "paydet/PaydetController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -56,10 +59,14 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(DatastatController);
+	ROUTER_SIMPLE_BIND(ExpeSumController);
+	ROUTER_SIMPLE_BIND(FeeRateController);
+	ROUTER_SIMPLE_BIND(ExpedetController);
 	ROUTER_SIMPLE_BIND(ExperemController);
 	ROUTER_SIMPLE_BIND(ArredetController);
-	ROUTER_SIMPLE_BIND(DatastatController);
-	ROUTER_SIMPLE_BIND(FeeRateController);
+	//ROUTER_SIMPLE_BIND(PaydetController);
+	ROUTER_SIMPLE_BIND(OerPayDetController);
 }
 
 #ifdef HTTP_SERVER_DEMO

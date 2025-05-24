@@ -40,6 +40,7 @@ class ExpeRemPageJsonVO : public JsonVO<ExpeRemPageDTO::Wrapper> {
 	DTO_INIT(ExpeRemPageJsonVO, JsonVO<ExpeRemPageDTO::Wrapper>);
 };
 
+///////////
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_EXPEREM_VO_

@@ -51,3 +51,14 @@ FeeItemRatePageJsonVO::Wrapper FeeRateController::execQueryFeeItemRates(const Fe
     //jvo->success(result);
     return {};
 }
+
+
+///////////////
+ExpeSumJsonVO::Wrapper ExpeSumController::execQueryExpeSum(const ExpeSumQuery::Wrapper& query) {
+    return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ExpeSumController::execExport(const ExpeSumQuery::Wrapper& query)
+{
+    return {};
+}

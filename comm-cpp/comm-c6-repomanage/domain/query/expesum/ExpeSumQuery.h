@@ -43,6 +43,24 @@ class FeeItemRateQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, overdueRatioRange, ZH_WORDS_GETTER("fee-summary.field.overdueRange"));
 };
 
+/////////////
+//分页查询对象
+class ExpeSumQuery :public PageQuery
+{
+	DTO_INIT(ExpeSumQuery, PageQuery);
+	//时间
+	API_DTO_FIELD_DEFAULT(String, time, ZH_WORDS_GETTER("expe_sum.time"));
+	//费用项ID
+	API_DTO_FIELD_DEFAULT(String, feeItemId, ZH_WORDS_GETTER("expe_sum.feeItemId"));
+	//费用项名称	
+	API_DTO_FIELD_DEFAULT(String, feeItemName, ZH_WORDS_GETTER("expe_sum.feeItemName"));
+	//应收金额(单位:元)	
+	API_DTO_FIELD_DEFAULT(Float32, receivableAmount, ZH_WORDS_GETTER("expe_sum.receivableAmount"));
+	//实收金额(单位:元)
+	API_DTO_FIELD_DEFAULT(Float32, receivedAmount, ZH_WORDS_GETTER("expe_sum.receivedAmount"));
+
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_FEERATEQUERY_H_

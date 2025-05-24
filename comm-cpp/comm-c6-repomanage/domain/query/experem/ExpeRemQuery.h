@@ -43,6 +43,29 @@ class ExpeRemQuery : public PageQuery
 	// ·ÑÓÃÏî
 	API_DTO_FIELD_DEFAULT(String, logColumn, ZH_WORDS_GETTER("experem.field.logColumn"));
 
+
+
+	///////////
+	DTO_FIELD(String, BuildingNo);
+	DTO_FIELD_INFO(BuildingNo) {
+		info->description = ZH_WORDS_GETTER("experem.field.BuildingNo");
+	}
+
+	DTO_FIELD(String, Name);
+	DTO_FIELD_INFO(Name) {
+		info->description = ZH_WORDS_GETTER("experem.field.Name");
+	}
+
+	DTO_FIELD(String, Telephone);
+	DTO_FIELD_INFO(Telephone) {
+		info->description = ZH_WORDS_GETTER("experem.field.Telephone");
+	}
+
+	DTO_FIELD(String, Expenses);
+	DTO_FIELD_INFO(Expenses) {
+		info->description = ZH_WORDS_GETTER("experem.field.Expenses");
+	}
+
 };
 
 #include OATPP_CODEGEN_END(DTO)

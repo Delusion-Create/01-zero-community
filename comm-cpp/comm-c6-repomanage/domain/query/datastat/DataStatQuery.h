@@ -25,10 +25,10 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 数据统计查询对象
+ * 费用统计查询对象
  */
-class DataStatQuery : public PageQuery {
-	DTO_INIT(DataStatQuery, PageQuery);
+class ExpenseStatQuery : public PageQuery {
+	DTO_INIT(ExpenseStatQuery, PageQuery);
 
 	// 开始日期，格式：yyyy-MM-dd
 	DTO_FIELD(String, startDate);
@@ -42,10 +42,97 @@ class DataStatQuery : public PageQuery {
 		info->description = ZH_WORDS_GETTER("datastat.field.endDate");
 	}
 
-	// 查询类型：0-费用统计 1-工单统计 2-出入统计 3-其他统计 4-全部
-	DTO_FIELD(Int32, type) = 4;
-	DTO_FIELD_INFO(type) {
-		info->description = ZH_WORDS_GETTER("datastat.field.type");
+	// 社区ID
+	DTO_FIELD(String, communityId);
+	DTO_FIELD_INFO(communityId) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityId");
+	}
+
+	// 社区名称
+	DTO_FIELD(String, communityName);
+	DTO_FIELD_INFO(communityName) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityName");
+	}
+};
+
+/**
+ * 工单统计查询对象
+ */
+class WorkOrderStatQuery : public PageQuery {
+	DTO_INIT(WorkOrderStatQuery, PageQuery);
+
+	// 开始日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, startDate);
+	DTO_FIELD_INFO(startDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.startDate");
+	}
+
+	// 结束日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, endDate);
+	DTO_FIELD_INFO(endDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.endDate");
+	}
+
+	// 社区ID
+	DTO_FIELD(String, communityId);
+	DTO_FIELD_INFO(communityId) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityId");
+	}
+
+	// 社区名称
+	DTO_FIELD(String, communityName);
+	DTO_FIELD_INFO(communityName) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityName");
+	}
+};
+
+/**
+ * 出入统计查询对象
+ */
+class AccessStatQuery : public PageQuery {
+	DTO_INIT(AccessStatQuery, PageQuery);
+
+	// 开始日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, startDate);
+	DTO_FIELD_INFO(startDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.startDate");
+	}
+
+	// 结束日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, endDate);
+	DTO_FIELD_INFO(endDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.endDate");
+	}
+
+	// 社区ID
+	DTO_FIELD(String, communityId);
+	DTO_FIELD_INFO(communityId) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityId");
+	}
+
+	// 社区名称
+	DTO_FIELD(String, communityName);
+	DTO_FIELD_INFO(communityName) {
+		info->description = ZH_WORDS_GETTER("datastat.field.communityName");
+	}
+};
+
+/**
+ * 其他统计查询对象
+ */
+class OtherStatQuery : public PageQuery {
+	DTO_INIT(OtherStatQuery, PageQuery);
+
+	// 开始日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, startDate);
+	DTO_FIELD_INFO(startDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.startDate");
+	}
+
+	// 结束日期，格式：yyyy-MM-dd
+	DTO_FIELD(String, endDate);
+	DTO_FIELD_INFO(endDate) {
+		info->description = ZH_WORDS_GETTER("datastat.field.endDate");
 	}
 
 	// 社区ID

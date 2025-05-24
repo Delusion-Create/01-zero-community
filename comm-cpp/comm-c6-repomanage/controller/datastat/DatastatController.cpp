@@ -23,14 +23,22 @@
 #include <SimpleDateTimeFormat.h>
 #include <controller/ApiDeclarativeServicesHelper.h>
 
-DataStatPageJsonVO::Wrapper DatastatController::execQueryDataStat(const DataStatQuery::Wrapper& query) {
+ExpenseStatPageJsonVO::Wrapper DatastatController::execQueryExpenseStat(const ExpenseStatQuery::Wrapper& query) {
     return {};
 }
 
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportDataStat(const DataStatQuery::Wrapper& query) {
+WorkOrderStatPageJsonVO::Wrapper DatastatController::execQueryWorkOrderStat(const WorkOrderStatQuery::Wrapper& query) {
     return {};
 }
 
+AccessStatPageJsonVO::Wrapper DatastatController::execQueryAccessStat(const AccessStatQuery::Wrapper& query) {
+    return {};
+}
+
+OtherStatPageJsonVO::Wrapper DatastatController::execQueryOtherStat(const OtherStatQuery::Wrapper& query) {
+    return {};
+}
+//
 DataStatMethodVO::Wrapper DatastatController::executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query) {
 	return {};
 }
@@ -40,6 +48,11 @@ DataStatQianfeiVO::Wrapper DatastatController::executeQueryQianfei(const oatpp::
 }
 DataStatDetailCostVO::Wrapper DatastatController::executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query) {
 	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper& query)
+{
+	return std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>();
 }
 
 DataStatFinalCostVO::Wrapper DatastatController::executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query)

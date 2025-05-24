@@ -1,20 +1,9 @@
 ﻿experem:
  get:
-  summary: 获取预缴费用提醒列表分表数据
- post:
-  summary: 新增一条示例数据
- put:
-  summary: 修改一条示例数据
- delete:
-  summary: 删除数据支持批量
- query-by-id:
-  summary: 通过ID获取单条数据
+  summary: 获取预缴费用提醒列表
  export:
-  summary: 导出预缴费用提醒表
- query-one:
-  summary: 使用声明式服务查询一条数据
- query-all:
-  summary: 使用声明式服务查询多条数据
+  summary: 导出预缴费用提醒
+  summary2: 导出到期费用提醒
  field:
   id: 编号
   assets: 房号/车辆/合同
@@ -33,20 +22,33 @@
   status: 状态
   note: 备注
   operation: 操作
+  daysToStart: 距离费用开始时间（天）
+  BuildingNo: 房屋编号/合同  
+  Name: 业主名称
+  Telephone: 业主手机号
+  Expenses: 费用项
+ query:
+  summary: 获取到期费用提醒列表
+  Expenses: 物业费
+  Name: 张三
 
 arredet:
- query: 查询欠费明细表 
- export: 导出欠费明细表
+ query: 获取欠费明细列表 
+ export: 导出欠费明细
  id: 费用编号
  room: 房号 
  ow: 业主
  owt: 业主电话
  area: 面积
  ei: 费用项
+ ad: 欠费时长
+ aa: 欠费金额  
+ dool: 栋
+ dan: 单元
+ fwbh: 房屋编号
  st: 开始时间
  et: 结束时间
- ad: 欠费时长
- aa: 欠费金额 
+ filename: 欠费明细文件名
 
 datastat:
  costs:
@@ -109,10 +111,6 @@ datastat:
   houseReturnCount: 退房数
   pointsUsed: 积分使用数
  field:
-  expenseStat: 费用统计类
-  workOrderStat: 工单统计类
-  accessStat: 出入统计类
-  otherStat: 其他统计类
   startDate: 开始日期
   endDate: 结束日期
   type: 查询类型
@@ -151,9 +149,10 @@ datastat:
   endtime: 结束时间
   phone: 手机号
  get:
-  summary: 获取数据统计
- export:
-  summary: 导出所有数据
+  expense: 费用类统计
+  workOrder: 工单类统计
+  access: 出入类统计
+  other: 其他类统计
  query-shishou: 
   summary: 实收统计
  query-shishou-detail: 
@@ -163,7 +162,96 @@ datastat:
  query-qianfei: 
   summary: 欠费统计
  optional: 可选查询条件
+ export:
+  summary: 导出
 
 test:
-     inf1: 楼栋收费率查询
-     inf2: 费用项收费率查询
+ inf1: 楼栋收费率
+ inf2: 费用项收费率
+fee-summary.field:
+ buildingIds: 楼栋号
+ periodRange: 查询范围
+ aymentRate: 付费率
+ ownerName: 业主名字
+ ownerPhone: 业主手机号
+ communityIds: 小区号
+ feeTypes: 费用类型
+ roomIds: 房间号
+ totalAmount: 应收总金额
+ paidAmount: 实收总金额
+ reportTime: 数据生成时间
+expedet:
+ get: 
+  summary: 获取费用明细列表
+ field:
+  startTime: 开始时间
+  endTime: 结束时间
+  HourseID: 房屋编号
+  ContractName: 合同名称
+  ProprietorName: 业主姓名
+  PlateNumber: 车牌号
+  PhoneNumber: 手机号
+  options: 房屋编号/合同名称/车牌号
+ export: 
+  summary: 导出费用明细
+
+oerpaydet-catalog:
+ get: 
+  summary: 获取业主缴费明细列表 
+ field:
+  feeCategory: 项目大类
+  feeItem: 收费项目
+  roomNumber: 房屋编号
+  ownerName: 业主名称
+  year: 年份
+oerpaydet-export:
+ export:
+  summary: 导出业主缴费明细
+ field:
+  feeItem: 收费项目
+  roomNumber: 房屋编号
+  ownerName: 业主名称
+  total: 合计
+  receivable: 应收
+  prepaid: 预收
+  month1: 1月
+  month2: 2月
+  month3: 3月
+  month4: 4月
+  month5: 5月
+  month6: 6月
+  month7: 7月
+  month8: 8月
+  month9: 9月
+  month10: 10月
+  month11: 11月
+  month12: 12月
+
+expesum:
+ searchsum: 获取汇总数据
+ time: 费用记录时间
+ feeItemId: 费用项ID
+ feeItemName: 费用项名称
+ receivableAmount: 应收金额（单位元）
+ receivedAmount: 实收金额（单位元）
+ records: 当前页的费用记录列表
+ export: 导出汇总数据
+common:
+ pageIndex: 当前页码，从1开始
+ pageSize: 每页记录数
+ totalPages: 总页数
+ totalRecords: 总记录数
+
+payet:
+ list: 获取缴费明细列表
+ export: 导出缴费明细
+ orderNumber: 订单号
+ houseNumberPropertyOwner: 房号 / 业主
+ expenseTypeItem: 费用类型 > 费用项
+ expenseStatus: 费用状态
+ paymentMethod: 支付方式
+ paymentPeriod : 缴费时间段
+ paymentTime: 缴费时间
+ cashier: 收银员
+ dueReceiveAmount: 应缴 / 应收金额 (元)
+ amountReceived: 实收金额 (元)：

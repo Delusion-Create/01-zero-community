@@ -2,7 +2,7 @@
 /*
  Copyright Zero One Star. All rights reserved.
 
- @Author: awei
+ @Author:
  @Date: 2025/05/17 20:01:27
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,8 +17,8 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _MENUCATALOGCONTROLLER_H_
-#define _MENUCATALOGCONTROLLER_H_
+#ifndef _ARREDETCONTROLLER_H_
+#define _ARREDETCONTROLLER_H_
 
 #include "domain/vo/arredet/ArreDetVO.h"
 #include "domain/dto/arredet/ArredetDTO.h"
@@ -39,12 +39,15 @@ public: // 定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("menu-catalog.field.name"), "index", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "storeType", ZH_WORDS_GETTER("menu-catalog.field.storeType"), "800900000003", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "isShow", ZH_WORDS_GETTER("menu-catalog.field.isShow"), "Y", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "dool", ZH_WORDS_GETTER("arredet.dool"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "dan", ZH_WORDS_GETTER("arredet.dan"), "2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fwbh", ZH_WORDS_GETTER("arredet.fwbh"), "3", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "st", ZH_WORDS_GETTER("arredet.st"), "4", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "et", ZH_WORDS_GETTER("arredet.et"), "5", false);
+
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/arredet-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/arredet-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, ArredetQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -52,15 +55,20 @@ public: // 定义接口
 	}
 
 	ENDPOINT_INFO(downloadFile) {
-		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("arredet.export"), Void);
+
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("arredet.export"), oatpp::Void);
 
 		// 定义授权参数
-		API_DEF_ADD_AUTH();
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "dool", ZH_WORDS_GETTER("arredet.dool"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "dan", ZH_WORDS_GETTER("arredet.dan"), "2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fwbh", ZH_WORDS_GETTER("arredet.fwbh"), "3", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "st", ZH_WORDS_GETTER("arredet.st"), "4", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "et", ZH_WORDS_GETTER("arredet.et"), "5", false);
 
-		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("file.field.filename"), "quality_codes", true);
 	}
 	// 定义端点
-	ENDPOINT(API_M_GET, "/arredet-export", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/arredet-export", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return execDownloadFile(filename);
 	}
 
