@@ -14,8 +14,8 @@ import java.util.Date;
 @ApiModel("巡检明细查询模型")
 public class DetailQuery extends PageQuery {
 
-    @ApiModelProperty(value = "巡检人名称",example = "张三")
-    private String act_user_name;
+    @ApiModelProperty(value = "计划巡检人名称",example = "张三")
+    private String plan_user_name;
 
     @ApiModelProperty(value = "巡检点开始时间", example = "2024-01-11 11:11:11")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
