@@ -1,6 +1,5 @@
 package com.zeroone.star.project.j4.datamanager;
 
-import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
@@ -17,8 +16,6 @@ import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
-import java.util.Map;
-
 
 /**
  * @Author: dashuai
