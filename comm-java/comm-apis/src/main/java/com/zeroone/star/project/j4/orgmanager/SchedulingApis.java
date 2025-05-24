@@ -6,7 +6,6 @@ import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
@@ -134,11 +133,11 @@ public interface SchedulingApis {
     *@param AssociatedPersonnelDTO 添加员工信息
     *@return ture or false
      */
-    JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO);
+    JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO);
 
     /*2. 删除关联人员
     *@param 工作人员id
     *@return ture or false
      */
-    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody String user_id);
+    JsonVO deleteAssociatedPersonnel(@RequestBody int  user_id);
 }

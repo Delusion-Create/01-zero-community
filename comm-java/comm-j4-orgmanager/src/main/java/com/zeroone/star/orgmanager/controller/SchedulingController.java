@@ -8,7 +8,6 @@ import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.j4.orgmanager.SchedulingApis;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -89,18 +88,18 @@ public class SchedulingController implements SchedulingApis {
 
 
     private AddAssociatedPersonnelService addAssociatedPersonnelService;
-    @ApiOperation("添加关联人员")
+    @ApiOperation("添加排班关联人员")
     @PostMapping("/save-Associated-Personnel")
     @Override
-    public JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
+    public JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
         addAssociatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
         return null;
     }
 
-    @ApiOperation("删除关联人员")
+    @ApiOperation("删除排班关联人员")
     @DeleteMapping("/delete-Associated-Personnel")
     @Override
-    public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
+    public JsonVO deleteAssociatedPersonnel(int userID) {
         return null;
     }
 
