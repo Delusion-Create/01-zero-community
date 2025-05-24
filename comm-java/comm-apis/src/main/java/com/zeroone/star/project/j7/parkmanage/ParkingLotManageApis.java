@@ -8,7 +8,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 

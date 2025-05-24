@@ -2,8 +2,11 @@ package com.zeroone.star.parkmanage.controller;
 
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ReviewApplicationDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingApplyApis;
+import com.zeroone.star.project.query.j7.parkmanage.parkingapply.GetParkingApplyQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -40,6 +43,14 @@ public class ParkingApplyController implements ParkingApplyApis {
     public JsonVO<String> removeApply(String applyId) {
         return null;
     }
+
+    @ApiOperation(value = "获取申请列表（条件+分页）")
+    @GetMapping("query")
+    @Override
+    public JsonVO<PageDTO<AddApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query){
+        return null;
+    }
+
 
     @ApiOperation(value = "审核申请")
     @PutMapping("review")

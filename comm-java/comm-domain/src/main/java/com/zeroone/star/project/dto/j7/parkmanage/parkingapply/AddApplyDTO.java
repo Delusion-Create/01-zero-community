@@ -9,6 +9,7 @@ import java.util.Date;
 @ApiModel("添加停车申请模型")
 @Data
 public class AddApplyDTO  {
+
     @ApiModelProperty(value = "车牌号", example = "黑AR7970",required = true)
     private String carNum;
     @ApiModelProperty(value = "汽车品牌", example = "23",required = true)
@@ -21,14 +22,13 @@ public class AddApplyDTO  {
     private Date startTime;
     @ApiModelProperty(value = "结束时间", example = "2025-01-17 11:55:00",required = true)
     private Date endTime;
+
     @ApiModelProperty(value = "申请人", example = "成龙",required = true)
     private String applyPersonName;
     @ApiModelProperty(value = "申请人电话", example = "13345674567",required = true)
     private String applyPersonLink;
+
     @ApiModelProperty(value = "备注", example = "审核意见：可以通过")
     private String remark;
 
 }
-
-
-

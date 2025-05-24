@@ -17,6 +17,12 @@ import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 
 import java.util.List;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
+import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
+import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author neko
@@ -124,6 +130,19 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "续租车位")
     @PutMapping("/renew-parking-space-lease")
     public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(@RequestBody RenewParkingSpaceLeaseDTO dto) {
+        return null;
+    }
+    @ApiOperation(value = "修改成员车辆")
+    @PutMapping("add-owner-vehicle")
+    @Override
+    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO reviewApplicationDTO){
+        return null;
+    }
+
+    @ApiOperation(value = "删除成员车辆")
+    @DeleteMapping("delete-owner-vehicle")
+    @Override
+    public JsonVO<String> deleteOwnerVehicle(String carId){
         return null;
     }
 }
