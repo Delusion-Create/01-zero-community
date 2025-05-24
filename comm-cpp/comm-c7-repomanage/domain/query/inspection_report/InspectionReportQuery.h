@@ -1,0 +1,29 @@
+#pragma once
+#ifndef _INSPECTIONREPORTQUERY_H_
+#define _INSPECTIONREPORTQUERY_H_
+#include "../../GlobalInclude.h"
+#include "domain/query/PageQuery.h"
+
+#include OATPP_CODEGEN_BEGIN(DTO)
+/**
+ * 巡检统计列表分页查询对象
+ */
+class InspectionReportQuery : public PageQuery
+{
+	DTO_INIT(InspectionReportQuery, PageQuery);
+	// 起始日期
+	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("inspection-report.field.startdate"));
+	//截止日期
+	API_DTO_FIELD_DEFAULT(String, deadline, ZH_WORDS_GETTER("inspection-report.field.deadline"));
+};
+/**
+ * 今日巡检列表分页查询对象
+ */
+class todayInspectionTableQuery : public PageQuery
+{
+	DTO_INIT(todayInspectionTableQuery, PageQuery);
+	//今天的日期
+	API_DTO_FIELD_DEFAULT(String, todayDate, ZH_WORDS_GETTER("inspection-report.field.today"));
+};
+#include OATPP_CODEGEN_END(DTO)
+#endif // !_INSPECTIONREPORTQUERY_H_

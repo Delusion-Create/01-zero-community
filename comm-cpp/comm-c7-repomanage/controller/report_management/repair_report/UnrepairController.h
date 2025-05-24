@@ -24,7 +24,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/repair-report/Unrepair-summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-report/unrepair-summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -43,7 +43,7 @@ public:
 	}
 
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/repair-report/Unreport-export", exportUnrepair, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-report/unreport-export", exportUnrepair, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(UserQuery, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果

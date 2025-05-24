@@ -1,0 +1,30 @@
+#pragma once
+#ifndef _CLASSIFICATIONTABlE_QUERY_H_
+#define _CLASSIFICATIONTABlE_QUERY_H_
+
+#include "../../GlobalInclude.h"
+#include "domain/query/PageQuery.h"
+
+#include OATPP_CODEGEN_BEGIN(DTO)
+
+/**
+ * 分页查询对象
+ */
+class ClassificationTableQuery : public PageQuery
+{
+	DTO_INIT(ClassificationTableQuery, PageQuery);
+	DTO_FIELD(String, public_area);
+	DTO_FIELD_INFO(public_area) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.public_area");
+	}
+	DTO_FIELD(String, repair_type);
+	DTO_FIELD_INFO(repair_type) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.repair_type");
+	}
+	DTO_FIELD(Int32, num);
+	DTO_FIELD_INFO(num) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
+	}
+};
+#include OATPP_CODEGEN_END(DTO)
+#endif // !_CLASSIFICATIONTABlE_QUERY_

@@ -1,10 +1,5 @@
 #include "stdafx.h"
 #include "UnrepairController.h"
-#include "../../../arch-demo/service/sample/SampleService.h"
-#include "../ApiDeclarativeServicesHelper.h"
-#include "ExcelComponent.h"
-#include "SimpleDateTimeFormat.h"
-
 
 // 分页查询报修未完成数据
 UnrepairPageJsonVO::Wrapper UnrepairController::execQueryAll(const UnrepairQuery::Wrapper& query) {
