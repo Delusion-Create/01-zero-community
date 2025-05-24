@@ -55,11 +55,9 @@ insepction-report:
   startdate: 开始日期
 
 # cat
-test:
- summary: 这是一个测试接口
 owner-payment-detail:
  get:
-  summary: 分页查询业主缴费明细
+  summary: 获取业主缴费明细列表（条件+分页）
  field:
   ownerName: 业主
   roomNum: 房屋编号
@@ -70,9 +68,9 @@ owner-payment-detail:
   receivedAmount: 预收费用
   feeTypeCd: 收费大类
   pfYear: 年份
-owner-payment-exrort:
+owner-payment-export:
  export:
-  summary: 分页导出业主缴费明细
+  summary: 导出业主缴费明细
  field:
   fileName: 文件名称
   fileType: 文件类型
