@@ -146,21 +146,21 @@ const plusSearchModel = ref(plusSearchModelRef);
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 物业编号
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		label: transformI18n($t("operation-team_data-manage.property-management-company.propertyManagementNumber")),
 		prop: "物业编号",
 		valueType: "input",
 	},
 
 	// 物业名称
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
+		label: transformI18n($t("operation-team_data-manage.property-management-company.name")),
 		prop: "物业名称",
 		valueType: "input",
 	},
 
 	// 物业电话
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
+		label: transformI18n($t("operation-team_data-manage.property-management-company.phone")),
 		prop: "物业电话",
 		valueType: "input",
 		fieldProps: {
@@ -203,10 +203,16 @@ async function handleSearch() {
 					<template #operation="{ row }">
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.datas.manageCommunity")) }} </ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.manageCommunity")) }}
+						</ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.pureLogin")) }} </ElButton>
-						<ElButton type="warning"> {{ transformI18n($t("common.datas.limitLogin")) }} </ElButton>
-						<ElButton type="warning"> {{ transformI18n($t("common.datas.resetPassword")) }} </ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.limitLogin")) }}
+						</ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.resetPassword")) }}
+						</ElButton>
 					</template>
 				</PureTable>
 			</template>

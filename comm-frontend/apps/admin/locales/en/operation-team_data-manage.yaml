@@ -1,0 +1,8 @@
+# 物业公司
+property-management-company:
+  manageCommunity: Manage Community
+  limitLogin: Limit Login
+  resetPassword: Reset Password
+  propertyManagementNumber: property management number
+  name: name
+  phone: phone

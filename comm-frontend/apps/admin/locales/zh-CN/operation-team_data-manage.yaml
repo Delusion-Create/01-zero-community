@@ -1,0 +1,8 @@
+# 物业公司
+property-management-company:
+  manageCommunity: 管理小区
+  limitLogin: 限制登录
+  resetPassword: 重置密码
+  propertyManagementNumber: 物业编号
+  name: 名称
+  phone: 电话
