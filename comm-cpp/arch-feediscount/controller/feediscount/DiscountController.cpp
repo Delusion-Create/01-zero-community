@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "controller/discountset/DiscountController.h"
-#include "domain/query/discountset/DiscountQuery.h"
-#include "domain/vo/discountset/DiscountVo.h"
+#include "controller/feediscount/DiscountController.h"
+#include "domain/query/feediscount/DiscountQuery.h"
+#include "domain/vo/feediscount/DiscountVo.h"
 
 StringJsonVO::Wrapper DiscountController::execAddDiscount(const DiscountAddDTO::Wrapper& dto, const PayloadDTO& payload) {
 	auto jvo = StringJsonVO::createShared();

@@ -3,10 +3,10 @@
 
 #include "domain/GlobalInclude.h"
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/do/discountset/DiscountDo.h"
-#include "domain/dto/discountset/DiscountDto.h"
-#include "domain/vo/discountset/DiscountVo.h"
-#include "domain/query/discountset/DiscountQuery.h"
+#include "domain/do/feediscount/DiscountDo.h"
+#include "domain/dto/feediscount/DiscountDto.h"
+#include "domain/vo/feediscount/DiscountVo.h"
+#include "domain/query/feediscount/DiscountQuery.h"
 
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
@@ -21,7 +21,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT("POST", "/ops/add-ops", addDiscount, BODY_DTO(DiscountAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("POST", "/discount/add-discount", addDiscount, BODY_DTO(DiscountAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_RESP_VO(execAddDiscount(dto,authObject->getPayload()));
 	}
 
@@ -31,7 +31,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT("PUT", "/ops/modify-ops", modifyDiscount, BODY_DTO(DiscountChangeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("PUT", "/discount/modify-discount", modifyDiscount, BODY_DTO(DiscountChangeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_RESP_VO(execModifyDiscount(dto, authObject->getPayload()));
 	}
 
@@ -41,7 +41,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT("DELETE", "/ops/modify-ops", deleteDiscount, BODY_DTO(DiscountDeleteDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("DELETE", "/discount/delete-discount", deleteDiscount, BODY_DTO(DiscountDeleteDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_RESP_VO(execDeleteDiscount(dto, authObject->getPayload()));
 	}
 
@@ -59,7 +59,7 @@ public:
 
 		API_DEF_ADD_RSP_JSON_WRAPPER(DiscountPageJsonVO);
 	}
-	ENDPOINT("get", "/ops/list-ops", getDiscount, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("get", "/discount/list-discount", getDiscount, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery,DiscountQuery,queryParams);
 		API_HANDLER_RESP_VO(execQueryDiscount(userQuery, authObject->getPayload()));
 	}
