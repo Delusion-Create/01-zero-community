@@ -3,3 +3,8 @@ server:
 spring:
   application:
     name: ${sn.dashboard}
+  redis:
+    host: ${redis.host}
+    port: ${redis.port}
+    database: 0
+    timeout: 5000ms
