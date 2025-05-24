@@ -32,7 +32,7 @@ const getLabel = computed(() => (item) => t(item.name) + (item.list.length > 0 ?
 					class="dropdown-tabs"
 					:style="{ width: notices.length === 0 ? '200px' : '330px' }"
 				>
-					<el-empty v-if="notices.length === 0" :description="t('status.pureNoMessage')" :image-size="60" />
+					<el-empty v-if="notices.length === 0" :description="t('common.status.pureNoMessage')" :image-size="60" />
 					<span v-else>
 						<template v-for="item in notices" :key="item.key">
 							<el-tab-pane :label="getLabel(item)" :name="`${item.key}`">
