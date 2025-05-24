@@ -1,0 +1,41 @@
+﻿repair-todo:
+  show:
+    repair-id: 必填，请填写工单编号:822023080257540003
+  field:
+    repair-id: 工单编号
+    repair-name: 报修人姓名
+    tel: 报修人电话
+    repair-type: 报修类型
+    state: 报修状态
+    create-time: 提交时间
+    start-time: 开始时间
+    end-time: 结束时间
+    context: 具体操作
+  modify:
+    finish: 报修管理-报修待办-办结
+    suspend: 报修管理-报修待办-暂停
+repairtodo:
+  repair-todo:
+    repair-id-default: 必填 ，报修人工单编号
+    repair-name-default: 必填,报修人姓名
+    tel-default: 必填，报修人电话
+    repair-type-default: 必填，报修类型
+    state-default: 必填，报修状态
+    repair-obj-type-default: 选填，报修位置，如3栋0单元3-201室
+    create-time-default: 选填，报修申请时间，如2023-05-31 23:18:02
+    repair-obj-context-default: 选填，报修内容，如疏通下水道
+    start-time-default: 选填，预约的报修开始时间，如2023-05-31 23:18:02
+    end-time-default: 选填，预约单报修结束时间，如2023-05-31 23:18:02
+    id: 报修id
+    idsc: 请输入报修工单编号
+    name: 姓名
+    namesc: 请输入报修人姓名
+    tel: 电话
+    telsc: 请输入报修人电话
+    type: 报修类型
+    typesc: 请输入报修类型
+    state: 状态
+    statesc: 请输入当前订单状态
+    query-all: 报修待办--分页查询获取待办列表
+    delete: 报修待办--退单处理
+    modify: 报修待办--改单处理

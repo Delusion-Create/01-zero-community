@@ -1,0 +1,19 @@
+﻿repairreturn:
+  repair-return:
+    summary-query-all: 分页查询报修回访数据
+    setting_id: 工单编码
+    repair_type_name: 报修类型
+    repair_name: 报修人姓名
+    repair_obj_name: 报修位置
+    tel: 报修人电话
+    return_visit_flag: 回访状态
+    timestamp: 预约时间
+    remark: 备注
+    summary-add: 添加一条报修回访反馈数据
+    visit_type: 满意度
+    context: 回访内容
+    default-return_visit_flag: 请选择回访状态
+    default-repair_type_name: 请输入报修类型
+    default-repair_name: 请输入报修人姓名
+    default-tel: 请输入报修人电话
+    default-setting_id: 请输入工单编码

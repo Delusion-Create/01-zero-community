@@ -1,0 +1,36 @@
+﻿owneraccount: 
+  owner-detail: 
+    link: 业主手机号
+    amount: 账户金额
+    owner-name: 业主名称
+    receivable-amount: 预存金额
+    prime-rate: 支付方式
+    acct-type: 账户类型
+    remark: 备注（说明）
+    ar-id: 收据id
+    acct-id: 账户id
+    detail-id: 明细id
+    detial-type: 明细类型
+    create-time: 创建时间（交易时间）
+    default-acct-id: （需要传入账户id作为查询的参数）
+    default-link: 必填，请填写业主手机号
+    default-owner-name: 必填，请选择业主
+    default-receivable-amount: 必填，请填写预存金额
+    default-prime-rate: 必填，请选择支付方式
+    default-acct-type: 必填，请选择账户类型
+    default-remark: 可填，请填写备注
+    summary-query-all: 获取业主账户明细（条件+分页）
+    summary-add: 预存
+    summary-delete: 撤销预存
+  owner-list: 
+    acct-id: 账户编号
+    acct-name: 账户名称
+    idcard: 身份证号
+    list: 手机号
+    acct-type: 账户类型
+    amount: 账户金额
+    create-time: 创建时间
+    default-acct-name: 请输入账户名称
+    default-idcard: 请输入身份证号
+    default-link: 请输入联系方式
+    summary-query-all: 获取业主账户列表（分页+查询）

@@ -19,7 +19,9 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-
+#include "repair-setting-type/RepairSettingTypeController.h"
+#include "repair-worker/RepairWorkerController.h"
+#include "repair-worker-name/RepairWorkerNameController.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
 #include "sample/SampleController.h"
@@ -52,9 +54,9 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(RepairSettingController);
-}
-
+	ROUTER_SIMPLE_BIND(RepairSettingTypeController);
+	ROUTER_SIMPLE_BIND(RepairWorkerController);	ROUTER_SIMPLE_BIND(RepairSettingController);
+	ROUTER_SIMPLE_BIND(RepairWorkerNameController);}
 #ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
