@@ -52,7 +52,7 @@ function onBack() {
 				<el-input
 					v-model="ruleForm.phone"
 					clearable
-					:placeholder="t('login.purePhone')"
+					:placeholder="t('common.login.purePhone')"
 					:prefix-icon="useRenderIcon(Iphone)"
 				/>
 			</el-form-item>
@@ -64,7 +64,7 @@ function onBack() {
 					<el-input
 						v-model="ruleForm.verifyCode"
 						clearable
-						:placeholder="t('login.pureSmsVerifyCode')"
+						:placeholder="t('common.login.pureSmsVerifyCode')"
 						:prefix-icon="useRenderIcon(Keyhole)"
 					/>
 					<el-button :disabled="isDisabled" class="ml-2!" @click="useVerifyCode().start(ruleFormRef, 'phone')">

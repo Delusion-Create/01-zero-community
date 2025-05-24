@@ -9,7 +9,7 @@ const { t } = useI18n();
 
 <template>
 	<Motion class="-mt-2 -mb-2">
-		<ReQrcode :text="t('login.pureTest')" />
+		<ReQrcode :text="t('common.login.pureTest')" />
 	</Motion>
 	<Motion :delay="100">
 		<el-divider>

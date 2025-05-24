@@ -198,7 +198,7 @@ watch(loginDay, (value) => {
 								:rules="[
 									{
 										required: true,
-										message: transformI18n($t('login.pureUsernameReg')),
+										message: transformI18n($t('common.login.pureUsernameReg')),
 										trigger: 'blur',
 									},
 								]"
@@ -207,7 +207,7 @@ watch(loginDay, (value) => {
 								<el-input
 									v-model="ruleForm.username"
 									clearable
-									:placeholder="t('login.pureUsername')"
+									:placeholder="t('common.login.pureUsername')"
 									:prefix-icon="useRenderIcon(User)"
 								/>
 							</el-form-item>
@@ -219,7 +219,7 @@ watch(loginDay, (value) => {
 									v-model="ruleForm.password"
 									clearable
 									show-password
-									:placeholder="t('login.purePassword')"
+									:placeholder="t('common.login.purePassword')"
 									:prefix-icon="useRenderIcon(Lock)"
 								/>
 							</el-form-item>
@@ -230,7 +230,7 @@ watch(loginDay, (value) => {
 								<el-input
 									v-model="ruleForm.verifyCode"
 									clearable
-									:placeholder="t('login.pureVerifyCode')"
+									:placeholder="t('common.login.pureVerifyCode')"
 									:prefix-icon="useRenderIcon(Keyhole)"
 								>
 									<template v-slot:append>
@@ -262,7 +262,7 @@ watch(loginDay, (value) => {
 											{{ t("common.login.pureRemember") }}
 											<IconifyIconOffline
 												v-tippy="{
-													content: t('login.pureRememberInfo'),
+													content: t('common.login.pureRememberInfo'),
 													placement: 'top',
 												}"
 												:icon="Info"
