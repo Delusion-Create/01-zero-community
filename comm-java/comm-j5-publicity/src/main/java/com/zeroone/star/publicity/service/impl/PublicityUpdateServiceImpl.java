@@ -1,5 +1,7 @@
 package com.zeroone.star.publicity.service.impl;
 
+import com.zeroone.star.project.components.user.UserDTO;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
@@ -25,6 +27,9 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
     @Resource
     private PublicityUpdateMapper publicityUpdateMapper;
 
+    @Resource
+    private UserHolder userHolder;
+
     /**
      * 添加公示
      * @param addPublicityDTO 添加公示数据传输对象
@@ -32,20 +37,26 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void add(AddPublicityDTO addPublicityDTO) {
-        // 生成公示ID
-        String pubId = IdUtil.getSnowflakeId();
+        try {
+            // 获取当前用户信息
+            UserDTO user = userHolder.getCurrentUser();
 
-        // 设置创建人信息（建议后续从上下文中获取）
-        addPublicityDTO.setCreateUserId("3456754"); // TODO: 从登录用户上下文中获取
-        addPublicityDTO.setCreateUserName("测试用例");
+            // 生成公示ID
+            String pubId = IdUtil.getSnowflakeId();
 
-        // DTO 转 Entity
-        CommunityPublicity entity = new CommunityPublicity();
-        BeanUtils.copyProperties(addPublicityDTO, entity);
-        entity.setPubId(pubId);
+            // 设置DTO中的用户字段
+            addPublicityDTO.setCreateUserId(String.valueOf(user.getId()));
+            addPublicityDTO.setCreateUserName(user.getUsername());
 
-        // 保存到数据库
-        publicityUpdateMapper.save(entity);
+            // 转换实体并插入数据库
+            CommunityPublicity communityPublicity = new CommunityPublicity();
+            communityPublicity.setPubId(pubId);
+            BeanUtils.copyProperties(addPublicityDTO, communityPublicity);
+            publicityUpdateMapper.save(communityPublicity);
+        } catch (Exception e) {
+            // 你也可以定义一个统一异常处理逻辑
+            throw new RuntimeException("获取当前用户失败，无法完成添加操作", e);
+        }
     }
 
     /**
