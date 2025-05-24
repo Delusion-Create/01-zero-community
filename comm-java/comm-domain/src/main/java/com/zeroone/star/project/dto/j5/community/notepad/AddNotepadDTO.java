@@ -36,7 +36,7 @@ public class AddNotepadDTO {
     private String link;
 
     @NotBlank(message = "类型不能为空")
-    @ApiModelProperty(value="反馈类型",example = "其他",required = true)
+    @ApiModelProperty(value="反馈类型",example = "1",required = true)
     private String noteType;
 
     @NotBlank(message ="内容信息不能为空不能为空")
