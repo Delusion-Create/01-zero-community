@@ -13,8 +13,8 @@ import java.sql.Timestamp;
  */
 
 @Data
-@TableName("owner_committee_contract") // 表名
-public class OwnerCommitteeContact {
+@TableName("owner_committee_contract")
+public class ycl_OwnerCommitteeContact {
 
     @TableId(value = "contract_id") //明确主键绑定字段是联系人id
     private String contractId;  // 联系人 ID
