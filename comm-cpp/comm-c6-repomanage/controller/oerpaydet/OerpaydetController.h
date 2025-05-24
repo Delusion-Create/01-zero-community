@@ -61,18 +61,18 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "feeItem", ZH_WORDS_GETTER("oerpaydet-catalog.field.feeItem"), "Parking fee", false);        //收费项目
 
 		// 各月缴费金额 
-		API_DEF_ADD_QUERY_PARAMS(String, "month1", ZH_WORDS_GETTER("oerpaydet-export.field.1月"), "1", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month2", ZH_WORDS_GETTER("oerpaydet-export.field.2月"), "2", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month3", ZH_WORDS_GETTER("oerpaydet-export.field.3月"), "3", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month4", ZH_WORDS_GETTER("oerpaydet-export.field.4月"), "4", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month5", ZH_WORDS_GETTER("oerpaydet-export.field.5月"), "5", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month6", ZH_WORDS_GETTER("oerpaydet-export.field.6月"), "6", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month7", ZH_WORDS_GETTER("oerpaydet-export.field.7月"), "7", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month8", ZH_WORDS_GETTER("oerpaydet-export.field.8月"), "8", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month9", ZH_WORDS_GETTER("oerpaydet-export.field.9月"), "9", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month10", ZH_WORDS_GETTER("oerpaydet-export.field.10月"), "10", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month11", ZH_WORDS_GETTER("oerpaydet-export.field.11月"), "11", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "month12", ZH_WORDS_GETTER("oerpaydet-export.field.12月"), "12", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month1", ZH_WORDS_GETTER("oerpaydet-export.field.month1"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month2", ZH_WORDS_GETTER("oerpaydet-export.field.month2"), "2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month3", ZH_WORDS_GETTER("oerpaydet-export.field.month3"), "3", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month4", ZH_WORDS_GETTER("oerpaydet-export.field.month4"), "4", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month5", ZH_WORDS_GETTER("oerpaydet-export.field.month5"), "5", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month6", ZH_WORDS_GETTER("oerpaydet-export.field.month6"), "6", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month7", ZH_WORDS_GETTER("oerpaydet-export.field.month7"), "7", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month8", ZH_WORDS_GETTER("oerpaydet-export.field.month8"), "8", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month9", ZH_WORDS_GETTER("oerpaydet-export.field.month9"), "9", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month10", ZH_WORDS_GETTER("oerpaydet-export.field.month10"), "10", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month11", ZH_WORDS_GETTER("oerpaydet-export.field.month11"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "month12", ZH_WORDS_GETTER("oerpaydet-export.field.month12"), "12", false);
 
 		API_DEF_ADD_QUERY_PARAMS(Float64, "totalAmount", ZH_WORDS_GETTER("oerpaydet-export.field.total"), 30.12, false);             // 合计
 		API_DEF_ADD_QUERY_PARAMS(Float64, "receivable", ZH_WORDS_GETTER("oerpaydet-export.field.receivable"), 30.00, false);         // 应收

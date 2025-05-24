@@ -33,8 +33,8 @@
   Name: 张三
 
 arredet:
- query: 查询欠费明细表 
- export: 导出欠费明细表
+ query: 获取欠费明细列表 
+ export: 导出欠费明细
  id: 费用编号
  room: 房号 
  ow: 业主
@@ -182,7 +182,7 @@ fee-summary.field:
  reportTime: 数据生成时间
 expedet:
  get: 
-  summary: 查询费用明细
+  summary: 获取费用明细列表
  field:
   startTime: 开始时间
   endTime: 结束时间
@@ -228,16 +228,30 @@ oerpaydet-export:
   month12: 12月
 
 expesum:
- searchsum: 查询费用汇总表
+ searchsum: 获取汇总数据
  time: 费用记录时间
  feeItemId: 费用项ID
  feeItemName: 费用项名称
  receivableAmount: 应收金额（单位元）
  receivedAmount: 实收金额（单位元）
  records: 当前页的费用记录列表
- export: 导出费用汇总表
+ export: 导出汇总数据
 common:
  pageIndex: 当前页码，从1开始
  pageSize: 每页记录数
  totalPages: 总页数
  totalRecords: 总记录数
+
+payet:
+ list: 获取缴费明细列表
+ export: 导出缴费明细
+ orderNumber: 订单号
+ houseNumberPropertyOwner: 房号 / 业主
+ expenseTypeItem: 费用类型 > 费用项
+ expenseStatus: 费用状态
+ paymentMethod: 支付方式
+ paymentPeriod : 缴费时间段
+ paymentTime: 缴费时间
+ cashier: 收银员
+ dueReceiveAmount: 应缴 / 应收金额 (元)
+ amountReceived: 实收金额 (元)：
