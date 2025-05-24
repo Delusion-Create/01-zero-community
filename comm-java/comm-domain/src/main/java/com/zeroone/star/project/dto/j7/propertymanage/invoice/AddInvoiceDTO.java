@@ -10,18 +10,18 @@ import lombok.Data;
  * 添加发票信息模型
  * </p>
  *
- * @author wp
- * @since 2023-06-01
+ * @author douya266
+ * @since 2025-05-19
  */
 @ApiModel("新增发票领域模型")
 @Data
 public class AddInvoiceDTO {
-    //
+
     @ApiModelProperty(value = "业主发票id", example = "102023100981180008")
     private String oiId;
-    @ApiModelProperty(value = "发票类型", example = "1001")
+    @ApiModelProperty(value = "发票类型", example = "1001", required = true)
     private String invoiceType;
-    @ApiModelProperty(value = "业主", example = "qq2")
+    @ApiModelProperty(value = "业主", example = "qq2", required = true)
     private String ownerName;
     @ApiModelProperty(value = "申请人", example = "douya")
     private String createUserName;

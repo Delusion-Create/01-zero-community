@@ -21,7 +21,7 @@ public interface InvoiceApis {
 
     /**
      * 添加发票信息
-     *
+     * @author douya266
      * @param addInvoiceDTO 添加发票信息
      * @return 添加发票信息
      */
@@ -29,7 +29,7 @@ public interface InvoiceApis {
 
     /**
      * 修改发票信息
-     *
+     * @author douya266
      * @param invoiceDTO 修改发票信息
      * @return 修改发票信息
      */
@@ -37,7 +37,7 @@ public interface InvoiceApis {
 
     /**
      * 删除发票信息
-     *
+     * @author douya266
      * @param invoiceId 删除发票信息
      * @return 删除发票信息
      */

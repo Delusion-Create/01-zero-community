@@ -52,23 +52,41 @@ public class InvoiceController implements InvoiceApis {
         return null;
     }
 
+    /**
+     * 申请发票
+     * @author douya266
+     * @param addInvoiceDTO 添加发票信息
+     * @return
+     */
 
     @ApiOperation(value = "申请发票")
-    @PostMapping
+    @PostMapping("/add-invoice")
     @Override
     public JsonVO<String> addInvoice(@RequestBody AddInvoiceDTO addInvoiceDTO) {
         return null;
     }
 
+    /**
+     * 审核发票
+     * @author douya266
+     * @param invoiceDTO 审核发票信息
+     * @return
+     */
     @ApiOperation(value = "审核发票")
-    @PutMapping
+    @PutMapping("/update-invoice-status")
     @Override
     public JsonVO<String> auditInvoice(@RequestBody InvoiceDTO invoiceDTO) {
         return null;
     }
 
+    /**
+     * 删除发票
+     * @author douya266
+     * @param invoiceId 发票ID
+     * @return
+     */
     @ApiOperation(value = "删除发票")
-    @DeleteMapping
+    @DeleteMapping("/delete-invoice")
     @Override
     public JsonVO<String> deleteInvoice(String invoiceId) {
         return null;
