@@ -1,0 +1,27 @@
+package com.zeroone.star.building.service.impl;
+
+import com.zeroone.star.building.entity.BuildingUnit;
+import com.zeroone.star.building.mapper.BuildingUnitMapper;
+import com.zeroone.star.building.service.IBuildingUnitService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
+import org.springframework.stereotype.Service;
+
+/**
+ * <p>
+ *  服务实现类
+ * </p>
+ *
+ * @author langzi
+ * @since 2025-05-23
+ */
+@Service
+public class BuildingUnitServiceImpl extends ServiceImpl<BuildingUnitMapper, BuildingUnit> implements IBuildingUnitService {
+
+    BuildingUnitMapper buildingUnitMapper;
+
+    @Override
+    public BuildingUnitDTO getUnitInfoByUnitId(String unitId) {
+        return buildingUnitMapper.getUnitInfoByUnitId(unitId);
+    }
+}
