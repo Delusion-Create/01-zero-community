@@ -103,8 +103,8 @@ public interface OwnerVehicleApis {
 
     /**
      * 续租车位
-     * @param carId 业主车辆id
-     * @return 续费车位返回的结果
+     * @param  dto 续租车位数据对象
+     * @return 续租车位返回的结果
      */
-    JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(String carId);
+    JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto);
 }
