@@ -32,7 +32,6 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @GetMapping("query-page")
     @Override
     public JsonVO<PageDTO<NotepadDTO>> listNotepad(NotepadQuery query) {
-        PageDTO<NotepadDTO> pageDTO = new PageDTO<>();
         return JsonVO.success(notepadService.list(query));
     }
 

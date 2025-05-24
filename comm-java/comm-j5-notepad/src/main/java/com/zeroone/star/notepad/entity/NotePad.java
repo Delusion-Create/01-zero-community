@@ -1,5 +1,6 @@
 package com.zeroone.star.notepad.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModel;
@@ -46,11 +47,11 @@ public class NotePad {
     private String objName;
 
     @ApiModelProperty(value = "受理人Id", example = "752021012579820037", required = true)
-    @TableField(value ="create_user_id")
+    @TableField(value ="create_user_id",fill = FieldFill.INSERT)
     private String createUserId; // 登记人
 
     @ApiModelProperty(value = "受理人名称", example = "东北雨姐", required = true)
-    @TableField(value ="create_user_name")
+    @TableField(value ="create_user_name",fill = FieldFill.INSERT)
     private String createUserName; // 登记人名称
 
     @ApiModelProperty(value = "其他关联ID（例如报修ID）", example = "822022082293540003", required = true)
