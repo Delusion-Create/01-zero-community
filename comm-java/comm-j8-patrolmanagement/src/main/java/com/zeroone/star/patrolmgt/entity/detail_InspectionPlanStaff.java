@@ -10,7 +10,7 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
  * @author yuanzijie
@@ -26,50 +26,60 @@ public class detail_InspectionPlanStaff implements Serializable {
     /**
      * 主键ID
      */
+    @TableField("ip_staff_id")
     private String ipStaffId;
 
     /**
      * 巡检计划ID
      */
+    @TableField("inspection_plan_id")
     private String inspectionPlanId;
 
     /**
      * 业务ID
      */
+    @TableField("b_id")
     private String bId;
 
     /**
      * 小区ID
      */
+    @TableField("community_id")
     private String communityId;
 
     /**
      * 巡检人
      */
+    @TableField("staff_id")
     private String staffId;
 
     /**
      * 巡检人名称
      */
+    @TableField("staff_name")
     private String staffName;
 
     /**
      * 开始时间
      */
+    @TableField("start_time")
     private String startTime;
 
     /**
      * 结束时间
      */
+    @TableField("end_time")
     private String endTime;
 
+    /**
+     * 创建时间（自动填充）
+     */
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**
      * 数据状态
      */
+    @TableField("status_cd")
     private String statusCd;
-
-
 }

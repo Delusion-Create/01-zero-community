@@ -10,7 +10,7 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
  * @author yuanzijie
@@ -26,35 +26,41 @@ public class detail_InspectionRoute implements Serializable {
     /**
      * Route_ID
      */
+    @TableField("inspection_route_id")
     private String inspectionRouteId;
 
     /**
      * 业务ID
      */
+    @TableField("b_id")
     private String bId;
 
     /**
      * 路线名称
      */
+    @TableField("route_name")
     private String routeName;
 
     /**
      * 小区ID
      */
+    @TableField("community_id")
     private String communityId;
 
     /**
      * 路线顺序
      */
+    @TableField("seq")
     private String seq;
 
     /**
      * 备注说明
      */
+    @TableField("remark")
     private String remark;
 
     /**
-     * 创建时间
+     * 创建时间（自动填充）
      */
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
@@ -62,7 +68,7 @@ public class detail_InspectionRoute implements Serializable {
     /**
      * 数据状态
      */
+    @TableField("status_cd")
     private String statusCd;
-
 
 }
