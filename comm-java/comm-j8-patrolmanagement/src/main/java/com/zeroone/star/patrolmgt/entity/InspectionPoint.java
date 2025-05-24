@@ -1,5 +1,7 @@
 package com.zeroone.star.patrolmgt.entity;
 
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,11 +19,13 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@TableName("inspection_point")//  告诉MP对应的表名
 public class InspectionPoint
 {
     private static final long serialVersionUID = 1L;
 
     /** ID */
+    @TableId(value = "inspection_id")// 告诉MP这是主键，并映射到 "inspection_id" 列
     private String inspectionId;
 
     /** 业务ID */
