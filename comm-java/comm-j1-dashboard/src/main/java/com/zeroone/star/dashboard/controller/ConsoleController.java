@@ -85,7 +85,7 @@ public class ConsoleController {
     @GetMapping("/business-community")
     @ApiOperation(value ="小区信息")
     public JsonVO<List<BusinessCommunityVO>> getAllBusinessCommunitys(){
-        //TODO: 调用service 获取所有投诉统计数据
+        //TODO: 调用service 获取所有小区统计数据
         List<BusinessCommunityVO> allBusinessCommunitys = consoleService.getAllBusinessCommunitys();
         return JsonVO.success(allBusinessCommunitys);
     }
@@ -94,7 +94,7 @@ public class ConsoleController {
     @GetMapping("/appraise")
     @ApiOperation(value = "业主反馈")
     public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(){
-        //TODO: 调用service 获取所有投诉统计数据
+        //TODO: 调用service 获取所有业主统计数据
         List<OwnerFeedbackVO> allOwnerFeedback = consoleService.getAllOwnerFeedback();
         return JsonVO.success(allOwnerFeedback);
     }
