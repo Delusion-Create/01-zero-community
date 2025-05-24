@@ -180,3 +180,19 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+
+ #kiki30
+repair-report-fee:
+ get:
+  summary: 获取报修收费分页列表
+ export: 
+  summary: 导出报修收费列表
+ field:
+  date: 报修日期
+  name: 报修人
+  phone: 报修人电话
+  location: 报修地点
+  repairId: 报修单号
+
+
+  
