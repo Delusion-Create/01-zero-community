@@ -129,13 +129,13 @@ function setFalse(Doms): any {
 const stretchTypeOptions = computed<Array<OptionsType>>(() => {
 	return [
 		{
-			label: t("panel.pureStretchFixed"),
-			tip: t("panel.pureStretchFixedTip"),
+			label: t("common.panel.pureStretchFixed"),
+			tip: t("common.panel.pureStretchFixedTip"),
 			value: "fixed",
 		},
 		{
-			label: t("panel.pureStretchCustom"),
-			tip: t("panel.pureStretchCustomTip"),
+			label: t("common.panel.pureStretchCustom"),
+			tip: t("common.panel.pureStretchCustomTip"),
 			value: "custom",
 		},
 	];
@@ -171,24 +171,24 @@ const pClass = computed(() => {
 const themeOptions = computed<Array<OptionsType>>(() => {
 	return [
 		{
-			label: t("panel.pureOverallStyleLight"),
+			label: t("common.panel.pureOverallStyleLight"),
 			icon: DayIcon,
 			theme: "light",
-			tip: t("panel.pureOverallStyleLightTip"),
+			tip: t("common.panel.pureOverallStyleLightTip"),
 			iconAttrs: { fill: isDark.value ? "#fff" : "#000" },
 		},
 		{
-			label: t("panel.pureOverallStyleDark"),
+			label: t("common.panel.pureOverallStyleDark"),
 			icon: DarkIcon,
 			theme: "dark",
-			tip: t("panel.pureOverallStyleDarkTip"),
+			tip: t("common.panel.pureOverallStyleDarkTip"),
 			iconAttrs: { fill: isDark.value ? "#fff" : "#000" },
 		},
 		{
-			label: t("panel.pureOverallStyleSystem"),
+			label: t("common.panel.pureOverallStyleSystem"),
 			icon: SystemIcon,
 			theme: "system",
-			tip: t("panel.pureOverallStyleSystemTip"),
+			tip: t("common.panel.pureOverallStyleSystemTip"),
 			iconAttrs: { fill: isDark.value ? "#fff" : "#000" },
 		},
 	];
@@ -197,18 +197,18 @@ const themeOptions = computed<Array<OptionsType>>(() => {
 const markOptions = computed<Array<OptionsType>>(() => {
 	return [
 		{
-			label: t("panel.pureTagsStyleSmart"),
-			tip: t("panel.pureTagsStyleSmartTip"),
+			label: t("common.panel.pureTagsStyleSmart"),
+			tip: t("common.panel.pureTagsStyleSmartTip"),
 			value: "smart",
 		},
 		{
-			label: t("panel.pureTagsStyleCard"),
-			tip: t("panel.pureTagsStyleCardTip"),
+			label: t("common.panel.pureTagsStyleCard"),
+			tip: t("common.panel.pureTagsStyleCardTip"),
 			value: "card",
 		},
 		{
-			label: t("panel.pureTagsStyleChrome"),
-			tip: t("panel.pureTagsStyleChromeTip"),
+			label: t("common.panel.pureTagsStyleChrome"),
+			tip: t("common.panel.pureTagsStyleChromeTip"),
 			value: "chrome",
 		},
 	];
@@ -291,7 +291,7 @@ onUnmounted(() => removeMatchMedia);
 <template>
 	<LayPanel>
 		<div class="p-5">
-			<p :class="pClass">{{ t("panel.pureOverallStyle") }}</p>
+			<p :class="pClass">{{ t("common.panel.pureOverallStyle") }}</p>
 			<Segmented
 				resize
 				class="select-none"
@@ -307,7 +307,7 @@ onUnmounted(() => removeMatchMedia);
 				"
 			/>
 
-			<p :class="['mt-5!', pClass]">{{ t("panel.pureThemeColor") }}</p>
+			<p :class="['mt-5!', pClass]">{{ t("common.panel.pureThemeColor") }}</p>
 			<ul class="theme-color">
 				<li
 					v-for="(item, index) in themeColors"
@@ -322,12 +322,12 @@ onUnmounted(() => removeMatchMedia);
 				</li>
 			</ul>
 
-			<p :class="['mt-5!', pClass]">{{ t("panel.pureLayoutModel") }}</p>
+			<p :class="['mt-5!', pClass]">{{ t("common.panel.pureLayoutModel") }}</p>
 			<ul class="pure-theme">
 				<li
 					ref="verticalRef"
 					v-tippy="{
-						content: t('panel.pureVerticalTip'),
+						content: t('common.panel.pureVerticalTip'),
 						zIndex: 41000,
 					}"
 					:class="layoutTheme.layout === 'vertical' ? 'is-select' : ''"
@@ -340,7 +340,7 @@ onUnmounted(() => removeMatchMedia);
 					v-if="device !== 'mobile'"
 					ref="horizontalRef"
 					v-tippy="{
-						content: t('panel.pureHorizontalTip'),
+						content: t('common.panel.pureHorizontalTip'),
 						zIndex: 41000,
 					}"
 					:class="layoutTheme.layout === 'horizontal' ? 'is-select' : ''"
@@ -353,7 +353,7 @@ onUnmounted(() => removeMatchMedia);
 					v-if="device !== 'mobile'"
 					ref="mixRef"
 					v-tippy="{
-						content: t('panel.pureMixTip'),
+						content: t('common.panel.pureMixTip'),
 						zIndex: 41000,
 					}"
 					:class="layoutTheme.layout === 'mix' ? 'is-select' : ''"
@@ -365,7 +365,7 @@ onUnmounted(() => removeMatchMedia);
 			</ul>
 
 			<span v-if="useAppStoreHook().getViewportWidth > 1280">
-				<p :class="['mt-5!', pClass]">{{ t("panel.pureStretch") }}</p>
+				<p :class="['mt-5!', pClass]">{{ t("common.panel.pureStretch") }}</p>
 				<Segmented
 					resize
 					class="mb-2 select-none"
@@ -399,7 +399,7 @@ onUnmounted(() => removeMatchMedia);
 				</button>
 			</span>
 
-			<p :class="['mt-4!', pClass]">{{ t("panel.pureTagsStyle") }}</p>
+			<p :class="['mt-4!', pClass]">{{ t("common.panel.pureTagsStyle") }}</p>
 			<Segmented
 				resize
 				class="select-none"
@@ -409,11 +409,11 @@ onUnmounted(() => removeMatchMedia);
 			/>
 
 			<p class="mt-5! font-medium text-sm dark:text-white">
-				{{ t("panel.pureInterfaceDisplay") }}
+				{{ t("common.panel.pureInterfaceDisplay") }}
 			</p>
 			<ul class="setting">
 				<li>
-					<span class="dark:text-white">{{ t("panel.pureGreyModel") }}</span>
+					<span class="dark:text-white">{{ t("common.panel.pureGreyModel") }}</span>
 					<el-switch
 						v-model="settings.greyVal"
 						inline-prompt
@@ -423,7 +423,7 @@ onUnmounted(() => removeMatchMedia);
 					/>
 				</li>
 				<li>
-					<span class="dark:text-white">{{ t("panel.pureWeakModel") }}</span>
+					<span class="dark:text-white">{{ t("common.panel.pureWeakModel") }}</span>
 					<el-switch
 						v-model="settings.weakVal"
 						inline-prompt
@@ -433,7 +433,7 @@ onUnmounted(() => removeMatchMedia);
 					/>
 				</li>
 				<li>
-					<span class="dark:text-white">{{ t("panel.pureHiddenTags") }}</span>
+					<span class="dark:text-white">{{ t("common.panel.pureHiddenTags") }}</span>
 					<el-switch
 						v-model="settings.tabsVal"
 						inline-prompt
@@ -443,7 +443,7 @@ onUnmounted(() => removeMatchMedia);
 					/>
 				</li>
 				<li>
-					<span class="dark:text-white">{{ t("panel.pureHiddenFooter") }}</span>
+					<span class="dark:text-white">{{ t("common.panel.pureHiddenFooter") }}</span>
 					<el-switch
 						v-model="settings.hideFooter"
 						inline-prompt
@@ -466,7 +466,7 @@ onUnmounted(() => removeMatchMedia);
 				</li>
 				<li>
 					<span class="dark:text-white">
-						{{ t("panel.pureMultiTagsCache") }}
+						{{ t("common.panel.pureMultiTagsCache") }}
 					</span>
 					<el-switch
 						v-model="settings.multiTagsCache"
