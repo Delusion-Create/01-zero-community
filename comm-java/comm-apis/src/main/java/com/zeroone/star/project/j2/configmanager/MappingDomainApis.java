@@ -29,23 +29,26 @@ public interface MappingDomainApis {
 
     /**
      * 添加配置项
+     *
      * @param addConfigDTO 添加配置项数据对象
      * @return 添加结果
      */
-    JsonVO<String> addConfig(AddConfigDTO addConfigDTO);
+    JsonVO<Boolean> addConfig(AddConfigDTO addConfigDTO);
 
     /**
      * 修改配置项
+     *
      * @param configDTO 修改配置项数据对象
      * @return 修改结果
      */
-    JsonVO<String> modifyConfig(ConfigDTO configDTO);
+    JsonVO<Boolean> modifyConfig(ConfigDTO configDTO);
 
     /**
      * 删除配置项
+     *
      * @param id 配置项编号
      * @return 删除结果
      */
-    JsonVO<String> removeConfig(String id);
+    JsonVO<Boolean> removeConfig(String id);
 
 }

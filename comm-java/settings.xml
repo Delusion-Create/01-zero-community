@@ -51,7 +51,7 @@ under the License.
    |
    | Default: ${user.home}/.m2/repository
   -->
-  <localRepository>E:\repository</localRepository>
+  <localRepository>E:\apache-maven-3.9.9\repo</localRepository>
   
 
   <!-- interactiveMode
