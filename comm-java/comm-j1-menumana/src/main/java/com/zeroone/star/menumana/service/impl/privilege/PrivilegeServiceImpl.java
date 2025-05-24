@@ -9,7 +9,7 @@ import com.zeroone.star.menumana.entity.privilege.Privilege;
 import com.zeroone.star.menumana.mapper.privilege.PrivilegeMapper;
 import com.zeroone.star.menumana.service.privilege.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j1.privilege.PrivilegeDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -33,15 +33,15 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
             throw new IllegalArgumentException("mId不能为空");
         }
         QueryWrapper<Privilege> wrapper = new QueryWrapper<>();
-        wrapper.eq("m_id", query.getMId());
-        wrapper.eq(query.getPId() != null,"p_id", query.getPId());
-        wrapper.like(!StringUtils.isEmpty(query.getName()),"name", query.getName());
-        wrapper.orderBy(true,true,"p_id");
+        wrapper.eq("m_id", query.getMId())
+                .eq(query.getPId() != null,"p_id", query.getPId())
+                .like(!StringUtils.isEmpty(query.getName()),"name", query.getName())
+                .orderBy(true,true,"p_id");
         long pageIndex = query.getPageIndex() > 0 ? query.getPageIndex() : 1L;
         long pageSize = query.getPageSize() > 0 ? query.getPageSize() : 10L;
         Page<Privilege> page = new Page<>(pageIndex, pageSize);
         Page<Privilege> pageResult = baseMapper.selectPage(page, wrapper);
-        return PageDTO.create(page, ms::PrivilegeToDto);
+        return PageDTO.create(pageResult, ms::PrivilegeToDto);
     }
 
 }

@@ -1,8 +1,8 @@
 package com.zeroone.star.menumana.service.impl.privilege;
 
 import com.zeroone.star.menumana.entity.privilege.Privilege;
-import com.zeroone.star.project.dto.j1.privilege.PrivilegeAddDTO;
-import com.zeroone.star.project.dto.j1.privilege.PrivilegeDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
