@@ -8,12 +8,21 @@
   ishow: 选填，说明
   nway: 必填，通知方式
   rvisitflag: 是否回访
+ # DTO等跟数据库相关需要的默认值（这里是add维修单的）
+ repair-default:
+  setting: 维修单
+  repway: 指派
+  id: 房屋
+  show: 是
+  notiway: 微信
+  visit: 回访
+
  # controller接口需要的中文
  repair-controller:
   get: 获取报修设置类型
   add: 添加报修设置类型
   modify: 修改报修设置类型
-  
+ 
   outtypename: 类型名称
   typename: 请输入类型名称
 
@@ -28,3 +37,4 @@
   
   outvisit: 是否回访
   visit: 请选择是否回访
+

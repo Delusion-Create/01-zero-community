@@ -52,17 +52,17 @@ class RepairSettingAddDTO : public oatpp::DTO
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 报修类型设置（添加）
-	API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"));
+	API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
 	// 派单方式 100 抢单 200 指派 300 轮训
-	API_DTO_FIELD_DEFAULT(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"));
+	API_DTO_FIELD(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"), true, ZH_WORDS_GETTER("repairsetting.repair-default.repway"));
 	// 区域（小区分片ID）（需外联）
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
 	// 业主端展示 Y 是  N 否
-	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	API_DTO_FIELD(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"), true, ZH_WORDS_GETTER("repairsetting.repair-default.show"));
 	// 通知方式，SMS 短信 WECHAT 微信
-	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"));
+	API_DTO_FIELD(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"), true, ZH_WORDS_GETTER("repairsetting.repair-default.notiway"));
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"));
+	API_DTO_FIELD(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, ZH_WORDS_GETTER("repairsetting.repair-default.visit"));
 	// 填写说明
 	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 };
@@ -84,17 +84,17 @@ class RepairSettingModifyDTO : public oatpp::DTO
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 报修类型设置（添加）
-	API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"));
+	API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
 	// 派单方式 100 抢单 200 指派 300 轮训
-	API_DTO_FIELD_DEFAULT(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"));
+	API_DTO_FIELD(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"), true, ZH_WORDS_GETTER("repairsetting.repair-default.repway"));
 	// 区域（小区分片ID）（需外联）
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
 	// 业主端展示 Y 是  N 否
-	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	API_DTO_FIELD(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"), true, ZH_WORDS_GETTER("repairsetting.repair-default.show"));
 	// 通知方式，SMS 短信 WECHAT 微信
-	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"));
+	API_DTO_FIELD(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"), true, ZH_WORDS_GETTER("repairsetting.repair-default.notiway"));
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"));
+	API_DTO_FIELD(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, ZH_WORDS_GETTER("repairsetting.repair-default.visit"));
 	// 填写说明
 	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 };
