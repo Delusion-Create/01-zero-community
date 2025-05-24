@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 @TableName("inspection_item")
 public class InspectionItemDO {
     @ApiModelProperty(value="主键ID",example="102022050608420018")
-    @TableId(value="itemId",type=IdType.ASSIGN_ID)
+    @TableId(value="item_id",type=IdType.ASSIGN_ID)
     private String itemId;
     @ApiModelProperty(value="巡检项目名称",example="水电费")
     private String itemName;
