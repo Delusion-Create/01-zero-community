@@ -15,6 +15,7 @@ import com.zeroone.star.project.query.j5.community.notepad.ListNotepadDetailQuer
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Slf4j
@@ -24,7 +25,7 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotePadMapper , NotePa
 
     @Override
     public PageDTO<NotepadDetailDTO> list(ListNotepadDetailQuery notepadQuery) {
-        log.debug("Service开始获取跟进列表");
+        log.info("Service开始获取跟进列表");
 
         // 1.参数校验
         if (notepadQuery.getPageIndex() <= 0 || notepadQuery.getPageSize() <= 0){
@@ -57,11 +58,14 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotePadMapper , NotePa
 
     @SneakyThrows
     @Override
+    @Transactional
     public void save(SaveNotepadDetailDTO notepadDTO) {
-        log.debug("开始Save跟进进度....");
+        log.info("开始Save跟进进度....");
 
         // 1.直接Save
-        int count = baseMapper.insert(BeanUtil.copyProperties(notepadDTO, NotePadDetail.class));
+        NotePadDetail detail = BeanUtil.copyProperties(notepadDTO, NotePadDetail.class);
+        detail.setStatusCd(String.valueOf(0));
+        int count = baseMapper.insert(detail);
 
         // 2.判断是否成功
         if (count == 0) {
@@ -71,8 +75,9 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotePadMapper , NotePa
 
     @SneakyThrows
     @Override
+    @Transactional
     public void remove(DeleteNotepadDetailDTO notepadDTO) {
-        log.debug("开始删除跟进进度....");
+        log.info("开始删除跟进进度....");
 
         // 1.封装逻辑删除条件  Id + statuCd
         NotePadDetail notepad = new NotePadDetail();
