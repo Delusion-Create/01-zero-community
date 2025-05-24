@@ -8,7 +8,6 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { PureTable } from "@pureadmin/table";
 
 interface 商户管理员_列表数据 {
 	物业名称: string;
@@ -35,67 +34,153 @@ const tableData = ref<商户管理员_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
-/** 表格配置 */
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "物业名称",
+		prop: "物业名称",
+		width: 150,
+		fixed: true,
+	},
+	{
+		label: "管理员",
+		prop: "管理员",
+		width: 120,
+	},
+	{
+		label: "管理员电话",
+		prop: "管理员电话",
+		width: 120,
+	},
+	{
+		label: "管理员ID",
+		prop: "管理员ID",
+		width: 120,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 100,
+	},
+	{
+		label: "创建时间",
+		prop: "创建时间",
+		width: 150,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 280,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "物业名称",
-			prop: "物业名称",
-			width: 150,
-			fixed: true,
-		},
-		{
-			label: "管理员",
-			prop: "管理员",
-			width: 120,
-		},
-		{
-			label: "管理员电话",
-			prop: "管理员电话",
-			width: 120,
-		},
-		{
-			label: "管理员ID",
-			prop: "管理员ID",
-			width: 120,
-		},
-		{
-			label: "状态",
-			prop: "状态",
-			width: 100,
-		},
-		{
-			label: "创建时间",
-			prop: "创建时间",
-			width: 150,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 280,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "物业信息",
+	columns: columns.value,
+});
+
+interface 商户管理员_列表查询_VO {
+	物业名称?: string;
+	管理员?: string;
+	联系电话?: string;
+}
+
+/** 表格搜索栏 双向绑定的变量 */
+const plusSearchModelRef: FieldValues & 商户管理员_列表查询_VO = {
+	物业名称: "",
+	管理员: "",
+	联系电话: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/** 表格搜索栏组件 表单配置 */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 物业名称
+	{
+		label: "物业名称",
+		prop: "物业名称",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请输入物业名称",
+		},
+	},
+
+	// 管理员
+	{
+		label: "管理员",
+		prop: "管理员",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请输入管理员",
+		},
+	},
+
+	// 联系电话
+	{
+		label: "联系电话",
+		prop: "联系电话",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请输入联系电话",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+	title: "查询条件",
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>物业信息</h2>
-		<!-- @vue-ignore -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="primary">隶属小区</ElButton>
-				<ElButton type="success">登录</ElButton>
-				<ElButton type="danger">限制登录</ElButton>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="primary">隶属小区</ElButton>
+						<ElButton type="success">登录</ElButton>
+						<ElButton type="danger">限制登录</ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
