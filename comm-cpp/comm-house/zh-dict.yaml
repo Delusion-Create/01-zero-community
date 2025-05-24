@@ -1,0 +1,73 @@
+﻿# 系统通用配置
+system:
+  error: "系统错误"
+  params:
+    invalid: "参数无效"
+    empty: "参数不能为空"
+
+# 房屋模块
+house:
+  # 控制器接口描述
+  controller:
+    delete:
+      summary: "删除房屋信息"
+      description: "根据房屋ID列表批量删除房屋记录"
+    query:
+      summary: "查询房屋信息"
+    add:
+      summary: "新增房屋信息"
+    update:
+      summary: "修改房屋信息"
+
+  # 字段描述
+  field:
+    room_id: "房屋ID"
+    b_id: "业务ID"
+    room_num: "房屋编号"
+    unit_id: "单元ID"
+    layer: "层数"
+    section: "室号"
+    apartment: "户型"
+    built_up_area: "建筑面积"
+    fee_coefficient: "算费系数"
+    user_id: "用户ID"
+    remark: "备注"
+    create_time: "创建时间"
+    status_cd: "数据状态"
+    state: "房屋状态"
+    community_id: "小区ID"
+    room_type: "房屋类型"
+    room_sub_type: "房屋子类型"
+    room_area: "室内面积"
+    room_rent: "租金"
+    min_built_up_area: "最小建筑面积"
+    max_built_up_area: "最大建筑面积"
+
+  # 操作状态消息
+  operation:
+    delete:
+      success: "房屋删除成功"
+      failed: "房屋删除失败"
+      partial: "成功删除{0}条，失败{1}条"
+    add:
+      success: "房屋新增成功"
+    update:
+      success: "房屋修改成功"
+
+  # 校验规则
+  validation:
+    room_num_required: "房屋编号不能为空"
+    built_up_area_min: "建筑面积不能小于{0}平方米"
+    status_invalid: "无效的数据状态"
+
+# 分页通用配置
+page:
+  index: "页码"
+  size: "每页数量"
+  total: "总记录数"
+
+# 通用状态
+common:
+  success: "操作成功"
+  failed: "操作失败"
+  unknown_error: "未知错误"
