@@ -7,7 +7,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
- *描述：巡检点查询接口
+ *描述：巡检路线巡检点查询接口
  *
  */
 
