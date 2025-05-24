@@ -39,6 +39,12 @@ public class InspectionTask {
     private String inspectionPlanId;
 
     /**
+     * 计划名称(用于联表查询时进行映射)
+     */
+    @TableField(exist = false)
+    private String inspectionPlanName;
+
+    /**
      * 计划巡检开始时间
      */
     @TableField
