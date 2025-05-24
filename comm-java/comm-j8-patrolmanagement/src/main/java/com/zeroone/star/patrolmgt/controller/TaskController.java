@@ -29,7 +29,7 @@ public class TaskController implements TaskApi {
     @Override
     @GetMapping("/query-task-list")
     @ApiOperation("获取巡检任务列表（条件+分页）")
-    public JsonVO<PageDTO<TaskDTO>> queryTaskList(@RequestBody TaskQuery taskQuery) {
+    public JsonVO<PageDTO<TaskDTO>> queryTaskList(TaskQuery taskQuery) {
         return JsonVO.success(taskService.listAllTask(taskQuery));
     }
 
