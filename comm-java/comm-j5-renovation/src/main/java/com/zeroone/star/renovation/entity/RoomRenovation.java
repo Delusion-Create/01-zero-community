@@ -12,7 +12,7 @@ import lombok.Setter;
  * 
  * </p>
  *
- * @author tianganwuzao
+ * @author tianganwuzao & powfu
  * @since 2025-05-23
  */
 @Getter

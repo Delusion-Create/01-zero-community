@@ -32,14 +32,14 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "添加装修")
     @PostMapping("/add")
     @Override
-    public JsonVO<String> addRenovation(RenovationAddDTO addDto) {
+    public JsonVO<String> addRenovation(@RequestBody RenovationAddDTO addDto) {
         return null;
     }
 
     @ApiOperation(value = "修改装修")
     @PutMapping("/modify")
     @Override
-    public JsonVO<String> modifyRenovation(RenovationDTO modifyDto) {
+    public JsonVO<String> modifyRenovation(@RequestBody RenovationDTO modifyDto) {
         return null;
     }
 
