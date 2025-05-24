@@ -26,7 +26,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @ApiOperation("获取业主反馈列表（条件+分页）")
     @GetMapping("query-page")
     @Override
-    public JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query) {
+    public JsonVO<PageDTO<NotepadDTO>> listNotepad(NotepadQuery query) {
         return null;
     }
 
