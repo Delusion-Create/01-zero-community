@@ -21,39 +21,39 @@ uint64_t OweInformationDAO::count(const OweInformationQuery::Wrapper& query)
 std::string OweInformationDAO::queryConditionBuilder(const OweInformationQuery::Wrapper& query, SqlParams& params) {
     stringstream sqlCondition;
     sqlCondition << " WHERE 1=1";
-    //  楼栋条件（building_owner_room.b_id）
+    //  楼栋条件（building_owner_room_rel.b_id）
     if (query->b_id) {
-        sqlCondition << " AND bor.b_id=?";
+        sqlCondition << " AND building_owner_room_rel.b_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->b_id.getValue(""));
     }
 
-    // 单元条件（unit.unit_num）
+    // 单元条件（building_unit.unit_num）
     if (query->unit_num) {
-        sqlCondition << " AND u.unit_num=?";
+        sqlCondition << " AND building_unit.unit_num=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->unit_num.getValue(""));
     }
 
-    // 房屋编号条件（building_owner_room.room_id）
+    // 房屋编号条件（building_owner_room_rel.room_id）
     if (query->room_id) {
-        sqlCondition << " AND bor.room_id=?";
+        sqlCondition << " AND building_owner_room_rel.room_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->room_id.getValue(""));
     }
 
-    // 业主名称条件（building_owner_room.owner_name）
+    // 业主名称条件（bill_owe_fee.owner_name）
     if (query->owner_name) {
-        sqlCondition << " AND bor.owner_name LIKE ?";
-        SQLPARAMS_PUSH(params, "s", std::string, "%" + query->owner_name.getValue("") + "%");
+        sqlCondition << " AND bill_owe_fee.owner_name=?";
+        SQLPARAMS_PUSH(params, "s", std::string,query->owner_name.getValue(""));
     }
 
     //付费对象类型条件（bill_owe_fee.payer_obj_type)
     if (query->payer_obj_type) {
-        sqlCondition << " AND bof.payer_obj_type=?";
+        sqlCondition << " AND bill_owe_fee.payer_obj_type=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->payer_obj_type.getValue(""));
     }
 
     // 费用项条件（bill_owe_fee.fee_id）
     if (query->fee_id) {
-        sqlCondition << " AND bof.fee_id=?";
+        sqlCondition << " AND bill_owe_fee.fee_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->fee_id.getValue(""));
     }
     return sqlCondition.str();
@@ -65,20 +65,20 @@ std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformati
     //多表联合查询SQL（包含分页和排序
     string sql = R"(
         SELECT 
-            bof.owe_id,
-            bof.payer_obj_name,
-            bor.owner_name,
-            bor.owner_tel,
-            bof.create_time,
-            bof.deadline_time,
-            bof.bill_amount_owed,
-            bof.fee_end_time
+            bill_owe_fee.owe_id,
+            bill_owe_fee.payer_obj_name,
+            bill_owe_fee.owner_name,
+            bill_owe_fee.owner_tel,
+            bill_owe_fee.create_time,
+            bill_owe_fee.deadline_time,
+            bill_owe_fee.bill_amount_owed,
+            bill_owe_fee.fee_end_time
         FROM 
-            bill_owe_fee bof
+            bill_owe_fee
         LEFT JOIN 
-            building_owner_room bor ON bof.owner_id = bor.owner_id
+            building_owner_room_rel  ON bill_owe_fee.owner_id = building_owner_room_rel.owner_id
         LEFT JOIN 
-            unit u ON bor.b_id = u.b_id
+            building_unit ON building_owner_room_rel.b_id = building_unit.b_id
     )";
 
     // 构建动态条件
