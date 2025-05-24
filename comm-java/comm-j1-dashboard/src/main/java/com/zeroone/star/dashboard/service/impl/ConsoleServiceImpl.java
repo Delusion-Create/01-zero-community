@@ -2,16 +2,16 @@ package com.zeroone.star.dashboard.service.impl;
 
 import com.zeroone.star.dashboard.entity.Complaint;
 import com.zeroone.star.dashboard.entity.RRepairPool;
+import com.zeroone.star.dashboard.entity.TDict;
 import com.zeroone.star.dashboard.mapper.ComplaintMapper;
 import com.zeroone.star.dashboard.mapper.RRepairPoolMapper;
+import com.zeroone.star.dashboard.mapper.TDictMapper;
 import com.zeroone.star.dashboard.service.ConsoleService;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 /**
  * 平台数据统计服务实现类
@@ -28,11 +28,19 @@ public class ConsoleServiceImpl implements ConsoleService {
     private ComplaintMapper complaintMapper;
 
 
+    @Autowired
+    private TDictMapper dictMapper;
+
+
 
     @Override
     public List<RepairStatisticsVO> getAllRepairStats() {
-        // 查询所有报修统计实体数据
+        // 查询 table_name 为 r_repair_pool 且 table_columns 为 state 的所有记录
+        List<TDict> allRepairStatuses = dictMapper.selectByTableNameAndColumn("r_repair_pool", "state");
+
+        // 查询所有投诉统计实体数据
         List<RRepairPool> entityList = rRepairPoolMapper.selectAll();
+
 
         // 初始化计数器
         int totalRepairs = 0;
@@ -45,12 +53,16 @@ public class ConsoleServiceImpl implements ConsoleService {
             totalRepairs = entityList.size();
             for (RRepairPool entity : entityList) {
                 String state = entity.getState();
-                if ("待派单".equals(state)) {
-                    pendingAssignments++;
-                } else if ("处理中".equals(state)) {
-                    processing++;
-                } else if ("已处理".equals(state)) {
-                    processed++;
+                for (TDict status : allRepairStatuses) {
+                    String statusCd = status.getStatusCd();
+                    String statusName = status.getName();
+                    if (statusCd.equals(state) && statusName.equals("未派单")){
+                        pendingAssignments++;
+                    } else if (statusCd.equals(state) && (Integer.parseInt(statusCd) > 1000) && (Integer.parseInt(statusCd) < 1900)){
+                        processing++;
+                    } else if (statusCd.equals(state)) {
+                        processed++;
+                    }
                 }
             }
         }
@@ -66,40 +78,52 @@ public class ConsoleServiceImpl implements ConsoleService {
         return Collections.singletonList(vo);
     }
 
+
     @Override
     public List<ComplaintStatisticsVO> getAllComplaintStats() {
-        //查询所有投诉统计实体数据
+        // 查询 table_name 为 complaint 且 table_columns 为 state 的所有记录
+        List<TDict> allComplaintStatuses = dictMapper.selectByTableNameAndColumn("complaint", "state");
+
+        // 查询所有投诉统计实体数据
         List<Complaint> entityList = complaintMapper.selectAll();
 
-        //初始化计数器
+        // 初始化计数器
         int totalComplaints = 0;
         int processingComplaints = 0;
         int processedComplaints = 0;
 
-        //遍历实体列表进行统计
-        if(entityList != null){
+        // 遍历实体列表进行统计
+        if (entityList != null) {
             totalComplaints = entityList.size();
-            for(Complaint entity : entityList){
+            for (Complaint entity : entityList) {
                 String state = entity.getState();
-                if("处理中".equals(state)){
-                    processingComplaints++;
-                }else if("已处理".equals(state)){
-                    processedComplaints++;
+                for (TDict status : allComplaintStatuses) {
+                    String statusName = status.getName();
+                    String statusCd = status.getStatusCd();
+                    if (statusCd.equals(state) && statusName.equals("处理中")) {
+                        processingComplaints++;
+                    } else if (statusName.equals("处理完成")) {
+                        processedComplaints++;
+                    }
                 }
             }
         }
-        ComplaintStatisticsVO vo = ComplaintStatisticsVO.builder()
-                .totalComplaints(totalComplaints)
-                .processingComplaints(processingComplaints)
-                .processedComplaints(processedComplaints)
-                .build();
-        return Collections.singletonList(vo);
+            // 构建 ComplaintStatisticsVO
+            ComplaintStatisticsVO vo = ComplaintStatisticsVO.builder()
+                    .totalComplaints(totalComplaints)
+                    .processingComplaints(processingComplaints)
+                    .processedComplaints(processedComplaints)
+                    .build();
+
+            return Collections.singletonList(vo);
     }
+
 
     @Override
     public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats() {
         return Collections.emptyList();
     }
+
 
     @Override
     public List<BusinessCommunityVO> getAllBusinessCommunitys() {
