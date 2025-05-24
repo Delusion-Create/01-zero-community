@@ -1,3 +1,6 @@
 # 房产管理
 houses:
   account: Account
+  accountName: AccountName
+  idCard: IDCard
+  phone: Phone

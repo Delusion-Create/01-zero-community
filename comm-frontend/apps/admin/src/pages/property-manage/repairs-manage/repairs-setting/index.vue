@@ -21,6 +21,7 @@ interface 报修设置_列表数据 {
 	超时预警: string;
 	创建时间: string;
 	状态: string;
+	备注: string;
 }
 
 const tableDataItem: 报修设置_列表数据 = {
@@ -34,6 +35,7 @@ const tableDataItem: 报修设置_列表数据 = {
 	办理时长: "办理时长",
 	超时预警: "超时预警",
 	创建时间: "创建时间",
+	状态: "状态",
 	备注: "备注",
 };
 
@@ -98,7 +100,9 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -121,24 +125,133 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 报修设置_列表查询_VO {
+	类型名称?: string;
+	派单方式?: string;
+	报修设置类型?: string;
+	区域选择?: string;
+	是否回访?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报修设置_列表查询_VO = {
+	类型名称: "",
+	派单方式: "",
+	报修设置类型: "",
+	区域选择: "",
+	是否回访: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 类型名称
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.typeName")),
+		prop: "类型名称",
+		valueType: "input",
+	},
+
+	// 派单方式
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.orderMethod")),
+		prop: "派单方式",
+		valueType: "select",
+		options: [
+			{
+				label: "是",
+				value: "是",
+			},
+			{
+				label: "否",
+				value: "否",
+			},
+		],
+	},
+
+	// 报修设置类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairReportingSettingType")),
+		prop: "报修设置类型",
+		valueType: "input",
+	},
+
+	// 区域选择
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.regionalSelection")),
+		prop: "区域选择",
+		valueType: "input",
+	},
+
+	// 是否回访
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.whetherToMakeAReturnVisit")),
+		prop: "是否回访",
+		valueType: "select",
+		options: [
+			{
+				label: "待审核",
+				value: "待审核",
+			},
+			{
+				label: "审核不通过",
+				value: "审核不通过",
+			},
+			{
+				label: "装修中",
+				value: "装修中",
+			},
+			{
+				label: "待验收",
+				value: "待验收",
+			},
+			{
+				label: "验收成功",
+				value: "验收成功",
+			},
+			{
+				label: "验收失败",
+				value: "验收失败",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>

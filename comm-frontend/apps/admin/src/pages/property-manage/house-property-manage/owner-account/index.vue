@@ -84,7 +84,9 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -107,24 +109,79 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 业主账户_列表查询_VO {
+	账户名称?: string;
+	身份证号?: string;
+	联系方式?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 业主账户_列表查询_VO = {
+	账户名称: "",
+	身份证号: "",
+	联系方式: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 账户名称
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.accountName")),
+		prop: "账户名称",
+		valueType: "input",
+	},
+
+	// 身份证号
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.idCard")),
+		prop: "身份证号",
+		valueType: "input",
+	},
+
+	// 联系方式
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.phone")),
+		prop: "联系方式",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>

@@ -7,3 +7,18 @@ repairs:
   registration: Registration
   doc: Doc
   add: Add
+  typeName: TypeName
+  orderMethod: OrderMethod
+  repairReportingSettingType: RepairReportingSettingType
+  regionalSelection: RegionalSelection
+  whetherToMakeAReturnVisit: WhetherToMakeAReturnVisit
+  workOrderNumber: WorkOrderNumber
+  repairman: Repairman
+  repairPhone: RepairPhone
+  repairType: RepairType
+  repairLocation: RepairLocation
+  maintenanceType: MaintenanceType
+  startTime: StartTime
+  endTime: EndTime
+  repairStatus: RepairStatus
+  returnStatus: ReturnStatus

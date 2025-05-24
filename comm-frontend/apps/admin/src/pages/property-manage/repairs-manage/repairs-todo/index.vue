@@ -69,7 +69,9 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -92,24 +94,117 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 报修待办_列表查询_VO {
+	工单编号?: string;
+	报修人?: string;
+	报修电话?: string;
+	报修类型?: string;
+	报修状态?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报修待办_列表查询_VO = {
+	工单编号: "",
+	报修人: "",
+	报修电话: "",
+	报修类型: "",
+	报修状态: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 工单编号
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.workOrderNumber")),
+		prop: "工单编号",
+		valueType: "input",
+	},
+
+	// 报修人
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairman")),
+		prop: "报修人",
+		valueType: "input",
+	},
+
+	// 报修电话
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairPhone")),
+		prop: "报修电话",
+		valueType: "input",
+	},
+
+	// 报修类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairType")),
+		prop: "报修类型",
+		valueType: "select",
+		options: [
+			{
+				label: "类型1",
+				value: "类型1",
+			},
+			{
+				label: "类型2",
+				value: "类型2",
+			},
+		],
+	},
+
+	// 报修状态
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairStatus")),
+		prop: "报修状态",
+		valueType: "select",
+		options: [
+			{
+				label: "状态1",
+				value: "状态1",
+			},
+			{
+				label: "状态2",
+				value: "状态2",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #default="{ size, dynamicColumns }">
