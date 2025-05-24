@@ -1,0 +1,33 @@
+#pragma once
+
+#ifndef _RepairSettingDAO_H_
+#define _RepairSettingDAO_H_
+#include "BaseDAO.h"
+#include "../../domain/do/repair-setting/RepairSettingDO.h"
+#include "../../domain/query/repair-setting/RepairSettingQuery.h"
+
+/**
+ * 数据库操作实现
+ */
+class RepairSettingDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      RepairSettingQueryBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const RepairSettingGetDetailQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string RepairSettingQueryBuilder(const RepairSettingGetDetailQuery::Wrapper& query, SqlParams& params);
+public:
+	// 分页查询数据
+	std::list<RepairSettingDO> selectWithPage(const RepairSettingGetDetailQuery::Wrapper& query);
+	// 插入数据
+	int insert(const RepairSettingDO& iObj);
+	// 修改数据
+	int update(const RepairSettingDO& uObj);
+};
+#endif // !_RepairSettingDAO_H_

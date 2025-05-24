@@ -27,7 +27,7 @@ class RepairSettingGetDetailQuery : public PageQuery
 };
 
 /**
- * 定义一个获取报修设置的数据传输模型
+ * 定义一个添加报修设置的数据传输模型
  */
 class RepairSettingAddQuery : public PageQuery
 {
