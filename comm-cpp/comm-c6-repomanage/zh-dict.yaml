@@ -116,6 +116,66 @@ datastat:
   type: 查询类型
   communityId: 社区ID
   communityName: 社区名称
+  module1:
+   module_name: 欠费明细查询
+   house: 房屋编号
+   ow: 业主名称
+   phone: 手机号
+   qianfei: 欠费
+   wuye: 物业费
+   yajin: 押金
+   tingche: 停车费
+   meiqi: 煤气费
+   qunuan: 取暖
+   weixiu: 维修费
+   fuwu: 服务费
+   qita: 其他
+   shuifei: 水费
+   dianfei: 电费
+   zujin: 租金
+   gongtan: 公摊费
+  module2:
+   module_name: 收缴情况
+   fee_name: 费用类型
+   building: 楼栋
+   num_for_house: 户数
+   num_for_chargeable_house: 收费户
+   arrears_history: 历史欠费
+   all_arrears: 总欠费
+   num_for_paid_house_today: 本日已交户数
+   cost_for_paid_today: 本日已交金额
+   num_for_notpaid_house_history: 历史欠费清缴户
+   cost_for_arrears_history: 历史欠费清缴金额
+   num_for_paid_house_month: 本月已收户数
+   num_for_last_house: 剩余户数
+   percentage_for_paid_house: 已收户占比
+   fees_for_received_month: 当月已收金额
+   fees_for_notreceived_month: 当月剩余未收
+   charge_rate: 收费率
+  module3:
+   module_name: 月实收明细
+   fee_name: 费用类型
+   building: 楼栋
+   start_time: 开始日期
+   end_time: 结束日期
+   house: 房屋
+   ow: 业主
+   final: 实收
+   name_fee: 费用名称
+   time_income: 实收时间段
+   cashier: 收银员
+   time_pay: 交费时间
+  module4:
+   module_name: 月欠费明细
+   fee_name: 费用类型
+   building: 楼栋
+   start_time: 开始日期
+   end_time: 结束日期
+   house: 房屋
+   ow: 业主
+   arrears_name: 费用名称
+   arrears_time: 欠费时间段
+   arrears_num: 欠费金额
   cost:
    allqianfei: 总欠费
    allfinal: 总实收

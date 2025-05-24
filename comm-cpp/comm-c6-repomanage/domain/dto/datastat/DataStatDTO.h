@@ -512,6 +512,164 @@ class DataStatQianfeiDTO : public DataStatCostDTO {
 };
 
 
+////////// 3
+/**
+ * 欠费明细数据传输对象
+ */
+class DatastatFeeDetailDTO : public oatpp::DTO
+{
+    DTO_INIT(DatastatFeeDetailDTO, DTO);
+
+    //房屋
+    API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.module1.house"));
+    //业主
+    API_DTO_FIELD_DEFAULT(String, ow, ZH_WORDS_GETTER("datastat.field.module1.ow"));
+    //欠费
+    API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("datastat.field.module1.qianfei"));
+    //物业费
+    API_DTO_FIELD_DEFAULT(Int32, wuye, ZH_WORDS_GETTER("datastat.field.module1.wuye"));
+    //押金
+    API_DTO_FIELD_DEFAULT(Int32, yajin, ZH_WORDS_GETTER("datastat.field.module1.yajin"));
+    //停车费
+    API_DTO_FIELD_DEFAULT(Int32, tingche, ZH_WORDS_GETTER("datastat.field.module1.tingche"));
+    //煤气费
+    API_DTO_FIELD_DEFAULT(Int32, meiqi, ZH_WORDS_GETTER("datastat.field.module1.meiqi"));
+    //取暖费
+    API_DTO_FIELD_DEFAULT(Int32, qunuan, ZH_WORDS_GETTER("datastat.field.module1.qunuan"));
+    //维修费
+    API_DTO_FIELD_DEFAULT(Int32, weixiu, ZH_WORDS_GETTER("datastat.field.module1.weixiu"));
+    //服务费
+    API_DTO_FIELD_DEFAULT(Int32, fuwu, ZH_WORDS_GETTER("datastat.field.module1.fuwu"));
+    //其他
+    API_DTO_FIELD_DEFAULT(Int32, qita, ZH_WORDS_GETTER("datastat.field.module1.qita"));
+    //水费
+    API_DTO_FIELD_DEFAULT(Int32, shuifei, ZH_WORDS_GETTER("datastat.field.module1.shuifei"));
+    //电费
+    API_DTO_FIELD_DEFAULT(Int32, dianfei, ZH_WORDS_GETTER("datastat.field.module1.dianfei"));
+    //租金
+    API_DTO_FIELD_DEFAULT(Int32, zujin, ZH_WORDS_GETTER("datastat.field.module1.zujin"));
+    //公摊费
+    API_DTO_FIELD_DEFAULT(Int32, gongtan, ZH_WORDS_GETTER("datastat.field.module1.gongtan"));
+};
+
+/**
+ * 欠费明细分页数据传输对象
+ */
+class DatastatFeeDetailPageDTO : public PageDTO<DatastatFeeDetailDTO::Wrapper>
+{
+    DTO_INIT(DatastatFeeDetailPageDTO, PageDTO<DatastatFeeDetailDTO::Wrapper>);
+};
+
+/**
+ * 收缴情况数据传输对象
+ */
+class DatastatChargeDetailDTO : public oatpp::DTO
+{
+    DTO_INIT(DatastatChargeDetailDTO, DTO);
+
+
+    //楼栋
+    API_DTO_FIELD_DEFAULT(String, building, ZH_WORDS_GETTER("datastat.field.module2.building"));
+    //户数
+    API_DTO_FIELD_DEFAULT(Int32, num_for_house, ZH_WORDS_GETTER("datastat.field.module2.num_for_house"));
+    //收费户
+    API_DTO_FIELD_DEFAULT(Int32, num_for_chargeable_house, ZH_WORDS_GETTER("datastat.field.module2.num_for_chargeable_house"));
+    //历史欠费
+    API_DTO_FIELD_DEFAULT(Int32, arrears_history, ZH_WORDS_GETTER("datastat.field.module2.arrears_history"));
+    //总欠费
+    API_DTO_FIELD_DEFAULT(Int32, all_arrears, ZH_WORDS_GETTER("datastat.field.module2.all_arrears"));
+    //本日已交户数
+    API_DTO_FIELD_DEFAULT(Int32, num_for_paid_house_today, ZH_WORDS_GETTER("datastat.field.module2.num_for_paid_house_today"));
+    //本日已交金额
+    API_DTO_FIELD_DEFAULT(Int32, cost_for_paid_today, ZH_WORDS_GETTER("datastat.field.module2.cost_for_paid_today"));
+    //历史欠费清缴户
+    API_DTO_FIELD_DEFAULT(Int32, num_for_notpaid_house_history, ZH_WORDS_GETTER("datastat.field.module2.num_for_notpaid_house_history"));
+    //历史欠费清缴金额
+    API_DTO_FIELD_DEFAULT(Int32, cost_for_arrears_history, ZH_WORDS_GETTER("datastat.field.module2.cost_for_arrears_history"));
+    //本月已收户数
+    API_DTO_FIELD_DEFAULT(Int32, num_for_paid_house_month, ZH_WORDS_GETTER("datastat.field.module2.num_for_paid_house_month"));
+    //剩余户数
+    API_DTO_FIELD_DEFAULT(Int32, num_for_last_house, ZH_WORDS_GETTER("datastat.field.module2.num_for_last_house"));
+    //已收户占比
+    API_DTO_FIELD_DEFAULT(Int32, percentage_for_paid_house, ZH_WORDS_GETTER("datastat.field.module2.percentage_for_paid_house"));
+    //当月已收金额
+    API_DTO_FIELD_DEFAULT(Int32, fees_for_received_month, ZH_WORDS_GETTER("datastat.field.module2.fees_for_received_month"));
+    //当月剩余未收
+    API_DTO_FIELD_DEFAULT(Int32, fees_for_notreceived_month, ZH_WORDS_GETTER("datastat.field.module2.fees_for_notreceived_month"));
+    //收费率
+    API_DTO_FIELD_DEFAULT(Float32, charge_rate, ZH_WORDS_GETTER("datastat.field.module2.charge_rate"));
+};
+
+/**
+ * 收缴情况分页数据传输对象
+ */
+class DatastatChargeDetailPageDTO : public PageDTO<DatastatChargeDetailDTO::Wrapper>
+{
+    DTO_INIT(DatastatChargeDetailPageDTO, PageDTO<DatastatChargeDetailDTO::Wrapper>);
+};
+
+/**
+ * 月实收明细数据传输对象
+ */
+class DatastatMonthDetailDTO : public oatpp::DTO
+{
+    DTO_INIT(DatastatMonthDetailDTO, DTO);
+
+    //房屋编号
+    API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.module3.house"));
+    //业主
+    API_DTO_FIELD_DEFAULT(String, ow, ZH_WORDS_GETTER("datastat.field.module3.ow"));
+    //实收
+    API_DTO_FIELD_DEFAULT(Int32, final, ZH_WORDS_GETTER("datastat.field.module3.final"));
+    //费用名称
+    API_DTO_FIELD_DEFAULT(String, name_fee, ZH_WORDS_GETTER("datastat.field.module3.name_fee"));
+    //实收时间段
+    API_DTO_FIELD_DEFAULT(String, time_income, ZH_WORDS_GETTER("datastat.field.module3.time_income"));
+    //收银员
+    API_DTO_FIELD_DEFAULT(String, cashier, ZH_WORDS_GETTER("datastat.field.module3.cashier"));
+    //交费时间
+    API_DTO_FIELD_DEFAULT(String, time_pay, ZH_WORDS_GETTER("datastat.field.module3.time_pay"));
+
+};
+
+/**
+ * 月实收明细分页数据传输对象
+ */
+class DatastatMonthDetailPageDTO : public PageDTO<DatastatMonthDetailDTO::Wrapper>
+{
+    DTO_INIT(DatastatMonthDetailPageDTO, PageDTO<DatastatMonthDetailDTO::Wrapper>);
+};
+
+/**
+ * 月欠费明细数据传输对象
+ */
+class DatastatMonthFeelDTO : public oatpp::DTO
+{
+    DTO_INIT(DatastatMonthFeelDTO, DTO);
+
+
+    //房屋
+    API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.module3.house"));
+    //业主
+    API_DTO_FIELD_DEFAULT(String, ow, ZH_WORDS_GETTER("datastat.field.module3.builowding"));
+    //费用名称
+    API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("datastat.field.module3.arrears_name"));
+    //欠费时间段
+    API_DTO_FIELD_DEFAULT(String, arrears_time, ZH_WORDS_GETTER("datastat.field.module3.arrears_time"));
+    //欠费金额
+    API_DTO_FIELD_DEFAULT(Int32, arrears_num, ZH_WORDS_GETTER("datastat.field.module3.arrears_num"));
+};
+
+
+/**
+ * 月欠费明细分页数据传输对象
+ */
+class DatastatMonthFeelPageDTO : public PageDTO<DatastatMonthFeelDTO::Wrapper>
+{
+    DTO_INIT(DatastatMonthFeelPageDTO, PageDTO<DatastatMonthFeelDTO::Wrapper>);
+};
+
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !DATASTATDTO_H

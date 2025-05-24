@@ -59,3 +59,24 @@ DataStatFinalCostVO::Wrapper DatastatController::executeQueryShishou(const oatpp
 {
 	return DataStatFinalCostVO::Wrapper();
 }
+
+/*			数据统计-3		*/
+DataStatFeeDetailPageJsonVO::Wrapper DatastatController::executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query)
+{
+	return {};
+}
+
+DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query)
+{
+	return {};
+}
+
+DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query)
+{
+	return {};
+}
+
+DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query)
+{
+	return {};
+}
