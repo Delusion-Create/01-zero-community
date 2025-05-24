@@ -2,10 +2,10 @@ package com.zeroone.star.propertymanage.controller;
 
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import org.springframework.web.bind.annotation.*;
 import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
 import com.zeroone.star.project.dto.PageDTO;
@@ -14,7 +14,6 @@ import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
@@ -40,15 +39,18 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "获取发票列表 (条件+分页)")
     @GetMapping("/query-invoice")
     @Override
-    public JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query) {
+    public JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query) {
         return null;
     }
 
     @ApiOperation(value = "获取发票详情")
     @GetMapping("/query-invoice-detail")
-    @ApiImplicitParam(name = "applyId", value = "申请ID", required = true)
+    @ApiImplicitParams ({
+        @ApiImplicitParam(name = "applyId", value = "申请ID", required = true),
+        @ApiImplicitParam(name = "communityId", value = "小区ID", required = true)
+    })
     @Override
-    public JsonVO<String> queryInvoiceDetail(String applyId) {
+    public JsonVO<String> queryInvoiceDetail(String applyId,String communityId) {
         return null;
     }
 

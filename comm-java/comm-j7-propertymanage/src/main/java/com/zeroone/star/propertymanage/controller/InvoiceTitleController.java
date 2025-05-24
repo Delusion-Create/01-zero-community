@@ -51,7 +51,7 @@ public class InvoiceTitleController implements InvoiceTitleApis {
 
     @ApiOperation(value = "删除发票抬头")
     @ApiImplicitParam(name = "oiId", value = "业主发票Id", required = true)
-    @DeleteMapping("/remove-invoicetitle")
+    @DeleteMapping("/remove-invoice-title")
     @Override
     public JsonVO<String> removeInvoice(String oiId) {
         return null;
