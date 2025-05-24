@@ -68,7 +68,7 @@ const pureTableProps = ref<PureTableProps>({
 			width: 100,
 		},
 		{
-			label: transformI18n($t("table.operation")),
+			label: transformI18n($t("common.table.operation")),
 			minWidth: 240,
 			fixed: "right",
 			slot: "operation",
