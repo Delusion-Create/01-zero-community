@@ -254,9 +254,9 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		prop: "装修时间",
 		valueType: "date-picker",
 		fieldProps: {
-			type: "date",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
 		},
 	},
 

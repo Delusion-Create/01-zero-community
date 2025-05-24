@@ -1,0 +1,6 @@
+# 房产管理
+houses:
+  account: 账户明细
+  accountName: 账户名称
+  idCard: 身份证号
+  phone: 联系方式
