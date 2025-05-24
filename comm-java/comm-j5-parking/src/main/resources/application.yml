@@ -3,3 +3,6 @@ server:
 spring:
   application:
     name: ${sn.parking}
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
