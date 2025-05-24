@@ -16,25 +16,25 @@ import java.sql.Timestamp;
 @TableName("owner_committee_contract") // 表名
 public class OwnerCommitteeContact {
 
-    @TableId
-    private String contractId;     // 联系人 ID
+    @TableId(value = "contract_id") //明确主键绑定字段是联系人id
+    private String contractId;  // 联系人 ID
 
-    private String ocId;           // 业委会编号
+    private String ocId;    // 业委会编号
 
-    private String name;           // 姓名
+    private String name;    // 姓名
 
-    private String relName;        // 与业委会成员的关系
+    private String relName; // 与业委会成员的关系
 
-    private String link;           // 联系电话
+    private String link;    // 联系电话
 
-    private String address;        // 地址
+    private String address; // 地址
 
-    private String remark;         // 备注
+    private String remark;  // 备注
 
-    private String communityId;    // 小区 ID
+    private String communityId; // 小区 ID
 
-    private Timestamp createTime;  // 创建时间
+    private Timestamp createTime;   // 创建时间
 
-    private String statusCd;       // 状态码（0/1）
+    private String statusCd;    // 状态码（0/1）
 
 }
