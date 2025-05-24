@@ -1,7 +1,6 @@
 package com.zeroone.star.datamanager.service.impl;
 
 
-import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -93,11 +92,9 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      */
     @Override
     public void modifyCompany(CompanyDTO dto) throws Exception {
-        // 查询原记录
-        List<SStore> sStores = propertyManagementMapper.selectByName(dto.getStoreName());
-        if(sStores == null) {
-            throw new Exception("没有公司信息");
+        int rows = propertyManagementMapper.updateByStoreId(dto);
+        if (rows == 0) {
+            throw new RuntimeException("未找到该公司，修改失败");
         }
-        propertyManagementMapper.update(dto);
     }
 }

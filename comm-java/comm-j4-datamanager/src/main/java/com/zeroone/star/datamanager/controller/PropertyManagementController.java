@@ -82,9 +82,9 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "条件查询物业公司")
     @GetMapping(value = "queryCompany")
-    public JsonVO<String> queryCompany(@RequestParam("storeId") String storeId,
-                                       @RequestParam("storeName") String storeName,
-                                       @RequestParam("tel") String tel) {
+    public JsonVO<String> queryCompany(@RequestParam(value = "storeId", required = false) String storeId,
+                                       @RequestParam(value = "storeName", required = false) String storeName,
+                                       @RequestParam(value = "tel", required = false) String tel) {
         CompanyQuery query = new CompanyQuery();
         query.setStoreId(storeId);
         query.setStoreName(storeName);
@@ -110,7 +110,7 @@ public class PropertyManagementController implements PropertyManagementApis {
             return JsonVO.success("添加成功");
         }catch (Exception e){
             log.error("添加失败:{}", e.getMessage());
-            return JsonVO.fail("修改失败");
+            return JsonVO.fail("添加失败");
         }
     }
 
@@ -119,6 +119,9 @@ public class PropertyManagementController implements PropertyManagementApis {
     @PutMapping(value = "modifyCompany")
     public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
         try {
+            if (dto.getStoreId() == null) {
+                return JsonVO.fail("编号不能为空");
+            }
             if (dto.getStoreName() == null) {
                 return JsonVO.fail("名称不能为空");
             }else if(dto.getAddress() == null) {
