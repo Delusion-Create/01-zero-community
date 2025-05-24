@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
  * </p>
  *
  * @author yuanzijie
- * @since 2025-05-19
+ * @since 2025-05-24
  */
 @Service
 public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskDetailMapper, InspectionTaskDetail> implements IInspectionTaskDetailService {

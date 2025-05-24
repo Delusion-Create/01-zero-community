@@ -10,7 +10,7 @@ import org.apache.ibatis.annotations.Mapper;
  * </p>
  *
  * @author yuanzijie
- * @since 2025-05-19
+ * @since 2025-05-24
  */
 @Mapper
 public interface InspectionTaskDetailMapper extends BaseMapper<InspectionTaskDetail> {

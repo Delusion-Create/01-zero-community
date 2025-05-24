@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * </p>
  *
  * @author yuanzijie
- * @since 2025-05-19
+ * @since 2025-05-24
  */
 public interface IInspectionTaskDetailService extends IService<InspectionTaskDetail> {
 
