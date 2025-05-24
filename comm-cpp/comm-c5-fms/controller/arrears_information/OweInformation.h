@@ -45,7 +45,7 @@ public:
 		//ui的显示
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("owe.download.summary1"), Void);
 		//参数的描述
-		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("owe.download.summary2"), "owe_information.xlsx", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("owe.download.summary2"), "owe_information.xlsx", false);
 		//加凭证
 		API_DEF_ADD_AUTH();
 	}
