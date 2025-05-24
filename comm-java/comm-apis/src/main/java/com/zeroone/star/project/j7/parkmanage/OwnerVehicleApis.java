@@ -18,6 +18,7 @@ import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
  * #Date: 2025/5/19 17:55
  */
 public interface OwnerVehicleApis {
+
     /**
      * 获取车辆修改信息列表（条件+分页）
      * @param carId

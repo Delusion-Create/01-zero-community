@@ -85,6 +85,8 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     public JsonVO<String> exportVehicle(String carNumber) {
         return JsonVO.success("导出成功，文件地址：http://example.com/export.xlsx");
     }
+
+
     @PostMapping("/add-car")
     @ApiOperation("添加车辆")
     @Override
@@ -92,7 +94,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         return JsonVO.success(null);
     }
 
-    @PostMapping("/modify-car")
+    @PutMapping("/modify-car")
     @ApiOperation("修改车辆")
     @Override
     public JsonVO<String> modifyCar(@RequestBody CarDTO carDTO) {
