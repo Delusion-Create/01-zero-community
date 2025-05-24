@@ -53,7 +53,7 @@ public class DictSpecController implements DictSpecApis {
     }
 
     @GetMapping("/query-names")
-    @ApiOperation(value = "查询字典类型名称列表")
+    @ApiOperation(value = "获取字典类型名称列表")
     @Override
     public JsonVO<List<Object>> queryListNames() {
         return null;
@@ -61,7 +61,7 @@ public class DictSpecController implements DictSpecApis {
     }
 
     @GetMapping("/query-all")
-    @ApiOperation(value = "分页查询字典类型列表")
+    @ApiOperation(value = "获取字典类型列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<DictSpecDTO>> queryAll(@Validated DictSpecQuery condition) {
         return null;

@@ -17,7 +17,7 @@ import lombok.Data;
 @Data
 @ApiModel("配置项添加传输数据对象")
 public class MappingDomainAddDTO {
-    @ApiModelProperty(value = "配置项域" ,example = "SYSTEM_SWITCH",required = true)
+    @ApiModelProperty(value = "配置项" ,example = "SYSTEM_SWITCH",required = true)
     private String domain;
     @ApiModelProperty(value = "名称" ,example = "系统开关",required = true)
     private String domainName;

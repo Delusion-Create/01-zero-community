@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Api(tags = "组织管理-数据权限-关联单元")
 @RestController
-@RequestMapping("/orgmanager/data")
+@RequestMapping("/orgmanager/data/unit")
 public class RelatedUnitController implements RelatedUnitApis {
     @ApiOperation(value = "获取已关联单元列表（条件+分页）",notes = "根据楼栋编号，单元编号以及数据状态来查询已关联单元列表")
     @Override
