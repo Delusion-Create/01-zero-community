@@ -31,8 +31,8 @@ public class ParkingController implements ParkingApis {
     IParkingService parkingService;
 
     @Override
-    @GetMapping("query-parkingvo")
-    @ApiOperation("单元车位结构图")
+    @GetMapping("query-parking")
+    @ApiOperation("获取指定单元车位结构")
     public JsonVO<List<ParkingVO>> queryParking(ParkingQuery query) {
         List<ParkingVO> parkingvo = parkingService.listparking(query);
         System.out.println(parkingvo);

@@ -10,14 +10,14 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
  * <p>
  * 描述：Swagger配置
  * </p>
- * @author yuezi
+ * @author Jungle
  * @version 1.0.0
  */
 @Configuration
 @EnableSwagger2WebMvc
 public class SwaggerConfig {
     @Bean
-    Docket sampleApi(){
+    Docket PropertyApi(){
         return SwaggerCore.defaultDocketBuilder("产权登记模块", "com.zeroone.star.property.controller", "property");
     }
 }

@@ -1,9 +1,15 @@
 package com.zeroone.star.notepad.controller;
 
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.*;
 import com.zeroone.star.project.j5.community.notepad.NotepadDetailApis;
+import com.zeroone.star.project.query.j5.community.notepad.ListNotepadDetailQuery;
+import com.zeroone.star.project.query.j5.community.notepad.RepairTypeQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 /**
  * <p>
@@ -14,6 +20,63 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/community/notepad/detail")
-@Api(tags = "业务受理-跟进记录")
+@Api(tags = "业务受理")
 public class NotepadDetailController implements NotepadDetailApis {
+
+    /**
+     * 获取跟进进度列表（条件+分页）
+     *
+     * @param notepadQuery 查询参数
+     * @return 分页数据结果
+     */
+    @Override
+    @GetMapping("/query-notepad")
+    @ApiOperation("获取跟进进度列表（条件+分页）")
+    public JsonVO<PageDTO<NotepadDetailDTO>> query(@ModelAttribute ListNotepadDetailQuery notepadQuery) {
+        return null;
+    }
+    /**
+     * 添加跟进进度
+     * @param notepadDTO 新增数据传输对象
+     * @return 操作结果
+     */
+    @Override
+    @PostMapping("/add-notepad")
+    @ApiOperation("添加跟进进度")
+    public JsonVO<String> add(@RequestBody SaveNotepadDetailDTO notepadDTO) {
+        return null;
+    }
+    /**
+     * 删除跟进进度
+     * @param notepadDTO 删除数据传输对象
+     * @return 操作结果
+     */
+    @Override
+    @DeleteMapping("/remove-notepad")
+    @ApiOperation("删除跟进进度")
+    public JsonVO<String> remove(@RequestBody DeleteNotepadDetailDTO notepadDTO) {
+        return null;
+    }
+    /**
+     * 转报修单
+     * @param repairDTO 转换参数
+     * @return 操作结果
+     */
+    @Override
+    @PostMapping("/add-repair")
+    @ApiOperation("转报修单")
+    public JsonVO<String> add(@RequestBody ChangeToRepairDTO repairDTO) {
+        return null;
+    }
+    /**
+     * 查询可报修类型
+     * @param repairQuery 转换参数
+     * @return 操作结果
+     */
+    @Override
+    @GetMapping("/query-repair")
+    @ApiOperation("查询可报修类型")
+    public JsonVO<List<RepairTypeDTO>> query(@ModelAttribute RepairTypeQuery repairQuery) {
+        return null;
+    }
 }
