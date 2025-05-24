@@ -13,57 +13,58 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 
-
 /**
- * @description: 小区公示服务层的实现类
- * @author: yu
- * @data 2025年05月23日 09:36
+ * 小区公示服务实现类
+ * 提供添加、修改、删除公示的功能
+ * @author yu
+ * @date 2025-05-23
  */
 @Service
 public class PublicityUpdateServiceImpl implements PublicityUpdateService {
+
     @Resource
-    PublicityUpdateMapper publicityUpdateMapper;
+    private PublicityUpdateMapper publicityUpdateMapper;
 
     /**
-     * @description: 添加公示
-     * @title: add
-     * @param: [addPublicityDTO]
+     * 添加公示
+     * @param addPublicityDTO 添加公示数据传输对象
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void add(AddPublicityDTO addPublicityDTO) {
-        // 1.获取用户名与其id和公示id（雪花算法）
+        // 生成公示ID
         String pubId = IdUtil.getSnowflakeId();
-        // 2.为用户名、用户名id、是否存在的状态赋值
-        addPublicityDTO.setCreateUserId("3456754");
-        addPublicityDTO.setCreateUserName("测试用例");
-        // 3.调用mapper层进行数据的插入
-        CommunityPublicity communityPublicity = new CommunityPublicity();
-        communityPublicity.setPubId(pubId);
-        BeanUtils.copyProperties(addPublicityDTO, communityPublicity);
 
-        publicityUpdateMapper.save(communityPublicity);
+        // 设置创建人信息（建议后续从上下文中获取）
+        addPublicityDTO.setCreateUserId("3456754"); // TODO: 从登录用户上下文中获取
+        addPublicityDTO.setCreateUserName("测试用例");
+
+        // DTO 转 Entity
+        CommunityPublicity entity = new CommunityPublicity();
+        BeanUtils.copyProperties(addPublicityDTO, entity);
+        entity.setPubId(pubId);
+
+        // 保存到数据库
+        publicityUpdateMapper.save(entity);
     }
 
     /**
-     * @description: 修改公示
-     * @title: update
-     * @param: [updatePublicityDTO]
+     * 修改公示
+     * @param updatePublicityDTO 修改公示数据传输对象
      */
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void update(UpdatePublicityDTO updatePublicityDTO) {
-        // 根据前端传过来说数据进行修改
         publicityUpdateMapper.update(updatePublicityDTO);
     }
 
     /**
-     * @description: 删除公示
-     * @title: remove
-     * @param: [deletePublicityDTO]
+     * 删除公示（逻辑删除）
+     * @param deletePublicityDTO 删除公示数据传输对象
      */
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void remove(DeletePublicityDTO deletePublicityDTO) {
-        // 根据前端传过来的数据进行逻辑删除
         publicityUpdateMapper.remove(deletePublicityDTO);
     }
 }
