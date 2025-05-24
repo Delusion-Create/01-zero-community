@@ -8,4 +8,4 @@ depositReport:
  option:
   title: 选项标题
  export:
-    summary: 导出报表
+    summary: 导出押金报表
