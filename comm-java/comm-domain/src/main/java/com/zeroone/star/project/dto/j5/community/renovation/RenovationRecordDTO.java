@@ -33,4 +33,7 @@ public class RenovationRecordDTO extends AddRenovationRecordDTO{
 
     @ApiModelProperty(value = "创建时间",example = "2024-02-19 21:59:48")
     private LocalDateTime createTime;
+
+    @ApiModelProperty(value = "数据状态",example = "0")
+    private String statusCd;
 }

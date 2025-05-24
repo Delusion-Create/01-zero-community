@@ -23,7 +23,7 @@ import javax.validation.constraints.Pattern;
 public class AddRenovationRecordDTO {
     @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
     @NotBlank(message = "装修id不能为空")
-    private String renovationId;
+    private String rId;
 
     @ApiModelProperty(value = "房屋id",example = "172024021592960348",required = true)
     @NotBlank(message = "房屋id不能为空")
@@ -39,7 +39,7 @@ public class AddRenovationRecordDTO {
 
     @ApiModelProperty(value = "状态",example = "3000",required = true)
     @NotBlank(message = "状态不能为空")
-    @Pattern(regexp = "3000",message = "状态只能为装修中(3000)")
+    @Pattern(regexp = "^(1000|2000|3000|4000|5000|6000)$",message = "状态只能是1000、2000...6000")
     private String state;
 
     @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
