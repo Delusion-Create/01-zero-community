@@ -8,14 +8,17 @@
 UnitPageJsonVO::Wrapper UnitController::execQueryUnit(const UnitQuery::Wrapper& query)
 {
 	UnitService service;
-	auto result = service.getUnit(query);
+	auto result = service.listUnit(query);
 	auto jvo = UnitPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
 }
 
-StringJsonVO::Wrapper UnitController::execQueryName(const String& floor_id)
+UnitPageJsonVO::Wrapper UnitController::execQueryUnitWithFloorNum(const UnitQuery::Wrapper& query)
 {
-	auto vo = StringJsonVO::createShared();
-	return vo;
+	UnitService service;
+	auto result = service.listUnitWithFloorNum(query);
+	auto jvo = UnitPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }

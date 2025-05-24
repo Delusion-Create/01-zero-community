@@ -16,6 +16,8 @@ public:
 		data.setLift(resultSet->getString(3));
 		data.setRemark(resultSet->getString(4));
 		data.setUnit_area(resultSet->getDouble(5));
+		if (resultSet->getMetaData()->getColumnCount() == 6) 
+			data.setFloor_num(resultSet->getString(6));
 		return data;
 	}
 };

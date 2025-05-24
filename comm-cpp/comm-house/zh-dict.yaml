@@ -22,7 +22,7 @@ unit:
         user_id: 用户ID
         remark: 备注
         unit_area: 单元面积
-    query-name:
-        summary: 获取单元名称
     get:
         summary: 获取单元
+    query-with-floor_num:
+        summary: 连接查询单元数据（带楼编号）

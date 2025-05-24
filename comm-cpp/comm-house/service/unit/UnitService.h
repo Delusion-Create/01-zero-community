@@ -9,8 +9,8 @@
 class UnitService
 {
 public:
-	UnitPageDTO::Wrapper getUnit(const UnitQuery::Wrapper& query);
-	UnitDTO::Wrapper getName(const string& floor_id);
+	UnitPageDTO::Wrapper listUnit(const UnitQuery::Wrapper& query);
+	UnitPageDTO::Wrapper listUnitWithFloorNum(const UnitQuery::Wrapper& query);
 };
 
 #endif

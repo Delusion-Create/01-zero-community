@@ -9,13 +9,18 @@ std::string UnitDAO::queryConditionBuilder(const UnitQuery::Wrapper& query, SqlP
 	sqlCondition << " WHERE 1=1 ";
 	if (query->unit_num)
 	{
-		sqlCondition << "AND `unit_num`=?";
+		sqlCondition << "AND `building_unit`.`unit_num`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->unit_num.getValue(""));
 	}
 	if (query->floor_id)
 	{
-		sqlCondition << "AND `floor_id`=?";
+		sqlCondition << "AND `building_unit`.`floor_id`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->floor_id.getValue(""));
+	}
+	if (query->floor_num)
+	{
+		sqlCondition << "AND `f_floor`.`floor_num`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->floor_num.getValue(""));
 	}
 	return sqlCondition.str();
 }
@@ -28,10 +33,27 @@ uint64_t UnitDAO::count(const UnitQuery::Wrapper& query)
 	return sqlSession->executeQueryNumerical(sql, params);
 }
 
-std::list<UnitDO> UnitDAO::selectByQuery(const UnitQuery::Wrapper& query)
+uint64_t UnitDAO::countWithFloorId(const UnitQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT unit_num, layer_count, lift, remark, unit_area FROM `building_unit` ";
+	string sql = "SELECT COUNT(*) FROM `building_unit` LEFT JOIN `f_floor` ON `building_unit`.floor_id=`f_floor`.floor_id ";
+	sql += queryConditionBuilder(query, params);
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<UnitDO> UnitDAO::selectUnit(const UnitQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT `building_unit`.unit_num, `building_unit`.layer_count, `building_unit`.lift, `building_unit`.remark, `building_unit`.unit_area FROM `building_unit` ";
+	sql += queryConditionBuilder(query, params);
+	UnitMapper mapper;
+	return sqlSession->executeQuery<UnitDO>(sql, mapper, params);
+}
+
+std::list<UnitDO> UnitDAO::selectUnitWithFloorNum(const UnitQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT `building_unit`.unit_num, `building_unit`.layer_count, `building_unit`.lift, `building_unit`.remark, `building_unit`.unit_area, floor_num FROM `building_unit` LEFT JOIN `f_floor` ON `building_unit`.floor_id=`f_floor`.floor_id ";
 	sql += queryConditionBuilder(query, params);
 	UnitMapper mapper;
 	return sqlSession->executeQuery<UnitDO>(sql, mapper, params);

@@ -50,7 +50,11 @@ class UnitDTO : public oatpp::DTO
 	DTO_FIELD_INFO(unit_area) {
 		info->description = ZH_WORDS_GETTER("unit.field.unit_area");
 	}
-  
+	//楼编号(连接查询用)
+	DTO_FIELD(String, floor_num);
+	DTO_FIELD_INFO(floor_num) {
+		info->description = ZH_WORDS_GETTER("floor.field.floor_num");
+	}
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
