@@ -1,7 +1,8 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.AddAssociatedPersonnelService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddAssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.j4.orgmanager.SchedulingApis;
@@ -86,15 +87,18 @@ public class SchedulingController implements SchedulingApis {
         return null;
     }
 
+
+    private AddAssociatedPersonnelService addAssociatedPersonnelService;
     @ApiOperation("添加关联人员")
-    @GetMapping("/addAssociatedPersonnel")
+    @PostMapping("/save-Associated-Personnel")
     @Override
-    public JsonVO<PersonVO> addAssociatedPersonnel(AssociatedPersonnelDTO dto) {
+    public JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
+        addAssociatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
         return null;
     }
 
     @ApiOperation("删除关联人员")
-    @GetMapping("/deleteAssociatedPersonnel")
+    @DeleteMapping("/delete-Associated-Personnel")
     @Override
     public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
         return null;
