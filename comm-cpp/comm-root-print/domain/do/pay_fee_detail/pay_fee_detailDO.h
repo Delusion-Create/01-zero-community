@@ -80,28 +80,28 @@ public:
 		b_id = "";
 		fee_id = "";
 		community_id = "";
-		cycles = 0.0;
-		receivable_amount = 0.0;
-		received_amount = 0.0;
-		prime_rate = 0.0;
+		cycles = -1;
+		receivable_amount = -1;
+		received_amount = -1;
+		prime_rate = -1;
 		remark = "";
 		create_time = "";
 		status_cd = "";
 		state = "";
 		start_time = "";
 		end_time = "";
-		payable_amount = 0.0;
+		payable_amount = -1;
 		pay_order_id = "";
 		cashier_id = "";
 		cashier_name = "";
 		open_invoice = "";
-		acct_amount = 0.0;
-		discount_amount = 0.0;
-		deduction_amount = 0.0;
-		late_amount = 0.0;
-		gift_amount = 0.0;
+		acct_amount = -1;
+		discount_amount = -1;
+		deduction_amount = -1;
+		late_amount = -1;
+		gift_amount = -1;
 	}
 };
 
-typedef std::shared_ptr<PayFeeDetailDO> PayFeeDetailDO;
+typedef std::shared_ptr<PayFeeDetailDO> PtrPayFeeDetailDO;
 #endif

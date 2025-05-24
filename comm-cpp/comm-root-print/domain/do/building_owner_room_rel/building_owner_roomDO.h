@@ -61,5 +61,6 @@ public:
 	}
 };
 
+// 给BuildingOwnerRoomRelDO只能指针设定一个别名方便使用
 typedef std::shared_ptr<BuildingOwnerRoomRelDO> BuildingOwnerRoomRelDO;
 #endif
