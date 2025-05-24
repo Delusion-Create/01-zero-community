@@ -7,3 +7,5 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+ export:
+    summary: 导出报表

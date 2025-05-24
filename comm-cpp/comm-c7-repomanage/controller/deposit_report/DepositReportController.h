@@ -38,8 +38,24 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryDepositReport(userQuery));
 	}
+
+	// 定义导出接口描述
+	ENDPOINT_INFO(exportDepositReport) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("depositReport.export.summary"), Void);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		// TODO: 导出接口暂时不支持查询参数
+	}
+	// 定义导出接口处理
+	ENDPOINT(API_M_GET, "/depositeReport/export", exportDepositReport, API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		return execExportDepositReport();
+	}
 private:
 	DepositReportPageJsonVO::Wrapper execQueryDepositReport(const DepositReportQuery::Wrapper& query);
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportDepositReport();
 };
 
 #include OATPP_CODEGEN_END(ApiController) 
