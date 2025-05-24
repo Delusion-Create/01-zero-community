@@ -246,8 +246,3 @@ login:
   purePassWordUpdateReg: Password has been updated
 table:
   operation: Operation
-# 数据管理
-datas:
-  manageCommunity: Manage Community
-  limitLogin: Limit Login
-  resetPassword: Reset Password
