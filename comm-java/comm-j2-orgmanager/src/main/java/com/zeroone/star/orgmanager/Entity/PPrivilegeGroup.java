@@ -12,4 +12,5 @@ public class PPrivilegeGroup {
     private String name;
     private String storeId;
     private String roleType;
+    private String statusCd;
 }

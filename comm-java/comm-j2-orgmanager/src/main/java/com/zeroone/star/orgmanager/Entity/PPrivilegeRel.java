@@ -8,4 +8,5 @@ import lombok.Data;
 public class PPrivilegeRel {
     private String pgId;
     private String pId;
+    private String statusCd;
 }

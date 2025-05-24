@@ -16,5 +16,5 @@ public class MMenuOrg {
     private Integer seq;
     private String createTime;
     private String isShow;
-    private String storeCd;//0=在用，1=失效
+    private String statusCd;//0=在用，1=失效
 }
