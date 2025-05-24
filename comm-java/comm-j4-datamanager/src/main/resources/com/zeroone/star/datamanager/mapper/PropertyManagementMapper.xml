@@ -12,7 +12,7 @@
             s.tel as administrator,
             s.tel,
             u.name as userName,
-            s.create_data as createDate,
+            s.create_time as createDate,
             s.nearby_landmarks,
             s.create_time
         from
@@ -22,7 +22,7 @@
                     OR s.store_id = #{query.storeId}
                 </if>
                 <if test="query.storeName != null and query.storeName != ''">
-                    OR s.store_name = #{query.storeName}
+                    OR s.name = #{query.storeName}
                 </if>
                 <if test="query.tel != null and query.tel != ''">
                     OR s.tel = #{query.tel}
@@ -40,7 +40,7 @@
                 AND s.store_id = #{query.storeId}
             </if>
             <if test="query.storeName != null and query.storeName != ''">
-                AND s.store_name = #{query.storeName}
+                AND s.name = #{query.storeName}
             </if>
             <if test="query.tel != null and query.tel != ''">
                 AND s.tel = #{query.tel}
@@ -56,7 +56,7 @@
             s.tel as administrator,
             s.tel,
             u.name as userName,
-            s.create_data as createDate,
+            s.create_time as createDate,
             s.nearby_landmarks,
             s.create_time
         from
@@ -66,38 +66,38 @@
                 AND s.store_id = #{query.storeId}
             </if>
             <if test="query.storeName != null and query.storeName != ''">
-                AND s.store_name = #{query.storeName}
+                AND s.name = #{query.storeName}
             </if>
             <if test="query.tel != null and query.tel != ''">
                 AND s.tel = #{query.tel}
             </if>
         </where>
         order by s.create_time desc
-        limit #{offest}, #{pageSize}
+        limit #{offset}, #{pageSize}
     </select>
 
     <insert id="insert">
-        insert into s_store values (
-                     #{dto.storeId},
-                     #{dto.storeName},
-                     #{dto.address},
-                     #{dto.tel},
-                     #{dto.userName},
-                     <choose>
-                         <when test="dto.createDate != null">
-                             #{dto.createDate}
-                         </when>
-                         <otherwise>
-                             curdate()
-                         </otherwise>
-                     </choose>,
-                     #{dto.nearbyLandmarks},
-                     now()
-                 )
+        insert into s_store (
+            name, address, tel, nearby_landmarks, create_time
+        ) values (
+        #{dto.storeName},
+        #{dto.address},
+        #{dto.tel},
+        #{dto.nearbyLandmarks},
+        <choose>
+            <when test="dto.createDate != null">
+                #{dto.createDate}
+            </when>
+            <otherwise>
+                curdate()
+            </otherwise>
+        </choose>
+        )
     </insert>
 
 
-    <select id="selectByName" resultType="com.zeroone.star.entity.SStore">
+
+    <select id="selectByName" resultType="com.zeroone.star.datamanager.entity.SStore">
         select
             s.store_id,
             s.name,
@@ -105,19 +105,19 @@
             s.tel as administrator,
             s.tel,
             u.name as userName,
-            s.create_data as createDate,
+            s.create_time as createDate,
             s.nearby_landmarks,
             s.create_time
         from
             s_store s left join u_user u on s.tel = u.tel
         where
-            store_name = #{storeName}
+            s.name = #{storeName}
     </select>
 
     <update id="update">
          <![CDATA[
         UPDATE u_user
-        SET user_name = #{dto.userName}
+        SET name = #{dto.userName}
         WHERE user_id = (
             SELECT user_id
             FROM s_store

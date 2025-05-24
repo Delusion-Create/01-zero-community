@@ -15,7 +15,7 @@ public interface PropertyManagementMapper {
 
     List<CompanyVO> selectPage(
             @Param("query") CompanyQuery query,
-            @Param("offest") Long offest,
+            @Param("offset") Long offset,
             @Param("pageSize") Long pageSize
     );
 
@@ -23,7 +23,7 @@ public interface PropertyManagementMapper {
 
     void insert(@Param("dto")CompanyDTO dto);
 
-    SStore selectByName(@Param("storeName")String storeName);
+    List<SStore> selectByName(@Param("storeName")String storeName);
 
     void update(@Param("dto")CompanyDTO dto);
 }

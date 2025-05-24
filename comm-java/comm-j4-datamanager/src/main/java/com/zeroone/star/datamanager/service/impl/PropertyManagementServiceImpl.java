@@ -37,30 +37,43 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 分页查询物业公司
-     * @param query
      * @return
      */
     @Override
-    public PageDTO<CompanyVO> queryPageCompany(CompanyQuery query) {
+    public PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize) {
+        CompanyQuery query = new CompanyQuery();
+
+        // 参数校验
+        if (pageNum == null || pageNum <= 0) {
+            pageNum = 1L;
+        }
+        if (pageSize == null || pageSize <= 0) {
+            pageSize = 10L;
+        }
+
+
+        query.setPageIndex(pageNum);
+        query.setPageSize(pageSize);
+
         //偏移量
-        Long offest = (query.getPageIndex() - 1) * query.getPageSize();
+        long offset = (pageNum - 1) * pageSize;
 
         // 查询当前页数据
-        List<CompanyVO> records = propertyManagementMapper.selectPage(query, offest, query.getPageSize());
+        List<CompanyVO> records = propertyManagementMapper.selectPage(query, offset, pageSize);
 
         // 查询总记录数
-        Long total = propertyManagementMapper.selectCount(query);
+        long  total  = propertyManagementMapper.selectCount(query);
+
+        // 计算总页数
+        long totalPages = (total + pageSize - 1) / pageSize;
 
         PageDTO<CompanyVO> result = new PageDTO<>();
         result.setTotal(total); // 总记录数
-        result.setPages((total + query.getPageSize()) - 1 / query.getPageSize());   // 总页数
-        result.setPageSize(query.getPageSize());
-        result.setPageIndex(query.getPageIndex());
+        result.setPages(totalPages);   // 总页数
+        result.setPageSize(pageSize);
+        result.setPageIndex(pageNum);
         result.setRows(records);
-
         return result;
-
-
     }
 
     /**
@@ -81,8 +94,8 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
     @Override
     public void modifyCompany(CompanyDTO dto) throws Exception {
         // 查询原记录
-        SStore store = propertyManagementMapper.selectByName(dto.getStoreName());
-        if(store == null) {
+        List<SStore> sStores = propertyManagementMapper.selectByName(dto.getStoreName());
+        if(sStores == null) {
             throw new Exception("没有公司信息");
         }
         propertyManagementMapper.update(dto);

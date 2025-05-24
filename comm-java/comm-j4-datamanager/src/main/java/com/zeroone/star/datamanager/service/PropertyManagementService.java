@@ -18,10 +18,9 @@ public interface PropertyManagementService {
 
     /**
      * 分页查询物业公司
-     * @param query
      * @return
      */
-    PageDTO<CompanyVO> queryPageCompany(CompanyQuery query);
+    PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize);
 
     /**
      * 分页查询物业公司

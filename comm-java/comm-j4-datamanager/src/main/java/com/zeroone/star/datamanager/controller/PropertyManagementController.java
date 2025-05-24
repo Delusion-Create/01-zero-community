@@ -19,7 +19,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import javax.validation.Valid;
 import java.util.List;
 
 
@@ -97,8 +96,8 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "分页查询物业公司")
     @GetMapping(value = "queryPageCompany")
-    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestBody @Valid CompanyQuery query) {
-        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(query);
+    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestParam("pageNum") Long pageNum, @RequestParam("pageSize") Long pageSize) {
+        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(pageNum, pageSize);
         return JsonVO.success(pageResult);
     }
 
