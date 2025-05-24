@@ -42,6 +42,62 @@ const tableData = ref<物业公司_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "编号",
+		prop: "编号",
+		width: 100,
+		fixed: true,
+	},
+	{
+		label: "名称",
+		prop: "名称",
+		width: 100,
+	},
+	{
+		label: "地址",
+		prop: "地址",
+		width: 100,
+	},
+	{
+		label: "管理员",
+		prop: "管理员",
+		width: 100,
+	},
+	{
+		label: "电话",
+		prop: "电话",
+		width: 100,
+	},
+	{
+		label: "公司法人",
+		prop: "公司法人",
+		width: 100,
+	},
+	{
+		label: "成立日期",
+		prop: "成立日期",
+		width: 100,
+	},
+	{
+		label: "地标",
+		prop: "地标",
+		width: 100,
+	},
+	{
+		label: "创建时间",
+		prop: "创建时间",
+		width: 100,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
@@ -49,79 +105,41 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "编号",
-			prop: "编号",
-			width: 100,
-			fixed: true,
-		},
-		{
-			label: "名称",
-			prop: "名称",
-			width: 100,
-		},
-		{
-			label: "地址",
-			prop: "地址",
-			width: 100,
-		},
-		{
-			label: "管理员",
-			prop: "管理员",
-			width: 100,
-		},
-		{
-			label: "电话",
-			prop: "电话",
-			width: 100,
-		},
-		{
-			label: "公司法人",
-			prop: "公司法人",
-			width: 100,
-		},
-		{
-			label: "成立日期",
-			prop: "成立日期",
-			width: 100,
-		},
-		{
-			label: "地标",
-			prop: "地标",
-			width: 100,
-		},
-		{
-			label: "创建时间",
-			prop: "创建时间",
-			width: 100,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "物业公司",
+	columns: columns.value,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>物业公司</h2>
-
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("datas.manageCommunity")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.pureLogin")) }} </ElButton>
-				<ElButton type="warning"> {{ transformI18n($t("datas.limitLogin")) }} </ElButton>
-				<ElButton type="warning"> {{ transformI18n($t("datas.resetPassword")) }} </ElButton>
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.datas.manageCommunity")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.pureLogin")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.datas.limitLogin")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.datas.resetPassword")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
