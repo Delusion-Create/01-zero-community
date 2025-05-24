@@ -90,12 +90,12 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 				// 				router
 				// 					.push(getTopMenu(true).path)
 				// 					.then(() => {
-				// 						message(t("login.pureLoginSuccess"), { type: "success" });
+				// 						message(t("common.login.pureLoginSuccess"), { type: "success" });
 				// 					})
 				// 					.finally(() => (disabled.value = false));
 				// 			});
 				// 		} else {
-				// 			message(t("login.pureLoginFail"), { type: "error" });
+				// 			message(t("common.login.pureLoginFail"), { type: "error" });
 				// 		}
 				// 	})
 				// 	.finally(() => (loading.value = false));
@@ -112,7 +112,7 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 				usePermissionStoreHook().handleWholeMenus([]);
 				addPathMatch();
 				router.push(getTopMenu(true).path);
-				message(t("login.pureLoginSuccess"), { type: "success" });
+				message(t("common.login.pureLoginSuccess"), { type: "success" });
 			}
 
 			newLogin();
@@ -259,7 +259,7 @@ watch(loginDay, (value) => {
 												<option value="7">7</option>
 												<option value="30">30</option>
 											</select>
-											{{ t("login.pureRemember") }}
+											{{ t("common.login.pureRemember") }}
 											<IconifyIconOffline
 												v-tippy="{
 													content: t('login.pureRememberInfo'),
@@ -271,7 +271,7 @@ watch(loginDay, (value) => {
 										</span>
 									</el-checkbox>
 									<el-button link type="primary" @click="useUserStoreHook().SET_CURRENTPAGE(4)">
-										{{ t("login.pureForget") }}
+										{{ t("common.login.pureForget") }}
 									</el-button>
 								</div>
 								<el-button
@@ -282,7 +282,7 @@ watch(loginDay, (value) => {
 									:disabled="disabled"
 									@click="onLogin(ruleFormRef)"
 								>
-									{{ t("login.pureLogin") }}
+									{{ t("common.login.pureLogin") }}
 								</el-button>
 							</el-form-item>
 						</Motion>
@@ -308,7 +308,7 @@ watch(loginDay, (value) => {
 						<el-form-item>
 							<el-divider>
 								<p class="text-gray-500 text-xs">
-									{{ t("login.pureThirdLogin") }}
+									{{ t("common.login.pureThirdLogin") }}
 								</p>
 							</el-divider>
 							<div class="w-full flex justify-evenly">
