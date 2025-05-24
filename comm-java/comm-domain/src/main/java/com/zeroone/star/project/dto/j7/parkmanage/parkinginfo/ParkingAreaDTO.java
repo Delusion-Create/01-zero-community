@@ -1,7 +1,11 @@
 package com.zeroone.star.project.dto.j7.parkmanage.parkinginfo;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -10,9 +14,17 @@ import java.io.Serializable;
  */
 @Data
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@ApiModel("获取停车场名称模型")
 public class ParkingAreaDTO implements Serializable {
-    private String num; // 停车场编号
-    private String typeCd; // 停车场类型
-    private String communityId; // 小区ID (常用查询条件)
-    private String statusCd; // 状态 (常用查询条件，例如 "0" 表示有效)
+
+    @ApiModelProperty("停车场类型")
+    private String typeCd;
+
+    @ApiModelProperty("社区ID")
+    private String communityId;
+
+    @ApiModelProperty("状态")
+    private String statusCd;
 }

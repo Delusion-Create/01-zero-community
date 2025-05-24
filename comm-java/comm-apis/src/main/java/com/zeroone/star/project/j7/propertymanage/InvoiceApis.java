@@ -61,8 +61,19 @@ public interface InvoiceApis {
      */
     JsonVO<String> queryInvoiceDetail(String applyId,String communityId);
 
+    /**
+     * 登记发票
+     *
+     * @param requestParam 请求参数
+     * @return 登记状态
+     */
     public JsonVO registerInvoiceApply(RegisterInvoiceQuery requestParam);
 
-
+    /**
+     *上传发票
+     *
+     * @param requestParam 请求参数
+     * @return 上传状态
+     */
     public JsonVO uploadInvoicePhoto(InvoicePhotoUploadQuery requestParam);
 }
