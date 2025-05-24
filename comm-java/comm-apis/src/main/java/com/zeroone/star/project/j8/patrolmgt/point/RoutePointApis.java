@@ -18,8 +18,6 @@ public interface RoutePointApis {
      *
      * @return 查询结果
      */
-    @ApiOperation(value = "巡检点查询")
-    @GetMapping("/query-route-point-list")
     JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query);
 
 }

@@ -10,6 +10,8 @@ import lombok.Data;
 public class RoutePointQuery extends PageQuery {
     @ApiModelProperty(value = "巡检点id",example = "132025051993040006",required = true)
     private String inspection_id;
+    @ApiModelProperty(value = "巡检路线id",example = "502024021607110704",required = true)
+    private String inspection_route_id;
 
 
 }
