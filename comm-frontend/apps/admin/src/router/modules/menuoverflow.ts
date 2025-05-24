@@ -7,7 +7,7 @@ export default {
 	path: "/menuoverflow",
 	redirect: "/menuoverflow/index",
 	meta: {
-		title: $t("menus.pureMenuOverflow"),
+		title: $t("common.menus.pureMenuOverflow"),
 		rank: RouterOrderEnums.menuoverflow,
 	},
 	children: [
@@ -16,7 +16,7 @@ export default {
 			name: "MenuOverflow",
 			component: () => import("@/views/menuoverflow/index.vue"),
 			meta: {
-				title: $t("menus.pureChildMenuOverflow"),
+				title: $t("common.menus.pureChildMenuOverflow"),
 				showParent: true,
 			},
 		},

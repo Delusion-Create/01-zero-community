@@ -8,7 +8,7 @@ export default {
 	redirect: "/table/index",
 	meta: {
 		icon: "ri/table-line",
-		title: $t("menus.pureTable"),
+		title: $t("common.menus.pureTable"),
 		rank: RouterOrderEnums.table,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "PureTable",
 			component: () => import("@/views/table/index.vue"),
 			meta: {
-				title: $t("menus.pureTableBase"),
+				title: $t("common.menus.pureTableBase"),
 			},
 		},
 		{
@@ -25,7 +25,7 @@ export default {
 			name: "PureTableHigh",
 			component: () => import("@/views/table/high.vue"),
 			meta: {
-				title: $t("menus.pureTableHigh"),
+				title: $t("common.menus.pureTableHigh"),
 			},
 		},
 		{
@@ -33,7 +33,7 @@ export default {
 			name: "PureTableEdit",
 			component: () => import("@/views/table/edit.vue"),
 			meta: {
-				title: $t("menus.pureTableEdit"),
+				title: $t("common.menus.pureTableEdit"),
 			},
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 			name: "VxeTable",
 			component: () => import("@/views/table/virtual.vue"),
 			meta: {
-				title: $t("menus.pureVxeTable"),
+				title: $t("common.menus.pureVxeTable"),
 			},
 		},
 	],

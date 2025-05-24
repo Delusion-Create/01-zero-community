@@ -10,7 +10,7 @@ export default {
 	redirect: "/form-design/index",
 	meta: {
 		icon: "ri/terminal-window-line",
-		title: $t("menus.pureFormDesign"),
+		title: $t("common.menus.pureFormDesign"),
 		rank: RouterOrderEnums.formdesign,
 	},
 	children: [
@@ -19,7 +19,7 @@ export default {
 			name: "FormDesign",
 			component: IFrame,
 			meta: {
-				title: $t("menus.pureFormDesign"),
+				title: $t("common.menus.pureFormDesign"),
 				keepAlive: true,
 				frameSrc: "https://haixin-fang.github.io/vue-form-design/playground/index.html",
 				frameLoading: false,

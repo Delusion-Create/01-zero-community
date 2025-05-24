@@ -8,7 +8,7 @@ export default {
 	redirect: "/components/dialog",
 	meta: {
 		icon: "ep/menu",
-		title: $t("menus.pureComponents"),
+		title: $t("common.menus.pureComponents"),
 		rank: RouterOrderEnums.components,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "DialogPage",
 			component: () => import("@/views/components/dialog/index.vue"),
 			meta: {
-				title: $t("menus.pureDialog"),
+				title: $t("common.menus.pureDialog"),
 			},
 		},
 		{
@@ -25,7 +25,7 @@ export default {
 			name: "DrawerPage",
 			component: () => import("@/views/components/drawer/index.vue"),
 			meta: {
-				title: $t("menus.pureDrawer"),
+				title: $t("common.menus.pureDrawer"),
 			},
 		},
 		{
@@ -33,7 +33,7 @@ export default {
 			name: "Message",
 			component: () => import("@/views/components/message.vue"),
 			meta: {
-				title: $t("menus.pureMessage"),
+				title: $t("common.menus.pureMessage"),
 			},
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 			name: "PureUpload",
 			component: () => import("@/views/components/upload/index.vue"),
 			meta: {
-				title: $t("menus.pureUpload"),
+				title: $t("common.menus.pureUpload"),
 			},
 		},
 		{
@@ -49,7 +49,7 @@ export default {
 			name: "CheckCard",
 			component: () => import("@/views/components/check-card.vue"),
 			meta: {
-				title: $t("menus.pureCheckCard"),
+				title: $t("common.menus.pureCheckCard"),
 			},
 		},
 		{
@@ -57,7 +57,7 @@ export default {
 			name: "DatePicker",
 			component: () => import("@/views/components/date-picker.vue"),
 			meta: {
-				title: $t("menus.pureDatePicker"),
+				title: $t("common.menus.pureDatePicker"),
 			},
 		},
 		{
@@ -65,7 +65,7 @@ export default {
 			name: "DateTimePicker",
 			component: () => import("@/views/components/datetime-picker.vue"),
 			meta: {
-				title: $t("menus.pureDateTimePicker"),
+				title: $t("common.menus.pureDateTimePicker"),
 			},
 		},
 		{
@@ -73,7 +73,7 @@ export default {
 			name: "TimePicker",
 			component: () => import("@/views/components/time-picker.vue"),
 			meta: {
-				title: $t("menus.pureTimePicker"),
+				title: $t("common.menus.pureTimePicker"),
 			},
 		},
 		{
@@ -81,7 +81,7 @@ export default {
 			name: "IconSelect",
 			component: () => import("@/views/components/icon-select.vue"),
 			meta: {
-				title: $t("menus.pureIconSelect"),
+				title: $t("common.menus.pureIconSelect"),
 			},
 		},
 		{
@@ -89,7 +89,7 @@ export default {
 			name: "AnimateCss",
 			component: () => import("@/views/components/animatecss.vue"),
 			meta: {
-				title: $t("menus.pureAnimatecss"),
+				title: $t("common.menus.pureAnimatecss"),
 			},
 		},
 		{
@@ -97,7 +97,7 @@ export default {
 			name: "Cropping",
 			component: () => import("@/views/components/cropping/index.vue"),
 			meta: {
-				title: $t("menus.pureCropping"),
+				title: $t("common.menus.pureCropping"),
 			},
 		},
 		{
@@ -105,7 +105,7 @@ export default {
 			name: "Segmented",
 			component: () => import("@/views/components/segmented.vue"),
 			meta: {
-				title: $t("menus.pureSegmented"),
+				title: $t("common.menus.pureSegmented"),
 			},
 		},
 		{
@@ -113,7 +113,7 @@ export default {
 			name: "PureText",
 			component: () => import("@/views/components/text.vue"),
 			meta: {
-				title: $t("menus.pureText"),
+				title: $t("common.menus.pureText"),
 			},
 		},
 		{
@@ -121,7 +121,7 @@ export default {
 			name: "PureSlider",
 			component: () => import("@/views/components/slider/index.vue"),
 			meta: {
-				title: $t("menus.pureSlider"),
+				title: $t("common.menus.pureSlider"),
 				extraIcon: "IF-pure-iconfont-new svg",
 			},
 		},
@@ -130,7 +130,7 @@ export default {
 			name: "PureButton",
 			component: () => import("@/views/components/el-button.vue"),
 			meta: {
-				title: $t("menus.pureElButton"),
+				title: $t("common.menus.pureElButton"),
 			},
 		},
 		{
@@ -138,7 +138,7 @@ export default {
 			name: "CheckButton",
 			component: () => import("@/views/components/check-button.vue"),
 			meta: {
-				title: $t("menus.pureCheckButton"),
+				title: $t("common.menus.pureCheckButton"),
 			},
 		},
 		{
@@ -146,7 +146,7 @@ export default {
 			name: "ButtonPage",
 			component: () => import("@/views/components/button.vue"),
 			meta: {
-				title: $t("menus.pureButton"),
+				title: $t("common.menus.pureButton"),
 			},
 		},
 		{
@@ -154,7 +154,7 @@ export default {
 			name: "PureProgress",
 			component: () => import("@/views/components/progress.vue"),
 			meta: {
-				title: $t("menus.pureProgress"),
+				title: $t("common.menus.pureProgress"),
 			},
 		},
 		{
@@ -162,7 +162,7 @@ export default {
 			name: "PureTag",
 			component: () => import("@/views/components/tag.vue"),
 			meta: {
-				title: $t("menus.pureTag"),
+				title: $t("common.menus.pureTag"),
 			},
 		},
 		{
@@ -170,7 +170,7 @@ export default {
 			name: "Statistic",
 			component: () => import("@/views/components/statistic.vue"),
 			meta: {
-				title: $t("menus.pureStatistic"),
+				title: $t("common.menus.pureStatistic"),
 			},
 		},
 		{
@@ -178,7 +178,7 @@ export default {
 			name: "Collapse",
 			component: () => import("@/views/components/collapse.vue"),
 			meta: {
-				title: $t("menus.pureCollapse"),
+				title: $t("common.menus.pureCollapse"),
 			},
 		},
 		{
@@ -186,7 +186,7 @@ export default {
 			name: "Cascader",
 			component: () => import("@/views/components/cascader.vue"),
 			meta: {
-				title: $t("menus.pureCascader"),
+				title: $t("common.menus.pureCascader"),
 			},
 		},
 		{
@@ -194,7 +194,7 @@ export default {
 			name: "ColorPicker",
 			component: () => import("@/views/components/color-picker.vue"),
 			meta: {
-				title: $t("menus.pureColorPicker"),
+				title: $t("common.menus.pureColorPicker"),
 			},
 		},
 		{
@@ -202,7 +202,7 @@ export default {
 			name: "Selector",
 			component: () => import("@/views/components/selector.vue"),
 			meta: {
-				title: $t("menus.pureSelector"),
+				title: $t("common.menus.pureSelector"),
 			},
 		},
 		{
@@ -210,7 +210,7 @@ export default {
 			name: "Waterfall",
 			component: () => import("@/views/components/waterfall/index.vue"),
 			meta: {
-				title: $t("menus.pureWaterfall"),
+				title: $t("common.menus.pureWaterfall"),
 			},
 		},
 		{
@@ -218,7 +218,7 @@ export default {
 			name: "SplitPane",
 			component: () => import("@/views/components/split-pane.vue"),
 			meta: {
-				title: $t("menus.pureSplitPane"),
+				title: $t("common.menus.pureSplitPane"),
 			},
 		},
 		{
@@ -226,7 +226,7 @@ export default {
 			name: "Swiper",
 			component: () => import("@/views/components/swiper.vue"),
 			meta: {
-				title: $t("menus.pureSwiper"),
+				title: $t("common.menus.pureSwiper"),
 			},
 		},
 		{
@@ -234,7 +234,7 @@ export default {
 			name: "TimeLine",
 			component: () => import("@/views/components/timeline.vue"),
 			meta: {
-				title: $t("menus.pureTimeline"),
+				title: $t("common.menus.pureTimeline"),
 			},
 		},
 		{
@@ -242,7 +242,7 @@ export default {
 			name: "CountTo",
 			component: () => import("@/views/components/count-to.vue"),
 			meta: {
-				title: $t("menus.pureCountTo"),
+				title: $t("common.menus.pureCountTo"),
 			},
 		},
 		{
@@ -250,7 +250,7 @@ export default {
 			name: "ContextMenu",
 			component: () => import("@/views/components/contextmenu/index.vue"),
 			meta: {
-				title: $t("menus.pureContextmenu"),
+				title: $t("common.menus.pureContextmenu"),
 			},
 		},
 		{
@@ -258,7 +258,7 @@ export default {
 			name: "JsonEditor",
 			component: () => import("@/views/components/json-editor.vue"),
 			meta: {
-				title: $t("menus.pureJsonEditor"),
+				title: $t("common.menus.pureJsonEditor"),
 			},
 		},
 		{
@@ -266,7 +266,7 @@ export default {
 			name: "SeamlessScroll",
 			component: () => import("@/views/components/seamless-scroll.vue"),
 			meta: {
-				title: $t("menus.pureSeamless"),
+				title: $t("common.menus.pureSeamless"),
 			},
 		},
 		{
@@ -274,7 +274,7 @@ export default {
 			name: "VirtualList",
 			component: () => import("@/views/components/virtual-list/index.vue"),
 			meta: {
-				title: $t("menus.pureVirtualList"),
+				title: $t("common.menus.pureVirtualList"),
 			},
 		},
 	],

@@ -7,7 +7,7 @@ export default [
 		name: "Login",
 		component: () => import("@/views/login/index.vue"),
 		meta: {
-			title: $t("menus.pureLogin"),
+			title: $t("common.menus.pureLogin"),
 			showLink: false,
 			rank: 101,
 			// TODO: 补充布局插件所需要的额外属性
@@ -37,7 +37,7 @@ export default [
 		name: "Empty",
 		component: () => import("@/views/empty/index.vue"),
 		meta: {
-			title: $t("menus.pureEmpty"),
+			title: $t("common.menus.pureEmpty"),
 			showLink: false,
 			rank: 103,
 		},

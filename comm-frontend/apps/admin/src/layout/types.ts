@@ -7,7 +7,7 @@ export const routerArrays: Array<RouteConfigs> =
 				{
 					path: "/welcome",
 					meta: {
-						title: "menus.pureHome",
+						title: "common.menus.pureHome",
 						icon: "ep/home-filled",
 					},
 				},

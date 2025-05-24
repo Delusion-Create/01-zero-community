@@ -8,7 +8,7 @@ export default {
 	redirect: "/about/index",
 	meta: {
 		icon: "ri/file-info-line",
-		title: $t("menus.pureAbout"),
+		title: $t("common.menus.pureAbout"),
 		rank: RouterOrderEnums.about,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "About",
 			component: () => import("@/views/about/index.vue"),
 			meta: {
-				title: $t("menus.pureAbout"),
+				title: $t("common.menus.pureAbout"),
 			},
 		},
 	],

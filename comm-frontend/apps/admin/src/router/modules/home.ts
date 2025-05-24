@@ -11,7 +11,7 @@ const oldHomeRoute = {
 	redirect: "/welcome",
 	meta: {
 		icon: "ep/home-filled",
-		title: $t("menus.pureHome"),
+		title: $t("common.menus.pureHome"),
 		rank: RouterOrderEnums.home,
 	},
 	children: [
@@ -20,7 +20,7 @@ const oldHomeRoute = {
 			name: "Welcome",
 			component: () => import("@/views/welcome/index.vue"),
 			meta: {
-				title: $t("menus.pureHome"),
+				title: $t("common.menus.pureHome"),
 				showLink: VITE_HIDE_HOME === "true" ? false : true,
 			},
 		},
@@ -35,7 +35,7 @@ const newHomeRoute1 = {
 	name: "Welcome",
 	component: () => import("@/views/welcome/index.vue"),
 	meta: {
-		title: $t("menus.pureHome"),
+		title: $t("common.menus.pureHome"),
 		showLink: VITE_HIDE_HOME === "true" ? false : true,
 	},
 } satisfies RouteConfigsTable;
@@ -48,7 +48,7 @@ const newHomeRoute2 = {
 	redirect: "/welcome",
 	meta: {
 		icon: "ep/home-filled",
-		title: $t("menus.pureHome"),
+		title: $t("common.menus.pureHome"),
 		rank: RouterOrderEnums.home,
 		// TODO: 补充布局插件所需要的额外属性
 		layout: "index",
@@ -59,7 +59,7 @@ const newHomeRoute2 = {
 			name: "Welcome",
 			component: () => import("@/views/welcome/index.vue"),
 			meta: {
-				title: $t("menus.pureHome"),
+				title: $t("common.menus.pureHome"),
 				showLink: VITE_HIDE_HOME === "true" ? false : true,
 			},
 		},
