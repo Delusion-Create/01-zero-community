@@ -1,6 +1,8 @@
 package com.zeroone.star.parkmanage.controller;
 
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingLotManageApis;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ListParkingAreaQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -39,23 +41,23 @@ public class ParkingLotManageController implements ParkingLotManageApis {
         return null;
     }
     @ApiOperation(value = "获取停车场列表 (条件+分页)")
-    @GetMapping("/listParkingLots")
+    @GetMapping("/list-parking-lots")
     @Override
     public JsonVO<List<GetParkingLotDTO>> listParkingLots( GetParkingLotQuery query) {
         return null;
     }
 
     @ApiOperation(value = "添加停车场")
-    @PostMapping("/insertParkingLot")
+    @PostMapping("/insert-parking-lot")
     @Override
-    public JsonVO<String> insertParkingLot(@RequestParam String num,@RequestParam String type,@RequestParam String out_num,@RequestParam String remark) {
+    public JsonVO<String> insertParkingLot(@RequestBody InsertParkingLotDTO insertParkingLotDTO) {
         return null;
     }
 
     @ApiOperation(value = "修改停车场")
-    @PostMapping("/updateParkingLot")
+    @PutMapping("/update-parking-lot")
     @Override
-    public JsonVO<String> updateParkingLot(@RequestParam String num,@RequestParam String type,@RequestParam String out_num,@RequestParam String remark) {
+    public JsonVO<String> updateParkingLot(@RequestBody UpdateParkingLotDTO updateParkingLotDTO) {
         return null;
     }
 }
