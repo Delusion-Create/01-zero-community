@@ -114,16 +114,16 @@ function handleReSearch() {
 	<section class="index-root">
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>

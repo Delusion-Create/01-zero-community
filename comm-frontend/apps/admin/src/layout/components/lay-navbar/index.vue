@@ -88,11 +88,11 @@ const { t, locale, translationCh, translationEn } = useTranslationLang();
 					<el-dropdown-menu class="logout">
 						<el-dropdown-item @click="toAccountSettings">
 							<IconifyIconOffline :icon="AccountSettingsIcon" style="margin: 5px" />
-							{{ t("buttons.pureAccountSettings") }}
+							{{ t("common.buttons.pureAccountSettings") }}
 						</el-dropdown-item>
 						<el-dropdown-item @click="logout">
 							<IconifyIconOffline :icon="LogoutCircleRLine" style="margin: 5px" />
-							{{ t("buttons.pureLoginOut") }}
+							{{ t("common.buttons.pureLoginOut") }}
 						</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>

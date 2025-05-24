@@ -94,7 +94,7 @@ const pureTableProps = ref<PureTableProps>({
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
 				<ElButton type="default">{{ transformI18n($t("欠费缴费")) }}</ElButton>
-				<ElButton type="info">{{ transformI18n($t("buttons.info")) }}</ElButton>
+				<ElButton type="info">{{ transformI18n($t("common.buttons.info")) }}</ElButton>
 				<ElButton type="default">{{ transformI18n($t("查看费用")) }}</ElButton>
 			</template>
 		</PureTable>

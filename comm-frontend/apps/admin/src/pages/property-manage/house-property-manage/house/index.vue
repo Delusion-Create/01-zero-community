@@ -107,7 +107,7 @@ function handleReSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("buttons.add")) }} </ElButton>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
@@ -115,7 +115,7 @@ function handleReSearch() {
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
 						<ElButton type="default"> {{ transformI18n($t("houses.account")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>

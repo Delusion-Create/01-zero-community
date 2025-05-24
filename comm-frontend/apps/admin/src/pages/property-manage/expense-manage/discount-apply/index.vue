@@ -135,9 +135,9 @@ const pureTableProps = ref<PureTableProps>({
 		<h2>优惠申请</h2>
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
-				<ElButton type="warning">{{ transformI18n($t("buttons.edit")) }}</ElButton>
-				<ElButton type="info">{{ transformI18n($t("buttons.info")) }}</ElButton>
-				<ElButton type="danger">{{ transformI18n($t("buttons.del")) }}</ElButton>
+				<ElButton type="warning">{{ transformI18n($t("common.buttons.edit")) }}</ElButton>
+				<ElButton type="info">{{ transformI18n($t("common.buttons.info")) }}</ElButton>
+				<ElButton type="danger">{{ transformI18n($t("common.buttons.del")) }}</ElButton>
 			</template>
 		</PureTable>
 	</section>

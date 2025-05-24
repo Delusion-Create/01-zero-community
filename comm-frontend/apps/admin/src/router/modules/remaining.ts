@@ -47,7 +47,7 @@ export default [
 		name: "AccountSettings",
 		component: () => import("@/views/account-settings/index.vue"),
 		meta: {
-			title: $t("buttons.pureAccountSettings"),
+			title: $t("common.buttons.pureAccountSettings"),
 			showLink: false,
 			rank: 104,
 			layout: "simple",
