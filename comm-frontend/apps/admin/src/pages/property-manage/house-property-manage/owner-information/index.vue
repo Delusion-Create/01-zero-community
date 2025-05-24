@@ -175,7 +175,9 @@ function handleReSearch() {
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="default"> {{ transformI18n($t("houses.account")) }} </ElButton>
+						<ElButton type="default">
+							{{ transformI18n($t("propertyManage_housePropertyManage.houses.account")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
