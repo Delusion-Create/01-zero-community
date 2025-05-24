@@ -21,8 +21,8 @@ public class MerchantAdminDTO {
     private String tel;
     @ApiModelProperty(value = "管理员ID", example = "302024021945972511")
     private String userId;
-    @ApiModelProperty(value = "状态", example = "0")
-    private String statusCd;
+    @ApiModelProperty(value = "状态", example = "40081")
+    private String status;
     @ApiModelProperty(value = "创建时间", example = "2023-07-06 23:04:49")
     private LocalDateTime createTime;
 
