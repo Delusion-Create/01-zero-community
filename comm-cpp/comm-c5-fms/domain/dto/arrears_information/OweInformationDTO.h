@@ -30,6 +30,14 @@ class OweInformationDTO : public oatpp::DTO
 };
 
 /**
+ * 示例分页传输对象
+ */
+class OweInformationPageDTO : public PageDTO<OweInformationDTO::Wrapper>
+{
+	DTO_INIT(OweInformationPageDTO, PageDTO<OweInformationDTO::Wrapper>);
+};
+
+/**
  *传输对象
  */
 class CombineOweInformationDTO : public OweInformationDTO {

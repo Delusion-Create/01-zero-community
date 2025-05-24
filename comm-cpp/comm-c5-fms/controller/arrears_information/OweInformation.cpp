@@ -67,12 +67,14 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> OweInf
 	// 影响成功结果
 	return response;
 }
-
-
-
-
 CombineOweInformationJsonVO::Wrapper OweInformationController::execOweQuery(const OweInformationQuery::Wrapper& query)
 {
-	auto resjvo = CombineOweInformationJsonVO::createShared();;
-	return resjvo;
+	// 定义一个Service
+	OweInformationService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = CombineOweInformationJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }

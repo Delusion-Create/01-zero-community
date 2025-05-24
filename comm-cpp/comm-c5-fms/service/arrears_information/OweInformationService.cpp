@@ -1,5 +1,41 @@
 #include "OweInformationService.h"
 #include "stdafx.h"
+// 分页查询所有数据
+OweInformationPageDTO::Wrapper OweInformationService::listAll(const OweInformationQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = OweInformationPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	OweInformationDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0)
+	{
+		return pages;
+	}
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<OweInformationDo> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (OweInformationDo sub : result)
+	{
+		auto dto = OweInformationDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owe_id, Owe_Id);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, payer_obj_name, Payer_Obj_Name);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_id, Owner_Id);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_tel, Owner_Tel);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, create_time, Create_Time);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, deadline_time, Deadline_Time);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, bill_amount_owed, Bill_Amount_Owed);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, fee_end_time, Fee_End_Time);
+		pages->addData(dto);
+	}
+	return pages;
+}
+//导出数据
 std::list<OweInformationDTO::Wrapper> OweInformationService::getTtoData()
 {
 	OweInformationDAO dao;
