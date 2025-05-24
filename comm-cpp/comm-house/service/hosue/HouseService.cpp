@@ -23,7 +23,7 @@
 #include "../../domain/do/house/HouseDO.h"
 #include "ApiHelper.h"
 #include "Macros.h"
-//#include "HouseDateTimeFormat.h"
+#include "SimpleDateTimeFormat.h"
 
 
 
@@ -49,12 +49,12 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 	HouseDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Address, address);
 	// 生成ID
-	//UuidFacade uf;
-	//data.setId(uf.genUuid());
+	UuidFacade uf;
+	data.setId(uf.genUuid());
 	// 设置创建人
 	data.setName(dto->getPayload()->getUsername());
 	// 设置创建时间
-	//data.setCreateTime(HouseDateTimeFormat::format());
+	data.setCreateTime(SimpleDateTimeFormat::format()); // 用写好的SimpleDateTimeFormat接口即可
 	// 执行数据添加
 	HouseDAO dao;
 	return dao.insert(data) == 1 ? data.getId() : "";

@@ -7,8 +7,9 @@
 #include "ServerInfo.h"
 #include "NacosClient.h"
 #include "FastDfsClient.h"
-//#include "SimpleDateTimeFormat.h"
+#include "SimpleDateTimeFormat.h"
 #include "../../service/hosue/HouseService.h"
+
 
 
 StringJsonVO::Wrapper HouseController::execUploadOne(std::shared_ptr<IncomingRequest> request)
@@ -93,61 +94,62 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> HouseC
 	return response;
 }
 
-//ListJsonVO<String>::Wrapper HouseController::execRemoveHouse(const List<String>& ids)
-//{
-//	// 定义返回数据对象
-//	auto jvo = ListJsonVO<String>::createShared();
-//	// 参数校验
-//	if (ids->empty())
-//	{
-//		jvo->init(nullptr, RS_PARAMS_INVALID);
-//		return jvo;
-//	}
-//	// 定义一个Service
-//	HouseService service;
-//	// 执行数据删除
-//	if (service.removeData(ids)) {
-//		jvo->success(ids);
-//	}
-//	else
-//	{
-//		jvo->fail(nullptr);
-//	}
-//	// 响应结果
-//	return jvo;
-//}
-//
-//StringJsonVO::Wrapper HouseController::execAddHouse(const HouseAddDTO::Wrapper& dto, const PayloadDTO& payload)
-//{
-//	// 定义返回数据对象
-//	auto jvo = StringJsonVO::createShared();
-//	// 参数校验
-//	// 非空校验
-//	if (!dto->name || dto->area )
-//	{
-//		jvo->init(nullptr, RS_PARAMS_INVALID);
-//		return jvo;
-//	}
-//	// 有效值校验
-//	if ( dto->name->empty() || dto->address->empty() || !dto->area )
-//	{
-//		jvo->init(nullptr, RS_PARAMS_INVALID);
-//		return jvo;
-//	}
-//
-//	// 定义一个Service
-//	HouseService service;
-//	// 执行数据新增
-//	dto->setPayload(&payload);
-//	std::string id = service.saveData(dto);
-//	if (id != "") {
-//		jvo->success(id);
-//	}
-//	else
-//	{
-//		jvo->fail("");
-//	}
-//	//响应结果
-//	return jvo;
-//}
+ListJsonVO<String>::Wrapper HouseController::execRemoveHouse(const List<String>& ids)
+{
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	HouseService service;
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
+}
+
+
+StringJsonVO::Wrapper HouseController::execAddHouse(const HouseAddDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+	// 定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	// 非空校验
+	if (!dto->name || dto->area )
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 有效值校验
+	if ( dto->name->empty() || dto->address->empty() || !dto->area )
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	HouseService service;
+	// 执行数据新增
+	dto->setPayload(&payload);
+	std::string id = service.saveData(dto);
+	if (id != "") {
+		jvo->success(id);
+	}
+	else
+	{
+		jvo->fail("");
+	}
+	//响应结果
+	return jvo;
+}
 

@@ -57,7 +57,33 @@ public:
 	// 定义退房（删除）接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
 
+
+	//// 定义退房（删除）接口描述
+	//ENDPOINT_INFO(removeHouse) {
+	//	// 定义接口标题
+	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("house.home.delete.summary"));
+	//	// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+	//	API_DEF_ADD_AUTH();
+	//	// 定义响应参数格式
+	//	API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+	//}
+	//// 定义退房（删除）接口处理
+	//ENDPOINT(API_M_DEL, "/house/home/delete", removeHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	//	// 呼叫执行函数响应结果
+	//	API_HANDLER_RESP_VO(execRemoveHouse(ids);
+	//}
+
+
 	// 新增交房（添加）接口描述
+	ENDPOINT_INFO(addHouse) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("house.home.post.summary"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+	}
+	// 新增交房（添加）接口处理
 	ENDPOINT(API_M_POST, "/house/home/post", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));

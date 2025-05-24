@@ -29,6 +29,13 @@ PtrHouseDO HouseDAO::selectById(std::string id)
 	return sqlSession->executeQueryOne<PtrHouseDO>(sql, mapper, "%s", id);
 }
 
+std::list<HouseDO> HouseDAO::selectByName(const string& name)
+{
+	string sql = "SELECT id,name,sex,age FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
+	HouseMapper mapper;
+	return sqlSession->executeQuery<HouseDO>(sql, mapper, "%s", name);
+}
+
 int HouseDAO::insert(const HouseDO& iObj)
 {
 	string sql = "INSERT INTO `sample` (`id`, `name`, `sex`, `age`, `create_by`, `create_time`) VALUES (?, ?, ?, ?, ?, ?)";
