@@ -5,6 +5,7 @@ definePage({
 		icon: "f7:menu",
 	},
 });
+
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
