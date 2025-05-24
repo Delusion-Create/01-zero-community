@@ -20,13 +20,13 @@ export interface TabItem {
 export const noticesData: TabItem[] = [
 	{
 		key: "1",
-		name: $t("status.pureNotify"),
+		name: $t("common.status.pureNotify"),
 		list: [],
-		emptyText: $t("status.pureNoNotify"),
+		emptyText: $t("common.status.pureNoNotify"),
 	},
 	{
 		key: "2",
-		name: $t("status.pureMessage"),
+		name: $t("common.status.pureMessage"),
 		list: [
 			{
 				avatar: "https://xiaoxian521.github.io/hyperlink/svg/smile1.svg",
@@ -51,11 +51,11 @@ export const noticesData: TabItem[] = [
 				type: "2",
 			},
 		],
-		emptyText: $t("status.pureNoMessage"),
+		emptyText: $t("common.status.pureNoMessage"),
 	},
 	{
 		key: "3",
-		name: $t("status.pureTodo"),
+		name: $t("common.status.pureTodo"),
 		list: [
 			{
 				avatar: "",
@@ -93,6 +93,6 @@ export const noticesData: TabItem[] = [
 				type: "3",
 			},
 		],
-		emptyText: $t("status.pureNoTodo"),
+		emptyText: $t("common.status.pureNoTodo"),
 	},
 ];
