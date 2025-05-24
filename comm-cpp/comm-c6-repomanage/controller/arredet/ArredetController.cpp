@@ -1,7 +1,7 @@
 /*
  Copyright Zero One Star. All rights reserved.
 
- @Author: ÃÎÖÐÒ²Á¢Çï
+ @Author: ï¿½ï¿½ï¿½ï¿½Ò²ï¿½ï¿½ï¿½ï¿½
  @Date: 2025/05/17 20:01:50
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -36,17 +36,16 @@ ArredetPageJsonVO::Wrapper ArredetController::execQueryAll(const ArredetQuery::W
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>ArredetController::execDownloadFile(const String& filename)
 {
-	return {};
-	//// ¶¨ÒåService
+	//// ï¿½ï¿½ï¿½ï¿½Service
 	//ArredetService service;
 	//auto query = ArredetQuery::createShared();
 	//auto dtoList = service.QueryAll(query);
 
-	//// ¼ì²éDTOÊÇ·ñÎª¿Õ
+	//// ï¿½ï¿½ï¿½DTOï¿½Ç·ï¿½Îªï¿½ï¿½
 	//if (dtoList.empty()) {
 	//	return createResponse(Status::CODE_404, "Failed to generate report: DTO is null");
 	//}
-	//// ×ª»»Îª¶þÎ¬Êý×é
+	//// ×ªï¿½ï¿½Îªï¿½ï¿½Î¬ï¿½ï¿½ï¿½ï¿½
 	//std::vector<std::vector<std::string>> data;
 	//std::vector<std::string> header = {
 	//	ZH_WORDS_GETTER("qcd.id"),
@@ -64,7 +63,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>Arredet
 
 	//data.push_back(header);
 
-	//// ½«DTOÊý¾ÝÌî³äµ½¶þÎ¬Êý×éÖÐ
+	//// ï¿½ï¿½DTOï¿½ï¿½ï¿½ï¿½ï¿½ï¿½äµ½ï¿½ï¿½Î¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	//for (const auto& dto : dtoList) {
 	//	std::vector<std::string> row;
 	//	row.push_back(dto->id);
@@ -79,32 +78,32 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>Arredet
 	//	data.push_back(row);
 	//}
 
-	//// Ð´ÈëExcelÎÄ¼þ
+	//// Ð´ï¿½ï¿½Excelï¿½Ä¼ï¿½
 	//ExcelComponent excle;
 	//auto buff = excle.writeVectorToBuff(ZH_WORDS_GETTER("qcd.name"), data);
-	//// ·µ»ØExcelÎÄ¼þ
+	//// ï¿½ï¿½ï¿½ï¿½Excelï¿½Ä¼ï¿½
 	//const char* tsData = reinterpret_cast<const char*>(buff.data());
 	//auto fstring = String(tsData, buff.size());
-	//// ÅÐ¶ÏÊÇ·ñ³É¹¦
+	//// ï¿½Ð¶ï¿½ï¿½Ç·ï¿½É¹ï¿½
 	//if (!fstring)
 	//{
 	//	std::cerr << "Failed to open file: " << std::strerror(errno) << std::endl;
 	//	return createResponse(Status::CODE_404, "File Not Found");
 	//}
 
-	//// ´´½¨ÏìÓ¦Í·
+	//// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦Í·
 	//auto response = createResponse(Status::CODE_200, fstring);
 	//std::time_t now = std::time(0);
 	//std::tm* localTime = std::localtime(&now);
 
-	//// ÊÖ¶¯¸ñÊ½»¯ÄêÔÂÈÕ
-	//char buffer[9];  // ´æ´¢¸ñÊ½»¯ºóµÄ×Ö·û´®
+	//// ï¿½Ö¶ï¿½ï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	//char buffer[9];  // ï¿½æ´¢ï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½
 	//std::strftime(buffer, sizeof(buffer), "%Y%m%d", localTime);
 
 	//response->putHeader("Content-Type", "application/vnd.ms-excel");
 	//response->putHeader("Content-Disposition", "attachment; filename=" + filename.getValue("") + "_" + buffer + ".xlsx");
 
-	//// Ó°Ïì³É¹¦½á¹û
+	//// Ó°ï¿½ï¿½É¹ï¿½ï¿½ï¿½ï¿½
 	//return response;
 }
 

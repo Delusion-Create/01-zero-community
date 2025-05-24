@@ -24,6 +24,7 @@
 #include "domain/dto/arredet/ArredetDTO.h"
 #include "domain/query/arredet/ArredetQuery.h"
 #include "domain/vo/BaseJsonVO.h"
+#include "../../service/ArredetServeice.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 

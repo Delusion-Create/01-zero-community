@@ -117,6 +117,70 @@ class DataStatALLSearchVO : public JsonVO<DataStatALLSearchQuery::Wrapper> {
 class DataStatDetailSearchVO : public JsonVO<DataStatDetailSearchQuery::Wrapper> {
 	DTO_INIT(DataStatDetailSearchVO, JsonVO<DataStatDetailSearchQuery::Wrapper>)
 };
+/**
+ * 欠费明细VO对象
+ */
+class DataStatFeeDetailJsonVO : public JsonVO<DatastatFeeDetailDTO::Wrapper>
+{
+	DTO_INIT(DataStatFeeDetailJsonVO, JsonVO<DatastatFeeDetailDTO::Wrapper>);
+};
+
+/**
+ * 欠费明细分页显示JsonVO对象，用于响应给客户端
+ */
+class DataStatFeeDetailPageJsonVO : public JsonVO<DatastatFeeDetailPageDTO::Wrapper>
+{
+	DTO_INIT(DataStatFeeDetailPageJsonVO, JsonVO<DatastatFeeDetailPageDTO::Wrapper>);
+};
+
+/**
+ * 收缴情况VO对象
+ */
+class DatastatChargeDetailJsonVO : public JsonVO<DatastatChargeDetailDTO::Wrapper>
+{
+	DTO_INIT(DatastatChargeDetailJsonVO, JsonVO<DatastatChargeDetailDTO::Wrapper>);
+};
+
+
+/**
+ * 收缴情况分页显示JsonVO对象，用于响应给客户端
+ */
+class DatastatChargeDetailPageJsonVO : public JsonVO<DatastatChargeDetailPageDTO::Wrapper>
+{
+	DTO_INIT(DatastatChargeDetailPageJsonVO, JsonVO<DatastatChargeDetailPageDTO::Wrapper>);
+};
+
+/**
+ * 月实收明细VO对象
+ */
+class DatastatMonthDetailJsonVO : public JsonVO<DatastatMonthDetailDTO::Wrapper>
+{
+	DTO_INIT(DatastatMonthDetailJsonVO, JsonVO<DatastatMonthDetailDTO::Wrapper>);
+};
+
+/**
+ * 月实收明细分页显示JsonVO对象，用于响应给客户端
+ */
+class DatastatMonthDetailPageJsonVO : public JsonVO<DatastatMonthDetailPageDTO::Wrapper>
+{
+	DTO_INIT(DatastatMonthDetailPageJsonVO, JsonVO<DatastatMonthDetailPageDTO::Wrapper>);
+};
+
+/**
+ * 月欠费明细VO对象
+ */
+class DatastatMonthFeelJsonVO : public JsonVO<DatastatMonthFeelDTO::Wrapper>
+{
+	DTO_INIT(DatastatMonthFeelJsonVO, JsonVO<DatastatMonthFeelDTO::Wrapper>);
+};
+
+/**
+ * 月欠费明细分页显示JsonVO对象，用于响应给客户端
+ */
+class DatastatMonthFeePageJsonVO : public JsonVO<DatastatMonthFeelPageDTO::Wrapper>
+{
+	DTO_INIT(DatastatMonthFeePageJsonVO, JsonVO<DatastatMonthFeelPageDTO::Wrapper>);
+};
 
 
 #include OATPP_CODEGEN_END(DTO)

@@ -185,6 +185,75 @@ class DataStatDetailSearchQuery : public PageQuery {
 	API_DTO_FIELD(String, phone, ZH_WORDS_GETTER("datastat.field.phone"), false, {});
 };
 
+
+////////// 3
+
+/**
+ * 欠费明细查询对象
+ */
+class DatastatFeeDetailQuery : public PageQuery
+{
+	DTO_INIT(DatastatFeeDetailQuery, PageQuery);
+
+	//房屋编号
+	API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.module1.house"));
+	//业主名称
+	API_DTO_FIELD_DEFAULT(String, ow, ZH_WORDS_GETTER("datastat.field.module1.ow"));
+	//手机号
+	API_DTO_FIELD_DEFAULT(String, phone, ZH_WORDS_GETTER("datastat.field.module1.phone"));
+
+};
+
+
+/**
+ * 收缴情况查询对象
+ */
+class DatastatChargeDetailQuery : public PageQuery
+{
+	DTO_INIT(DatastatChargeDetailQuery, PageQuery);
+
+	//收费类型
+	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("datastat.field.module2.fee_name"));
+
+};
+
+/**
+ * 月实收明细查询对象
+ */
+class DatastatMonthDetailQuery : public PageQuery
+{
+	DTO_INIT(DatastatMonthDetailQuery, PageQuery);
+
+	//收费类型
+	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("datastat.field.module3.fee_name"));
+	//楼栋
+	API_DTO_FIELD_DEFAULT(String, building, ZH_WORDS_GETTER("datastat.field.module3.building"));
+	//开始日期
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("datastat.field.module3.start_time"));
+	//结束日期
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("datastat.field.module3.end_time"));
+};
+
+/**
+ * 月欠费明细查询对象
+ */
+class DatastatMonthFeeQuery : public PageQuery
+{
+	DTO_INIT(DatastatMonthFeeQuery, PageQuery);
+
+	//收费类型
+	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("datastat.field.module3.fee_name"));
+	//楼栋
+	API_DTO_FIELD_DEFAULT(String, building, ZH_WORDS_GETTER("datastat.field.module3.building"));
+	//开始日期
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("datastat.field.module3.start_time"));
+	//结束日期
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("datastat.field.module3.end_time"));
+};
+
+
+
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !DATASTATQUERY_H

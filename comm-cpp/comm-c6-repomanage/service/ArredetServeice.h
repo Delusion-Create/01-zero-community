@@ -10,6 +10,6 @@ class ArredetService
 public:
 
 	// 分页查询所有数据
-	std::list<ArredetDTO::Wrapper>  QueryAll(const ArredetQuery::Wrapper& query);
+	std::list<ArredetDTO::Wrapper> QueryAll(const ArredetQuery::Wrapper& query);
 };
 #endif // !_ArredetSERVICE_H_
