@@ -18,7 +18,7 @@ public class ShiftSettingVO {
     private String classesId;
     @ApiModelProperty(value = "班次名称", example = "早班1")
     private String name;
-    @ApiModelProperty(value = "班次时段", example = "04:30~11:30")
+    @ApiModelProperty(value = "工作时间段", example = "[\"4:30-11:30\"]")
     private List<String> workTime;
     @ApiModelProperty(value = "状态", example = "1001")
     private String state;
