@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.MenuService;
 import com.zeroone.star.project.j2.orgmanager.role_priviledge.function.FunctionAuthApis;
 import com.zeroone.star.project.query.j2.orgmanager.functionAuth.GetMenuTreeQuery;
 import com.zeroone.star.project.query.j2.orgmanager.functionAuth.GetRolePermissionQuery;
@@ -9,6 +10,7 @@ import com.zeroone.star.project.vo.j2.orgmanager.functionAuth.GetMenuTreeVO;
 import com.zeroone.star.project.vo.j2.orgmanager.functionAuth.GetRolePermissionVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,10 +19,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/role")
 public class FunctionAuthController implements FunctionAuthApis {
+    @Autowired
+    private MenuService menuService;
+
     @ApiOperation(value = "获取菜单名称树",notes = "根据商户id来查询菜单树")
     @GetMapping
-    public JsonVO<GetMenuTreeVO> getMenuTree(GetMenuTreeQuery getMenuTreeQuery) {
-        return JsonVO.success(null);
+    public JsonVO<List<GetMenuTreeVO>> getMenuTree(GetMenuTreeQuery getMenuTreeQuery) {
+        List<GetMenuTreeVO> result=menuService.getMenuTree(getMenuTreeQuery.getStoreId());
+        return JsonVO.success(result);
     }
     @ApiOperation(value = "获取指定角色分配的权限",notes = "根据权限组id来查询指定角色权限状态")
     @GetMapping("/permissions")

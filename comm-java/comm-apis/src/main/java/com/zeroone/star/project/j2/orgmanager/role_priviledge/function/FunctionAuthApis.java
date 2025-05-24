@@ -16,7 +16,7 @@ public interface FunctionAuthApis {
     /**
      * 获取菜单名称树
      */
-    JsonVO<GetMenuTreeVO> getMenuTree(GetMenuTreeQuery getMenuTreeQuery);
+    JsonVO<List<GetMenuTreeVO>> getMenuTree(GetMenuTreeQuery getMenuTreeQuery);
     /**
      * 获取指定角色分配的权限
      */
