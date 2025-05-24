@@ -1,5 +1,8 @@
 package com.zeroone.star.notepad.controller;
 
+import com.zeroone.star.notepad.service.RepairTypeService;
+import com.zeroone.star.notepad.service.NotepadDetailService;
+import com.zeroone.star.notepad.service.ToRepairService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.*;
 import com.zeroone.star.project.j5.community.notepad.NotepadDetailApis;
@@ -8,7 +11,10 @@ import com.zeroone.star.project.query.j5.community.notepad.RepairTypeQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 import java.util.List;
 
 /**
@@ -23,6 +29,14 @@ import java.util.List;
 @Api(tags = "业务受理")
 public class NotepadDetailController implements NotepadDetailApis {
 
+    @Autowired
+    NotepadDetailService detailService;
+
+    @Autowired
+    RepairTypeService repairTypeService;
+
+    @Autowired
+    ToRepairService toRepair;
     /**
      * 获取跟进进度列表（条件+分页）
      *
@@ -32,8 +46,8 @@ public class NotepadDetailController implements NotepadDetailApis {
     @Override
     @GetMapping("/query-notepad")
     @ApiOperation("获取跟进进度列表（条件+分页）")
-    public JsonVO<PageDTO<NotepadDetailDTO>> query(@ModelAttribute ListNotepadDetailQuery notepadQuery) {
-        return null;
+    public JsonVO<PageDTO<NotepadDetailDTO>> query(@Valid @ModelAttribute ListNotepadDetailQuery notepadQuery) {
+        return JsonVO.success(detailService.list(notepadQuery));
     }
     /**
      * 添加跟进进度
@@ -43,8 +57,9 @@ public class NotepadDetailController implements NotepadDetailApis {
     @Override
     @PostMapping("/add-notepad")
     @ApiOperation("添加跟进进度")
-    public JsonVO<String> add(@RequestBody SaveNotepadDetailDTO notepadDTO) {
-        return null;
+    public JsonVO<String> add(@Valid @RequestBody SaveNotepadDetailDTO notepadDTO) {
+        detailService.save(notepadDTO);
+        return JsonVO.success("跟进进度成功");
     }
     /**
      * 删除跟进进度
@@ -54,8 +69,9 @@ public class NotepadDetailController implements NotepadDetailApis {
     @Override
     @DeleteMapping("/remove-notepad")
     @ApiOperation("删除跟进进度")
-    public JsonVO<String> remove(@RequestBody DeleteNotepadDetailDTO notepadDTO) {
-        return null;
+    public JsonVO<String> remove(@Valid @RequestBody DeleteNotepadDetailDTO notepadDTO) {
+        detailService.remove(notepadDTO);
+        return  JsonVO.success("删除跟进进度成功");
     }
     /**
      * 转报修单
@@ -65,8 +81,9 @@ public class NotepadDetailController implements NotepadDetailApis {
     @Override
     @PostMapping("/add-repair")
     @ApiOperation("转报修单")
-    public JsonVO<String> add(@RequestBody ChangeToRepairDTO repairDTO) {
-        return null;
+    public JsonVO<String> add(@Valid @RequestBody ChangeToRepairDTO repairDTO) {
+        toRepair.save(repairDTO);
+        return JsonVO.success("业务已成功转报修单");
     }
     /**
      * 查询可报修类型
@@ -76,7 +93,7 @@ public class NotepadDetailController implements NotepadDetailApis {
     @Override
     @GetMapping("/query-repair")
     @ApiOperation("查询可报修类型")
-    public JsonVO<List<RepairTypeDTO>> query(@ModelAttribute RepairTypeQuery repairQuery) {
-        return null;
+    public JsonVO<List<RepairTypeDTO>> query(@Valid @ModelAttribute RepairTypeQuery repairQuery) {
+        return repairTypeService.queryRepairType(repairQuery);
     }
 }

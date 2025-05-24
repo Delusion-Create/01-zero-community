@@ -4,7 +4,9 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 
 /**
  * <p>
@@ -19,6 +21,7 @@ import javax.validation.constraints.NotNull;
 public class AddNotepadDTO {
 
     @ApiModelProperty(value="房间id",example = "752022082030880010",required = true)
+    @NotBlank
     private String roomId;
 
     @ApiModelProperty(value="房间名称",example = "D-1-1001",required = true)
@@ -28,6 +31,7 @@ public class AddNotepadDTO {
     private String objName;
 
     @ApiModelProperty(value="联系方式",example = "18909711447",required = true)
+    @Pattern(regexp = "^1[3-9]\\d{8}$",message = "请输入正确的手机号")
     private String link;
 
     @ApiModelProperty(value="反馈类型",example = "其他",required = true)

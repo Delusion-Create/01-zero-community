@@ -1,9 +1,13 @@
 package com.zeroone.star.notepad.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 @TableName("r_repair_pool")
@@ -34,7 +38,8 @@ public class RepairPool {
     private String context;
 
     @ApiModelProperty(value = "创建时间", example = "2024-02-26 17:36:54", required = true)
-    private java.sql.Timestamp createTime;
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
 
     @ApiModelProperty(value = "报修状态，请查看state表", example = "1000", required = true)
     private String state;
@@ -52,7 +57,7 @@ public class RepairPool {
     private String repairObjName;
 
     @ApiModelProperty(value = "预约时间", example = "2024-02-26 17:35:51", required = true)
-    private java.sql.Timestamp appointmentTime;
+    private LocalDateTime appointmentTime;
 
     @ApiModelProperty(value = "维修类型 1001有偿服务 1002无偿服务", example = "1001", required = true)
     private String maintenanceType;
