@@ -1,12 +1,13 @@
 package com.zeroone.star.patrolmgt.service;
 
-import com.zeroone.star.patrolmgt.entity.RoutePointRel;
+import com.zeroone.star.patrolmgt.entity.RoutePointRelDO;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * <p>
@@ -17,13 +18,13 @@ import org.springframework.stereotype.Service;
  * @since 2025-05-20
  */
 @Service
-public interface RoutePointRelService extends IService<RoutePointRel> {
+public interface RoutePointRelService extends IService<RoutePointRelDO> {
 
 // 分页查询并添加可加入巡检路线点
-    public PageDTO<PageDTO<AddRoutePointRelListDTO>> queryRoutePointRelList(AddRoutePointRelListDTO query);
+    public JsonVO<List<String>>addRoutePointRelListService(List<AddRoutePointRelListDTO> addRoutePointRelListDTO);
 // 修改巡检点的信息
-    public JsonVO<String> modifyRoutePointRel(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
+    public JsonVO<String> modifyRoutePointRelService(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
 
-    public JsonVO<String> removeRoutePointRel(String inspectionId);
+    public JsonVO<String> removeRoutePointRelService(String inspectionId);
 
 }

@@ -1,7 +1,7 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
 
-import com.zeroone.star.patrolmgt.entity.RoutePointRel;
+import com.zeroone.star.patrolmgt.entity.RoutePointRelDO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import org.mapstruct.Mapper;
@@ -18,7 +18,10 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface MsRoutePointRelMapper {
     // 将RoutePointRel对象转换为RoutePointRelModifyImagesDTO对象
-    RoutePointRelModifyImagesDTO routePointRelModifyImagesDto(RoutePointRel routePointRel);
+    RoutePointRelModifyImagesDTO routePointRelModifyImagesDto(RoutePointRelDO routePointRelDO);
     // 将RoutePointRelModifyImagesDTO对象转换为RoutePointRel对象
-    RoutePointRel routePointRel(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
+    RoutePointRelDO routePointRel(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
+
+    RoutePointRelDO routePointRel(AddRoutePointRelListDTO addRoutePointRelListDTO);
+    AddRoutePointRelListDTO addRoutePointRelListDTO(RoutePointRelDO routePointRelDO);
 }
