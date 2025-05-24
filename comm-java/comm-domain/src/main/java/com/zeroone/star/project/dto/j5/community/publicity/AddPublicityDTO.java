@@ -14,10 +14,11 @@ import lombok.Data;
 @Data
 public class AddPublicityDTO extends PublicityBaseDTO {
 
-    @ApiModelProperty(value = "创建人ID", example = "30202305221014327189000174")
+    @ApiModelProperty(value = "创建人ID", hidden = true, example = "30202305221014327189000174")
     private String createUserId;
 
-    @ApiModelProperty(value = "创建人名称", example = "HC演示物业2")
+    @ApiModelProperty(value = "创建人名称", hidden = true, example = "HC演示物业2")
     private String createUserName;
+
 
 }
