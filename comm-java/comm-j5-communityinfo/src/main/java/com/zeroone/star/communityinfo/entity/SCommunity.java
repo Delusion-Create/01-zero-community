@@ -1,9 +1,7 @@
 package com.zeroone.star.communityinfo.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -15,7 +13,7 @@ import lombok.Setter;
  * 
  * </p>
  *
- * @author yuezi
+ * @author j5-guoba
  * @since 2025-05-23
  */
 @Getter
@@ -28,11 +26,13 @@ public class SCommunity implements Serializable {
     /**
      * 小区ID
      */
+    @TableId(value = "community_id", type = IdType.ASSIGN_ID)
     private String communityId;
 
     /**
      * 业务ID
      */
+    @TableField(fill = FieldFill.INSERT)
     private String bId;
 
     /**
@@ -77,7 +77,7 @@ public class SCommunity implements Serializable {
     private String statusCd;
 
     /**
-     * '业务状态 1000 为待审核 1200审核拒绝'
+     * 审核状态
      */
     private String state;
 
