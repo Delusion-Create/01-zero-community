@@ -10,6 +10,9 @@ import lombok.Data;
 @Data
 @ApiModel(value = "小区报修统计VO", description = "小区报修统计数据")
 public class CommunityRepairStatisticsVO {
+    @ApiModelProperty(value = "小区ID", example = "2023052267100146")
+    private String communityId;
+
     @ApiModelProperty(value = "小区名称", example = "星湖花园")
     private String communityName;
 
