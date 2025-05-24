@@ -3,10 +3,13 @@ package com.zeroone.star.publicity.service.impl;
 import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
+import com.zeroone.star.publicity.entity.CommunityPublicity;
 import com.zeroone.star.publicity.mapper.PublicityUpdateMapper;
 import com.zeroone.star.publicity.service.PublicityUpdateService;
 import com.zeroone.star.publicity.utils.IdUtil;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 
@@ -26,6 +29,7 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
      * @title: add
      * @param: [addPublicityDTO]
      */
+    @Transactional
     @Override
     public void add(AddPublicityDTO addPublicityDTO) {
         // 1.获取用户名与其id和公示id（雪花算法）
@@ -34,7 +38,11 @@ public class PublicityUpdateServiceImpl implements PublicityUpdateService {
         addPublicityDTO.setCreateUserId("3456754");
         addPublicityDTO.setCreateUserName("测试用例");
         // 3.调用mapper层进行数据的插入
-        publicityUpdateMapper.save(addPublicityDTO, pubId);
+        CommunityPublicity communityPublicity = new CommunityPublicity();
+        communityPublicity.setPubId(pubId);
+        BeanUtils.copyProperties(addPublicityDTO, communityPublicity);
+
+        publicityUpdateMapper.save(communityPublicity);
     }
 
     /**

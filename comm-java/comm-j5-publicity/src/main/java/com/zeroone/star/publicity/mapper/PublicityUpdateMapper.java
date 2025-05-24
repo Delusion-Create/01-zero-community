@@ -3,6 +3,7 @@ package com.zeroone.star.publicity.mapper;
 import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.DeletePublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.UpdatePublicityDTO;
+import com.zeroone.star.publicity.entity.CommunityPublicity;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Update;
@@ -22,7 +23,7 @@ public interface PublicityUpdateMapper {
     @Insert("insert into community_publicity(pub_id, title, pub_type, header_img, context, community_id, create_user_id, create_user_name) " +
             "values " +
             "(#{pubId}, #{title}, #{pubType}, #{headerImg}, #{context}, #{communityId}, #{createUserId}, #{createUserName})")
-    void save(AddPublicityDTO addPublicityDTO, String pubId);
+    void save(CommunityPublicity communityPublicity);
 
     /**
      * @description: 修改小区公示
@@ -39,7 +40,7 @@ public interface PublicityUpdateMapper {
      * @title: remove
      * @param: [deletePublicityDTO]
      */
-    @Update("update publicity " +
+    @Update("update community_publicity " +
             "set status_cd = 1 " +
             "where pub_id = #{pubId} and community_id = #{communityId}")
     void remove(DeletePublicityDTO deletePublicityDTO);
