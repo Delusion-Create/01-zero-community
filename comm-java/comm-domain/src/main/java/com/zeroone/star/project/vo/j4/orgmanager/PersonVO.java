@@ -2,10 +2,14 @@ package com.zeroone.star.project.vo.j4.orgmanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @ApiModel(value = "列表查询返回结果", description = "排班信息")
+@AllArgsConstructor
+@NoArgsConstructor
 public class PersonVO {
     @ApiModelProperty(value = "班次名称", example = "没有上下班时间的白班名")
     private String shiftName;

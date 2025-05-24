@@ -1,13 +1,20 @@
 package com.zeroone.star.project.dto.j4.orgmanager;
 
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.Optional;
 
-
-public class AssociatedPersonnelDTO {
+@ApiModel("添加关联员工")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AddAssociatedPersonnelDTO {
 
     @NotNull(message = "员工性别不能为空")
     @ApiModelProperty(value = "性别", required = true, example = "男")
