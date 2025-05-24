@@ -23,6 +23,10 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
+// 测试DFS
+#include "NacosClient.h"
+#include "FastDfsClient.h"
+
 SamplePageJsonVO::Wrapper SampleController::execQuerySample(const SampleQuery::Wrapper& query)
 {
 	// 定义一个Service
@@ -91,6 +95,11 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Sample
 	// 组装下发数据
 	const char* charData = reinterpret_cast<const char*>(buff.data());
 	auto fstring = String(charData, buff.size());
+
+	// 上传到dfs
+	ZO_CREATE_DFS_CLIENT_URL(dfs, urlPrefix);
+	auto rest = dfs.uploadFile(charData, buff.size(), "xlsx");
+	cout  << urlPrefix << rest << endl;
 
 	// 创建响应头
 	auto response = createResponse(Status::CODE_200, fstring);

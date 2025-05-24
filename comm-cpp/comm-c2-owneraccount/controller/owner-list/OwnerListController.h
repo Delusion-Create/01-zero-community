@@ -24,9 +24,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "acct_name", ZH_WORDS_GETTER("owneraccount.owner-list.acct-name"), ZH_WORDS_GETTER("owneraccount.owner-list.default-acct-name"), true);
-		API_DEF_ADD_QUERY_PARAMS(String, "id_card", ZH_WORDS_GETTER("owneraccount.owner-list.idcard"), ZH_WORDS_GETTER("owneraccount.owner-list.default-idcard"), true);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owneraccount.owner-list.link"), ZH_WORDS_GETTER("owneraccount.owner-list.default-link"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_name", ZH_WORDS_GETTER("owneraccount.owner-list.acct-name"), ZH_WORDS_GETTER("owneraccount.owner-list.default-acct-name"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "id_card", ZH_WORDS_GETTER("owneraccount.owner-list.idcard"), ZH_WORDS_GETTER("owneraccount.owner-list.default-idcard"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owneraccount.owner-list.link"), ZH_WORDS_GETTER("owneraccount.owner-list.default-link"), false);
 	}
 	// 定义查询接口处理
 	ENDPOINT(API_M_GET, "/owner-list-queryAll", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {

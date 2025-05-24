@@ -21,6 +21,7 @@
 #include "../../dao/sample/SampleDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
+#include "id/SnowFlake.h"
 
 SamplePageDTO::Wrapper SampleService::listAll(const SampleQuery::Wrapper& query)
 {
@@ -72,9 +73,14 @@ std::string SampleService::saveData(const SampleAddDTO::Wrapper& dto)
 	// 组装DO数据
 	SampleDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Sex, sex, Age, age);
-	// 生成ID
-	UuidFacade uf;
-	data.setId(uf.genUuid());
+	// 生成 UUID
+	//UuidFacade uf;
+	//data.setId(uf.genUuid());
+	
+	// 生成雪花ID
+	SnowFlake sf(1, 1);
+	data.setId(std::to_string(sf.nextId()));
+
 	// 设置创建人
 	data.setCreateBy(dto->getPayload()->getUsername());
 	// 设置创建时间
