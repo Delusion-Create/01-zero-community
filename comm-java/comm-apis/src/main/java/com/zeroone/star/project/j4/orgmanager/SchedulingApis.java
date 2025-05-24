@@ -1,6 +1,5 @@
 package com.zeroone.star.project.j4.orgmanager;
 
-import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
@@ -9,8 +8,6 @@ import com.zeroone.star.project.query.j4.orgmanager.scheduling.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PaginationResultVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
 import com.zeroone.star.project.vo.j4.orgmanager.scheduling.ScheduleVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -109,6 +106,7 @@ public interface SchedulingApis {
      * @param schedule_id
      * @return
      */
+
     JsonVO scheduleDelete(int  schedule_id);
 
     /**
@@ -124,14 +122,14 @@ public interface SchedulingApis {
      * @param schedule_id
      * @return
      */
-    JsonVO<ScheduleClassChangeVO> scheduleChange(int  schedule_id);
+    JsonVO scheduleChange(int  schedule_id);
 
     /**
      * @描述 查询排班人员列表
      * @param schedule_id
      * @return
      */
-    JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
+    JsonVO schedulePeopele(int  schedule_id);
 
     // 1.添加关联人员
     @ApiOperation("添加关联人员")
