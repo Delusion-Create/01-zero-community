@@ -58,24 +58,24 @@
             JOIN inspection_plan plan
             ON task.inspection_plan_id = plan.inspection_plan_id
         WHERE
-            task.community_id = #{communityId}
-        <if test="planId != null and planId != ''">
-            AND task.inspection_plan_id = #{planId}
+            task.community_id = #{query.communityId}
+        <if test="query.planId != null and query.planId != ''">
+            AND task.inspection_plan_id = #{query.planId}
         </if>
-        <if test="planUserName != null and planUserName != ''">
-            AND task.plan_user_name = #{planUserName}
+        <if test="query.planUserName != null and query.planUserName != ''">
+            AND task.plan_user_name = #{query.planUserName}
         </if>
-        <if test="actUserName != null and actUserName != ''">
-            AND task.act_user_name = #{actUserName}
+        <if test="query.actUserName != null and query.actUserName != ''">
+            AND task.act_user_name = #{query.actUserName}
         </if>
-        <if test="planInsTime != null">
-            AND task.plan_ins_time &gt;= #{planInsTime}
+        <if test="query.planInsTime != null">
+            AND task.plan_ins_time &gt;= #{query.planInsTime}
         </if>
-        <if test="planEndTime != null">
-            AND task.plan_end_time &lt;= #{planEndTime}
+        <if test="query.planEndTime != null">
+            AND task.plan_end_time &lt;= #{query.planEndTime}
         </if>
-        <if test="state != null and state != ''">
-            AND task.state = #{state}
+        <if test="query.state != null and query.state != ''">
+            AND task.state = #{query.state}
         </if>
     </select>
 </mapper>
