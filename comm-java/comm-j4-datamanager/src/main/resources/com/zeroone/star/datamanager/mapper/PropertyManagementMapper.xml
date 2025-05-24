@@ -18,14 +18,14 @@
         from
             s_store s left join u_user u on s.tel = u.tel
             <trim prefix="where" prefixOverrides="OR">
-                <if test="company.storeId != null">
-                    OR s.store_id = #{company.storeId}
+                <if test="query.storeId != null">
+                    OR s.store_id = #{query.storeId}
                 </if>
-                <if test="company.storeName != null and company.storeName != ''">
-                    OR s.store_name = #{company.storeName}
+                <if test="query.storeName != null and query.storeName != ''">
+                    OR s.store_name = #{query.storeName}
                 </if>
-                <if test="company.tel != null and company.tel != ''">
-                    OR s.tel = #{company.tel}
+                <if test="query.tel != null and query.tel != ''">
+                    OR s.tel = #{query.tel}
                 </if>
             </trim>
     </select>
@@ -78,20 +78,20 @@
 
     <insert id="insert">
         insert into s_store values (
-                     #{storeId},
-                     #{storeName},
-                     #{address},
-                     #{tel},
-                     #{userName},
+                     #{dto.storeId},
+                     #{dto.storeName},
+                     #{dto.address},
+                     #{dto.tel},
+                     #{dto.userName},
                      <choose>
-                         <when test="createDate != null">
-                             #{createDate}
+                         <when test="dto.createDate != null">
+                             #{dto.createDate}
                          </when>
                          <otherwise>
                              curdate()
                          </otherwise>
                      </choose>,
-                     #{nearbyLandmarks},
+                     #{dto.nearbyLandmarks},
                      now()
                  )
     </insert>
@@ -111,26 +111,26 @@
         from
             s_store s left join u_user u on s.tel = u.tel
         where
-            store_id = #{storeId}
+            store_name = #{storeName}
     </select>
 
     <update id="update">
          <![CDATA[
         UPDATE u_user
-        SET user_name = #{userName}
+        SET user_name = #{dto.userName}
         WHERE user_id = (
             SELECT user_id
             FROM s_store
-            WHERE store_id = #{storeId}
+            WHERE store_id = #{dto.storeId}
         );
 
         UPDATE s_store
         SET
-            name = #{storeName},
-            address = #{address},
-            tel = #{tel},
-            nearby_landmarks = #{nearbyLandmarks}
-        WHERE store_id = #{storeId};
+            name = #{dto.storeName},
+            address = #{dto.address},
+            tel = #{dto.tel},
+            nearby_landmarks = #{dto.nearbyLandmarks}
+        WHERE store_id = #{dto.storeId};
         ]]>
     </update>
 

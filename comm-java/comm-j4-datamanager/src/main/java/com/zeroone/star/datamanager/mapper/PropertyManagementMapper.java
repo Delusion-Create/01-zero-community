@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
+//@Mapper
 public interface PropertyManagementMapper {
 
     List<CompanyVO> queryCompanyList(@Param("query") CompanyQuery query);
@@ -20,9 +21,9 @@ public interface PropertyManagementMapper {
 
     Long selectCount(@Param("query") CompanyQuery query);
 
-    void insert(CompanyDTO dto);
+    void insert(@Param("dto")CompanyDTO dto);
 
-    SStore selectByName(String storeName);
+    SStore selectByName(@Param("storeName")String storeName);
 
-    void update(CompanyDTO dto);
+    void update(@Param("dto")CompanyDTO dto);
 }
