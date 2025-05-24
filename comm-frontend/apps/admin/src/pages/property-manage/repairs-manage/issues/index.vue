@@ -107,7 +107,9 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
@@ -130,33 +132,191 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 工单池_列表查询_VO {
+	工单编号?: string;
+	报修人?: string;
+	报修电话?: string;
+	报修类型?: string;
+	报修设置类型?: string;
+	报修位置?: string;
+	维修类型?: string;
+	开始时间?: string;
+	结束时间?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 工单池_列表查询_VO = {
+	工单编号: "",
+	报修人: "",
+	报修电话: "",
+	报修类型: "",
+	报修设置类型: "",
+	报修位置: "",
+	维修类型: "",
+	开始时间: "",
+	结束时间: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 工单编号
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.workOrderNumber")),
+		prop: "工单编号",
+		valueType: "input",
+	},
+
+	// 报修人
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairman")),
+		prop: "报修人",
+		valueType: "input",
+	},
+
+	// 报修电话
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairPhone")),
+		prop: "报修电话",
+		valueType: "input",
+	},
+
+	// 报修类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairType")),
+		prop: "报修类型",
+		valueType: "select",
+		options: [
+			{
+				label: "类型1",
+				value: "类型1",
+			},
+			{
+				label: "类型2",
+				value: "类型2",
+			},
+		],
+	},
+
+	// 报修设置类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairReportingSettingType")),
+		prop: "报修设置类型",
+		valueType: "select",
+		options: [
+			{
+				label: "保洁单",
+				value: "保洁单",
+			},
+			{
+				label: "维修单",
+				value: "维修单",
+			},
+		],
+	},
+
+	// 报修位置
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairLocation")),
+		prop: "报修位置",
+		valueType: "input",
+	},
+
+	// 维修类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.maintenanceType")),
+		prop: "维修类型",
+		valueType: "select",
+		options: [
+			{
+				label: "有偿服务",
+				value: "有偿服务",
+			},
+			{
+				label: "无偿服务",
+				value: "无偿服务",
+			},
+			{
+				label: "需要用料",
+				value: "无需用料",
+			},
+			{
+				label: "无需用料",
+				value: "维修单",
+			},
+		],
+	},
+
+	// 开始时间
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.startTime")),
+		prop: "开始时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "date",
+			valueFormat: "YYYY-MM-DD",
+			format: "YYYY-MM-DD",
+		},
+	},
+
+	// 结束时间
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.endTime")),
+		prop: "结束时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "date",
+			valueFormat: "YYYY-MM-DD",
+			format: "YYYY-MM-DD",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
+
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-						<ElButton type="default"> {{ transformI18n($t("repairs.order")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="default"> {{ transformI18n($t("propertyManage_repairsManage.repairs.order")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>
