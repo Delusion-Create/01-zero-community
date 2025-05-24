@@ -1,4 +1,4 @@
-#include "OweInformationDAO.h"
+ï»¿#include "OweInformationDAO.h"
 #include "OweInformationMapper.h"
 #include "OweInformationDAO.h"
 #include "stdafx.h"
@@ -7,62 +7,62 @@
 #include <sstream>
 #include <iomanip>
 #include <ctime>
-// Í³¼ÆÊı¾İÌõÊı
+// ç»Ÿè®¡æ•°æ®æ¡æ•°
 uint64_t OweInformationDAO::count(const OweInformationQuery::Wrapper& query)
 {
     SqlParams params;
     string sql = "SELECT COUNT(*) FROM bill_owe_fee";
-    // ¹¹½¨²éÑ¯Ìõ¼ş
+    // æ„å»ºæŸ¥è¯¢æ¡ä»¶
     sql += queryConditionBuilder(query, params);
-    // Ö´ĞĞ²éÑ¯
+    // æ‰§è¡ŒæŸ¥è¯¢
     return sqlSession->executeQueryNumerical(sql, params);
 }
-//¹¹½¨²éÑ¯Ìõ¼ş
+//æ„å»ºæŸ¥è¯¢æ¡ä»¶
 std::string OweInformationDAO::queryConditionBuilder(const OweInformationQuery::Wrapper& query, SqlParams& params) {
     stringstream sqlCondition;
     sqlCondition << " WHERE 1=1";
-    //  Â¥¶°Ìõ¼ş£¨building_owner_room.b_id£©
+    //  æ¥¼æ ‹æ¡ä»¶ï¼ˆbuilding_owner_room.b_idï¼‰
     if (query->b_id) {
         sqlCondition << " AND bor.b_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->b_id.getValue(""));
     }
 
-    // µ¥ÔªÌõ¼ş£¨unit.unit_num£©
+    // å•å…ƒæ¡ä»¶ï¼ˆunit.unit_numï¼‰
     if (query->unit_num) {
         sqlCondition << " AND u.unit_num=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->unit_num.getValue(""));
     }
 
-    // ·¿Îİ±àºÅÌõ¼ş£¨building_owner_room.room_id£©
+    // æˆ¿å±‹ç¼–å·æ¡ä»¶ï¼ˆbuilding_owner_room.room_idï¼‰
     if (query->room_id) {
         sqlCondition << " AND bor.room_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->room_id.getValue(""));
     }
 
-    // ÒµÖ÷Ãû³ÆÌõ¼ş£¨building_owner_room.owner_name£©
+    // ä¸šä¸»åç§°æ¡ä»¶ï¼ˆbuilding_owner_room.owner_nameï¼‰
     if (query->owner_name) {
         sqlCondition << " AND bor.owner_name LIKE ?";
         SQLPARAMS_PUSH(params, "s", std::string, "%" + query->owner_name.getValue("") + "%");
     }
 
-    //¸¶·Ñ¶ÔÏóÀàĞÍÌõ¼ş£¨bill_owe_fee.payer_obj_type)
+    //ä»˜è´¹å¯¹è±¡ç±»å‹æ¡ä»¶ï¼ˆbill_owe_fee.payer_obj_type)
     if (query->payer_obj_type) {
         sqlCondition << " AND bof.payer_obj_type=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->payer_obj_type.getValue(""));
     }
 
-    // ·ÑÓÃÏîÌõ¼ş£¨bill_owe_fee.fee_id£©
+    // è´¹ç”¨é¡¹æ¡ä»¶ï¼ˆbill_owe_fee.fee_idï¼‰
     if (query->fee_id) {
         sqlCondition << " AND bof.fee_id=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->fee_id.getValue(""));
     }
     return sqlCondition.str();
 }
-//Ö´ĞĞ·ÖÒ³²éÑ¯
+//æ‰§è¡Œåˆ†é¡µæŸ¥è¯¢
 std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformationQuery::Wrapper& query) {
     SqlParams params;
 
-    //¶à±íÁªºÏ²éÑ¯SQL£¨°üº¬·ÖÒ³ºÍÅÅĞò
+    //å¤šè¡¨è”åˆæŸ¥è¯¢SQLï¼ˆåŒ…å«åˆ†é¡µå’Œæ’åº
     string sql = R"(
         SELECT 
             bof.owe_id,
@@ -81,16 +81,16 @@ std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformati
             unit u ON bor.b_id = u.b_id
     )";
 
-    // ¹¹½¨¶¯Ì¬Ìõ¼ş
+    // æ„å»ºåŠ¨æ€æ¡ä»¶
     sql += queryConditionBuilder(query, params);
-    //·ÖÒ³Âß¼­
+    //åˆ†é¡µé€»è¾‘
     sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
-    //Ö´ĞĞ²éÑ¯
+    //æ‰§è¡ŒæŸ¥è¯¢
     OweInformationMapper mapper;
     return sqlSession->executeQuery<OweInformationDo>(sql, mapper, params);
 }
 
-//²éÑ¯ĞèÒªµ¼³öµÄÊı¾İ
+//æŸ¥è¯¢éœ€è¦å¯¼å‡ºçš„æ•°æ®
 std::list<OweInformationDo> OweInformationDAO::getAll()
 {
 	std::string sql = "select owe_id,payer_obj_name,owner_id,owner_tel,create_time,deadline_time,bill_amount_owed,fee_end_time from bill_owe_fee";
