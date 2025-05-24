@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "刷新缓存",
 		icon: "f7:menu",
+		showParent: true,
 	},
 });
 import { transformI18n } from "@/plugins/i18n";
