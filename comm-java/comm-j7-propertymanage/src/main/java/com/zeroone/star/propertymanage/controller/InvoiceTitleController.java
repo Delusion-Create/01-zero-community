@@ -30,7 +30,7 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @ApiOperation("获取发票抬头列表（条件+分页）")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(@RequestBody InvoicetitleQuery query) {
+    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(InvoicetitleQuery query) {
         return null;
     }
 
