@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.notepad.entity.NotePadDetail;
-import com.zeroone.star.notepad.mapper.NotePadMapper;
+import com.zeroone.star.notepad.mapper.NotepadDetailMapper;
 import com.zeroone.star.notepad.service.NotepadDetailService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.DeleteNotepadDetailDTO;
@@ -20,7 +20,7 @@ import java.util.List;
 
 @Slf4j
 @Service
-public class NotepadDetailServiceImpl extends ServiceImpl<NotePadMapper , NotePadDetail> implements NotepadDetailService {
+public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, NotePadDetail> implements NotepadDetailService {
 
 
     @Override
