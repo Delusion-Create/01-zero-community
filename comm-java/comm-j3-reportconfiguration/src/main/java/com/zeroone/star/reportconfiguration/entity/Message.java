@@ -19,6 +19,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class Message implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     /**
      * 报表编号
      */
@@ -28,22 +30,18 @@ public class Message implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT)
     private String groupId;
-
     /**
      * 选项标题
      */
     private String title;
-
     /**
      * 排序
      */
     private Integer seq;
-
     /**
      * 描述
      */
     private String remark;
-
     /**
      * 创建时间
      */
@@ -53,7 +51,6 @@ public class Message implements Serializable {
     /**
      * 数据状态，
      */
-    @TableField(fill = FieldFill.INSERT)
     private String statusCd;
 
 
