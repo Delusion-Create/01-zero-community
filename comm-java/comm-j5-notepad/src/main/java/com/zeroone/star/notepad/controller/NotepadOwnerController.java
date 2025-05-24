@@ -1,5 +1,6 @@
 package com.zeroone.star.notepad.controller;
 
+import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
@@ -10,6 +11,8 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * <p>
@@ -23,31 +26,34 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "业务受理")
 public class NotepadOwnerController implements NotepadOwnerApis {
 
+    @Resource
+    private NotepadService notepadService;
     @ApiOperation("获取业主反馈列表（条件+分页）")
     @GetMapping("query-page")
     @Override
-    public JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query) {
-        return null;
+    public JsonVO<PageDTO<NotepadDTO>> listNotepad(NotepadQuery query) {
+        PageDTO<NotepadDTO> pageDTO = new PageDTO<>();
+        return JsonVO.success(notepadService.list(query));
     }
 
     @ApiOperation("添加业主反馈")
     @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {
-        return null;
+        return JsonVO.success("添加成功");
     }
 
     @ApiOperation("修改业主反馈")
     @PutMapping("modify-notepad")
     @Override
     public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
-        return null;
+        return JsonVO.success("修改成功");
     }
 
     @ApiOperation("删除业主反馈")
     @DeleteMapping("remove-notepad-by-id")
     @Override
     public JsonVO<String> removeNotePad(String noteId) {
-        return null;
+        return JsonVO.success("删除成功");
     }
 }

@@ -1,5 +1,7 @@
 package com.zeroone.star.project.dto.j5.community.notepad;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -7,6 +9,7 @@ import lombok.Data;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
+import java.time.LocalDateTime;
 
 /**
  * <p>
@@ -21,7 +24,6 @@ import javax.validation.constraints.Pattern;
 public class AddNotepadDTO {
 
     @ApiModelProperty(value="房间id",example = "752022082030880010",required = true)
-    @NotBlank
     private String roomId;
 
     @ApiModelProperty(value="房间名称",example = "D-1-1001",required = true)
@@ -31,13 +33,13 @@ public class AddNotepadDTO {
     private String objName;
 
     @ApiModelProperty(value="联系方式",example = "18909711447",required = true)
-    @Pattern(regexp = "^1[3-9]\\d{8}$",message = "请输入正确的手机号")
     private String link;
 
+    @NotBlank(message = "类型不能为空")
     @ApiModelProperty(value="反馈类型",example = "其他",required = true)
     private String noteType;
 
-    @NotNull
+    @NotBlank(message ="内容信息不能为空不能为空")
     @ApiModelProperty(value="内容",example = "报修",required = true)
     private String title;
 

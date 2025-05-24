@@ -1,10 +1,10 @@
 package com.zeroone.star.notepad.mapper;
 
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.notepad.entity.NotePadDetail;
-import org.apache.ibatis.annotations.Mapper;
+import com.zeroone.star.notepad.entity.NotePad;
+import org.mapstruct.Mapper;
 
 @Mapper
-public interface NotePadMapper extends BaseMapper<NotePadDetail> {
-
+public interface NotepadMapper extends BaseMapper<NotePad> {
 }
