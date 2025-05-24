@@ -15,9 +15,10 @@ import com.zeroone.star.project.vo.JsonVO;
 public interface PointApis {
     /**
      * 删除巡检点
+     *
      * @param inspectionId 巡检点编号
      * @return 删除结果
      */
     //
-    JsonVO<String> removePoint(String inspectionId);
+    JsonVO<Integer> removePoint(String inspectionId);
 }

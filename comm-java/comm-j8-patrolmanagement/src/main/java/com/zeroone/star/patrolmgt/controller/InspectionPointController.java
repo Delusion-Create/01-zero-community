@@ -1,11 +1,13 @@
 package com.zeroone.star.patrolmgt.controller;
 
 
+import com.zeroone.star.patrolmgt.service.IInspectionPointService;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -23,11 +25,18 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "巡检点")
 public class InspectionPointController implements PointApis {
 
+
+    @Autowired
+    private IInspectionPointService inspectionPointService;
+
+    /**
+     * 删除巡检点
+     */
     @ApiOperation(value = "删除巡检点")
     @DeleteMapping("/remove-point")
     @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
-    public JsonVO<String> removePoint(String inspectionId) {
-        return null;
+    public JsonVO<Integer> removePoint(String inspectionId){
+        return JsonVO.success(inspectionPointService.deleteInspectionPointByInspectionId(inspectionId));
     }
 }
