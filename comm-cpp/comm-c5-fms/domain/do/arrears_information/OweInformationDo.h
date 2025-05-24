@@ -26,20 +26,20 @@ class OweInformationDo
 public:
 	OweInformationDo()
 		: owe_id(0),
-		: bill_id(0),
-		: fee_id(0),
-		: bill_amount_owed(0),
-		: amount_owed(0),
-		: fee_end_time(""),
-		: owner_id(0),
-		: owner_name(""),
-		: owner_tel(""),
-		: payer_obj_name(""),
-		: payer_obj_type(""),
-		: community_id(0),
-		: state(""),
-		: create_time(""),
-		: deadline_time("")
+		 bill_id(0),
+		 fee_id(0),
+		 bill_amount_owed(0),
+		 amount_owed(0),
+		 fee_end_time(""),
+		 owner_id(0),
+		 owner_name(""),
+		 owner_tel(""),
+		 payer_obj_name(""),
+		 payer_obj_type(""),
+		 community_id(0),
+		 state(""),
+		 create_time(""),
+		 deadline_time("")
 	{
 	}
 };

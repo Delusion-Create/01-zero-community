@@ -13,7 +13,7 @@
 class OweInformationService
 {
 public:
-	std::vector<std::vector<std::string>> getVectorData();
+	std::list<OweInformationDTO::Wrapper> getTtoData();
 };
 
 
