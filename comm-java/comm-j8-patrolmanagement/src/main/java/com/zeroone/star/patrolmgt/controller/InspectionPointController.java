@@ -2,9 +2,6 @@ package com.zeroone.star.patrolmgt.controller;
 
 
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
-import com.zeroone.star.project.j8.patrolmgt.route.RouteApis;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.AddRouteDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -24,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/patrolmgt/point")
 @Api(tags = "巡检点")
-public class PointController implements PointApis {
+public class InspectionPointController implements PointApis {
 
     @ApiOperation(value = "删除巡检点")
     @DeleteMapping("/remove-point")
