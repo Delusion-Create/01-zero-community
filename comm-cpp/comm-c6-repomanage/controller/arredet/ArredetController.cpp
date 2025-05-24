@@ -36,74 +36,75 @@ ArredetPageJsonVO::Wrapper ArredetController::execQueryAll(const ArredetQuery::W
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>ArredetController::execDownloadFile(const String& filename)
 {
-	// 定义Service
-	ArredetService service;
-	auto query = ArredetQuery::createShared();
-	auto dtoList = service.QueryAll(query);
+	//// 定义Service
+	//ArredetService service;
+	//auto query = ArredetQuery::createShared();
+	//auto dtoList = service.QueryAll(query);
 
-	// 检查DTO是否为空
-	if (dtoList.empty()) {
-		return createResponse(Status::CODE_404, "Failed to generate report: DTO is null");
-	}
-	// 转换为二维数组
-	std::vector<std::vector<std::string>> data;
-	std::vector<std::string> header = {
-		ZH_WORDS_GETTER("qcd.id"),
-		ZH_WORDS_GETTER("qcd.create_name"),
-		ZH_WORDS_GETTER("qcd.create_by"),
-		ZH_WORDS_GETTER("qcd.create_date"),
-		ZH_WORDS_GETTER("qcd.update_name"),
-		ZH_WORDS_GETTER("qcd.update_by"),
-		ZH_WORDS_GETTER("qcd.update_date"),
-		ZH_WORDS_GETTER("qcd.sys_org_code"),
-		ZH_WORDS_GETTER("qcd.sys_company_code"),
-		ZH_WORDS_GETTER("qcd.qm_qa_code"),
-		ZH_WORDS_GETTER("qcd.qm_qa_name")
-	};
+	//// 检查DTO是否为空
+	//if (dtoList.empty()) {
+	//	return createResponse(Status::CODE_404, "Failed to generate report: DTO is null");
+	//}
+	//// 转换为二维数组
+	//std::vector<std::vector<std::string>> data;
+	//std::vector<std::string> header = {
+	//	ZH_WORDS_GETTER("qcd.id"),
+	//	ZH_WORDS_GETTER("qcd.create_name"),
+	//	ZH_WORDS_GETTER("qcd.create_by"),
+	//	ZH_WORDS_GETTER("qcd.create_date"),
+	//	ZH_WORDS_GETTER("qcd.update_name"),
+	//	ZH_WORDS_GETTER("qcd.update_by"),
+	//	ZH_WORDS_GETTER("qcd.update_date"),
+	//	ZH_WORDS_GETTER("qcd.sys_org_code"),
+	//	ZH_WORDS_GETTER("qcd.sys_company_code"),
+	//	ZH_WORDS_GETTER("qcd.qm_qa_code"),
+	//	ZH_WORDS_GETTER("qcd.qm_qa_name")
+	//};
 
-	data.push_back(header);
+	//data.push_back(header);
 
-	// 将DTO数据填充到二维数组中
-	for (const auto& dto : dtoList) {
-		std::vector<std::string> row;
-		row.push_back(dto->id);
-		row.push_back(dto->room);
-		row.push_back(dto->ow);
-		row.push_back(dto->owt);
-		row.push_back(dto->area);
-		row.push_back(dto->ei);
-		row.push_back(dto->st);
-		row.push_back(dto->ad);
-		row.push_back(dto->aa);
-		data.push_back(row);
-	}
+	//// 将DTO数据填充到二维数组中
+	//for (const auto& dto : dtoList) {
+	//	std::vector<std::string> row;
+	//	row.push_back(dto->id);
+	//	row.push_back(dto->room);
+	//	row.push_back(dto->ow);
+	//	row.push_back(dto->owt);
+	//	row.push_back(dto->area);
+	//	row.push_back(dto->ei);
+	//	row.push_back(dto->st);
+	//	row.push_back(dto->ad);
+	//	row.push_back(dto->aa);
+	//	data.push_back(row);
+	//}
 
-	// 写入Excel文件
-	ExcelComponent excle;
-	auto buff = excle.writeVectorToBuff(ZH_WORDS_GETTER("qcd.name"), data);
-	// 返回Excel文件
-	const char* tsData = reinterpret_cast<const char*>(buff.data());
-	auto fstring = String(tsData, buff.size());
-	// 判断是否成功
-	if (!fstring)
-	{
-		std::cerr << "Failed to open file: " << std::strerror(errno) << std::endl;
-		return createResponse(Status::CODE_404, "File Not Found");
-	}
+	//// 写入Excel文件
+	//ExcelComponent excle;
+	//auto buff = excle.writeVectorToBuff(ZH_WORDS_GETTER("qcd.name"), data);
+	//// 返回Excel文件
+	//const char* tsData = reinterpret_cast<const char*>(buff.data());
+	//auto fstring = String(tsData, buff.size());
+	//// 判断是否成功
+	//if (!fstring)
+	//{
+	//	std::cerr << "Failed to open file: " << std::strerror(errno) << std::endl;
+	//	return createResponse(Status::CODE_404, "File Not Found");
+	//}
 
-	// 创建响应头
-	auto response = createResponse(Status::CODE_200, fstring);
-	std::time_t now = std::time(0);
-	std::tm* localTime = std::localtime(&now);
+	//// 创建响应头
+	//auto response = createResponse(Status::CODE_200, fstring);
+	//std::time_t now = std::time(0);
+	//std::tm* localTime = std::localtime(&now);
 
-	// 手动格式化年月日
-	char buffer[9];  // 存储格式化后的字符串
-	std::strftime(buffer, sizeof(buffer), "%Y%m%d", localTime);
+	//// 手动格式化年月日
+	//char buffer[9];  // 存储格式化后的字符串
+	//std::strftime(buffer, sizeof(buffer), "%Y%m%d", localTime);
 
-	response->putHeader("Content-Type", "application/vnd.ms-excel");
-	response->putHeader("Content-Disposition", "attachment; filename=" + filename.getValue("") + "_" + buffer + ".xlsx");
+	//response->putHeader("Content-Type", "application/vnd.ms-excel");
+	//response->putHeader("Content-Disposition", "attachment; filename=" + filename.getValue("") + "_" + buffer + ".xlsx");
 
-	// 影响成功结果
-	return response;
+	//// 影响成功结果
+	//return response;
+	return {};
 }
 
