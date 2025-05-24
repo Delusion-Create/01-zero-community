@@ -30,30 +30,39 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     @Override
     @Transactional
     public String saveCommunity(AddCommunityDTO addCommunityDTO) {
+        //  DTO转DO
         SCommunity community = msMapper.addDtoToDo(addCommunityDTO);
         // 获取经纬度
         Map<String, String> lonAndLat = mapper.listLonAndLatByAreaCode(addCommunityDTO.getCityCode());
-        if(lonAndLat == null){
-            return "未找到该城市";
+        if (lonAndLat == null || lonAndLat.get("lon") == null || lonAndLat.get("lat") == null) {
+            throw new IllegalArgumentException("无效的城市编码或缺少经纬度数据");
         }
         community.setMapY(lonAndLat.get("lon"));
         community.setMapX(lonAndLat.get("lat"));
         community.setStatusCd("1");
         community.setState("1000");
-        mapper.insert(community);
+        if (mapper.insert(community) != 1) {
+            throw new RuntimeException("添加小区数据失败");
+        }
         return community.getCommunityId();
     }
 
     @Override
+    @Transactional
     public String updateCommunity(CommunityDTO communityDTO) {
         SCommunity community = msMapper.dtoToDo(communityDTO);
-        mapper.updateById(community);
+        if (mapper.updateById(community) == 0) {
+            throw new RuntimeException("更新小区数据失败");
+        }
         return community.getCommunityId();
     }
 
     @Override
+    @Transactional
     public String removeCommunity(String communityId) {
-        mapper.deleteById(communityId);
+        if (mapper.deleteById(communityId) == 0) {
+            throw new RuntimeException("删除小区失败");
+        }
         return communityId;
     }
 }
