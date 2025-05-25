@@ -2,7 +2,7 @@ package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.entity.MenuCatalog;
 import com.zeroone.star.menumana.service.IMenuCatalogService;
-import com.zeroone.star.menumana.service.impl.MsMenuCatalogMapper;
+import com.zeroone.star.menumana.mapper.MsMenuCatalogMapper;
 import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j1.menumana.menudir.MenuCatalogApis;
@@ -13,7 +13,6 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 @RestController
 @RequestMapping("/menumana")

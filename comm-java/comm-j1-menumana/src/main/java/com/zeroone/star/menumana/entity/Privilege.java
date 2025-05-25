@@ -1,4 +1,4 @@
-package com.zeroone.star.menumana.entity.privilege;
+package com.zeroone.star.menumana.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;

@@ -1,19 +1,10 @@
 package com.zeroone.star.project.vo.j1.menumana.privilege;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import netscape.security.Privilege;
-
-import javax.validation.constraints.NotBlank;
-import java.time.LocalDateTime;
 
 /**
  \* @author cv 

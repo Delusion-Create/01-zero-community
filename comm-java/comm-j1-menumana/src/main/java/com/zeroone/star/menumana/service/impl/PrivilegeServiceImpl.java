@@ -1,13 +1,13 @@
-package com.zeroone.star.menumana.service.impl.privilege;
+package com.zeroone.star.menumana.service.impl;
 
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.menumana.entity.privilege.Privilege;
-import com.zeroone.star.menumana.mapper.privilege.PrivilegeMapper;
-import com.zeroone.star.menumana.service.privilege.IPrivilegeService;
+import com.zeroone.star.menumana.entity.Privilege;
+import com.zeroone.star.menumana.mapper.MsPrivilegeMapper;
+import com.zeroone.star.menumana.mapper.PrivilegeMapper;
+import com.zeroone.star.menumana.service.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;

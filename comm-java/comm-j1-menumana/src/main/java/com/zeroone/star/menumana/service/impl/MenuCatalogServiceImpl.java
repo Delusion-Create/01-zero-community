@@ -1,31 +1,54 @@
 package com.zeroone.star.menumana.service.impl;
 
-import com.zeroone.star.menumana.service.MenuCatalogService;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.menumana.entity.MenuCatalog;
+import com.zeroone.star.menumana.mapper.IMenuCatalogMapper;
+import com.zeroone.star.menumana.mapper.MsMenuCatalogMapper;
+import com.zeroone.star.menumana.service.IMenuCatalogService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import javax.annotation.Resource;
 
 @Service
-public class MenuCatalogServiceImpl implements MenuCatalogService {
+public class MenuCatalogServiceImpl extends ServiceImpl<IMenuCatalogMapper, MenuCatalog> implements IMenuCatalogService {
+
+    @Resource
+    MsMenuCatalogMapper ms;
+
     @Override
-    public List<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) {
+    public PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) {
+        Page<MenuCatalog> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        QueryWrapper<MenuCatalog> wrapper = new QueryWrapper<>();
+
+        // 使用 String.isEmpty() 或 Objects.nonNull() 替代 isNotBlank
+        wrapper.lambda()
+                .eq(query.getName() != null && !query.getName().isEmpty(), MenuCatalog::getName, query.getName())
+                .eq(query.getStoreType() != null && !query.getStoreType().isEmpty(), MenuCatalog::getStoreType, query.getStoreType())
+                .eq(query.getIsShow() != null && !query.getIsShow().isEmpty(), MenuCatalog::getIsShow, query.getIsShow())
+                .orderByAsc(MenuCatalog::getSeq);
+
+        Page<MenuCatalog> pageResult = baseMapper.selectPage(page, wrapper);
+        return PageDTO.create(pageResult, src -> ms.MenuCatalogToDto(src));
+    }
+
+    @Override
+    public MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) {
         return null;
     }
 
     @Override
-    public String saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) {
-        return "";
+    public MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+        return null;
     }
 
     @Override
-    public String updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) {
-        return "";
+    public MenuCatalogDTO removeMenuCatalog(String id) {
+        return null;
     }
 
-    @Override
-    public String removeMenuCatalog(String id) {
-        return "";
-    }
 }

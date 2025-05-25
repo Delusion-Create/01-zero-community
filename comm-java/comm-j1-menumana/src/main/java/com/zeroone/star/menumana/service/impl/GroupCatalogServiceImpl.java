@@ -1,6 +1,6 @@
 package com.zeroone.star.menumana.service.impl;
 
-import com.zeroone.star.menumana.service.GroupCatalogService;
+import com.zeroone.star.menumana.service.IGroupCatalogService;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogDelDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.GroupCatalogQuery;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class GroupCatalogServiceImpl implements GroupCatalogService {
+public class GroupCatalogServiceImpl implements IGroupCatalogService {
 
     @Override
     public List<GroupCatalogQueryVO> listMenuCatalogGroup(GroupCatalogQuery groupCatalogQuery) {

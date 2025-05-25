@@ -9,7 +9,7 @@ import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogQueryVO;
 
 import java.util.List;
 
-public interface GroupCatalogService {
+public interface IGroupCatalogService {
     /**
      * 查询对应菜单组
      */

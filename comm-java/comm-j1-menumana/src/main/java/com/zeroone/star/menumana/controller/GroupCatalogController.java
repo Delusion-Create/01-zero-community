@@ -1,6 +1,5 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.service.GroupCatalogService;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogDelDTO;
 import com.zeroone.star.project.j1.menumana.menudir.GroupCatalogApis;
@@ -12,14 +11,13 @@ import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/groupCatalog")
-@Api(tags = "菜单组目录")
+@Api(tags = "菜单目录")
 @Slf4j
 public class GroupCatalogController implements GroupCatalogApis {
 

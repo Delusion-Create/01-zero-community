@@ -1,8 +1,8 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.entity.privilege.Privilege;
-import com.zeroone.star.menumana.service.impl.privilege.MsPrivilegeMapper;
-import com.zeroone.star.menumana.service.privilege.IPrivilegeService;
+import com.zeroone.star.menumana.entity.Privilege;
+import com.zeroone.star.menumana.mapper.MsPrivilegeMapper;
+import com.zeroone.star.menumana.service.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;

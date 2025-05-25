@@ -1,8 +1,8 @@
-package com.zeroone.star.menumana.service.privilege;
+package com.zeroone.star.menumana.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.menumana.entity.privilege.Privilege;
+import com.zeroone.star.menumana.entity.Privilege;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
