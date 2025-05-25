@@ -1,12 +1,8 @@
-﻿# 系统通用配置
-system:
-  error: "系统错误"
-  params:
-    invalid: "参数无效"
-    empty: "参数不能为空"
-
-# 房屋模块
+﻿# 房屋模块
 house:
+  query_by_room_id:
+    summary: "根据房屋ID查询详细信息"
+   
   # 控制器接口描述
   controller:
     delete:
@@ -22,7 +18,7 @@ house:
   # 字段描述
   field:
     room_id: "房屋ID"
-    b_id: "业务ID"
+    b_id: "楼栋ID"
     room_num: "房屋编号"
     unit_id: "单元ID"
     layer: "层数"
@@ -45,6 +41,8 @@ house:
 
   # 操作状态消息
   operation:
+    query:
+      not_found: "未找到指定房屋信息"
     delete:
       success: "房屋删除成功"
       failed: "房屋删除失败"
@@ -60,11 +58,6 @@ house:
     built_up_area_min: "建筑面积不能小于{0}平方米"
     status_invalid: "无效的数据状态"
 
-# 分页通用配置
-page:
-  index: "页码"
-  size: "每页数量"
-  total: "总记录数"
 
 # 通用状态
 common:

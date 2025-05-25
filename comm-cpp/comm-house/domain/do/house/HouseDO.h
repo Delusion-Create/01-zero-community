@@ -27,58 +27,57 @@
 class HouseDO
 {
     // 核心字段
-    CC_SYNTHESIZE(string, roomId, RoomId);          // 房屋ID
-    CC_SYNTHESIZE(string, bId, BId);                // 业务ID
-    CC_SYNTHESIZE(string, roomNum, RoomNum);        // 房屋编号
-    CC_SYNTHESIZE(string, unitId, UnitId);          // 单元ID
+    CC_SYNTHESIZE(string, room_id, RoomId);          // 房屋ID
+    CC_SYNTHESIZE(string, b_id, BId);                // 业务ID
+    CC_SYNTHESIZE(string, room_num, RoomNum);        // 房屋编号
+    CC_SYNTHESIZE(string, unit_id, UnitId);          // 单元ID
     CC_SYNTHESIZE(string, layer, Layer);            // 层数
     CC_SYNTHESIZE(int, section, Section);           // 室
     CC_SYNTHESIZE(string, apartment, Apartment);    // 户型
 
     // 面积相关
-    CC_SYNTHESIZE(double, builtUpArea, BuiltUpArea);     // 建筑面积
-    CC_SYNTHESIZE(double, feeCoefficient, FeeCoefficient);// 算费系数
+    CC_SYNTHESIZE(double, built_up_area, BuiltUpArea);     // 建筑面积
+    CC_SYNTHESIZE(double, fee_coefficient, FeeCoefficient);// 算费系数
     CC_SYNTHESIZE(double, roomArea, RoomArea);           // 室内面积
     CC_SYNTHESIZE(double, roomRent, RoomRent);           // 租金
 
     // 关联信息
-    CC_SYNTHESIZE(string, userId, UserId);          // 用户ID
-    CC_SYNTHESIZE(string, communityId, CommunityId);// 小区ID
+    CC_SYNTHESIZE(string, user_id, UserId);          // 用户ID
+    CC_SYNTHESIZE(string, community_id, CommunityId);// 小区ID
 
     // 状态与类型
     CC_SYNTHESIZE(string, state, State);            // 房屋状态
-    CC_SYNTHESIZE(string, roomType, RoomType);      // 房屋类型
-    CC_SYNTHESIZE(string, roomSubType, RoomSubType);// 房屋子类型
-    CC_SYNTHESIZE(string, statusCd, StatusCd);      // 数据状态
+    CC_SYNTHESIZE(string, room_type, RoomType);      // 房屋类型
+    CC_SYNTHESIZE(string, room_sub_type, RoomSubType);// 房屋子类型
+    CC_SYNTHESIZE(string, status_cd, StatusCd);      // 数据状态
 
     // 其他信息
     CC_SYNTHESIZE(string, remark, Remark);          // 备注
-    CC_SYNTHESIZE(string, createTime, CreateTime);  // 创建时间
-
+    CC_SYNTHESIZE(string, create_time, CreateTime);  // 创建时间
+    CC_SYNTHESIZE(string, create_by, CreateBy);
 public:
     HouseDO() {
         // 必填字段初始化
-        roomId = "";
-        roomNum = "";
-        unitId = "";
+        room_id = "";
+        room_num = "";
+        unit_id = "";
         layer = "";
         apartment = "";
-        builtUpArea = 0.0;
-        userId = "";
+        built_up_area = 0.0;
+        user_id = "";
         state = "";
-        roomType = "1010301";
-        roomSubType = "110";
+        room_type = "1010301";
+        room_sub_type = "110";
         roomArea = 0.0;
         roomRent = 0.0;
-        statusCd = "0";
-
-        // 可选字段初始化
-        bId = "";
+        status_cd = "0";
+        b_id = "";
         section = 0;
-        feeCoefficient = 1.00;
-        communityId = "";
+        fee_coefficient = 1.00;
+        community_id = "";
         remark = "";
-        createTime = "";
+       /* create_time = "";
+        create_by = "";*/
     }
 };
 

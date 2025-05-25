@@ -38,35 +38,35 @@ public:
      * @param query 查询条件
      * @return 分页结果
      */
-    HousePageDTO::Wrapper listHouses(const HouseQuery::Wrapper& query);
+    //HousePageDTO::Wrapper listHouses(const HouseQuery::Wrapper& query);
 
     /**
      * 根据房屋ID查询详细信息
      * @param roomId 房屋唯一标识
      * @return 房屋详细信息
      */
-    HouseDTO::Wrapper getHouseById(const std::string& roomId);
+    HouseDTO::Wrapper getHouseByroom_id(const std::string& room_id);
 
     /**
      * 新增房屋信息
      * @param dto 房屋数据
      * @return 新增房屋的ID
      */
-    std::string addHouse(const HouseAddDTO::Wrapper& dto);
+    std::string saveData(const HouseAddDTO::Wrapper& dto);
 
     /**
      * 更新房屋信息
      * @param dto 更新数据
      * @return 是否更新成功
      */
-    bool updateHouse(const HouseDTO::Wrapper& dto);
+    bool updateData(const HouseDTO::Wrapper& dto);
 
     /**
      * 批量删除房屋信息
      * @param roomIds 房屋ID列表
      * @return 是否删除成功
      */
-    bool removeHouse(const oatpp::List<oatpp::String>& roomIds);
+    bool removeHouse(const oatpp::List<oatpp::String>& room_id);
 };
 
 #endif // !_HOUSE_SERVICE_

@@ -33,24 +33,25 @@ public:
     {
         HouseDO data;
 
-        // 核心字段映射
-        data.setRoomId(resultSet->getString(1));       // room_id
-        data.setRoomNum(resultSet->getString(2));     // room_num
-        data.setUnitId(resultSet->getString(3));      // unit_id
-        data.setLayer(resultSet->getString(4));       // layer
-        data.setSection(resultSet->getInt(5));        // section
-
-        // 户型与面积
-        data.setApartment(resultSet->getString(6));   // apartment
-        data.setBuiltUpArea(resultSet->getDouble(7)); // built_up_area
-
-        // 状态信息
-        data.setStatusCd(resultSet->getString(8));    // status_cd
-        data.setState(resultSet->getString(9));       // state
-
-        // 时间戳
-        data.setCreateTime(resultSet->getString(10)); // create_time
-
+        data.setRoomId(resultSet->getString(1));      // roomid
+        data.setBId(resultSet->getString(2));         // bid
+        data.setRoomNum(resultSet->getString(3));     // roomnum
+        data.setUnitId(resultSet->getString(4));      // unitid
+        data.setLayer(resultSet->getString(5));       // layer
+        data.setSection(resultSet->getInt(6));        // section
+        data.setApartment(resultSet->getString(7));   // apartment
+        data.setBuiltUpArea(resultSet->getDouble(8)); // builduparea
+        data.setFeeCoefficient(resultSet->getDouble(9)); // feecoefficient
+        data.setUserId(resultSet->getString(10));     // userid
+        data.setRemark(resultSet->getString(11));     // remark
+        //data.setCreateTime(resultSet->getString(12)); // createtime
+        data.setStatusCd(resultSet->getString(13));   // statuscd
+        data.setState(resultSet->getString(14));      // state
+        data.setCommunityId(resultSet->getString(15));// communityid
+        data.setRoomType(resultSet->getString(16));   // roomtype
+        data.setRoomSubType(resultSet->getString(17));// roomsubtype
+        data.setRoomArea(resultSet->getDouble(18));   // roomarea
+        data.setRoomRent(resultSet->getDouble(19));   // roomrent
         return data;
     }
 };
@@ -65,17 +66,26 @@ public:
     {
         auto data = std::make_shared<HouseDO>();
 
-        // 字段映射顺序与HouseMapper保持一致
-        data->setRoomId(resultSet->getString(1));
-        data->setRoomNum(resultSet->getString(2));
-        data->setUnitId(resultSet->getString(3));
-        data->setLayer(resultSet->getString(4));
-        data->setSection(resultSet->getInt(5));
-        data->setApartment(resultSet->getString(6));
-        data->setBuiltUpArea(resultSet->getDouble(7));
-        data->setStatusCd(resultSet->getString(8));
-        data->setState(resultSet->getString(9));
-        data->setCreateTime(resultSet->getString(10));
+        data->setRoomId(resultSet->getString(1));      // roomid
+        data->setBId(resultSet->getString(2));         // bid
+        data->setRoomNum(resultSet->getString(3));     // roomnum
+        data->setUnitId(resultSet->getString(4));      // unitid
+        data->setLayer(resultSet->getString(5));       // layer
+        data->setSection(resultSet->getInt(6));        // section
+        data->setApartment(resultSet->getString(7));   // apartment
+        data->setBuiltUpArea(resultSet->getDouble(8)); // builduparea
+        data->setFeeCoefficient(resultSet->getDouble(9)); // feecoefficient
+        data->setUserId(resultSet->getString(10));     // userid
+        data->setRemark(resultSet->getString(11));     // remark
+        //data->setCreateTime(resultSet->getString(12)); // createtime
+        data->setStatusCd(resultSet->getString(13));   // statuscd
+        data->setState(resultSet->getString(14));      // state
+        data->setCommunityId(resultSet->getString(15));// communityid
+        data->setRoomType(resultSet->getString(16));   // roomtype
+        data->setRoomSubType(resultSet->getString(17));// roomsubtype
+        data->setRoomArea(resultSet->getDouble(18));   // roomarea
+        data->setRoomRent(resultSet->getDouble(19));   // roomrent
+        return data;
 
         return data;
     }

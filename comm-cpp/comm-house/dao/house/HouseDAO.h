@@ -47,12 +47,12 @@ public:
 	//// 通过姓名查询数据
 	//std::list<SampleDO> selectByName(const string& name);
 	//// 通过ID查询数据
-	//PtrSampleDO selectById(std::string id);
+	PtrHouseDO selectByroomId(std::string room_id);
 	//// 插入数据
-	//int insert(const SampleDO& iObj);
+	int insert(const HouseDO& iObj);
 	//// 修改数据
-	//int update(const SampleDO& uObj);
+	int update(const HouseDO& uObj);
 	// 通过ID删除数据
-	int deleteById(std::string roomId);
+	int deleteByroomId(std::string room_id);
 };
 #endif // !_SAMPLE_DAO_

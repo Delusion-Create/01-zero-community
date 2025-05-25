@@ -33,13 +33,23 @@ class HouseQuery : public PageQuery
     DTO_INIT(HouseQuery, PageQuery);
 
     // 房屋基本信息查询条件
-    DTO_FIELD(String, roomNum);        // 房屋编号
-    DTO_FIELD_INFO(roomNum) {
+    DTO_FIELD(String, room_id);        // 房屋编号
+    DTO_FIELD_INFO(room_id) {
+        info->description = ZH_WORDS_GETTER("house.field.room_id");
+    }
+
+    DTO_FIELD(String, b_id);        // 房屋编号
+    DTO_FIELD_INFO(b_id) {
+        info->description = ZH_WORDS_GETTER("house.field.b_id");
+    }
+
+    DTO_FIELD(String, room_num);        // 房屋编号
+    DTO_FIELD_INFO(room_num) {
         info->description = ZH_WORDS_GETTER("house.field.room_num");
     }
 
-    DTO_FIELD(String, unitId);         // 单元ID
-    DTO_FIELD_INFO(unitId) {
+    DTO_FIELD(String, unit_id);         // 单元ID
+    DTO_FIELD_INFO(unit_id) {
         info->description = ZH_WORDS_GETTER("house.field.unit_id");
     }
 
@@ -59,8 +69,8 @@ class HouseQuery : public PageQuery
     }
 
     // 状态相关查询条件
-    DTO_FIELD(String, statusCd);       // 数据状态
-    DTO_FIELD_INFO(statusCd) {
+    DTO_FIELD(String, status_cd);       // 数据状态
+    DTO_FIELD_INFO(status_cd) {
         info->description = ZH_WORDS_GETTER("house.field.status_cd");
     }
 
@@ -70,13 +80,13 @@ class HouseQuery : public PageQuery
     }
 
     // 面积范围查询
-    DTO_FIELD(Float64, minBuiltUpArea);// 最小建筑面积
-    DTO_FIELD_INFO(minBuiltUpArea) {
+    DTO_FIELD(Float64, minbuilt_up_area);// 最小建筑面积
+    DTO_FIELD_INFO(minbuilt_up_area) {
         info->description = ZH_WORDS_GETTER("house.field.min_built_up_area");
     }
 
-    DTO_FIELD(Float64, maxBuiltUpArea);// 最大建筑面积
-    DTO_FIELD_INFO(maxBuiltUpArea) {
+    DTO_FIELD(Float64, maxbuilt_up_area);// 最大建筑面积
+    DTO_FIELD_INFO(maxbuilt_up_area) {
         info->description = ZH_WORDS_GETTER("house.field.max_built_up_area");
     }
 };

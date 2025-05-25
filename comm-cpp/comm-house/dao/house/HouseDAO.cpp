@@ -76,27 +76,49 @@
 //	return sqlSession->executeQuery<HouseDO>(sql, mapper, "%s", name);
 //}
 //
-//PtrSampleDO HouseDAO::selectById(std::string id)
-//{
-//	string sql = "SELECT id,name,sex,age FROM sample WHERE `id`=?";
-//	PtrSampleMapper mapper;
-//	return sqlSession->executeQueryOne<PtrSampleDO>(sql, mapper, "%s", id);
-//}
-//
-//int SampleDAO::insert(const SampleDO& iObj)
-//{
-//	string sql = "INSERT INTO `sample` (`id`, `name`, `sex`, `age`, `create_by`, `create_time`) VALUES (?, ?, ?, ?, ?, ?)";
-//	return sqlSession->executeUpdate(sql, "%s%s%s%i%s%s", iObj.getId(), iObj.getName(), iObj.getSex(), iObj.getAge(), iObj.getCreateBy(), iObj.getCreateTime());
-//}
-//
-//int SampleDAO::update(const SampleDO& uObj)
+PtrHouseDO HouseDAO::selectByroomId(std::string room_id)
+{
+	string sql = "SELECT room_id FROM `building_room` WHERE `room_id`=?";
+	PtrHouseMapper mapper;
+	return sqlSession->executeQueryOne<PtrHouseDO>(sql, mapper, "%s", room_id);
+}
+
+int HouseDAO::insert(const HouseDO& iObj) {
+    // 根据 HouseDO 字段定义调整 SQL 语句和参数
+    string sql = "INSERT INTO `building_room` (`room_id`, `b_id`, `room_num`, `unit_id`, `layer`, `section`, `apartment`, `built_up_area`, `fee_coefficient`, `remark`, `create_time`, `state`, `room_type`, `room_area`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    return sqlSession->executeUpdate(sql,
+        "%s%s%s%s%s%i%s%f%f%s%s%s%s%f",
+        iObj.getRoomId(), iObj.getBId(), iObj.getRoomNum(),
+        iObj.getUnitId(), iObj.getLayer(), iObj.getSection(),
+        iObj.getApartment(), iObj.getBuiltUpArea(),
+        iObj.getFeeCoefficient(), iObj.getRemark(),
+        iObj.getCreateTime(), iObj.getState(),
+        iObj.getRoomType(), iObj.getRoomArea()
+    );
+}
+
+int HouseDAO::update(const HouseDO& uObj) {
+    string sql = "INSERT INTO `building_room` (`room_id`, `b_id`, `room_num`, `unit_id`, `layer`, `section`, `apartment`, `built_up_area`, `fee_coefficient`, `remark`, `create_time`, `state`, `room_type`, `room_area`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    return sqlSession->executeUpdate(sql,
+        "%s%s%s%s%s%i%s%f%f%s%s%s%s%f",
+        uObj.getRoomId(), uObj.getBId(), uObj.getRoomNum(),
+        uObj.getUnitId(), uObj.getLayer(), uObj.getSection(),
+        uObj.getApartment(), uObj.getBuiltUpArea(),
+        uObj.getFeeCoefficient(), uObj.getRemark(),
+        uObj.getCreateTime(), uObj.getState(), 
+        uObj.getRoomType(), uObj.getRoomArea()
+    );
+}
+//int HouseDAO::update(const HouseDO& uObj)
 //{
 //	string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
 //	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getSex(), uObj.getAge(), uObj.getUpdateBy(), uObj.getUpdateTime(), uObj.getId());
 //}
 
-int HouseDAO::deleteById(std::string id)
+int HouseDAO::deleteByroomId(std::string room_id)
 {
 	string sql = "DELETE FROM `building_room` WHERE `room_id`=?";
-	return sqlSession->executeUpdate(sql, "%s", id);
+	return sqlSession->executeUpdate(sql, "%s", room_id);
 }

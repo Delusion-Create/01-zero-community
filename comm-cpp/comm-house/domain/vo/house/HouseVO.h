@@ -35,9 +35,9 @@ class HouseJsonVO : public JsonVO<HouseDTO::Wrapper> {
 /**
  * 房屋分页显示JsonVO，用于分页响应
  */
-class HousePageJsonVO : public JsonVO<HousePageDTO::Wrapper> {
-    DTO_INIT(HousePageJsonVO, JsonVO<HousePageDTO::Wrapper>);
-};
+//class HousePageJsonVO : public JsonVO<HousePageDTO::Wrapper> {
+//    DTO_INIT(HousePageJsonVO, JsonVO<HousePageDTO::Wrapper>);
+//};
 
 #include OATPP_CODEGEN_END(DTO)
 
