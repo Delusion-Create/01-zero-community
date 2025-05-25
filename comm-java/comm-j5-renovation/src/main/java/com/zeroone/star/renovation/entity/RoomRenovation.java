@@ -1,8 +1,7 @@
 package com.zeroone.star.renovation.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -10,7 +9,7 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ * 房屋装修实体类
  * </p>
  *
  * @author powfu
@@ -24,8 +23,9 @@ public class RoomRenovation implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 主键ID
+     * 主键ID,唯一标识
      */
+    @TableId(value = "r_id", type = IdType.ASSIGN_ID)
     private String rId;
 
     /**
@@ -66,7 +66,7 @@ public class RoomRenovation implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**
@@ -97,6 +97,7 @@ public class RoomRenovation implements Serializable {
     /**
      * 审核备注
      */
+    @TableField("examineRemark")
     private String examineRemark;
 
     /**
