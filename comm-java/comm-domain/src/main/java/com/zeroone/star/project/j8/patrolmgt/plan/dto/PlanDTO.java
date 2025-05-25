@@ -8,17 +8,17 @@ import java.util.Date; // 或者使用 java.time.LocalDateTime 等现代日期�
  * 巡检计划DTO
  */
 @Data
-public class PlanDTO extends huboce_InspectionPlan{
+public class PlanDTO{
 
     /**
      * 巡检计划名称
      */
-    private String routeName;
+    private String inspectionPlanName;
 
     /**
      * 路线名
      */
-    private String inspectionRouteId;
+    private String RouteName;
 
     /**
      * 执行周期 (例如：每天, 每周, 每月等)

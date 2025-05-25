@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("patrolmgt")
 @Api(tags = "巡检计划")
-public class InspectionPlanController implements InspectionPlanApis {
+public class InspectionPlanController implements InspectionPlanApis{
 
     @Autowired
     private InspectionPlanService planService;
