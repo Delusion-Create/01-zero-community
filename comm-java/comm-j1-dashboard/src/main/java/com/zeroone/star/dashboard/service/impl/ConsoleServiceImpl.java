@@ -1,12 +1,10 @@
 package com.zeroone.star.dashboard.service.impl;
 
 import com.zeroone.star.dashboard.entity.Complaint;
+import com.zeroone.star.dashboard.entity.Notepad;
 import com.zeroone.star.dashboard.entity.RRepairPool;
 import com.zeroone.star.dashboard.entity.TDict;
-import com.zeroone.star.dashboard.mapper.BuildingOwnerMapper;
-import com.zeroone.star.dashboard.mapper.ComplaintMapper;
-import com.zeroone.star.dashboard.mapper.RRepairPoolMapper;
-import com.zeroone.star.dashboard.mapper.TDictMapper;
+import com.zeroone.star.dashboard.mapper.*;
 import com.zeroone.star.dashboard.service.ConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,8 +35,18 @@ public class ConsoleServiceImpl implements ConsoleService {
     @Autowired
     private TDictMapper dictMapper;
 
+
+
+
+    @Autowired
+    private NotepadMapper notepadMapper;
+
+
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
+
+
+
 
 
 
@@ -57,6 +65,8 @@ public class ConsoleServiceImpl implements ConsoleService {
 
         // 查询 table_name 为 r_repair_pool 且 table_columns 为 state 的所有记录
         List<TDict> allRepairStatuses = dictMapper.selectByTableNameAndColumn("r_repair_pool", "state");
+
+
 
         // 查询所有投诉统计实体数据
         List<RRepairPool> entityList = rRepairPoolMapper.selectAll();
@@ -184,8 +194,40 @@ public class ConsoleServiceImpl implements ConsoleService {
 
     @Override
     public List<OwnerFeedbackVO> getAllOwnerFeedback() {
-        //TODO:  获取所有业主反馈
-        return Collections.emptyList();
+        // 尝试从缓存中获取数据
+        String cacheKey = "OwnerFeedback";
+        List<OwnerFeedbackVO> cachedResult = (List<OwnerFeedbackVO>) redisTemplate.opsForValue().get(cacheKey);
+
+        if (cachedResult != null) {
+            return cachedResult;
+        }
+
+        // 查询 table_name 为 complaint 且 table_columns 为 state 的所有记录
+        List<TDict> allOwnerFeedbackStatuses = dictMapper.selectByTableNameAndColumn("notepad", "state");
+
+        // 2. 查询数据（基础查询方式）
+        List<Notepad> notepadList = notepadMapper.selectList(null);
+
+
+        // 3. 数据转换（传统循环写法）
+        List<OwnerFeedbackVO> result = new ArrayList<OwnerFeedbackVO>();
+        if (notepadList != null) {
+            for (Notepad notepad : notepadList) {
+                String statusName = notepad.getState();
+                OwnerFeedbackVO vo = OwnerFeedbackVO.builder()
+                        .objName(notepad.getObjName())// 用户名称
+                        .roomName(notepad.getRoomName())//  房屋名称
+                        .title(notepad.getTitle())       // 反馈内容
+                        .state(statusName.equals("W")? "跟进中" : "完成")              // 状态名称
+                        .createTime(notepad.getCreateTime()) // 创建时间
+                        .build();
+                result.add(vo);
+            }
+        }
+        // 4. 缓存并返回
+        redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
+        return result;
+
     }
 
 
