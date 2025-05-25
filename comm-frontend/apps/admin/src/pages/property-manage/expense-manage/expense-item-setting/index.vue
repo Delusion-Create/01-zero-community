@@ -10,35 +10,31 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 interface 费用项设置_列表数据 {
-	房屋: string;
-	联系人: string;
-	联系电话: string;
-	装修时间: string;
-	申请时间: string;
-	装修单位: string;
-	负责人电话: string;
+	编号: string;
+	费用类型: string;
+	收费项目: string;
+	费用标识: string;
+	付费类型: string;
+	缴费周期: string;
+	公式: string;
+	计费单价: string;
+	附加固定费用: string;
+	账户抵扣: string;
 	状态: string;
-	是否延期: string;
-	延期时间: string;
-	是否违规: string;
-	违规说明: string;
-	备注: string;
 }
 
 const tableDataItem: 费用项设置_列表数据 = {
-	房屋: "房屋",
-	联系人: "联系人",
-	联系电话: "联系电话",
-	装修时间: "装修时间",
-	申请时间: "申请时间",
-	装修单位: "装修单位",
-	负责人电话: "负责人电话",
-	状态: "状态",
-	是否延期: "是否延期",
-	延期时间: "延期时间",
-	是否违规: "是否违规",
-	违规说明: "违规说明",
-	备注: "备注",
+	编号: "922025052375641554",
+	费用类型: "物业费",
+	收费项目: "物业费历史欠费",
+	费用标识: "一次性费用",
+	付费类型: "预付费",
+	缴费周期: "1",
+	公式: "建筑面积*单价+附加费",
+	计费单价: "0.5	",
+	附加固定费用: "0.0",
+	账户抵扣: "是",
+	状态: "启用",
 };
 
 /** 表格数据 */
@@ -51,39 +47,54 @@ const tableData = ref<费用项设置_列表数据[]>(
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
-		label: "房屋",
-		prop: "房屋",
+		label: "编号",
+		prop: "编号",
 		width: 120,
 		fixed: true,
 	},
 	{
-		label: "联系人",
-		prop: "联系人",
+		label: "费用类型",
+		prop: "费用类型",
 		width: 120,
 	},
 	{
-		label: "联系电话",
-		prop: "联系电话",
+		label: "收费项目",
+		prop: "收费项目",
 		width: 120,
 	},
 	{
-		label: "装修时间",
-		prop: "装修时间",
+		label: "费用标识",
+		prop: "费用标识",
 		width: 120,
 	},
 	{
-		label: "申请时间",
-		prop: "申请时间",
+		label: "付费类型",
+		prop: "付费类型",
 		width: 120,
 	},
 	{
-		label: "装修单位",
-		prop: "装修单位",
+		label: "缴费周期(单位:月)",
+		prop: "缴费周期(单位:月)",
 		width: 120,
 	},
 	{
-		label: "负责人电话",
-		prop: "负责人电话",
+		label: "公式",
+		prop: "公式",
+		width: 120,
+	},
+	{
+		label: "计费单价(单位:元)",
+		prop: "计费单价(单位:元)",
+		width: 120,
+	},
+	{
+		label: "附加/固定费用(单位:元",
+		prop: "附加/固定费用(单位:元",
+		width: 120,
+	},
+	{
+		label: "账户抵扣",
+		prop: "账户抵扣",
 		width: 120,
 	},
 	{
@@ -91,26 +102,7 @@ const columns = ref<TableColumnList>([
 		prop: "状态",
 		width: 120,
 	},
-	{
-		label: "是否延期",
-		prop: "是否延期",
-		width: 120,
-	},
-	{
-		label: "延期时间",
-		prop: "延期时间",
-		width: 120,
-	},
-	{
-		label: "是否违规",
-		prop: "是否违规",
-		width: 120,
-	},
-	{
-		label: "违规说明",
-		prop: "违规说明",
-		width: 120,
-	},
+
 	{
 		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
@@ -133,7 +125,7 @@ const pureTableProps = ref<PureTableProps>({
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "场地管理",
+	title: "费用项",
 	columns: columns.value,
 });
 
