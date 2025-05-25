@@ -224,6 +224,10 @@ datastat:
  optional: 可选查询条件
  export:
   summary: 导出
+  module1: 导出欠费明细查询
+  module2: 导出收缴情况查询
+  module3: 导出月实收明细查询
+  module4: 导出月欠费明细查询
 
 test:
  inf1: 楼栋收费率

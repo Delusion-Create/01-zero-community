@@ -137,83 +137,152 @@ public:
         return executeExportShishouDetail(DetailQuery);
     }
     /*          数据统计-3          */    
-    //定义欠费明细方式接口描述
-    ENDPOINT_INFO(queryFeeDetaile) {
-        // 定义接口标题
-        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module1.module_name"));
-        // 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
-        API_DEF_ADD_AUTH();
-        // 定义响应参数格式
-        API_DEF_ADD_RSP_JSON_WRAPPER(DataStatFeeDetailPageJsonVO);
-        // 定义分页查询参数描述
-        API_DEF_ADD_PAGE_PARAMS();
-        // 定义其他查询参数描述
-        API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.module1.house"), "11", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "ow", ZH_WORDS_GETTER("datastat.field.module1.ow"), "11", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.module1.phone"), "11", false);
-    }
-    //处理
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/fee-detaile-query", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-        // 解析查询参数为Query领域模型
-        API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
-        // 呼叫执行函数响应结果
-        API_HANDLER_RESP_VO(executeQueryFeeDetaile(userQuery));
-    }
+	//定义欠费明细方式接口描述
+	ENDPOINT_INFO(queryFeeDetaile) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module1.module_name"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(DataStatFeeDetailPageJsonVO);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.module1.house"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ow", ZH_WORDS_GETTER("datastat.field.module1.ow"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.module1.phone"), "11", false);
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/fee-detaile-query", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(executeQueryFeeDetaile(userQuery));
+	}
+
+
+	//定义导出欠费明细描述
+	ENDPOINT_INFO(exportFeeDetaile) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module1"), oatpp::Void);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.module1.house"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ow", ZH_WORDS_GETTER("datastat.field.module1.ow"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.module1.phone"), "test", false);
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/fee-detaile-export", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
+		// 呼叫执行函数响应结果
+		return execExportFeeDetaile(userQuery);
+	}
 
 
 
-    //定义收缴情况方式接口描述
-    ENDPOINT_INFO(queryChargeDetaile) {
-        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module2.module_name"));
-        API_DEF_ADD_AUTH();
-        API_DEF_ADD_RSP_JSON_WRAPPER(DatastatChargeDetailPageJsonVO);
-        API_DEF_ADD_PAGE_PARAMS();
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
+	//定义收缴情况方式接口描述
+	ENDPOINT_INFO(queryChargeDetaile) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module2.module_name"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatChargeDetailPageJsonVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
 
-    }
-    //处理
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/charge-detaile-query", queryChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-        API_HANDLER_QUERY_PARAM(userQuery, DatastatChargeDetailQuery, queryParams);
-        API_HANDLER_RESP_VO(executeQueryChargeDetaile(userQuery));
-    }
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/charge-detaile-query", queryChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatChargeDetailQuery, queryParams);
+		API_HANDLER_RESP_VO(executeQueryChargeDetaile(userQuery));
+	}
+
+
+	//定义导出收缴情况描述
+	ENDPOINT_INFO(exportChargeDetaile) {
+
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module2"), oatpp::Void);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/charge-detaile-export", exportChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatChargeDetailQuery, queryParams);
+		return execExportChargeDetaile(userQuery);
+	}
 
 
 
-    //定义月实收明细方式接口描述
-    ENDPOINT_INFO(queryMonthDetaile) {
-        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module3.module_name"));
-        API_DEF_ADD_AUTH();
-        API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthDetailPageJsonVO);
-        API_DEF_ADD_PAGE_PARAMS();
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
+	//定义月实收明细方式接口描述
+	ENDPOINT_INFO(queryMonthDetaile) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module3.module_name"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthDetailPageJsonVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
 
-    }
-    //处理
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/month-detaile-query", queryMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-        API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthDetailQuery, queryParams);
-        API_HANDLER_RESP_VO(executeQueryMonthDetaile(userQuery));
-    }
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-detaile-query", queryMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthDetailQuery, queryParams);
+		API_HANDLER_RESP_VO(executeQueryMonthDetaile(userQuery));
+	}
 
-    //定义月欠费明细方式接口描述
-    ENDPOINT_INFO(queryMonthFee) {
-        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module4.module_name"));
-        API_DEF_ADD_AUTH();
-        API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthFeePageJsonVO);
-        API_DEF_ADD_PAGE_PARAMS();
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "test", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
+	//定义导出月实收明描述
+	ENDPOINT_INFO(exportMonthDetaile) {
 
-    }
-    //处理
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/month-fee-query", queryMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-        API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
-        API_HANDLER_RESP_VO(executeQueryMonthFee(userQuery));
-    }
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module3"), oatpp::Void);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-detaile-export", exportMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthDetailQuery, queryParams);
+		return execExportMonthDetaile(userQuery);
+	}
+
+
+
+	//定义月欠费明细方式接口描述
+	ENDPOINT_INFO(queryMonthFee) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.field.module4.module_name"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthFeePageJsonVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
+
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-fee-query", queryMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
+		API_HANDLER_RESP_VO(executeQueryMonthFee(userQuery));
+	}
+
+	//定义导出月欠费明细描述
+	ENDPOINT_INFO(exportMonthFee) {
+
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module4"), oatpp::Void);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
+	}
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-fee-export", exportMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
+		return execExportMonthFee(userQuery);
+	}
+
 private:
     // 查询费用统计数据
     ExpenseStatPageJsonVO::Wrapper execQueryExpenseStat(const ExpenseStatQuery::Wrapper& query);
@@ -242,17 +311,30 @@ private:
     // 导出函数
     std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper & query);
     /*              数据统计-3          */
-    //欠费明细
-    DataStatFeeDetailPageJsonVO::Wrapper executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query);
+	//欠费明细
+	DataStatFeeDetailPageJsonVO::Wrapper executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query);
 
-    //收缴情况
-    DatastatChargeDetailPageJsonVO::Wrapper executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query);
+	//导出欠费明细
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportFeeDetaile(const DatastatFeeDetailQuery::Wrapper& query);
 
-    //月实收明细
-    DatastatMonthDetailPageJsonVO::Wrapper executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query);
+	//收缴情况
+	DatastatChargeDetailPageJsonVO::Wrapper executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query);
 
-    //月欠费明细
-    DatastatMonthFeePageJsonVO::Wrapper executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query);
+	//导出收缴情况
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportChargeDetaile(const DatastatChargeDetailQuery::Wrapper& query);
+
+	//月实收明细
+	DatastatMonthDetailPageJsonVO::Wrapper executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query);
+
+	//导出月实收明细
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportMonthDetaile(const DatastatMonthDetailQuery::Wrapper& query);
+
+	//月欠费明细
+	DatastatMonthFeePageJsonVO::Wrapper executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query);
+
+	//导出月欠费明细
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportMonthFee(const DatastatMonthFeeQuery::Wrapper& query);
+
 };
 
 #include OATPP_CODEGEN_END(ApiController)

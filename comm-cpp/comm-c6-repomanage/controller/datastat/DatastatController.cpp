@@ -66,7 +66,17 @@ DataStatFeeDetailPageJsonVO::Wrapper DatastatController::executeQueryFeeDetaile(
 	return {};
 }
 
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportFeeDetaile(const DatastatFeeDetailQuery::Wrapper& query)
+{
+	return {};
+}
+
 DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query)
+{
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportChargeDetaile(const DatastatChargeDetailQuery::Wrapper& query)
 {
 	return {};
 }
@@ -76,7 +86,17 @@ DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDeta
 	return {};
 }
 
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthDetaile(const DatastatMonthDetailQuery::Wrapper& query)
+{
+	return {};
+}
+
 DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query)
+{
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthFee(const DatastatMonthFeeQuery::Wrapper& query)
 {
 	return {};
 }
