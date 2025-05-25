@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.property.entity.*;
 import org.mapstruct.Mapper;
+import org.springframework.cloud.netflix.ribbon.RibbonLoadBalancedRetryFactory;
 
 /**
  * <p>
@@ -23,6 +24,8 @@ public interface MsPropertyMapper {
     BusinessPropertyRightRegistration addPropertyDtoToBprr(AddPropertyDTO addPropertyDTO);
 
     FileRel addPropertyDtoToFileRel(AddPropertyDTO addPropertyDTO);
+
+    FileRel dtoToFileRel(PropertyDTO dto);
 
     Property dtoToDo(PropertyDTO propertyDTO);
 

@@ -1,5 +1,6 @@
 package com.zeroone.star.property.mapper;
 
+import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.property.entity.BusinessPropertyRightRegistration;
 import com.zeroone.star.property.entity.FileRel;
 import com.zeroone.star.property.entity.PropertyRightRegistration;
@@ -17,6 +18,7 @@ import org.apache.ibatis.annotations.*;
 @Mapper
 public interface PropertyUpdateMapper  {
 
+    //添加操作
     @Insert("insert into property_right_registration_detail(prrd_id,prr_id,securities,is_true,create_user,status_cd)"+
             "values(#{prrdId},#{prrId},#{securities},#{isTrue},#{createUser},#{statusCd})")
     @Options(useGeneratedKeys = true, keyProperty = "prrdId")
@@ -65,6 +67,7 @@ public interface PropertyUpdateMapper  {
     void deleteBPrrByprrId(String prrId);
 
 
+    //审核产权
     @Update("update property_right_registration" +
             " set state=1 where prr_id=#{prrId}")
     void checkPrr(String prrId);
@@ -74,5 +77,19 @@ public interface PropertyUpdateMapper  {
     void checkBPrr(String prrId);
 
 
-    void updatePrr(PropertyRightRegistrationDetail prrd)
+    //修改产权
+    void updatePrr(PropertyRightRegistrationDetail prrd);
+
+
+
+
+    //修改附件项
+    @Update("update file_rel set " +
+            " rel_type_cd =#{fileRel.relTypeCd}," +
+            "save_way=#{fileRel.saveWay}," +
+            "file_real_name=#{fileRel.fileRealName}," +
+            "file_save_name=#{fileRel.fileSaveName}," +
+            "status_cd=#{fileRel.statusCd}" +
+            " where b_id=#{bId}")
+    void updateFileRel(FileRel fileRel,String bId);
 }
