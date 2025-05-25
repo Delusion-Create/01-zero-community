@@ -1,13 +1,12 @@
 package com.zeroone.star.project.j4.orgmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddAssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.*;
@@ -132,14 +131,14 @@ public interface SchedulingApis {
     JsonVO<PageDTO<ScheduleClassStaffVO>> schedulePeople( long pageIndex, long pageSize, long scheduleId);
 
     /* 1. 添加关联人员
-    @param dto
+    *@param AssociatedPersonnelDTO 添加员工信息
     *@return ture or false
      */
-    JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
+    JsonVO<String> addAssociatedPersonnel(AddAssociatedPersonnelDTO addAssociatedPersonnelDTO);
 
     /*2. 删除关联人员
     *@param 工作人员id
     *@return ture or false
      */
-    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody String userID);
+    JsonVO deleteAssociatedPersonnel(int user_id);
 }

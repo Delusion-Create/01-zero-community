@@ -1,9 +1,8 @@
 package com.zeroone.star.project.j4.orgmanager;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j4.orgmanager.PersonnelScheduleQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PaginationResultVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.PersonnelSchedulingVO;
 import io.swagger.annotations.ApiOperation;
 
 /**
@@ -19,6 +18,6 @@ public interface SchedulingTableApis {
      *@param schedule
      *@return
      */
-    @ApiOperation("分页获取人员排班列表")
-    JsonVO<PaginationResultVO<PersonVO>> getpagePersonnelSchedulingList(PersonnelScheduleQuery schedule);
+    @ApiOperation("获取人员排班列表（条件+分页）")
+    PageDTO<PersonnelSchedulingVO> getpagePersonnelSchedulingList(PersonnelScheduleQuery query);
 }

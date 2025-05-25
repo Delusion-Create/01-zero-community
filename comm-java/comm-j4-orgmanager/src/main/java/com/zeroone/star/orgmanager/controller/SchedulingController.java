@@ -1,26 +1,24 @@
 package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.orgmanager.service.SchedulingService;
+import com.zeroone.star.orgmanager.service.AddAssociatedPersonnelService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.AddAssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.j4.orgmanager.SchedulingApis;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.zeroone.star.orgmanager.service.SchedulingService;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -123,17 +121,20 @@ public class SchedulingController implements SchedulingApis {
         return null;
     }
 
-    @ApiOperation("添加关联人员")
-    @GetMapping("/addAssociatedPersonnel")
+
+    private AddAssociatedPersonnelService addAssociatedPersonnelService;
+    @ApiOperation("添加排班关联人员")
+    @PostMapping("/save-Associated-Personnel")
     @Override
-    public JsonVO<PersonVO> addAssociatedPersonnel(AssociatedPersonnelDTO dto) {
+    public JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
+        addAssociatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
         return null;
     }
 
-    @ApiOperation("删除关联人员")
-    @GetMapping("/deleteAssociatedPersonnel")
+    @ApiOperation("删除排班关联人员")
+    @DeleteMapping("/delete-Associated-Personnel")
     @Override
-    public JsonVO<PersonVO> deleteAssociatedPersonnel(String userID) {
+    public JsonVO deleteAssociatedPersonnel(int userID) {
         return null;
     }
 
