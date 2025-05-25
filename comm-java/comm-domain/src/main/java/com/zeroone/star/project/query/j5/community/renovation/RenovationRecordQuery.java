@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+
 /**
  * <p>
  * 描述：房屋装修记录分页查询
@@ -18,11 +20,20 @@ import lombok.Data;
 @ApiModel(description = "房屋装修记录分页查询")
 public class RenovationRecordQuery extends PageQuery {
 
-    @ApiModelProperty(value = "装修id",example = "172024021999103211")
+    @ApiModelProperty(value = "装修id",example = "172024021999103211",required = true)
+    @NotBlank(message = "装修id不能为空")
     private String rId;
 
-    @ApiModelProperty(value = "房屋名称",example = "1-1-1002")
+    @ApiModelProperty(value = "房屋id",example = "752024010438310020",required = true)
+    @NotBlank(message = "房屋id不能为空")
+    private String roomId;
+
+    @ApiModelProperty(value = "房屋名称",example = "1-1-1002",required = true)
+    @NotBlank(message = "房屋名称不能为空")
     private String roomName;
 
+    @ApiModelProperty(value = "小区id",example = "2023052267100146",required = true)
+    @NotBlank(message = "小区id不能为空")
+    private String communityId;
 
 }

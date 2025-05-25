@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.Pattern;
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -22,10 +24,11 @@ public class ChangeToRepairDTO  {
     private String repairName;
 
     @ApiModelProperty(value = "联系电话", example = "18049392222")
+    @Pattern(regexp = "^((13[0-9])|(14[5,7])|(15[^4,\\D])|(17[0,6-8])|(18[0-9]))\\d{8}$", message = "请输入正确的手机号")
     private String tel;
 
     @ApiModelProperty(value = "预约时间", example = "2025-05-19 11:21:07")
-    private String appointmentTime;
+    private LocalDateTime appointmentTime;
 
     @ApiModelProperty(value = "内容描述", example = "====")
     private String context;

@@ -22,7 +22,7 @@ public interface NotepadOwnerApis {
      * @param query 查询条件
      * @return 业主反馈列表
      */
-    JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query);
+    JsonVO<PageDTO<NotepadDTO>> listNotepad(NotepadQuery query);
 
     /**
      * 添加业主反馈
