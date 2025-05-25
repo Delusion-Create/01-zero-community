@@ -1,5 +1,8 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.ShiftSettingService;
+import com.zeroone.star.project.components.user.UserDTO;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddShiftSettingDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ClassManagerDTO;
@@ -11,8 +14,13 @@ import com.zeroone.star.project.vo.j4.orgmanager.ClassManagerVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ShiftSettingVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 import java.util.List;
+import java.util.Set;
 
 /**
  * @Author: dashuai
@@ -22,25 +30,94 @@ import java.util.List;
 @RequestMapping("/orgmanager/shiftSetting")
 @Api(tags = "班次设置接口")
 public class ShiftSettingController implements ShiftSettingApis {
+    String userId;
+
+    @Resource
+    private UserHolder userHolder;
+
+    @Autowired
+    private ShiftSettingService sss;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
+
+    /**
+     * 获取当前登录用户的id
+     */
+    private String getLoginUserId(){
+        try {
+            UserDTO currentUser = userHolder.getCurrentUser();
+            if (currentUser != null && currentUser.getId() != null) {
+                userId = String.valueOf(currentUser.getId());
+            }else{
+                throw new RuntimeException("无法获取当前用户ID");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("获取用户信息失败", e);
+        }
+        return userId;
+    }
+
     @ApiOperation(value = "获取班次名称列表")
     @GetMapping("/listShiftSettingName")
     @Override
     public JsonVO<List<ShiftSettingDTO>> listShiftSettingName() {
-        return null;
+        //构造redis中的key，规则：classes_name_登录用户Id
+        String key = "classes_name_" + "102024022691780413";
+
+        //查询redis中是否存在班次名称列表数据
+        List<ShiftSettingDTO> r_list= (List<ShiftSettingDTO>)redisTemplate.opsForValue().get(key);
+        //若存在直接返回，无需查询数据库
+        if(r_list!=null&&r_list.size()>0){
+            return JsonVO.success(r_list);
+        }
+        //若不存在，查询数据库，将查到的数据放入redis中
+        List<ShiftSettingDTO> list = sss.listClassName();
+        if (list!=null){
+            redisTemplate.opsForValue().set(key,list);
+            return JsonVO.success(list);
+        }else
+            return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "获取班次列表（条件+分页）")
     @GetMapping("/listShiftSetting")
     @Override
     public JsonVO<PageDTO<ShiftSettingVO>> listShiftSetting(ShiftSettingQuery query) {
-        return null;
+        //构造redis中的key，规则：classes_登录用户Id
+        String key = "classes_" + "102024022691780413";
+
+        //查询redis中是否存在班次列表数据
+        PageDTO<ShiftSettingVO> r_list= (PageDTO<ShiftSettingVO>)redisTemplate.opsForValue().get(key);
+        //若存在直接返回，无需查询数据库
+        if(r_list!=null&&r_list.getRows().size()>0){
+            return JsonVO.success(r_list);
+        }
+        //若不存在，查询数据库，将查到的数据放入redis中
+        PageDTO<ShiftSettingVO> list = sss.listClass(query);
+        if (list!=null){
+            redisTemplate.opsForValue().set(key,list);
+            return JsonVO.success(list);
+        }else
+            return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "添加班次信息")
     @PostMapping("/addShiftSetting")
     @Override
     public JsonVO<String> addShiftSetting(@RequestBody AddShiftSettingDTO addShiftSettingDTO) {
-        return null;
+        String r = sss.addShiftSetting(addShiftSettingDTO);
+        if (r.equals("ok")){
+            String key = "classes_"+"102024022691780413";
+            String key2 = "classes_name_"+"102024022691780413";
+            Set keys = redisTemplate.keys(key);
+            Set keys2 = redisTemplate.keys(key2);
+            redisTemplate.delete(keys);
+            redisTemplate.delete(keys2);
+            return JsonVO.success("添加成功!");
+        }else
+            return JsonVO.fail("添加有误");
+
     }
 
     @ApiOperation(value = "班次信息回显")

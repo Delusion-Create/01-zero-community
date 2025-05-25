@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -20,7 +20,9 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class ShiftSettingVO {
+public class ShiftSettingVO implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     @ApiModelProperty(value = "班次编号", example = "102025051399570080")
     private String classesId;
     @ApiModelProperty(value = "班次名称", example = "早班1")
