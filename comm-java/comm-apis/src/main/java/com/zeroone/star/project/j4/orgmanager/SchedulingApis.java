@@ -1,16 +1,17 @@
 package com.zeroone.star.project.j4.orgmanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.scheduling.SettingNameDTO;
-import com.zeroone.star.project.query.j4.orgmanager.PersonnelScheduleQuery;
+import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.*;
+import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -57,7 +58,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库中查询与统计的排版设置列表
      */
-    JsonVO<List<ScheduleVO>> listSchedule( ScheduleQuery query);
+    JsonVO<List<ScheduleVO>> listSchedule(ScheduleQuery query);
 
 
     /**
@@ -83,7 +84,7 @@ public interface SchedulingApis {
      * 返回值：
      * 返回值为String类型，成功为success，失败为fail
      */
-    JsonVO<String> saveSchedule( AddScheduleDTO addScheduleDTO);
+    JsonVO<String> saveSchedule(AddScheduleDTO addScheduleDTO);
 
 
     /**
@@ -99,45 +100,46 @@ public interface SchedulingApis {
      * 返回值：
      * 更新成功返回true，失败返回false
      */
-    JsonVO<String> updateSchedule(com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO addScheduleDTO);
+    JsonVO<String> updateSchedule(AddScheduleDTO addScheduleDTO);
 
     /**
      * @描述 排班删除
-     * @param scheduleId
+     * @param schedule_id
      * @return
      */
-
-    JsonVO scheduleDelete(long  scheduleId);
+    JsonVO scheduleDelete(int  schedule_id);
 
     /**
      * @描述 修改排班状态(启用/停用)
-     * @param scheduleId
+     * @param schedule_id
      * @param status
      * @return
      */
-    JsonVO scheduleStatus(long  scheduleId,int status);
+    JsonVO scheduleStatus(int  schedule_id,int status);
 
     /**
      * @描述 查询排班详细信息
-     * @param scheduleId
+     * @param schedule_id
      * @return
      */
-    JsonVO<ScheduleClassChangeVO> scheduleChange(long  scheduleId);
+    JsonVO<ScheduleClassChangeVO> scheduleChange(int  schedule_id);
 
     /**
      * @描述 查询排班人员列表
-     * @param pageIndex
-     * @param pageSize
-     * @param scheduleId
+     * @param schedule_id
      * @return
      */
-    JsonVO<PageDTO<ScheduleClassStaffVO>> schedulePeople(long pageIndex, long pageSize, long scheduleId);
+    JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
 
-    // 1.添加关联人员
-    @ApiOperation("添加关联人员")
+    /* 1. 添加关联人员
+    @param dto
+    *@return ture or false
+     */
     JsonVO<PersonVO> addAssociatedPersonnel(@RequestBody AssociatedPersonnelDTO dto);
 
-    // 2. 删除关联人员
-    @ApiOperation("删除关联人员")
-    JsonVO<PersonVO> deleteAssociatedPersonnel(String userID);
+    /*2. 删除关联人员
+    *@param 工作人员id
+    *@return ture or false
+     */
+    JsonVO<PersonVO> deleteAssociatedPersonnel(@RequestBody String userID);
 }

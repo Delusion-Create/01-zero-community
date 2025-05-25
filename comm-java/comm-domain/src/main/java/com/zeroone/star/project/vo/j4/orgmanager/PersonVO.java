@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "列表查询返回结果", description = "物业公司信息")
+@ApiModel(value = "列表查询返回结果", description = "排班信息")
 public class PersonVO {
     @ApiModelProperty(value = "班次名称", example = "没有上下班时间的白班名")
     private String shiftName;

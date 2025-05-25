@@ -1,25 +1,24 @@
 package com.zeroone.star.project.j4.datamanager;
 
 import com.zeroone.star.project.dto.ExtendPageDTO;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
 import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
+import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
+import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
-import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.vo.j4.datamanager.CompanyListVO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.*;
 import java.util.Map;
+
 
 /**
  * @Author: dashuai
@@ -30,41 +29,98 @@ import java.util.Map;
  * 负责人：
  * 慢慢升空、叶落孤城、玺朽
  */
-@Api(tags = "物业公司接口")
 public interface PropertyManagementApis {
     // 玺朽
-    @ApiOperation("获取加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
-    @ApiOperation("获取未加入小区列表")
-    ExtendPageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
-    @ApiOperation("成为加入小区")
+    /**
+     * 获取加入小区列表
+     * @param query
+     * @return 获取加入小区列表
+     */
+    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+
+    /**
+     * 获取未加入小区列表
+     * @param query
+     * @return
+     */
+    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+
+    /**
+     * 成为加入小区
+     * @param dto
+     * @return ok
+     */
+
     JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
-    @ApiOperation("退出小区")
+
+    /**
+     * 退出小区
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
-    @ApiOperation("获取小区属性")
-    JsonVO<CommunityAttrVO> getCommunityAttrList(CommunityAttrQuery query);
-    @ApiOperation("修改小区属性")
+
+    /**
+     * 获取小区属性
+     * @param query
+     * @return 小区属性
+     */
+    JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query);
+
+    /**
+     * 修改小区属性
+     * @param dto
+     * @return ok
+     */
     JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
     //玺朽
 
     // 慢慢升空
-    @ApiOperation("获取物业公司列表")
-    @GetMapping("/getCompanyList")
-    JsonVO<CompanyListVO> getCompanyList(@RequestParam Map<String, Object> condition);
 
-    @ApiOperation("分页获取物业公司列表")
-    @GetMapping("/getPageCompanyList")
-    JsonVO<PageDTO<CompanyDTO>> getPageCompanyList(@RequestParam Map<String, Object> condition);
+    /**
+     * 条件查询物业公司
+     * @param query
+     * @return
+     */
+    JsonVO<String> queryCompany(CompanyQuery query);
 
-    @ApiOperation("新增物业公司")
-    @GetMapping("/saveCompany")
-    JsonVO<CompanyListVO> saveCompany(@RequestBody CompanyDTO dto);
+    /**
+     * 分页查询物业公司
+     *
+     * @param query
+     * @return
+     */
+    JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query);
 
-    @ApiOperation("修改物业公司")
-    @GetMapping("/updateCompany")
-    JsonVO<CompanyListVO> updateCompany(@RequestBody CompanyDTO dto);
+    /**
+     * 新增物业公司
+     *
+     * @param dto
+     * @return
+     */
+    JsonVO<String> addCompany(CompanyDTO dto);
+
+    /**
+     * 修改物业公司
+     *
+     * @param dto
+     * @return
+     */
+    JsonVO<String> modifyCompany(CompanyDTO dto);
     // 慢慢升空
 
+    //叶落孤城
+    @ApiOperation("删除物业公司")
+    @DeleteMapping("/deleteCompany")
+    JsonVO<String> deleteCompany(@RequestBody AllCompanyDTO dto);
 
+    @ApiOperation("限制物业登录")
+    @PutMapping("/limitCompanyLogin")
+    JsonVO<String> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
+
+    @ApiOperation("重置物业密码")
+    @PutMapping("/resetCompanyPassword")
+    JsonVO<String> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
+    //叶落孤城
 }

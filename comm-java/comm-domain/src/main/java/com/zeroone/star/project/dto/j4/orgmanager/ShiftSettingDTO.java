@@ -17,7 +17,7 @@ public class ShiftSettingDTO {
     private String classesId;
     @ApiModelProperty(value = "班次名称", example = "早班1")
     private String name;
-    @ApiModelProperty(value = "班次时段", example = "04:30~11:30")
+    @ApiModelProperty(value = "工作时间段", example = "[\"15:43-16:42\"]", required = true)
     private List<String> workTime;
 
 }

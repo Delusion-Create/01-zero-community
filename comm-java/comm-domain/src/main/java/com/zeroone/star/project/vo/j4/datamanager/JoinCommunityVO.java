@@ -2,12 +2,14 @@ package com.zeroone.star.project.vo.j4.datamanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
 /**
  * 展示加入小区列表
  * @author 玺朽
  */
 @ApiModel("加入小区列表")
+@Data
 public class JoinCommunityVO {
     @ApiModelProperty(value = "小区id", example = "2023052267100146")
     private String communityId;
