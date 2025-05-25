@@ -4,13 +4,17 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+
 @ApiModel("添加跟进记录DTO")
 @Data
 public class SaveNotepadDetailDTO  {
 
     @ApiModelProperty(value = "社区Id" , example = "2023052267100146")
+    @NotBlank(message = "社区Id不能为空")
     private String communityId;
     @ApiModelProperty(value = "反馈业务受理进度主表Id" , example = "102025051439860020")
+    @NotBlank(message = "反馈业务受理进度主表Id不能为空")
     private String noteId;
     @ApiModelProperty(value = "反馈业务受理进度内容" , example = "已确定业务受理日期...")
     private String content;

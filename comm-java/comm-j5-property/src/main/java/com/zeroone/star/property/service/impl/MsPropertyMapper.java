@@ -1,10 +1,13 @@
 package com.zeroone.star.property.service.impl;
 
+import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import com.zeroone.star.property.entity.*;
 import org.mapstruct.Mapper;
 
 /**
  * <p>
- * 描述：对应的
+ * 描述：对象转换
  * </p>
  *
  * @author Jungle
@@ -12,4 +15,17 @@ import org.mapstruct.Mapper;
  */
 @Mapper(componentModel = "spring")
 public interface MsPropertyMapper {
+
+    PropertyRightRegistration addPropertyDtoToPrr(AddPropertyDTO addPropertyDTO);
+
+    PropertyRightRegistrationDetail addPropertyDtoToPrrd(AddPropertyDTO addPropertyDTO);
+
+    BusinessPropertyRightRegistration addPropertyDtoToBprr(AddPropertyDTO addPropertyDTO);
+
+    FileRel addPropertyDtoToFileRel(AddPropertyDTO addPropertyDTO);
+
+    Property dtoToDo(PropertyDTO propertyDTO);
+
+    PropertyDTO propertyToDto(Property property);
+    
 }

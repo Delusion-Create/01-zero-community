@@ -27,7 +27,8 @@ public class PublicityBaseDTO {
     @ApiModelProperty(value = "公示内容", required = true, example = "<p>大刀的</p>")
     private String context;
 
-    @ApiModelProperty(value = "封面图片URL", example = "https://xxx.jpg")
+    @NotBlank
+    @ApiModelProperty(value = "封面图片URL", required = true, example = "https://xxx.jpg")
     private String headerImg;
 
     @NotBlank

@@ -5,14 +5,18 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+
 @ApiModel("查询报修类型Return DTO")
 @Data
 public class RepairTypeDTO {
 
     @ApiModelProperty(value = "设置主ID", example = "102024021885971825")
+    @NotBlank(message = "类型ID不能为空")
     private String settingId;
 
     @ApiModelProperty(value = "社区ID", example = "2023052267100146")
+    @NotBlank(message = "社区ID不能为空")
     private String communityId;
 
     @ApiModelProperty(value = "创建时间", example = "2024-02-18 17:51:05")
