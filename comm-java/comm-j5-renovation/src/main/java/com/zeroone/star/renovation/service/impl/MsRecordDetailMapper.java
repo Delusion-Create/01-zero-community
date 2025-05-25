@@ -46,4 +46,11 @@ public interface MsRecordDetailMapper {
      * @return DTO
      */
     RenovationRecordDTO detailDoToDTO(RoomRenovationDetail entity);
+    /**
+     * 将add DTO转换为实体类
+     *
+     * @param dto DTO
+     * @return 实体类
+     */
+    RoomRenovationDetail addDtoToDetailDo(AddRenovationRecordDTO dto);
 }

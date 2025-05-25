@@ -8,8 +8,11 @@ import com.zeroone.star.project.j5.community.renovation.RenovationRecordApis;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationDetailQuery;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationRecordQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.renovation.entity.RoomRenovationDetail;
+import com.zeroone.star.renovation.entity.RoomRenovationRecord;
 import com.zeroone.star.renovation.service.IRenovationDetailService;
 import com.zeroone.star.renovation.service.IRenovationRecordService;
+import com.zeroone.star.renovation.service.impl.MsRecordDetailMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiModelProperty;
@@ -43,11 +46,15 @@ public class RenovationRecordController implements RenovationRecordApis {
     public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecord(@Validated  RenovationRecordQuery query) {
         return JsonVO.success(renovationRecordService.listRenovationRecord(query));
     }
+
     @ApiOperation(value = "添加跟进记录")
     @PutMapping("/add")
     @Override
     public JsonVO<String> addRenovationRecord(@Validated @RequestBody AddRenovationRecordDTO dto) {
-        return null;
+        if(renovationRecordService.saveRenovationRecord(dto)) {
+            return JsonVO.success("添加成功");
+        }
+        return JsonVO.fail("添加失败");
     }
     @ApiOperation(value = "删除跟进记录")
     @DeleteMapping("/delete")
@@ -59,11 +66,12 @@ public class RenovationRecordController implements RenovationRecordApis {
         }
         return JsonVO.fail("删除失败");
     }
+
     @ApiOperation(value = "查看跟进记录详情")
     @GetMapping("/query-detail")
     @Override
     public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecordDetail(@Validated RenovationDetailQuery query) {
-        return JsonVO.success(renovationDetailService.listRenovationRecordDetail(query));
+        return JsonVO.success(renovationRecordService.listRenovationRecordDetail(query));
     }
 
 }
