@@ -117,7 +117,7 @@ datastat:
   communityId: 社区ID
   communityName: 社区名称
   module1:
-   module_name: 欠费明细查询
+   module_name: 欠费明细
    house: 房屋编号
    ow: 业主名称
    phone: 手机号
@@ -224,10 +224,14 @@ datastat:
  optional: 可选查询条件
  export:
   summary: 导出
-  module1: 导出欠费明细查询
-  module2: 导出收缴情况查询
-  module3: 导出月实收明细查询
-  module4: 导出月欠费明细查询
+  module1: 导出欠费明细
+  module2: 导出收缴情况
+  module3: 导出月实收明细
+  module4: 导出月欠费明细
+  summary2: 导出实收明细
+  summary1: 导出实收统计
+  summary3: 导出收款方式
+  summary4: 导出欠费统计
 
 test:
  inf1: 楼栋收费率

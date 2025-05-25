@@ -106,36 +106,63 @@ public:
     }
 
     /*              数据统计-2          */        
-    //定义查询实收统计接口端点描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou.summary"), queryShishou, DataStatFinalCostVO::Wrapper);
-    //定义查询实收统计接口端点处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/reportmanage/datastat/receipts-query", queryShishou, BODY_DTO(oatpp::Object<DataStatALLSearchQuery>, query), executeQueryShishou(query));
+	//定义查询实收统计接口端点描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou.summary"), queryShishou, DataStatFinalCostVO::Wrapper);
+	//定义查询实收统计接口端点处理
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receipts-query", queryShishou, DataStatALLSearchQuery, executeQueryShishou(query));
 
-    //定义实收明细接口端点描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou-detail.summary"), queryShishouDetail, DataStatDetailCostVO::Wrapper);
-    //定义实收查询接口端点描述
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/reportmanage/datastat/receipts-detail-query", queryShishouDetail, BODY_DTO(oatpp::Object<DataStatDetailSearchQuery>, query), executeQueryShishouDetail(query));
+	//定义实收明细接口端点描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou-detail.summary"), queryShishouDetail, DataStatDetailCostVO::Wrapper);
+	//定义实收查询接口端点描述
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receipts-detail-query", queryShishouDetail, DataStatDetailSearchQuery, executeQueryShishouDetail(query));
 
-    //定义查询收款方式接口端点描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-method.summary"), queryMethod, DataStatMethodVO::Wrapper);
-    //处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/reportmanage/datastat/method-query", queryMethod, BODY_DTO(oatpp::Object<DataStatALLSearchQuery>, query), executeQueryMethod(query));
+	//定义查询收款方式接口端点描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-method.summary"), queryMethod, DataStatMethodVO::Wrapper);
+	//处理
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/method-query", queryMethod, DataStatALLSearchQuery, executeQueryMethod(query));
 
-    //定义欠费统计方式接口描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-qianfei.summary"), queryQianfei, DataStatQianfeiVO::Wrapper);
-    //处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/reportmanage/datastat/arrears-query", queryQianfei, BODY_DTO(oatpp::Object<DataStatALLSearchQuery>, query), executeQueryQianfei(query));
+	//定义欠费统计方式接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-qianfei.summary"), queryQianfei, DataStatQianfeiVO::Wrapper);
+	//处理
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/arrears-query", queryQianfei, DataStatALLSearchQuery, executeQueryQianfei(query));
 
-    // Excel导出业主明细
-    //定义导出接口描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary"), exportShishouDetail, Void);
-    //处理
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-detail-export", exportShishouDetail, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
-        // 解析查询参数为Query领域模型
-        API_HANDLER_QUERY_PARAM(DetailQuery, oatpp::Object<DataStatDetailSearchQuery>, queryDetail);
-        // 呼叫执行函数响应结果
-        return executeExportShishouDetail(DetailQuery);
-    }
+	//Excel导出业主明细
+	//定义导出实收明细接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary2"), exportShishouDetail, Void);
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-detail-export", exportShishouDetail, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(DetailQuery, oatpp::Object<DataStatDetailSearchQuery>, queryDetail);
+		// 呼叫执行函数响应结果
+		return executeExportShishouDetail(DetailQuery);
+	}
+
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary1"), exportShishou, Void);
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-export", exportShishou, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(ShishouQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
+		// 呼叫执行函数响应结果
+		return executeExportShishou(ShishouQuery);
+	}
+
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary3"), exportMethod, Void);
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/method-export", exportMethod, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(MethodQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
+		// 呼叫执行函数响应结果
+		return executeExportMethod(MethodQuery);
+	}
+
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary4"), exportQianfei, Void);
+	//处理
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/arrears-xport", exportQianfei, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(QianfeiQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
+		// 呼叫执行函数响应结果
+		return executeExportQianfei(QianfeiQuery);
+	}
     /*          数据统计-3          */    
 	//定义欠费明细方式接口描述
 	ENDPOINT_INFO(queryFeeDetaile) {
@@ -296,20 +323,29 @@ private:
     // 查询其他统计数据
     OtherStatPageJsonVO::Wrapper execQueryOtherStat(const OtherStatQuery::Wrapper& query);
     /*          数据统计-2      */        
-    //实收统计
-    DataStatFinalCostVO::Wrapper executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//实收统计
+	DataStatFinalCostVO::Wrapper executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
 
-    //收款方式
-    DataStatMethodVO::Wrapper executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//收款方式
+	DataStatMethodVO::Wrapper executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query);
 
-    //欠费统计
-    DataStatQianfeiVO::Wrapper executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//欠费统计
+	DataStatQianfeiVO::Wrapper executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
 
-    //实收明细
-    DataStatDetailCostVO::Wrapper executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
+	//实收明细
+	DataStatDetailCostVO::Wrapper executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
 
-    // 导出函数
-    std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper & query);
+	//导出实收明细函数
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
+
+	//导出实收
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishou(const DataStatALLSearchQuery::Wrapper& query);
+
+	//导出方式统计
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportMethod(const DataStatALLSearchQuery::Wrapper& query);
+
+	//导出欠费
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportQianfei(const DataStatALLSearchQuery::Wrapper& query);
     /*              数据统计-3          */
 	//欠费明细
 	DataStatFeeDetailPageJsonVO::Wrapper executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query);

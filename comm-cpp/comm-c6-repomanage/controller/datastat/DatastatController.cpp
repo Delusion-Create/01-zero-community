@@ -40,6 +40,7 @@ OtherStatPageJsonVO::Wrapper DatastatController::execQueryOtherStat(const OtherS
 }
 //
 DataStatMethodVO::Wrapper DatastatController::executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query) {
+
 	return {};
 }
 
@@ -52,12 +53,27 @@ DataStatDetailCostVO::Wrapper DatastatController::executeQueryShishouDetail(cons
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper& query)
 {
-	return std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>();
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportShishou(const DataStatALLSearchQuery::Wrapper& query)
+{
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportMethod(const DataStatALLSearchQuery::Wrapper& query)
+{
+	return {};
+}
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportQianfei(const DataStatALLSearchQuery::Wrapper& query)
+{
+	return {};
 }
 
 DataStatFinalCostVO::Wrapper DatastatController::executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query)
 {
-	return DataStatFinalCostVO::Wrapper();
+	return {};
 }
 
 /*			数据统计-3		*/
