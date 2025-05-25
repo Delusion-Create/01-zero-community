@@ -1,3 +1,4 @@
+#pragma once
 #ifndef _REPAIRSETTINGMAPPER_H_
 #define _REPAIRSETTINGMAPPER_H_
 #include "Mapper.h"
