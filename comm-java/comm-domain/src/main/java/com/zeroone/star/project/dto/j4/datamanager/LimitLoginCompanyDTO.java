@@ -21,5 +21,4 @@ public class LimitLoginCompanyDTO {
     private String state;
     @ApiModelProperty(value = "物业公司名称", example = "坤坤物业")
     private String storeName;
-
 }
