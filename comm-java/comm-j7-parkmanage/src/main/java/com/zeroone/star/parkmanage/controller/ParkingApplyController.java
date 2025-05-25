@@ -1,5 +1,6 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.IParkingApplyService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ReviewApplicationDTO;
@@ -10,6 +11,8 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
+
 /**
  * @author neko
  * #Description：车位申请控制器
@@ -19,17 +22,31 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/park-manage/parking-apply")
 @Api(tags = "车位申请")
 public class ParkingApplyController implements ParkingApplyApis {
+    @Resource
+    IParkingApplyService parkingApplyService;
+
     @ApiOperation(value = "添加申请")
     @PostMapping("add")
     @Override
     public JsonVO<String> addApply(@RequestBody AddApplyDTO addApplyDTO) {
-        return null;
+       int rs= parkingApplyService.saveParkingApply(addApplyDTO);
+
+        if(rs>0){
+            return JsonVO.success("添加申请成功");
+        }else {
+            return JsonVO.fail("添加申请失败");
+        }
     }
     @ApiOperation(value = "修改申请")
     @PostMapping("modify")
     @Override
     public JsonVO<String> modifyApply(@RequestBody ApplyDTO applyDTO) {
-        return null;
+        int rs=parkingApplyService.updateParkingApply(applyDTO);
+        if(rs>0){
+            return JsonVO.success("修改申请成功");
+        }else {
+            return JsonVO.fail("修改申请失败");
+        }
     }
 
 
@@ -38,7 +55,12 @@ public class ParkingApplyController implements ParkingApplyApis {
     @ApiImplicitParam(name = "applyId", value = "申请id", required = true)
     @Override
     public JsonVO<String> removeApply(String applyId) {
-        return null;
+        int rs=parkingApplyService.removeParkingApply(applyId);
+        if(rs>0){
+            return JsonVO.success("删除申请成功");
+        }else {
+            return JsonVO.fail("删除申请失败");
+        }
     }
 
     @ApiOperation(value = "审核申请")
