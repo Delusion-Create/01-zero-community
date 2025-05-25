@@ -27,7 +27,7 @@ class UnitDO
 	//数据状态，详细参考c_status表，S 保存，0, 在用 1失效
 	CC_SYNTHESIZE(string, status_cd, Status_cd);
 	//单元面积
-	CC_SYNTHESIZE(double, unit_area, Unit_area);
+	CC_SYNTHESIZE(string, unit_area, Unit_area);
 	//楼编号(连接查询用的)
 	CC_SYNTHESIZE(string, floor_num, Floor_num);
 

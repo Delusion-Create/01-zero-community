@@ -25,7 +25,7 @@ class FloorDO
 	//小区ID
 	CC_SYNTHESIZE(string, community_id, Community_id);
 	//建筑面积
-	CC_SYNTHESIZE(double, floor_area, Floor_area);
+	CC_SYNTHESIZE(string, floor_area, Floor_area);
 	//楼栋加入排序
 	CC_SYNTHESIZE(int, seq, Seq);
 

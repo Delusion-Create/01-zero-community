@@ -16,7 +16,7 @@ class FloorController : public oatpp::web::server::api::ApiController
 	API_ACCESS_DECLARE(FloorController);
 public:
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("floor.delete.summary"), removeFloor, ListJsonVO<String>::Wrapper);
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/floor", removeFloor, BODY_DTO(List<String>, ids), execRemoveFloor(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/floor/delete-by-id", removeFloor, BODY_DTO(List<String>, ids), execRemoveFloor(ids));
 
 private:
 	ListJsonVO<String>::Wrapper execRemoveFloor(const List<String>& ids);

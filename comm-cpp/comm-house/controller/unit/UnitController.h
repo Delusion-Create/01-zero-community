@@ -25,7 +25,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "floor_id", ZH_WORDS_GETTER("unit.field.floor_id"), "732023120568080332", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "unit_num", ZH_WORDS_GETTER("unit.field.unit_num"), "1", false);
 	}
-	ENDPOINT(API_M_GET, "/unit", queryUnit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/unit/query", queryUnit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(query, UnitQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryUnit(query));

@@ -45,7 +45,7 @@ class FloorAddDTO : public oatpp::DTO
 		info->description = ZH_WORDS_GETTER("floor.field.community_id");
 	}
 	//½¨ÖþÃæ»ý
-	DTO_FIELD(Float64, floor_area);
+	DTO_FIELD(String, floor_area);
 	DTO_FIELD_INFO(floor_area) {
 		info->description = ZH_WORDS_GETTER("floor.field.floor_area");
 	}
