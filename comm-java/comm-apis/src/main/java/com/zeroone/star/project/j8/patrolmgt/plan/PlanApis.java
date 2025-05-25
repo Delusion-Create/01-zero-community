@@ -2,7 +2,7 @@ package com.zeroone.star.project.j8.patrolmgt.plan;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanDTO;
-import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanHeadDetaiDTO;
+import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanHeadDetailDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.query.PlanQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -19,5 +19,5 @@ public interface PlanApis {
      */
     JsonVO<PageDTO<PlanDTO>> queryPlanList(PlanQuery query);
 
-    JsonVO<PlanHeadDetaiDTO> queryPlanDetail(String planId);
+    JsonVO<PlanHeadDetailDTO> queryPlanDetail(String planId);
 }

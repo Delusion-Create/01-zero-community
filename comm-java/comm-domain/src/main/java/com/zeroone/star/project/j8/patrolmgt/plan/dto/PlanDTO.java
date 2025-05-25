@@ -1,18 +1,22 @@
 package com.zeroone.star.project.j8.patrolmgt.plan.dto;
 
+import lombok.Data;
+
 import java.util.Date; // 或者使用 java.time.LocalDateTime 等现代日期时间API
 
 /**
  * 巡检计划DTO
  */
-public class PlanDTO {
+@Data
+public class PlanDTO extends huboce_InspectionPlan{
+
     /**
      * 巡检计划名称
      */
-    private String inspectionPlanName;
+    private String routeName;
 
     /**
-     * 巡检路线ID
+     * 路线名
      */
     private String inspectionRouteId;
 

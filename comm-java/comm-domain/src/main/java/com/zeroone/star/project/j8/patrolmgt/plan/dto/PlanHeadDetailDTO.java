@@ -1,15 +1,13 @@
 package com.zeroone.star.project.j8.patrolmgt.plan.dto;
 
-import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
-import java.time.LocalDateTime;
+import org.springframework.stereotype.Component;
 
 @Data
 @ApiModel(description = "巡检计划详情")
-public class PlanHeadDetaiDTO { // 或者 InspectionPlanDetailVO
+public class PlanHeadDetailDTO { // 或者 InspectionPlanDetailVO
 
     @ApiModelProperty(value = "巡检计划名称", example = "环境巡检计划")
     private String inspectionPlanName;
