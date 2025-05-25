@@ -34,14 +34,14 @@ public interface PropertyManagementApis {
      * @param query
      * @return 获取加入小区列表
      */
-    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(JoinCommunityQuery query);
 
     /**
      * 获取未加入小区列表
      * @param query
      * @return
      */
-    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
     /**
      * 成为加入小区
