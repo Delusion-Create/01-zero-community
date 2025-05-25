@@ -21,7 +21,7 @@ public interface IMenuItemMSMapper {
 
     MenuItem addDtoTODo(AddMenuItemDTO dto);
 
-    MenuItem deleteDtoTODo(DeleteMenuItemDTO dto);
+    //MenuItem deleteDtoTODo(DeleteMenuItemDTO dto);
 
     MenuItem modifyDtoTODo(ModifyMenuItemDTO dto);
 }
