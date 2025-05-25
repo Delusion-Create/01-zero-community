@@ -2,10 +2,9 @@ package com.zeroone.star.menumana.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.menumana.entity.MenuItem;
-import com.zeroone.star.menumana.mapper.IMenuItemMSMapper;
 import com.zeroone.star.menumana.mapper.IMenuItemMapper;
+import com.zeroone.star.menumana.mapper.MenuItemMSMapper;
 import com.zeroone.star.menumana.service.MenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
@@ -13,12 +12,12 @@ import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
-import java.util.Collections;
-import java.util.List;
 
 /**
  * @Description
@@ -28,8 +27,10 @@ import java.util.List;
 @Service
 public class MenuItemServiceImpl  implements MenuItemService {
 
-    @Resource
-    IMenuItemMSMapper ms;
+    @Autowired
+    @Qualifier("menuItemMSMapper")
+    MenuItemMSMapper ms;
+
     @Resource
     IMenuItemMapper mapper;
     @Override

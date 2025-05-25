@@ -1,6 +1,6 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.mapper.IMenuItemMSMapper;
+
 import com.zeroone.star.menumana.service.MenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
@@ -26,8 +26,6 @@ public class MenuItemController implements MenuItemApis {
     /*resource*/
     @Resource
     MenuItemService service;
-    @Resource
-    IMenuItemMSMapper ms;
 
     @Override
     @ApiOperation(value = "获取菜单列表（条件+分页）")

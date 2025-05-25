@@ -1,12 +1,14 @@
 package com.zeroone.star.menumana.mapper;
 
-import com.zeroone.star.menumana.entity.Menu;
 import com.zeroone.star.menumana.entity.MenuItem;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
+import org.mapstruct.Named;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -18,7 +20,7 @@ import java.util.List;
  * @Date 2025/5/25
  */
 @Mapper(componentModel = "spring")
-public interface IMenuItemMSMapper {
+public interface MenuItemMSMapper {
     @Mappings({
            @Mapping(source = "statusCd",target = "status") ,
             @Mapping(source = "createTime",target = "createTime",qualifiedByName = "dateToString")
