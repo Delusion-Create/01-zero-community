@@ -1,40 +1,45 @@
 package com.zeroone.star.reportconfiguration.controller.group;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportConfigurationDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.AddGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
 import com.zeroone.star.project.j3.reportconfiguration.group.ReportGroupApis;
-import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportConfigurationQuery;
+import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
+import com.zeroone.star.project.vo.j3.reportconfiguration.group.ReportGroupVO;
+import com.zeroone.star.reportconfiguration.service.IReportGroupService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import java.util.List;
 
 
 @RestController
 @RequestMapping("/reportgroup")
 @Api(tags = "报表组")
 public class ReportGroupController implements ReportGroupApis {
+
+    @Resource
+    IReportGroupService iReportGroupService;
     @ApiOperation("获取报表组列表（条件+分页）")
-    @GetMapping
+    @PostMapping
     @Override
-    public JsonVO<PageDTO<ReportConfigurationDTO>> queryAll(@RequestBody ReportConfigurationQuery query) {
-        return null;
+    public JsonVO<PageDTO<ReportGroupVO>> queryAll(@RequestBody(required = false) ReportGroupQuery query) {
+        return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
     @ApiOperation("获取报表组名称列表")
     @GetMapping("query-reportcomponentname")
     @Override
-    public JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfigurationName() {
-        return null;
+    public JsonVO<List<ReportGroupVO>> queryReportConfigurationName() {
+        return JsonVO.success(iReportGroupService.getGroupNameList());
     }
     @ApiOperation(value = "添加报表组")
     @PostMapping ("/add-group")
