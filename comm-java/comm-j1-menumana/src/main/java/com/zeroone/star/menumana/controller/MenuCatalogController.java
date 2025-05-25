@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import java.util.List;
 
+import static jdk.nashorn.internal.runtime.regexp.joni.Config.log;
+
 @RestController
 @RequestMapping("/menumana")
 @Api(tags = "菜单目录")
@@ -51,11 +53,23 @@ public class MenuCatalogController implements MenuCatalogApis {
     @Override
     @PutMapping("/modify-menucatalog/{id}")
     @ApiOperation(value = "修改菜单目录")
-    public JsonVO<String> modifyMenuCatalog(@RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
-        if (service.updateById(ms.updateDtoToDo(updateMenuCatalogDTO))) {
-            return JsonVO.success(updateMenuCatalogDTO.getCaId());
+    public JsonVO<String> modifyMenuCatalog(
+            @PathVariable String id,
+            @RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+
+        // 1. 校验路径ID与DTO中的ID是否一致
+        if (!id.equals(updateMenuCatalogDTO.getCaId())) {
+            return JsonVO.fail("路径ID与请求体ID不一致");
         }
-        return JsonVO.fail(null);
+
+        // 2. 执行更新
+        try {
+            boolean success = service.updateById(ms.updateDtoToDo(updateMenuCatalogDTO));
+            return success ? JsonVO.success(id)
+                    : JsonVO.fail("更新失败：ID可能不存在或数据无效");
+        } catch (Exception e) {
+            return JsonVO.fail("系统错误：" + e.getMessage());
+        }
     }
 
     @Override

@@ -34,7 +34,7 @@ public interface MsMenuCatalogMapper {
 
     /**
      * 将Update DTO转换为实体类
-     * @param dto Add DTO
+     * @param dto Update DTO
      * @return 转换结果
      */
     MenuCatalog updateDtoToDo(UpdateMenuCatalogDTO dto);
@@ -42,7 +42,7 @@ public interface MsMenuCatalogMapper {
 
     /**
      * 将del DTO转换为实体类
-     * @param dto Add DTO
+     * @param dto Del DTO
      * @return 转换结果
      */
     MenuCatalog delDtoToDo(DeleteMenuCatalogDTO dto);
