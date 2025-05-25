@@ -12,6 +12,6 @@ public class MenuGroupQuery extends PageQuery {
     private String gId;
     @ApiModelProperty(value = "菜单组名称", example = "小区")
     private String name;
-    @ApiModelProperty(value = "商户类型", example = "物业")
+    @ApiModelProperty(value = "商户类型", example = "800900000003")
     private String storeType;
 }
