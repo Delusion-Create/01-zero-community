@@ -24,7 +24,7 @@ public class MpConfig {
         return new MetaObjectHandler() {
             @Override
             public void insertFill(MetaObject metaObject) {
-                this.strictInsertFill(metaObject,"createUser",String.class,"111");
+                //this.strictInsertFill(metaObject,"createUser",String.class,"111");
                 this.strictInsertFill(metaObject ,"createTime", LocalDateTime.class,LocalDateTime.now());
             }
 

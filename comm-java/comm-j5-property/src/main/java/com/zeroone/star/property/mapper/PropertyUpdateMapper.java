@@ -4,10 +4,7 @@ import com.zeroone.star.property.entity.BusinessPropertyRightRegistration;
 import com.zeroone.star.property.entity.FileRel;
 import com.zeroone.star.property.entity.PropertyRightRegistration;
 import com.zeroone.star.property.entity.PropertyRightRegistrationDetail;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.springframework.boot.info.BuildProperties;
+import org.apache.ibatis.annotations.*;
 
 /**
  * <p>
@@ -39,4 +36,43 @@ public interface PropertyUpdateMapper  {
     @Insert("insert into file_rel(file_rel_id,b_id,rel_type_cd,save_way,obj_id,file_real_name,file_save_name,status_cd)" +
             "values(#{fileRelId},#{bId},#{relTypeCd},#{saveWay},#{objId},#{fileRealName},#{fileSaveName},#{statusCd})")
     void insertFileRel(FileRel fileRel);
+
+
+    // 查询是否存在记录（存在返回1，不存在返回null）
+    @Select("SELECT count(*) FROM property_right_registration WHERE prr_id = #{id} LIMIT 1")
+    Integer countById(String id);
+
+    //获取相关的bId
+    @Select("select b_id from business_property_right_registration" +
+            " where prr_id =#{prrId}")
+    String selectBidById(String prrId);
+
+    //删除操作
+    @Delete(("delete from property_right_registration" +
+            " where prr_id=#{prrId}"))
+    void deletePrrByprrId(String prrId);
+
+    @Delete(("delete from property_right_registration_detail" +
+            " where prr_id=#{prrId}"))
+    void deletePrrdByprrId(String prrId);
+
+    @Delete(("delete from file_rel" +
+            " where b_id=#{bId}"))
+    void deletefielRelBybId(String bId);
+
+    @Delete("delete from business_property_right_registration" +
+            " where prr_id=#{prrId}")
+    void deleteBPrrByprrId(String prrId);
+
+
+    @Update("update property_right_registration" +
+            " set state=1 where prr_id=#{prrId}")
+    void checkPrr(String prrId);
+
+    @Update("update business_property_right_registration" +
+            " set state=1 where prr_id=#{prrId}")
+    void checkBPrr(String prrId);
+
+
+    void updatePrr(PropertyRightRegistrationDetail prrd)
 }
