@@ -3,6 +3,7 @@ package com.zeroone.star.dashboard.service.impl;
 import com.zeroone.star.dashboard.entity.Complaint;
 import com.zeroone.star.dashboard.entity.RRepairPool;
 import com.zeroone.star.dashboard.entity.TDict;
+import com.zeroone.star.dashboard.mapper.BuildingOwnerMapper;
 import com.zeroone.star.dashboard.mapper.ComplaintMapper;
 import com.zeroone.star.dashboard.mapper.RRepairPoolMapper;
 import com.zeroone.star.dashboard.mapper.TDictMapper;
@@ -27,9 +28,14 @@ public class ConsoleServiceImpl implements ConsoleService {
     @Autowired
     private ComplaintMapper complaintMapper;
 
+    @Autowired
+    private BuildingOwnerMapper buildingOwnerMapper;
+
 
     @Autowired
     private TDictMapper dictMapper;
+
+    
 
 
 
@@ -121,7 +127,18 @@ public class ConsoleServiceImpl implements ConsoleService {
 
     @Override
     public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats() {
-        return Collections.emptyList();
+        //TODO: 获取所有住户注册统计数据
+        Integer registeredCount = buildingOwnerMapper.getRegisteredCount();
+        Integer unregisteredCount = buildingOwnerMapper.getUnregisteredCount();
+        Integer unboundCount = buildingOwnerMapper.getUnboundCount();
+        Integer boundCount = buildingOwnerMapper.getBoundCount();
+        ResidentRegistrationStatisticsVO vo = ResidentRegistrationStatisticsVO.builder()
+                .registeredCount(registeredCount)
+                .unregisteredCount(unregisteredCount)
+                .unboundHouseCount(unboundCount)
+                .boundHouseCount(boundCount)
+                .build();
+        return Collections.singletonList(vo);
     }
 
 

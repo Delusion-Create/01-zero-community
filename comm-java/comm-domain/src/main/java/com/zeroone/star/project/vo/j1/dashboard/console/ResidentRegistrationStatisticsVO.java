@@ -3,6 +3,7 @@ package com.zeroone.star.project.vo.j1.dashboard.console;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +14,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ApiModel("住户注册统计视图对象")
 public class ResidentRegistrationStatisticsVO{
 

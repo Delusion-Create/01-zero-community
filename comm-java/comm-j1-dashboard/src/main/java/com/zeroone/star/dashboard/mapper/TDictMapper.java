@@ -21,4 +21,6 @@ public interface TDictMapper extends BaseMapper<TDict> {
 
     @Select("select status_cd , name from t_dict where table_name = #{tableName} and table_columns = #{tableColumns}")
     List<TDict> selectByTableNameAndColumn(@Param("tableName") String tableName, @Param("tableColumns") String column);
+
+
 }
