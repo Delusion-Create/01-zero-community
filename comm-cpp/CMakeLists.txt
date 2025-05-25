@@ -168,10 +168,10 @@ if(DEFINED UNIT_TEST)
 	add_subdirectory ("arch-tests")
 endif()
 # 这是示例模块，后期可以不编译它
-add_subdirectory ("arch-demo")
+#add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("arch-meterwater")
-add_subdirectory ("comm-sample")
+add_subdirectory ("arch-carpayment")
 add_subdirectory ("arch-feediscount")
 add_subdirectory("arch-contractpay")
 add_subdirectory("arch-applydiscount")
