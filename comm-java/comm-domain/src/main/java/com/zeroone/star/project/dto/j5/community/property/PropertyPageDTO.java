@@ -3,6 +3,7 @@ package com.zeroone.star.project.dto.j5.community.property;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.Value;
 
 /**
  * <p>
@@ -11,7 +12,7 @@ import lombok.Data;
  *
  * @author 苏坡man
  */
-@ApiModel("房屋产权传输模型")
+@ApiModel("房屋产权详情模型")
 @Data
 public class PropertyPageDTO {
 
@@ -39,7 +40,7 @@ public class PropertyPageDTO {
     @ApiModelProperty(value="状态", example = "0",required = true)
     private  boolean state;//state=0,代表未审核
 
-    @ApiModelProperty(value="操作", example = "DEL")
+    @ApiModelProperty(value="操作", example = "DEL",required = true)
     private  String operate;
 
 }

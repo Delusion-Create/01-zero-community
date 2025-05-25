@@ -18,7 +18,7 @@ public class PropertyDetailDTO  {
     private  String prrdId;
 
     @ApiModelProperty(value="材料类型", example = "001",required = true)
-    private  String security;//00sec1身份证,002购房合同,003维修基金,004契税
+    private  String securities;//00sec1身份证,002购房合同,003维修基金,004契税
 
     @ApiModelProperty(value="是否缴费", example = "是",required = true)
     private  boolean isTrue;
