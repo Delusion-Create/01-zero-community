@@ -1,5 +1,8 @@
 package com.zeroone.star.patrolmgt.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.zeroone.star.patrolmgt.entity.InspectionPlan;
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.InspectionPlanApis;
@@ -26,7 +29,9 @@ public class InspectionPlanController implements InspectionPlanApis{
     @GetMapping("/query-plan-list")
     @Override
     public JsonVO<PageDTO<PlanDTO>> queryPlanList(PlanQuery query) {
-        return JsonVO.success(planService.queryPlanList(query));
+        Page<InspectionPlan> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        IPage<PlanDTO> result = planService.queryPlanList(page, query);
+        return JsonVO.success((PageDTO<PlanDTO>) result);
     }
 
     @ApiOperation("获取巡检计划详情")

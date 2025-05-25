@@ -15,10 +15,11 @@ public class PlanDTO{
      */
     private String inspectionPlanName;
 
+
     /**
      * 路线名
      */
-    private String RouteName;
+    private String routeName;
 
     /**
      * 执行周期 (例如：每天, 每周, 每月等)
@@ -40,6 +41,7 @@ public class PlanDTO{
      */
     private Date endDate; // 或者 LocalDateTime endDate;
 
+    private String dateRange;
     /**
      * 开始时间 (格式如 HH:mm)
      */
@@ -49,6 +51,8 @@ public class PlanDTO{
      * 结束时间 (格式如 HH:mm)
      */
     private String endTime;
+
+    private String timeRange;
 
     /**
      * 任务提前时间（单位可能是分钟），默认为'30'
@@ -70,8 +74,4 @@ public class PlanDTO{
      */
     private String state;
 
-    /**
-     * 巡检人员
-     */
-    private String staffName;
 }
