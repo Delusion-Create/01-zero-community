@@ -165,7 +165,7 @@ const pureTableProps = ref<PureTableProps>({
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "巡查闽西",
+	title: "巡查明细",
 	columns: columns.value,
 });
 function handleReSearch() {
