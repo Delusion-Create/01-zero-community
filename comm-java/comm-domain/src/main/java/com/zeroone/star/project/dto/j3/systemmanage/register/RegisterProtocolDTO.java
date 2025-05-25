@@ -20,7 +20,7 @@ public class RegisterProtocolDTO implements Serializable {
     @ApiModelProperty(value = "用户注册协议",example = "注册协议条款的确认和接受...")
     private String userProtocol;
     @ApiModelProperty(value = "协议ID",example = "1")
-    private String protolcolId;
+    private String protocolId;
     @ApiModelProperty(value = "创建时间",example = "2023-01-10 16:44:22")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;

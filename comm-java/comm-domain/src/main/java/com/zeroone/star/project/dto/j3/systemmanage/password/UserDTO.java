@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 @Getter
@@ -18,8 +19,10 @@ public class UserDTO implements Serializable {
     private String userId;
 
     @ApiModelProperty(value = "旧密码", example = "123456",required = true)
+    @NotNull
     private String oldPwd;
 
     @ApiModelProperty(value = "新密码" , example = "121234",required = true)
+    @NotNull
     private String newPwd;
 }
