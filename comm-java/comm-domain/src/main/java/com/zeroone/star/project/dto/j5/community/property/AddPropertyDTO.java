@@ -49,14 +49,14 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "地址",example = "北京中路999号")
     private String address;
 
-    @NotBlank(message = "小区Id不能为空")
+    //@NotBlank(message = "小区Id不能为空")
     @ApiModelProperty(value = "小区Id",example = "23422")
     private String communityId;
 
     @ApiModelProperty(value = "楼栋编号",example = "一号楼")
     private String floorNum;
 
-    @NotBlank(message = "楼号Id不能为空")
+    //@NotBlank(message = "楼号Id不能为空")
     @ApiModelProperty(value = "楼号Id",example = "1311")
     private String floorId;
 
