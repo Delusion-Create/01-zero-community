@@ -16,12 +16,13 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
-import io.swagger.annotations.ApiModelProperty;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.zeroone.star.orgmanager.service.SchedulingService;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -32,14 +33,14 @@ import java.util.List;
 @RequestMapping("/orgmanager/scheduling")
 @Api(tags = "排班设置接口")
 public class SchedulingController implements SchedulingApis {
-
-    @Autowired
-    private SchedulingService schedulingService;
-
     /**
      * 获取排班设置名称列表
      * @return
      */
+    @Resource
+    private SchedulingService schedulingService;
+
+
     @ApiOperation("获取排班设置名称列表")
     @GetMapping("/queryName")
     @Override
@@ -86,30 +87,39 @@ public class SchedulingController implements SchedulingApis {
     }
 
     @Override
-    @ApiModelProperty(value = "删除排班设置")
-    @GetMapping("/delete")
-    public JsonVO scheduleDelete(int schedule_id) {
-        return null;
+    @ApiOperation(value = "删除排班设置")
+    @DeleteMapping("/delete/{scheduleId}")
+    public JsonVO scheduleDelete(@PathVariable long scheduleId) {
+
+        return schedulingService.scheduleDelete(scheduleId);
     }
 
     @Override
-    @ApiModelProperty(value = "启用/停用排班设置")
-    @GetMapping("/status")
-    public JsonVO scheduleStatus(int schedule_id, int status) {
-        return null;
+    @ApiOperation(value = "启用/停用排班设置")
+    @PutMapping("/status")
+    public JsonVO scheduleStatus(@RequestParam long scheduleId,
+                                 @RequestParam int status)
+    {
+        return schedulingService.scheduleStatus(scheduleId,status);
+
     }
 
     @Override
-    @ApiModelProperty(value = "获取排班设置详情")
-    @GetMapping("/change")
-    public JsonVO<ScheduleClassChangeVO> scheduleChange(int schedule_id) {
-        return null;
+    @ApiOperation(value = "获取排班设置详情")
+    @GetMapping("/schedule/{scheduleId}")
+    public JsonVO<ScheduleClassChangeVO> scheduleChange(@PathVariable long scheduleId){
+
+        return schedulingService.scheduleChange(scheduleId);
     }
 
     @Override
-    @ApiModelProperty(value = "获取关联人员列表（条件+分页）")
+    @ApiOperation(value = "获取关联人员列表（条件+分页）")
     @GetMapping("/staff")
-    public JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int schedule_id) {
+    public JsonVO<PageDTO<ScheduleClassStaffVO>> schedulePeople(@RequestParam long pageIndex,
+                                                                @RequestParam long pageSize,
+                                                                @RequestParam long scheduleId)
+    {
+        PageDTO<ScheduleClassStaffVO> pageDTO=schedulingService.schedulePeople(pageIndex,pageSize,scheduleId);
         return null;
     }
 

@@ -10,7 +10,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
+import com.zeroone.star.project.vo.j4.orgmanager.*;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
@@ -104,32 +104,32 @@ public interface SchedulingApis {
 
     /**
      * @描述 排班删除
-     * @param schedule_id
+     * @param scheduleId
      * @return
      */
-    JsonVO scheduleDelete(int  schedule_id);
+    JsonVO scheduleDelete(long  scheduleId);
 
     /**
-     * @描述 修改排班状态(启用/停用)
-     * @param schedule_id
+     * @param scheduleId
      * @param status
      * @return
+     * @描述 修改排班状态(启用 / 停用)
      */
-    JsonVO scheduleStatus(int  schedule_id,int status);
+    JsonVO scheduleStatus(long  scheduleId,int status);
 
     /**
      * @描述 查询排班详细信息
-     * @param schedule_id
+     * @param scheduleId
      * @return
      */
-    JsonVO<ScheduleClassChangeVO> scheduleChange(int  schedule_id);
+    JsonVO<ScheduleClassChangeVO> scheduleChange(long  scheduleId);
 
     /**
      * @描述 查询排班人员列表
-     * @param schedule_id
+     * @param scheduleId
      * @return
      */
-    JsonVO<PageDTO<ScheduleClassSatffVO>> schedulePeopele(int  schedule_id);
+    JsonVO<PageDTO<ScheduleClassStaffVO>> schedulePeople( long pageIndex, long pageSize, long scheduleId);
 
     /* 1. 添加关联人员
     @param dto

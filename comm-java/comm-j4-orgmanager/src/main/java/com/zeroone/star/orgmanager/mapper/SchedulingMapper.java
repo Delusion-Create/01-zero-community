@@ -25,4 +25,5 @@ public interface SchedulingMapper {
 
     @Select("select * from schedule_classes where schedule_id=#{dId}")
     ScheduleClasses selectScheduleById(String dId);
+    void schedulingDelete(long scheduleId);
 }
