@@ -1,10 +1,8 @@
 package com.zeroone.star.reportconfiguration.service;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.count.CountAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.count.CountDTO;
-import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCCFooter;
 
 import java.util.List;
