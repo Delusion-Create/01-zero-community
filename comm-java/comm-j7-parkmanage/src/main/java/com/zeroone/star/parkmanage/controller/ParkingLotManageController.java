@@ -1,5 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.ParkingLotManagerService;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingAreaDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -10,11 +12,14 @@ import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
 import org.springframework.web.bind.annotation.*;
+import com.zeroone.star.project.vo.*;
 
 import java.util.List;
 
@@ -26,11 +31,17 @@ import java.util.List;
 @RestController
 @RequestMapping("/park-manage/parking-lot-manage")
 @Api(tags = "停车场管理")
+@RequiredArgsConstructor
 public class ParkingLotManageController implements ParkingLotManageApis {
+    private final ParkingLotManagerService parkingLotManagerService;
 
     @ApiOperation("获取停车场名称列表")
     @PostMapping("list-parkingArea-name")
-    public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {return null;}
+    public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {
+        ParkingAreaDTO parkingAreaDTO = new ParkingAreaDTO();
+        BeanUtils.copyProperties(requestParam, parkingAreaDTO);
+        return JsonVO.success(parkingLotManagerService.listParkingAreaName(parkingAreaDTO));
+    }
 
     @ApiOperation(value = "删除停车场")
     @DeleteMapping
