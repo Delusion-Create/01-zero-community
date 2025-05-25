@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 /**
  * <p>
  * 描述： 业主反馈数据传输模型
@@ -18,5 +20,11 @@ public class NotepadDTO extends AddNotepadDTO{
 
     @ApiModelProperty(value = "反馈id", example = "102022082133420005")
     private String noteId;
+
+    @ApiModelProperty(value="创建的时间",example = "2023-05-23 14:05:05")
+    private LocalDateTime createTime;
+
+    @ApiModelProperty(value="登记人",example = "张三")
+    private String createUserName;
 
 }
