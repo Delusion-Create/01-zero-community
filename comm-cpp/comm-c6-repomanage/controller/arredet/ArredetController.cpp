@@ -105,5 +105,6 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>Arredet
 
 	//// Ӱ��ɹ����
 	//return response;
+	return{};
 }
 

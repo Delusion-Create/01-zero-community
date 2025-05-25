@@ -1,6 +1,6 @@
 ﻿experem:
  get:
-  summary: 获取预缴费用提醒列表
+  summary: 获取预缴费用提醒列表（条件+分页）
  export:
   summary: 导出预缴费用提醒
   summary2: 导出到期费用提醒
@@ -28,12 +28,12 @@
   Telephone: 业主手机号
   Expenses: 费用项
  query:
-  summary: 获取到期费用提醒列表
+  summary: 获取到期费用提醒列表（条件+分页）
   Expenses: 物业费
   Name: 张三
 
 arredet:
- query: 获取欠费明细列表 
+ query: 获取欠费明细列表（条件+分页） 
  export: 导出欠费明细
  id: 费用编号
  room: 房号 
@@ -242,7 +242,7 @@ fee-summary.field:
  reportTime: 数据生成时间
 expedet:
  get: 
-  summary: 获取费用明细列表
+  summary: 获取费用明细列表（条件+分页）
  field:
   startTime: 开始时间
   endTime: 结束时间
@@ -257,7 +257,7 @@ expedet:
 
 oerpaydet-catalog:
  get: 
-  summary: 获取业主缴费明细列表 
+  summary: 获取业主缴费明细列表（条件+分页） 
  field:
   feeCategory: 项目大类
   feeItem: 收费项目
@@ -303,7 +303,7 @@ common:
  totalRecords: 总记录数
 
 payet:
- list: 获取缴费明细列表
+ list: 获取缴费明细列表（条件+分页）
  export: 导出缴费明细
  orderNumber: 订单号
  houseNumberPropertyOwner: 房号 / 业主
