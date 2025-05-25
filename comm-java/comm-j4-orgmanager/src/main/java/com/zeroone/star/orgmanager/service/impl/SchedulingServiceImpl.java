@@ -1,31 +1,26 @@
-package com.zeroone.star.orgmanager.impl;
+package com.zeroone.star.orgmanager.service.impl;
 
 import com.zeroone.star.orgmanager.mapper.SchedulingMapper;
 import com.zeroone.star.orgmanager.service.SchedulingService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.StaffWorkTimeDTO;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.ResultStatus;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class SchedulingServiceImpl implements SchedulingService {
-//
-//    @Resource
-//    private SchedulingMapper schedulingMapper;
+
+    @Resource
+    private SchedulingMapper schedulingMapper;
 
     @Override
     public JsonVO scheduleDelete(long schedule_id) {
-//
-//        schedulingMapper.schedulingDelete(schedule_id);
-        return JsonVO.success("成功删除排班任务");
+
+        schedulingMapper.schedulingDelete(schedule_id);
+          return JsonVO.success("成功删除排班任务");
     }
 
     @Override
@@ -42,7 +37,7 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     @Override
     public JsonVO<ScheduleClassChangeVO> scheduleChange(long scheduleId) {
-
+//
 //        ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
 //        scheduleClassChangeVO=schedulingMapper.schedulingChange(scheduleId);
 //
@@ -69,7 +64,7 @@ public class SchedulingServiceImpl implements SchedulingService {
 //            }
 //        }
 //
-//        scheduleClassChangeVO.setTimeList(workTimeDTOList);
+//       // scheduleClassChangeVO.setTimeList(workTimeDTOList);
 //
 //       return JsonVO.create(scheduleClassChangeVO, ResultStatus.UNAUTHORIZED);
 return null;
@@ -82,7 +77,7 @@ return null;
 //        pageDTO.setPageSize(pagesize);
 //        pageDTO.setPageIndex(pageIndex);
 //
-//
+
 
 
         return null;
