@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("meunmana")
 @Api(tags = "菜单项")
@@ -22,7 +24,8 @@ public class MenuPriviliegeTreeController implements MenuPriviliegeTreeApis {
     @Override
     @ApiOperation(value = "获取菜单名称树")
     @GetMapping("get-menuprivilegetree")
-    public JsonVO<MenuPrivilegeTreeDTO> getMenuPrivilegeTree() {
-        return null;
+    public JsonVO<List<MenuPrivilegeTreeDTO>> getMenuPrivilegeTree() {
+        List<MenuPrivilegeTreeDTO> menuPrivilegeTree = menuPriviliegeTreeService.getMenuPrivilegeTree();
+        return JsonVO.success(menuPrivilegeTree);
     }
 }

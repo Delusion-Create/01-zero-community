@@ -17,6 +17,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  */
 @SpringBootApplication
 @EnableDiscoveryClient
+@MapperScan("com.zeroone.star.menumana.mapper")
 public class MenuManaApplication {
 
     public static void main(String[] args) {
