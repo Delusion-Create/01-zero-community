@@ -11,44 +11,44 @@
 
 class ClassificationTableController : public oatpp::web::server::api::ApiController
 {
-	// ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
+	// å®šä¹‰æ§åˆ¶å™¨è®¿é—®å…¥å£
 	API_ACCESS_DECLARE(ClassificationTableController);
 public:
 	ENDPOINT_INFO(queryClassificationTable) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// å®šä¹‰æ¥å£æ ‡é¢˜
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repair_report.classificationtable.query"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
 		API_DEF_ADD_RSP_JSON_WRAPPER(ClassificationTablePageJsonVO);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
-		/*API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);*/
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("repair_report.classificationtable.start_date"), "2025-5-25", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("repair_report.classificationtable.end_date"), "2025-5-26", false);
 	}
-	ENDPOINT(API_M_GET, "/ClassificationTable/query", queryClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+	ENDPOINT(API_M_GET, "/repair-report/classification-table/query", queryClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(userQuery, ClassificationTableQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryClassificationTable(userQuery));
 	}
 
 	/**
-	 * µ¼³ö±¨ĞŞ·ÖÏî±¨±í½Ó¿Ú
+	 * å¯¼å‡ºæŠ¥ä¿®åˆ†é¡¹æŠ¥è¡¨æ¥å£
 	 */
 	ENDPOINT_INFO(exportExcelClassificationTable) {
 		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
 	}
-	// ¶¨Òå¶Ëµã
-	ENDPOINT(API_M_GET, "/ClassificationTable/export", exportExcelClassificationTable) {
+	// å®šä¹‰ç«¯ç‚¹
+	ENDPOINT(API_M_GET, "/repair-report/classification-table/export", exportExcelClassificationTable) {
 		return execExportExcel();
 	};
 
 private:
 	
 	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query);
-	// Ö´ĞĞÎÄ¼şµ¼³ö´¦Àí
+	// æ‰§è¡Œæ–‡ä»¶å¯¼å‡ºå¤„ç†
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportExcel();
 };
 
