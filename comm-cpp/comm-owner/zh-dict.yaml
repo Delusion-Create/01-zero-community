@@ -1,0 +1,31 @@
+owner:
+ selectlist:
+  summary: 选择业主列表
+ post:
+  summary: 添加业主
+ put:
+  summary: 修改业主
+ delete:
+  summary: 删除业主
+ field:
+  member_id: 业主成员ID(必填)
+  owner_id: 业主ID(必填)
+  b_id: 业务ID(必填)
+  name: 业主名称(必填)
+  age: 年龄(可选)
+  link: 联系人手机号（必填）
+  user_id: 用户ID(必填)
+  create_time: 创建时间(默认当前时间)
+  status_cd: 数据状态(默认0,可用)
+  owner_type_cd: 业主类型(默认1001,本人)
+  community_id: 小区ID(可选)
+  id_card: 身份证号码(默认"-1")
+  state: 业主成员状态(默认2000,审核完成)
+  owner_flag: 业主标识(默认1,真实业主)
+  sex: 性别(必填)
+  address: 家庭住址(可选)
+  accessKey: 门禁钥匙
+  remarks: 备注
+  room_id: 房屋编号
+  page: 页号
+  page_size: 序号
