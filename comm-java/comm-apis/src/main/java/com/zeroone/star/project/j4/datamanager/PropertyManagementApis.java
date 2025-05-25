@@ -1,13 +1,8 @@
 package com.zeroone.star.project.j4.datamanager;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
-import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -15,7 +10,10 @@ import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * @Author: dashuai
@@ -77,18 +75,19 @@ public interface PropertyManagementApis {
 
     /**
      * 条件查询物业公司
-     * @param query
+     * @param storeId
+     * @param storeName
+     * @param tel
      * @return
      */
-    JsonVO<String> queryCompany(CompanyQuery query);
+    JsonVO<String> queryCompany(String storeId, String storeName, String tel);
 
     /**
      * 分页查询物业公司
      *
-     * @param query
      * @return
      */
-    JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query);
+    JsonVO<PageDTO<CompanyVO>> queryPageCompany(Long pageNum, Long pageSize);
 
     /**
      * 新增物业公司

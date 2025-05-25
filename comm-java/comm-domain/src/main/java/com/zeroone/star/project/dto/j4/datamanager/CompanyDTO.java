@@ -9,12 +9,15 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 @Data
 @ApiModel(value = "物业公司新增和修改的条件")
 public class CompanyDTO implements Serializable {
+
+    @ApiModelProperty(value = "编号", example = "111111111")
+    private String storeId;
 
     @NotBlank(message = "公司名称不能为空")
     @ApiModelProperty(value = "公司名称", required = true, example = "坤坤物业")
@@ -39,14 +42,14 @@ public class CompanyDTO implements Serializable {
     @ApiModelProperty(value = "开通小区", example = "[\"A\", \"B\", \"C\"]")
     private List<String> community;
 
-    @ApiModelProperty(value = "功能", example = "[\"巡楼\", \"报表\", \"预约\"]")
+    @ApiModelProperty(value = "操作", example = "[\"巡楼\", \"报表\", \"预约\"]")
     private List<String> function;
 
     @NotNull(message = "成立日期不能为空")
     @ApiModelProperty(value = "成立日期", required = true, example = "2023-01-01")
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate createDate;
+    private Date createDate;
 
 
 
