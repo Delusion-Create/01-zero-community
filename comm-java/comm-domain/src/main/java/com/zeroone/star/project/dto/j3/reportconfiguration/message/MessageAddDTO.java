@@ -12,9 +12,9 @@ import javax.validation.constraints.NotNull;
 @ToString
 @ApiModel("报表信息添加")
 public class MessageAddDTO {
-    @ApiModelProperty(value = "报表组", example = "巡查报表",required = true)
+    @ApiModelProperty(value = "报表组", example = "groupId对应组名称",required = true)
     @NotBlank(message = "报表组不能为空")
-    private String groupName;
+    private String groupId;
 
     @ApiModelProperty(value = "选项标题", example = "月度销售报表",required = true)
     @NotBlank(message = "选项标题不能为空")
