@@ -13,6 +13,8 @@ package com.zeroone.star.project.j5.community.property;
         import javafx.beans.property.Property;
         import org.springframework.web.bind.annotation.GetMapping;
 
+        import java.util.List;
+
 /**
  * <p>
  * 描述：产权登记接口
@@ -37,7 +39,7 @@ public interface PropertyQueryApis {
      * @return 房屋产权详情
      */
 
-    JsonVO<PageDTO<PropertyDetailDTO>> queryPropertyDetail(PropertyDetailQuery query);
+    JsonVO<List<PropertyDetailDTO>> queryPropertyDetail(PropertyDetailQuery query);
 }
 
 

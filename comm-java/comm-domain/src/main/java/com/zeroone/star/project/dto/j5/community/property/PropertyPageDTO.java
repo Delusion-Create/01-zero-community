@@ -12,7 +12,7 @@ import lombok.Value;
  *
  * @author 苏坡man
  */
-@ApiModel("房屋产权传输模型")
+@ApiModel("房屋产权详情模型")
 @Data
 public class PropertyPageDTO {
 

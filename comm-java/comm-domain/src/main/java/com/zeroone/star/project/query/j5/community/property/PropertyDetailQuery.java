@@ -9,7 +9,7 @@ import javax.validation.constraints.Pattern;
 
 /**
  * <p>
- * 描述：查询房屋产权列表的参数
+ * 描述：查询房屋产权详情的参数
  * </p>
  * @author 苏坡man
  */
