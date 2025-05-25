@@ -1,8 +1,12 @@
 package com.zeroone.star.reportconfiguration.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.group.AddGroupDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
 import com.zeroone.star.project.j3.reportconfiguration.group.ReportGroupApis;
 import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportGroupQuery;
@@ -43,5 +47,30 @@ public class IReportGroupServiceImpl implements IReportGroupService {
         wrapper.select("group_id","name");
         List<ReportGroupDO> list = reportGroupMapper.selectList(wrapper);
         return ms.toVOlist(list);
+    }
+
+    @Override
+    public void saveGroup(AddGroupDTO addGroupDTO) {
+        ReportGroupDO reportGroupDO = new ReportGroupDO();
+        BeanUtil.copyProperties(addGroupDTO, reportGroupDO);
+        reportGroupMapper.insert(reportGroupDO);
+    }
+
+    @Override
+    public void removeGroup(String groupId) {
+        reportGroupMapper.deleteById(groupId);
+    }
+
+    @Override
+    public void updateGroup(GroupDTO groupDTO) {
+        String id = groupDTO.getGroupId();
+        ReportGroupDO dbGroup = reportGroupMapper.selectById(id);
+        if(BeanUtil.isEmpty(dbGroup)) {
+            throw new RuntimeException("更新失败");
+        }
+        ReportGroupDO reportGroupDO = new ReportGroupDO();
+        reportGroupDO.setGroup_id(id);
+        BeanUtil.copyProperties(groupDTO, reportGroupDO);
+        reportGroupMapper.updateById(reportGroupDO);
     }
 }
