@@ -9,6 +9,7 @@ import lombok.ToString;
 import org.hibernate.validator.constraints.Range;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
@@ -48,6 +49,7 @@ public class AddMenuItemDTO implements Serializable {
 
     /*排序id*/
     @Range(min=1, message = "排序ID最小值为1")
+    @NotNull
     @ApiModelProperty(value = "排序ID", example = "1",required = true)
     private Integer seq;
 
