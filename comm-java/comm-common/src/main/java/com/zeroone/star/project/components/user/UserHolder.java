@@ -11,6 +11,7 @@ import org.yaml.snakeyaml.util.UriEncoder;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.util.Arrays;
 
 /**
  * <p>
@@ -33,6 +34,18 @@ public class UserHolder {
      */
     @SuppressWarnings("MismatchedQueryAndUpdateOfCollection")
     public UserDTO getCurrentUser() throws Exception {
+        //原本逻辑
+        //real();
+
+        return UserDTO.builder()
+                .id(111111111)
+                .username("娴嬭瘯")
+                .roles(Arrays.asList("admin"))
+                .isEnabled((byte) 1).build();
+
+    }
+
+    public UserDTO  real() throws Exception{
         // 从Header中获取用户信息
         ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         if (servletRequestAttributes == null) {

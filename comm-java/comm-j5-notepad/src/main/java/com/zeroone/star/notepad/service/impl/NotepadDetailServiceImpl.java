@@ -56,7 +56,7 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, N
         return result;
     }
 
-    @SneakyThrows
+
     @Override
     @Transactional
     public void save(SaveNotepadDetailDTO notepadDTO) {
@@ -69,11 +69,11 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, N
 
         // 2.判断是否成功
         if (count == 0) {
-            throw new Exception("跟进进度失败");
+            throw new RuntimeException("跟进进度失败");
         }
     }
 
-    @SneakyThrows
+
     @Override
     @Transactional
     public void remove(DeleteNotepadDetailDTO notepadDTO) {
@@ -90,7 +90,7 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, N
         // 3.判断是否删除成功
         if (count == 0){
             log.error("删除跟进进度失败");
-            throw new Exception("删除跟进进度失败");
+            throw new RuntimeException("删除跟进进度失败,没有此跟进数据");
         }
     }
 }
