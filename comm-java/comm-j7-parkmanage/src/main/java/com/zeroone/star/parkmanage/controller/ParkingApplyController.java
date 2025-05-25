@@ -48,7 +48,11 @@ public class ParkingApplyController implements ParkingApplyApis {
     @GetMapping("query")
     @Override
     public JsonVO<PageDTO<AddApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query){
-        return null;
+        PageDTO<AddApplyDTO> result = parkingApplyService.queryParkingApply(query);
+
+        // 返回成功响应
+        return JsonVO.success(result);
+
     }
 
 
