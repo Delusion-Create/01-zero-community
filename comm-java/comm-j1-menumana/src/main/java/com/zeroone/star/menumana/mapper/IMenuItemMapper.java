@@ -9,6 +9,7 @@ import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
 import org.apache.ibatis.annotations.*;
 
+
 import java.util.List;
 
 /**
@@ -18,15 +19,15 @@ import java.util.List;
  */
 @Mapper
 public interface IMenuItemMapper extends BaseMapper<MenuItem> {
-    @Select("")
-    List<MenuItemDTO> selectMenuItem(MenuItemQuery query);
-
-    @Insert("")
-    Integer insertMenuItem(AddMenuItemDTO addMenuItemDTO);
-
-    @Delete("")
-    Integer deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO);
-
-    @Update("")
-    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
+//    @Select("")
+//    List<MenuItemDTO> selectMenuItem(MenuItemQuery query);
+//
+//    @Insert("")
+//    Integer insertMenuItem(AddMenuItemDTO addMenuItemDTO);
+//
+//    @Delete("")
+//    Integer deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO);
+//
+//    @Update("")
+//    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
 }
