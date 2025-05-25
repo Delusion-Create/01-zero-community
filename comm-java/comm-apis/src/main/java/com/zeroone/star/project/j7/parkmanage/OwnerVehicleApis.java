@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ImportVehicleResultVO;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
@@ -63,7 +64,7 @@ public interface OwnerVehicleApis {
      * @param carNumber
      * @return
      */
-    JsonVO<String> exportVehicle(@RequestParam(value = "carNumber", required = false, defaultValue = "AW2222") String carNumber);
+    JsonVO<String> exportVehicle( String carNumber);
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象
