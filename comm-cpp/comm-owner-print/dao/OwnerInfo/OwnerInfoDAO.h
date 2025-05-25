@@ -3,7 +3,7 @@
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
- @Date: 2022/10/25 14:21:55
+ @Date: 2022/10/25 14:23:49
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -17,19 +17,22 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _INTOHOUSE_MAPPER_
-#define _INTOHOUSE_MAPPER_
-
-#include "Mapper.h"
+#ifndef _OWNERINFO_DAO_
+#define _OWNERINFO_DAO_
+#include "BaseDAO.h"
 #include "../../domain/do/building_owner_room_rel/building_owner_room_relDO.h"
+#include "../../domain/query/OwnerInfo/OwnerInfoQuery.h"
 
 /**
- * 业主与房屋关系表字段匹配映射
+ * 入住房屋的数据库操作实现
  */
-class IntoHouseMapper : public Mapper<BuildingOwnerRoomRelDO>
+class OwnerInfoDAO : public BaseDAO
 {
 public:
-
+	// 插入数据
+	int insert(const BuildingOwnerRoomRelDO& iObj);
+	// 删除数据
+	int deleteById(std::string id);
 };
 
-#endif
+#endif#pragma once

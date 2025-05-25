@@ -21,8 +21,7 @@
 #include "ApiHelper.h"
 
 #include "test/TestContorller.h"
-#include "OwnerInfo/IntoHouseController.h"		// 入住房屋
-#include "OwnerInfo/OutHouseController.h"		// 退出房屋
+#include "OwnerInfo/OwnerInfoController.h"		// 入住房屋
 #include "PrintInfo/PrintRptController.h"		// 打印预存收据
 #include "PrintInfo/PrintSlipController.h"		// 打印预存小票
 
@@ -56,10 +55,8 @@ void Router::initRouter()
 //#ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
-	// 绑定入住房屋控制器
-	ROUTER_SIMPLE_BIND(IntoHouseController);
-	// 绑定退出房屋控制器
-	ROUTER_SIMPLE_BIND(OutHouseController);
+	// 绑定入住/退出房屋控制器
+	ROUTER_SIMPLE_BIND(OwnerInfoController);
 	// 绑定打印预存收据控制器
 	ROUTER_SIMPLE_BIND(PrintRptController);
 	// 绑定打印预存小票控制器

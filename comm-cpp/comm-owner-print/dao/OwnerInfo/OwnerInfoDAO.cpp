@@ -17,13 +17,18 @@
  limitations under the License.
 */
 #include "stdafx.h"
-#include "IntoHouseDAO.h"
+#include "OwnerInfoDAO.h"
 //#include "IntoHouseMapper.h"
 #include <sstream>
 
-int IntoHouseDAO::insert(const BuildingOwnerRoomRelDO& iObj) {
+int OwnerInfoDAO::insert(const BuildingOwnerRoomRelDO& iObj) {
 	string sql = "INSERT INTO building_owner_room_rel (`rel_id`, `owner_id`, `room_id`, `b_id`, `state`, `user_id`, `remark`, `create_time`, `status_cd`, `start_time`, `end_time`)"
 		" VALUES(? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? )";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s", iObj.getRel_id(), iObj.getOwner_id(), iObj.getRoom_id(), iObj.getB_id(), iObj.getState(),
 		iObj.getUser_id(), iObj.getRemark(), iObj.getCreate_time(), iObj.getStatus_cd(), iObj.getStart_time(), iObj.getEnd_time());
+}
+
+int OwnerInfoDAO::deleteById(std::string id) {
+	string sql = "DELETE FROM `building_owner_room_rel` WHERE `rel_id`=?";
+	return sqlSession->executeUpdate(sql, "%s", id);
 }

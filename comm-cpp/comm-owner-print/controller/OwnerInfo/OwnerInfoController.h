@@ -17,42 +17,50 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _INTOHOUSECONTROLLER_H_
-#define _INTOHOUSECONTROLLER_H_
+#ifndef _OWNERINFO_CONTROLLER_
+#define _OWNERINFO_CONTROLLER_
 
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/vo/OwnerInfo/IntoHouseVO.h"
-#include "domain/query/OwnerInfo/IntoHouseQuery.h"
-#include "domain/dto/OwnerInfo/IntoHouseDTO.h"
+#include "domain/query/OwnerInfo/OwnerInfoQuery.h"
+#include "domain/dto/OwnerInfo/OwnerInfoDTO.h"
+#include "domain/vo/OwnerInfo/OwnerInfoVO.h"
 
-// 定义API控制器使用宏
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
 /**
- * 入住房屋控制器
+ * 入住/退出房屋控制器
  */
-class IntoHouseController : public oatpp::web::server::api::ApiController // 继承控制器
+class OwnerInfoController : public oatpp::web::server::api::ApiController
 {
 	// 定义控制器访问入口
-	API_ACCESS_DECLARE(IntoHouseController);
-public: // 定义接口
+	API_ACCESS_DECLARE(OwnerInfoController);
+public:
 	ENDPOINT_INFO(queryIntoHouse) {
-		// 定义接口标题
-		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("IntoHouse.post.summary"));
+		// 定义入住房屋的标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("OwnerInfo.post.summary"));
 		// 定义默认授权参数
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	// 定义创建接口处理
+	// 定义创建入住房屋接口处理
 	ENDPOINT(API_M_POST, "/OwnerInfo/add-IntoHouse", queryIntoHouse, BODY_DTO(IntoHouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddIntoHouse(dto, authObject->getPayload()));
 	}
-private:
+
+	// 定义退出房屋接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OwnerInfo.delete.summary"), removeOutHouse, ListJsonVO<String>::Wrapper);
+	// 定义退出房屋处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/OwnerInfo/delete-OutHouse", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
+
+private: // 定义执行函数
+	// 执行入住房屋数据
 	StringJsonVO::Wrapper execAddIntoHouse(const IntoHouseAddDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 执行退出房屋数据
+	ListJsonVO<String>::Wrapper execRemoveOutHouse(const List<String>& ids);
+
 };
 
 #include OATPP_CODEGEN_END(ApiController)
-
-#endif // !_TESTCONTORLLER_H_
+#endif

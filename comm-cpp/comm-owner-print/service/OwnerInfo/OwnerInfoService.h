@@ -1,8 +1,9 @@
+#pragma once
 /*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
- @Date: 2022/10/25 10:58:42
+ @Date: 2022/10/25 11:08:56
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -16,18 +17,33 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#include "stdafx.h"
-#include "OutHouseController.h"
-#include "../../service/OwnerInfo/OutHouseService.h"
-#include "../ApiDeclarativeServicesHelper.h"
-#include "ExcelComponent.h"
-#include "SimpleDateTimeFormat.h"
+#ifndef _OWNERINFO_SERVICE_H_
+#define _OWNERINFO_SERVICE_H_
+#include "domain/vo/OwnerInfo/OwnerInfoVO.h"
+#include "domain/query/OwnerInfo/OwnerInfoQuery.h"
+#include "domain/dto/OwnerInfo/OwnerInfoDTO.h"
 
-ListJsonVO<String>::Wrapper OutHouseController::execRemoveOutHouse(const List<String>& ids)
+/**
+ * 入住/退出房屋的服务实现
+ */
+class OwnerInfoService
 {
-	// 定义返回数据对象
-	auto jvo = ListJsonVO<String>::createShared();
+public:
+	// 分页查询所有数据查询单个数据
 
+	// 保存数据
+	std::string saveData(const IntoHouseAddDTO::Wrapper& dto);
+	// 通过ID删除数据
+	bool removeData(const oatpp::List<oatpp::String>& ids);
+};
 
-	return jvo;
-}
+/**
+ * 示例服务实现，演示基础的示例服务实现
+ */
+class OutHouseService
+{
+public:
+
+};
+
+#endif

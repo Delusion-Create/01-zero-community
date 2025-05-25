@@ -34,9 +34,10 @@ class PrintRptController : public oatpp::web::server::api::ApiController // 继承
 {
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(PrintRptController);
-public: // 定义接口
+public: 
+	// 定义预存收据
 	ENDPOINT_INFO(queryPrintRpt) {
-		// 定义接口标题
+		// 定义标题
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("PrintRpt.post.summary"));
 		// 定义默认授权参数
 		API_DEF_ADD_AUTH();
@@ -49,6 +50,7 @@ public: // 定义接口
 		API_HANDLER_RESP_VO(execAddPrintRpt(dto, authObject->getPayload()));
 	}
 private:
+	// 执行打印预存收据函数
 	StringJsonVO::Wrapper execAddPrintRpt(const PrintRptAddDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 

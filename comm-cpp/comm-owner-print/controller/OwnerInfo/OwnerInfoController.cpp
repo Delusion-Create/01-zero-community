@@ -17,32 +17,32 @@
  limitations under the License.
 */
 #include "stdafx.h"
-#include "IntoHouseController.h"
-#include "../../service/OwnerInfo/IntoHouseService.h"
+#include "OwnerInfoController.h"
+#include "../../service/OwnerInfo/OwnerInfoService.h"
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-StringJsonVO::Wrapper IntoHouseController::execAddIntoHouse(const IntoHouseAddDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const IntoHouseAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
-	if (!dto->owner_id || !dto->room_id || !dto->user_id) 
+	if (!dto->owner_id || !dto->room_id || !dto->user_id)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
 	// 有效值校验
-	if (dto->owner_id->empty() || dto->room_id->empty() || dto->user_id->empty() ) 
+	if (dto->owner_id->empty() || dto->room_id->empty() || dto->user_id->empty())
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
 
 	// 定义一个Service
-	IntoHouseService service;
+	OwnerInfoService service;
 	// 执行数据新增
 	dto->setPayload(&payload);
 	std::string id = service.saveData(dto);
@@ -54,5 +54,30 @@ StringJsonVO::Wrapper IntoHouseController::execAddIntoHouse(const IntoHouseAddDT
 		jvo->fail("hello");
 	}
 	// 响应结果
+	return jvo;
+}
+
+ListJsonVO<String>::Wrapper OwnerInfoController::execRemoveOutHouse(const List<String>& ids)
+{
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	OwnerInfoService service;
+	// 执行数据删除
+	if (service.removeData(ids))
+	{
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+
 	return jvo;
 }

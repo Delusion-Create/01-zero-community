@@ -17,27 +17,43 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _OUTHOUSE_VO_
-#define _OUTHOUSE_VO_
+#ifndef _OWNERINFO_VO_
+#define _OWNERINFO_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/OwnerInfo/OutHouseDTO.h"
+#include "../../dto/OwnerInfo/OWNERINFODTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 示例显示JsonVO，用于响应给客户端的Json对象
+ * 显示入住房屋的JsonVO，用于响应给客户端的Json对象
+ */
+class IntoHouseJsonVO : public JsonVO<IntoHouseDTO::Wrapper> {
+	DTO_INIT(IntoHouseJsonVO, JsonVO<IntoHouseDTO::Wrapper>);
+};
+
+/**
+ * 分页显示入住房屋的JsonVO，用于响应给客户端的Json对象
+ */
+class IntoHousePageJsonVO : public JsonVO<IntoHousePageDTO::Wrapper> {
+	DTO_INIT(IntoHousePageJsonVO, JsonVO <IntoHousePageDTO::Wrapper>);
+};
+
+
+/**
+ * 显示退出房屋的JsonVO，用于响应给客户端的Json对象
  */
 class OutHouseJsonVO : public JsonVO<OutHouseDTO::Wrapper> {
 	DTO_INIT(OutHouseJsonVO, JsonVO<OutHouseDTO::Wrapper>)
 };
 
 /**
- * 示例分页显示JsonVO，用于响应给客户端的Json对象
+ * 分页显示退出房屋的JsonVO，用于响应给客户端的Json对象
  */
 class OutHousePageJsonVO : public JsonVO<OutHousePageDTO::Wrapper> {
 	DTO_INIT(OutHousePageJsonVO, JsonVO<OutHousePageDTO::Wrapper>);
 };
+
 
 #include OATPP_CODEGEN_END(DTO)
 

@@ -23,6 +23,7 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
+// 打印预存收据的执行函数
 StringJsonVO::Wrapper PrintRptController::execAddPrintRpt(const PrintRptAddDTO::Wrapper& dto, const PayloadDTO& payload) {
 	auto jvo = StringJsonVO::createShared();
 
