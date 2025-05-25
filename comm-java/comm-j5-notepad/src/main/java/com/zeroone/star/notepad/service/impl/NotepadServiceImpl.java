@@ -59,7 +59,6 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
      * @param addNotepadDTO 添加业主反馈参数
      * @return 将业主反馈的信息返回
      */
-    @Transactional
     @Override
     public NotePad addNotePad(AddNotepadDTO addNotepadDTO) {
         log.info("开始新增业主反馈：{}",addNotepadDTO);
@@ -68,8 +67,20 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         //保存
         boolean flag = save(notepad);
         if(!flag){
-            throw new RuntimeException();
+            throw new RuntimeException("保存失败");
         }
         return notepad;
+    }
+
+    @Override
+    public void modifyNotePad(NotepadDTO notepadDTO) {
+        //属性复制
+        NotePad notePad = BeanUtil.copyProperties(notepadDTO, NotePad.class);
+        notePad.setState("W");
+        //更新
+        boolean flag = updateById(notePad);
+        if (!flag){
+            throw new RuntimeException("保存失败");
+        }
     }
 }

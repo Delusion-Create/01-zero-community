@@ -49,6 +49,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @PutMapping("modify-notepad")
     @Override
     public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
+        notepadService.modifyNotePad(notepadDTO);
         return JsonVO.success("修改成功");
     }
 

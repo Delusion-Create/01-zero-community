@@ -10,4 +10,6 @@ public interface NotepadService {
     PageDTO<NotepadDTO> list(NotepadQuery query);
 
     NotePad addNotePad(AddNotepadDTO addNotepadDTO);
+
+    void modifyNotePad(NotepadDTO notepadDTO);
 }
