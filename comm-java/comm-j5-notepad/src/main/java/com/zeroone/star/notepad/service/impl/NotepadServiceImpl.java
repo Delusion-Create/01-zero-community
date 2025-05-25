@@ -39,6 +39,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
                 .like(StringUtils.isNotBlank(query.getRoomName()), NotePad::getRoomName, query.getRoomName())
                 .eq(StringUtils.isNotBlank(query.getState()), NotePad::getState, query.getState())
                 .eq(StringUtils.isNotBlank(query.getNoteType()), NotePad::getNoteType, query.getNoteType())
+                .eq(NotePad::getStatusCd, "0")
                 .orderByDesc(NotePad::getCreateTime)
                 .page(page);
         List<NotePad> records = result.getRecords();
@@ -64,6 +65,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         log.info("开始新增业主反馈：{}",addNotepadDTO);
         //属性复制
         NotePad notepad = BeanUtil.copyProperties(addNotepadDTO, NotePad.class);
+        notepad.setState("W");
         //保存
         boolean flag = save(notepad);
         if(!flag){
@@ -72,15 +74,33 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         return notepad;
     }
 
+    /**
+     * 更新业主反馈
+     * @param notepadDTO 已经修改的参数
+     */
     @Override
     public void updateNotePad(NotepadDTO notepadDTO) {
         //属性复制
         NotePad notePad = BeanUtil.copyProperties(notepadDTO, NotePad.class);
+        //将状态设为进行中
         notePad.setState("W");
         //更新
         boolean flag = updateById(notePad);
         if (!flag){
-            throw new RuntimeException("保存失败");
+            throw new RuntimeException("修改失败");
+        }
+    }
+
+    /**
+     * 根据id删除业主反馈
+     * @param notepadId 反馈id
+     */
+    @Override
+    public void removeNotePad(String notepadId)     {
+        log.info("删除业主反馈,删除的id是:{}",notepadId);
+        boolean flag = removeById(notepadId);
+        if(!flag){
+            throw new RuntimeException("删除失败");
         }
     }
 }

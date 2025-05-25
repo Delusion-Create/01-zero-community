@@ -12,4 +12,6 @@ public interface NotepadService {
     NotePad saveNotePad(AddNotepadDTO addNotepadDTO);
 
     void updateNotePad(NotepadDTO notepadDTO);
+
+    void removeNotePad(String noteId);
 }

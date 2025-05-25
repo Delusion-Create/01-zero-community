@@ -57,6 +57,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @DeleteMapping("remove-notepad-by-id")
     @Override
     public JsonVO<String> removeNotePad(String noteId) {
+        notepadService.removeNotePad(noteId);
         return JsonVO.success("删除成功");
     }
 }
