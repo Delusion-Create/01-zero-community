@@ -30,8 +30,8 @@ import javax.annotation.Resource;
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
  *
- * @author 你的名字 // TODO 修改为你的名字
- * @since 2025-05-19 // TODO 修改为当前日期
+ * @author Susu
+ * @since 2025-05-19
  */
 @Service // 标记这是一个 Spring Service Bean
 public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, Susu_InspectionPoint> implements IPatrolPointService { // 继承 ServiceImpl，并实现 Service 接口

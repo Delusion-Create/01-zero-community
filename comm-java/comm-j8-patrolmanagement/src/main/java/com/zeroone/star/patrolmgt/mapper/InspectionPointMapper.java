@@ -15,8 +15,8 @@ import org.apache.ibatis.annotations.Param;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 你的名字 // TODO 修改为你的名字
- * @since 2025-05-19 // TODO 修改为当前日期
+ * @author Susu
+ * @since 2025-05-19
  */
 @Mapper // 标记这是一个 MyBatis Mapper 接口
 public interface InspectionPointMapper extends BaseMapper<Susu_InspectionPoint> { // 继承 BaseMapper，指定操作的 Entity 为 InspectionPoint

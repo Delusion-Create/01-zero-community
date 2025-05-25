@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author Susu // TODO 修改为你的名字
+ * @author Susu //
  * @version 1.0.0
  */
 public interface PointApis {

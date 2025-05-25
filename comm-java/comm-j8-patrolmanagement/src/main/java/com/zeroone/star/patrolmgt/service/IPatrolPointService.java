@@ -14,8 +14,8 @@ import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 你的名字 // TODO 修改为你的名字
- * @since 2025-05-19 // TODO 修改为当前日期
+ * @author Susu
+ * @since 2025-05-19
  */
 public interface IPatrolPointService extends IService<Susu_InspectionPoint> { // 继承 IService，指定主实体为 InspectionPoint
 

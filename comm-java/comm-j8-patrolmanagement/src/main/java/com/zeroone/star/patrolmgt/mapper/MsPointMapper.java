@@ -15,7 +15,7 @@ import org.mapstruct.Mapper;
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
  *
- * @author 你的名字 // TODO 修改为你的名字
+ * @author Susu
  * @version 1.0.0
  */
 @Mapper(componentModel = "spring") // componentModel = "spring" 让 MapStruct 生成的实现类作为 Spring Bean
