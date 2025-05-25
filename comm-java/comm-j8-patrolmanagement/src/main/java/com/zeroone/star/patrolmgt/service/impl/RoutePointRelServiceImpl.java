@@ -1,6 +1,6 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
-import com.zeroone.star.patrolmgt.entity.RoutePointRelDO;
+import com.zeroone.star.patrolmgt.entity.yuxixia_DO;
 import com.zeroone.star.patrolmgt.mapper.RoutePointRelMapper;
 import com.zeroone.star.patrolmgt.service.RoutePointRelService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -22,7 +22,7 @@ import java.util.List;
  * @since 2025-05-20
  */
 @Service
-public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, RoutePointRelDO> implements RoutePointRelService {
+public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, yuxixia_DO> implements RoutePointRelService {
 
     @Autowired
     private RoutePointRelMapper routePointRelMapper;
@@ -37,11 +37,11 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, R
                 // 创建MsRoutePointRelMapperImpl对象
                 MsRoutePointRelMapperImpl msRoutePointRelMapper = new MsRoutePointRelMapperImpl();
                 // 调用routePointRel方法，将addRoutePointRel参数传入，将dto转化成do对象
-                RoutePointRelDO routePointRelDO = msRoutePointRelMapper.routePointRel(addRoutePointRel);
+                yuxixia_DO yuxixiaDO = msRoutePointRelMapper.routePointRel(addRoutePointRel);
                 // 调用routePointRelMapper的updateById方法，将routePointRel参数传入
-                routePointRelMapper.updateById(routePointRelDO);
+                routePointRelMapper.updateById(yuxixiaDO);
             // 将返回的值添加到resultList中
-            resultList.add(routePointRelDO.getInspectionId());
+            resultList.add(yuxixiaDO.getInspectionId());
             }
             // 返回成功信息
             return JsonVO.success(resultList);
@@ -60,9 +60,9 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, R
         // 创建MsRoutePointRelMapperImpl对象
         MsRoutePointRelMapperImpl msRoutePointRelMapper = new MsRoutePointRelMapperImpl();
         // 根据传入的参数获取RoutePointRel对象，，将dto转化成do对象
-        RoutePointRelDO routePointRelDO = msRoutePointRelMapper.routePointRel(routePointRelModifyImagesDTO);
+        yuxixia_DO yuxixiaDO = msRoutePointRelMapper.routePointRel(routePointRelModifyImagesDTO);
         // 更新RoutePointRel对象
-        routePointRelMapper.updateById(routePointRelDO);
+        routePointRelMapper.updateById(yuxixiaDO);
         // 返回成功信息
         return JsonVO.success("成功");
     }
@@ -79,15 +79,15 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, R
         // 设置状态码
         addRoutePointRel.setStatusCd(status);
         // 获取创建时间
-       String creatTime=baseMapper.selectCreatTime(inspectionId);
+       String creatTime=routePointRelMapper.selectCreatTime(inspectionId);
 
         // 创建MsRoutePointRelMapperImpl对象
         MsRoutePointRelMapperImpl msRoutePointRelMapper = new MsRoutePointRelMapperImpl();
         // 调用routePointRel方法，将addRoutePointRel参数传入,
-        RoutePointRelDO routePointRelDO = msRoutePointRelMapper.routePointRel(addRoutePointRel);
+        yuxixia_DO yuxixiaDO = msRoutePointRelMapper.routePointRel(addRoutePointRel);
         // 更新routePointRel
         try{
-        baseMapper.updateById(routePointRelDO);
+        routePointRelMapper.updateById(yuxixiaDO);
         }catch (Exception e){
             e.printStackTrace();
         }
