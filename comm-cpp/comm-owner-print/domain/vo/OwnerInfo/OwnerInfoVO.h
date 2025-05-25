@@ -25,34 +25,47 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-/**
- * 显示入住房屋的JsonVO，用于响应给客户端的Json对象
- */
-class IntoHouseJsonVO : public JsonVO<IntoHouseDTO::Wrapper> {
-	DTO_INIT(IntoHouseJsonVO, JsonVO<IntoHouseDTO::Wrapper>);
+
+class OwnerInfoJsonVO : public JsonVO<OwnerInfoDTO::Wrapper> {
+	DTO_INIT(OwnerInfoJsonVO, JsonVO<OwnerInfoDTO::Wrapper>);
 };
 
 /**
  * 分页显示入住房屋的JsonVO，用于响应给客户端的Json对象
  */
-class IntoHousePageJsonVO : public JsonVO<IntoHousePageDTO::Wrapper> {
-	DTO_INIT(IntoHousePageJsonVO, JsonVO <IntoHousePageDTO::Wrapper>);
+class OwnerInfoPageJsonVO : public JsonVO<OwnerInfoPageDTO::Wrapper> {
+	DTO_INIT(OwnerInfoPageJsonVO, JsonVO <OwnerInfoPageDTO::Wrapper>);
 };
 
 
 /**
- * 显示退出房屋的JsonVO，用于响应给客户端的Json对象
+ * 显示入住房屋的JsonVO，用于响应给客户端的Json对象
  */
-class OutHouseJsonVO : public JsonVO<OutHouseDTO::Wrapper> {
-	DTO_INIT(OutHouseJsonVO, JsonVO<OutHouseDTO::Wrapper>)
-};
-
-/**
- * 分页显示退出房屋的JsonVO，用于响应给客户端的Json对象
- */
-class OutHousePageJsonVO : public JsonVO<OutHousePageDTO::Wrapper> {
-	DTO_INIT(OutHousePageJsonVO, JsonVO<OutHousePageDTO::Wrapper>);
-};
+//class IntoHouseJsonVO : public JsonVO<IntoHouseDTO::Wrapper> {
+//	DTO_INIT(IntoHouseJsonVO, JsonVO<IntoHouseDTO::Wrapper>);
+//};
+//
+///**
+// * 分页显示入住房屋的JsonVO，用于响应给客户端的Json对象
+// */
+//class IntoHousePageJsonVO : public JsonVO<IntoHousePageDTO::Wrapper> {
+//	DTO_INIT(IntoHousePageJsonVO, JsonVO <IntoHousePageDTO::Wrapper>);
+//};
+//
+//
+///**
+// * 显示退出房屋的JsonVO，用于响应给客户端的Json对象
+// */
+//class OutHouseJsonVO : public JsonVO<OutHouseDTO::Wrapper> {
+//	DTO_INIT(OutHouseJsonVO, JsonVO<OutHouseDTO::Wrapper>)
+//};
+//
+///**
+// * 分页显示退出房屋的JsonVO，用于响应给客户端的Json对象
+// */
+//class OutHousePageJsonVO : public JsonVO<OutHousePageDTO::Wrapper> {
+//	DTO_INIT(OutHousePageJsonVO, JsonVO<OutHousePageDTO::Wrapper>);
+//};
 
 
 #include OATPP_CODEGEN_END(DTO)

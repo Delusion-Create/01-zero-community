@@ -23,7 +23,8 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const IntoHouseAddDTO::Wrapper& dto, const PayloadDTO& payload)
+// 入住房屋的实现
+StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const OwnerInfoAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
@@ -51,33 +52,62 @@ StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const IntoHouseAddDT
 	}
 	else
 	{
-		jvo->fail("hello");
+		jvo->fail("");
 	}
 	// 响应结果
 	return jvo;
 }
 
-ListJsonVO<String>::Wrapper OwnerInfoController::execRemoveOutHouse(const List<String>& ids)
+// 解除绑定房屋的实现
+StringJsonVO::Wrapper OwnerInfoController::execModifyOutHouse(const OwnerInfoDTO::Wrapper& dto, const PayloadDTO& payload) 
 {
 	// 定义返回数据对象
-	auto jvo = ListJsonVO<String>::createShared();
+	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (ids->empty())
+	if (!dto->rel_id)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
 	// 定义一个Service
 	OwnerInfoService service;
-	// 执行数据删除
-	if (service.removeData(ids))
+	// 执行数据修改
+	dto->setPayload(&payload);
+	if (service.updateData(dto)) 
 	{
-		jvo->success(ids);
+		jvo->success(dto->rel_id);
 	}
 	else
 	{
-		jvo->fail(nullptr);
+		jvo->fail(dto->rel_id);
 	}
-
+	//响应结果
 	return jvo;
 }
+
+
+
+//ListJsonVO<String>::Wrapper OwnerInfoController::execRemoveOutHouse(const List<String>& ids)
+//{
+//	// 定义返回数据对象
+//	auto jvo = ListJsonVO<String>::createShared();
+//	// 参数校验
+//	if (ids->empty())
+//	{
+//		jvo->init(nullptr, RS_PARAMS_INVALID);
+//		return jvo;
+//	}
+//	// 定义一个Service
+//	OwnerInfoService service;
+//	// 执行数据删除
+//	if (service.removeData(ids))
+//	{
+//		jvo->success(ids);
+//	}
+//	else
+//	{
+//		jvo->fail(nullptr);
+//	}
+//
+//	return jvo;
+//}

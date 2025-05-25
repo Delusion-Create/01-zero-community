@@ -31,6 +31,8 @@ class OwnerInfoDAO : public BaseDAO
 public:
 	// 插入数据
 	int insert(const BuildingOwnerRoomRelDO& iObj);
+	// 修改数据
+	int update(const BuildingOwnerRoomRelDO& uObj);
 	// 删除数据
 	int deleteById(std::string id);
 };

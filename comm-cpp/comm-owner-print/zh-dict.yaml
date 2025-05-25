@@ -3,7 +3,7 @@
 OwnerInfo:
  post:
   summary: 入住房屋
- delete:
+ modify:
   summary: 退出房屋
  field:
   rel_id: 关系id

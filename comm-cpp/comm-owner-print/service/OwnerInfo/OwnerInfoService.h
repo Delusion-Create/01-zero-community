@@ -32,18 +32,11 @@ public:
 	// 分页查询所有数据查询单个数据
 
 	// 保存数据
-	std::string saveData(const IntoHouseAddDTO::Wrapper& dto);
+	std::string saveData(const OwnerInfoAddDTO::Wrapper& dto);
+	// 修改数据
+	bool updateData(const OwnerInfoDTO::Wrapper& dte);
 	// 通过ID删除数据
 	bool removeData(const oatpp::List<oatpp::String>& ids);
-};
-
-/**
- * 示例服务实现，演示基础的示例服务实现
- */
-class OutHouseService
-{
-public:
-
 };
 
 #endif
