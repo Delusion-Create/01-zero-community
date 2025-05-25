@@ -15,5 +15,5 @@ alex:
   handle_time: 处理时间
   processor_status: 处理人状态
   request_content: 报修内容
-  details: 获取报修明细
-  export: 导出报修明细报表
+  details: 获取报修明细列表（条件+分页）
+  export: 导出报修明细
