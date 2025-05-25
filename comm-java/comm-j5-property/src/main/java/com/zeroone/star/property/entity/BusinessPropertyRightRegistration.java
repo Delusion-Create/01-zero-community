@@ -2,7 +2,6 @@ package com.zeroone.star.property.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -14,7 +13,7 @@ import lombok.Setter;
  * 
  * </p>
  *
- * @author supoman
+ * @author Jungle
  * @since 2025-05-24
  */
 @Getter
@@ -27,7 +26,6 @@ public class BusinessPropertyRightRegistration implements Serializable {
     /**
      * 主键id
      */
-    @TableId
     private String prrId;
 
     private String bId;

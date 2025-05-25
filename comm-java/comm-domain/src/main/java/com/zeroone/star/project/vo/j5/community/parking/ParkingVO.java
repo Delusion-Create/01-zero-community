@@ -53,8 +53,8 @@ public class ParkingVO {
     /*@ApiModelProperty(value = "", example = "0")
     private String total;*/
 
-   /* @ApiModelProperty(value = "单元id", example = "742023120517690335")
-    private String unitId;*/
+    @ApiModelProperty(value = "单元id", example = "742023120517690335")
+    private String unitId;
 
     @ApiModelProperty(value = "单元编号", example = "1")
     private String unitNum;

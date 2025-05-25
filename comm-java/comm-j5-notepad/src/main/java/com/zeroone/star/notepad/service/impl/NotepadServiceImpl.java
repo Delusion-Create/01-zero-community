@@ -1,0 +1,54 @@
+package com.zeroone.star.notepad.service.impl;
+
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.notepad.entity.NotePad;
+import com.zeroone.star.notepad.mapper.NotepadMapper;
+import com.zeroone.star.notepad.service.NotepadService;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
+import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@Slf4j
+public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> implements NotepadService {
+
+    /**
+     * 分页查询业主反馈
+     * @param query 分页查询参数
+     * @return 返回分页查询的结果
+     */
+    @Override
+    public PageDTO<NotepadDTO> list(NotepadQuery query) {
+        log.info("分页查询成功");
+        if(query.getPageIndex() <= 0 || query.getPageSize() <= 0){
+            throw new RuntimeException("分页查询参数有误");
+        }
+        Page<NotePad> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        //分页查询结果
+        Page<NotePad> result = this.lambdaQuery()
+                .select(NotePad::getNoteId, NotePad::getRoomId, NotePad::getRoomName, NotePad::getObjName, NotePad::getLink, NotePad::getNoteType, NotePad::getTitle, NotePad::getCreateUserId, NotePad::getCreateUserName, NotePad::getState, NotePad::getCreateTime)
+                .like(StringUtils.isNotBlank(query.getRoomName()), NotePad::getRoomName, query.getRoomName())
+                .eq(StringUtils.isNotBlank(query.getState()), NotePad::getState, query.getState())
+                .eq(StringUtils.isNotBlank(query.getNoteType()), NotePad::getNoteType, query.getNoteType())
+                .orderByDesc(NotePad::getCreateTime)
+                .page(page);
+        List<NotePad> records = result.getRecords();
+        //将数据集合转换为dto
+        List<NotepadDTO> list = BeanUtil.copyToList(records, NotepadDTO.class);
+        list.forEach(i -> log.info("{}",  i));
+        //封装返回
+        PageDTO<NotepadDTO> pageDTO = new PageDTO<>();
+        pageDTO.setPageIndex(result.getCurrent());
+        pageDTO.setPageSize(result.getSize());
+        pageDTO.setRows(list);
+        pageDTO.setTotal(result.getTotal());
+        return pageDTO;
+    }
+}

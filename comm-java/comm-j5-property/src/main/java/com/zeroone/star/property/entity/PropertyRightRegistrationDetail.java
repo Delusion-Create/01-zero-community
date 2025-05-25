@@ -1,9 +1,7 @@
 package com.zeroone.star.property.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -14,7 +12,7 @@ import lombok.Setter;
  * 
  * </p>
  *
- * @author supoman
+ * @author Jungle
  * @since 2025-05-24
  */
 @Getter
@@ -25,15 +23,14 @@ public class PropertyRightRegistrationDetail implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * * 主键id
+     * 主键id
      */
-    @TableId
+    @TableId(value = "prrd_id", type = IdType.ASSIGN_ID)
     private String prrdId;
 
     /**
      * 产权登记id
      */
-    @TableId
     private String prrId;
 
     /**
