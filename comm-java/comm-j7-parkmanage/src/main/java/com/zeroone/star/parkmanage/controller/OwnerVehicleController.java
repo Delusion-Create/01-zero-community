@@ -1,10 +1,17 @@
 package com.zeroone.star.parkmanage.controller;
 
+import cn.hutool.core.util.IdUtil;
+import com.zeroone.star.parkmanage.entity.BuildingOwner;
+import com.zeroone.star.parkmanage.entity.OwnerVehicle;
+import com.zeroone.star.parkmanage.service.BuildingOwnerService;
+import com.zeroone.star.parkmanage.service.OwnerVehicleService;
+import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -33,6 +40,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 public class OwnerVehicleController implements OwnerVehicleApis {
+
+    @Autowired
+    private OwnerVehicleService ownerVehicleService;
+
+    @Autowired
+    private MsOwnerVehicleMapper ms;
+
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
@@ -97,14 +111,79 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation("添加车辆")
     @Override
     public JsonVO<String> addCar(@RequestBody AddCarDTO addCarDTO) {
-        return JsonVO.success(null);
+        // 判断必填项是否为空
+        if (addCarDTO.getCarNum() == null) {
+            return JsonVO.fail("车牌号不能为空");
+        }
+
+        if (addCarDTO.getCarType() == null) {
+            return JsonVO.fail("车类型不能为空");
+        }
+
+        if (addCarDTO.getLeaseType() == null) {
+            return JsonVO.fail("车牌类型不能为空");
+        }
+
+        if (addCarDTO.getCarNum() == null) {
+            return JsonVO.fail("车牌号不能为空");
+        }
+
+        if (addCarDTO.getOwnerId() == null) {
+            return JsonVO.fail("业主未选择");
+        }
+
+        if (addCarDTO.getPsId() == null) {
+            return JsonVO.fail("车位未选择");
+        }
+
+        if (addCarDTO.getLeaseType() == "H") {
+            if (addCarDTO.getStartTime() == null || addCarDTO.getEndTime() == null) {
+                return JsonVO.fail("起租时间或结组时间不能为空");
+            }
+        }
+
+        // 将addCarDTO转为ownerVehicle
+        OwnerVehicle ownerVehicle = ms.addCarDTOToDo(addCarDTO);
+
+        // 设置字段值
+        ownerVehicle.setBId(IdUtil.getSnowflakeNextIdStr());
+
+        // 调用service
+
+        return JsonVO.success("添加成功");
     }
 
     @PutMapping("/modify-car")
     @ApiOperation("修改车辆")
     @Override
     public JsonVO<String> modifyCar(@RequestBody CarDTO carDTO) {
-        return JsonVO.success(null);
+        // 判断必填项是否为空
+        if (carDTO.getCarNum() == null) {
+            return JsonVO.fail("车牌号不能为空");
+        }
+
+        if (carDTO.getCarType() == null) {
+            return JsonVO.fail("车类型不能为空");
+        }
+
+        if (carDTO.getLeaseType() == "H") {
+            if (carDTO.getStartTime() == null || carDTO.getEndTime() == null) {
+                return JsonVO.fail("起租时间或结组时间不能为空");
+            }
+        }
+
+        // 根据汽车id查询当前车牌号
+
+        // 判断当前车牌号和修改后的车牌号是否一致
+
+        // 如果不一致，则查询修改后的车牌号的车辆数量
+
+        // 如果大于1，则返回车牌号重复
+
+        // 调用service
+
+
+        return JsonVO.success("");
     }
 
     @GetMapping("/query-all")
