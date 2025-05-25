@@ -1,7 +1,7 @@
 package com.zeroone.star.patrolmgt.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.patrolmgt.entity.InspectionPoint;
+import com.zeroone.star.patrolmgt.entity.Susu_InspectionPoint;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.SelectPointDTO;
@@ -17,7 +17,7 @@ import com.zeroone.star.project.j8.patrolmgt.point.query.SelectPointQuery;
  * @author 你的名字 // TODO 修改为你的名字
  * @since 2025-05-19 // TODO 修改为当前日期
  */
-public interface IPatrolPointService extends IService<InspectionPoint> { // 继承 IService，指定主实体为 InspectionPoint
+public interface IPatrolPointService extends IService<Susu_InspectionPoint> { // 继承 IService，指定主实体为 InspectionPoint
 
     /**
      * 分页查询巡检点列表

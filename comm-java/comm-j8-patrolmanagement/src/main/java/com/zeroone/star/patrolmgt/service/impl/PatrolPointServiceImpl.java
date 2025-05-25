@@ -3,9 +3,9 @@ package com.zeroone.star.patrolmgt.service.impl; // 请根据你的实际包结�
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.patrolmgt.entity.InspectionItem;
-import com.zeroone.star.patrolmgt.entity.InspectionPoint;
-import com.zeroone.star.patrolmgt.entity.TDict;
+import com.zeroone.star.patrolmgt.entity.Susu_InspectionItem;
+import com.zeroone.star.patrolmgt.entity.Susu_InspectionPoint;
+import com.zeroone.star.patrolmgt.entity.Susu_TDict;
 import com.zeroone.star.patrolmgt.mapper.InspectionItemMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPointMapper;
 import com.zeroone.star.patrolmgt.mapper.MsPointMapper;
@@ -21,7 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
-import java.time.LocalDateTime;
 // import java.util.function.Function; // 如果不直接使用 Function.identity()，可以移除此引入
 
 /**
@@ -35,7 +34,7 @@ import java.time.LocalDateTime;
  * @since 2025-05-19 // TODO 修改为当前日期
  */
 @Service // 标记这是一个 Spring Service Bean
-public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, InspectionPoint> implements IPatrolPointService { // 继承 ServiceImpl，并实现 Service 接口
+public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, Susu_InspectionPoint> implements IPatrolPointService { // 继承 ServiceImpl，并实现 Service 接口
 
     @Resource // 注入 MapStruct Mapper (在此方法中不直接用于分页结果转换，但其他方法可能需要)
     MsPointMapper msPointMapper; // TODO 确保你创建了 MsPointMapper 接口
@@ -50,12 +49,12 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
         // 1. 构建分页对象
         // Mybatis-Plus 的 Page 对象用于封装分页参数和查询结果
         // 注意：这里的泛型仍然是 InspectionPoint，但最终 Mapper 会返回 Page<PointDTO>
-        Page<InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        Page<Susu_InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
         // 2. 构建查询条件
         // QueryWrapper 用于构建 SQL 的 WHERE 子句和排序等
         // QueryWrapper 主要用于处理 inspection_point 表自身字段的条件
-        QueryWrapper<InspectionPoint> wrapper = new QueryWrapper<>();
+        QueryWrapper<Susu_InspectionPoint> wrapper = new QueryWrapper<>();
 
         // 添加条件：根据巡检点ID模糊查询
         // 在 JOIN 查询中，条件字段通常需要加上表别名（例如 "ip.inspection_id"）。
@@ -103,10 +102,10 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
     @Override
     public PageDTO<SelectPointDTO> listSelectablePoints(SelectPointQuery query) {
         // 1. 构建分页查询对象
-        Page<InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        Page<Susu_InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
         // 2. 构建查询条件
-        QueryWrapper<InspectionPoint> wrapper = new QueryWrapper<>();
+        QueryWrapper<Susu_InspectionPoint> wrapper = new QueryWrapper<>();
         if (StringUtils.hasText(query.getInspectionName())) {
             // 直接查询 InspectionPoint 表的 inspection_name 字段
             wrapper.like("inspection_name", query.getInspectionName());
@@ -117,7 +116,7 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
         // 3. 查询数据 (直接使用 Mybatis-Plus 的 selectPage)
         // baseMapper 是 ServiceImpl<M, T> 提供的，可以直接调用 M (InspectionPointMapper) 的方法
         // selectPage 会查询出 Page<InspectionPoint>
-        Page<InspectionPoint> inspectionPointPageResult = baseMapper.selectPage(page, wrapper);
+        Page<Susu_InspectionPoint> inspectionPointPageResult = baseMapper.selectPage(page, wrapper);
 
         // 4. 将 Page<InspectionPoint> 转换为 PageDTO<SelectPointDTO>
         //    这里使用 PageDTO.create 的一个重载版本，它接受一个转换函数
@@ -134,7 +133,7 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
             return -1;
         }
 
-        InspectionPoint existingPoint = baseMapper.selectById(pointDto.getInspectionId());
+        Susu_InspectionPoint existingPoint = baseMapper.selectById(pointDto.getInspectionId());
         if (existingPoint == null) {
             log.warn("修改巡检点失败：未找到ID为 {} 的巡检点。"); // 使用LOGGER
             return 0;
@@ -149,12 +148,12 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
         }
 
         if (StringUtils.hasText(pointDto.getPointType())) {
-            QueryWrapper<TDict> tDictQuery = new QueryWrapper<TDict>()
+            QueryWrapper<Susu_TDict> tDictQuery = new QueryWrapper<Susu_TDict>()
                     .eq("name", pointDto.getPointType())
                     .eq("table_name", "inspection_point")
                     .eq("table_columns", "point_obj_type")
                     .select("status_cd");
-            TDict dictEntry = tDictMapper.selectOne(tDictQuery); // 使用注入的tDictMapper
+            Susu_TDict dictEntry = tDictMapper.selectOne(tDictQuery); // 使用注入的tDictMapper
             if (dictEntry != null && StringUtils.hasText(dictEntry.getStatusCd())) {
                 existingPoint.setPointObjType(dictEntry.getStatusCd());
             } else {
@@ -166,11 +165,11 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, I
         }
 
         if (StringUtils.hasText(pointDto.getItemName())) {
-            QueryWrapper<InspectionItem> itemQuery = new QueryWrapper<InspectionItem>()
+            QueryWrapper<Susu_InspectionItem> itemQuery = new QueryWrapper<Susu_InspectionItem>()
                     .eq("item_name", pointDto.getItemName())
                     .eq("community_id", existingPoint.getCommunityId())
                     .select("item_id");
-            InspectionItem itemEntry = inspectionItemMapper.selectOne(itemQuery); // 使用注入的inspectionItemMapper
+            Susu_InspectionItem itemEntry = inspectionItemMapper.selectOne(itemQuery); // 使用注入的inspectionItemMapper
             if (itemEntry != null && StringUtils.hasText(itemEntry.getItemId())) {
                 existingPoint.setItemId(itemEntry.getItemId());
             } else {

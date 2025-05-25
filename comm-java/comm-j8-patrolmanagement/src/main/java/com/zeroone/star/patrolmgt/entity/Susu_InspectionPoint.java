@@ -20,7 +20,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("inspection_point")//  告诉MP对应的表名
-public class InspectionPoint
+public class Susu_InspectionPoint
 {
     private static final long serialVersionUID = 1L;
 

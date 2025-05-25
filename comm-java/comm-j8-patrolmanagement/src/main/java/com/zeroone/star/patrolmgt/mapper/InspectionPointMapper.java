@@ -3,7 +3,7 @@ package com.zeroone.star.patrolmgt.mapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.zeroone.star.patrolmgt.entity.InspectionPoint;
+import com.zeroone.star.patrolmgt.entity.Susu_InspectionPoint;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import org.apache.ibatis.annotations.Mapper;
@@ -19,7 +19,7 @@ import org.apache.ibatis.annotations.Param;
  * @since 2025-05-19 // TODO 修改为当前日期
  */
 @Mapper // 标记这是一个 MyBatis Mapper 接口
-public interface InspectionPointMapper extends BaseMapper<InspectionPoint> { // 继承 BaseMapper，指定操作的 Entity 为 InspectionPoint
+public interface InspectionPointMapper extends BaseMapper<Susu_InspectionPoint> { // 继承 BaseMapper，指定操作的 Entity 为 InspectionPoint
 
     // TODO 在这里定义自定义的数据库操作方法，特别是关联查询方法
     // 例如，用于分页查询包含关联表字段的巡检点数据：
@@ -31,6 +31,6 @@ public interface InspectionPointMapper extends BaseMapper<InspectionPoint> { // 
      * @param queryWrapper 查询条件包装器
      * @return 包含 PointDTO 列表的分页结果
      */
-    Page<PointDTO> selectPatrolPointPageWithJoin(Page<InspectionPoint> page, @Param("ew") QueryWrapper<InspectionPoint> queryWrapper, @Param("query") PointQuery query);
+    Page<PointDTO> selectPatrolPointPageWithJoin(Page<Susu_InspectionPoint> page, @Param("ew") QueryWrapper<Susu_InspectionPoint> queryWrapper, @Param("query") PointQuery query);
 
 }

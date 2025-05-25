@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 
 /**
  * <p>
- * 数据字典表对应的实体类
+ * 巡检项目表对应的实体类
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
@@ -19,31 +19,31 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@TableName("t_dict") // 映射到数据库的 t_dict 表
-public class TDict implements Serializable {
+@TableName("inspection_item") // 映射到数据库的 inspection_item 表
+public class Susu_InspectionItem implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * 主键ID
+     * 巡检项目ID
      */
-    @TableId(value = "id", type = IdType.ASSIGN_ID) // 映射主键字段，根据你提供的SQL，id是整数，如果数据库是自增主键，可以考虑使用 IdType.AUTO
-    private Integer id; // 根据数据库字段类型调整，这里使用 Integer
+    @TableId(value = "item_id", type = IdType.ASSIGN_ID) // 映射主键字段，使用 ASSIGN_ID 与项目其他ID生成策略保持一致
+    private String itemId;
 
     /**
-     * 状态码/字典编码
+     * 巡检项目名称
      */
-    private String statusCd;
+    private String itemName;
 
     /**
-     * 名称
+     * 社区ID
      */
-    private String name;
+    private String communityId;
 
     /**
-     * 描述
+     * 备注
      */
-    private String description;
+    private String remark;
 
     /**
      * 创建时间
@@ -51,14 +51,9 @@ public class TDict implements Serializable {
     private LocalDateTime createTime; // 根据实际数据库字段类型调整
 
     /**
-     * 关联表名
+     * 状态码
      */
-    private String tableName;
-
-    /**
-     * 关联表字段名
-     */
-    private String tableColumns;
+    private String statusCd;
 
     // 如果表中还有其他字段，请根据需要添加
 }
