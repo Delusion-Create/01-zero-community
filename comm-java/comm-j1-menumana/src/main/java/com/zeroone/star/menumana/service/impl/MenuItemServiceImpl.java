@@ -28,7 +28,6 @@ import javax.annotation.Resource;
 public class MenuItemServiceImpl  implements MenuItemService {
 
     @Autowired
-    @Qualifier("menuItemMSMapper")
     MenuItemMSMapper ms;
 
     @Resource
