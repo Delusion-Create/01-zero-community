@@ -10,35 +10,25 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 interface 房屋收费_列表数据 {
-	房屋: string;
-	联系人: string;
-	联系电话: string;
-	装修时间: string;
-	申请时间: string;
-	装修单位: string;
-	负责人电话: string;
+	费用项目: string;
+	费用标识: string;
+	费用类型: string;
+	应收金额: String;
+	建账时间: string;
+	应收时间段: string;
+	说明: string;
 	状态: string;
-	是否延期: string;
-	延期时间: string;
-	是否违规: string;
-	违规说明: string;
-	备注: string;
 }
 
 const tableDataItem: 房屋收费_列表数据 = {
-	房屋: "房屋",
-	联系人: "联系人",
-	联系电话: "联系电话",
-	装修时间: "装修时间",
-	申请时间: "申请时间",
-	装修单位: "装修单位",
-	负责人电话: "负责人电话",
-	状态: "状态",
-	是否延期: "是否延期",
-	延期时间: "延期时间",
-	是否违规: "是否违规",
-	违规说明: "违规说明",
-	备注: "备注",
+	费用项目: "物业费",
+	费用标识: "周期性费用",
+	费用类型: "物业费",
+	应收金额: "0.1",
+	建账时间: "2025-05-22 00:00:00",
+	应收时间段: "2026-05-28~",
+	说明: "单价：0.0  附加费：500.0",
+	状态: "有效",
 };
 
 /** 表格数据 */
@@ -51,39 +41,39 @@ const tableData = ref<房屋收费_列表数据[]>(
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
-		label: "房屋",
-		prop: "房屋",
+		label: "费用项目",
+		prop: "费用项目",
 		width: 120,
 		fixed: true,
 	},
 	{
-		label: "联系人",
-		prop: "联系人",
+		label: "费用标识",
+		prop: "费用标识",
 		width: 120,
 	},
 	{
-		label: "联系电话",
-		prop: "联系电话",
+		label: "费用类型",
+		prop: "费用类型",
 		width: 120,
 	},
 	{
-		label: "装修时间",
-		prop: "装修时间",
+		label: "应收金额",
+		prop: "应收金额",
 		width: 120,
 	},
 	{
-		label: "申请时间",
-		prop: "申请时间",
+		label: "建账时间",
+		prop: "建账时间",
 		width: 120,
 	},
 	{
-		label: "装修单位",
-		prop: "装修单位",
+		label: "应收时间段",
+		prop: "应收时间段",
 		width: 120,
 	},
 	{
-		label: "负责人电话",
-		prop: "负责人电话",
+		label: "说明",
+		prop: "说明",
 		width: 120,
 	},
 	{
@@ -91,26 +81,7 @@ const columns = ref<TableColumnList>([
 		prop: "状态",
 		width: 120,
 	},
-	{
-		label: "是否延期",
-		prop: "是否延期",
-		width: 120,
-	},
-	{
-		label: "延期时间",
-		prop: "延期时间",
-		width: 120,
-	},
-	{
-		label: "是否违规",
-		prop: "是否违规",
-		width: 120,
-	},
-	{
-		label: "违规说明",
-		prop: "违规说明",
-		width: 120,
-	},
+
 	{
 		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
@@ -139,14 +110,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 
 interface 房屋收费_列表查询_VO {
 	房屋编号?: string;
-	联系人?: string;
-	联系电话?: string;
-	房屋状态?: string;
-	延期状态?: string;
-	装修时间?: string;
-	装修申请开始时间?: string;
-	装修申请结束时间?: string;
-	装修时间范围?: [string, string];
+	业主名称?: string;
 }
 
 /**
@@ -156,14 +120,7 @@ interface 房屋收费_列表查询_VO {
  */
 const plusSearchModelRef: FieldValues & 房屋收费_列表查询_VO = {
 	房屋编号: "",
-	联系人: "",
-	联系电话: "",
-	房屋状态: "",
-	延期状态: "",
-	装修时间: "",
-	装修申请开始时间: "",
-	装修申请结束时间: "",
-	装修时间范围: ["", ""],
+	业主名称: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -180,103 +137,15 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 房屋编号
 	{
 		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
-		prop: "房屋收费编号",
+		prop: "房屋编号",
 		valueType: "input",
 	},
 
-	// 联系人
+	// 业主名称
 	{
 		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
-		prop: "联系人",
+		prop: "业主名称",
 		valueType: "input",
-	},
-
-	// 联系电话
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
-		prop: "联系电话",
-		valueType: "input",
-	},
-
-	// 房屋状态
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
-		prop: "房屋状态",
-		valueType: "select",
-		options: [
-			{
-				label: "待审核",
-				value: "待审核",
-			},
-			{
-				label: "审核不通过",
-				value: "审核不通过",
-			},
-			{
-				label: "装修中",
-				value: "装修中",
-			},
-			{
-				label: "待验收",
-				value: "待验收",
-			},
-			{
-				label: "验收成功",
-				value: "验收成功",
-			},
-			{
-				label: "验收失败",
-				value: "验收失败",
-			},
-		],
-	},
-
-	// 延期状态
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.deferredStatus")),
-		prop: "延期状态",
-		valueType: "select",
-		options: [
-			{
-				label: "是",
-				value: "是",
-			},
-			{
-				label: "否",
-				value: "否",
-			},
-		],
-	},
-
-	// 装修时间
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.renovationTime")),
-		prop: "装修时间",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "date",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-		},
-	},
-
-	{
-		label: "装修时间范围",
-		prop: "装修时间范围",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "daterange",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-			onChange(value: string[] | null) {
-				plusSearchModel.value.装修申请开始时间 = value?.[0] ?? "";
-				plusSearchModel.value.装修申请结束时间 = value?.[1] ?? "";
-			},
-			onClear() {
-				plusSearchModel.value.装修申请开始时间 = "";
-				plusSearchModel.value.装修申请结束时间 = "";
-			},
-		},
 	},
 
 	// 装修申请开始时间
