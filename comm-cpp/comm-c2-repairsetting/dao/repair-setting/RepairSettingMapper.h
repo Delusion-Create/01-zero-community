@@ -11,7 +11,13 @@ public:
 	RepairSettingDO mapper(ResultSet* resultSet) const override
 	{
 		RepairSettingDO data;
-		data.setId(resultSet->getString(1));
+		data.setRepairTypeName(resultSet->getString(1));
+		data.setRepairTypeSetting(resultSet->getString(2));
+		data.setRepairWay(resultSet->getString(3));
+		data.setCommunityId(resultSet->getString(4));
+		data.setIsShow(resultSet->getString(5));
+		data.setNotifyWay(resultSet->getString(6));
+
 		return data;
 	}
 };
@@ -25,8 +31,13 @@ public:
 	PtrRepairSettingDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<RepairSettingDO>();
-		data->setId(resultSet->getString(1));
-		data->setName(resultSet->getString(2));
+		data->setRepairTypeName(resultSet->getString(1));
+		data->setRepairTypeSetting(resultSet->getString(2));
+		data->setRepairWay(resultSet->getString(3));
+		data->setCommunityId(resultSet->getString(4));
+		data->setIsShow(resultSet->getString(5));
+		data->setNotifyWay(resultSet->getString(6));
+
 		return data;
 	}
 };

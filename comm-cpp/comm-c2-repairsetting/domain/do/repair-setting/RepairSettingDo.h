@@ -19,6 +19,8 @@ class RepairSettingDO
 	CC_SYNTHESIZE(string, is_show, IsShow);
 	// 通知方式，SMS 短信 WECHAT 微信
 	CC_SYNTHESIZE(string, notify_way, NotifyWay);
+
+
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	CC_SYNTHESIZE(string, return_visit_flag, ReturnVisitFlag);
 	// 填写说明（需添加）

@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "RepairSettingDAO.h"
 #include <sstream>
+#include "RepairSettingMapper.h"
 
 std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetDetailQuery::Wrapper& query, SqlParams& params)
 {
@@ -52,7 +53,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 	// 执行查询
-	SampleMapper mapper;
+	RepairSettingMapper mapper;
 	return sqlSession->executeQuery<RepairSettingDO>(sql, mapper, params);
 }
 
