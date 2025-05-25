@@ -19,7 +19,6 @@ import java.util.Date;
 @NoArgsConstructor
 public class ContractTypeDTO {
     @ApiModelProperty(value = "审计号", example = "1001")
-    @NotBlank(message = "编号不能为空")
     private Integer audit;
 
     @ApiModelProperty(value = "审计名", example = "审核")
@@ -32,23 +31,21 @@ public class ContractTypeDTO {
 
     @ApiModelProperty(value = "合同类型号", example = "812025051807070581")
     @NotBlank(message = "合同类型号不能为空")
-    private Integer  contractTypeId;
+    private String  contractTypeId;
 
     @ApiModelProperty(value = "合同类型创建时间", example = "2025-05-18 16:27:08")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
-    @NotBlank(message = "社区号不能为空")
     private Date createTime;
 
     @ApiModelProperty(value = "描述", example = "xxxxxxxzszs2")
     private String remark;
 
-    @ApiModelProperty(value = "?", example = "0")
-    @NotBlank(message = "?不能为空")
+    @ApiModelProperty(value = "数据状态", example = "0")
     private Integer statusCd;
 
     @ApiModelProperty(value = "商店号", example = "102025040775320034")
     @NotBlank(message = "商店号不能为空")
-    private Integer storeId;
+    private String storeId;
 
     @ApiModelProperty(value = "合同类型名", example = "zszs")
     @NotBlank(message = "合同类型名不能为空")

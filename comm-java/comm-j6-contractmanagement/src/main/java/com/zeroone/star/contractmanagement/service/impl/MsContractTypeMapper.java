@@ -24,4 +24,5 @@ public interface MsContractTypeMapper {
      * @return
      */
     ContractTypeNameVO toContractTypeNameVO(ContractType contractType);
+
 }

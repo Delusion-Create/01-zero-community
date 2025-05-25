@@ -19,8 +19,8 @@ public class ContractTypeSpecQuery {
     @ApiModelProperty(value = "规格是否展示",example = "是")
     private String specShow;
     @ApiModelProperty(value = "合同类型号",example = "812025051815360031")
-    private Integer contractTypeId;
-    @ApiModelProperty(value = "?",example = "?")
+    private String contractTypeId;
+    @ApiModelProperty(value = "规格ID",example = "822020101329660070")
     private String specCd;
     @ApiModelProperty(value = "页码",example = "1")
     private Integer page;

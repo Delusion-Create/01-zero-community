@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 @Data
 @TableName("contract_type_spec")
-public class ContractExtType {
+public class ContractTypeSpec {
 
     @ApiModelProperty(value = "规格ID", example = "822025051998170008")
     @TableId(type = IdType.ASSIGN_UUID)

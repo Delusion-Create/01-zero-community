@@ -17,7 +17,7 @@ import org.springframework.beans.BeanUtils;
 public class ContractTypeSpecVO {
     
     @ApiModelProperty(value = "合同类型号",example = "812025051827870055")
-    private Integer contractTypeId;
+    private String contractTypeId;
 
     @ApiModelProperty(value = "总页数", example = "100")
     private Integer records;

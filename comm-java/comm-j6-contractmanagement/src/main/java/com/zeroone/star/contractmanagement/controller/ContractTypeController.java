@@ -2,6 +2,7 @@ package com.zeroone.star.contractmanagement.controller;
 
 
 import com.zeroone.star.contractmanagement.service.IContractTypeService;
+import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
@@ -32,6 +33,11 @@ public class ContractTypeController implements ContractTypeApis {
 
     @Resource
      IContractTypeService contractTypeService;
+
+    @Resource
+    IContractTypeSpecService contractTypeSpecService;
+
+
     @ApiOperation(value = "获取合同类型列表（条件+分页）")
     @GetMapping("/query-contract-types")
     @Override
@@ -80,7 +86,7 @@ public class ContractTypeController implements ContractTypeApis {
     @GetMapping("/queryAll-contract-type-info")
     @Override
     public JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition) {
-        return null;
+        return  contractTypeSpecService.listContractTypeSpec(condition);
     }
 
     @PostMapping("/add-extend-info")
@@ -100,7 +106,7 @@ public class ContractTypeController implements ContractTypeApis {
     @DeleteMapping("/remove-contract-type")
     @Override
     public JsonVO<String> remove(@RequestBody @Valid ContractTypeDTO contractDTO) {
-        return null;
+        return  contractTypeService.removeContractType(contractDTO);
     }
 }
 

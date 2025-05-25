@@ -6,6 +6,7 @@ import com.zeroone.star.contractmanagement.entity.ContractType;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
@@ -29,6 +30,9 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
 
     @Resource
     MsContractTypeMapper msContractTypeMapper;
+
+    @Resource
+    ContractTypeMapper contractTypeMapper;
 
     @Override
     public JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query) {
@@ -59,5 +63,15 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
             }
         }
         return JsonVO.success(contractTypeNameVOS);
+    }
+
+    @Override
+    public JsonVO<String> removeContractType(ContractTypeDTO contractDTO) {
+        String contractTypeId = contractDTO.getContractTypeId();
+        Integer num = contractTypeMapper.deleteByContractTypeId(contractTypeId);
+        if (num==0){
+            return JsonVO.fail("删除失败");
+        }
+        return JsonVO.success(contractDTO.getContractTypeId());
     }
 }
