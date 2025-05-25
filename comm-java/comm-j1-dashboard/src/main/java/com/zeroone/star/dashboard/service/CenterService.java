@@ -11,5 +11,5 @@ public interface CenterService {
     /**
      * 获取常用功能
      */
-    List<CommonMenuDTO> getCommonMenu();
+     List<CommonMenuDTO> getCommonMenu();
 }
