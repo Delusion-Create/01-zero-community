@@ -20,7 +20,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("inspection_route_point_rel")
-public class RoutePointRelDO implements Serializable {
+public class yuxixia_DO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

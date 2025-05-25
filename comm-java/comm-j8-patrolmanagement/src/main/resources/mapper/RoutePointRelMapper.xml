@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.zeroone.star.patrolmgt.mapper.RoutePointRelMapper">
-
-    <select id="selectCreatTime" parameterType="java.lang.String" resultType="java.lang.String">
-        select create_time from inspection_route_point_rel where inspection_id = #{inspectionId}
+    <update id="modifyRoutePoint" parameterType="com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO">
+        update inspection_route_point_rel set point_start_time = #{pointStartTime},point_end_time = #{pointEndTime},sort_number = #{sortNumber} where irp_rel_id= #{irp_rel_id}
+    </update>
+    <select id="selectRoutePoint" resultType="java.lang.String" parameterType="com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO">
+        select irp_rel_id from inspection_route_point_rel where inspection_route_id = #{inspectionRouteId} and inspection_id = #{inspectionId}
     </select>
 </mapper>

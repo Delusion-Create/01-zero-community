@@ -1,6 +1,6 @@
 package com.zeroone.star.patrolmgt.service;
 
-import com.zeroone.star.patrolmgt.entity.RoutePointRelDO;
+import com.zeroone.star.patrolmgt.entity.yuxixia_DO;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO;
@@ -18,7 +18,7 @@ import java.util.List;
  * @since 2025-05-20
  */
 @Service
-public interface RoutePointRelService extends IService<RoutePointRelDO> {
+public interface RoutePointRelService extends IService<yuxixia_DO> {
 
 // 分页查询并添加可加入巡检路线点
     public JsonVO<List<String>>addRoutePointRelListService(List<AddRoutePointRelListDTO> addRoutePointRelListDTO);
