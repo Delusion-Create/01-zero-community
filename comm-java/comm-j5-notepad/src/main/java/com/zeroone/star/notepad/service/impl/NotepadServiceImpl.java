@@ -13,7 +13,7 @@ import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
 
 import java.util.List;
 
@@ -60,7 +60,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
      * @return 将业主反馈的信息返回
      */
     @Override
-    public NotePad addNotePad(AddNotepadDTO addNotepadDTO) {
+    public NotePad saveNotePad(AddNotepadDTO addNotepadDTO) {
         log.info("开始新增业主反馈：{}",addNotepadDTO);
         //属性复制
         NotePad notepad = BeanUtil.copyProperties(addNotepadDTO, NotePad.class);
@@ -73,7 +73,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
     }
 
     @Override
-    public void modifyNotePad(NotepadDTO notepadDTO) {
+    public void updateNotePad(NotepadDTO notepadDTO) {
         //属性复制
         NotePad notePad = BeanUtil.copyProperties(notepadDTO, NotePad.class);
         notePad.setState("W");

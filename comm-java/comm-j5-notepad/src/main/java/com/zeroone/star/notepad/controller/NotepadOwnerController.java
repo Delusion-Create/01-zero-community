@@ -41,7 +41,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {
-        NotePad notePad = notepadService.addNotePad(addNotepadDTO);
+        NotePad notePad = notepadService.saveNotePad(addNotepadDTO);
         return JsonVO.success(JSONUtil.toJsonStr(notePad));
     }
 
@@ -49,7 +49,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @PutMapping("modify-notepad")
     @Override
     public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
-        notepadService.modifyNotePad(notepadDTO);
+        notepadService.updateNotePad(notepadDTO);
         return JsonVO.success("修改成功");
     }
 

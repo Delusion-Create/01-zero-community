@@ -9,7 +9,7 @@ import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
 public interface NotepadService {
     PageDTO<NotepadDTO> list(NotepadQuery query);
 
-    NotePad addNotePad(AddNotepadDTO addNotepadDTO);
+    NotePad saveNotePad(AddNotepadDTO addNotepadDTO);
 
-    void modifyNotePad(NotepadDTO notepadDTO);
+    void updateNotePad(NotepadDTO notepadDTO);
 }
