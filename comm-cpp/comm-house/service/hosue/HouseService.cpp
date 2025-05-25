@@ -47,7 +47,7 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	HouseDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Address, address);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Address, address, Area, area);
 	// 生成ID
 	UuidFacade uf;
 	data.setId(uf.genUuid());

@@ -51,8 +51,8 @@ public:
 		auto data = std::make_shared<HouseDO>();
 		data->setId(resultSet->getString(1));
 		data->setName(resultSet->getString(2));
-		/*data.setAddress(resultSet->getString(3));
-		data.setArea(resultSet->getInt(4));*/
+		data->setAddress(resultSet->getString(3));
+		data->setArea(resultSet->getInt(4));
 		return data;
 	}
 };

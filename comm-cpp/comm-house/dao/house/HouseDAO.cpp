@@ -24,32 +24,37 @@
 
 PtrHouseDO HouseDAO::selectById(std::string id)
 {
-	string sql = "SELECT id,name,sex,age FROM sample WHERE `id`=?";
+	string sql = "SELECT id,name,address,area,createTime FROM sample WHERE `id`=?";
 	PtrHouseMapper mapper;
 	return sqlSession->executeQueryOne<PtrHouseDO>(sql, mapper, "%s", id);
 }
 
 std::list<HouseDO> HouseDAO::selectByName(const string& name)
 {
-	string sql = "SELECT id,name,sex,age FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
+	string sql = "SELECT id,name,address,area,createTime FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
 	HouseMapper mapper;
 	return sqlSession->executeQuery<HouseDO>(sql, mapper, "%s", name);
 }
 
 int HouseDAO::insert(const HouseDO& iObj)
 {
-	string sql = "INSERT INTO `sample` (`id`, `name`, `sex`, `age`, `create_by`, `create_time`) VALUES (?, ?, ?, ?, ?, ?)";
+	// 组装SQL语句
+	// 注意：这里的字段名需要和数据库表中的字段名一致
+	// 如果是MySQL数据库，字段名需要加上``
+	// 如果是Oracle数据库，字段名需要加上""
+	// 如果是SQL Server数据库，字段名需要加上[]
+	string sql = "INSERT INTO `house` (`id`, `name`, `address`, `area`, `createTime`) VALUES (?, ?, ?, ?, ?, ?)";
 	return sqlSession->executeUpdate(sql, "%s%s%s%i%s%s", iObj.getId(), iObj.getName(), iObj.getAddress(),iObj.getArea(), iObj.getCreateTime());
 }
 
 int HouseDAO::update(const HouseDO& uObj)
 {
-	string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
+	string sql = "UPDATE `house` SET `name`=?, `address`=?, `area`=?, WHERE `id`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getAddress(), uObj.getArea(), uObj.getId());
 }
 
 int HouseDAO::deleteById(std::string id)
 {
-	string sql = "DELETE FROM `sample` WHERE `id`=?";
+	string sql = "DELETE FROM `house` WHERE `id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }
