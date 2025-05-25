@@ -5,6 +5,7 @@ import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j1.menumana.privilege.PrivilegeQueryVO;
 
 /**
  * \* @author cv
@@ -33,7 +34,7 @@ public interface PrivilegeApis {
      * @Param condition 查询条件
      * @Return 查询结果
      * */
-    JsonVO<PageDTO<PrivilegeDTO>> queryAll (PrivilegeQuery condition);
+    JsonVO<PageDTO<PrivilegeQueryVO>> queryAll (PrivilegeQuery condition);
 
     /*
      * 根据编号删除权限

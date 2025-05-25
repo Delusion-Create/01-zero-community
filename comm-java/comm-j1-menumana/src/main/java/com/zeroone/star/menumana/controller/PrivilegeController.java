@@ -1,6 +1,7 @@
 package com.zeroone.star.menumana.controller;
 
-import com.zeroone.star.menumana.entity.Privilege;
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.menumana.mapper.MsPrivilegeMapper;
 import com.zeroone.star.menumana.service.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -9,11 +10,14 @@ import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.j1.menumana.menuitem.PrivilegeApis;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j1.menumana.privilege.PrivilegeQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * \* @author cv
@@ -34,40 +38,46 @@ public class PrivilegeController implements PrivilegeApis {
 
     @Override
     @PostMapping("/add-privilege")
-    @ApiOperation(value="添加权限")
+    @ApiOperation(value = "添加权限")
     public JsonVO<String> addPrivilege(@RequestBody PrivilegeAddDTO privilegeAddDTO) {
-        Privilege privilege = ms.addDtoToPrivilege(privilegeAddDTO);
-        if (service.save(privilege)) {
-            return JsonVO.success(privilege.getPId());
-        }
-        return JsonVO.fail(null);
+        String pId = service.addPrivilege(privilegeAddDTO);
+        return pId != null ? JsonVO.success(pId) : JsonVO.fail("添加失败");
     }
 
     @Override
     @PutMapping("/modify-privilege")
     @ApiOperation(value = "修改权限")
     public JsonVO<String> modifyPrivilege(@RequestBody PrivilegeDTO privilegeDTO) {
-        if(service.updateById(ms.dtoToDo(privilegeDTO))){
-            return JsonVO.success("权限修改成功");
-        }
-        return JsonVO.fail(null);
+        boolean result = service.modifyPrivilege(privilegeDTO);
+        return result ? JsonVO.success("修改成功") : JsonVO.fail("修改失败");
     }
+
 
     @Override
     @GetMapping("/query-condition")
     @ApiOperation(value = "权限查询（条件与分页）")
-    public JsonVO<PageDTO<PrivilegeDTO>> queryAll(PrivilegeQuery condition) {
-        return JsonVO.success(service.listByCondition(condition));
+    public JsonVO<PageDTO<PrivilegeQueryVO>> queryAll(PrivilegeQuery condition) {
+
+        Page<PrivilegeDTO> dtoPage = service.listByCondition(condition);
+
+        PageDTO<PrivilegeQueryVO> voPage = PageDTO.create(
+                dtoPage,  // 传入Page<PrivilegeDTO>对象
+                dto -> {
+                    PrivilegeQueryVO vo = new PrivilegeQueryVO();
+                    BeanUtil.copyProperties(dto, vo);
+                    return vo;
+                }
+        );
+
+        return JsonVO.success(voPage);
     }
 
     @Override
-    @DeleteMapping("/delete-privilege/{id}") // 使用路径参数
+    @DeleteMapping("/delete-privilege/{id}")
     @ApiOperation(value = "删除权限")
     public JsonVO<String> deletePrivilege(@PathVariable String id) {
-        if (service.removeById(id)) {
-            return JsonVO.success("权限删除成功");
-        }
-        return JsonVO.fail("权限删除失败，ID不存在");
+        boolean result = service.deletePrivilege(id);
+        return result ? JsonVO.success("删除成功") : JsonVO.fail("删除失败，ID不存在");
     }
 
 }
