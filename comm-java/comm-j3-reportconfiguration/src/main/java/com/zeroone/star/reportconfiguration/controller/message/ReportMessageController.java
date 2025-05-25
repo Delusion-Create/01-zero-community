@@ -11,7 +11,10 @@ import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportCompo
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
+import com.zeroone.star.reportconfiguration.entity.Message;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
+import com.zeroone.star.reportconfiguration.service.ReportMessageService;
+import com.zeroone.star.reportconfiguration.service.impl.MsMessageMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -25,7 +28,10 @@ import java.util.List;
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
 
-
+    @Resource
+    private MsMessageMapper ms;
+    @Resource
+    private ReportMessageService reportMessageService;
     @Resource
     private IReportCustomComponentRelService reportCustomComponentRel;
 
@@ -76,13 +82,19 @@ public class ReportMessageController implements ReportMessageApis {
     @PutMapping("/modify-reportmessage")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
-        return JsonVO.success("修改报表信息成功");
+        if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
+            return JsonVO.success("修改报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除报表信息")
     @DeleteMapping("/delete-reportmessage")
     @Override
     public JsonVO<String> removeReportMessage(String customId) {
-        return JsonVO.success("删除报表信息成功");
+        if (reportMessageService.removeById(customId)){
+            return JsonVO.success("删除报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 }

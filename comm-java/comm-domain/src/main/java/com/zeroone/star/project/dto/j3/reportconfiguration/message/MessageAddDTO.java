@@ -10,8 +10,11 @@ import lombok.ToString;
 @ToString
 @ApiModel("报表信息添加")
 public class MessageAddDTO {
-    @ApiModelProperty(value = "报表组", example = "巡查报表",required = true)
-    private String groupName;
+//    @ApiModelProperty(value = "报表组", example = "巡查报表",required = true)
+//    private String groupName;
+
+    @ApiModelProperty(value = "报表编号", example = "102022022795370086",required = true)
+    private String groupId;
 
     @ApiModelProperty(value = "选项标题", example = "月度销售报表",required = true)
     private String title;

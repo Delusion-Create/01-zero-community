@@ -1,7 +1,6 @@
 package com.zeroone.star.reportconfiguration.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,10 +17,15 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@TableName("report_custom")
 public class Message implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     /**
      * 报表编号
      */
+    @TableId(value = "custom_id", type = IdType.ASSIGN_UUID)
     private String customId;
     /**
      * 组编号
