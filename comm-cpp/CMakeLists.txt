@@ -171,3 +171,5 @@ endif()
 add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("arch-meterwater")
+add_subdirectory ("comm-sample")
+add_subdirectory ("arch-feediscount")
