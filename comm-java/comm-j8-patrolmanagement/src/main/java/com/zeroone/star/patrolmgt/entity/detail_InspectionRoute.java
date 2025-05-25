@@ -2,6 +2,7 @@ package com.zeroone.star.patrolmgt.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -26,6 +27,7 @@ public class detail_InspectionRoute implements Serializable {
     /**
      * Route_ID
      */
+    @TableId("inspection_route_id")
     @TableField("inspection_route_id")
     private String inspectionRouteId;
 

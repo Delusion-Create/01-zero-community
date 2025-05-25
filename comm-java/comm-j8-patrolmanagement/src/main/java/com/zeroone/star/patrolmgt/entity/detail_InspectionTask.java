@@ -2,6 +2,7 @@ package com.zeroone.star.patrolmgt.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -26,6 +27,7 @@ public class detail_InspectionTask implements Serializable {
     /**
      * 任务编码
      */
+    @TableId("task_id")
     @TableField("task_id")
     private String taskId;
 
