@@ -3,7 +3,7 @@
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
- @Date: 2022/10/25 11:34:14
+ @Date: 2022/10/25 14:21:55
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -17,28 +17,19 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _PRINTRPT_VO_
-#define _PRINTRPT_VO_
+#ifndef _INTOHOUSE_MAPPER_
+#define _INTOHOUSE_MAPPER_
 
-#include "../../GlobalInclude.h"
-#include "../../dto/PrintRpt/PrintRptDTO.h"
-
-#include OATPP_CODEGEN_BEGIN(DTO)
+#include "Mapper.h"
+#include "../../domain/do/building_owner_room_rel/building_owner_room_relDO.h"
 
 /**
- * 示例显示JsonVO，用于响应给客户端的Json对象
+ * 业主与房屋关系表字段匹配映射
  */
-class PrintRptJsonVO : public JsonVO<PrintRptDTO::Wrapper> {
-	DTO_INIT(PrintRptJsonVO, JsonVO<PrintRptDTO::Wrapper>);
-};
+class IntoHouseMapper : public Mapper<BuildingOwnerRoomRelDO>
+{
+public:
 
-/**
- * 示例分页显示JsonVO，用于响应给客户端的Json对象
- */
-class PrintRptPageJsonVO : public JsonVO<PrintRptPageDTO::Wrapper> {
-	DTO_INIT(PrintRptPageJsonVO, JsonVO<PrintRptPageDTO::Wrapper>);
 };
-
-#include OATPP_CODEGEN_END(DTO)
 
 #endif
