@@ -2,7 +2,7 @@ package com.zeroone.star.patrolmgt.controller;
 
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.plan.PlanApis;
+import com.zeroone.star.project.j8.patrolmgt.plan.InspectionPlanApis;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanHeadDetailDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.query.PlanQuery;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("patrolmgt")
 @Api(tags = "巡检计划")
-public class InspectionPlanController implements PlanApis {
+public class InspectionPlanController implements InspectionPlanApis {
 
     @Autowired
     private InspectionPlanService planService;

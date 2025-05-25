@@ -11,7 +11,7 @@ import com.zeroone.star.project.vo.JsonVO;
  * @Date: 2025/5/20 11:00
  * @Description: 巡检计划接口
  */
-public interface PlanApis {
+public interface InspectionPlanApis {
     /*
      * 查询巡检计划列表
      * @Param query 查询条件
