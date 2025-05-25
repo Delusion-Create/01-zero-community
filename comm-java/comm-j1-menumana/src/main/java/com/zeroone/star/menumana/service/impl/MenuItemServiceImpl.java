@@ -40,9 +40,9 @@ public class MenuItemServiceImpl  implements MenuItemService {
         QueryWrapper<MenuItem> wrapper = new QueryWrapper<>();
         //如果姓名不为空，根据姓名查询（模糊查询）
         wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
-        wrapper.like(!StringUtils.isEmpty(query.getMid()),"mid",query.getMid());
+        wrapper.like(!StringUtils.isEmpty(query.getMid()),"m_id",query.getMid());
         //排序
-        wrapper.orderBy(true,false,"mid");
+        wrapper.orderBy(true,false,"m_id");
         //执行查询
         Page<MenuItem> pageResult = mapper.selectPage(page, wrapper);
         return PageDTO.create(pageResult, src -> ms.doToDTO(src));

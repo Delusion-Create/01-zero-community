@@ -23,15 +23,15 @@ import java.util.List;
  */
 @Mapper
 public interface IMenuItemMapper extends BaseMapper<MenuItem> {
-    @Select("")
-    List<MenuItemDTO> selectMenuItem(MenuItemQuery query);
-
-    @Insert("")
-    Integer insertMenuItem(AddMenuItemDTO addMenuItemDTO);
-
-    @Delete("")
-    Integer deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO);
-
-    @Update("")
-    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
+//    @Select("")
+//    List<MenuItemDTO> selectMenuItem(MenuItemQuery query);
+//
+//    @Insert("")
+//    Integer insertMenuItem(AddMenuItemDTO addMenuItemDTO);
+//
+//    @Delete("")
+//    Integer deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO);
+//
+//    @Update("")
+//    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
 }
