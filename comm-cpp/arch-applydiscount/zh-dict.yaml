@@ -1,0 +1,67 @@
+apply-discount:
+ remove: 删除优惠申请
+ state: 修改优惠申请状态
+ record:
+  ardr-id: 空置房验房跟踪记录id
+  room-name: 房屋名称
+  create-user-name: 操作人员
+  create-time: 创建时间
+  state: 审核状态
+  is-true: 是否违规
+  ard-id: 空置房申请id
+  summary: 跟踪记录
+
+
+apply_room_discount:
+ field:
+  room_name: 房屋名称
+apply_room_discount_record:
+ get:
+  query: 查看跟踪记录详情
+ field:
+  ardr_id: 跟踪记录id
+  is_true: 是否违规
+  remark: 备注
+  create_user_name: 创建人（操作人员）
+  create_time: 创建时间
+  state: 状态
+trackRecord:
+ get:
+  query: 查看跟踪记录
+ post:
+  add: 添加跟踪记录   
+ delete: 
+  del: 删除跟踪记录
+
+
+discount:
+ field:
+  roomName: 房屋名称
+  applyType: 申请类型
+  createUserName: 创建人
+  createUserTel: 创建手机号
+  startTime: 开始时间
+  endTime: 结束时间
+  createreMark: 申请信息
+  ardId: 主键id
+  communityId: 小区id
+  roomId: 房屋id
+  discountId: 折扣id
+  reviewUserId: 通过人
+  state: 审核状态
+  checkRemark: 验房备注信息
+  checkUserId: 验房人
+  reviewRemark: 通过备注信息
+  createTime: 创建时间
+  statusCd: 数据状态
+  inUse: 是否可用
+  bId: 业务id
+  feeId: 费用id
+  retuenWay: 返还方式
+  returnAmount: 返还金额
+ post:
+  add: 添加优惠申请
+ all: 
+  modify: 优惠申请修改
+  summary: 优惠申请分页查询
+    
