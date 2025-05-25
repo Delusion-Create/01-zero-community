@@ -1,0 +1,54 @@
+package com.zeroone.star.mycommunity.service.impl;
+
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.communityinfo.entity.SCommunity;
+import com.zeroone.star.mycommunity.mapper.MyCommunityMapper;
+import com.zeroone.star.mycommunity.service.MyCommunityService;
+import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
+import com.zeroone.star.project.query.j5.community.mycommunity.MyCommunityQuery;
+import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SCommunity> implements MyCommunityService {
+    private final MyCommunityMapper myCommunityMapper;
+
+    /**
+     * 根据小区id查询我的小区信息
+     * @param query 查询条件
+     * @return 我的小区数据展示模型
+     */
+    @Override
+    public IPage<MyCommunityVO> getMyCommunity(MyCommunityQuery query) {
+        //TODO 获取当前登录用户的id,暂时写死
+        String userId = "30202305221014327189000174";
+        //TODO 从tt数据库中的s_store表中根据用户id查询商户id,暂时写死
+        String storeId = "10202305221014329108000168";
+        //设置分页参数
+        Page<MyCommunityVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        //根据商户id和小区id从hc_community数据库中查找vo数据
+        IPage<MyCommunityVO> myCommunityPage = myCommunityMapper.selectMyCommunity(page,query.getCommunityId(), storeId);
+
+        return myCommunityPage;
+    }
+
+    /**
+     * 修改入驻小区
+     * @param myCommunityDTO 修改我的小区数据模型
+     * @return 修改结果
+     */
+    @Override
+    public boolean updateMyCommunity(MyCommunityDTO myCommunityDTO) {
+        SCommunity sCommunity = new SCommunity();
+        BeanUtils.copyProperties(myCommunityDTO,sCommunity);
+        return updateById(sCommunity);
+    }
+}

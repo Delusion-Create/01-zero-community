@@ -28,6 +28,12 @@
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-common</artifactId>
         </dependency>
+        <!-- comm-j5-communityinfo -->
+        <dependency>
+            <groupId>com.zeroone.star</groupId>
+            <artifactId>comm-j5-communityinfo</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
         <!-- alibaba nacos discovery -->
         <dependency>
             <groupId>com.alibaba.cloud</groupId>
@@ -38,7 +44,6 @@
             <groupId>com.alibaba.cloud</groupId>
             <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
-
         <!-- mp -->
         <dependency>
             <groupId>com.baomidou</groupId>
