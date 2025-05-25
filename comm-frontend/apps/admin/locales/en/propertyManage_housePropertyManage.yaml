@@ -4,3 +4,6 @@ houses:
   accountName: AccountName
   idCard: IDCard
   phone: Phone
+  name: Name
+  telephone: Telephone
+  status: Status

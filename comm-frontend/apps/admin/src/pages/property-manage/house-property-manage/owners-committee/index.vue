@@ -127,25 +127,89 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	title: "业委会",
 	columns: columns.value,
 });
+interface 业委会_列表查询_VO {
+	姓名?: string;
+	电话?: string;
+	状态?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 业委会_列表查询_VO = {
+	姓名: "",
+	电话: "",
+	状态: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 姓名
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.name")),
+		prop: "姓名",
+		valueType: "input",
+	},
+
+	// 电话
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.telephone")),
+		prop: "电话",
+		valueType: "input",
+	},
+
+	// 状态
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.status")),
+		prop: "状态",
+		valueType: "select",
+		options: [
+			{
+				label: "在职",
+				value: "在职",
+			},
+			{
+				label: "离职",
+				value: "离职",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
 
 function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
@@ -156,9 +220,8 @@ function handleReSearch() {
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="default">
-							{{ transformI18n($t("propertyManage_housePropertyManage.houses.account")) }}
-						</ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>

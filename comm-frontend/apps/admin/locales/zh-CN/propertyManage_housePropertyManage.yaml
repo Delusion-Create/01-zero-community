@@ -4,3 +4,6 @@ houses:
   accountName: 账户名称
   idCard: 身份证号
   phone: 联系方式
+  name: 姓名
+  telephone: 电话
+  status: 状态
