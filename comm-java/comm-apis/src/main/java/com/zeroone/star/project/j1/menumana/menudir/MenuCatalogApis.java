@@ -31,8 +31,8 @@ public interface MenuCatalogApis {
      * @param updateMenuCatalogDTO 菜单目录数据
      * @return 操作结果
      */
-    JsonVO<String> modifyMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO);
-    
+    JsonVO<String> modifyMenuCatalog(String id,UpdateMenuCatalogDTO updateMenuCatalogDTO);
+
     /**
      * 删除菜单目录
      * @param id 菜单目录ID

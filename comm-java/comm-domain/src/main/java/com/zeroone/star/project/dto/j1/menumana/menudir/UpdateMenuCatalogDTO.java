@@ -15,6 +15,7 @@ public class UpdateMenuCatalogDTO {
     /**
      * 编号
      */
+    @ApiModelProperty(value = "编号", example = "102022080336820028", required = true)
     private String caId;
 
     /**
