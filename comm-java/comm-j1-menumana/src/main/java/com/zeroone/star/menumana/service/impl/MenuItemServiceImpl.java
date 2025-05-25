@@ -1,0 +1,65 @@
+package com.zeroone.star.menumana.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.menumana.entity.MenuItem;
+import com.zeroone.star.menumana.mapper.IMenuItemMSMapper;
+import com.zeroone.star.menumana.mapper.IMenuItemMapper;
+import com.zeroone.star.menumana.service.MenuItemService;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
+import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import javax.annotation.Resource;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * @Description
+ * @Author eu
+ * @Date 2025/5/25
+ */
+@Service
+public class MenuItemServiceImpl  implements MenuItemService {
+
+    @Resource
+    IMenuItemMSMapper ms;
+    @Resource
+    IMenuItemMapper mapper;
+    @Override
+    public PageDTO<MenuItemDTO> listAllMenuItemsPage(MenuItemQuery query) {
+        //获取分页对象
+        Page<MenuItem> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        //构造查询
+        QueryWrapper<MenuItem> wrapper = new QueryWrapper<>();
+        //如果姓名不为空，根据姓名查询（模糊查询）
+        wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
+        wrapper.like(!StringUtils.isEmpty(query.getMid()),"mid",query.getMid());
+        //排序
+        wrapper.orderBy(true,false,"mid");
+        //执行查询
+        Page<MenuItem> pageResult = mapper.selectPage(page, wrapper);
+        return PageDTO.create(pageResult, src -> ms.doToDTO(src));
+    }
+
+    @Override
+    public String addMenuItem(AddMenuItemDTO addMenuItemDTO) {
+        return "";
+    }
+
+    @Override
+    public String deleteMenuItems(DeleteMenuItemDTO deleteMenuItemDTO) {
+        return "";
+    }
+
+    @Override
+    public String modifyMenuItem(ModifyMenuItemDTO modifyMenuItemDTO) {
+        return "";
+    }
+}

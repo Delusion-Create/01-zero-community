@@ -1,5 +1,7 @@
 package com.zeroone.star.menumana.controller;
 
+import com.zeroone.star.menumana.mapper.IMenuItemMSMapper;
+import com.zeroone.star.menumana.service.MenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
@@ -12,6 +14,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
@@ -19,11 +22,18 @@ import java.util.List;
 @Api(tags = "菜单项")
 @Slf4j
 public class MenuItemController implements MenuItemApis {
+
+    /*resource*/
+    @Resource
+    MenuItemService service;
+    @Resource
+    IMenuItemMSMapper ms;
+
     @Override
     @ApiOperation(value = "获取菜单列表（条件+分页）")
     @GetMapping("get-menulist")
     public JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(MenuItemQuery query) {
-        return null;
+        return JsonVO.success(service.listAllMenuItemsPage(query));
     }
 
     @Override
