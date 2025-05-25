@@ -9,9 +9,9 @@
         FROM
             t_dict
         WHERE
-            state = #{state}
-          AND
-            table_name = 'business_room'
+            status_cd = #{state}
+        AND
+            table_name = 'building_room'
     </select>
 
 </mapper>

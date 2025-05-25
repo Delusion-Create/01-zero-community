@@ -115,4 +115,17 @@ public class ABuildingRoomInfoDTO {
     @ApiModelProperty(value = "状态名称", example = "未出售")
     @NotBlank(message = "状态名称不能为空")
     String stateName;
+
+    //新增分页字段
+    @ApiModelProperty(value = "页码", example = "1")
+    Integer page;
+
+    @ApiModelProperty(value = "每页条数", example = "10")
+    Integer row;
+
+    @ApiModelProperty(value = "总页数", example = "1")
+    Integer total;
+
+    @ApiModelProperty(value = "总记录数", example = "1")
+    Integer records;
 }

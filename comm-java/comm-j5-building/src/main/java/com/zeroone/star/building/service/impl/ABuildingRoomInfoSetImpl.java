@@ -2,26 +2,27 @@ package com.zeroone.star.building.service.impl;
 
 import com.zeroone.star.building.service.ABuildingRoomInfoSet;
 import com.zeroone.star.project.dto.j5.community.building.*;
+import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
 
     @Override
-    public void setInfo_BuildingUnitDTO(ABuildingRoomInfoDTO info, BuildingUnitDTO buildingUnitDTO) {
+    public void setInfo_BuildingUnitDTO(BuildingRoomVO info, BuildingUnitDTO buildingUnitDTO) {
         info.setUnitId(buildingUnitDTO.getUnitId());
         info.setUnitNum(buildingUnitDTO.getUnitNum());
         info.setFloorId(buildingUnitDTO.getFloorId());
     }
 
     @Override
-    public void setInfo_BusinessFloorDTO(ABuildingRoomInfoDTO info, BusinessFloorDTO businessFloorDTO) {
+    public void setInfo_BusinessFloorDTO(BuildingRoomVO info, BusinessFloorDTO businessFloorDTO) {
         info.setFloorNum(businessFloorDTO.getFloorNum());
     }
 
 
     @Override
-    public void setInfo_BuildingRoomDTO_common(ABuildingRoomInfoDTO info, BuildingRoomDTO buildingRoomDTO) {
+    public void setInfo_BuildingRoomDTO_common(BuildingRoomVO info, BuildingRoomDTO buildingRoomDTO) {
         //获取共同属性
         info.setApartment(buildingRoomDTO.getApartment());
         info.setBuiltUpArea(buildingRoomDTO.getBuiltUpArea());
@@ -41,13 +42,13 @@ public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
     }
 
     @Override
-    public void setInfo_TDictDTO(ABuildingRoomInfoDTO info, TDictDTO tDictDTO) {
+    public void setInfo_TDictDTO(BuildingRoomVO info, TDictDTO tDictDTO) {
         //获取当前状态名称
         info.setStateName(tDictDTO.getStateName());
     }
 
     @Override
-    public void setInfo_BuildingRoomDTO_owner(ABuildingRoomInfoDTO info, BuildingOwnerDTO buildingOwnerDTO) {
+    public void setInfo_BuildingRoomDTO_owner(BuildingRoomVO info, BuildingOwnerDTO buildingOwnerDTO) {
         //获取业主信息
         info.setOwnerId(buildingOwnerDTO.getOwnerId());
         info.setOwnerName(buildingOwnerDTO.getOwnerName());
@@ -57,7 +58,7 @@ public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
 
 
     @Override
-    public void setInfo_FeeReceiptDTO(ABuildingRoomInfoDTO info, FeeReceiptDTO feeReceiptDTO) {
+    public void setInfo_FeeReceiptDTO(BuildingRoomVO info, FeeReceiptDTO feeReceiptDTO) {
         //获取欠费信息
         info.setOweAmount(feeReceiptDTO.getOweAmount());
     }

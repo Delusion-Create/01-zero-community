@@ -19,4 +19,7 @@ public class BuildingRoomQuery extends PageQuery {
     @ApiModelProperty(value = "小区id", example = "2023052267100146")
     @NotBlank(message = "小区id不能为空")
     private String communityId;
+
+
+
 }

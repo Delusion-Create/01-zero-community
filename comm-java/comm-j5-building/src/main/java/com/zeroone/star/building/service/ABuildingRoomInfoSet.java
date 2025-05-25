@@ -1,18 +1,19 @@
 package com.zeroone.star.building.service;
 
 import com.zeroone.star.project.dto.j5.community.building.*;
+import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
 
 public interface ABuildingRoomInfoSet {
 
-    void setInfo_BuildingUnitDTO(ABuildingRoomInfoDTO info, BuildingUnitDTO buildingUnitDTO);
+    void setInfo_BuildingUnitDTO(BuildingRoomVO info, BuildingUnitDTO buildingUnitDTO);
 
-    void setInfo_BusinessFloorDTO(ABuildingRoomInfoDTO info, BusinessFloorDTO businessFloorDTO);
+    void setInfo_BusinessFloorDTO(BuildingRoomVO info, BusinessFloorDTO businessFloorDTO);
 
-    void setInfo_BuildingRoomDTO_common(ABuildingRoomInfoDTO info, BuildingRoomDTO buildingUnitDTO);
+    void setInfo_BuildingRoomDTO_common(BuildingRoomVO info, BuildingRoomDTO buildingUnitDTO);
 
-    void setInfo_TDictDTO(ABuildingRoomInfoDTO info, TDictDTO tDictDTO);
+    void setInfo_TDictDTO(BuildingRoomVO info, TDictDTO tDictDTO);
 
-    void setInfo_BuildingRoomDTO_owner(ABuildingRoomInfoDTO info, BuildingOwnerDTO buildingOwnerDTO);
+    void setInfo_BuildingRoomDTO_owner(BuildingRoomVO info, BuildingOwnerDTO buildingOwnerDTO);
 
-    void setInfo_FeeReceiptDTO(ABuildingRoomInfoDTO info, FeeReceiptDTO feeReceiptDTO);
+    void setInfo_FeeReceiptDTO(BuildingRoomVO info, FeeReceiptDTO feeReceiptDTO);
 }

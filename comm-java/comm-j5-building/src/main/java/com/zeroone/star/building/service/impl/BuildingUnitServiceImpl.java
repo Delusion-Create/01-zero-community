@@ -7,6 +7,8 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+
 /**
  * <p>
  *  服务实现类
@@ -17,11 +19,12 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class BuildingUnitServiceImpl extends ServiceImpl<BuildingUnitMapper, BuildingUnit> implements IBuildingUnitService {
-
+    @Resource
     BuildingUnitMapper buildingUnitMapper;
 
     @Override
     public BuildingUnitDTO getUnitInfoByUnitId(String unitId) {
+        System.out.println(buildingUnitMapper.getUnitInfoByUnitId(unitId));
         return buildingUnitMapper.getUnitInfoByUnitId(unitId);
     }
 }
