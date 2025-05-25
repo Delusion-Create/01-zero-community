@@ -2,9 +2,11 @@ package com.zeroone.star.project.j5.community.mycommunity;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
-import com.zeroone.star.project.query.PageQuery;
+import com.zeroone.star.project.query.j5.community.mycommunity.MyCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -19,7 +21,7 @@ public interface MyCommunityApis {
      * 根据当前登录用户获取我的小区信息
      * @return 我的小区数据展示模型
      */
-    JsonVO<PageDTO<MyCommunityVO>> queryMyCommunity(PageQuery query);
+    JsonVO<PageDTO<List<MyCommunityVO>>> queryMyCommunity(MyCommunityQuery query);
 
     /**
      * 修改入住小区

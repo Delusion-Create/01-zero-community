@@ -6,13 +6,17 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+
 @ApiModel("删除跟进进度DTO")
 @Data
 public class DeleteNotepadDetailDTO  {
 
     @ApiModelProperty(value = "业务反馈主表Id" , example = "102025051439860020")
+    @NotBlank(message = "业务反馈主表Id不能为空")
     private String noteId;
     @ApiModelProperty(value = "反馈业务详细受理进度表Id" , example = "102025051439860020")
+    @NotBlank(message = "反馈业务详细受理进度表Id不能为空")
     private String detailId;
     @ApiModelProperty(value = "反馈业务受理进度内容" , example = "已确定业务受理日期...")
     private String content;

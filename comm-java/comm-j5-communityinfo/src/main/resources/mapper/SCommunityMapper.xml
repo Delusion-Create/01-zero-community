@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.communityinfo.mapper.CommunityInfoMapper">
+
+    <select id="selectNotEnteredCommunityName"
+            resultType="com.zeroone.star.project.vo.j5.info.communityinfo.CommunityNameVO">
+        SELECT community_id, name
+        FROM s_community
+        WHERE status_cd = 0 AND community_id NOT IN (
+            SELECT community_id
+            FROM s_community_member
+            WHERE member_type_cd = 390001200002
+              AND status_cd = 0
+        )
+    </select>
+
+
+</mapper>
