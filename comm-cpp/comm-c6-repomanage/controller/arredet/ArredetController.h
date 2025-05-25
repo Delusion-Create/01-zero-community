@@ -24,7 +24,6 @@
 #include "domain/dto/arredet/ArredetDTO.h"
 #include "domain/query/arredet/ArredetQuery.h"
 #include "domain/vo/BaseJsonVO.h"
-#include "../../service/ArredetServeice.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
@@ -40,11 +39,12 @@ public: // 定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "dool", ZH_WORDS_GETTER("arredet.dool"), "1", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "dan", ZH_WORDS_GETTER("arredet.dan"), "2", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "fwbh", ZH_WORDS_GETTER("arredet.fwbh"), "3", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "st", ZH_WORDS_GETTER("arredet.st"), "4", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "et", ZH_WORDS_GETTER("arredet.et"), "5", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "objname", ZH_WORDS_GETTER("arredet.objname"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feename", ZH_WORDS_GETTER("arredet.feename"), "2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feecreatetime", ZH_WORDS_GETTER("arredet.feecreatetime"), "3", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "createtime", ZH_WORDS_GETTER("arredet.createtime"), "4", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "oweamount", ZH_WORDS_GETTER("arredet.oweamount"), "5", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "deadlinetime", ZH_WORDS_GETTER("arredet.deadlinetime"), "5", false);
 
 	}
 	// 3.2 定义分页查询接口处理
@@ -57,16 +57,16 @@ public: // 定义接口
 
 	ENDPOINT_INFO(downloadFile) {
 
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("arredet.export"), oatpp::Void);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("arredet.export"), ArredetPageJsonVO::Wrapper);
 
 		// 定义授权参数
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "dool", ZH_WORDS_GETTER("arredet.dool"), "1", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "dan", ZH_WORDS_GETTER("arredet.dan"), "2", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "fwbh", ZH_WORDS_GETTER("arredet.fwbh"), "3", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "st", ZH_WORDS_GETTER("arredet.st"), "4", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "et", ZH_WORDS_GETTER("arredet.et"), "5", false);
-
+		API_DEF_ADD_QUERY_PARAMS(String, "objname", ZH_WORDS_GETTER("arredet.objname"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feename", ZH_WORDS_GETTER("arredet.feename"), "2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feecreatetime", ZH_WORDS_GETTER("arredet.feecreatetime"), "3", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "createtime", ZH_WORDS_GETTER("arredet.createtime"), "4", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "oweamount", ZH_WORDS_GETTER("arredet.oweamount"), "5", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "deadlinetime", ZH_WORDS_GETTER("arredet.deadlinetime"), "5", false);
 	}
 	// 定义端点
 	ENDPOINT(API_M_GET, "/reportmanage/arredet-export", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
