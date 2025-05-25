@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * @author 任彦屹
+ * @author ermali
  * @version 1.0
  */
 
@@ -14,7 +14,7 @@ import lombok.Data;
 public class QueryInvoiceDTO extends InvoiceDTO{
 
     @ApiModelProperty(value = "申请id",  example = "111111111111111111")
-    private String applyID;
+    private String applyId;
 
     @ApiModelProperty(value = "创建时间",  example = "2023-01-01 00:00:00")
     private String createTime;

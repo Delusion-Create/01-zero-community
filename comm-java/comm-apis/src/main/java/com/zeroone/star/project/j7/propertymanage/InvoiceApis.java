@@ -9,6 +9,8 @@ import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
 
+import java.util.List;
+
 /**
  * @author neko
  * #Description：发票apis

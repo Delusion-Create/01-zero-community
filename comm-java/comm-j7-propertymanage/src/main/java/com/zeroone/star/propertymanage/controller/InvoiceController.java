@@ -5,7 +5,9 @@ import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -19,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 /**
  * @author neko
  * #Description：车位申请控制器
@@ -29,11 +33,14 @@ import org.springframework.web.bind.annotation.RestController;
 @Api(tags = "发票")
 public class InvoiceController implements InvoiceApis {
 
+    @Autowired
+    private InvoiceService invoiceService;
+
     @ApiOperation(value = "获取发票列表 (条件+分页)")
     @GetMapping("/query-invoice")
     @Override
     public JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query) {
-        return null;
+        return invoiceService.listInvoice(query);
     }
 
     @ApiOperation(value = "获取发票详情")
