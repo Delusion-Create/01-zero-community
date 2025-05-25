@@ -9,6 +9,8 @@ import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 
+import java.util.List;
+
 /**
  * @Author: dashuai
  * @Description:
@@ -66,7 +68,7 @@ public interface EmployeeApis {
      * @param employeeQuery  查询信息
      * @return 员工列表
      */
-    JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery);
+    JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery);
 
     /**
      * 获得员工排班信息
