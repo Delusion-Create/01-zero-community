@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 @Builder
 @Data
 @ApiModel("巡检计划人员")
+//
 public class InspectionPlanStaff implements Serializable {
 
     /**
