@@ -2,8 +2,12 @@ package com.zeroone.star.project.vo.j4.orgmanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -13,6 +17,9 @@ import java.util.List;
  */
 @ApiModel("班次列表显示对象")
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ShiftSettingVO {
     @ApiModelProperty(value = "班次编号", example = "102025051399570080")
     private String classesId;
@@ -23,7 +30,7 @@ public class ShiftSettingVO {
     @ApiModelProperty(value = "状态", example = "1001")
     private String state;
     @ApiModelProperty(value = "创建时间", example = "2025-05-11 22:10:24")
-    private LocalDateTime createTime;
+    private Timestamp createTime;
     @ApiModelProperty(value = "备注说明", example = "早班加点油")
     private String remark;
 }
