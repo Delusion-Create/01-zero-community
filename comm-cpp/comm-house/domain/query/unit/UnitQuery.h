@@ -26,6 +26,11 @@ class UnitQuery : public PageQuery
 	DTO_FIELD_INFO(floor_num) {
 		info->description = ZH_WORDS_GETTER("floor.field.floor_num");
 	}
+	//小区ID(连接查询用)
+	DTO_FIELD(String, community_id);
+	DTO_FIELD_INFO(community_id) {
+		info->description = ZH_WORDS_GETTER("floor.field.community_id");
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)

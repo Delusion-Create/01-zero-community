@@ -10,7 +10,7 @@ class UnitService
 {
 public:
 	UnitPageDTO::Wrapper listUnit(const UnitQuery::Wrapper& query);
-	UnitPageDTO::Wrapper listUnitWithFloorNum(const UnitQuery::Wrapper& query);
+	UnitPageDTO::Wrapper listCommunityUnit(const UnitQuery::Wrapper& query);
 };
 
 #endif

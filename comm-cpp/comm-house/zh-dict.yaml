@@ -24,5 +24,5 @@ unit:
         unit_area: 单元面积
     get:
         summary: 获取单元
-    query-with-floor_num:
-        summary: 连接查询单元数据（带楼编号）
+    query-community-unit:
+        summary: 查询某小区的单元

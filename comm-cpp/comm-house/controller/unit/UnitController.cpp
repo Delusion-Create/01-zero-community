@@ -14,10 +14,10 @@ UnitPageJsonVO::Wrapper UnitController::execQueryUnit(const UnitQuery::Wrapper& 
 	return jvo;
 }
 
-UnitPageJsonVO::Wrapper UnitController::execQueryUnitWithFloorNum(const UnitQuery::Wrapper& query)
+UnitPageJsonVO::Wrapper UnitController::execQueryCommunityUnit(const UnitQuery::Wrapper& query)
 {
 	UnitService service;
-	auto result = service.listUnitWithFloorNum(query);
+	auto result = service.listCommunityUnit(query);
 	auto jvo = UnitPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;

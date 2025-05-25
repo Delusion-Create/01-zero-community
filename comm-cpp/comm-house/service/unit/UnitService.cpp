@@ -24,16 +24,16 @@ UnitPageDTO::Wrapper UnitService::listUnit(const UnitQuery::Wrapper& query)
 	return pages;
 }
 
-UnitPageDTO::Wrapper UnitService::listUnitWithFloorNum(const UnitQuery::Wrapper& query)
+UnitPageDTO::Wrapper UnitService::listCommunityUnit(const UnitQuery::Wrapper& query)
 {
 	auto pages = UnitPageDTO::createShared();
 	pages->pageIndex = query->pageIndex;
 	pages->pageSize = query->pageSize;
 	UnitDAO dao;
-	uint64_t count = dao.countWithFloorId(query);
+	uint64_t count = dao.countCommunityUnit(query);
 	pages->total = count;
 	pages->calcPages();
-	list<UnitDO> result = dao.selectUnitWithFloorNum(query);
+	list<UnitDO> result = dao.selectCommunityUnit(query);
 	for (UnitDO sub : result)
 	{
 		auto dto = UnitDTO::createShared();
