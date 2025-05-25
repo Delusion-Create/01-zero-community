@@ -20,5 +20,5 @@ public interface PointApis {
      * @return 删除结果
      */
     //
-    JsonVO<Integer> removePoint(String inspectionId);
+    JsonVO<String> removePoint(String inspectionId);
 }

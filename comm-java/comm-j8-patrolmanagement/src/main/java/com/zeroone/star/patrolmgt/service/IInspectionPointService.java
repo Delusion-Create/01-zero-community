@@ -1,9 +1,5 @@
 package com.zeroone.star.patrolmgt.service;
 
-import com.zeroone.star.patrolmgt.entity.InspectionPoint;
-
-import java.util.List;
-
 /**
  * 巡检点Service接口
  * 
@@ -19,5 +15,5 @@ public interface IInspectionPointService
      * @param inspectionId 巡检点主键
      * @return 结果
      */
-    public int deleteInspectionPointByInspectionId(String inspectionId);
+    public String deleteInspectionPointByInspectionId(String inspectionId);
 }

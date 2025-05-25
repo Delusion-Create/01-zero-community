@@ -1,23 +1,26 @@
 package com.zeroone.star.patrolmgt.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 巡检点对象 inspection_point
  * 
- * @author ruoyi
+ * @author NiuJiaXu
  * @date 2025-05-24
  */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class InspectionPoint
+public class NiuJiaXu_InspectionPoint implements Serializable
 {
     private static final long serialVersionUID = 1L;
 

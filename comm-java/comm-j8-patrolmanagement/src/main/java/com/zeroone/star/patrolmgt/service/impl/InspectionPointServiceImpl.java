@@ -4,6 +4,7 @@ import com.zeroone.star.patrolmgt.mapper.InspectionPointMapper;
 import com.zeroone.star.patrolmgt.service.IInspectionPointService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 /**
@@ -24,8 +25,14 @@ public class InspectionPointServiceImpl implements IInspectionPointService
      * @return 结果
      */
     @Override
-    public int deleteInspectionPointByInspectionId(String inspectionId)
+    @Transactional
+    public String deleteInspectionPointByInspectionId(String inspectionId)
     {
-        return inspectionPointMapper.deleteInspectionPointByInspectionId(inspectionId);
+        int success = inspectionPointMapper.deleteInspectionPointByInspectionId(inspectionId);
+        if(success == 1){
+            return "删除巡检点成功";
+        }else{
+            return "删除的巡检点不存在";
+        }
     }
 }

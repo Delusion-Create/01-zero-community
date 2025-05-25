@@ -6,8 +6,12 @@ import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import javax.annotation.Resource;
+import javax.sql.DataSource;
 import java.time.LocalDateTime;
 
 /**
@@ -20,6 +24,7 @@ import java.time.LocalDateTime;
  * @version 1.0.0
  */
 @Configuration
+@EnableTransactionManagement // 开启事务
 @ComponentScan("com.zeroone.star.project.config.mybatis")
 public class MpConfig {
 
@@ -51,5 +56,15 @@ public class MpConfig {
                 }
             }
         };
+    }
+
+    /**
+     * 配置开启事务
+     * @param dataSource
+     * @return
+     */
+    @Bean
+    public PlatformTransactionManager transactionManager(DataSource dataSource) {
+        return new DataSourceTransactionManager(dataSource);
     }
 }

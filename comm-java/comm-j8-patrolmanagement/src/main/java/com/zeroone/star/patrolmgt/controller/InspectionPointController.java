@@ -36,7 +36,7 @@ public class InspectionPointController implements PointApis {
     @DeleteMapping("/remove-point")
     @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
-    public JsonVO<Integer> removePoint(String inspectionId){
+    public JsonVO<String> removePoint(String inspectionId){
         return JsonVO.success(inspectionPointService.deleteInspectionPointByInspectionId(inspectionId));
     }
 }
