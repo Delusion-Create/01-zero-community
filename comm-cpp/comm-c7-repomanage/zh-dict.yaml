@@ -1,3 +1,99 @@
+# amo
+repair:
+ summary:
+  id: 报修编号
+ staff:
+  id: 员工ID
+  name: 员工姓名
+  grade: 员工评分
+ list:
+  deal: 处理中(条)
+  send: 派单(条)
+  transfer: 转单(条)
+  back: 退单(条)
+  returnVisit: 已回访(条)
+  finish: 已完结(条)
+ time:
+  create:
+   begin: 创建开始时间
+   end: 创建结束时间
+  finish:
+   begin: 完结开始时间
+   end: 完结结束时间
+ select:
+  state: 选择状态
+  community: 选择小区
+  staffname: 选择员工姓名
+ get:
+  summary: 报修汇总查询
+ export:
+  summary: 报修汇总导出
+
+
+# amin
+today-inspection-table:
+ get:
+  summary: 获取今日巡检列表（条件+分页）
+ export:
+  summary: 导出巡检点统计
+inspection-statistics-table:
+ get:
+  summary: 获取巡检点统计列表（条件+分页）
+ export:
+  summary: 导出今日巡检
+inspection-report:
+ field:
+  area-name: 区域名称
+  area-status: 区域状态
+  master-name: 维修师傅姓名
+  mater-status: 维修师傅状态
+  point-id: 巡检点
+  areas: 巡检点包括的巡检区域
+  masters: 巡检点包括的维修师傅
+  today: 今天的日期
+  deadline: 截止日期
+  startdate: 开始日期
+
+# cat
+test:
+ summary: 这是一个测试接口
+owner-payment-detail:
+ get:
+  summary: 分页查询业主缴费明细
+ field:
+  ownerName: 业主
+  roomNum: 房屋编号
+  configName: 费用项目
+  pfMonth: 不同月份费用
+  totalAmount: 合计费用
+  receivableAmount: 应收费用
+  receivedAmount: 预收费用
+  feeTypeCd: 收费大类
+  pfYear: 年份
+owner-payment-exrort:
+ export:
+  summary: 分页导出业主缴费明细
+ field:
+  fileName: 文件名称
+  fileType: 文件类型
+  downloadUserName: 下载人
+  createTime: 下载时间
+  statusCd: 状态
+  remark: 备注
+
+# aba
+analysis-arrears:
+  summary:
+    query-basic: "获取未收情况列表"
+    query-detail: "获取未收明细列表"
+    query-month: "获取当月收费情况列表"
+  field:
+    fee-type: "收费类型"
+    building-id: "楼栋"
+  field-example:
+    electricity-fee: "电费"  
+
+# oo
 repair_report: 
  classificationtable: 
   download: 下载
@@ -6,3 +102,81 @@ repair_report:
   num: 数量
   query: 维修报表分项列表查询
   export: 维修报表分项列表导出
+
+# qiu
+Unrepair:
+ repairId: 订单号
+ StartDate: 报修开始日期
+ repairName: 报修人
+ repairTel: 报修电话
+ repairLocated: 报修位置
+ NowRepairName: 当前处理人
+ endDate: 结单时间
+ state: 订单状态
+ repairStartDate: 报修开始时间
+ repairEndDate: 报修结束时间
+ get:
+  summary: 报修未完成
+  export: 导出
+
+# hjjrepair_report:
+ dissatisfiedrepair:
+  repair_time: 报修时间
+  repair_location: 报修位置
+  repair_id: 报修单号
+  status: 状态
+  reason: 不满意原因
+  start_date: 起始日期
+  end_date: 终止日期
+  get:
+   summary: 报修不满意
+  export: 导出
+
+# siyi
+unpaid-house:
+ get:
+  summary: 获取未收费房屋列表（条件+分页）
+ export:
+  summary: 导出未收费房屋
+ field:
+  floor-id: 楼栋ID
+  floor-num: 楼栋编号
+  unit-id: 单元ID
+  unit-num: 单元编号
+  room-id: 房屋ID
+  room-num: 房屋编号
+  owner-id: 业主ID
+  owner-name: 业主名称
+  link: 联系电话
+  community-id: 小区ID
+  status-cd: 数据状态
+  records: 不知道是什么
+  page-path: 标签页
+jiusui: 
+ community: 
+  id: 小区id
+ repair:
+  statistics: 获取报修统计
+  public_count: 公共区总数量
+  private_count: 非公共区总数量
+  assigned_count: 已派单数
+  revisit_count: 回访数
+  unrevisit_count: 未回访数
+  public_incomplete: 公共区未完成
+  private_incomplete: 非公共区未完成
+  repair_pay: 维修应收
+  repair_payed: 维修实收
+  private_incomplete_average: 非公区完成平均值
+  public_incomplete_average: 公区完成平均值
+  export: 导出保修统计报表
+
+# johan
+depositReport:
+ get:
+  summary: 查询押金报表
+ number: 报表编号
+ id: 编号
+ group:
+  number: 组编号
+ option:
+  title: 选项标题
