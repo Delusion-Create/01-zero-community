@@ -28,27 +28,5 @@ public class RenovationDetailServiceImpl extends ServiceImpl<RenovationDetailMap
     @Resource
     MsRecordDetailMapper  ms;
 
-    /**
-     * 获取装修详情列表
-     * @param query 查询参数
-     * @return 装修详情列表
-     */
-    @Override
-    public PageDTO<RenovationRecordDTO> listRenovationRecordDetail(RenovationDetailQuery query) {
-        //构建分页查询对象
-        Page<RoomRenovationDetail> page = new Page<>(query.getPageIndex(), query.getPageSize());
-        //构建查询条件
-        QueryWrapper<RoomRenovationDetail> wrapper = new QueryWrapper<>();
-        wrapper.eq("r_id", query.getRId());
-        wrapper.eq("status_cd","0");
-        wrapper.orderBy(true,false,"create_time");
-        //查询结果
-        Page<RoomRenovationDetail> result = baseMapper.selectPage(page, wrapper);
-        PageDTO<RenovationRecordDTO> pageDTO = PageDTO.create(result, src -> ms.detailDoToDTO(src));
-        pageDTO.getRows().forEach(item->{
-            item.setRoomId(query.getRoomId());
-            item.setRoomName(query.getRoomName());
-        });
-        return pageDTO;
-    }
+
 }

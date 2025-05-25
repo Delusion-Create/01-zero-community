@@ -17,10 +17,5 @@ import com.zeroone.star.renovation.entity.RoomRenovationDetail;
  */
 public interface IRenovationDetailService extends IService<RoomRenovationDetail> {
 
-    /**
-     * 获取房屋装修记录详情列表（条件+分页）
-     * @param query 查询参数
-     * @return 房屋装修记录详情列表
-     */
-    PageDTO<RenovationRecordDTO> listRenovationRecordDetail(RenovationDetailQuery query);
+
 }
