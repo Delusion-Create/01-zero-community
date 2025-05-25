@@ -47,7 +47,7 @@ public class ToRepairServiceImpl extends ServiceImpl<ToRepairMapper , RepairPool
 
         // 3.异常判断
         if (count != 1){
-            throw new Exception("Save 报修业务异常");
+            throw new RuntimeException("Save 报修业务未成功,受影响行数为 0 ");
         }
     }
 }
