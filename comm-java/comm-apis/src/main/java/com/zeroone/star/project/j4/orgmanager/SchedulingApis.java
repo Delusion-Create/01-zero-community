@@ -11,7 +11,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.PersonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassSatffVO;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
