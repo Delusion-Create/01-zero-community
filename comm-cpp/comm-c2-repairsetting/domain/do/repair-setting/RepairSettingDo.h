@@ -25,6 +25,9 @@ class RepairSettingDO
 	CC_SYNTHESIZE(string, return_visit_flag, ReturnVisitFlag);
 	// 填写说明（需添加）
 	CC_SYNTHESIZE(string, instruction, Instruction);
+
+	// 创建时间
+	CC_SYNTHESIZE(string, createTime, CreateTime);
 public:
 	RepairSettingDO() {}
 };

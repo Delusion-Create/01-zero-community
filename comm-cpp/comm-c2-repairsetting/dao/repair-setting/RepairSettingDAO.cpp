@@ -59,10 +59,12 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 
 int RepairSettingDAO::insert(const RepairSettingDO& iObj)
 {
-	return {};
+	string sql = "INSERT INTO `r_repair_setting` (`repair_type_name`, `repair_type_setting`, `repair_way`, `community_id`, `is_show`, `notify_way`, `return_visit_flag`, `instruction`, `createTime`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s", iObj.getRepairTypeName(), iObj.getRepairTypeSetting(), iObj.getRepairWay(), iObj.getCommunityId(), iObj.getIsShow(), iObj.getNotifyWay(), iObj.getReturnVisitFlag(), iObj.getInstruction(), iObj.getCreateTime());
 }
-
 int RepairSettingDAO::update(const RepairSettingDO& uObj)
 {
-	return {};
+	string sql = "UPDATE `r_repair_setting` (`repair_type_name`, `repair_type_setting`, `repair_way`, `community_id`, `is_show`, `notify_way`, `return_visit_flag`, `instruction`, `createTime`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s", uObj.getRepairTypeName(), uObj.getRepairTypeSetting(), uObj.getRepairWay(), uObj.getCommunityId(), uObj.getIsShow(), uObj.getNotifyWay(), uObj.getReturnVisitFlag(), uObj.getInstruction(), uObj.getCreateTime());
 }
+
