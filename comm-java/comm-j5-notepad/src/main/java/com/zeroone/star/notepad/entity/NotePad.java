@@ -1,8 +1,6 @@
 package com.zeroone.star.notepad.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -16,7 +14,7 @@ import java.time.LocalDateTime;
 public class NotePad {
 
     @ApiModelProperty(value = "业务受理进度主表Id", example = "2023052267100146", required = true)
-    @TableField(value = "note_id" )
+    @TableId(value = "note_id", type = IdType.ASSIGN_ID)
     private String noteId;
 
     @ApiModelProperty(value = "业务类型", example = "1", required = true)

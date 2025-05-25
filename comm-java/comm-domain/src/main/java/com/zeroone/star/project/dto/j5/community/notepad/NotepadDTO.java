@@ -27,4 +27,5 @@ public class NotepadDTO extends AddNotepadDTO{
     @ApiModelProperty(value="登记人",example = "张三")
     private String createUserName;
 
+
 }

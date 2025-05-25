@@ -1,5 +1,7 @@
 package com.zeroone.star.notepad.controller;
 
+import cn.hutool.json.JSONUtil;
+import com.zeroone.star.notepad.entity.NotePad;
 import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
@@ -39,7 +41,8 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {
-        return JsonVO.success("添加成功");
+        NotePad notePad = notepadService.addNotePad(addNotepadDTO);
+        return JsonVO.success(JSONUtil.toJsonStr(notePad));
     }
 
     @ApiOperation("修改业主反馈")

@@ -7,11 +7,13 @@ import com.zeroone.star.notepad.entity.NotePad;
 import com.zeroone.star.notepad.mapper.NotepadMapper;
 import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -33,7 +35,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         Page<NotePad> page = new Page<>(query.getPageIndex(), query.getPageSize());
         //分页查询结果
         Page<NotePad> result = this.lambdaQuery()
-                .select(NotePad::getNoteId, NotePad::getRoomId, NotePad::getRoomName, NotePad::getObjName, NotePad::getLink, NotePad::getNoteType, NotePad::getTitle, NotePad::getCreateUserId, NotePad::getCreateUserName, NotePad::getState, NotePad::getCreateTime)
+                .select(NotePad::getNoteId, NotePad::getRoomId, NotePad::getRoomName, NotePad::getObjName, NotePad::getLink, NotePad::getNoteType, NotePad::getTitle, NotePad::getCreateUserName, NotePad::getState, NotePad::getCreateTime)
                 .like(StringUtils.isNotBlank(query.getRoomName()), NotePad::getRoomName, query.getRoomName())
                 .eq(StringUtils.isNotBlank(query.getState()), NotePad::getState, query.getState())
                 .eq(StringUtils.isNotBlank(query.getNoteType()), NotePad::getNoteType, query.getNoteType())
@@ -50,5 +52,24 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         pageDTO.setRows(list);
         pageDTO.setTotal(result.getTotal());
         return pageDTO;
+    }
+
+    /**
+     * 增加业主反馈
+     * @param addNotepadDTO 添加业主反馈参数
+     * @return 将业主反馈的信息返回
+     */
+    @Transactional
+    @Override
+    public NotePad addNotePad(AddNotepadDTO addNotepadDTO) {
+        log.info("开始新增业主反馈：{}",addNotepadDTO);
+        //属性复制
+        NotePad notepad = BeanUtil.copyProperties(addNotepadDTO, NotePad.class);
+        //保存
+        boolean flag = save(notepad);
+        if(!flag){
+            throw new RuntimeException();
+        }
+        return notepad;
     }
 }
