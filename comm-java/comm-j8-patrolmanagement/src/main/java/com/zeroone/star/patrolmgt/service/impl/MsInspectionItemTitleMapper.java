@@ -1,7 +1,7 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
 import com.alibaba.cloud.commons.lang.StringUtils;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.patrolmgt.entity.TangSenQuan_InspectionItemTitle;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleAddDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleDTO;
 import org.mapstruct.Mapper;
@@ -13,17 +13,17 @@ public interface MsInspectionItemTitleMapper {
      * @param ido 实体类
      * @return 转换结果
      */
-    InspectionTitleDTO inspectionTitleToDTO(InspectionItemTitle ido);
+    InspectionTitleDTO inspectionTitleToDTO(TangSenQuan_InspectionItemTitle ido);
 
     /**
      * 将Add DTO转换为实体类
      * @param dto Add DTO
      * @return 转换结果
      */
-    default InspectionItemTitle addDoToDo(InspectionTitleAddDTO dto){
+    default TangSenQuan_InspectionItemTitle addDoToDo(InspectionTitleAddDTO dto){
         if (dto == null) return null;
 
-        InspectionItemTitle entity = new InspectionItemTitle();
+        TangSenQuan_InspectionItemTitle entity = new TangSenQuan_InspectionItemTitle();
         // 强制设置默认值（如果itemId为空）
         entity.setItemId(StringUtils.isBlank(dto.getItemId()) ? "default_project" : dto.getItemId());
         entity.setItemTitle(dto.getItemTitle());
@@ -38,5 +38,5 @@ public interface MsInspectionItemTitleMapper {
      * @param dto DTO
      * @return 转换结果
      */
-    InspectionItemTitle dtoToDo(InspectionTitleDTO dto);
+    TangSenQuan_InspectionItemTitle dtoToDo(InspectionTitleDTO dto);
 }

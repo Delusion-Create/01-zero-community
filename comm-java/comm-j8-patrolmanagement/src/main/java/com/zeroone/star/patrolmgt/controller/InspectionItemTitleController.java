@@ -1,8 +1,7 @@
 package com.zeroone.star.patrolmgt.controller;
 
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.patrolmgt.entity.TangSenQuan_InspectionItemTitle;
 import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import com.zeroone.star.patrolmgt.service.impl.MsInspectionItemTitleMapper;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleAddDTO;
@@ -15,8 +14,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -27,7 +24,7 @@ import java.util.stream.Collectors;
  * @since 2025-05-16
  */
 @RestController
-@RequestMapping("/inspection-item-titles")
+@RequestMapping("patrolmgt/item")
 public class InspectionItemTitleController implements InspectionTitleApis {
 
 
@@ -41,7 +38,7 @@ public class InspectionItemTitleController implements InspectionTitleApis {
     @Override
     @ApiOperation(value = "增加巡检题目")
     public JsonVO<String> addInspectionTitle(@Validated @RequestBody InspectionTitleAddDTO addDTO) {
-        InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
+        TangSenQuan_InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
         if (service.save(inspectionItemTitle)){
             return JsonVO.success(inspectionItemTitle.getTitleId());
         }
@@ -100,7 +97,7 @@ public class InspectionItemTitleController implements InspectionTitleApis {
     }
 
     @Override
-    @DeleteMapping("/{titleId}")
+    @DeleteMapping("/remove-inspection-item/{titleId}")
     @ApiOperation(value = "删除巡检题目")
     @ApiImplicitParam(name = "titleId",value = "题目id",required = true,example = "123456")
     public JsonVO<String> removeInspectionTitle(@PathVariable("titleId") String titleId) {

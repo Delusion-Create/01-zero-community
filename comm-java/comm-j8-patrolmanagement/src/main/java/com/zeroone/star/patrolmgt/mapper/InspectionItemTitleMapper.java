@@ -1,8 +1,7 @@
 package com.zeroone.star.patrolmgt.mapper;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.patrolmgt.entity.TangSenQuan_InspectionItemTitle;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -14,7 +13,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2025-05-16
  */
 @Mapper
-public interface InspectionItemTitleMapper extends BaseMapper<InspectionItemTitle> {
+public interface InspectionItemTitleMapper extends BaseMapper<TangSenQuan_InspectionItemTitle> {
 
 
 }
