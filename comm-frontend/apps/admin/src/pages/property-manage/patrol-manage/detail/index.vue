@@ -165,27 +165,91 @@ const pureTableProps = ref<PureTableProps>({
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "巡查明细",
+	title: "巡检明细",
 	columns: columns.value,
 });
+
+interface 巡检明细_列表查询_VO {
+	巡检人?: string;
+	巡检开始时间?: string;
+	巡检结束时间?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 巡查明细_列表查询_VO = {
+	巡检人: "",
+	巡检开始时间: "",
+	巡检结束时间: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 巡检人
+	{
+		label: transformI18n($t("propertyManage_inspectionManage.inspection.inspectionPersonnel")),
+		prop: "巡检人",
+		valueType: "input",
+	},
+
+	{
+		label: transformI18n($t("propertyManage_inspectionManage.inspection.inspectionStartTame")),
+		prop: "巡查开始时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+
+	{
+		label: transformI18n($t("propertyManage_inspectionManage.inspection.inspectionCompletionTime")),
+		prop: "巡查结束时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
 function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
