@@ -21,6 +21,6 @@ public class MenuGroupVO {
     private String seq;
     @ApiModelProperty(value = "类型", example = "WEB菜单")
     private String groupType;
-    @ApiModelProperty(value = "归属商户", example = "物业")
+    @ApiModelProperty(value = "归属商户", example = "800900000003")
     private String storeType;
 }
