@@ -22,7 +22,7 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
         API_DEF_ADD_QUERY_PARAMS(String, "reservationStatus", ZH_WORDS_GETTER("VenueReservationMgr.field.reservationStatus"), "Confirmed", false);
         API_DEF_ADD_RSP_JSON_WRAPPER(VenueReservationMgrPageJsonVO);
     }
-    ENDPOINT(API_M_GET, "/VenueReservationMgr", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/venuereservationmgr/query", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, VenueReservationMgrQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAllReservations(query));
     }

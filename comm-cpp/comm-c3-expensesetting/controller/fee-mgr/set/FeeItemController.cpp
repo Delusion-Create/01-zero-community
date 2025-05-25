@@ -18,12 +18,15 @@
 */
 #include "stdafx.h"
 #include "FeeItemController.h"
-
-FeeItemPageJsonVO::Wrapper FeeItemController::execQueryById(const String& id)
 //FeeItemPageJsonVO::Wrapper FeeItemController::execQueryAll(const FeeItemQuery::Wrapper& query)
+//{
+//	return{};
+//}
+FeeItemPageJsonVO::Wrapper FeeItemController::execQueryAll(const FeeItemQuery::Wrapper& query)
 {
 	return{};
 }
+
 
 StringJsonVO::Wrapper FeeItemController::execAdditemlog(const FeeItemAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
