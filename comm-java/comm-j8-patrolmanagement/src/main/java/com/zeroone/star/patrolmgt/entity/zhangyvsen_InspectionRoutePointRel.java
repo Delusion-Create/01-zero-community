@@ -12,7 +12,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("inspection_route_point_rel")
-public class InspectionRoutePointRel {
+public class zhangyvsen_InspectionRoutePointRel {
     //inspection_route and point relation ID巡检路线和巡检点公用id
     @TableId(value = "irp_rel_id")
     private String irp_rel_id;
