@@ -21,7 +21,7 @@ public interface ReportComponentCountApis {
      * 底层统计查询
      * @return 底部统计列表
      */
-    JsonVO<PageDTO<CountDTO>> queryCount();
+    JsonVO<PageDTO<CountDTO>> queryCount(PageDTO pageDTO);
     
     /**
      * 底层统计新增
