@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.orgmanager.service.SchedulingService;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -31,9 +32,8 @@ import java.util.List;
 @Api(tags = "排班设置接口")
 public class SchedulingController implements SchedulingApis {
 
-    @Autowired
+    @Resource
     private SchedulingService schedulingService;
-
 
 
     @ApiOperation("获取排班设置名称列表")
