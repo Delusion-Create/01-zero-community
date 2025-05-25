@@ -9,11 +9,9 @@
 /**
  * 车辆信息传输数据对象
  */
-class CarDTO : public oatpp::DTO 
+class CarAddDTO : public oatpp::DTO 
 {
-	DTO_INIT(CarDTO, DTO);
-	// 车牌号
-	API_DTO_FIELD_DEFAULT(String, car_num, ZH_WORDS_GETTER("car.field.car_num"));
+	DTO_INIT(CarAddDTO, DTO);
 	// 车牌类型 9901 家用小汽车，9902 客车，9903 货车
 	API_DTO_FIELD_DEFAULT(String, car_type, ZH_WORDS_GETTER("car.field.car_type"));
 	// 车辆类型 H 月租车 S 出售车 I 内部车 NM 免费车
@@ -25,9 +23,14 @@ class CarDTO : public oatpp::DTO
 	// 车位id
 	API_DTO_FIELD_DEFAULT(String, ps_id, ZH_WORDS_GETTER("car.field.ps_id"));
 };
-/**
- * 车辆信息分页传输数据对象
- */
+
+class CarDTO : public CarAddDTO
+{
+	DTO_INIT(CarDTO, CarAddDTO);
+	// 车牌号
+	API_DTO_FIELD_DEFAULT(String, car_num, ZH_WORDS_GETTER("car.field.car_num"));
+};
+
 class CarPageDTO : public PageDTO<CarDTO::Wrapper>
 {
 	DTO_INIT(CarPageDTO, PageDTO<CarDTO::Wrapper>);

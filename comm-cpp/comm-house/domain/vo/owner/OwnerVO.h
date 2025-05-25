@@ -11,7 +11,7 @@
  * 业主显示JsonVO，用于响应给客户端的Json对象
  */
 class OwnerJsonVO :public JsonVO<OwnerDTO::Wrapper> {
-	DTO_INIT(OwnerDTO, JsonVO<OwnerDTO::Wrapper>);
+	DTO_INIT(OwnerJsonVO, JsonVO<OwnerDTO::Wrapper>);
 };
 /**
  * 业主信息分页显示JsonVO，用于响应给客户端的Json对象

@@ -11,7 +11,7 @@
  * 车辆信息显示JsonVO，用于响应给客户端的Json对象
  */
 class CarJsonVO :public JsonVO<CarDTO::Wrapper> {
-	DTO_INIT(CarDTO, JsonVO<CarDTO::Wrapper>);
+	DTO_INIT(CarJsonVO, JsonVO<CarDTO::Wrapper>);
 };
 /**
  * 车辆信息分页显示JsonVO，用于响应给客户端的Json对象
