@@ -1,5 +1,6 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
@@ -20,6 +21,18 @@ import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import javax.annotation.Resource;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+
 /**
  * @author neko
  * #Description：业主车辆控制器
@@ -29,6 +42,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 public class OwnerVehicleController implements OwnerVehicleApis {
+
+
+    @Resource
+    private OwnerVehicleService ownerVehicleService;
+
+
+
 
 
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
@@ -106,25 +126,49 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     }
 
 
+
     /**
+     * 导出车辆数据
+     * @param query 查询条件，包含社区ID、车牌号、业主名称等筛选条件
+     * @return 返回Excel文件的字节流
      * @author 岚图
-     * @param carNumber
-     * @return 返回文件下载地址
      */
-    @ApiOperation("导出车辆")
+    @ApiOperation(value = "导出车辆数据", notes = "根据查询条件导出车辆数据，返回Excel文件的字节流")
     @GetMapping("/export-vehicle")
     @Override
-    public JsonVO<String> exportVehicle(String carNumber) {
-        // TODO: 添加参数校验，根据需求决定carNumber是否必须
-         if (carNumber != null && carNumber.trim().isEmpty()) {
-             return JsonVO.fail("车牌号不能为空");
-         }
+    public ResponseEntity<byte[]> exportVehicle(CarQuery query) {
         
-        // 调用Service层触发导出任务
-//        String fileUrl = ownerVehicleService.triggerExport(carNumber);
-        
-        // 返回文件下载地址或任务ID
-        return JsonVO.success("导出任务已提交，请前往下载中心查看");
+        // 参数校验
+        if (query == null) {
+            return ResponseEntity.badRequest().body("查询参数不能为空".getBytes(StandardCharsets.UTF_8));
+        }
+
+        try {
+            // 调用Service层获取Excel文件字节数组
+            byte[] excelBytes = ownerVehicleService.triggerExport(query);
+
+            if (excelBytes == null || excelBytes.length == 0) {
+
+                return ResponseEntity.ok("未查询到可导出的车辆数据".getBytes(StandardCharsets.UTF_8));
+            }
+
+            // 构建响应Headers
+            HttpHeaders headers = new HttpHeaders();
+            // 设置Content-Disposition，指定文件名
+            String filename = "业主车辆导出-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")) + ".xlsx";
+            // 文件名进行URL编码，防止中文乱码
+            String encodedFilename = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
+            headers.setContentDispositionFormData("attachment", encodedFilename);
+            // 设置Content-Type为Excel文件类型
+            headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+            // 构建并返回ResponseEntity
+            return new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(("导出失败：" + e.getMessage()).getBytes(StandardCharsets.UTF_8));
+        }
     }
 
 
