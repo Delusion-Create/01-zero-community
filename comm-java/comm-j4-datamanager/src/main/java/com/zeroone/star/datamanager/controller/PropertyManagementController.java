@@ -31,14 +31,14 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("获取加入小区列表")
     @GetMapping("/joinCommunityList/{communityMemberId}")
-    public PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
+    public JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(JoinCommunityQuery query) {
         return null;
     }
 
     @Override
     @ApiOperation("获取未加入小区列表")
     @GetMapping("/noJoinCommunityList/{communityMemberId}")
-    public PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
+    public JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query) {
         return null;
     }
 
