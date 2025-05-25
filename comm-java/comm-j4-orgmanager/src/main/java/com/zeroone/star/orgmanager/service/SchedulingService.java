@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.service;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
@@ -21,7 +22,7 @@ public interface SchedulingService {
      * 获取排版设置列表（条件+分页）
      * @return
      */
-    List<ScheduleVO> listSchedule(ScheduleQuery query);
+    PageDTO<ScheduleVO> listSchedule(ScheduleQuery query);
 
     /**
      * 添加排班设置
@@ -33,5 +34,5 @@ public interface SchedulingService {
      * 修改排班设置
      * @param saveScheduleDTO
      */
-    void updateSchedule(SaveScheduleDTO saveScheduleDTO);
+    boolean updateSchedule(SaveScheduleDTO saveScheduleDTO);
 }

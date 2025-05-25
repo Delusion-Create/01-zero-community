@@ -13,11 +13,11 @@
         sc.name,
         sc.schedule_type AS scheduleType,
         sc.schedule_cycle AS scheduleCycle,
-        -- 新增 CASE WHEN 状态转换逻辑
+        -- 状态转换逻辑
         CASE sc.state
         WHEN 1001 THEN '启用'
         WHEN 2002 THEN '停用'
-        ELSE CAST(sc.state AS CHAR) -- 其他情况转为字符串（可选）
+        ELSE CAST(sc.state AS CHAR)
         END AS state,
         sc.compute_time AS computeTime,
         sc.create_time AS createTime,
@@ -28,11 +28,10 @@
         schedule_classes_staff scs ON sc.schedule_id = scs.schedule_id
         <where>
             <if test="name != null and name != ''">
-                AND sc.name LIKE CONCAT('%', #{name}, '%')
+                sc.name LIKE CONCAT('%', #{name}, '%')
             </if>
             <if test="state != null and state != ''">
-                -- 注意：这里的 state 是查询条件（数据库原值），不是转换后的中文描述
-                AND sc.state = #{state}
+                sc.state = #{state}
             </if>
         </where>
         GROUP BY

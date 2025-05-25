@@ -9,6 +9,7 @@ import com.zeroone.star.orgmanager.mapper.ScheduleClassesDayMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesTimeMapper;
 import com.zeroone.star.orgmanager.mapper.SchedulingMapper;
 import com.zeroone.star.orgmanager.service.SchedulingService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
@@ -44,10 +45,20 @@ public class SchedulingServiceImpl implements SchedulingService {
      * @return
      */
     @Override
-    public List<ScheduleVO> listSchedule(ScheduleQuery query) {
+    public PageDTO<ScheduleVO> listSchedule(ScheduleQuery query) {
         PageHelper.startPage(query.getPageNum(), query.getPageSize());
         List<ScheduleVO> list= schedulingMapper.selectSchedule(query);
-        return list;
+        PageDTO<ScheduleVO> pageResult = new PageDTO<>();
+        Long size=query.getPageSize().longValue();
+        Long num=query.getPageNum().longValue();
+        //当前页码
+        pageResult.setPageIndex(num);
+        //每页显示最大数据条数
+        pageResult.setPageSize(size);
+        //数据
+        pageResult.setRows(list);
+
+        return pageResult;
     }
 
     /**
@@ -80,9 +91,14 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     @Transactional
     @Override
-    public void updateSchedule(SaveScheduleDTO saveScheduleDTO) {
+    public boolean updateSchedule(SaveScheduleDTO saveScheduleDTO) {
         //先删除，后添加
         String dId=saveScheduleDTO.getScheduleId();
+        ScheduleClasses entity=schedulingMapper.selectScheduleById(dId);
+        if(entity==null)
+        {
+            return false;
+        }
         schedulingMapper.deleteByScheduleId(dId);
         scheduleClassesDayMapper.deleteByScheduleId(dId);
         scheduleClassesTimeMapper.deleteByScheduleId(dId);
@@ -118,6 +134,7 @@ public class SchedulingServiceImpl implements SchedulingService {
                 scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
             }
         }
+        return true;
     }
 
     public ScheduleClassesTime createScheduleClassesTimeEntity(ScheduleClassesDay scheduleClassesDayEntity, ScheduleClasses scheduleClassesEntity, AddScheduleDTO.ScheduleDetail detail)

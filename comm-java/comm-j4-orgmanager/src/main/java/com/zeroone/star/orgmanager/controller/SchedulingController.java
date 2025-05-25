@@ -56,8 +56,8 @@ public class SchedulingController implements SchedulingApis {
     @ApiOperation("获取排版设置列表（条件+分页）")
     @PostMapping("/listSchedule")
     @Override
-    public JsonVO<List<ScheduleVO>> querySchedule(@RequestBody ScheduleQuery query) {
-        List<ScheduleVO> list=schedulingService.listSchedule(query);
+    public JsonVO<PageDTO<ScheduleVO>> querySchedule(@RequestBody ScheduleQuery query) {
+       PageDTO<ScheduleVO> list=schedulingService.listSchedule(query);
         return JsonVO.success(list);
     }
 
@@ -75,11 +75,14 @@ public class SchedulingController implements SchedulingApis {
     }
 
     @ApiOperation("修改排班设置")
-    @PostMapping("updateSchedule")
+    @PutMapping("updateSchedule")
     @Override
     public JsonVO<String> modifySchedule(@RequestBody SaveScheduleDTO saveScheduleDTO) {
-        schedulingService.updateSchedule(saveScheduleDTO);
-        return JsonVO.success("success");
+        if(schedulingService.updateSchedule(saveScheduleDTO))
+        {
+            return JsonVO.success("success");
+        }
+        return JsonVO.fail("fail");
     }
 
     @Override

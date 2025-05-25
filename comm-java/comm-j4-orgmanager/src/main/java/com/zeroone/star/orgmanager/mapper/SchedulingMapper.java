@@ -16,9 +16,13 @@ public interface SchedulingMapper {
     @Select("select schedule_id,b_id,name from schedule_classes")
     List<SettingNameDTO> selectName();
 
+
     List<ScheduleVO> selectSchedule(ScheduleQuery query);
 
     void insertScheduleClasses(ScheduleClasses scheduleClassesEntity);
 
     void deleteByScheduleId(String dId);
+
+    @Select("select * from schedule_classes where schedule_id=#{dId}")
+    ScheduleClasses selectScheduleById(String dId);
 }

@@ -59,7 +59,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库中查询与统计的排版设置列表
      */
-    JsonVO<List<ScheduleVO>> querySchedule(ScheduleQuery query);
+    JsonVO<PageDTO<ScheduleVO>> querySchedule(ScheduleQuery query);
 
 
     /**
