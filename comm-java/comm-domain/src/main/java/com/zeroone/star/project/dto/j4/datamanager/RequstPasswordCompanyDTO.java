@@ -15,7 +15,7 @@ import lombok.Data;
 @ApiModel("请求重置物业密码")
 @Data
 public class RequstPasswordCompanyDTO {
-    @ApiModelProperty(value = "小区id", example = "10202305221014333605000192")
+    @ApiModelProperty(value = "物业公司id", example = "10202305221014333605000192")
     private String communityId;
     @ApiModelProperty(value = "员工id", example = "10202305221014333605000192")
     private String staffId;

@@ -17,13 +17,13 @@ public class DelectCompanyDTO {
     @ApiModelProperty(value = "公司名称")
     private String corporation;
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "用户名称")
     private String name;
 
     @ApiModelProperty(value = "状态")
     private String state;
 
-    @ApiModelProperty(value = "门店ID")
+    @ApiModelProperty(value = "物业公司ID")
     private String storeId;
 
     @ApiModelProperty(value = "用户ID")
