@@ -1,5 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.entity.ParkingArea;
+import com.zeroone.star.parkmanage.service.IParkingLotManageService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingLotManageApis;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingAreaQuery;
@@ -17,6 +19,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -29,6 +32,9 @@ import java.util.List;
 @Api(tags = "停车场管理")
 public class ParkingLotManageController implements ParkingLotManageApis {
 
+    @Resource
+    IParkingLotManageService  service;
+
     @ApiOperation(value = "获取停车场名称列表")
     @GetMapping("list")
     public JsonVO<List<ParkingAreaVO>> listParkingAreas(ParkingAreaQuery requestParam) {
@@ -40,8 +46,10 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     @ApiImplicitParam(name = "paId", value = "停车场ID", required = true, example = "102023031146610004")
     @Override
     public JsonVO<String> removeParkingLot(String paId) {
-        System.out.println("删除停车场");
-        return null;
+
+        service.removeById(paId);
+
+        return JsonVO.success("success");
     }
     @ApiOperation(value = "获取停车场列表 (条件+分页)")
     @GetMapping("/listParkingLots")
