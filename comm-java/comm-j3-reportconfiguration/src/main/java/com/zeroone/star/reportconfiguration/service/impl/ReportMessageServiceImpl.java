@@ -13,8 +13,6 @@ import com.zeroone.star.reportconfiguration.mapper.MessageMapper;
 import com.zeroone.star.reportconfiguration.service.ReportMessageService;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
-
 import javax.annotation.Resource;
 
 @Service
@@ -38,8 +36,9 @@ public class ReportMessageServiceImpl extends ServiceImpl<MessageMapper, Message
         if (query.getTitle() != null && !query.getTitle().isEmpty()) {
             wrapper.like("title", query.getTitle());
         }
+        wrapper.orderBy(true, false, "seq");
         wrapper.orderBy(true, false, "create_time");
-        wrapper.orderBy(true, false, "id");
+        wrapper.orderBy(true,false,"custom_id");
         Page<Message> pageResult = baseMapper.selectPage(page, wrapper);
 
         return PageDTO.create(pageResult, src -> ms.messageToVo(src));
