@@ -3,6 +3,7 @@ package com.zeroone.star.project.j4.orgmanager;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
+import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -40,7 +41,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库查到的所有的排班设置的名称
      */
-    JsonVO<List<SettingNameDTO> > listName();
+    JsonVO<List<SettingNameDTO> > queryName();
 
     /**
      * 功能：
@@ -58,7 +59,7 @@ public interface SchedulingApis {
      * 返回值：
      * 在数据库中查询与统计的排版设置列表
      */
-    JsonVO<List<ScheduleVO>> listSchedule(ScheduleQuery query);
+    JsonVO<PageDTO<ScheduleVO>> querySchedule(ScheduleQuery query);
 
 
     /**
@@ -84,7 +85,7 @@ public interface SchedulingApis {
      * 返回值：
      * 返回值为String类型，成功为success，失败为fail
      */
-    JsonVO<String> saveSchedule(AddScheduleDTO addScheduleDTO);
+    JsonVO<String> addSchedule(AddScheduleDTO addScheduleDTO);
 
 
     /**
@@ -100,7 +101,7 @@ public interface SchedulingApis {
      * 返回值：
      * 更新成功返回true，失败返回false
      */
-    JsonVO<String> updateSchedule(AddScheduleDTO addScheduleDTO);
+    JsonVO<String> modifySchedule(SaveScheduleDTO saveScheduleDTO);
 
     /**
      * @描述 排班删除
