@@ -1,0 +1,78 @@
+GetVehicleFee:
+  query-all:
+    sumary: 获取车辆费用详情
+GetPaymentRecords:
+  query-all:
+    summary: 获取缴费记录
+GetPaymentDetailedRecord:
+  query-all:
+    sumary: 获取缴费明细记录
+GetFeeModificationRecords:
+  modify:
+    sumary: 获取费用修改记录
+fee:
+  periodMonth:
+    sumary: 周期(单位:月)
+  receivableAmountall:
+    sumary: 应收/实收(单位:元)
+  receivableAmount: 
+    sumary: 应收金额(单位:元)
+  receivedAmount:
+    sumary: 实收金额(单位:元)
+  feeid:
+    sumary: 费用ID
+  feeCode:
+    sumary: 费用标识
+  feetype:
+    sumary: 费用类型
+  feeUsage:
+    sumary: 费用项
+  state:
+    sumary: 费用状态
+  field:
+    ownerPhone: 业主联系方式
+    ownerId: 业主ID
+    paymentMethod: 缴费方式
+    paymentPeriod: 缴费起始段
+    paymentTime: 缴费时间
+  arrearsAmount:
+    sumary: 欠费金额
+  fixedFee:
+    sumary: 固定费用
+
+usr:
+  fee:
+    payOvject: 支付对象
+    payObjectId: 支付对象ID
+    chared: 收费对象
+    cashier: 收银员
+  filed:
+    ownerName: 业主名称
+
+car:
+  batchId:
+    sumary: 批次
+
+time:
+  filed:
+    setup: 建账时间
+    startTime: 应收开始时间
+    endTime: 应收结束时间
+
+common:
+   filed:
+     remark: 状态
+     action: 操作
+     status: 状态
+     number: 编号
+   measure:
+     validityPeriod: 有效期
+     unitPrice: 计费单价（元）
+     extraOrFixedFee: 附加/固定费用（元
+     isAccountDeductible: 账户抵扣
+     isMobilePay: 手机缴费
+     carryMode: 进位方式
+     decimalLength: 保留小数
+     action: 动作
+     operatorName: 操作人
+     operateTime: 操作时间
