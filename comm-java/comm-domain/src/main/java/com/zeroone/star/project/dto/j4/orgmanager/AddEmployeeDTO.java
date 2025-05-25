@@ -17,11 +17,10 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class AddEmployeeDTO extends ModifyEmployeeDTO {
+public class AddEmployeeDTO extends EmployeeBaseDTO {
     /**
      * 关联组织
      */
     @ApiModelProperty(value = "关联组织", example = "甘肃省分公司", required = true)
     private String associatedOrg;
-
 }

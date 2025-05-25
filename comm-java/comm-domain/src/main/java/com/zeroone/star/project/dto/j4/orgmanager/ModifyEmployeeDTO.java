@@ -18,46 +18,11 @@ import org.springframework.web.multipart.MultipartFile;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ModifyEmployeeDTO {
+public class ModifyEmployeeDTO extends EmployeeBaseDTO {
     /**
-     * 名称
+     * userId
      */
-    @ApiModelProperty(value = "名称", example = "小艺哥", required = true)
-    private String name;
+    @ApiModelProperty(value = "userId", example = "302024022434513355", required = true)
+    private String userId;
 
-    /**
-     * 岗位
-     */
-    @ApiModelProperty(value = "岗位", example = "总公司总经理", required = true)
-    private String job;
-
-    /**
-     * 邮箱
-     */
-    @ApiModelProperty(value = "邮箱", example = "jack.king@jdai.com")
-    private String email;
-
-    /**
-     * 电话
-     */
-    @ApiModelProperty(value = "电话", example = "13639399343", required = true)
-    private String tel;
-
-    /**
-     * 性别
-     */
-    @ApiModelProperty(value = "性别", example = "男", required = true)
-    private String sex;
-
-    /**
-     * 地址
-     */
-    @ApiModelProperty(value = "地址", example = "甘南路", required = true)
-    private String address;
-
-    /**
-     * 头像
-     */
-    @ApiModelProperty(value = "头像", example = "")
-    private MultipartFile picture;
 }
