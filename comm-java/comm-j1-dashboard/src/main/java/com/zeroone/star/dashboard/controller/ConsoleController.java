@@ -36,7 +36,6 @@ public class ConsoleController {
     @GetMapping("/repair-stats")
     @ApiOperation(value = "报修统计")
     public JsonVO<List<RepairStatisticsVO>> getAllRepairStats(){
-        //TODO: 调用service 获取所有报修统计数据
         List<RepairStatisticsVO> allRepairStats = consoleService.getAllRepairStats();
         return JsonVO.success(allRepairStats);
     }
@@ -53,7 +52,6 @@ public class ConsoleController {
     @GetMapping("/complaint-stats")
     @ApiOperation(value = "投诉统计")
     public JsonVO<List<ComplaintStatisticsVO>> getAllComplaintStats(){
-        //TODO: 调用service 获取所有投诉统计数据
         List<ComplaintStatisticsVO> allComplaintStats = consoleService.getAllComplaintStats();
         return JsonVO.success(allComplaintStats);
     }

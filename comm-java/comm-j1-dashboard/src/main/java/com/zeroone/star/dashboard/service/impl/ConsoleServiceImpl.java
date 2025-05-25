@@ -3,18 +3,21 @@ package com.zeroone.star.dashboard.service.impl;
 import com.zeroone.star.dashboard.entity.Complaint;
 import com.zeroone.star.dashboard.entity.RRepairPool;
 import com.zeroone.star.dashboard.entity.TDict;
+import com.zeroone.star.dashboard.mapper.BuildingOwnerMapper;
 import com.zeroone.star.dashboard.mapper.ComplaintMapper;
 import com.zeroone.star.dashboard.mapper.RRepairPoolMapper;
 import com.zeroone.star.dashboard.mapper.TDictMapper;
 import com.zeroone.star.dashboard.service.ConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 /**
- * 平台数据统计服务实现类
+ * 控制台数据统计服务实现类
  */
 @Service
 public class ConsoleServiceImpl implements ConsoleService {
@@ -27,14 +30,31 @@ public class ConsoleServiceImpl implements ConsoleService {
     @Autowired
     private ComplaintMapper complaintMapper;
 
+    @Autowired
+    private BuildingOwnerMapper buildingOwnerMapper;
+
 
     @Autowired
     private TDictMapper dictMapper;
+
+    @Autowired
+    private RedisTemplate<String, Object> redisTemplate;
 
 
 
     @Override
     public List<RepairStatisticsVO> getAllRepairStats() {
+
+
+        // 尝试从缓存中获取数据
+        String cacheKey = "repairStats";
+        List<RepairStatisticsVO> cachedResult = (List<RepairStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+
+        if (cachedResult != null) {
+            return cachedResult;
+        }
+
+
         // 查询 table_name 为 r_repair_pool 且 table_columns 为 state 的所有记录
         List<TDict> allRepairStatuses = dictMapper.selectByTableNameAndColumn("r_repair_pool", "state");
 
@@ -73,14 +93,27 @@ public class ConsoleServiceImpl implements ConsoleService {
                 .processingRepairs(processing)
                 .processedRepairs(processed)
                 .build();
+        List<RepairStatisticsVO> result = Collections.singletonList(vo);
+
+        redisTemplate.opsForValue().set(cacheKey, result, 5 , TimeUnit.MINUTES);
 
 
-        return Collections.singletonList(vo);
+        return result;
     }
 
 
     @Override
     public List<ComplaintStatisticsVO> getAllComplaintStats() {
+
+
+        String cacheKey = "complaintStats";
+        List<ComplaintStatisticsVO> cachedResult = (List<ComplaintStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+
+        if (cachedResult != null) {
+            return cachedResult;
+        }
+
+
         // 查询 table_name 为 complaint 且 table_columns 为 state 的所有记录
         List<TDict> allComplaintStatuses = dictMapper.selectByTableNameAndColumn("complaint", "state");
 
@@ -114,14 +147,33 @@ public class ConsoleServiceImpl implements ConsoleService {
                     .processingComplaints(processingComplaints)
                     .processedComplaints(processedComplaints)
                     .build();
-
-            return Collections.singletonList(vo);
+            List<ComplaintStatisticsVO> result = Collections.singletonList(vo);
+            redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
+            return result;
     }
 
 
     @Override
     public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats() {
-        return Collections.emptyList();
+        String cacheKey = "registrationStats";
+        List<ResidentRegistrationStatisticsVO> cachedResult = (List<ResidentRegistrationStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+        if (cachedResult != null) {
+            return cachedResult;
+        }
+        Integer registeredCount = buildingOwnerMapper.getRegisteredCount();
+        Integer unregisteredCount = buildingOwnerMapper.getUnregisteredCount();
+        Integer unboundCount = buildingOwnerMapper.getUnboundCount();
+        Integer boundCount = buildingOwnerMapper.getBoundCount();
+        ResidentRegistrationStatisticsVO vo = ResidentRegistrationStatisticsVO.builder()
+                .registeredCount(registeredCount)
+                .unregisteredCount(unregisteredCount)
+                .unboundHouseCount(unboundCount)
+                .boundHouseCount(boundCount)
+                .build();
+
+        List<ResidentRegistrationStatisticsVO> result = Collections.singletonList(vo);
+        redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
+        return result;
     }
 
 
