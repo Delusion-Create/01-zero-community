@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.merchantmanage.mapper.MerchantMapper">
+
+    <select id="listAllMerchants" resultType="com.zeroone.star.project.dto.j3.merchantmanage.message.MerchantDTO">
+        SELECT DISTINCT
+        s.name AS name,
+        s.address,
+        s.tel,
+        s.store_type_cd AS storeType,
+        MAX(CASE WHEN sa.spec_cd = '100201903001' THEN sa.value END) AS corporate,
+        MAX(CASE WHEN sa.spec_cd = '100201903003' THEN sa.value END) AS establishDate
+        FROM s_store s
+        LEFT JOIN s_store_attr sa ON s.store_id = sa.store_id
+        WHERE s.status_cd = '0'
+        GROUP BY s.store_id, s.name, s.address, s.tel, s.store_type_cd
+    </select>
+
+</mapper>
