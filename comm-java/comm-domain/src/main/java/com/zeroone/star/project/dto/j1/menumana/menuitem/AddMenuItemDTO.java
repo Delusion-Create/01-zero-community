@@ -26,6 +26,7 @@ public class AddMenuItemDTO implements Serializable {
     private String name;
 
     /*组id*/
+    @Pattern(regexp = "^[0-9]+$",message = "组ID必须是非负整数")
     @NotBlank(message = "组ID不能为空")
     @Size(max=30, message = "组ID长度不能超过30")
     @ApiModelProperty(value = "组ID", example = "800201904001",required = true)
@@ -37,6 +38,7 @@ public class AddMenuItemDTO implements Serializable {
     private String url;
 
     /*权限id*/
+    @Pattern(regexp = "^[0-9]+$",message = "权限ID必须是非负整数")
     @NotBlank(message = "权限ID不能为空")
     @Size(max=30, message = "权限ID长度不能超过30")
     @ApiModelProperty(value = "权限ID", example = "500201904001",required = true)

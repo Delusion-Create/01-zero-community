@@ -14,7 +14,7 @@ import java.util.List;
  * @Author eu
  * @Date 2025/5/25
  */
-public interface MenuItemService {
+public interface IMenuItemService {
     /**
     * @Description 分页查询
     * @param    query ：查询条件

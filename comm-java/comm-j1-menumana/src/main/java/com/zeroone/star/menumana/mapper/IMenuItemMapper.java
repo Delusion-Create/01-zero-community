@@ -30,4 +30,6 @@ public interface IMenuItemMapper extends BaseMapper<MenuItem> {
 //
 //    @Update("")
 //    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
+      @Select("select * from m_menu where name = #{name}")
+      MenuItem selectByName(String name);
 }

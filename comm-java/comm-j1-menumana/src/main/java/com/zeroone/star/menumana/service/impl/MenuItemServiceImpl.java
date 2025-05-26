@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.menumana.entity.MenuItem;
 import com.zeroone.star.menumana.mapper.IMenuItemMapper;
 import com.zeroone.star.menumana.mapper.MenuItemMSMapper;
-import com.zeroone.star.menumana.service.MenuItemService;
+import com.zeroone.star.menumana.service.IMenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
@@ -18,6 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * @Description
@@ -25,7 +27,7 @@ import javax.annotation.Resource;
  * @Date 2025/5/25
  */
 @Service
-public class MenuItemServiceImpl  implements MenuItemService {
+public class MenuItemServiceImpl  implements IMenuItemService {
 
     @Autowired
     MenuItemMSMapper ms;
@@ -50,7 +52,18 @@ public class MenuItemServiceImpl  implements MenuItemService {
 
     @Override
     public String addMenuItem(AddMenuItemDTO addMenuItemDTO) {
-        return "";
+        //获取do
+        MenuItem menuItem =ms.addDtoTODo(addMenuItemDTO);
+        //新增对象
+        //判断是否存在
+        MenuItem exist = mapper.selectByName(menuItem.getName());
+        if (exist!=null){
+            return "该菜单项已存在";
+        }
+        //
+        menuItem.setCreateTime(new Date());
+        int rows= mapper.insert(menuItem);
+        return rows>0?"添加成功":"添加失败";
     }
 
     @Override
