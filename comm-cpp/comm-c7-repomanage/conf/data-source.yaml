@@ -6,6 +6,11 @@ spring:
     druid:
      max-active: 5
   redis:
+    username: root
+    password: 123456
+    druid:
+     max-active: 5
+  redis:
     host: 192.168.220.128
     port: 6379
     password: 01star
