@@ -6,3 +6,7 @@ houses:
   phone: 联系方式
 # 业委会
 owners-committee:
+  name: 姓名
+  phone: 电话
+  status: 状态
+  detail: 详情

@@ -6,3 +6,7 @@ houses:
   phone: Phone
 # 业委会
 owners-committee:
+  name: Name
+  phone: Phone
+  status: Status
+  detail: Detail
