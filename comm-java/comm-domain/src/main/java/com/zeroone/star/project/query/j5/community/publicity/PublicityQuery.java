@@ -19,4 +19,10 @@ import lombok.Data;
 public class PublicityQuery extends PageQuery {
     @ApiModelProperty(value="公示内容", example = "测试公告")
     private String title;
+
+    @ApiModelProperty(value="公示类型", example = "1000")
+    private String pubType;
+
+    @ApiModelProperty(value="小区ID", example = "2023052267100146")
+    private String communityId;
 }
