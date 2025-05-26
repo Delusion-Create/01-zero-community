@@ -259,10 +259,10 @@ async function handleSearch() {
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
 						<!-- 根据状态续租或释放 -->
-						<ElButton type="warning">
+						<ElButton type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
 						</ElButton>
-						<ElButton type="warning">
+						<ElButton type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
 						</ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
