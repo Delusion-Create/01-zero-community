@@ -32,7 +32,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id"), "", true);
 	}
 	// 1.2 定义跟踪记录查询接口处理
-	ENDPOINT(API_M_GET, "/applydiscount/trackRecord-query", queryTrackRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/applydiscount/track-record-query", queryTrackRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, TrackRecordQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -51,7 +51,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 2.2 定义跟踪记录添加接口处理
-	ENDPOINT(API_M_POST, "/applydiscount/trackRecord-add", addTrackRecord, BODY_DTO(TrackRecordADDDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/applydiscount/track-record-add", addTrackRecord, BODY_DTO(TrackRecordADDDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddTrackRecord(dto, authObject->getPayload()));
 	}
@@ -59,7 +59,7 @@ public: // 定义接口
 	// 3.1 删除跟踪记录描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("trackRecord.delete.del"), deleteTrackRecord, ListJsonVO<String>::Wrapper);
 	// 3.2 定义跟踪记录删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/trackRecord-delete", deleteTrackRecord, BODY_DTO(List<String>, ardr_id), execDeleteTrackRecord(ardr_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/track-record-delete", deleteTrackRecord, BODY_DTO(List<String>, ardr_id), execDeleteTrackRecord(ardr_id));
 
 private: // 定义接口执行函数
 	// 1.查看跟踪记录详情
