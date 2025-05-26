@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class ParkingSpaceApply implements Serializable {
     private static final long serialVersionUID = 1L;
     // 申请ID
-    @TableId(type = IdType.ASSIGN_ID)
+    @TableId(value="apply_id",type = IdType.ASSIGN_ID)
     private String applyId;
 
     // 车位ID

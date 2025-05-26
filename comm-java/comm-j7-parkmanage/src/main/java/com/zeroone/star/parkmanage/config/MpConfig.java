@@ -26,7 +26,6 @@ public class MpConfig {
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
 
             }
-
             @Override
             public void updateFill(MetaObject metaObject) {
                 // 更新时填充

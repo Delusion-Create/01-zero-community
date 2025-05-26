@@ -1,9 +1,11 @@
 package com.zeroone.star.parkmanage.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.parkmanage.enity.ParkingSpaceApply;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 
-public interface IParkingApplyService {
+public interface IParkingApplyService extends IService<ParkingSpaceApply> {
 
 
     /**
