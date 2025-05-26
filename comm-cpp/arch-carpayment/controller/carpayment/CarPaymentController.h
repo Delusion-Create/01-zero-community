@@ -26,7 +26,7 @@ class CarPaymentController : public oatpp::web::server::api::ApiController
 	API_ACCESS_DECLARE(CarPaymentController);
 public:
 	// 获取费用修改记录
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("GetFeeModificationRecords.modify.sumary"), modifyGetFeeModificationRecords, StringJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("GetFeeModificationRecords.modify.summary"), modifyGetFeeModificationRecords, StringJsonVO::Wrapper);
 	// 获取费用修改记录处理
 	API_HANDLER_ENDPOINT_AUTH(
 		API_M_PUT,
@@ -38,7 +38,7 @@ public:
 
 	// 获取缴费记录详情
 	ENDPOINT_INFO(queryGetPaymentRecordsById) {
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.sumary"), GetPaymentDetailedRecordJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"), GetPaymentDetailedRecordJsonVO::Wrapper);
 		API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("fee.feeid.sumary"), "d934050a8bb373e8f8eed0bf7507ec17", true);
 	}
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/GetPaymentRecords/query-by-id", queryGetPaymentRecordsById, QUERY(String, id), execQueryById(id));

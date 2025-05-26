@@ -1,78 +1,78 @@
-GetVehicleFee:
+ï»¿GetVehicleFee:
   query-all:
-    sumary: »ñÈ¡³µÁ¾·ÑÓÃÏêÇé
+    summary: è·å–è½¦è¾†è´¹ç”¨è¯¦æƒ…
 GetPaymentRecords:
   query-all:
-    summary: »ñÈ¡½É·Ñ¼ÇÂ¼
+    summary: è·å–ç¼´è´¹è®°å½•
 GetPaymentDetailedRecord:
   query-all:
-    sumary: »ñÈ¡½É·ÑÃ÷Ï¸¼ÇÂ¼
+    summary: è·å–ç¼´è´¹æ˜ç»†è®°å½•
 GetFeeModificationRecords:
   modify:
-    sumary: »ñÈ¡·ÑÓÃĞŞ¸Ä¼ÇÂ¼
+    summary: è·å–è´¹ç”¨ä¿®æ”¹è®°å½•
 fee:
   periodMonth:
-    sumary: ÖÜÆÚ(µ¥Î»:ÔÂ)
+    sumary: å‘¨æœŸ(å•ä½:æœˆ)
   receivableAmountall:
-    sumary: Ó¦ÊÕ/ÊµÊÕ(µ¥Î»:Ôª)
+    sumary: åº”æ”¶/å®æ”¶(å•ä½:å…ƒ)
   receivableAmount: 
-    sumary: Ó¦ÊÕ½ğ¶î(µ¥Î»:Ôª)
+    sumary: åº”æ”¶é‡‘é¢(å•ä½:å…ƒ)
   receivedAmount:
-    sumary: ÊµÊÕ½ğ¶î(µ¥Î»:Ôª)
+    sumary: å®æ”¶é‡‘é¢(å•ä½:å…ƒ)
   feeid:
-    sumary: ·ÑÓÃID
+    sumary: è´¹ç”¨ID
   feeCode:
-    sumary: ·ÑÓÃ±êÊ¶
+    sumary: è´¹ç”¨æ ‡è¯†
   feetype:
-    sumary: ·ÑÓÃÀàĞÍ
+    sumary: è´¹ç”¨ç±»å‹
   feeUsage:
-    sumary: ·ÑÓÃÏî
+    sumary: è´¹ç”¨é¡¹
   state:
-    sumary: ·ÑÓÃ×´Ì¬
+    sumary: è´¹ç”¨çŠ¶æ€
   field:
-    ownerPhone: ÒµÖ÷ÁªÏµ·½Ê½
-    ownerId: ÒµÖ÷ID
-    paymentMethod: ½É·Ñ·½Ê½
-    paymentPeriod: ½É·ÑÆğÊ¼¶Î
-    paymentTime: ½É·ÑÊ±¼ä
+    ownerPhone: ä¸šä¸»è”ç³»æ–¹å¼
+    ownerId: ä¸šä¸»ID
+    paymentMethod: ç¼´è´¹æ–¹å¼
+    paymentPeriod: ç¼´è´¹èµ·å§‹æ®µ
+    paymentTime: ç¼´è´¹æ—¶é—´
   arrearsAmount:
-    sumary: Ç··Ñ½ğ¶î
+    sumary: æ¬ è´¹é‡‘é¢
   fixedFee:
-    sumary: ¹Ì¶¨·ÑÓÃ
+    sumary: å›ºå®šè´¹ç”¨
 
 usr:
   fee:
-    payOvject: Ö§¸¶¶ÔÏó
-    payObjectId: Ö§¸¶¶ÔÏóID
-    chared: ÊÕ·Ñ¶ÔÏó
-    cashier: ÊÕÒøÔ±
+    payOvject: æ”¯ä»˜å¯¹è±¡
+    payObjectId: æ”¯ä»˜å¯¹è±¡ID
+    chared: æ”¶è´¹å¯¹è±¡
+    cashier: æ”¶é“¶å‘˜
   filed:
-    ownerName: ÒµÖ÷Ãû³Æ
+    ownerName: ä¸šä¸»åç§°
 
 car:
   batchId:
-    sumary: Åú´Î
+    sumary: æ‰¹æ¬¡
 
 time:
   filed:
-    setup: ½¨ÕËÊ±¼ä
-    startTime: Ó¦ÊÕ¿ªÊ¼Ê±¼ä
-    endTime: Ó¦ÊÕ½áÊøÊ±¼ä
+    setup: å»ºè´¦æ—¶é—´
+    startTime: åº”æ”¶å¼€å§‹æ—¶é—´
+    endTime: åº”æ”¶ç»“æŸæ—¶é—´
 
 common:
    filed:
-     remark: ×´Ì¬
-     action: ²Ù×÷
-     status: ×´Ì¬
-     number: ±àºÅ
+     remark: çŠ¶æ€
+     action: æ“ä½œ
+     status: çŠ¶æ€
+     number: ç¼–å·
    measure:
-     validityPeriod: ÓĞĞ§ÆÚ
-     unitPrice: ¼Æ·Ñµ¥¼Û£¨Ôª£©
-     extraOrFixedFee: ¸½¼Ó/¹Ì¶¨·ÑÓÃ£¨Ôª
-     isAccountDeductible: ÕË»§µÖ¿Û
-     isMobilePay: ÊÖ»ú½É·Ñ
-     carryMode: ½øÎ»·½Ê½
-     decimalLength: ±£ÁôĞ¡Êı
-     action: ¶¯×÷
-     operatorName: ²Ù×÷ÈË
-     operateTime: ²Ù×÷Ê±¼ä
+     validityPeriod: æœ‰æ•ˆæœŸ
+     unitPrice: è®¡è´¹å•ä»·ï¼ˆå…ƒï¼‰
+     extraOrFixedFee: é™„åŠ /å›ºå®šè´¹ç”¨ï¼ˆå…ƒ
+     isAccountDeductible: è´¦æˆ·æŠµæ‰£
+     isMobilePay: æ‰‹æœºç¼´è´¹
+     carryMode: è¿›ä½æ–¹å¼
+     decimalLength: ä¿ç•™å°æ•°
+     action: åŠ¨ä½œ
+     operatorName: æ“ä½œäºº
+     operateTime: æ“ä½œæ—¶é—´
