@@ -1,11 +1,13 @@
 package com.zeroone.star.project.dto.j5.community.renovation;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
 /**
@@ -18,6 +20,10 @@ import java.time.LocalDateTime;
 @Data
 @ApiModel("添加装修模型")
 public class RenovationAddDTO {
+    @ApiModelProperty(value = "主键id", example = "172021092826300043", required = true)
+    @NotBlank(message = "装修id不能为空")
+    @JsonProperty("rId")
+    private String rId;
     @ApiModelProperty(value = "小区id", example = "2023052267100146")
     private String communityId;
     @ApiModelProperty(value = "房屋id", example = "752021012579820036")
