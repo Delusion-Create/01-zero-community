@@ -254,8 +254,9 @@ async function handleSearch() {
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>//根据状态续租或释放
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>//买月卡
+						<!-- 根据状态续租或释放 -->
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
