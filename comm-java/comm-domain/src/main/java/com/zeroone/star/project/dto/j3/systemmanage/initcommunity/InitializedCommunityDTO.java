@@ -11,20 +11,20 @@ import lombok.Data;
 @Data
 public class InitializedCommunityDTO {
 
-    @ApiModelProperty(value = "小区id", example = "2023052267100146",required = true)
+    @ApiModelProperty(value = "小区id", example = "2024021911282483",required = true)
     private String communityId;
 
-    @ApiModelProperty(value = "小区名称", example = "HC演示小区3",required = true)
+    @ApiModelProperty(value = "小区名称", example = "万科森林公园",required = true)
     private String name;
 
-    @ApiModelProperty(value = "附近地标", example = "东方明珠",required = true)
+    @ApiModelProperty(value = "附近地标", example = "森林公园",required = true)
     private String nearbyLandmarks;
 
-    @ApiModelProperty(value = "城市编码", example = "630103",required = true)
+    @ApiModelProperty(value = "城市编码", example = "340103",required = true)
     private String cityCode;
 
     @ApiModelProperty(value = "状态", example = "1100",required = true)
-    private String status;
+    private String state;
 
 }
 
