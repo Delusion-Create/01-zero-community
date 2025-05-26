@@ -7,10 +7,11 @@ import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
-import com.zeroone.star.propertymanage.service.IInvoiceService;
+import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -35,14 +36,29 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class InvoiceController implements InvoiceApis {
 
-    private final IInvoiceService invoiceService;
+    @Autowired
+    private InvoiceService invoiceService;
+
+    /**
+     * 获取发票列表
+     * @author ermali
+     * @param query 查询条件
+     * @return
+     */
     @ApiOperation(value = "获取发票列表 (条件+分页)")
     @GetMapping("/query-invoice")
     @Override
     public JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query) {
-        return null;
+        return invoiceService.listInvoice(query);
     }
 
+    /**
+     * 获取发票详情
+     * @author ermali
+     * @param applyId 申请ID
+     * @param communityId 小区ID
+     * @return
+     */
     @ApiOperation(value = "获取发票详情")
     @GetMapping("/query-invoice-detail")
     @ApiImplicitParams ({

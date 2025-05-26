@@ -90,4 +90,5 @@ public class Invoice implements Serializable {
      * 发票编号
      */
     private String invoiceCode;
+
 }

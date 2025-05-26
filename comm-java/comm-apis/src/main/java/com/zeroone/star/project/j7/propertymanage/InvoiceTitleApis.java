@@ -19,7 +19,7 @@ public interface InvoiceTitleApis {
      * @param oiId 业主发票ID
      * @return 删除结果
      */
-    JsonVO<String> removeInvoice(String oiId);
+    JsonVO<String> removeInvoiceTitle(String oiId);
      /**
       * 分页查询发票抬头
       * @param query 查询数据对象
