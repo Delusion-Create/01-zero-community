@@ -30,9 +30,4 @@ public:
 		age = -1;
 	}
 };
-
-
-
-
-
 #endif // !_DEPOSIT_REPORT_DO_
