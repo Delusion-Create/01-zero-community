@@ -5,17 +5,17 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-AnalysisArrearsPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsPageJsonVO::createShared();
+	return AnalysisArrearsBasicPageJsonVO::createShared();
 }
 
-AnalysisArrearsPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsPageJsonVO::createShared();
+	return AnalysisArrearsDetailPageJsonVO::createShared();
 }
 
-AnalysisArrearsPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsMonthPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsPageJsonVO::createShared();
+	return AnalysisArrearsMonthPageJsonVO::createShared();
 }

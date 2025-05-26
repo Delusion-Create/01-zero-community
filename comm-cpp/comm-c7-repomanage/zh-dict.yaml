@@ -89,7 +89,21 @@ analysis-arrears:
     query-month: "获取当月收费情况列表"
   field:
     fee-type: "收费类型"
-    building-id: "楼栋"
+    building-id: "楼栋号"
+    room-id: "房号"
+    total-arrear: "总未收金额"
+    this-year-total-arrear: "今年未收金额"
+    before-total-arrear: "之前未收金额"
+    area: "面积"
+    fee: "费用"
+    fee-begin-time: "费用开始时间"
+    fee-end-time: "费用结束时间"
+    this-month-arrear: "本月未收金额"
+    this-month-collect: "本月实收金额"
+    this-month-collect-for-this-year: "本月实收中属于之前月部分"
+    this-month-collect-for-this-month: "本月实收中属于本月部分"
+    this-month-collect-for-next-month: "本月实收中属于下个月部分"
+    this-month-collect-for-before: "本月实收中属于之前年部分"
   field-example:
     electricity-fee: "电费"  
 

@@ -13,17 +13,16 @@
 class AnalysisArrearsQuery : public PageQuery
 {
 	DTO_INIT(AnalysisArrearsQuery, PageQuery);
-	DTO_FIELD(String, public_area);
-	DTO_FIELD_INFO(public_area) {
-		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.public_area");
+	// 收费类型 feeType
+	// 定义位于store_fee_type表中
+	DTO_FIELD(String, feeType);
+	DTO_FIELD_INFO(feeType) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-type");
 	}
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type) {
-		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.repair_type");
-	}
-	DTO_FIELD(Int32, num);
-	DTO_FIELD_INFO(num) {
-		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
+	// 楼栋 buildingId
+	DTO_FIELD(String, buildingId);
+	DTO_FIELD_INFO(buildingId) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
 	}
 };
 #include OATPP_CODEGEN_END(DTO)
