@@ -18,16 +18,16 @@ const { device } = useNav();
 	<div class="search-footer text-[#333] dark:text-white">
 		<span class="search-footer-item">
 			<EnterOutlined class="icon" />
-			{{ t("buttons.pureConfirm") }}
+			{{ t("common.buttons.pureConfirm") }}
 		</span>
 		<span class="search-footer-item">
 			<IconifyIconOffline :icon="ArrowUpLine" class="icon" />
 			<IconifyIconOffline :icon="ArrowDownLine" class="icon" />
-			{{ t("buttons.pureSwitch") }}
+			{{ t("common.buttons.pureSwitch") }}
 		</span>
 		<span class="search-footer-item">
 			<MdiKeyboardEsc class="icon" />
-			{{ t("buttons.pureClose") }}
+			{{ t("common.buttons.pureClose") }}
 		</span>
 		<p v-if="device !== 'mobile' && total > 0" class="search-footer-total">
 			{{ `${t("search.pureTotal")} ${total}` }}

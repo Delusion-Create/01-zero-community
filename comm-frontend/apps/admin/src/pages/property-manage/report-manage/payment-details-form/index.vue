@@ -159,6 +159,146 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
+interface 报表管理_缴费明细表_VO {
+	缴费开始时间?: string;
+	缴费结束时间?: string;
+	支付方式?: string;
+	费用状态?: string;
+	房屋编号车牌号?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报表管理_缴费明细表_VO = {
+	缴费开始时间: "",
+	缴费结束时间: "",
+	支付方式: "",
+	费用状态: "",
+	房屋编号车牌号: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//缴费开始时间
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.startTime")),
+		prop: "缴费开始时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+	//缴费结束时间
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.endTime")),
+		prop: "缴费结束时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+	// 支付方式
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.payMethod")),
+		prop: "支付方式",
+		valueType: "select",
+		options: [
+			{
+				label: "现金",
+				value: "现金",
+			},
+			{
+				label: "POS刷卡",
+				value: "POS刷卡",
+			},
+			{
+				label: "微信二维码",
+				value: "微信二维码",
+			},
+			{
+				label: "支付宝二维码",
+				value: "支付宝二维码",
+			},
+			{
+				label: "微信公众号支付",
+				value: "微信公众号支付",
+			},
+			{
+				label: "微信小程序支付",
+				value: "微信小程序支付",
+			},
+			{
+				label: "转账",
+				value: "转账",
+			},
+			{
+				label: "押金退款到账户",
+				value: "押金退款到账户",
+			},
+		],
+	},
+	// 费用状态
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.payState")),
+		prop: "费用状态",
+		valueType: "select",
+		options: [
+			{
+				label: "退费中",
+				value: "退费中",
+			},
+			{
+				label: "已退费",
+				value: "已退费",
+			},
+			{
+				label: "退费失败",
+				value: "退费失败",
+			},
+			{
+				label: "正常",
+				value: "正常",
+			},
+			{
+				label: "欠费",
+				value: "欠费",
+			},
+		],
+	},
+	// 房屋编号车牌号
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.houseNumberCarNumber")),
+		prop: "房屋编号车牌号",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
 async function handleReSearch() {
 	console.log("重新搜索");
 }
@@ -166,7 +306,7 @@ async function handleReSearch() {
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" /> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>

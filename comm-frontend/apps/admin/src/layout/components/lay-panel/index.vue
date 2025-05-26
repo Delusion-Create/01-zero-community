@@ -52,11 +52,11 @@ onBeforeUnmount(() => {
 		<div ref="target" class="right-panel bg-bg_color">
 			<div class="project-configuration border-0 border-b-[1px] border-solid border-[var(--pure-border-color)]">
 				<h4 class="dark:text-white">
-					{{ t("panel.pureSystemSet") }}
+					{{ t("common.panel.pureSystemSet") }}
 				</h4>
 				<span
 					v-tippy="{
-						content: t('panel.pureCloseSystemSet'),
+						content: t('common.panel.pureCloseSystemSet'),
 						placement: 'bottom-start',
 						zIndex: 41000,
 					}"
@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
 			<div class="flex justify-end p-3 border-0 border-t-[1px] border-solid border-[var(--pure-border-color)]">
 				<el-button
 					v-tippy="{
-						content: t('panel.pureClearCacheAndToLogin'),
+						content: t('common.panel.pureClearCacheAndToLogin'),
 						placement: 'left-start',
 						zIndex: 41000,
 					}"
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
 					bg
 					@click="onReset"
 				>
-					{{ t("panel.pureClearCache") }}
+					{{ t("common.panel.pureClearCache") }}
 				</el-button>
 			</div>
 		</div>

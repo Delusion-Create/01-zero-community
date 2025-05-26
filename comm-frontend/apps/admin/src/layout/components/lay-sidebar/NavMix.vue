@@ -137,17 +137,17 @@ watch(
 				<template #dropdown>
 					<el-dropdown-item @click="toAccountSettings">
 						<IconifyIconOffline :icon="AccountSettingsIcon" style="margin: 5px" />
-						{{ t("buttons.pureAccountSettings") }}
+						{{ t("common.buttons.pureAccountSettings") }}
 					</el-dropdown-item>
 					<el-dropdown-menu class="logout">
 						<el-dropdown-item @click="logout">
 							<IconifyIconOffline :icon="LogoutCircleRLine" style="margin: 5px" />
-							{{ t("buttons.pureLoginOut") }}
+							{{ t("common.buttons.pureLoginOut") }}
 						</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
-			<span class="set-icon navbar-bg-hover" :title="t('buttons.pureOpenSystemSet')" @click="onPanel">
+			<span class="set-icon navbar-bg-hover" :title="t('common.buttons.pureOpenSystemSet')" @click="onPanel">
 				<IconifyIconOffline :icon="Setting" />
 			</span>
 		</div>

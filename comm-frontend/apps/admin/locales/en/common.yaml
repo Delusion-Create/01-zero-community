@@ -25,9 +25,6 @@ buttons:
   del: Delete
   cancel: Cancel
   save: Save
-  manageCommunity: Manage Community
-  limitLogin: Limit Login
-  resetPassword: Reset Password
 search:
   pureTotal: Total
   pureHistory: History
@@ -249,12 +246,3 @@ login:
   purePassWordUpdateReg: Password has been updated
 table:
   operation: Operation
-# 报修管理:
-repairs:
-  order: Order
-  return: Return
-  binding: Binding
-  revisit: Revisit
-# 房产管理
-houses:
-  account: Account

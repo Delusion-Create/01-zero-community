@@ -8,7 +8,7 @@ export default {
 	redirect: "/result/success",
 	meta: {
 		icon: "ri/checkbox-circle-line",
-		title: $t("menus.pureResult"),
+		title: $t("common.menus.pureResult"),
 		rank: RouterOrderEnums.result,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "Success",
 			component: () => import("@/views/result/success.vue"),
 			meta: {
-				title: $t("menus.pureSuccess"),
+				title: $t("common.menus.pureSuccess"),
 			},
 		},
 		{
@@ -25,7 +25,7 @@ export default {
 			name: "Fail",
 			component: () => import("@/views/result/fail.vue"),
 			meta: {
-				title: $t("menus.pureFail"),
+				title: $t("common.menus.pureFail"),
 			},
 		},
 	],

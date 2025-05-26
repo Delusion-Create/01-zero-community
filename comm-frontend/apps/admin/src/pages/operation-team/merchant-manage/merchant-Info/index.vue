@@ -34,67 +34,176 @@ const tableData = ref<商户信息_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
-/** 表格配置 */
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "商户名称",
+		prop: "商户名称",
+		width: 150,
+		fixed: true,
+	},
+	{
+		label: "商户地址",
+		prop: "商户地址",
+		width: 200,
+	},
+	{
+		label: "联系电话",
+		prop: "联系电话",
+		width: 120,
+	},
+	{
+		label: "商户类型",
+		prop: "商户类型",
+		width: 120,
+	},
+	{
+		label: "企业法人",
+		prop: "企业法人",
+		width: 120,
+	},
+	{
+		label: "成立日期",
+		prop: "成立日期",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "商户名称",
-			prop: "商户名称",
-			width: 150,
-			fixed: true,
-		},
-		{
-			label: "商户地址",
-			prop: "商户地址",
-			width: 200,
-		},
-		{
-			label: "联系电话",
-			prop: "联系电话",
-			width: 120,
-		},
-		{
-			label: "商户类型",
-			prop: "商户类型",
-			width: 120,
-		},
-		{
-			label: "企业法人",
-			prop: "企业法人",
-			width: 120,
-		},
-		{
-			label: "成立日期",
-			prop: "成立日期",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "商户信息",
+	columns: columns.value,
+});
+
+interface 商户信息_列表查询_VO {
+	商户名称?: string;
+	商户类型?: string;
+	联系电话?: string;
+}
+
+/** 表格搜索栏 双向绑定的变量 */
+const plusSearchModelRef: FieldValues & 商户信息_列表查询_VO = {
+	商户名称: "",
+	商户类型: "",
+	联系电话: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/** 表格搜索栏组件 表单配置 */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 商户名称
+	{
+		label: "商户名称",
+		prop: "商户名称",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请输入商户名称",
+		},
+	},
+
+	// 商户类型
+	{
+		label: "商户类型",
+		prop: "商户类型",
+		valueType: "select",
+		fieldProps: {
+			placeholder: "请选择商户类型",
+		},
+		options: [
+			{
+				label: "餐饮",
+				value: "餐饮",
+			},
+			{
+				label: "零售",
+				value: "零售",
+			},
+			{
+				label: "服务",
+				value: "服务",
+			},
+			{
+				label: "娱乐",
+				value: "娱乐",
+			},
+			{
+				label: "其他",
+				value: "其他",
+			},
+		],
+	},
+
+	// 联系电话
+	{
+		label: "联系电话",
+		prop: "联系电话",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请输入联系电话",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+	title: "查询条件",
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>商户信息</h2>
-		<!-- @vue-ignore -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 

@@ -108,7 +108,7 @@ const transitionMain = defineComponent({
 								'flex-direction': 'column',
 							}"
 						>
-							<el-backtop :title="t('buttons.pureBackTop')" target=".app-main .el-scrollbar__wrap">
+							<el-backtop :title="t('common.buttons.pureBackTop')" target=".app-main .el-scrollbar__wrap">
 								<BackTopIcon />
 							</el-backtop>
 							<div class="grow">

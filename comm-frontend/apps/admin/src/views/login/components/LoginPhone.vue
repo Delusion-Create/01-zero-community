@@ -28,7 +28,7 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 		if (valid) {
 			// 模拟登录请求，需根据实际开发进行修改
 			setTimeout(() => {
-				message(transformI18n($t("login.pureLoginSuccess")), {
+				message(transformI18n($t("common.login.pureLoginSuccess")), {
 					type: "success",
 				});
 				loading.value = false;
@@ -52,7 +52,7 @@ function onBack() {
 				<el-input
 					v-model="ruleForm.phone"
 					clearable
-					:placeholder="t('login.purePhone')"
+					:placeholder="t('common.login.purePhone')"
 					:prefix-icon="useRenderIcon(Iphone)"
 				/>
 			</el-form-item>
@@ -64,11 +64,11 @@ function onBack() {
 					<el-input
 						v-model="ruleForm.verifyCode"
 						clearable
-						:placeholder="t('login.pureSmsVerifyCode')"
+						:placeholder="t('common.login.pureSmsVerifyCode')"
 						:prefix-icon="useRenderIcon(Keyhole)"
 					/>
 					<el-button :disabled="isDisabled" class="ml-2!" @click="useVerifyCode().start(ruleFormRef, 'phone')">
-						{{ text.length > 0 ? text + t("login.pureInfo") : t("login.pureGetVerifyCode") }}
+						{{ text.length > 0 ? text + t("common.login.pureInfo") : t("common.login.pureGetVerifyCode") }}
 					</el-button>
 				</div>
 			</el-form-item>
@@ -77,7 +77,7 @@ function onBack() {
 		<Motion :delay="150">
 			<el-form-item>
 				<el-button class="w-full" size="default" type="primary" :loading="loading" @click="onLogin(ruleFormRef)">
-					{{ t("login.pureLogin") }}
+					{{ t("common.login.pureLogin") }}
 				</el-button>
 			</el-form-item>
 		</Motion>
@@ -85,7 +85,7 @@ function onBack() {
 		<Motion :delay="200">
 			<el-form-item>
 				<el-button class="w-full" size="default" @click="onBack">
-					{{ t("login.pureBack") }}
+					{{ t("common.login.pureBack") }}
 				</el-button>
 			</el-form-item>
 		</Motion>

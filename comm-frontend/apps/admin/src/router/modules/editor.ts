@@ -8,7 +8,7 @@ export default {
 	redirect: "/editor/index",
 	meta: {
 		icon: "ep/edit",
-		title: $t("menus.pureEditor"),
+		title: $t("common.menus.pureEditor"),
 		rank: RouterOrderEnums.editor,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "Editor",
 			component: () => import("@/views/editor/index.vue"),
 			meta: {
-				title: $t("menus.pureEditor"),
+				title: $t("common.menus.pureEditor"),
 				keepAlive: true,
 			},
 		},

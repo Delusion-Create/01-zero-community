@@ -90,12 +90,12 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 				// 				router
 				// 					.push(getTopMenu(true).path)
 				// 					.then(() => {
-				// 						message(t("login.pureLoginSuccess"), { type: "success" });
+				// 						message(t("common.login.pureLoginSuccess"), { type: "success" });
 				// 					})
 				// 					.finally(() => (disabled.value = false));
 				// 			});
 				// 		} else {
-				// 			message(t("login.pureLoginFail"), { type: "error" });
+				// 			message(t("common.login.pureLoginFail"), { type: "error" });
 				// 		}
 				// 	})
 				// 	.finally(() => (loading.value = false));
@@ -112,7 +112,7 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 				usePermissionStoreHook().handleWholeMenus([]);
 				addPathMatch();
 				router.push(getTopMenu(true).path);
-				message(t("login.pureLoginSuccess"), { type: "success" });
+				message(t("common.login.pureLoginSuccess"), { type: "success" });
 			}
 
 			newLogin();
@@ -198,7 +198,7 @@ watch(loginDay, (value) => {
 								:rules="[
 									{
 										required: true,
-										message: transformI18n($t('login.pureUsernameReg')),
+										message: transformI18n($t('common.login.pureUsernameReg')),
 										trigger: 'blur',
 									},
 								]"
@@ -207,7 +207,7 @@ watch(loginDay, (value) => {
 								<el-input
 									v-model="ruleForm.username"
 									clearable
-									:placeholder="t('login.pureUsername')"
+									:placeholder="t('common.login.pureUsername')"
 									:prefix-icon="useRenderIcon(User)"
 								/>
 							</el-form-item>
@@ -219,7 +219,7 @@ watch(loginDay, (value) => {
 									v-model="ruleForm.password"
 									clearable
 									show-password
-									:placeholder="t('login.purePassword')"
+									:placeholder="t('common.login.purePassword')"
 									:prefix-icon="useRenderIcon(Lock)"
 								/>
 							</el-form-item>
@@ -230,7 +230,7 @@ watch(loginDay, (value) => {
 								<el-input
 									v-model="ruleForm.verifyCode"
 									clearable
-									:placeholder="t('login.pureVerifyCode')"
+									:placeholder="t('common.login.pureVerifyCode')"
 									:prefix-icon="useRenderIcon(Keyhole)"
 								>
 									<template v-slot:append>
@@ -259,10 +259,10 @@ watch(loginDay, (value) => {
 												<option value="7">7</option>
 												<option value="30">30</option>
 											</select>
-											{{ t("login.pureRemember") }}
+											{{ t("common.login.pureRemember") }}
 											<IconifyIconOffline
 												v-tippy="{
-													content: t('login.pureRememberInfo'),
+													content: t('common.login.pureRememberInfo'),
 													placement: 'top',
 												}"
 												:icon="Info"
@@ -271,7 +271,7 @@ watch(loginDay, (value) => {
 										</span>
 									</el-checkbox>
 									<el-button link type="primary" @click="useUserStoreHook().SET_CURRENTPAGE(4)">
-										{{ t("login.pureForget") }}
+										{{ t("common.login.pureForget") }}
 									</el-button>
 								</div>
 								<el-button
@@ -282,7 +282,7 @@ watch(loginDay, (value) => {
 									:disabled="disabled"
 									@click="onLogin(ruleFormRef)"
 								>
-									{{ t("login.pureLogin") }}
+									{{ t("common.login.pureLogin") }}
 								</el-button>
 							</el-form-item>
 						</Motion>
@@ -308,7 +308,7 @@ watch(loginDay, (value) => {
 						<el-form-item>
 							<el-divider>
 								<p class="text-gray-500 text-xs">
-									{{ t("login.pureThirdLogin") }}
+									{{ t("common.login.pureThirdLogin") }}
 								</p>
 							</el-divider>
 							<div class="w-full flex justify-evenly">

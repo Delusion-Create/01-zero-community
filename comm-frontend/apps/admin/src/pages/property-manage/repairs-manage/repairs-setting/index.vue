@@ -21,6 +21,7 @@ interface 报修设置_列表数据 {
 	超时预警: string;
 	创建时间: string;
 	状态: string;
+	备注: string;
 }
 
 const tableDataItem: 报修设置_列表数据 = {
@@ -34,6 +35,7 @@ const tableDataItem: 报修设置_列表数据 = {
 	办理时长: "办理时长",
 	超时预警: "超时预警",
 	创建时间: "创建时间",
+	状态: "状态",
 	备注: "备注",
 };
 
@@ -44,6 +46,69 @@ const tableData = ref<报修设置_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "类型名称",
+		prop: "类型名称",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "报修设置类型",
+		prop: "报修设置类型",
+		width: 120,
+	},
+	{
+		label: "派单方式",
+		prop: "派单方式",
+		width: 120,
+	},
+	{
+		label: "区域",
+		prop: "区域",
+		width: 120,
+	},
+	{
+		label: "业主端展示",
+		prop: "业主端展示",
+		width: 120,
+	},
+	{
+		label: "通知方式",
+		prop: "通知方式",
+		width: 120,
+	},
+	{
+		label: "是否回访",
+		prop: "是否回访",
+		width: 120,
+	},
+	{
+		label: "办理时长",
+		prop: "办理时长",
+		width: 120,
+	},
+	{
+		label: "超时预警",
+		prop: "超时预警",
+		width: 120,
+	},
+	{
+		label: "创建时间",
+		prop: "创建时间",
+		width: 120,
+	},
+	{
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
@@ -51,80 +116,162 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "类型名称",
-			prop: "类型名称",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "报修设置类型",
-			prop: "报修设置类型",
-			width: 120,
-		},
-		{
-			label: "派单方式",
-			prop: "派单方式",
-			width: 120,
-		},
-		{
-			label: "区域",
-			prop: "区域",
-			width: 120,
-		},
-		{
-			label: "业主端展示",
-			prop: "业主端展示",
-			width: 120,
-		},
-		{
-			label: "通知方式",
-			prop: "通知方式",
-			width: 120,
-		},
-		{
-			label: "是否回访",
-			prop: "是否回访",
-			width: 120,
-		},
-		{
-			label: "办理时长",
-			prop: "办理时长",
-			width: 120,
-		},
-		{
-			label: "超时预警",
-			prop: "超时预警",
-			width: 120,
-		},
-		{
-			label: "创建时间",
-			prop: "创建时间",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "报修设置",
+	columns: columns.value,
+});
+
+interface 报修设置_列表查询_VO {
+	类型名称?: string;
+	派单方式?: string;
+	报修设置类型?: string;
+	区域选择?: string;
+	是否回访?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报修设置_列表查询_VO = {
+	类型名称: "",
+	派单方式: "",
+	报修设置类型: "",
+	区域选择: "",
+	是否回访: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 类型名称
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.typeName")),
+		prop: "类型名称",
+		valueType: "input",
+	},
+
+	// 派单方式
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.orderMethod")),
+		prop: "派单方式",
+		valueType: "select",
+		options: [
+			{
+				label: "是",
+				value: "是",
+			},
+			{
+				label: "否",
+				value: "否",
+			},
+		],
+	},
+
+	// 报修设置类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairReportingSettingType")),
+		prop: "报修设置类型",
+		valueType: "input",
+	},
+
+	// 区域选择
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.regionalSelection")),
+		prop: "区域选择",
+		valueType: "input",
+	},
+
+	// 是否回访
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.whetherToMakeAReturnVisit")),
+		prop: "是否回访",
+		valueType: "select",
+		options: [
+			{
+				label: "待审核",
+				value: "待审核",
+			},
+			{
+				label: "审核不通过",
+				value: "审核不通过",
+			},
+			{
+				label: "装修中",
+				value: "装修中",
+			},
+			{
+				label: "待验收",
+				value: "待验收",
+			},
+			{
+				label: "验收成功",
+				value: "验收成功",
+			},
+			{
+				label: "验收失败",
+				value: "验收失败",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>报修设置</h2>
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="default"> {{ transformI18n($t("repairs.binding")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="default"> {{ transformI18n($t("propertyManage_repairsManage.repairs.doc")) }} </ElButton>
+				<ElButton type="primary"> {{ transformI18n($t("propertyManage_repairsManage.repairs.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="default">
+							{{ transformI18n($t("propertyManage_repairsManage.repairs.binding")) }}
+						</ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 

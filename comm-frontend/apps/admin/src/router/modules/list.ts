@@ -8,7 +8,7 @@ export default {
 	redirect: "/list/card",
 	meta: {
 		icon: "ri/list-unordered",
-		title: $t("menus.pureList"),
+		title: $t("common.menus.pureList"),
 		rank: RouterOrderEnums.list,
 	},
 	children: [
@@ -18,7 +18,7 @@ export default {
 			component: () => import("@/views/list/card/index.vue"),
 			meta: {
 				icon: "ri/bank-card-line",
-				title: $t("menus.pureCardList"),
+				title: $t("common.menus.pureCardList"),
 				showParent: true,
 			},
 		},

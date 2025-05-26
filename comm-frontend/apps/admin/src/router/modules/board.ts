@@ -10,7 +10,7 @@ export default {
 	redirect: "/board/index",
 	meta: {
 		icon: "ri/artboard-line",
-		title: $t("menus.pureBoard"),
+		title: $t("common.menus.pureBoard"),
 		rank: RouterOrderEnums.board,
 	},
 	children: [
@@ -19,7 +19,7 @@ export default {
 			name: "FrameBoard",
 			component: IFrame,
 			meta: {
-				title: $t("menus.pureBoard"),
+				title: $t("common.menus.pureBoard"),
 				extraIcon: "IF-pure-iconfont-new svg",
 			},
 		},

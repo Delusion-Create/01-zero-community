@@ -8,7 +8,7 @@ export default {
 	redirect: "/ganttastic/index",
 	meta: {
 		icon: "ri/bar-chart-horizontal-line",
-		title: $t("menus.pureGanttastic"),
+		title: $t("common.menus.pureGanttastic"),
 		rank: RouterOrderEnums.ganttastic,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "Ganttastic",
 			component: () => import("@/views/ganttastic/index.vue"),
 			meta: {
-				title: $t("menus.pureGanttastic"),
+				title: $t("common.menus.pureGanttastic"),
 			},
 		},
 	],

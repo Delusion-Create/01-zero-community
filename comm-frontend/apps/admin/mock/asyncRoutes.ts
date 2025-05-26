@@ -12,7 +12,7 @@ const systemManagementRouter = {
 	path: "/system",
 	meta: {
 		icon: "ri:settings-3-line",
-		title: "menus.pureSysManagement",
+		title: "common.menus.pureSysManagement",
 		rank: RouterOrderEnums.system,
 	},
 	children: [
@@ -21,7 +21,7 @@ const systemManagementRouter = {
 			name: "SystemUser",
 			meta: {
 				icon: "ri:admin-line",
-				title: "menus.pureUser",
+				title: "common.menus.pureUser",
 				roles: ["admin"],
 			},
 		},
@@ -30,7 +30,7 @@ const systemManagementRouter = {
 			name: "SystemRole",
 			meta: {
 				icon: "ri:admin-fill",
-				title: "menus.pureRole",
+				title: "common.menus.pureRole",
 				roles: ["admin"],
 			},
 		},
@@ -39,7 +39,7 @@ const systemManagementRouter = {
 			name: "SystemMenu",
 			meta: {
 				icon: "ep:menu",
-				title: "menus.pureSystemMenu",
+				title: "common.menus.pureSystemMenu",
 				roles: ["admin"],
 			},
 		},
@@ -48,7 +48,7 @@ const systemManagementRouter = {
 			name: "SystemDept",
 			meta: {
 				icon: "ri:git-branch-line",
-				title: "menus.pureDept",
+				title: "common.menus.pureDept",
 				roles: ["admin"],
 			},
 		},
@@ -59,7 +59,7 @@ const systemMonitorRouter = {
 	path: "/monitor",
 	meta: {
 		icon: "ep:monitor",
-		title: "menus.pureSysMonitor",
+		title: "common.menus.pureSysMonitor",
 		rank: RouterOrderEnums.monitor,
 	},
 	children: [
@@ -69,7 +69,7 @@ const systemMonitorRouter = {
 			name: "OnlineUser",
 			meta: {
 				icon: "ri:user-voice-line",
-				title: "menus.pureOnlineUser",
+				title: "common.menus.pureOnlineUser",
 				roles: ["admin"],
 			},
 		},
@@ -79,7 +79,7 @@ const systemMonitorRouter = {
 			name: "LoginLog",
 			meta: {
 				icon: "ri:window-line",
-				title: "menus.pureLoginLog",
+				title: "common.menus.pureLoginLog",
 				roles: ["admin"],
 			},
 		},
@@ -89,7 +89,7 @@ const systemMonitorRouter = {
 			name: "OperationLog",
 			meta: {
 				icon: "ri:history-fill",
-				title: "menus.pureOperationLog",
+				title: "common.menus.pureOperationLog",
 				roles: ["admin"],
 			},
 		},
@@ -99,7 +99,7 @@ const systemMonitorRouter = {
 			name: "SystemLog",
 			meta: {
 				icon: "ri:file-search-line",
-				title: "menus.pureSystemLog",
+				title: "common.menus.pureSystemLog",
 				roles: ["admin"],
 			},
 		},
@@ -109,7 +109,7 @@ const systemMonitorRouter = {
 const permissionRouter = {
 	path: "/permission",
 	meta: {
-		title: "menus.purePermission",
+		title: "common.menus.purePermission",
 		icon: "ep:lollipop",
 		rank: RouterOrderEnums.permission,
 	},
@@ -118,14 +118,14 @@ const permissionRouter = {
 			path: "/permission/page/index",
 			name: "PermissionPage",
 			meta: {
-				title: "menus.purePermissionPage",
+				title: "common.menus.purePermissionPage",
 				roles: ["admin", "common"],
 			},
 		},
 		{
 			path: "/permission/button",
 			meta: {
-				title: "menus.purePermissionButton",
+				title: "common.menus.purePermissionButton",
 				roles: ["admin", "common"],
 			},
 			children: [
@@ -134,7 +134,7 @@ const permissionRouter = {
 					component: "permission/button/index",
 					name: "PermissionButtonRouter",
 					meta: {
-						title: "menus.purePermissionButtonRouter",
+						title: "common.menus.purePermissionButtonRouter",
 						auths: ["permission:btn:add", "permission:btn:edit", "permission:btn:delete"],
 					},
 				},
@@ -143,7 +143,7 @@ const permissionRouter = {
 					component: "permission/button/perms",
 					name: "PermissionButtonLogin",
 					meta: {
-						title: "menus.purePermissionButtonLogin",
+						title: "common.menus.purePermissionButtonLogin",
 					},
 				},
 			],
@@ -155,21 +155,21 @@ const frameRouter = {
 	path: "/iframe",
 	meta: {
 		icon: "ri:links-fill",
-		title: "menus.pureExternalPage",
+		title: "common.menus.pureExternalPage",
 		rank: RouterOrderEnums.frame,
 	},
 	children: [
 		{
 			path: "/iframe/embedded",
 			meta: {
-				title: "menus.pureEmbeddedDoc",
+				title: "common.menus.pureEmbeddedDoc",
 			},
 			children: [
 				{
 					path: "/iframe/colorhunt",
 					name: "FrameColorHunt",
 					meta: {
-						title: "menus.pureColorHuntDoc",
+						title: "common.menus.pureColorHuntDoc",
 						frameSrc: "https://colorhunt.co/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -179,7 +179,7 @@ const frameRouter = {
 					path: "/iframe/uigradients",
 					name: "FrameUiGradients",
 					meta: {
-						title: "menus.pureUiGradients",
+						title: "common.menus.pureUiGradients",
 						frameSrc: "https://uigradients.com/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -189,7 +189,7 @@ const frameRouter = {
 					path: "/iframe/ep",
 					name: "FrameEp",
 					meta: {
-						title: "menus.pureEpDoc",
+						title: "common.menus.pureEpDoc",
 						frameSrc: "https://element-plus.org/zh-CN/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -199,7 +199,7 @@ const frameRouter = {
 					path: "/iframe/tailwindcss",
 					name: "FrameTailwindcss",
 					meta: {
-						title: "menus.pureTailwindcssDoc",
+						title: "common.menus.pureTailwindcssDoc",
 						frameSrc: "https://tailwindcss.com/docs/installation",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -209,7 +209,7 @@ const frameRouter = {
 					path: "/iframe/vue3",
 					name: "FrameVue",
 					meta: {
-						title: "menus.pureVueDoc",
+						title: "common.menus.pureVueDoc",
 						frameSrc: "https://cn.vuejs.org/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -219,7 +219,7 @@ const frameRouter = {
 					path: "/iframe/vite",
 					name: "FrameVite",
 					meta: {
-						title: "menus.pureViteDoc",
+						title: "common.menus.pureViteDoc",
 						frameSrc: "https://cn.vitejs.dev/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -229,7 +229,7 @@ const frameRouter = {
 					path: "/iframe/pinia",
 					name: "FramePinia",
 					meta: {
-						title: "menus.purePiniaDoc",
+						title: "common.menus.purePiniaDoc",
 						frameSrc: "https://pinia.vuejs.org/zh/index.html",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -239,7 +239,7 @@ const frameRouter = {
 					path: "/iframe/vue-router",
 					name: "FrameRouter",
 					meta: {
-						title: "menus.pureRouterDoc",
+						title: "common.menus.pureRouterDoc",
 						frameSrc: "https://router.vuejs.org/zh/",
 						keepAlive: true,
 						roles: ["admin", "common"],
@@ -250,14 +250,14 @@ const frameRouter = {
 		{
 			path: "/iframe/external",
 			meta: {
-				title: "menus.pureExternalDoc",
+				title: "common.menus.pureExternalDoc",
 			},
 			children: [
 				{
 					path: "/external",
 					name: "https://pure-admin.cn/",
 					meta: {
-						title: "menus.pureExternalLink",
+						title: "common.menus.pureExternalLink",
 						roles: ["admin", "common"],
 					},
 				},
@@ -265,7 +265,7 @@ const frameRouter = {
 					path: "/pureUtilsLink",
 					name: "https://pure-admin-utils.netlify.app/",
 					meta: {
-						title: "menus.pureUtilsLink",
+						title: "common.menus.pureUtilsLink",
 						roles: ["admin", "common"],
 					},
 				},
@@ -278,7 +278,7 @@ const tabsRouter = {
 	path: "/tabs",
 	meta: {
 		icon: "ri:bookmark-2-line",
-		title: "menus.pureTabs",
+		title: "common.menus.pureTabs",
 		rank: RouterOrderEnums.tabs,
 	},
 	children: [
@@ -286,7 +286,7 @@ const tabsRouter = {
 			path: "/tabs/index",
 			name: "Tabs",
 			meta: {
-				title: "menus.pureTabs",
+				title: "common.menus.pureTabs",
 				roles: ["admin", "common"],
 			},
 		},

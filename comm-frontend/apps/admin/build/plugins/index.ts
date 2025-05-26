@@ -251,6 +251,8 @@ export function getPluginsList(
 				{
 					from: "plus-pro-components",
 					imports: [
+						// 通用的整体表单值的类型 用于拓展变量为满足表单交互的类型
+						"FieldValues",
 						// 表单每一项的表列配置
 						"PlusColumn",
 						// 搜索栏 组件类型

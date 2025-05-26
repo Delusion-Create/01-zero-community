@@ -68,7 +68,7 @@ const pureTableProps = ref<PureTableProps>({
 			width: 100,
 		},
 		{
-			label: transformI18n($t("table.operation")),
+			label: transformI18n($t("common.table.operation")),
 			minWidth: 240,
 			fixed: "right",
 			slot: "operation",
@@ -78,21 +78,16 @@ const pureTableProps = ref<PureTableProps>({
 </script>
 
 <template>
-	 
 	<section class="index-root">
-		   
 		<h2>初始化小区</h2>
-		   
+
 		<!-- @vue-ignore-->
-		   
+
 		<PureTable :="pureTableProps">
-			     
 			<template #operation="{ row }">
-				        <ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>      
+				        <ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 			</template>
-			   
 		</PureTable>
-		 
 	</section>
 </template>
 

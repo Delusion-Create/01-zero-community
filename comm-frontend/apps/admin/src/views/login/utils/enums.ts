@@ -2,31 +2,31 @@ import { $t } from "@/plugins/i18n";
 
 const operates = [
 	{
-		title: $t("login.purePhoneLogin"),
+		title: $t("common.login.purePhoneLogin"),
 	},
 	{
-		title: $t("login.pureQRCodeLogin"),
+		title: $t("common.login.pureQRCodeLogin"),
 	},
 	{
-		title: $t("login.pureRegister"),
+		title: $t("common.login.pureRegister"),
 	},
 ];
 
 const thirdParty = [
 	{
-		title: $t("login.pureWeChatLogin"),
+		title: $t("common.login.pureWeChatLogin"),
 		icon: "wechat",
 	},
 	{
-		title: $t("login.pureAlipayLogin"),
+		title: $t("common.login.pureAlipayLogin"),
 		icon: "alipay",
 	},
 	{
-		title: $t("login.pureQQLogin"),
+		title: $t("common.login.pureQQLogin"),
 		icon: "qq",
 	},
 	{
-		title: $t("login.pureWeiBoLogin"),
+		title: $t("common.login.pureWeiBoLogin"),
 		icon: "weibo",
 	},
 ];

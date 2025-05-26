@@ -9,16 +9,16 @@ const { t } = useI18n();
 
 <template>
 	<Motion class="-mt-2 -mb-2">
-		<ReQrcode :text="t('login.pureTest')" />
+		<ReQrcode :text="t('common.login.pureTest')" />
 	</Motion>
 	<Motion :delay="100">
 		<el-divider>
-			<p class="text-gray-500 text-xs">{{ t("login.pureTip") }}</p>
+			<p class="text-gray-500 text-xs">{{ t("common.login.pureTip") }}</p>
 		</el-divider>
 	</Motion>
 	<Motion :delay="150">
 		<el-button class="w-full mt-4!" @click="useUserStoreHook().SET_CURRENTPAGE(0)">
-			{{ t("login.pureBack") }}
+			{{ t("common.login.pureBack") }}
 		</el-button>
 	</Motion>
 </template>

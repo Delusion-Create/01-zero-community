@@ -36,7 +36,7 @@ const toggleClick = () => {
 <template>
 	<div
 		v-tippy="{
-			content: isActive ? t('buttons.pureClickCollapse') : t('buttons.pureClickExpand'),
+			content: isActive ? t('common.buttons.pureClickCollapse') : t('common.buttons.pureClickExpand'),
 			theme: tooltipEffect,
 			hideOnClick: 'toggle',
 			placement: 'right',

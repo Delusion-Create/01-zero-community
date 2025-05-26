@@ -7,7 +7,7 @@ export default [
 		name: "Login",
 		component: () => import("@/views/login/index.vue"),
 		meta: {
-			title: $t("menus.pureLogin"),
+			title: $t("common.menus.pureLogin"),
 			showLink: false,
 			rank: 101,
 			// TODO: 补充布局插件所需要的额外属性
@@ -19,7 +19,7 @@ export default [
 		// 业务变更 按照布局组件要求 路由不应该配置任何布局组件
 		// component: Layout,
 		meta: {
-			title: $t("status.pureLoad"),
+			title: $t("common.status.pureLoad"),
 			showLink: false,
 			rank: 102,
 		},
@@ -37,7 +37,7 @@ export default [
 		name: "Empty",
 		component: () => import("@/views/empty/index.vue"),
 		meta: {
-			title: $t("menus.pureEmpty"),
+			title: $t("common.menus.pureEmpty"),
 			showLink: false,
 			rank: 103,
 		},
@@ -47,7 +47,7 @@ export default [
 		name: "AccountSettings",
 		component: () => import("@/views/account-settings/index.vue"),
 		meta: {
-			title: $t("buttons.pureAccountSettings"),
+			title: $t("common.buttons.pureAccountSettings"),
 			showLink: false,
 			rank: 104,
 			layout: "simple",

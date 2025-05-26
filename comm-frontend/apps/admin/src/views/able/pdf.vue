@@ -54,7 +54,7 @@ const onPrint = () => {
 				代码位置 src/views/able/pdf.vue
 			</el-link>
 		</template>
-		<div v-loading="loading" class="h-[calc(100vh-295px)]" :element-loading-text="t('status.pureLoad')">
+		<div v-loading="loading" class="h-[calc(100vh-295px)]" :element-loading-text="t('common.status.pureLoad')">
 			<div class="flex justify-between items-center h-9">
 				<div v-if="showAllPages" class="font-medium ml-1.25 text-xl">共{{ pageCount }}页</div>
 				<div v-else>

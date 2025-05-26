@@ -69,7 +69,7 @@ onMounted(() => {
 </script>
 
 <template>
-	<div v-loading="loading" class="frame" :element-loading-text="t('status.pureLoad')">
+	<div v-loading="loading" class="frame" :element-loading-text="t('common.status.pureLoad')">
 		<iframe ref="frameRef" :src="frameSrc" class="frame-iframe" />
 	</div>
 </template>

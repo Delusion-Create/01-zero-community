@@ -8,7 +8,7 @@ export default {
 	redirect: "/markdown/index",
 	meta: {
 		icon: "ri/markdown-line",
-		title: $t("menus.pureMarkdown"),
+		title: $t("common.menus.pureMarkdown"),
 		rank: RouterOrderEnums.markdown,
 	},
 	children: [
@@ -17,7 +17,7 @@ export default {
 			name: "Markdown",
 			component: () => import("@/views/markdown/index.vue"),
 			meta: {
-				title: $t("menus.pureMarkdown"),
+				title: $t("common.menus.pureMarkdown"),
 				extraIcon: "IF-pure-iconfont-new svg",
 			},
 		},

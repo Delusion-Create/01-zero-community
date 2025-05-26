@@ -17,9 +17,9 @@ const loginRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.purePassWordReg"))));
+					callback(new Error(transformI18n($t("common.login.purePassWordReg"))));
 				} else if (!REGEXP_PWD.test(value)) {
-					callback(new Error(transformI18n($t("login.purePassWordRuleReg"))));
+					callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
 				} else {
 					callback();
 				}
@@ -31,9 +31,9 @@ const loginRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeReg"))));
 				} else if (useUserStoreHook().verifyCode !== value) {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeCorrectReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeCorrectReg"))));
 				} else {
 					callback();
 				}
@@ -49,9 +49,9 @@ const phoneRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.purePhoneReg"))));
+					callback(new Error(transformI18n($t("common.login.purePhoneReg"))));
 				} else if (!isPhone(value)) {
-					callback(new Error(transformI18n($t("login.purePhoneCorrectReg"))));
+					callback(new Error(transformI18n($t("common.login.purePhoneCorrectReg"))));
 				} else {
 					callback();
 				}
@@ -63,9 +63,9 @@ const phoneRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeReg"))));
 				} else if (!REGEXP_SIX.test(value)) {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeSixReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeSixReg"))));
 				} else {
 					callback();
 				}
@@ -81,9 +81,9 @@ const updateRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.purePhoneReg"))));
+					callback(new Error(transformI18n($t("common.login.purePhoneReg"))));
 				} else if (!isPhone(value)) {
-					callback(new Error(transformI18n($t("login.purePhoneCorrectReg"))));
+					callback(new Error(transformI18n($t("common.login.purePhoneCorrectReg"))));
 				} else {
 					callback();
 				}
@@ -95,9 +95,9 @@ const updateRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeReg"))));
 				} else if (!REGEXP_SIX.test(value)) {
-					callback(new Error(transformI18n($t("login.pureVerifyCodeSixReg"))));
+					callback(new Error(transformI18n($t("common.login.pureVerifyCodeSixReg"))));
 				} else {
 					callback();
 				}
@@ -109,9 +109,9 @@ const updateRules = reactive<FormRules>({
 		{
 			validator: (rule, value, callback) => {
 				if (value === "") {
-					callback(new Error(transformI18n($t("login.purePassWordReg"))));
+					callback(new Error(transformI18n($t("common.login.purePassWordReg"))));
 				} else if (!REGEXP_PWD.test(value)) {
-					callback(new Error(transformI18n($t("login.purePassWordRuleReg"))));
+					callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
 				} else {
 					callback();
 				}

@@ -40,6 +40,59 @@ const tableData = ref<强制回单_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "工单编号",
+		prop: "工单编号",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "位置",
+		prop: "位置",
+		width: 120,
+	},
+	{
+		label: "报修类型",
+		prop: "报修类型",
+		width: 120,
+	},
+	{
+		label: "报修人",
+		prop: "报修人",
+		width: 120,
+	},
+	{
+		label: "联系方式",
+		prop: "联系方式",
+		width: 120,
+	},
+	{
+		label: "预约时间",
+		prop: "预约时间",
+		width: 120,
+	},
+	{
+		label: "提交时间",
+		prop: "提交时间",
+		width: 120,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 120,
+	},
+	{
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
@@ -47,70 +100,112 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "工单编号",
-			prop: "工单编号",
-			width: 120,
-			fixed: true,
-		},
-		{
-			label: "位置",
-			prop: "位置",
-			width: 120,
-		},
-		{
-			label: "报修类型",
-			prop: "报修类型",
-			width: 120,
-		},
-		{
-			label: "报修人",
-			prop: "报修人",
-			width: 120,
-		},
-		{
-			label: "联系方式",
-			prop: "联系方式",
-			width: 120,
-		},
-		{
-			label: "预约时间",
-			prop: "预约时间",
-			width: 120,
-		},
-		{
-			label: "提交时间",
-			prop: "提交时间",
-			width: 120,
-		},
-		{
-			label: "状态",
-			prop: "状态",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "强制回单",
+	columns: columns.value,
+});
+
+interface 强制回单_列表查询_VO {
+	报修类型?: string;
+	报修人?: string;
+	报修电话?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 强制回单_列表查询_VO = {
+	报修类型: "",
+	报修人: "",
+	报修电话: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 报修类型
+	// 报修类型
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairType")),
+		prop: "报修类型",
+		valueType: "select",
+		options: [
+			{
+				label: "类型1",
+				value: "类型1",
+			},
+			{
+				label: "类型2",
+				value: "类型2",
+			},
+		],
+	},
+
+	// 报修人
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairman")),
+		prop: "报修人",
+		valueType: "input",
+	},
+
+	// 报修电话
+	{
+		label: transformI18n($t("propertyManage_repairsManage.repairs.repairPhone")),
+		prop: "报修电话",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>强制回单</h2>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
 
 		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="danger"> {{ transformI18n($t("repairs.return")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.info")) }} </ElButton>
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="danger"> {{ transformI18n($t("propertyManage_repairsManage.repairs.return")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+					</template>
+				</PureTable>
 			</template>
-		</PureTable>
+		</PureTableBar>
 	</section>
 </template>
 

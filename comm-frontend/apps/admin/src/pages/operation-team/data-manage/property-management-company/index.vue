@@ -42,6 +42,64 @@ const tableData = ref<物业公司_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "编号",
+		prop: "编号",
+		width: 100,
+		fixed: true,
+	},
+	{
+		label: "名称",
+		prop: "名称",
+		width: 100,
+	},
+	{
+		label: "地址",
+		prop: "地址",
+		width: 100,
+	},
+	{
+		label: "管理员",
+		prop: "管理员",
+		width: 100,
+	},
+	{
+		label: "电话",
+		prop: "电话",
+		width: 100,
+	},
+	{
+		label: "公司法人",
+		prop: "公司法人",
+		width: 100,
+	},
+	{
+		label: "成立日期",
+		prop: "成立日期",
+		width: 100,
+	},
+	{
+		label: "地标",
+		prop: "地标",
+		width: 100,
+	},
+	{
+		label: "创建时间",
+		prop: "创建时间",
+		width: 100,
+	},
+	{
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
@@ -49,79 +107,116 @@ const pureTableProps = ref<PureTableProps>({
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-
-	columns: [
-		{
-			label: "编号",
-			prop: "编号",
-			width: 100,
-			fixed: true,
-		},
-		{
-			label: "名称",
-			prop: "名称",
-			width: 100,
-		},
-		{
-			label: "地址",
-			prop: "地址",
-			width: 100,
-		},
-		{
-			label: "管理员",
-			prop: "管理员",
-			width: 100,
-		},
-		{
-			label: "电话",
-			prop: "电话",
-			width: 100,
-		},
-		{
-			label: "公司法人",
-			prop: "公司法人",
-			width: 100,
-		},
-		{
-			label: "成立日期",
-			prop: "成立日期",
-			width: 100,
-		},
-		{
-			label: "地标",
-			prop: "地标",
-			width: 100,
-		},
-		{
-			label: "创建时间",
-			prop: "创建时间",
-			width: 100,
-		},
-		{
-			label: transformI18n($t("table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "物业公司",
+	columns: columns.value,
+});
+
+interface 物业公司_列表查询_VO {
+	物业编号?: string;
+	物业名称?: string;
+	物业电话?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 物业公司_列表查询_VO = {
+	物业编号: "",
+	物业名称: "",
+	物业电话: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 物业编号
+	{
+		label: transformI18n($t("operation-team_data-manage.property-management-company.propertyManagementNumber")),
+		prop: "物业编号",
+		valueType: "input",
+	},
+
+	// 物业名称
+	{
+		label: transformI18n($t("operation-team_data-manage.property-management-company.name")),
+		prop: "物业名称",
+		valueType: "input",
+	},
+
+	// 物业电话
+	{
+		label: transformI18n($t("operation-team_data-manage.property-management-company.phone")),
+		prop: "物业电话",
+		valueType: "input",
+		fieldProps: {
+			type: "number",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>物业公司</h2>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
-		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="warning"> {{ transformI18n($t("buttons.edit")) }} </ElButton>
-				<ElButton type="danger"> {{ transformI18n($t("buttons.del")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.manageCommunity")) }} </ElButton>
-				<ElButton type="info"> {{ transformI18n($t("buttons.pureLogin")) }} </ElButton>
-				<ElButton type="warning"> {{ transformI18n($t("buttons.limitLogin")) }} </ElButton>
-				<ElButton type="warning"> {{ transformI18n($t("buttons.resetPassword")) }} </ElButton>
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-		</PureTable>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.manageCommunity")) }}
+						</ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.pureLogin")) }} </ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.limitLogin")) }}
+						</ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("operation-team_data-manage.property-management-company.resetPassword")) }}
+						</ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
