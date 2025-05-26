@@ -52,6 +52,6 @@ public class InitCommunityController implements InitCommunityApis {
     @Override
     @DeleteMapping("/remove-data")
     public JsonVO<String> removeData(String communityId, String userId, String password) {
-        return null;
+        return service.removeData(communityId,userId,password);
     }
 }

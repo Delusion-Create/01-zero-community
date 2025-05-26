@@ -1,20 +1,31 @@
 package com.zeroone.star.systemmanage.service.impl;
+import com.alibaba.nacos.common.utils.MD5Utils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.systemmanage.initcommunity.InitializedCommunityDTO;
 import com.zeroone.star.project.query.j3.systemmanage.initcommunity.InitializedCommunityPageQuery;
-import com.zeroone.star.systemmanage.entity.SCommunity;
-import com.zeroone.star.systemmanage.mapper.InitCommunityMapper;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.systemmanage.entity.*;
+import com.zeroone.star.systemmanage.mapper.*;
 import com.zeroone.star.systemmanage.service.IInitCommunityService;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.tomcat.util.security.MD5Encoder;
+import org.bouncycastle.crypto.digests.MD5Digest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import sun.security.provider.MD5;
 
 import javax.annotation.Resource;
+import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -22,6 +33,20 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
 
     @Autowired
     InitCommunityMapper mapper;
+
+    @Autowired
+    UserMapper userMapper;
+    @Autowired
+    FloorMapper floorMapper;
+    @Autowired
+    BuildingUnitMapper buildingUnitMapper;
+    @Autowired
+    BuildingRoomMapper buildingRoomMapper;
+    @Autowired
+    BuildingOwnerRoomRelMapper buildingOwnerRoomRelMapper;
+
+    //md5加盐秘钥
+    public final static String PASSWD_SALT = "hc@java110";
 
     //@Resource
     //MsSCommunityMapper ms;
@@ -64,5 +89,81 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         pageDTO.setTotal(pageList.getTotal());
         //return PageDTO.create(pageList, src -> ms.SCommunityToDto(src));
         return pageDTO;
+    }
+
+    /**
+     * 格式化小区数据
+     * @param communityId
+     * @param userId
+     * @param password
+     * @return
+     */
+    @SneakyThrows
+    @Transactional(rollbackFor = Exception.class)
+    public JsonVO<String> removeData(String communityId, String userId, String password) {
+        //根据传入uID和pwd判断是否格式化
+        QueryWrapper<User> userQueryWrapper = new QueryWrapper<>();
+        userQueryWrapper.eq("user_id",userId);
+        User user = userMapper.selectOne(userQueryWrapper);
+        //进行两次md5加密
+        String md5Pwd = DigestUtils.md5Hex(DigestUtils.md5Hex((password + PASSWD_SALT).getBytes("UTF-8")));
+        if (user == null) {
+            return JsonVO.fail("没有查到用户信息，初始化失败！");
+        } else if (!user.getPassword().equals(md5Pwd)) {
+            return JsonVO.fail("初始化时输入的密码不正确，初始化失败！");
+        } else {
+            //stringBuffer来存放格式化提示字符串
+            StringBuffer message = new StringBuffer();
+
+            //根据CID查询f_floor表的floor_id
+            QueryWrapper<Floor> floorQueryWrapper = new QueryWrapper<Floor>().eq("community_id", communityId);
+            List<Floor> floorList = floorMapper.selectList(floorQueryWrapper);
+            List<String> floorIds = new ArrayList<>();
+            for (Floor floor : floorList) {
+                floorIds.add(floor.getFloorId());
+                //System.out.println(floor.getFloorId());
+            }
+
+            //根据floor_id(集合),在building_unit表中删除对应数据
+            int communitys = 0;
+            if (floorIds.size() > 0) {
+                QueryWrapper<BuildingUnit> buildingUnitQueryWrapper = new QueryWrapper<>();
+                buildingUnitQueryWrapper.in("floor_id", floorIds);
+                //List<BuildingUnit> buildingUnitList = buildingUnitMapper.selectList(buildingUnitQueryWrapper);
+                //buildingUnitList.forEach(buildingUnit -> {
+                //    System.out.println(buildingUnit);
+                //});
+                message.append("开始格式化小区数据：");
+                communitys = buildingUnitMapper.delete(buildingUnitQueryWrapper);
+            }
+            message.append("单元初始化完成，清理数据【"+communitys+"】条！");
+
+            //跟据communityId直接删除f_floor中的数据
+            int deleteFlag = floorMapper.delete(floorQueryWrapper);
+            message.append("楼栋初始化完成，清理数据【"+deleteFlag+"】条！");
+
+            //根据Cid从building_room表中查出room_id
+            QueryWrapper<BuildingRoom> buildingRoomQueryWrapper = new QueryWrapper<>();
+            buildingRoomQueryWrapper.eq("community_id", communityId);
+            List<BuildingRoom> buildingRoomList = buildingRoomMapper.selectList(buildingRoomQueryWrapper);
+            ArrayList<String> roomIds = new ArrayList<>();
+            for (BuildingRoom buildingRoom : buildingRoomList) {
+                roomIds.add(buildingRoom.getRoomId());
+                System.out.println(buildingRoom.getRoomId());
+            }
+
+            //根据roomIds删除building_owner_room_rel表中对应数据
+            if (roomIds.size() > 0) {
+                QueryWrapper<BuildingOwnerRoomRel> buildingOwnerRoomRelQueryWrapper =
+                        new QueryWrapper<BuildingOwnerRoomRel>().in("room_id", roomIds);
+                buildingOwnerRoomRelMapper.delete(buildingOwnerRoomRelQueryWrapper);
+            }
+
+            //根据Cid删除building_room表中的数据，并加入message
+            int deleteFlagRoot = buildingRoomMapper.delete(buildingRoomQueryWrapper);
+            message.append("房屋初始化完成，清理数据【"+deleteFlagRoot+"】条！");
+
+            return JsonVO.success(message.toString());
+        }
     }
 }
