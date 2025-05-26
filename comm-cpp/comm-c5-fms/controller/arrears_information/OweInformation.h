@@ -23,13 +23,13 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("own.building"), ZH_WORDS_GETTER("own.lou"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "unit", ZH_WORDS_GETTER("own.unit"), ZH_WORDS_GETTER("own.uu"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "home", ZH_WORDS_GETTER("own.home"), ZH_WORDS_GETTER("own.rr"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "b_type", ZH_WORDS_GETTER("own.b_type"), ZH_WORDS_GETTER("own.type"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("own.owner_name"), ZH_WORDS_GETTER("own.name"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_type", ZH_WORDS_GETTER("own.payer_obj_type"), ZH_WORDS_GETTER("own.ob"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "fee", ZH_WORDS_GETTER("own.fee"), ZH_WORDS_GETTER("own.fe"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("owe.building"), ZH_WORDS_GETTER("owe.lou"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "unit", ZH_WORDS_GETTER("owe.unit"), ZH_WORDS_GETTER("owe.uu"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "home", ZH_WORDS_GETTER("owe.home"), ZH_WORDS_GETTER("owe.rr"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "b_type", ZH_WORDS_GETTER("owe.b_type"), ZH_WORDS_GETTER("owe.type"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("owe.owner_name"), ZH_WORDS_GETTER("owe.name"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_type", ZH_WORDS_GETTER("owe.payer_obj_type"), ZH_WORDS_GETTER("owe.ob"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee", ZH_WORDS_GETTER("owe.fee"), ZH_WORDS_GETTER("owe.fe"), false);
 	}
 	// 1.2 定义查询接口处理
 	ENDPOINT(API_M_GET, "/owe/get-owe", queryOweIn, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -38,8 +38,6 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execOweQuery(OweQuery));
 	}
-
-
 	//1.1描述导出欠费信息 
 	ENDPOINT_INFO(downloadOweIn) {
 		//ui的显示
