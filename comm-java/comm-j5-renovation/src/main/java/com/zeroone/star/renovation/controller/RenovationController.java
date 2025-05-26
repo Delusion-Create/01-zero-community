@@ -13,9 +13,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.constraints.NotBlank;
 
 /**
  * <p>
@@ -27,6 +29,7 @@ import javax.annotation.Resource;
 @RestController
 @RequestMapping("/community/renovation")
 @Api(tags = "房屋装修-基础接口")
+@Validated
 public class RenovationController implements RenovationApis {
 
     @Resource
@@ -45,7 +48,7 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "添加装修")
     @PostMapping("/add")
     @Override
-    public JsonVO<String> addRenovation(@RequestBody RenovationAddDTO addDto) {
+    public JsonVO<String> addRenovation(@Validated @RequestBody RenovationAddDTO addDto) {
         RoomRenovation roomRenovation = ms.addDtoToRenovation(addDto);
         roomRenovation.setRoomId("0");
         if(service.save(roomRenovation)) {
@@ -57,7 +60,7 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "修改装修")
     @PutMapping("/modify")
     @Override
-    public JsonVO<String> modifyRenovation(@RequestBody RenovationDTO modifyDto) {
+    public JsonVO<String> modifyRenovation(@Validated @RequestBody RenovationDTO modifyDto) {
         if(service.updateById(ms.DtoToRenovation(modifyDto))) {
             return JsonVO.success(modifyDto.getRId());
         }
@@ -68,7 +71,7 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @DeleteMapping("/delete-by-id")
     @Override
-    public JsonVO<String> removeRenovation(String rId) {
+    public JsonVO<String> removeRenovation(@NotBlank(message = "rId不能为空") String rId) {
         if(service.removeById(rId)) {
             return JsonVO.success(rId);
         }
@@ -95,7 +98,7 @@ public class RenovationController implements RenovationApis {
     })
     @GetMapping("/modify-state")
     @Override
-    public JsonVO<String> modifyRenoStatus(String rId, String state, String examineRemark) {
+    public JsonVO<String> modifyRenoStatus(@NotBlank(message = "rId不能为空") String rId, @NotBlank(message = "state不能为空") String state, String examineRemark) {
         if(service.updateStatus(rId, state, examineRemark)) {
             return JsonVO.success(rId);
         }
@@ -106,7 +109,7 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @GetMapping("/modify-by-id")
     @Override
-    public JsonVO<String> modifyRenoStatusById(String rId) {
+    public JsonVO<String> modifyRenoStatusById(@NotBlank(message = "rId不能为空") String rId) {
         if(service.updateByRId(rId)){
             return JsonVO.success(rId);
         }
