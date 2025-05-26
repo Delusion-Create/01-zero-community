@@ -19,6 +19,7 @@ import javax.annotation.Resource;
  * 巡检任务前端控制器
  * @author JIAN
  */
+
 @RestController
 @RequestMapping("/patrolmgt/task")
 @Api(tags = "巡检任务")
