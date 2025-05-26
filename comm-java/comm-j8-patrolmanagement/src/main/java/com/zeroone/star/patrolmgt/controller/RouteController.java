@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/patrolmgt/route")
 @Api(tags = "巡检路线")
-public class InspectionRouteController implements RouteApis {
+public class RouteController implements RouteApis {
     @Autowired
     private IInspectionRouteService inspectionRouteService;
 

@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/patrolmgt/point")
 @Api(tags = "巡检点")
-public class InspectionPointController implements PointApis {
+public class PointController implements PointApis {
 
 
     @Autowired
