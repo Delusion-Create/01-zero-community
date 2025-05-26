@@ -43,10 +43,10 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         //List<SCommunity> list = mapper.queryList(query);
         PageDTO<InitializedCommunityDTO> pageDTO = new PageDTO<>();
         //BeanUtils.copyProperties(pageDTO, pageList);
-        Long count = mapper.selectCount(wrapper);
-        pageDTO.setTotal(count);
-        long pages = count / page.getSize() == 0 ? count / page.getSize() : count / page.getSize() + 1;
-        pageDTO.setPages(pages);
+        //Long count = mapper.selectCount(wrapper);
+        //pageDTO.setTotal(count);
+        //long pages = count / page.getSize() == 0 ? count / page.getSize() : count / page.getSize() + 1;
+        //pageDTO.setPages(pages);
         List<InitializedCommunityDTO> rows = new ArrayList<>();
         for (SCommunity record : pageList.getRecords()) {
             InitializedCommunityDTO dto = new InitializedCommunityDTO();
@@ -60,6 +60,8 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         pageDTO.setRows(rows);
         pageDTO.setPageIndex(query.getPageIndex());
         pageDTO.setPageSize(query.getPageSize());
+        pageDTO.setPages(pageList.getPages());
+        pageDTO.setTotal(pageList.getTotal());
         //return PageDTO.create(pageList, src -> ms.SCommunityToDto(src));
         return pageDTO;
     }
