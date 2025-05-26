@@ -1,8 +1,7 @@
 package com.zeroone.star.parkmanage.service.impl;
 
-import com.zeroone.star.parkmanage.entity.OwnerVehicle;
+import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
@@ -12,5 +11,5 @@ public interface MsOwnerVehicleMapper {
      * @param addCarDTO
      * @return
      */
-    OwnerVehicle addCarDTOToDo(AddCarDTO addCarDTO);
+    OwnerCar addCarDTOToDo(AddCarDTO addCarDTO);
 }

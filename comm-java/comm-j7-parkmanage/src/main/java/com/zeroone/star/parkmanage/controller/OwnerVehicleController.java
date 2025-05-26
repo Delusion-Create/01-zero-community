@@ -1,7 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
 import cn.hutool.core.util.IdUtil;
-import com.zeroone.star.parkmanage.entity.OwnerVehicle;
+import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.project.dto.PageDTO;
@@ -10,6 +10,7 @@ import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,6 +22,11 @@ import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
+
+import javax.validation.Valid;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 /**
  * @author neko
@@ -34,7 +40,6 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
     @Autowired
     private OwnerVehicleService ownerVehicleService;
-
     @Autowired
     private MsOwnerVehicleMapper ms;
 
@@ -101,45 +106,36 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/add-car")
     @ApiOperation("添加车辆")
     @Override
-    public JsonVO<String> addCar(@RequestBody AddCarDTO addCarDTO) {
-        // 判断必填项是否为空
-        if (addCarDTO.getCarNum() == null) {
-            return JsonVO.fail("车牌号不能为空");
-        }
-
-        if (addCarDTO.getCarType() == null) {
-            return JsonVO.fail("车类型不能为空");
-        }
-
-        if (addCarDTO.getLeaseType() == null) {
-            return JsonVO.fail("车牌类型不能为空");
-        }
-
-        if (addCarDTO.getCarNum() == null) {
-            return JsonVO.fail("车牌号不能为空");
-        }
-
-        if (addCarDTO.getOwnerId() == null) {
-            return JsonVO.fail("业主未选择");
-        }
-
-        if (addCarDTO.getPsId() == null) {
-            return JsonVO.fail("车位未选择");
-        }
-
-        if (addCarDTO.getLeaseType() == "H") {
-            if (addCarDTO.getStartTime() == null || addCarDTO.getEndTime() == null) {
-                return JsonVO.fail("起租时间或结组时间不能为空");
-            }
-        }
-
+    public JsonVO<String> addCar(@Validated @RequestBody AddCarDTO addCarDTO) {
         // 将addCarDTO转为ownerVehicle
-        OwnerVehicle ownerVehicle = ms.addCarDTOToDo(addCarDTO);
+        OwnerCar ownerCar = ms.addCarDTOToDo(addCarDTO);
 
-        // 设置字段值
-        ownerVehicle.setBId(IdUtil.getSnowflakeNextIdStr());
+        // 判断租赁类型是否为出租车
+        if ("H".equals(ownerCar.getLeaseType())) {
+            // 为起租和结组时间加上零点时间
+            LocalDate startDate = addCarDTO.getStartTime();
+            LocalDate endDate = addCarDTO.getEndTime();
+            LocalTime midnight = LocalTime.MIDNIGHT;
+            ownerCar.setStartTime(startDate.atTime(midnight));
+            ownerCar.setEndTime(endDate.atTime(midnight));
+        } else {
+            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
+            ownerCar.setStartTime(LocalDate.now().atStartOfDay());
+            ownerCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
+        }
+
+        // 设置业务id，雪花算法
+        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
+        // 设置车辆初始状态为1001
+        ownerCar.setState("1001");
+
+        // 根据业主id，查询用户id
+        String userId = ownerVehicleService.selectUserIdByOwnerId(ownerCar.getOwnerId());
+        // 设置用户id
+        ownerCar.setUserId(userId);
 
         // 调用service
+        ownerVehicleService.save(ownerCar);
 
         return JsonVO.success("添加成功");
     }

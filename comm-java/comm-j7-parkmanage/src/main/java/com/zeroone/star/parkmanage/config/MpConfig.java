@@ -1,7 +1,9 @@
 package com.zeroone.star.parkmanage.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator;
 import org.apache.ibatis.reflection.MetaObject;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -25,6 +27,8 @@ public class MpConfig {
                 // 插入时填充
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
 
+                // 设置memberId等于carId
+                setFieldValByName("memberId", getFieldValByName("carId", metaObject), metaObject);
             }
 
             @Override
