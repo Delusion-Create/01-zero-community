@@ -32,10 +32,6 @@ public class PropertyRightRegistration implements Serializable {
      * 房屋id
      */
     private String roomId;
-    /**
-     * 房屋编号
-     */
-    private String roomNum;
 
     /**
      * 姓名
