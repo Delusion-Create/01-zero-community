@@ -1,5 +1,6 @@
 package com.zeroone.star.reportconfiguration.service.impl;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -12,9 +13,13 @@ import com.zeroone.star.reportconfiguration.service.ReportMessageService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Service
 public class ReportMessageServiceImpl extends ServiceImpl<MessageMapper, Message> implements ReportMessageService {
+
+    @Resource
+    MessageMapper messageMapper;
 
     @Resource
     MsMessageMapper ms;
@@ -23,23 +28,10 @@ public class ReportMessageServiceImpl extends ServiceImpl<MessageMapper, Message
 
         Page<Message> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
-        QueryWrapper<Message> wrapper = new QueryWrapper<>();
+//         Page<Message> pageResult = baseMapper.list(page, wrapper);
 
-        if (query.getCustomId() != null && !query.getCustomId().isEmpty()) {
-            wrapper.like("custom_id", query.getCustomId());
-        }
-        if (query.getGroupId() != null && !query.getGroupId().isEmpty()) {
-            wrapper.like("group_id", query.getGroupId());
-        }
-        if (query.getTitle() != null && !query.getTitle().isEmpty()) {
-            wrapper.like("title", query.getTitle());
-        }
-        wrapper.orderBy(true, true, "seq");
-        wrapper.orderBy(true, false, "create_time");
-        wrapper.orderBy(true,false,"custom_id");
-        Page<Message> pageResult = baseMapper.selectPage(page, wrapper);
-
-        return PageDTO.create(pageResult, src -> ms.messageToVo(src));
+        Page<MessageVo> pageResult = messageMapper.selectWithGroup(page, query);
+        return PageDTO.create(pageResult);
     }
 
 

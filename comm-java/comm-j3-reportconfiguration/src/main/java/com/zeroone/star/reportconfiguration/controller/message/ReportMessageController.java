@@ -37,7 +37,7 @@ public class ReportMessageController implements ReportMessageApis {
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")
     @Override
-    public JsonVO<PageDTO<MessageVo>> listReportMessage(@Validated MessageQuery query) {
+    public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
         PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
         return JsonVO.success(voPageDTO);
     }
@@ -53,7 +53,6 @@ public class ReportMessageController implements ReportMessageApis {
         }
         return JsonVO.fail(null);
     }
-
 
 
     @GetMapping("/component-rel/pageList")

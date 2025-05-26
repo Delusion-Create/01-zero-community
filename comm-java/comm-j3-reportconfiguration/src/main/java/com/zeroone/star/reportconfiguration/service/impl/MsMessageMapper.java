@@ -14,6 +14,7 @@ public interface MsMessageMapper {
      * @param dto
      * @return
      */
+//    @Mapping(source = "groupId", target = "groupId")
     Message addDtoToDo(MessageAddDTO dto);
 
     /**

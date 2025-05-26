@@ -11,7 +11,8 @@ public class MessageVo {
     private String customId;
 
     @ApiModelProperty(value = "组编号", example = "102021111007300001")
-    private String groupId;
+
+    private String name;
 
     @ApiModelProperty(value = "选项标题", example = "投诉咨询")
     private String title;
