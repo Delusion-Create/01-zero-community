@@ -1,10 +1,12 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.IParkingInfoService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingInfoApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,12 +25,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/park-manage/parking-info")
 @Api(tags = "车位信息")
+@RequiredArgsConstructor
 public class ParkingInfoController implements ParkingInfoApis {
+
+	private final IParkingInfoService parkingInfoService;
 
 	@ApiOperation(value = "添加车位")
 	@PostMapping("/save")
 	@Override
 	public JsonVO<String> save(@RequestBody ParkingSpaceDTO parkingSpaceDTO) {
+		parkingInfoService.save(parkingSpaceDTO);
 		return JsonVO.success("success");
 	}
 
@@ -36,6 +42,7 @@ public class ParkingInfoController implements ParkingInfoApis {
 	@PutMapping("/edit")
 	@Override
 	public JsonVO<String> update(@RequestBody ParkingSpaceDTO parkingSpaceDTO) {
+		parkingInfoService.update(parkingSpaceDTO);
 		return JsonVO.success("success");
 	}
 
@@ -43,6 +50,7 @@ public class ParkingInfoController implements ParkingInfoApis {
 	@DeleteMapping("/remove/{psId}")
 	@Override
 	public JsonVO<String> remove(@PathVariable("psId") Long psId) {
+		parkingInfoService.remove(psId);
 		return JsonVO.success("success");
 	}
 
