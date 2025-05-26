@@ -18,4 +18,7 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface InspectionPlanMapper extends BaseMapper<InspectionPlan>  {
 
+    IPage<PlanDTO> queryPlanList(Page<InspectionPlan> page, PlanQuery query);
+
+    PlanHeadDetailDTO getPlanDetail(String planId);
 }

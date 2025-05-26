@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @date 2025-05-24
  */
 @Service
-public class InspectionRouteServiceImpl  extends ServiceImpl<InspectionRouteMapper, NiuJiaXu_InspectionRoute> implements IInspectionRouteService
+public class InspectionRouteServiceImpl extends ServiceImpl<InspectionRouteMapper, NiuJiaXu_InspectionRoute> implements IInspectionRouteService
 {
     @Autowired
     private InspectionRouteMapper inspectionRouteMapper;
