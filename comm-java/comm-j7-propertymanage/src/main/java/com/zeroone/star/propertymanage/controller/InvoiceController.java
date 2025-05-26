@@ -94,8 +94,9 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "删除发票")
     @DeleteMapping("/delete-invoice")
     @Override
-    public JsonVO<String> deleteInvoice(String invoiceId) {
-        return null;
+    public JsonVO<String> deleteInvoice( String invoiceId) {
+
+        return invoiceService.removeById(invoiceId) ? JsonVO.success("删除成功") : JsonVO.fail("删除失败");
     }
 
 
