@@ -7,31 +7,43 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+/**
+ * 巡检点表
+ */
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("inspection_piont")
 public class zhangyvsen_InspectionPoint {
-    //巡检点ID
+    // 巡检点ID
     @TableId(value = "inspection_id")
-    private String inspection_id;
-    //业务ID
-    private String b_id;
-    //巡检名称
-    private String inspection_name;
-    //小区ID
-    private String community_id;
-    //备注说明
+    private String inspectionId;
+
+    // 业务ID
+    private String bId;
+
+    // 巡检名称
+    private String inspectionName;
+
+    // 小区ID
+    private String communityId;
+
+    // 备注说明
     private String remark;
-    //创建时间
-    private Date create_time;
-    //数据状态
-    private String status_cd;
-    //1001 设备巡检，2002 环境巡检
-    private String point_obj_type;
-    //对象ID，环境时写-1，设备时写设备ID
-    private String point_obj_id;
-    //对象名称
-    private String point_obj_name;
+
+    // 创建时间
+    private Date createTime;
+
+    // 数据状态
+    private String statusCd;
+
+    // 1001 设备巡检，2002 环境巡检
+    private String pointObjType;
+
+    // 对象ID，环境时写-1，设备时写设备ID
+    private String pointObjId;
+
+    // 对象名称
+    private String pointObjName;
 }

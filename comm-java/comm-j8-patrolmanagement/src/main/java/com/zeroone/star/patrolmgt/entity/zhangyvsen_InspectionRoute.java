@@ -8,6 +8,10 @@ import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
+/**
+ * <p>
+ * 巡检路线表
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,19 +19,19 @@ import java.util.Date;
 public class zhangyvsen_InspectionRoute {
     //线路ID
     @TableId(value = "inspection_route_id")
-    private String inspection_route_id;
+    private String inspectionRouteId;
     //业务id
-    private String b_id;
+    private String bId;
     //路线名称
-    private String route_name;
+    private String routeName;
     //小区id
-    private String community_id;
+    private String communityId;
     //巡检顺序
     private String seq;
     //备注
     private String remark;
     //创建时间
-    private Date create_time;
+    private Date createTime;
     //数据状态
-    private String status_cd;
+    private String statusCd;
 }
