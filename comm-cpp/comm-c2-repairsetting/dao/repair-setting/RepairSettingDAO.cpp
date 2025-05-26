@@ -42,6 +42,16 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetDe
 	return sqlCondition.str();
 }
 
+uint64_t RepairSettingDAO::count(const RepairSettingGetDetailQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT COUNT(*) FROM r_repair_setting ";
+	// 构建查询条件
+	sql += RepairSettingQueryBuilder(query, params);
+	// 执行查询
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
 std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingGetDetailQuery::Wrapper& query)
 {
 	SqlParams params;

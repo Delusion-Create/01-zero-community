@@ -23,6 +23,8 @@ private:
 	//************************************
 	inline std::string RepairSettingQueryBuilder(const RepairSettingGetDetailQuery::Wrapper& query, SqlParams& params);
 public:
+	// 统计数据条数
+	uint64_t count(const RepairSettingGetDetailQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<RepairSettingDO> selectWithPage(const RepairSettingGetDetailQuery::Wrapper& query);
 	// 插入数据

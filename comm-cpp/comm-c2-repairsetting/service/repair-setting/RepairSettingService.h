@@ -1,0 +1,22 @@
+#ifndef _REPAIRSETTINGSERVICE_H_
+#define _REPAIRSETTINGSERVICE_H_
+#include "domain/vo/repair-setting/RepairSettingVO.h"
+#include "domain/query/repair-setting/RepairSettingQuery.h"
+#include "domain/dto/repair-setting/RepairSettingDTO.h"
+
+/**
+ * 查询，添加，修改的实现
+ */
+class RepairSettingService
+{
+public:
+	// 分页查询所有数据
+	RepairSettingGetPageDTO::Wrapper listAll(const RepairSettingGetDetailQuery::Wrapper& query);
+	// 保存数据
+	std::string saveData(const RepairSettingAddDTO::Wrapper& dto);
+	// 修改数据
+	bool updateData(const RepairSettingModifyDTO::Wrapper& dto);
+};
+
+#endif // !_REPAIRSETTINGSERVICE_H_
+

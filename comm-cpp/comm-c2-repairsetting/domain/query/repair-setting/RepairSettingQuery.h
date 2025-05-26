@@ -26,27 +26,28 @@ class RepairSettingGetDetailQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, visit_flag, ZH_WORDS_GETTER("repairsetting.repair-controller.visit"));
 };
 
-/**
- * 定义一个添加报修设置的数据传输模型
- */
-class RepairSettingAddQuery : public PageQuery
-{
-	// 定义初始化
-	DTO_INIT(RepairSettingAddQuery, PageQuery);
-	// 报修类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
-};
-
-/**
- * 定义一个修改报修设置的数据传输模型
- */
-class RepairSettingReviseQuery : public PageQuery
-{
-	// 定义初始化
-	DTO_INIT(RepairSettingReviseQuery, PageQuery);
-	// 报修类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
-};
+// 说实话这坨好像不需要
+///**
+// * 定义一个添加报修设置的数据传输模型
+// */
+//class RepairSettingAddQuery : public PageQuery
+//{
+//	// 定义初始化
+//	DTO_INIT(RepairSettingAddQuery, PageQuery);
+//	// 报修类型名称
+//	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
+//};
+//
+///**
+// * 定义一个修改报修设置的数据传输模型
+// */
+//class RepairSettingReviseQuery : public PageQuery
+//{
+//	// 定义初始化
+//	DTO_INIT(RepairSettingReviseQuery, PageQuery);
+//	// 报修类型名称
+//	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
+//};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRSETTINGQUERY_H_

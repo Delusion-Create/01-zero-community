@@ -7,6 +7,8 @@
  */
 class RepairSettingDO
 {
+	// 编号
+	CC_SYNTHESIZE(string, id, Id);
 	// 类型名称
 	CC_SYNTHESIZE(string, repair_type_name, RepairTypeName);
 	// 报修类型设置（添加）
@@ -28,6 +30,8 @@ class RepairSettingDO
 
 	// 创建时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
+	// 修改时间
+	CC_SYNTHESIZE(string, updateTime, UpdateTime);
 public:
 	RepairSettingDO() {}
 };
