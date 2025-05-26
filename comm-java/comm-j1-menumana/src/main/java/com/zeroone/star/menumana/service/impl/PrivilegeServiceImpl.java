@@ -88,8 +88,6 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         Page<PrivilegeDTO> dtoPage = new Page<>(pageIndex, pageSize);
         dtoPage.setTotal(pageResult.getTotal());
         dtoPage.setRecords(dtoList);
-
-        // 存储到Redis（注意：这里应存储DTO数据，而非Entity）
         saveResultToRedis(cacheKey, dtoPage);
 
         return dtoPage;
@@ -177,22 +175,22 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         keyBuilder.append(",page:").append(pageIndex).append(",pageSize:").append(pageSize);
         return keyBuilder.toString();
     }
-/*
-* 从缓存构建PageDTO
-* */
-private Page<PrivilegeDTO> buildPageDTOFromCache(Map<Object, Object> cacheMap, PrivilegeQuery query) { // 返回Page类型
-    long total = Long.valueOf(cacheMap.get("total").toString());
-    long current = Long.valueOf(cacheMap.get("current").toString());
-    long size = Long.valueOf(cacheMap.get("size").toString());
-    @SuppressWarnings("unchecked")
-    List<PrivilegeDTO> records = (List<PrivilegeDTO>) cacheMap.get("records");
-    if (records == null) { // 添加空值校验
-        records = new ArrayList<>();
+    /*
+    * 从缓存构建PageDTO
+    * */
+    private Page<PrivilegeDTO> buildPageDTOFromCache(Map<Object, Object> cacheMap, PrivilegeQuery query) { // 返回Page类型
+        long total = Long.valueOf(cacheMap.get("total").toString());
+        long current = Long.valueOf(cacheMap.get("current").toString());
+        long size = Long.valueOf(cacheMap.get("size").toString());
+        @SuppressWarnings("unchecked")
+        List<PrivilegeDTO> records = (List<PrivilegeDTO>) cacheMap.get("records");
+        if (records == null) { // 添加空值校验
+            records = new ArrayList<>();
+        }
+        Page<PrivilegeDTO> page = new Page<>(current, size, total);
+        page.setRecords(records);
+        return page; // 直接返回Page对象
     }
-    Page<PrivilegeDTO> page = new Page<>(current, size, total);
-    page.setRecords(records);
-    return page; // 直接返回Page对象
-}
     /*
      * 清除缓存
      * */
