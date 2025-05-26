@@ -46,11 +46,11 @@ public class SchedulingServiceImpl implements SchedulingService {
      */
     @Override
     public PageDTO<ScheduleVO> listSchedule(ScheduleQuery query) {
-        PageHelper.startPage(query.getPageNum(), query.getPageSize());
+        PageHelper.startPage(query.getPageIndex(), query.getPageSize());
         List<ScheduleVO> list= schedulingMapper.selectSchedule(query);
         PageDTO<ScheduleVO> pageResult = new PageDTO<>();
         Long size=query.getPageSize().longValue();
-        Long num=query.getPageNum().longValue();
+        Long num=query.getPageIndex().longValue();
         //当前页码
         pageResult.setPageIndex(num);
         //每页显示最大数据条数
