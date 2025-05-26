@@ -5,8 +5,9 @@ import com.zeroone.star.dashboard.entity.Notepad;
 import com.zeroone.star.dashboard.entity.RRepairPool;
 import com.zeroone.star.dashboard.entity.TDict;
 import com.zeroone.star.dashboard.mapper.*;
-import com.zeroone.star.dashboard.service.ConsoleService;
+import com.zeroone.star.dashboard.service.IConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -18,31 +19,32 @@ import java.util.concurrent.TimeUnit;
  * 控制台数据统计服务实现类
  */
 @Service
-public class ConsoleServiceImpl implements ConsoleService {
+@RequiredArgsConstructor
+public class IConsoleServiceImpl implements IConsoleService {
 
 
-    @Autowired
+
     private RRepairPoolMapper rRepairPoolMapper;
 
 
-    @Autowired
+
     private ComplaintMapper complaintMapper;
 
-    @Autowired
+
     private BuildingOwnerMapper buildingOwnerMapper;
 
 
-    @Autowired
+
     private TDictMapper dictMapper;
 
 
 
 
-    @Autowired
+
     private NotepadMapper notepadMapper;
 
 
-    @Autowired
+
     private RedisTemplate<String, Object> redisTemplate;
 
 

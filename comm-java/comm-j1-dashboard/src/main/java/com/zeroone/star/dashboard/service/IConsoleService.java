@@ -1,15 +1,12 @@
 package com.zeroone.star.dashboard.service;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
-import com.zeroone.star.project.vo.j1.dashboard.data.CommunityPaymentStatisticsVO;
-import com.zeroone.star.project.vo.j1.dashboard.data.CommunityRepairStatisticsVO;
-import com.zeroone.star.project.vo.j1.dashboard.data.PlatformStatisticsVO;
 
 import java.util.List;
 
 /**
  * 控制台服务接口
  */
-public interface ConsoleService {
+public interface IConsoleService {
 
     /**
      * 查询所有报修统计信息

@@ -1,6 +1,6 @@
 package com.zeroone.star.dashboard.controller;
 
-import com.zeroone.star.dashboard.service.ConsoleService;
+import com.zeroone.star.dashboard.service.IConsoleService;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import io.swagger.annotations.Api;
@@ -23,7 +23,7 @@ import java.util.List;
 public class ConsoleController {
 
     @Resource
-    private ConsoleService consoleService;
+    private IConsoleService consoleService;
 
 
     // ===== 报修统计相关接口 =====
@@ -89,7 +89,7 @@ public class ConsoleController {
     }
 
 
-    @GetMapping("/appraise")
+    @GetMapping("/Feedback")
     @ApiOperation(value = "业主反馈")
     public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(){
         //TODO: 调用service 获取所有业主统计数据
