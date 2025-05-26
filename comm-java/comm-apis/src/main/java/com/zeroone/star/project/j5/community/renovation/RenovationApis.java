@@ -6,6 +6,8 @@ import com.zeroone.star.project.dto.j5.community.renovation.RenovationDTO;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+import javax.validation.constraints.NotBlank;
+
 /**
  * <p>
  * 描述：房屋装修接口
@@ -41,7 +43,7 @@ public interface RenovationApis {
      * @param rId 删除装修对象的rId
      * @return 删除结果
      */
-    JsonVO<String> removeRenovation(String rId);
+    JsonVO<String> removeRenovation(@NotBlank(message = "rId不能为空") String rId);
 
     /**
      * 审核装修(修改装修部分条件)
@@ -50,12 +52,12 @@ public interface RenovationApis {
      * @param examineRemark 审核备注
      * @return 审核结果
      */
-    JsonVO<String> modifyRenoStatus(String rId, String state, String examineRemark);
+    JsonVO<String> modifyRenoStatus(@NotBlank(message = "rId不能为空") String rId, @NotBlank(message = "state不能为空") String state, String examineRemark);
 
     /**
      * 完成装修 通过rId查询对象，并且只需修改对象status一个参数为4000
      * @param id 修改对象的rId
      * @return 修改结果
      */
-    JsonVO<String> modifyRenoStatusById(String id);
+    JsonVO<String> modifyRenoStatusById(@NotBlank(message = "rId不能为空") String id);
 }
