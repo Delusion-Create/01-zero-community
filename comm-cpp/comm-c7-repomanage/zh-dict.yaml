@@ -118,17 +118,20 @@ Unrepair:
   export: 导出
 
 # hjjrepair_report:
- dissatisfiedrepair:
-  repair_time: 报修时间
-  repair_location: 报修位置
-  repair_id: 报修单号
+dissatisfied-repair:
+ get: 
+  summary: 获取不满意报修列表（条件+分页）
+ export:
+  summary: 导出不满意报修
+ field: 
+  repair-time: 报修时间
+  repair-location: 报修位置
+  repair-id: 报修单号
   status: 状态
   reason: 不满意原因
-  start_date: 起始日期
-  end_date: 终止日期
-  get:
-   summary: 报修不满意
-  export: 导出
+  start-date: 起始日期
+  end-date: 终止日期
+ 
 
 # siyi
 unpaid-house:

@@ -26,16 +26,16 @@ public:
 	ENDPOINT_INFO(queryAll) {
 
 		//定义接口描述和响应格式
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.get.summary"), DissatisfiedRepairPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("dissatisfied-repair.get.summary"), DissatisfiedRepairPageJsonVO::Wrapper);
 		
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "start_date", ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.start_date"), "yyyy/mm/dd", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_date", ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.end_date"), "yyyy/mm/dd", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start-date", ZH_WORDS_GETTER("dissatisfied-repair.field.start-date"), "yyyy/mm/dd", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end-date", ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"), "yyyy/mm/dd", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/DissatisfiedRepair", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, DissatisfiedRepairQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -44,12 +44,12 @@ public:
 	// 3.1 定义导出接口描述
 	ENDPOINT_INFO(exportDissatisfied) {
 		// 定义通用描述
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.export"), Void);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("dissatisfied-repair.export.summary"), Void);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/DissatisfiedRepair/export", exportDissatisfied, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair/export", exportDissatisfied, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(DissatisfiedRepairaExport, DissatisfiedRepairQuery, queryParams);
 		// 呼叫执行函数响应结果
