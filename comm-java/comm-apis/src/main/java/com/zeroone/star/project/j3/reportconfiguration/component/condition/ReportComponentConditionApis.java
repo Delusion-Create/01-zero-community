@@ -3,6 +3,7 @@ package com.zeroone.star.project.j3.reportconfiguration.component.condition;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
@@ -36,11 +37,10 @@ public interface ReportComponentConditionApis {
      *
      * 该方法用于更新已有的 RCCC 条目，接收一个 RCCCDTO 对象作为请求体。
      *
-     * @param condition 包含更新数据信息的对象
+     * @param rcccdto 包含更新数据信息的对象
      * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
      */
-    public JsonVO<String> modifyCondition(@RequestBody RCCCDTO condition);
-
+    public JsonVO<String> modifyCondition(@RequestBody RCCCUpdateDTO rcccdto);
     /**
      * 根据 ID 查询单条记录
      *

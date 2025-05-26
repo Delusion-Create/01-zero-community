@@ -6,6 +6,7 @@ import com.zeroone.star.project.dto.PageDTO;
 
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCCDO;
@@ -49,7 +50,7 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
     }
 
     @Override
-    public String updateCondition(RCCCDTO condition)
+    public String updateCondition(RCCCUpdateDTO condition)
     {
         RCCCDO rcccdo = ms.DTO_DO(condition);
         QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();

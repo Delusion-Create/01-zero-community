@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 
 import com.baomidou.mybatisplus.annotation.*;
 
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
