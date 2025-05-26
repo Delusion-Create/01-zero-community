@@ -32,7 +32,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "deadline", ZH_WORDS_GETTER("inspection-report.field.deadline"), "2025-05-21", false);
 	}
 	//  定义查询接口处理
-	ENDPOINT(API_M_GET, "/inspection-statistics-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report_management/inspection-statistics-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, InspectionReportQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -52,7 +52,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "deadline", ZH_WORDS_GETTER("inspection-report.field.deadline"), "2025-05-21", false);
 	}
 	//  定义导出接口处理
-	ENDPOINT(API_M_GET, "/inspection-statistics-table/export", exportInspectionStatisticsTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report_management/inspection-statistics-table/export", exportInspectionStatisticsTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, InspectionReportQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -83,10 +83,10 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("insepction-report.field.today"), "2025-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
 	}
 	//  定义查询接口处理
-	ENDPOINT(API_M_GET, "/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-management/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, todayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -102,10 +102,10 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("insepction-report.field.today"), "2025-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
 	}
 	//  定义导出接口处理
-	ENDPOINT(API_M_GET, "/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-management/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, todayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果

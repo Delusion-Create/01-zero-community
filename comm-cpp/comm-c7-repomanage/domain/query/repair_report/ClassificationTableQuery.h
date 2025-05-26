@@ -25,6 +25,14 @@ class ClassificationTableQuery : public PageQuery
 	DTO_FIELD_INFO(num) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
 	}
+	DTO_FIELD(String,start_date);
+	DTO_FIELD_INFO(start_date) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.start_date");
+	}
+	DTO_FIELD(String, end_date);
+	DTO_FIELD_INFO(end_date) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.end_date");
+	}
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_CLASSIFICATIONTABlE_QUERY_
