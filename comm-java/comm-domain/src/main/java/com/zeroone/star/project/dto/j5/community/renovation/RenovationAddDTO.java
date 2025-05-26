@@ -20,6 +20,8 @@ import java.time.LocalDateTime;
 public class RenovationAddDTO {
     @ApiModelProperty(value = "小区id", example = "2023052267100146")
     private String communityId;
+    @ApiModelProperty(value = "房屋id", example = "752021012579820036")
+    private String roomId;
     @ApiModelProperty(value = "房屋名称", example = "1-1-1021")
     private String roomName;
     @ApiModelProperty(value = "联系人", example = "朽木玲子")
