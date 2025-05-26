@@ -23,7 +23,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class ShiftSettingServiceImpl implements ShiftSettingService {
@@ -59,49 +58,26 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
     @Override
     public List<ShiftSettingDTO> listClassName() {
         Classes  classes = Classes.builder()
-                .storeId("102024022691780413")
+                .storeId(getLoginUserId())
                 .state("1001")
                 .statusCd("0")
                 .build();
-        // 查询classes表
-        List<Map<String, Object>> classList = shiftSettingMapper.listClasses(classes);
+        //根据相关信息查询DTO数据返回List的Map数据，eg[ {"name":"zhangsan1","time":"6:00~11:00, 15:00~20:00"},
+        //                                       {"name":"zhangsan2","time":"11:00~18:00"},                              ]
+        List<Map<String, Object>> mapList = shiftSettingMapper.listClassWithTime(classes);
 
-        // 查询每个班次的时间段
+        //把List的Map数据封装到DTO数据中，并返回List
         List<ShiftSettingDTO> list = new ArrayList<>();
-        for (Map<String, Object> classMap : classList) {
-            String classesId = classMap.get("classesId").toString();
-            String name = classMap.get("name").toString();
-
-            // 查询当前班次的时间段
-            List<Map<String, Object>> timeList = shiftSettingMapper.listClassTimes(classesId);
-
-            // 拼接时间段
-            List<String> workTimeList = timeList.stream()
-                    .map(timeMap -> timeMap.get("workTime").toString())
-                    .collect(Collectors.toList());
-
-            // 封装到DTO
+        for (Map<String,Object> map : mapList){
             ShiftSettingDTO shiftSettingDTO = new ShiftSettingDTO();
-            shiftSettingDTO.setName(name);
-            shiftSettingDTO.setWorkTime(workTimeList);
-
+            shiftSettingDTO.setName(map.get("name").toString());
+            //把String类型的时间段数据转换成List
+            String workTime = map.get("workTime").toString();
+            if (workTime!=null)
+                shiftSettingDTO.setWorkTime(Arrays.asList(workTime.split(",")));
+            else
+                shiftSettingDTO.setWorkTime(new ArrayList<>());
             list.add(shiftSettingDTO);
-//        //根据相关信息查询DTO数据返回List的Map数据，eg[ {"name":"zhangsan1","time":"6:00~11:00, 15:00~20:00"},
-//        //                                       {"name":"zhangsan2","time":"11:00~18:00"},                              ]
-//        List<Map<String, Object>> mapList = shiftSettingMapper.listClassWithTime(classes);
-//
-//        //把List的Map数据封装到DTO数据中，并返回List
-//        List<ShiftSettingDTO> list = new ArrayList<>();
-//        for (Map<String,Object> map : mapList){
-//            ShiftSettingDTO shiftSettingDTO = new ShiftSettingDTO();
-//            shiftSettingDTO.setName(map.get("name").toString());
-//            //把String类型的时间段数据转换成List
-//            String workTime = map.get("workTime").toString();
-//            if (workTime!=null)
-//                shiftSettingDTO.setWorkTime(Arrays.asList(workTime.split(",")));
-//            else
-//                shiftSettingDTO.setWorkTime(new ArrayList<>());
-//            list.add(shiftSettingDTO);
         }
         return list;
     }
@@ -116,7 +92,7 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         PageHelper.startPage((int) query.getPageIndex(), (int) query.getPageSize());
 
         Classes classes = Classes.builder()
-                .storeId("102024022691780413")
+                .storeId(getLoginUserId())
                 .name(query.getName())
                 .state("1001")
                 .statusCd("0")
@@ -162,7 +138,7 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
                 .classesId(classesId)
                 .bId("-1")
                 .name(addShiftSettingDTO.getName())
-                .storeId("102024022691780413")
+                .storeId(getLoginUserId())
                 .state("1001")
                 .remark(addShiftSettingDTO.getRemark())
                 .createTime(LocalDateTime.now(ZoneId.of("Asia/Shanghai")))

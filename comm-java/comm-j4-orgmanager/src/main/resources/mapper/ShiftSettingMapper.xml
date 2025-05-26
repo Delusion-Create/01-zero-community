@@ -3,36 +3,6 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.zeroone.star.orgmanager.mapper.ShiftSettingMapper">
-    <!-- 查询classes表 -->
-    <select id="listClasses" resultType="java.util.Map">
-        SELECT
-            c.classes_id AS "classesId",
-            c.name AS "name",
-            c.state AS "state",
-            c.create_time AS "createTime",
-            c.remark AS "remark"
-        FROM
-            classes c
-        <where>
-            c.state = #{state} AND c.status_cd = #{statusCd} AND c.store_id = #{storeId}
-            <if  test="name != null">
-                AND c.name LIKE CONCAT('%', #{name}, '%')
-            </if>
-        </where>
-        ORDER BY
-            c.create_time DESC
-    </select>
-
-    <!-- 根据classes_id查询classes_time表 -->
-    <select id="listClassTimes" resultType="java.util.Map">
-        SELECT
-            t.classes_id AS "classesId",
-            CONCAT(t.start_time, '~', t.end_time) AS "workTime"
-        FROM
-            classes_time t
-        WHERE
-            t.classes_id = #{classesId} AND t.status_cd = '0'
-    </select>
 
     <select id="listClassWithTime" resultType="java.util.Map">
         SELECT
@@ -41,7 +11,7 @@
             c.state AS "state",
             c.create_time AS "createTime",
             c.remark AS "remark",
-            GROUP_CONCAT(CONCAT(t.start_time, '~', t.end_time) SEPARATOR ',') AS "workTime"
+            COALESCE(GROUP_CONCAT(CONCAT(t.start_time, '~', t.end_time) SEPARATOR ','), '') AS "workTime"
         FROM
             classes c
                 LEFT JOIN

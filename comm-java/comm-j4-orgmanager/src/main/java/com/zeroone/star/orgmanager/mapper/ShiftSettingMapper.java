@@ -21,7 +21,4 @@ public interface ShiftSettingMapper {
             "values(#{timeId}, #{classesId}, #{startTime}, #{endTime}, #{createTime}, #{statusCd})")
     Boolean addClassesTimeInfo(ClassesTime classesTime);
 
-    List<Map<String, Object>> listClasses(Classes classes);
-
-    List<Map<String, Object>> listClassTimes(String classesId);
 }
