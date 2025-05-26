@@ -3,7 +3,7 @@
 <mapper namespace="com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper">
 
     <resultMap id="PlanDTOResultMap" type="com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanDTO">
-        <id property="planId" column="ip_inspection_plan_id"/>
+<!--        <id property="planId" column="ip_inspection_plan_id"/>-->
         <result property="inspectionPlanName" column="ip_inspection_plan_name"/>
         <result property="routeName" column="ir_route_name"/>
         <result property="inspectionPlanPeriod" column="ip_inspection_plan_period"/>
@@ -59,5 +59,50 @@
             </if>
         </where>
         ORDER BY ip.create_time DESC
+    </select>
+    <!-- 巡检计划详情的 resultMap -->
+    <resultMap id="PlanDetailResultMap" type="com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanHeadDetailDTO">
+<!--        <id property="planId" column="inspection_plan_id"/>-->
+        <result property="inspectionPlanName" column="inspection_plan_name"/>
+        <result property="routeName" column="route_name"/>
+        <result property="inspectionPlanPeriod" column="inspection_plan_period"/>
+        <result property="signType" column="sign_type"/>
+        <result property="startDate" column="start_date"/>
+        <result property="endDate" column="end_date"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="beforeTime" column="before_time"/>
+        <result property="createUserName" column="create_user_name"/>
+        <result property="createTime" column="create_time"/>
+        <result property="state" column="state"/>
+        <!-- 拼接字段 -->
+        <result property="dateRange" column="dateRange"/>
+        <result property="timeRange" column="timeRange"/>
+    </resultMap>
+
+    <!-- 查询巡检计划详情的 select -->
+    <select id="getPlanDetail" resultMap="PlanDetailResultMap">
+        SELECT
+            ip.inspection_plan_id,
+            ip.inspection_plan_name,
+            ir.route_name,
+            ip.inspection_plan_period,
+            ip.sign_type,
+            ip.start_date,
+            ip.end_date,
+            ip.start_time,
+            ip.end_time,
+            ip.before_time,
+            ip.create_user_name,
+            ip.create_time,
+            ip.state,
+            CONCAT(DATE_FORMAT(ip.start_date, '%Y-%m-%d'), ' ~ ', DATE_FORMAT(ip.end_date, '%Y-%m-%d')) AS dateRange,
+            CONCAT(ip.start_time, ' ~ ', ip.end_time) AS timeRange
+        FROM
+            inspection_plan ip
+                LEFT JOIN
+            inspection_route ir ON ip.inspection_route_id = ir.inspection_route_id
+        WHERE
+            ip.inspection_plan_id = #{planId}
     </select>
 </mapper>

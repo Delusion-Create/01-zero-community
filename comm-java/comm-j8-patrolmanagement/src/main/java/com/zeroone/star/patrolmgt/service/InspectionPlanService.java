@@ -15,4 +15,6 @@ public interface InspectionPlanService{
 
 
     IPage<PlanDTO> queryPlanList(Page<InspectionPlan> page, PlanQuery query);
+
+    PlanHeadDetailDTO getPlanDetail(String planId);
 }

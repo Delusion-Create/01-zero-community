@@ -29,31 +29,26 @@ public class InspectionPlanController implements InspectionPlanApis{
     @GetMapping("/query-plan-list")
     @Override
     public JsonVO<PageDTO<PlanDTO>> queryPlanList(PlanQuery query) {
-        try {
-            Page<InspectionPlan> page = new Page<>(query.getPageIndex(), query.getPageSize());
-            IPage<PlanDTO> result = planService.queryPlanList(page, query);
-            // 使用 PageDTO 的静态方法创建实例
-            PageDTO<PlanDTO> pageDTO = new PageDTO<>();
-            pageDTO.setPageIndex(result.getCurrent());
-            pageDTO.setPageSize(result.getSize());
-            pageDTO.setTotal(result.getTotal());
-            pageDTO.setPages(result.getPages());
-            pageDTO.setRows(result.getRecords());
-            return JsonVO.success(pageDTO);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return JsonVO.create(null, 9994, "服务器错误：" + e.getMessage());
-        }
+        Page<InspectionPlan> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        IPage<PlanDTO> result = planService.queryPlanList(page, query);
+        // 使用 PageDTO 的静态方法创建实例
+        PageDTO<PlanDTO> pageDTO = new PageDTO<>();
+        pageDTO.setPageIndex(result.getCurrent());
+        pageDTO.setPageSize(result.getSize());
+        pageDTO.setTotal(result.getTotal());
+        pageDTO.setPages(result.getPages());
+        pageDTO.setRows(result.getRecords());
+        return JsonVO.success(pageDTO);
     }
 
     @ApiOperation("获取巡检计划详情")
     @GetMapping("/plan-plan-detail")
     @Override
     public JsonVO<PlanHeadDetailDTO> queryPlanDetail(String planId) {
-//        PlanHeadDetailDTO detail = planService.getPlanDetail(planId);
-//        if (detail == null) {
-//            return JsonVO.fail(null);
-//        }
-        return JsonVO.success(null);
+        PlanHeadDetailDTO detail = planService.getPlanDetail(planId);
+        if (detail == null) {
+            return JsonVO.fail(null);
+        }
+        return JsonVO.success(detail);
     }
 }

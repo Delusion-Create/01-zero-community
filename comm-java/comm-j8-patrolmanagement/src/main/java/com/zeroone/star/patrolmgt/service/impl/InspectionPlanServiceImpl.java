@@ -31,4 +31,14 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
 
         return mapper.queryPlanList(page,query);
     }
+
+    @Override
+    @Transactional
+    public PlanHeadDetailDTO getPlanDetail(String planId) {
+        if (StringUtils.isEmpty(planId)) {
+            return null;
+        }
+
+        return mapper.getPlanDetail(planId);
+    }
 }
