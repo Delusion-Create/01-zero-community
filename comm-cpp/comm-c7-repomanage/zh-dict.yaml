@@ -81,7 +81,7 @@ owner-payment-exrort:
   statusCd: 状态
   remark: 备注
 
-# aba
+# cba
 analysis-arrears:
   summary:
     query-basic: "获取未收情况列表"
