@@ -2,6 +2,8 @@ package com.zeroone.star.configmanager.controller;
 
 
 
+import com.zeroone.star.configmanager.service.ICMappingDomainService;
+import com.zeroone.star.configmanager.service.impl.MsMappingDomainMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.*;
 import com.zeroone.star.project.j2.configmanager.MappingDomainApis;
@@ -10,6 +12,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,7 +29,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/configmanager/c-mapping-domain")
 public class CMappingDomainController implements MappingDomainApis {
-
+    @Autowired
+    private ICMappingDomainService service;
+    @Autowired
+    private MsMappingDomainMapper ms;
 
     /**
      * 根据传入条件分页查询配置项并排序
@@ -37,7 +43,8 @@ public class CMappingDomainController implements MappingDomainApis {
     @ApiOperation("获取配置项列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<MappingDomainDTO>> queryAll(MappingDomainQuery query) {
-        return null;
+        PageDTO<MappingDomainDTO> search = service.search(query);
+        return JsonVO.success(search);
     }
 
 
@@ -48,7 +55,7 @@ public class CMappingDomainController implements MappingDomainApis {
     @ApiOperation("获取配置项名称列表")
     @Override
     public JsonVO<List<MappingDomainNameDTO>> queryAllName() {
-        return null;
+        return JsonVO.success(service.listAllNames());
     }
 
 
