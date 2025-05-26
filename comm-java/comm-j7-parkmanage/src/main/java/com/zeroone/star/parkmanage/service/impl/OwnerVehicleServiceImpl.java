@@ -4,7 +4,6 @@ import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleExportVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.ArrayList;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import com.zeroone.star.parkmanage.entity.ExportVehicleDO;
-import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
+import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
 
 import javax.annotation.Resource;
 import java.text.SimpleDateFormat;
@@ -25,7 +24,7 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
     private EasyExcelComponent easyExcelComponent;
 
     @Resource
-    private OwnerVehicleMapper ownerVehicleMapper;
+    private OwnerVehicleExportMapper ownerVehicleExportMapper;
 
     @Override
     public byte[] triggerExport(CarQuery query) {
@@ -33,13 +32,19 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         try {
-            // 1. 获取需要导出的数据
+            // 1. 获取需要导出的数据 (可能为空)
             List<ExportVehicleVO> exportData = getExportVehicleData(query);
+
+            // 即使数据为空也继续导出，EasyExcel会只写表头
             if (exportData == null || exportData.isEmpty()) {
-                log.warn("未查询到需要导出的车辆数据");
-                return null;
+                // 创建一个只包含表头的空对象列表
+                exportData = new ArrayList<>();
+                // 添加一个空对象，确保表头显示
+                exportData.add(new ExportVehicleVO());
+                log.warn("未查询到需要导出的车辆数据，将导出空文件（仅表头）");
+            } else {
+                log.info("查询到{}条车辆数据待导出", exportData.size());
             }
-            log.info("查询到{}条车辆数据待导出", exportData.size());
 
             // 2. 生成Excel文件到内存输出流
             easyExcelComponent.export("业主车辆数据", out, ExportVehicleVO.class, exportData);
@@ -50,18 +55,20 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
 
         } catch (IOException e) {
             log.error("文件处理异常", e);
-            return ("文件处理异常：" + e.getMessage()).getBytes();
+            // 导出失败时返回错误信息字节数组
+            return ("导出失败：文件处理异常: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8);
         } catch (Exception e) {
             log.error("导出过程中发生异常", e);
-            return ("导出过程中发生异常：" + e.getMessage()).getBytes();
+            // 导出失败时返回错误信息字节数组
+            return ("导出失败：发生内部错误: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8);
         } finally {
             // 关闭流
             try {
-                out.close();
+                if (out != null) {
+                    out.close();
+                }
             } catch (IOException e) {
                 log.error("关闭ByteArrayOutputStream异常", e);
-            } catch (NullPointerException e) {
-                // 如果 out 为 null，忽略此异常
             }
         }
     }
@@ -69,7 +76,7 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
     @Override
     public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
-        List<ExportVehicleDO> poList = ownerVehicleMapper.selectVehiclesForExport(query);
+        List<ExportVehicleDO> poList = ownerVehicleExportMapper.selectVehiclesForExport(query);
         if (poList == null || poList.isEmpty()) {
             log.warn("未查询到车辆数据");
             return new ArrayList<>();

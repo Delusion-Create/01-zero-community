@@ -33,5 +33,18 @@ public class ExportVehicleDO {
     private String memberVehicle; // 成员车辆数量 (从子查询获取，可能需要转换为其他类型)
     private String room; // 房屋号 (TODO: 需要关联获取)
 
+    // 添加JSON中其他字段对应的DO字段
+    private String bId; // building_owner_room_rel ID或其他用途
+    private String idCard; // 业主身份证号
+    private String carType; // 车辆类型编码
+    private String carTypeCd; // 车辆主副类型编码
+    private String carTypeCdName; // 车辆主副类型名称
+    private String state; // 车辆状态编码
+    private String memberId; // 车辆所属成员ID
+    private String leaseType; // 租赁类型编码
+    private String leaseTypeName; // 租赁类型名称
+    private String parkingType; // 车位类型编码
+    private String parkingTypeName; // 车位类型名称
+
     // TODO: 核对并添加其他数据库中导出所需但未在此列出的字段
 } 

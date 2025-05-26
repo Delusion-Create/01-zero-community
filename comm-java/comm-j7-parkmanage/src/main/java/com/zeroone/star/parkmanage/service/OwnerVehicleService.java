@@ -2,8 +2,6 @@ package com.zeroone.star.parkmanage.service;
 
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleExportVO;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 

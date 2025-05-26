@@ -13,7 +13,7 @@ import java.util.List;
  * #Date: 2025/5/22
  */
 @Mapper
-public interface OwnerVehicleMapper {
+public interface OwnerVehicleExportMapper {
 
     /**
      * 根据条件查询导出车辆数据
