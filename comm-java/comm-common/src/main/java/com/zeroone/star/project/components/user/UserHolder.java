@@ -52,7 +52,7 @@ public class UserHolder {
         // DEBUG_CODE 在没有办法使用token时候可以修改这里的代码伪造用户信息，注意伪造用户代码不要提交到仓库中
         // HARD_CODE 伪造当前用户数据
 //        JSONObject userJsonObject = new JSONObject();
-//        userJsonObject.putOnce("id", "102024021989652505");
+//        userJsonObject.putOnce("id", "102026");
 //        userJsonObject.putOnce("user_name", "zzw");
         return UserDTO.builder()
                 .id(Convert.toInt(userJsonObject.get("id")))

@@ -105,11 +105,11 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         List<ShiftSettingVO> shiftSettingVOList = new ArrayList<>();
         for(Map<String,Object> map : MaplistClass){
             ShiftSettingVO shiftSettingVO = ShiftSettingVO.builder()
-                    .classesId(map.get("classesId").toString())
-                    .name(map.get("name").toString())
-                    .state(map.get("state").toString())
-                    .remark(map.get("remark").toString())
-                    .createTime((Timestamp) map.get("createTime"))
+                    .classesId(String.valueOf(map.get("classesId")))
+                    .name(String.valueOf(map.get("name")))
+                    .state("1001".equals(String.valueOf(map.get("state")))?"启用":"停用")
+                    .remark(String.valueOf(map.get("remark")))
+                    .createTime(map.get("createTime") instanceof Timestamp ? (Timestamp) map.get("createTime") : null)
                     .build();
             //获取工作时间段
             String ListWorkTime = map.get("workTime").toString();
@@ -148,15 +148,14 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         if (!r1){
             throw new RuntimeException("添加班次信息失败");
         }
-        //添加班次工作时间段信息
-        List<String> startList = addShiftSettingDTO.getStartTime();
-        List<String> endList = addShiftSettingDTO.getEndTime();
-        for (int i = 0; i < startList.size(); i++) {
+        //获取并添加班次工作上下班时间段信息
+        List<String> workTimeList = addShiftSettingDTO.getWorkTime();
+        for (int i = 0; i < workTimeList.size(); i++) {
             ClassesTime classesTime = ClassesTime.builder()
                     .timeId("11"+generateId())
                     .classesId(classesId)
-                    .startTime(startList.get(i))
-                    .endTime(endList.get(i))
+                    .startTime(workTimeList.get(i).split("~")[0])
+                    .endTime(workTimeList.get(i).split("~")[1])
                     .createTime(LocalDateTime.now(ZoneId.of("Asia/Shanghai")))
                     .statusCd("0")
                     .build();
