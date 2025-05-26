@@ -29,14 +29,14 @@ public class ReportGroupController implements ReportGroupApis {
     @Resource
     IReportGroupService iReportGroupService;
     @ApiOperation("获取报表组列表（条件+分页）")
-    @PostMapping
+    @GetMapping("query-all")
     @Override
     public JsonVO<PageDTO<ReportGroupVO>> queryAll(@RequestBody(required = false) ReportGroupQuery query) {
         return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
     @ApiOperation("获取报表组名称列表")
-    @GetMapping("query-reportcomponentname")
+    @GetMapping("query-report-component-name")
     @Override
     public JsonVO<List<ReportGroupVO>> queryReportConfigurationName() {
         return JsonVO.success(iReportGroupService.getGroupNameList());
