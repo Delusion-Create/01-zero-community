@@ -3,7 +3,7 @@
 <mapper namespace="com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper">
 
     <resultMap id="PlanDTOResultMap" type="com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanDTO">
-<!--        <id property="inspectionPlanId" column="ip_inspection_plan_id"/>-->
+        <id property="planId" column="ip_inspection_plan_id"/>
         <result property="inspectionPlanName" column="ip_inspection_plan_name"/>
         <result property="routeName" column="ir_route_name"/>
         <result property="inspectionPlanPeriod" column="ip_inspection_plan_period"/>
@@ -24,7 +24,7 @@
 
     <select id="queryPlanList" resultMap="PlanDTOResultMap">
         SELECT
---         ip.inspection_plan_id AS ip_inspection_plan_id,     -- PlanDTO 需要一个ID字段，如 inspectionPlanId
+        ip.inspection_plan_id AS ip_inspection_plan_id,     -- PlanDTO 需要一个ID字段，如 inspectionPlanId
         ip.inspection_plan_name AS ip_inspection_plan_name,
         ir.route_name AS ir_route_name,                          -- 从 inspection_route 表获取路线名称
         ip.inspection_plan_period AS ip_inspection_plan_period,
@@ -39,21 +39,22 @@
         ip.state AS ip_state,
         -- 拼接日期段: "YYYY-MM-DD ~ YYYY-MM-DD"
         CONCAT(DATE_FORMAT(ip.start_date, '%Y-%m-%d'), ' ~ ', DATE_FORMAT(ip.end_date, '%Y-%m-%d')) AS dateRange,
-        -- 拼接时间段: "HH:mm ~ HH:mm" (你的start_time, end_time已经是varchar，可能不需要DATE_FORMAT)
+        -- 拼接时间段: "HH:mm ~ HH:mm" (start_time, end_time已经是varchar，不需要DATE_FORMAT)
         CONCAT(ip.start_time, ' ~ ', ip.end_time) AS timeRange
 
         FROM
         inspection_plan ip
         LEFT JOIN
-        inspection_route ir ON ip.inspection_route_id = ir.inspection_route_id
+        inspection_route ir
+        ON ip.inspection_route_id = ir.inspection_route_id
         <where>
-            <if test="query != null and query.inspectionPlanName != null and query.inspectionPlanName != ''">
+            <if test="query.inspectionPlanName != null and query.inspectionPlanName != ''">
                 AND ip.inspection_plan_name LIKE CONCAT('%', #{query.inspectionPlanName}, '%')
             </if>
-            <if test="query != null and query.state != null and query.state != ''">
+            <if test="query.state != null and query.state != ''">
                 AND ip.state = #{query.state}
             </if>
-            <if test="query != null and query.inspectionPlanId != null and query.inspectionPlanId != ''">
+            <if test="query.inspectionPlanId != null and query.inspectionPlanId != ''">
                 AND ip.inspection_plan_id = #{query.inspectionPlanId}
             </if>
         </where>

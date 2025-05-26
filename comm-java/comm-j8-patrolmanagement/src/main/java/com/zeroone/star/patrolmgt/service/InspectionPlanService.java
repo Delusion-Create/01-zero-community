@@ -11,7 +11,7 @@ import com.zeroone.star.project.j8.patrolmgt.plan.dto.PlanHeadDetailDTO;
 import com.zeroone.star.project.j8.patrolmgt.plan.query.PlanQuery;
 
 
-public interface InspectionPlanService extends IService<InspectionPlan> {
+public interface InspectionPlanService{
 
 
     IPage<PlanDTO> queryPlanList(Page<InspectionPlan> page, PlanQuery query);

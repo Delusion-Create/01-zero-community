@@ -15,15 +15,18 @@ import com.zeroone.star.project.j8.patrolmgt.plan.query.PlanQuery;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import javax.annotation.Resource;
 
 
 @Service
-public class InspectionPlanServiceImpl extends ServiceImpl<InspectionPlanMapper, InspectionPlan> implements InspectionPlanService {
+public class InspectionPlanServiceImpl implements InspectionPlanService {
 
     @Autowired
     private InspectionPlanMapper mapper;
     @Override
+    @Transactional
     public IPage<PlanDTO> queryPlanList(Page<InspectionPlan> page, PlanQuery query) {
 
         return mapper.queryPlanList(page,query);

@@ -10,6 +10,7 @@ import java.util.Date; // 或者使用 java.time.LocalDateTime 等现代日期�
 @Data
 public class PlanDTO{
 
+    private String planId;
     /**
      * 巡检计划名称
      */
