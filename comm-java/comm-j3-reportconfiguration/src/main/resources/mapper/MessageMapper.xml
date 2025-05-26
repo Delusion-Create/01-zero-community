@@ -3,7 +3,7 @@
 <mapper namespace="com.zeroone.star.reportconfiguration.mapper.MessageMapper">
 
     <select id="selectWithGroup" resultType="com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo">
-        SELECT rc.custom_id, rc.title, rc.seq, rc.remark, rg.name
+        SELECT rc.custom_id, rc.title, rc.seq, rc.remark, rg.name AS groupName
         FROM report_custom rc
         LEFT JOIN report_custom_group rg ON rc.group_id = rg.group_id
         <where>
@@ -17,6 +17,6 @@
                 AND rc.title LIKE CONCAT('%', #{query.title}, '%')
             </if>
         </where>
-        ORDER BY rc.seq DESC, rc.create_time DESC, rc.custom_id DESC
+        ORDER BY rc.seq ASC, rc.create_time DESC, rc.custom_id DESC
     </select>
 </mapper>
