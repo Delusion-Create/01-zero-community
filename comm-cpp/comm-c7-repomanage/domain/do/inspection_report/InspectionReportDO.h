@@ -9,27 +9,43 @@
 class InspectionReportDO
 {
 	// 编号
-	CC_SYNTHESIZE(string, id, Id);
-	// 姓名
-	CC_SYNTHESIZE(string, name, Name);
-	// 性别
-	CC_SYNTHESIZE(string, sex, Sex);
-	// 年龄
-	CC_SYNTHESIZE(int, age, Age);
-	// 创建人
-	CC_SYNTHESIZE(string, createBy, CreateBy);
-	// 创建时间
-	CC_SYNTHESIZE(string, createTime, CreateTime);
-	// 修改人
-	CC_SYNTHESIZE(string, updateBy, UpdateBy);
-	// 修改时间
-	CC_SYNTHESIZE(string, updateTime, UpdateTime);
+	CC_SYNTHESIZE_VIRTUAL_GET(string, id, Id);
+
+	// 巡检点ID->表business_inspection_task_detail.inspection_id
+	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionId,InspectionId);
+
+	// 巡检点名称->表business_inspection_task_detail.inspection_name
+	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionName, InspectionName);
+
+	// 巡检点开始时间->表business_inspection_task_detail.point_start_time
+	CC_SYNTHESIZE_VIRTUAL_GET(string, pointStartTime, PointStartTime);
+
+	// 巡检点结束时间->表business_inspection_task_detail.point_end_time
+	CC_SYNTHESIZE_VIRTUAL_GET(string, pointEndTime, PointEndTime);
+
+	// 巡检点状态->表business_inspection_task_detail.state
+	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionState, InspectionState);
+
+	// 实际巡检人员id->表business_inspection_task_detail.act_user_id
+	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseId, ActUseId);
+
+	// 实际巡检人员姓名->表business_inspection_task_detail.act_user_name
+	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseName,ActUseName);
+
+	//巡检人签到状态->表business_inspection_task_detail.inspection_state
+	CC_SYNTHESIZE_VIRTUAL_GET(string, actState, ActState);
+
 public:
 	InspectionReportDO() {
 		id = "";
-		name = "";
-		sex = "";
-		age = -1;
+		inspectionId = "";
+		inspectionName = "";
+		pointStartTime = "";
+		pointEndTime = "";
+		inspectionState = "";
+		actUseId = "";
+		actUseName = "";
+		actState = "";
 	}
 };
 
