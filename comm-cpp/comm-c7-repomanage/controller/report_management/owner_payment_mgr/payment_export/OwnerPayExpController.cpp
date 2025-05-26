@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "OwnerPayExpController.h"
-#include "../../../../../arch-demo/service/sample/SampleService.h"
+#include "../../../../service/report_management/owner_payment/OwnerPaymentService.h"
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> OwnerPaymentExpController::execExport(const OwnerPaymentQuery::Wrapper& userQuery)
 {
 	// 定义一个Service
-	SampleService service;
+	OwnerPaymentService service;
 	// 查询数据
 	//auto result = service.listAll(query);
 
