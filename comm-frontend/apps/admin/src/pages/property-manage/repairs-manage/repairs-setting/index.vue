@@ -17,8 +17,6 @@ interface 报修设置_列表数据 {
 	业主端展示: string;
 	通知方式: string;
 	是否回访: string;
-	办理时长: string;
-	超时预警: string;
 	创建时间: string;
 	状态: string;
 	备注: string;
@@ -32,8 +30,6 @@ const tableDataItem: 报修设置_列表数据 = {
 	业主端展示: "业主端展示",
 	通知方式: "通知方式",
 	是否回访: "是否回访",
-	办理时长: "办理时长",
-	超时预警: "超时预警",
 	创建时间: "创建时间",
 	状态: "状态",
 	备注: "备注",
@@ -82,16 +78,6 @@ const columns = ref<TableColumnList>([
 	{
 		label: "是否回访",
 		prop: "是否回访",
-		width: 120,
-	},
-	{
-		label: "办理时长",
-		prop: "办理时长",
-		width: 120,
-	},
-	{
-		label: "超时预警",
-		prop: "超时预警",
 		width: 120,
 	},
 	{
