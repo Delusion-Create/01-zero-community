@@ -65,6 +65,8 @@ class RepairSettingAddDTO : public oatpp::DTO
 	API_DTO_FIELD(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, ZH_WORDS_GETTER("repairsetting.repair-default.visit"));
 	// 填写说明
 	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**
@@ -81,6 +83,11 @@ class RepairSettingAddPageDTO : public PageDTO<RepairSettingAddDTO::Wrapper>
 class RepairSettingModifyDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairSettingModifyDTO, DTO);
+	// 编号
+	DTO_FIELD(String, id);
+	DTO_FIELD_INFO(id) {
+		info->description = ZH_WORDS_GETTER("repairsetting.repair-mysql.id");
+	}
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 	// 报修类型设置（添加）
@@ -97,6 +104,8 @@ class RepairSettingModifyDTO : public oatpp::DTO
 	API_DTO_FIELD(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, ZH_WORDS_GETTER("repairsetting.repair-default.visit"));
 	// 填写说明
 	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**

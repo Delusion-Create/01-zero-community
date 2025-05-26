@@ -1,6 +1,7 @@
 ﻿repairsetting:
  # DTO等跟数据库相关需要的中文
  repair-mysql:
+  id: controller要用的id
   retypename: 类型名称
   rway: 派单方式
   retypesetting: 报修类型设置

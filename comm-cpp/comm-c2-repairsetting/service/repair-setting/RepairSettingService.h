@@ -5,7 +5,7 @@
 #include "domain/dto/repair-setting/RepairSettingDTO.h"
 
 /**
- * 查询，添加，修改的实现
+ * 报修类型设置的查询，添加，修改的实现
  */
 class RepairSettingService
 {
