@@ -6,7 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 @ApiModel("查询报表组信息查询模型")
 @Data
-public class ReportConfigurationQuery extends PageQuery {
+public class ReportGroupQuery extends PageQuery {
 
     @ApiModelProperty(value = "组ID",example ="102021111007300001" )
     private String group_id;

@@ -22,7 +22,7 @@ public interface IReportCustomComponentConditionService {
 
     /**
      * 分页查询条件列表
-     *
+     * <p>
      * 根据传入的查询参数 RCCCQuery 获取对应的分页数据，并将结果封装为 PageDTO<RCCCVO> 返回。
      *
      * @param query 包含分页参数和排序字段的查询条件对象

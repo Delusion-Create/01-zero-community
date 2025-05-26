@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 @ApiModel("报表组信息模型")
 @Data
-public class ReportConfigurationDTO {
+public class ReportGroupDTO {
     @ApiModelProperty(value = "组ID",example ="102021111007300001" )
     private String group_id;
     @ApiModelProperty(value = "组名称",example = "报修报表")

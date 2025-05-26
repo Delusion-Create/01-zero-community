@@ -1,5 +1,12 @@
 package com.zeroone.star.reportconfiguration.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
+import com.zeroone.star.reportconfiguration.entity.RCCDO;
+
 /**
  * 报表组件服务接口
  *
@@ -10,5 +17,32 @@ package com.zeroone.star.reportconfiguration.service;
  * @version 1.0
  * @date 2025-05-20
  */
-public interface IReportCustomComponentService {
+public interface IReportCustomComponentService extends IService<RCCDO>{
+    /**
+     * 分页查询报表组件，参数query携带约束条件
+     * @param query
+     * @return
+     */
+    PageDTO<RCCVO> queryRCC(RCCQuery query);
+
+    /**
+     * 添加报表组件
+     * @param rcc
+     * @return
+     */
+    String saveRCC(RCCDTO rcc);
+
+    /**
+     * 修改报表组件
+     * @param rcc
+     * @return
+     */
+    String updateRCC(RCCDTO rcc);
+
+    /**
+     * 删除报表组件
+     * @param id
+     * @return
+     */
+    String deleteRCC(String id);
 }

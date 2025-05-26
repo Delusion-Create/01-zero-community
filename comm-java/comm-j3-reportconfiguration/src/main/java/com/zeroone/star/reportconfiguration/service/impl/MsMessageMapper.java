@@ -6,14 +6,10 @@ import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.reportconfiguration.entity.Message;
 import org.mapstruct.Mapper;
 
-/**
- * @author yu
- * @date 2025/5/25
- */
 @Mapper(componentModel = "spring")
 public interface MsMessageMapper {
     /**
-     * adddto转message实体
+     * dto转message实体
      *
      * @param dto
      * @return
@@ -52,4 +48,5 @@ public interface MsMessageMapper {
      */
 
     MessageVo addDtoToDo(MessageDTO dto);
+
 }

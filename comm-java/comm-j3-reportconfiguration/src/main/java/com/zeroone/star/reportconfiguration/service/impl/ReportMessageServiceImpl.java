@@ -1,20 +1,33 @@
 package com.zeroone.star.reportconfiguration.service.impl;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.reportconfiguration.entity.Message;
 import com.zeroone.star.reportconfiguration.mapper.MessageMapper;
 import com.zeroone.star.reportconfiguration.service.ReportMessageService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
-/**
- * <p>
- *  服务实现类
- * </p>
- *
- * @author yu
- * @since 2025-05-25
- */
+import javax.annotation.Resource;
+
 @Service
 public class ReportMessageServiceImpl extends ServiceImpl<MessageMapper, Message> implements ReportMessageService {
+
+    @Resource
+    MessageMapper messageMapper;
+
+    @Resource
+    MsMessageMapper ms;
+    @Override
+    public PageDTO<MessageVo> listAll(MessageQuery query) {
+
+        Page<Message> page = new Page<>(query.getPageIndex(), query.getPageSize());
+//         Page<Message> pageResult = baseMapper.list(page, wrapper);
+        Page<MessageVo> pageResult = messageMapper.selectWithGroup(page, query);
+        return PageDTO.create(pageResult);
+    }
+
 
 }
