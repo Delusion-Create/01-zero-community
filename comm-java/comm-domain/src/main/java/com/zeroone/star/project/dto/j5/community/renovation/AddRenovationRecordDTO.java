@@ -1,5 +1,6 @@
 package com.zeroone.star.project.dto.j5.community.renovation;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -23,6 +24,7 @@ import javax.validation.constraints.Pattern;
 public class AddRenovationRecordDTO {
     @ApiModelProperty(value = "装修id",example = "172024021592960348",required = true)
     @NotBlank(message = "装修id不能为空")
+    @JsonProperty("rId")
     private String rId;
 
     @ApiModelProperty(value = "房屋id",example = "752024010438310020",required = true)

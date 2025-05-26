@@ -46,7 +46,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         Page<RoomRenovationRecord> page = new Page<>(query.getPageIndex(), query.getPageSize());
         //构建查询条件
         QueryWrapper<RoomRenovationRecord> wrapper = new QueryWrapper<>();
-        wrapper.eq("r_id", query.getRId());
+        wrapper.eq("r_id", query.getRenovationId());
         wrapper.eq("status_cd","0");
         wrapper.orderBy(true,false,"create_time");
         //查询结果
