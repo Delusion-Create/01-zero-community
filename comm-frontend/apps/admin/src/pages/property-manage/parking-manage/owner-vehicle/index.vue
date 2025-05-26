@@ -8,6 +8,7 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
+import TurboAdapter from "@logicflow/extension/es/turbo-adapter";
 
 interface 业主车辆_列表数据 {
 	车牌号: string;
@@ -197,6 +198,9 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "无车位",
 			},
 		],
+		rules: {
+			required: true,
+		},
 	},
 
 	// 业主名称
