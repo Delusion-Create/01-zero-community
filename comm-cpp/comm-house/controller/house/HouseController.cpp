@@ -131,7 +131,7 @@ StringJsonVO::Wrapper HouseController::execAddHouse(const HouseAddDTO::Wrapper& 
 		return jvo;
 	}
 	// 有效值校验
-	if ( dto->name->empty() || dto->address->empty() || !dto->area )
+	if ( dto->name->empty() || dto->doorNumber || dto->area || dto->phoneNumber )
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;

@@ -24,14 +24,14 @@
 
 PtrHouseDO HouseDAO::selectById(std::string id)
 {
-	string sql = "SELECT id,name,address,area,createTime FROM sample WHERE `id`=?";
+	string sql = "SELECT house_id,house_name,house_num,house_area,create_time,house_phone FROM s_store_house WHERE `house_id`=?";
 	PtrHouseMapper mapper;
 	return sqlSession->executeQueryOne<PtrHouseDO>(sql, mapper, "%s", id);
 }
 
 std::list<HouseDO> HouseDAO::selectByName(const string& name)
 {
-	string sql = "SELECT id,name,address,area,createTime FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
+	string sql = "SELECT house_id,house_name,house_num,house_area,create_time,house_phone FROM s_store_house WHERE `house_name` LIKE CONCAT('%',?,'%')";
 	HouseMapper mapper;
 	return sqlSession->executeQuery<HouseDO>(sql, mapper, "%s", name);
 }
@@ -43,18 +43,18 @@ int HouseDAO::insert(const HouseDO& iObj)
 	// 如果是MySQL数据库，字段名需要加上``
 	// 如果是Oracle数据库，字段名需要加上""
 	// 如果是SQL Server数据库，字段名需要加上[]
-	string sql = "INSERT INTO `house` (`id`, `name`, `address`, `area`, `createTime`) VALUES (?, ?, ?, ?, ?, ?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%i%s%s", iObj.getId(), iObj.getName(), iObj.getAddress(),iObj.getArea(), iObj.getCreateTime());
+	string sql = "INSERT INTO `s_store_house` (`house_id`, `house_name`, `house_num`, `house_phone`,`house_area`) VALUES (?, ?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%d", iObj.getId(), iObj.getName(),iObj.getDoorNumber(), iObj.getPhoneNumber(), iObj.getArea());
 }
 
 int HouseDAO::update(const HouseDO& uObj)
 {
-	string sql = "UPDATE `house` SET `name`=?, `address`=?, `area`=?, WHERE `id`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getAddress(), uObj.getArea(), uObj.getId());
+	string sql = "UPDATE `s_store_house` SET `house_name`=?, `house_num`=?, `house_phone`=?, `house_area`=?, WHERE `house_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s%d%s", uObj.getName(), uObj.getDoorNumber(), uObj.getPhoneNumber(), uObj.getArea(), uObj.getId());
 }
 
 int HouseDAO::deleteById(std::string id)
 {
-	string sql = "DELETE FROM `house` WHERE `id`=?";
+	string sql = "DELETE FROM `s_store_house` WHERE `house_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }

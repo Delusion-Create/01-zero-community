@@ -39,7 +39,7 @@ HouseDTO::Wrapper HouseService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = HouseDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, address, Address, area, Area);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, area, Area, doorNumber, DoorNumber, phoneNumber, PhoneNumber);
 	return dto;
 }
 
@@ -47,7 +47,7 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	HouseDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Address, address, Area, area);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Area, area, DoorNumber, doorNumber, PhoneNumber, phoneNumber);
 	// 生成ID
 	UuidFacade uf;
 	data.setId(uf.genUuid());

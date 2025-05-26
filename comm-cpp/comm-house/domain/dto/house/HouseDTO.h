@@ -32,20 +32,34 @@ class HouseAddDTO : public oatpp::DTO
 	// 姓名
 	DTO_FIELD(String, name);
 	DTO_FIELD_INFO(name) {
-		info->description = ZH_WORDS_GETTER("house.home.name");
+		info->description = ZH_WORDS_GETTER("house.home.name.summary");
 	}
 
+
 	// 地址
-	DTO_FIELD(String, address);
+	/*DTO_FIELD(String, address);
 	DTO_FIELD_INFO(address) {
-		info->description = ZH_WORDS_GETTER("house.home.address");
+		info->description = ZH_WORDS_GETTER("house.home.address.summary");
+	}*/
+
+	// 门牌号
+	DTO_FIELD(String, doorNumber);
+	DTO_FIELD_INFO(doorNumber) {
+		info->description = ZH_WORDS_GETTER("house.home.doorNumber.summary");
 	}
 
 	// 面积
 	DTO_FIELD(Int32, area);
 	DTO_FIELD_INFO(area) {
-		info->description = ZH_WORDS_GETTER("house.home.area");
+		info->description = ZH_WORDS_GETTER("house.home.area.summary");
 	}
+
+	// 用户电话号
+	DTO_FIELD(String, phoneNumber);
+	DTO_FIELD_INFO(phoneNumber) {
+		info->description = ZH_WORDS_GETTER("house.home.phoneNumber.summary");
+	}
+
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -60,13 +74,13 @@ class HouseDTO : public HouseAddDTO
 	// 编号
 	DTO_FIELD(String, id);
 	DTO_FIELD_INFO(id) {
-		info->description = ZH_WORDS_GETTER("house.home.id");
+		info->description = ZH_WORDS_GETTER("house.home.id.summary");
 	}
 
-	// 房屋地点
-	DTO_FIELD(String, address);
-	DTO_FIELD_INFO(address) {
-		info->description = ZH_WORDS_GETTER("house.home.address");
+	// 创建时间
+	DTO_FIELD(String, createTime);
+	DTO_FIELD_INFO(createTime) {
+		info->description = ZH_WORDS_GETTER("house.home.createTime.summary");
 	}
 };
 

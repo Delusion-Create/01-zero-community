@@ -28,10 +28,14 @@ class HouseDO
 {
 	// 房屋编号
 	CC_SYNTHESIZE(string, id, Id);
-	// 户主姓名
+	// 房屋姓名
 	CC_SYNTHESIZE(string, name, Name);
+	// 房屋门牌号
+	CC_SYNTHESIZE(string, doorNumber, DoorNumber);
+	// 用户电话号
+	CC_SYNTHESIZE(string, phoneNumber, PhoneNumber);
 	// 房屋位置
-	CC_SYNTHESIZE(string, address, Address);
+	//CC_SYNTHESIZE(string, address, Address);
 	// 房屋面积
 	CC_SYNTHESIZE(int, area, Area);
 	// 购房时间
@@ -41,8 +45,9 @@ public:
 	HouseDO() {
 		id = "";
 		name = "";
-		address = "";
+		doorNumber = "";
 		area = -1;
+		phoneNumber = "";
 	}
 };
 

@@ -32,10 +32,12 @@ public:
 	HouseDO mapper(ResultSet* resultSet) const override
 	{
 		HouseDO data;
-		data.setId(resultSet->getString(1));
-		data.setName(resultSet->getString(2));
-		data.setAddress(resultSet->getString(3));
-		data.setArea(resultSet->getInt(4));
+		data.setId(resultSet->getString("house_id"));
+		data.setName(resultSet->getString("house_name"));
+		//data.setAddress(resultSet->getString("address"));
+		data.setArea(resultSet->getInt("house_area"));
+		data.setDoorNumber(resultSet->getString("house_num"));
+		data.setPhoneNumber(resultSet->getString("house_phone"));
 		return data;
 	}
 };
@@ -49,10 +51,12 @@ public:
 	PtrHouseDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<HouseDO>();
-		data->setId(resultSet->getString(1));
-		data->setName(resultSet->getString(2));
-		data->setAddress(resultSet->getString(3));
-		data->setArea(resultSet->getInt(4));
+		data->setId(resultSet->getString("house_id"));
+		data->setName(resultSet->getString("house_name"));
+		//data.setAddress(resultSet->getString("address"));
+		data->setArea(resultSet->getInt("house_area"));
+		data->setDoorNumber(resultSet->getString("house_num"));
+		data->setPhoneNumber(resultSet->getString("house_phone"));
 		return data;
 	}
 };

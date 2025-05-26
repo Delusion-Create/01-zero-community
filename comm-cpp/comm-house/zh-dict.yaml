@@ -26,3 +26,7 @@
    summary: 交房，购入房产
   delete :
    summary: 退房，出售房产
+  doorNumber:
+   summary: 门牌号 
+  phoneNumber:
+   summary: 户主电话  

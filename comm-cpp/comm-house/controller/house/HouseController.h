@@ -55,7 +55,7 @@ public:
 	// 定义退房（删除）接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.home.delete.summary"), removeHouse, ListJsonVO<String>::Wrapper);
 	// 定义退房（删除）接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete-by-house_id", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
 
 
 	//// 定义退房（删除）接口描述
