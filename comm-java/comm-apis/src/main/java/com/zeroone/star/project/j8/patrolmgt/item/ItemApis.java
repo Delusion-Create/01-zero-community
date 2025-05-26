@@ -16,14 +16,14 @@ public interface ItemApis {
     /**1
      * 获取巡检项目列表
      * @param communityId 查询数据对象
-     * @return      查询结果
+     * @return 查询结果
      */
     JsonVO<PageDTO<ItemVO>> listItem(String communityId);
     
     /**1
      * 分页查询巡检项目
      * @param query 查询数据对象
-     * @return      查询结果
+     * @return 查询结果
      */
     JsonVO<PageDTO<ItemVO>> queryItemList(ItemQuery query);
 
