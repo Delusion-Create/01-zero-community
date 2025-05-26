@@ -53,12 +53,18 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "小区Id",example = "23422")
     private String communityId;
 
-    @ApiModelProperty(value = "楼栋编号",example = "一号楼")
+    @ApiModelProperty(value = "楼栋编号",example = "1")
     private String floorNum;
+
+    @ApiModelProperty(value = "楼栋名",example = "一号楼")
+    private String floorName;
 
     //@NotBlank(message = "楼号Id不能为空")
     @ApiModelProperty(value = "楼号Id",example = "1311")
     private String floorId;
+
+    @ApiModelProperty(value = "单元Id",example = "1")
+    private String unitId;
 
     @ApiModelProperty(value = "单元编号",example = "一单元")
     private String unitNum;
@@ -66,6 +72,7 @@ public class AddPropertyDTO {
 
     @ApiModelProperty(value = "房屋编号",example = "一号房")
     private String roomNum;
+
 
     @Pattern(regexp = "001|002|003|004", message = " 材料状态只能为这些值:001身份证   002购房合同   003维修基金   004契税")
     @ApiModelProperty(value = "材料类型",example = "001")
