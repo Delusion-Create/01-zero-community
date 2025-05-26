@@ -32,11 +32,11 @@ class RepairReportQuery : public PageQuery
 {
 	DTO_INIT(RepairReportQuery, DTO);
 	// 报修服务种类
-	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repair_report.fee.repair_type"));
+	API_DTO_FIELD_DEFAULT(String, repairType, ZH_WORDS_GETTER("repair-report-fee.field.repairType"));
 	// 起始时间
-	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("repair_report.fee.start_time"));
+	API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("repair-report-fee.field.startTime"));
 	// 终止时间
-	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("repair_report.fee.end_time"));
+	API_DTO_FIELD_DEFAULT(String, endTime, ZH_WORDS_GETTER("repair-report-fee.field.endTime"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
