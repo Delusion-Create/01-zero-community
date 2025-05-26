@@ -13,6 +13,7 @@ import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,6 +28,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/community/mycommunity")
 @RequiredArgsConstructor
+@Slf4j
 @Api(tags = "我的小区")
 public class MyCommunityController implements MyCommunityApis {
     private final MyCommunityService myCommunityService;
@@ -64,7 +66,8 @@ public class MyCommunityController implements MyCommunityApis {
     @Override
     @ApiOperation("查看所有入驻小区")
     @GetMapping("query-all-my-community")
-    public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query) {
-        return null;
+    public JsonVO<IPage<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query) {
+        IPage<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
+        return JsonVO.success(allMyCommunity);
     }
 }

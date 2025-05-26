@@ -38,5 +38,5 @@ public interface MyCommunityApis {
      * @param query 查询我的所有小区信息的参数
      * @return 我的所有小区数据展示模型
      */
-    JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
+    JsonVO<IPage<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
 }
