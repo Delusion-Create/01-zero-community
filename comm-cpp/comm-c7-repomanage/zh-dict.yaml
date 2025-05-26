@@ -180,6 +180,7 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+
 alex:
  community:
   id: 小区id

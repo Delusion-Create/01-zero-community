@@ -15,13 +15,7 @@
 #include "report_management/repair_report/RepairReportController.h"
 #include "report_management/repair_report/RepairStatisticsController.h"
 #include "report_management/repair_report/DissatisfiedRepairController.h"
-
-
-
-
-
-
-#include "repair_report/RepairDetailsController.h"
+#include "report_management/repair_report/RepairDetailsController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -67,7 +61,6 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(DissatisfiedRepairController);
 	ROUTER_SIMPLE_BIND(DepositReportController);
 	ROUTER_SIMPLE_BIND(RepairStatisticsController);
-	// 绑定未收费房屋控制器
 	ROUTER_SIMPLE_BIND(UnpaidHouseController);
 	ROUTER_SIMPLE_BIND(RepairDetailsController);
 }
