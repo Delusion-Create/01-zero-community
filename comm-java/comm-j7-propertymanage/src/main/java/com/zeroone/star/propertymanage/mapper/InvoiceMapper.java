@@ -16,6 +16,11 @@ import java.util.List;
 
 @Mapper
 public interface InvoiceMapper {
+    /**
+     * 查询发票列表
+     * @param query 查询参数
+     * @return 发票列表
+     */
     List<QueryInvoiceDTO> selectInvoice(InvoiceQuery query);
 
 }

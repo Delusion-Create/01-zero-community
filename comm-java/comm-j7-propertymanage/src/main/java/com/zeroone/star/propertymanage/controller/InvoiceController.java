@@ -36,6 +36,12 @@ public class InvoiceController implements InvoiceApis {
     @Autowired
     private InvoiceService invoiceService;
 
+    /**
+     * 获取发票列表
+     * @author ermali
+     * @param query 查询条件
+     * @return
+     */
     @ApiOperation(value = "获取发票列表 (条件+分页)")
     @GetMapping("/query-invoice")
     @Override
@@ -43,6 +49,13 @@ public class InvoiceController implements InvoiceApis {
         return invoiceService.listInvoice(query);
     }
 
+    /**
+     * 获取发票详情
+     * @author ermali
+     * @param applyId 申请ID
+     * @param communityId 小区ID
+     * @return
+     */
     @ApiOperation(value = "获取发票详情")
     @GetMapping("/query-invoice-detail")
     @ApiImplicitParams ({
