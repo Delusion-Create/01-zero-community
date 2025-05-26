@@ -12,7 +12,8 @@ import java.util.List;
  *描述 ：
  *Author:28768
  */
-public interface IContractTypeSpecService  extends IService<ContractTypeSpec> {
-
+public interface IContractTypeSpecService extends IService<ContractTypeSpec> {
+    public boolean deleteSpec(String specCd);
     JsonVO<List<ContractTypeSpecVO>> listContractTypeSpec(ContractTypeSpecQuery condition);
+
 }

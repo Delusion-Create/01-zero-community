@@ -1,27 +1,31 @@
 package com.zeroone.star.contractmanagement.entity;
 
+import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 @Data
 @TableName("contract_type_spec")
-public class ContractTypeSpec {
+public class ContractTypeSpec implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "规格ID", example = "822025051998170008")
     @TableId(type = IdType.ASSIGN_UUID)
     private String specCd;
-    @ApiModelProperty(value = "合同类型ID",example = "812025051612450095")
+    @ApiModelProperty(value = "合同类型ID", example = "812025051612450095")
     private String contractTypeId;
-    @ApiModelProperty(value = "合同id",example = "102025051622920020")
+    @ApiModelProperty(value = "合同id", example = "102025051622920020")
     private String storeId;
-    @ApiModelProperty(value ="字段填写说明",example = "装修时需缴纳的押金")
+    @ApiModelProperty(value = "字段填写说明", example = "装修时需缴纳的押金")
     private String specName;
-    @ApiModelProperty(value = "是否必填",example = "true")
+    @ApiModelProperty(value = "是否必填", example = "true")
     private String specHoldplace;
     @ApiModelProperty(value = "是否展示",
             allowableValues = "allowableValues = 是否必填 Y 必填，N非必填",
