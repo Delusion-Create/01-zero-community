@@ -7,13 +7,17 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.communityinfo.entity.SCommunity;
 import com.zeroone.star.mycommunity.mapper.MyCommunityMapper;
 import com.zeroone.star.mycommunity.service.MyCommunityService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
+import com.zeroone.star.project.query.j5.community.mycommunity.AllMyCommunityQuery;
 import com.zeroone.star.project.query.j5.community.mycommunity.MyCommunityQuery;
+import com.zeroone.star.project.vo.j5.community.mycommunity.AllMyCommunityVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -31,11 +35,12 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
         //TODO 获取当前登录用户的id,暂时写死
         String userId = "30202305221014327189000174";
         //TODO 从tt数据库中的s_store表中根据用户id查询商户id,暂时写死
-        String storeId = "10202305221014329108000168";
+        List<String> storeIds = new ArrayList<>();
+        storeIds.add( "10202305221014329108000168");
         //设置分页参数
         Page<MyCommunityVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
         //根据商户id和小区id从hc_community数据库中查找vo数据
-        IPage<MyCommunityVO> myCommunityPage = myCommunityMapper.selectMyCommunity(page,query.getCommunityId(), storeId);
+        IPage<MyCommunityVO> myCommunityPage = myCommunityMapper.selectMyCommunity(page,query.getCommunityId(), storeIds);
 
         return myCommunityPage;
     }
@@ -50,5 +55,24 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
         SCommunity sCommunity = new SCommunity();
         BeanUtils.copyProperties(myCommunityDTO,sCommunity);
         return updateById(sCommunity);
+    }
+
+    /**
+     * 根据当前登录用户查询所有我的小区信息
+     * @param query 查询我的所有小区信息的参数
+     * @return 我的所有小区数据展示模型
+     */
+    @Override
+    public IPage<AllMyCommunityVO> listMyCommunity(AllMyCommunityQuery query) {
+        //TODO 获取当前登录用户的id,暂时写死
+        String userId = "30202305221014327189000174";
+        //TODO 从tt数据库中的s_store表中根据用户id查询商户id,暂时写死
+        List<String> storeIds = new ArrayList<>();
+        storeIds.add( "10202305221014329108000168");
+        //设置分页参数
+        Page<AllMyCommunityVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        //根据商户id从hc_community数据库中查找vo数据
+        IPage<AllMyCommunityVO> allMyCommunityPage = myCommunityMapper.selectAllMyCommunity(page,query.getName(),storeIds);
+        return allMyCommunityPage;
     }
 }
