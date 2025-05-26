@@ -1,11 +1,16 @@
 package com.zeroone.star.propertymanage.controller;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.service.IInvoiceService;
 import io.swagger.annotations.*;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -27,8 +32,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/property-manage/invoice")
 @Api(tags = "发票")
+@RequiredArgsConstructor
 public class InvoiceController implements InvoiceApis {
 
+    private final IInvoiceService invoiceService;
     @ApiOperation(value = "获取发票列表 (条件+分页)")
     @GetMapping("/query-invoice")
     @Override
@@ -71,7 +78,11 @@ public class InvoiceController implements InvoiceApis {
     @PutMapping("/update-invoice-status")
     @Override
     public JsonVO<String> auditInvoice(@RequestBody InvoiceDTO invoiceDTO) {
-        return null;
+        // 1.将DTO对象转换为实体对象
+        Invoice invoice = BeanUtil.copyProperties(invoiceDTO, Invoice.class);
+        invoice.setState("U");
+        invoiceService.updateById(invoice);
+        return BeanUtil.copyProperties(invoice, JsonVO.class);
     }
 
     /**

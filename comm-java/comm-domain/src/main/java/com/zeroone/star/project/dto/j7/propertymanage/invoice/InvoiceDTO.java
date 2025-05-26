@@ -23,4 +23,6 @@ import lombok.Data;
  */
 @Data
 public class InvoiceDTO extends AddInvoiceDTO {
+    @ApiModelProperty(value = "申请id", example = "102025051675600015")
+    private String applyId;
 }
