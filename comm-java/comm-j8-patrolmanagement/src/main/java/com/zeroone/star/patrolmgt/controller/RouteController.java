@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.zeroone.star.patrolmgt.entity.NiuJiaXu_InspectionRoute;
+import com.zeroone.star.patrolmgt.service.IInspectionRouteService;
 import com.zeroone.star.project.j8.patrolmgt.route.RouteApis;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.AddRouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
@@ -18,6 +20,8 @@ import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -33,29 +37,39 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/patrolmgt/route")
 @Api(tags = "巡检路线")
 public class RouteController implements RouteApis {
-    //1
-    @ApiOperation(value = "添加巡检路线")
+    @Autowired
+    private IInspectionRouteService inspectionRouteService;
+
+
+    @ApiOperation(value = "添加巡检路线，返回添加成功的id")
     @PostMapping("/add-route")
     @Override
-    public JsonVO<String> addRoute(AddRouteDTO addRouteDTO) {
-        return null;
+    public JsonVO<String> addRoute(@RequestBody AddRouteDTO addRouteDTO) {
+        NiuJiaXu_InspectionRoute niuJiaXuInspectionRoute = new NiuJiaXu_InspectionRoute();
+        BeanUtils.copyProperties(addRouteDTO,niuJiaXuInspectionRoute);
+        if (inspectionRouteService.save(niuJiaXuInspectionRoute)) {
+            return JsonVO.success(niuJiaXuInspectionRoute.getInspectionRouteId());
+        }
+        return JsonVO.fail("添加巡检路线失败");
     }
 
-    //1
     @ApiOperation(value = "修改巡检路线")
     @PutMapping("/modify-route")
     @Override
-    public JsonVO<String> modifyRoute(RouteDTO routeDTO) {
-        return null;
+    public JsonVO<String> modifyRoute(@RequestBody RouteDTO routeDTO) {
+        NiuJiaXu_InspectionRoute niuJiaXuInspectionRoute = new NiuJiaXu_InspectionRoute();
+        BeanUtils.copyProperties(routeDTO,niuJiaXuInspectionRoute);
+        return JsonVO.success(inspectionRouteService.updateInspectionRoute(niuJiaXuInspectionRoute));
     }
 
-    //1
     @ApiOperation(value = "删除巡检路线")
     @DeleteMapping ("/remove-route")
     @ApiImplicitParam(name = "inspectionRouteId", value = "巡检路线id", required = true, dataType = "String")
     @Override
     public JsonVO<String> removeRoute(String inspectionRouteId) {
-        return null;
+
+        //return JsonVO.success(inspectionRouteService.deleteInspectionRouteByInspectionRouteId(inspectionRouteId));
+        return JsonVO.success(String.valueOf(inspectionRouteService.removeById(inspectionRouteId)));
     }
 
     //2
