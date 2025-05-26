@@ -6,10 +6,15 @@ import com.zeroone.star.project.dto.j5.community.renovation.RenovationDTO;
 import com.zeroone.star.project.j5.community.renovation.RenovationApis;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.renovation.entity.RoomRenovation;
+import com.zeroone.star.renovation.service.IRenovationService;
+import com.zeroone.star.renovation.service.impl.MsRenovationMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * <p>
@@ -22,25 +27,40 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/community/renovation")
 @Api(tags = "房屋装修")
 public class RenovationController implements RenovationApis {
+
+    @Resource
+    IRenovationService service;
+
+    @Resource
+    MsRenovationMapper ms;
+
     @ApiOperation(value = "获取装修列表(条件+分页)")
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<RenovationDTO>> queryRenovation(RenovationQuery query) {
-        return null;
+        return JsonVO.success(service.listAll(query));
     }
 
     @ApiOperation(value = "添加装修")
     @PostMapping("/add")
     @Override
     public JsonVO<String> addRenovation(@RequestBody RenovationAddDTO addDto) {
-        return null;
+        RoomRenovation roomRenovation = ms.addDtoToRenovation(addDto);
+        roomRenovation.setRoomId("0");
+        if(service.save(roomRenovation)) {
+            return JsonVO.success(roomRenovation.getRId());
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "修改装修")
     @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyRenovation(@RequestBody RenovationDTO modifyDto) {
-        return null;
+        if(service.updateById(ms.DtoToRenovation(modifyDto))) {
+            return JsonVO.success(modifyDto.getRId());
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除装修")
@@ -48,14 +68,20 @@ public class RenovationController implements RenovationApis {
     @DeleteMapping("/delete-by-id")
     @Override
     public JsonVO<String> removeRenovation(String rId) {
-        return null;
+        if(service.removeById(rId)) {
+            return JsonVO.success(rId);
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "审核装修")
     @GetMapping("/modify-status")
     @Override
     public JsonVO<String> modifyRenoStatus(RenovationDTO modifyDto) {
-        return null;
+        if(service.updateById(ms.DtoToRenovation(modifyDto))) {
+            return JsonVO.success(modifyDto.getRId());
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "完成装修")
@@ -63,6 +89,9 @@ public class RenovationController implements RenovationApis {
     @GetMapping("/modify-by-id")
     @Override
     public JsonVO<String> modifyRenoStatusById(String rId) {
-        return null;
+        if(service.updateByRId(rId)){
+            return JsonVO.success(rId);
+        }
+        return JsonVO.fail(null);
     }
 }
