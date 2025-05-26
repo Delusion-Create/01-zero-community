@@ -20,7 +20,7 @@ public interface IRenovationService extends IService<RoomRenovation> {
      * @param query 查询条件
      * @return 查询结果
      */
-    PageDTO<RenovationDTO> listAll(RenovationQuery query);
+    PageDTO<RenovationDTO> listAll(RenovationQuery query, String communityId);
 
     /**
      * 完成装修(更改status)
@@ -28,4 +28,13 @@ public interface IRenovationService extends IService<RoomRenovation> {
      * @return 更新结果
      */
     boolean updateByRId(String rId);
+
+    /**
+     * 审核装修(修改装修部分条件)
+     * @param rId 装修对象的rId
+     * @param state 3000-审核通过  2000-审核不通过
+     * @param examineRemark 审核备注
+     * @return 审核结果
+     */
+    boolean updateStatus(String rId, String state, String examineRemark);
 }

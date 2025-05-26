@@ -11,6 +11,7 @@ import com.zeroone.star.renovation.service.IRenovationService;
 import com.zeroone.star.renovation.service.impl.MsRenovationMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,8 +38,8 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "获取装修列表(条件+分页)")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<RenovationDTO>> queryRenovation(RenovationQuery query) {
-        return JsonVO.success(service.listAll(query));
+    public JsonVO<PageDTO<RenovationDTO>> queryRenovation(RenovationQuery query, String communityId) {
+        return JsonVO.success(service.listAll(query, communityId));
     }
 
     @ApiOperation(value = "添加装修")
@@ -75,11 +76,28 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "审核装修")
-    @GetMapping("/modify-status")
+    @ApiImplicitParams({
+            @ApiImplicitParam(
+                    name = "rId",
+                    value = "主键id",
+                    required = true
+            ),
+            @ApiImplicitParam(
+                    name = "state",
+                    value = "状态",
+                    required = true
+            ),
+            @ApiImplicitParam(
+                    name = "examineRemark",
+                    value = "审核备注",
+                    required = false    // 非必填
+            )
+    })
+    @GetMapping("/modify-state")
     @Override
-    public JsonVO<String> modifyRenoStatus(RenovationDTO modifyDto) {
-        if(service.updateById(ms.DtoToRenovation(modifyDto))) {
-            return JsonVO.success(modifyDto.getRId());
+    public JsonVO<String> modifyRenoStatus(String rId, String state, String examineRemark) {
+        if(service.updateStatus(rId, state, examineRemark)) {
+            return JsonVO.success(rId);
         }
         return JsonVO.fail(null);
     }
