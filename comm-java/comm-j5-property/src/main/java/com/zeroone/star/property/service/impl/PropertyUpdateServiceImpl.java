@@ -28,17 +28,25 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     @Resource
     private MsPropertyMapper ms;
 
+    /**
+     * 添加产权登记
+     * @param prr
+     * @param prrd
+     * @param bprr
+     * @param fileRel
+     * @return
+     */
     // 添加事务注解，指定回滚条件
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean save(PropertyRightRegistration prr
             , PropertyRightRegistrationDetail prrd
             , BusinessPropertyRightRegistration bprr
-            , FileRel fileRel) {
-
+            , FileRel fileRel)
+    {
         try {
             //首先插入产权登记表并获取生成的prrId
-            propertyUpdateMapper.insertPrr(prr);
+            propertyUpdateMapper.insertPrr(prr,prr.getPrrId());
             //再插入登记详情表
             prrd.setPrrId(prr.getPrrId());
             propertyUpdateMapper.insertPrrd(prrd);
@@ -59,9 +67,14 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     }
 
 
+    /**
+     * 删除产权
+     * @param dto
+     * @return
+     */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean remove(PropertyDTO dto) {
+    public boolean  remove(PropertyDTO dto) {
         String prrId=dto.getPrrId();
         //如果不存在则返回false
         if (propertyUpdateMapper.countById(prrId)==0) return false;
@@ -75,6 +88,33 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         return true;
     }
 
+    @Override
+    public String updateProperty(PropertyDTO propertyDTO) {
+
+        FFloor fFloor = ms.dtoToFFloor(propertyDTO);
+        BuildingUnit unit = ms.dtoToBuildingUnit(propertyDTO);
+        BuildingRoom room = ms.dtoToBuildingRoom(propertyDTO);
+        PropertyRightRegistration prr = ms.addPropertyDtoToPrr(propertyDTO);
+
+        try {
+            propertyUpdateMapper.updateFloor(fFloor);
+            propertyUpdateMapper.updateUnit(unit);
+            propertyUpdateMapper.updateRoom(room);
+            propertyUpdateMapper.updatePrr(prr);
+            return null;
+        } catch (Exception e) {
+            log.info(String.valueOf(e));
+            return "传输数据存在问题";
+        }
+
+
+    }
+
+    /**
+     * 审核产权
+     * @param propertyDTO
+     * @return
+     */
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean checkPrr(PropertyDTO propertyDTO) {
@@ -88,8 +128,15 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         return true;
     }
 
+    /**
+     * 修改附件项
+     * @param propertyDTO
+     * @return
+     */
+    @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean updateFileRel(PropertyDTO propertyDTO) {
+    public boolean updateFileRel(PropertyDTO propertyDTO)
+    {
 
         String  bId= String.valueOf(propertyUpdateMapper.countById(propertyDTO.getPrrId()));
         if (bId!=null)
@@ -104,6 +151,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         }
         return false;
     }
+
 
 
 }

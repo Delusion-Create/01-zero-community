@@ -21,6 +21,7 @@ public interface IPropertyUpdateService {
     boolean remove(PropertyDTO dto);
 
 
+    String updateProperty(PropertyDTO propertyDTO);
 
     //修改产权登记
     boolean checkPrr(PropertyDTO propertyDTO);
