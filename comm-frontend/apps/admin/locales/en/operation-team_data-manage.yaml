@@ -3,6 +3,6 @@ property-management-company:
   manageCommunity: Manage Community
   limitLogin: Limit Login
   resetPassword: Reset Password
-  propertyManagementNumber: property management number
-  name: name
-  phone: phone
+  propertyManagementNumber: Property Management Number
+  name: Name
+  phone: Phone
