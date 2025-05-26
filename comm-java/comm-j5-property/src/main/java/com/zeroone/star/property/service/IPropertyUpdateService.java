@@ -22,5 +22,10 @@ public interface IPropertyUpdateService {
 
 
 
+    //修改产权登记
     boolean checkPrr(PropertyDTO propertyDTO);
+
+    //修改附件项
+    boolean updateFileRel(PropertyDTO propertyDTO);
+
 }

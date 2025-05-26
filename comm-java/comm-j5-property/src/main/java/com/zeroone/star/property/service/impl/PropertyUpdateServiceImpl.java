@@ -4,6 +4,7 @@ import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.info.ProjectInfoProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -85,6 +86,23 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         propertyUpdateMapper.checkPrr(prrId);
         propertyUpdateMapper.checkBPrr(prrId);
         return true;
+    }
+
+    @Override
+    public boolean updateFileRel(PropertyDTO propertyDTO) {
+
+        String  bId= String.valueOf(propertyUpdateMapper.countById(propertyDTO.getPrrId()));
+        if (bId!=null)
+        {
+            //转换为fileRel对象
+            FileRel fileRel= ms.dtoToFileRel(propertyDTO);
+
+            log.info(fileRel.getRelTypeCd());
+            log.info(fileRel.getFileRealName());
+            propertyUpdateMapper.updateFileRel(fileRel,bId);
+            return true;
+        }
+        return false;
     }
 
 

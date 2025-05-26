@@ -103,7 +103,9 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
     public JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDTO propertyDto) {
-        return JsonVO.success("1");
+        if (propertyUpdateService.updateFileRel(propertyDto))
+            return JsonVO.success("修改成功,附件项prrId为:"+propertyDto.getPrrId());
+        return JsonVO.fail("修改失败");
     }
 
     @ApiOperation(value = "审核房屋产权")
@@ -116,4 +118,7 @@ public class PropertyUpdateController implements PropertyUpdateApis {
             return JsonVO.success("审核成功,prrId为:"+prrId);
         return JsonVO.fail("审核失败");
     }
+
+
+
 }
