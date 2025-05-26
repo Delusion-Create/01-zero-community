@@ -1,18 +1,24 @@
 package com.zeroone.star.menumana.controller;
 
+import com.zeroone.star.menumana.service.IGroupCatalogService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogDelDTO;
 import com.zeroone.star.project.j1.menumana.menudir.GroupCatalogApis;
 import com.zeroone.star.project.query.j1.menumana.menudir.GroupCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogAddVO;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogDelVO;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogQueryVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -20,25 +26,47 @@ import java.util.List;
 @Api(tags = "菜单目录")
 @Slf4j
 public class GroupCatalogController implements GroupCatalogApis {
+    @Autowired
+    IGroupCatalogService groupCatalogService;
 
     @Override
     @GetMapping("/query")
     @ApiOperation(value = "获取对应菜单组")
-    public JsonVO<List<GroupCatalogQueryVO>> queryGroupCatalog(@RequestBody GroupCatalogQuery groupCatalogQuery) {
-        return null;
+    public JsonVO<PageDTO<GroupCatalogQueryVO>> queryGroupCatalog(@RequestBody @Valid GroupCatalogQuery groupCatalogQuery,BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
+        }
+        PageDTO<GroupCatalogQueryVO> pageDTO = groupCatalogService.listMenuCatalogGroup(groupCatalogQuery);
+        return JsonVO.success(pageDTO);
     }
 
     @Override
-    @PutMapping("/add")
+    @PostMapping("/add")
     @ApiOperation("添加对应菜单组")
-    public JsonVO<GroupCatalogAddVO> addGroupCatalog(@RequestBody GroupCatalogAddDTO groupCatalogAddDTO) {
-        return null;
+    public JsonVO<GroupCatalogAddVO> addGroupCatalog(@RequestBody @Valid GroupCatalogAddDTO groupCatalogAddDTO, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
+        }
+        try {
+            GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
+            return JsonVO.success(groupCatalogAddVO);
+        }catch(Exception e){
+            return JsonVO.fail(null);
+        }
     }
 
     @Override
     @DeleteMapping("/delete")
     @ApiOperation("删除对应菜单组")
-    public JsonVO<GroupCatalogDelVO> removeGroupCatalog(@RequestBody GroupCatalogDelDTO groupCatalogDelDTO) {
-        return null;
+    public JsonVO<GroupCatalogDelVO> removeGroupCatalog(@RequestBody @Valid GroupCatalogDelDTO groupCatalogDelDTO,BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
+        }
+        try {
+            GroupCatalogDelVO groupCatalogDelVO = groupCatalogService.removeMenuCatalogGroup(groupCatalogDelDTO);
+            return JsonVO.success(groupCatalogDelVO);
+        }catch(Exception e){
+            return JsonVO.fail(null);
+        }
     }
 }

@@ -13,11 +13,6 @@ public class GroupCatalogQueryVO {
     @ApiModelProperty(value = "菜单组目录编号",example = "102022022662880029")
     private String gcId;
     /**
-     * 菜单组名称
-     */
-    @ApiModelProperty(value = "菜单组名称",example = "系统")
-    private String gpName;
-    /**
      * 商户类型编号
      */
     @ApiModelProperty(value = "菜单组编号",example = "802021031653410070")

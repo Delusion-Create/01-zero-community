@@ -17,21 +17,4 @@ import java.util.List;
 
 @Mapper
 public interface GroupCatalogMapper extends BaseMapper<GroupCatalog> {
-    /**
-     * 获取对应菜单组
-     */
-    @Select("")
-    List<GroupCatalogQueryVO> selectGroupCatalog(GroupCatalogQuery groupCatalogQuery);
-
-    /**
-     * 添加对应菜单组
-     */
-    @Insert("")
-    GroupCatalogAddVO insertGroupCatalog(GroupCatalogAddDTO groupCatalogAddDTO);
-
-    /**
-     * 删除对应菜单组
-     */
-    @Delete("")
-    GroupCatalogDelVO deleteGroupCatalog(GroupCatalogDelDTO groupCatalogDelDTO);
 }
