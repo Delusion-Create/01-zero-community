@@ -166,21 +166,21 @@ const plusSearchModel = ref(plusSearchModelRef);
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 车牌号
 	{
-		label: transformI18n($t("operation-team_data-manage.property-management-company.propertyManagementNumber")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.plateNumber")),
 		prop: "车牌号",
 		valueType: "input",
 	},
 
 	// 车位编号
 	{
-		label: transformI18n($t("operation-team_data-manage.property-management-company.name")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.parkingSpaceNumber")),
 		prop: "车位编号",
 		valueType: "input",
 	},
 
 	// 车位状态
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.parkingSpaceStatus")),
 		prop: "车位状态",
 		valueType: "select",
 		options: [
@@ -201,20 +201,20 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 
 	// 业主名称
 	{
-		label: transformI18n($t("operation-team_data-manage.property-management-company.propertyManagementNumber")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.ownerName")),
 		prop: "业主名称",
 		valueType: "input",
 	},
 
 	// 联系方式
 	{
-		label: transformI18n($t("operation-team_data-manage.property-management-company.name")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.phone")),
 		prop: "联系方式",
 		valueType: "input",
 	},
 	// 成员车牌号
 	{
-		label: transformI18n($t("operation-team_data-manage.property-management-company.propertyManagementNumber")),
+		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.memberPlateNumber")),
 		prop: "成员车牌号",
 		valueType: "input",
 	},
@@ -246,8 +246,12 @@ async function handleSearch() {
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
 				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary">
+					{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.carImport")) }}
+				</ElButton>
+				<ElButton type="primary">
+					{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.output")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
@@ -255,8 +259,12 @@ async function handleSearch() {
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
 						<!-- 根据状态续租或释放 -->
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
+						</ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
+						</ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>

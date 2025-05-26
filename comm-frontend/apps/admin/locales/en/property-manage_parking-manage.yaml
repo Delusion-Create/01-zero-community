@@ -1,0 +1,13 @@
+# 业主车辆
+owner-vehicle:
+  plateNumber: plate number
+  parkingSpaceNumber: parking space number
+  parkingSpaceStatus: parking space status
+  ownerName: owner name
+  phone: phone
+  memberPlateNumber: member plate number
+  carImport: car import
+  output: output
+  renewLease: renew lease
+  release: release
+  buyMonthlyCard: buy monthly card
