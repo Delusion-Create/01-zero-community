@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.impl.EmployeeServiceImpl;
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
@@ -11,6 +12,7 @@ import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,8 +23,11 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/orgmanager/employee")
+@RequiredArgsConstructor
 @Api(tags = "员工信息接口")
 public class EmployeeController implements EmployeeApis {
+
+    private final EmployeeServiceImpl employeeService;
 
     @ApiOperation(value = "删除员工")
     @DeleteMapping("delete-emp")
@@ -73,11 +78,11 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "获取员工列表")
-    @GetMapping("add-empList")
+    @GetMapping("get-empList")
     @ResponseBody
     @Override
     public JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery) {
-        return null;
+        return employeeService.emplist(employeeQuery);
     }
 
     @ApiOperation(value = "获得员工排班信息")

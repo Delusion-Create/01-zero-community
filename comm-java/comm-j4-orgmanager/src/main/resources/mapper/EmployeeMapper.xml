@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zeroone.star.orgmanager.mapper.EmployeeMapper">
+    <select id="selectEmployeeList" resultType="com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO">
+
+        SELECT
+        u.user_id AS userId,
+        u.name AS name,
+        u.tel AS tel,
+        o.org_name AS orgName,
+        d.name AS postName,
+        u.email AS email,
+        u.address AS address,
+        u.sex AS sex
+        FROM u_user u
+        JOIN u_org_staff_rel osr ON u.user_id = osr.staff_id
+        JOIN u_org o ON osr.org_id = o.org_id
+        JOIN t_dict d ON osr.rel_cd = d.status_cd
+        <where>
+            <!-- 1. 根据 userID 查询 -->
+            <if test="q.userID != null and q.userID.trim() != ''">
+                AND u.user_id = #{q.userID}
+            </if>
+            <!-- 2. 根据姓名模糊查询 -->
+            <if test="q.name != null and q.name.trim() != ''">
+                AND u.name LIKE CONCAT('%', #{q.name}, '%')
+            </if>
+            <!-- 3. 根据手机号查询 -->
+            <if test="q.tel != null and q.tel.trim() != ''">
+                AND u.tel = #{q.tel}
+            </if>
+        </where>
+    </select>
+</mapper>
