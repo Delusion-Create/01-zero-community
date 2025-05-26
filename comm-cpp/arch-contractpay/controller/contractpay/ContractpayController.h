@@ -33,7 +33,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "contractpay_type", ZH_WORDS_GETTER("contractpay.field.type"), "", false);
 	}
 	// 查询接口端点
-	ENDPOINT(API_M_GET, "/contractpay-query", queryContractpay, QUERIES(QueryParams, queryParams)) {
+	ENDPOINT(API_M_GET, "/contractpay/contractpay-query", queryContractpay, QUERIES(QueryParams, queryParams)) {
 		// 解析查询参数
 		API_HANDLER_QUERY_PARAM(query, ContractpayQuery, queryParams);
 		// 响应结果
@@ -51,7 +51,7 @@ public: // 定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 2.2 创建合同费用接口端点
-	ENDPOINT(API_M_POST, "/contractpay-add", addContractpay, BODY_DTO(ContractpayAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/contractpay/contractpay-add", addContractpay, BODY_DTO(ContractpayAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddContractpay(dto, authObject->getPayload()));
 	}
