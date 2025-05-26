@@ -14,8 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public interface RoutePointApis {
     /**
      * zhangyvsen
-     * @param query 查询对象
-     *
+     * @param query 查询对象 当所有字段为空时，查询所有数据
      * @return 查询结果
      */
     JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query);
