@@ -57,7 +57,6 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddRepairWorker(dto, authObject->getPayload()));
 	}
-
 	// 定义修改维修师傅状态接口描述
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-modify"), modifyRepairWorker, StringJsonVO::Wrapper);
@@ -86,5 +85,4 @@ private:
 };
 
 #include OATPP_CODEGEN_END(ApiController)
-
 #endif // !_OWNERDETAILCONTROLLER_H_

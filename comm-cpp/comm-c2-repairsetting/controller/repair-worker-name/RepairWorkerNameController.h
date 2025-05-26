@@ -44,7 +44,6 @@ public:
 private:
 	//根据维修类型名称查询师傅名称列表
 	RepairWorkerNameJsonVO::Wrapper execQueryByRepairTypeName(const RepairWorkerNameQuery::Wrapper& query);
-
 };
 
 

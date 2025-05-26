@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRWORKERDTO_H_
 #define _REPAIRWORKERDTO_H_
 
@@ -7,61 +7,61 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * Î¬ĞŞÊ¦¸µĞÂÔöÊı¾İ´«Êä¶ÔÏó
+ * ç»´ä¿®å¸ˆå‚…æ–°å¢æ•°æ®ä¼ è¾“å¯¹è±¡
  */
 class RepairWorkerAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairWorkerAddDTO, DTO);
-	// Ãû³Æ
+	// åç§°
 	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("repairworker.field.name"));
-	// ¸ÚÎ» ÓÃ»§¼¶±ğ
+	// å²—ä½ ç”¨æˆ·çº§åˆ«
 	API_DTO_FIELD_DEFAULT(Int32, level_cd, ZH_WORDS_GETTER("repairworker.field.level_cd"));
-	// ÊÖ»úºÅ
+	// æ‰‹æœºå·
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairworker.field.tel"));
-	// ĞÔ±ğ
+	// æ€§åˆ«
 	API_DTO_FIELD_DEFAULT(String, sex, ZH_WORDS_GETTER("repairworker.field.sex"));
-	// ÓÊÏä
+	// é‚®ç®±
 	API_DTO_FIELD_DEFAULT(String, email, ZH_WORDS_GETTER("repairworker.field.email"));
-	// ¼ÒÍ¥×¡Ö·
+	// å®¶åº­ä½å€
 	API_DTO_FIELD_DEFAULT(String, address, ZH_WORDS_GETTER("repairworker.field.address"));
-	//×éÖ¯ID
+	//ç»„ç»‡ID
 	API_DTO_FIELD_DEFAULT(String, org_id, ZH_WORDS_GETTER("repairworker.field.org_id"));
-	//ÕÕÆ¬Â·¾¶
+	//ç…§ç‰‡è·¯å¾„
 	API_DTO_FIELD_DEFAULT(String, photo_path, ZH_WORDS_GETTER("repairworker.field.photo_path"));
-	// ¹ØÁªÒ»¸öPayloadDTO¸ºÔØÊı¾İ¶ÔÏó
+	// å…³è”ä¸€ä¸ªPayloadDTOè´Ÿè½½æ•°æ®å¯¹è±¡
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**
- * ¶¨ÒåÒ»¸öÎ¬ĞŞÊ¦¸µĞÅÏ¢µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªç»´ä¿®å¸ˆå‚…ä¿¡æ¯çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class RepairWorkerDTO : public RepairWorkerAddDTO
 {
 	DTO_INIT(RepairWorkerDTO, RepairWorkerAddDTO);
 	//id
 	API_DTO_FIELD_DEFAULT(String, id, ZH_WORDS_GETTER("repairworker.field.id"));
-	//ÓÃ»§ID
+	//ç”¨æˆ·ID
 	API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("repairworker.field.user_id"));
-	//ÓÃ»§ÃÜÂë
+	//ç”¨æˆ·å¯†ç 
 	API_DTO_FIELD_DEFAULT(String, password, ZH_WORDS_GETTER("repairworker.field.password"));
-	// ´´½¨Ê±¼ä
+	// åˆ›å»ºæ—¶é—´
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairworker.field.create_time"));
-	//ÓÃ»§µØÇø
+	//ç”¨æˆ·åœ°åŒº
 	API_DTO_FIELD_DEFAULT(String, location_cd, ZH_WORDS_GETTER("repairworker.field.location_cd"));
 
-	//ÓÃ»§ÄêÁä
+	//ç”¨æˆ·å¹´é¾„
 	API_DTO_FIELD_DEFAULT(Int32, age, ZH_WORDS_GETTER("repairworker.field.age"));
 
-	//ÒµÎñID
+	//ä¸šåŠ¡ID
 	API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("repairworker.field.b_id"));
 
-	//Êı¾İ×´Ì¬
+	//æ•°æ®çŠ¶æ€
 	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("repairworker.field.status_cd"));
 
 };
 
 /**
- * ¶¨ÒåÒ»¸öÎ¬ĞŞÊ¦¸µ·ÖÒ³´«Êä¶ÔÏó
+ * å®šä¹‰ä¸€ä¸ªç»´ä¿®å¸ˆå‚…åˆ†é¡µä¼ è¾“å¯¹è±¡
  */
 class RepairWorkerPageDTO : public PageDTO<RepairWorkerDTO::Wrapper>
 {
@@ -69,16 +69,16 @@ class RepairWorkerPageDTO : public PageDTO<RepairWorkerDTO::Wrapper>
 };
 
 /**
- * ¶¨ÒåÒ»¸ö±ä¸ü±¨ĞŞÊ¦¸µ×´Ì¬µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªå˜æ›´æŠ¥ä¿®å¸ˆå‚…çŠ¶æ€çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class RepairWorkerModifyDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairWorkerModifyDTO, DTO);
-	//Î¬ĞŞÊ¦¸µ×´Ì¬
+	//ç»´ä¿®å¸ˆå‚…çŠ¶æ€
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairsetting.repair-worker.state"));
-	//Î¬ĞŞÊ¦¸µid
+	//ç»´ä¿®å¸ˆå‚…id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
-	//±¸×¢
+	//å¤‡æ³¨
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("repairsetting.repair-worker.remark"));
 
 };

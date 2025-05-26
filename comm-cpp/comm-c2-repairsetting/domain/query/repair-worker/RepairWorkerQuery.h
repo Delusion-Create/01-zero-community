@@ -5,9 +5,11 @@
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 
+
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
+<<<<<<< HEAD
  * 定义一个查询维修师傅信息的数据传输模型
  */
 class RepairWorkerQuery : public PageQuery
