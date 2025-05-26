@@ -8,7 +8,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 //师傅姓名列表VO
 class RepairWorkerNameJsonVO : public JsonVO<RepairWorkerNameDTO::Wrapper> {
-	DTO_INIT(RepairWorkerNameJsonVO, JsonVO<RepairWorkerNameDTO::Wrapper>);
+	DTO_INIT(RepairWorkerNameJsonVO, JsonVO<RepairWorkerNameResponDTO::Wrapper>);
 };
 
 

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRWORKERQUERY_H_
 #define _REPAIRWORKERQUERY_H_
 
@@ -8,31 +8,25 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * ¶¨ÒåÒ»¸ö²éÑ¯Î¬ĞŞÊ¦¸µĞÅÏ¢µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªæŸ¥è¯¢ç»´ä¿®å¸ˆå‚…ä¿¡æ¯çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class RepairWorkerQuery : public PageQuery
 {
-	// ¶¨Òå³õÊ¼»¯
+	// å®šä¹‰åˆå§‹åŒ–
 	DTO_INIT(RepairWorkerQuery, PageQuery);
-	// Ãû³Æ
-	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("repairworker.field.name"));
-	// Î¬ĞŞÊ¦¸µid
-	API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("repairworker.field.user_id"));
-	// ±¨ĞŞÀàĞÍ
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairworker.field.repair_type_name"));
-	// ´´½¨Ê±¼ä
-	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairworker.field.create_time"));
-	// ×´Ì¬
-	API_DTO_FIELD_DEFAULT(String, status, ZH_WORDS_GETTER("repairworker.field.status"));
+	// å°åŒºid
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"));
+	// æŠ¥ä¿®ç±»å‹åç§°
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"));
 };
 
 /**
- * ¶¨ÒåÒ»¸ö±ä¸ü±¨ĞŞÊ¦¸µ×´Ì¬µÄQuery
+ * å®šä¹‰ä¸€ä¸ªå˜æ›´æŠ¥ä¿®å¸ˆå‚…çŠ¶æ€çš„Query
  */
 class RepairWorkerModifyQuery : public oatpp::DTO
 {
 	DTO_INIT(RepairWorkerModifyQuery, DTO);
-	//Î¬ĞŞÊ¦¸µid
+	//ç»´ä¿®å¸ˆå‚…id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 };
 

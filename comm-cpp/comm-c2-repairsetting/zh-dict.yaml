@@ -72,14 +72,23 @@ repairsetting:
   repair-worker-name:
     repair-type: 维修类型id 
     repair-type-name: 维修类型名称 
-    community_id: 小区id
+    community-id: 小区id
+    repair-id: 报修工单id
     staff-name: 维修师傅姓名
     summary-query-all: 查询符合条件的所有维修师傅的名字
-    default-repair-type-name: 请输入维修类型名称
-    default-community-id: 请输入小区分片id
+    default-repair-type-name: 请输入维修类型名称（例如：下水道堵塞）
+    default-community-id: 请输入小区分片id（例如：2023052267100146）
+    default-repair-id: 请输入报修工单id（例如：822023053180260013）
+    
   repair-worker:
     state: 维修师傅状态
     staff_id: 维修师傅id
     remark: 备注
+    community-id: 小区id
+    repair-id: 报修工单id
+    staff-name: 维修师傅姓名
     summary-modify: 修改维修师傅状态
     summary-remove: 删除维修师傅
+    default-repair-type-name: 请输入维修类型名称（例如：下水道堵塞）
+    default-community-id: 请输入小区分片id（例如：2023052267100146）
+    default-repair-id: 请输入报修工单id（例如：822023053180260013）

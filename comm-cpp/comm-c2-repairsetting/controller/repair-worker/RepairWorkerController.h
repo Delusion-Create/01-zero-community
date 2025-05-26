@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #ifndef _REPAIRWORKERCONTROLLER_H_
 #define _REPAIRWORKERCONTROLLER_H_
@@ -11,66 +11,76 @@
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
 /**
-* Ìí¼ÓÎ¬ĞŞÊ¦¸µ¿ØÖÆÆ÷
+* æ·»åŠ ç»´ä¿®å¸ˆå‚…æ§åˆ¶å™¨
 */
 class RepairWorkerController : public oatpp::web::server::api::ApiController
 {
-	// Ìí¼Ó·ÃÎÊ¶¨Òå
+	// æ·»åŠ è®¿é—®å®šä¹‰
 	API_ACCESS_DECLARE(RepairWorkerController);
 public:
-	// ¶¨Òå²éÑ¯Î¬ĞŞÊ¦¸µ½Ó¿ÚÃèÊö
+	// å®šä¹‰æŸ¥è¯¢ç»´ä¿®å¸ˆå‚…æ¥å£æè¿°
 	ENDPOINT_INFO(queryAllRepairWorker) {
-		// ¶¨Òå½Ó¿ÚÍ¨ÓÃĞÅÏ¢
+		// å®šä¹‰æ¥å£é€šç”¨ä¿¡æ¯
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairworker.query.summary"), RepairWorkerPageJsonVO::Wrapper);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
+		API_DEF_ADD_AUTH();
+		// ç»´ä¿®ç±»å‹åç§°
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name",
+			ZH_WORDS_GETTER("repairsetting.repair-worker.repair-type-name"),
+			ZH_WORDS_GETTER("repairsetting.repair-worker.default-repair-type-name"), true);
+		// å°åŒºåˆ†ç‰‡å
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
+			ZH_WORDS_GETTER("repairsetting.repair-worker.community-id"),
+			ZH_WORDS_GETTER("repairsetting.repair-worker.default-community-id"), true);
 	}
-	// ¶¨Òå²éÑ¯Î¬ĞŞÊ¦¸µ½Ó¿Ú´¦Àí
+	// å®šä¹‰æŸ¥è¯¢ç»´ä¿®å¸ˆå‚…æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/repair-worker/query-all", queryAllRepairWorker, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(query, RepairWorkerQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
 
-	// ¶¨ÒåĞÂÔöÎ¬ĞŞÊ¦¸µ½Ó¿ÚÃèÊö
+	// å®šä¹‰æ–°å¢ç»´ä¿®å¸ˆå‚…æ¥å£æè¿°
 	ENDPOINT_INFO(addRepairWorker) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// å®šä¹‰æ¥å£æ ‡é¢˜
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairworker.add.summary"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	// ¶¨ÒåĞÂÔöÎ¬ĞŞÊ¦¸µ½Ó¿Ú´¦Àí
+	// å®šä¹‰æ–°å¢ç»´ä¿®å¸ˆå‚…æ¥å£å¤„ç†
 	ENDPOINT(API_M_POST, "/repair-worker/add", addRepairWorker, BODY_DTO(RepairWorkerAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execAddRepairWorker(dto, authObject->getPayload()));
 	}
 
-	// ¶¨ÒåĞŞ¸ÄÎ¬ĞŞÊ¦¸µ×´Ì¬½Ó¿ÚÃèÊö
-	// 3.1 ¶¨ÒåĞŞ¸Ä½Ó¿ÚÃèÊö
+	// å®šä¹‰ä¿®æ”¹ç»´ä¿®å¸ˆå‚…çŠ¶æ€æ¥å£æè¿°
+	// 3.1 å®šä¹‰ä¿®æ”¹æ¥å£æè¿°
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-modify"), modifyRepairWorker, StringJsonVO::Wrapper);
-	// 3.2 ¶¨ÒåĞŞ¸Ä½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰ä¿®æ”¹æ¥å£å¤„ç†
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-worker/modify-state", modifyRepairWorker, BODY_DTO(RepairWorkerModifyDTO::Wrapper, dto),
 		execModifyRepairWorker(dto, authObject->getPayload()));
 	
-	//¶¨ÒåÎ¬ĞŞÊ¦¸µÉ¾³ı½Ó¿Ú
-	// 3.1 ¶¨ÒåÉ¾³ı½Ó¿ÚÃèÊö
+	//å®šä¹‰ç»´ä¿®å¸ˆå‚…åˆ é™¤æ¥å£
+	// 3.1 å®šä¹‰åˆ é™¤æ¥å£æè¿°
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-remove"), removeRepairWorker, ListJsonVO<String>::Wrapper);
-	// 3.2 ¶¨ÒåÉ¾³ı½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰åˆ é™¤æ¥å£å¤„ç†
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-worker/delete", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
 
 private:
-	// ·ÖÒ³²éÑ¯Î¬ĞŞÊ¦¸µÊı¾İ
+	// åˆ†é¡µæŸ¥è¯¢ç»´ä¿®å¸ˆå‚…æ•°æ®
 	RepairWorkerPageJsonVO::Wrapper execQueryAll(const RepairWorkerQuery::Wrapper& query);
 
-	// ĞÂÔöÎ¬ĞŞÊ¦¸µÊı¾İ
+	// æ–°å¢ç»´ä¿®å¸ˆå‚…æ•°æ®
 	StringJsonVO::Wrapper execAddRepairWorker(const RepairWorkerAddDTO::Wrapper& dto, const PayloadDTO& payload);
 
-	// ĞŞ¸ÄÎ¬ĞŞÊ¦¸µ×´Ì¬
+	// ä¿®æ”¹ç»´ä¿®å¸ˆå‚…çŠ¶æ€
 	StringJsonVO::Wrapper execModifyRepairWorker(const RepairWorkerModifyDTO::Wrapper& dto, const PayloadDTO& payload);
-	// É¾³ıÎ¬ĞŞÊ¦¸µ
+	// åˆ é™¤ç»´ä¿®å¸ˆå‚…
 	ListJsonVO<String>::Wrapper execRemoveRepairWorker(const List<String>& ids);
 
 };
