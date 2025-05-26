@@ -42,7 +42,7 @@ public class FFloor implements Serializable {
     /**
      * 小区楼名称
      */
-    private String name;
+    private String floorName;
 
     /**
      * 用户ID

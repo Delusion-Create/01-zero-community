@@ -33,6 +33,7 @@ public interface MsPropertyMapper {
      * @return 转换结果
      */
     PropertyDetailDTO propertyRightRegistrationToDTO(PropertyRightRegistrationDetail propertyRightRegistrationDetail);
+
     PropertyRightRegistration addPropertyDtoToPrr(AddPropertyDTO addPropertyDTO);
 
     PropertyRightRegistrationDetail addPropertyDtoToPrrd(AddPropertyDTO addPropertyDTO);
@@ -41,10 +42,16 @@ public interface MsPropertyMapper {
 
     FileRel addPropertyDtoToFileRel(AddPropertyDTO addPropertyDTO);
 
+
+
+    //dtoToDo
+
+
+
     FileRel dtoToFileRel(PropertyDTO dto);
+    FFloor dtoToFFloor(PropertyDTO dto);
+    BuildingUnit dtoToBuildingUnit(PropertyDTO dto);
+    BuildingRoom dtoToBuildingRoom(PropertyDTO dto);
 
-    Property dtoToDo(PropertyDTO propertyDTO);
-
-    PropertyDTO propertyToDto(Property property);
     
 }

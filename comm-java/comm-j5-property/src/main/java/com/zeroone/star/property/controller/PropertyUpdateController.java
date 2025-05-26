@@ -7,7 +7,6 @@ import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.property.entity.*;
-import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.impl.MsPropertyMapper;
 import com.zeroone.star.property.service.impl.PropertyUpdateServiceImpl;
 import io.swagger.annotations.Api;
@@ -87,9 +86,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @DeleteMapping("/delete-by-prrId")
     public JsonVO<String> removeProperty(PropertyDTO dto) {
 
-        if (propertyUpdateService.remove(dto))
+        if(propertyUpdateService.remove(dto))
             return JsonVO.success("删除成功,prrId为:"+dto.getPrrId());
-        return JsonVO.fail("删除失败");
+        return JsonVO.fail("删除失败,prrId不存在");
+
 
     }
 
@@ -97,7 +97,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @ApiOperation(value = "修改房屋产权")
     @PutMapping("/modify-property")
     public JsonVO<String> modifyProperty(@Validated @RequestBody PropertyDTO propertyDto) {
-        return JsonVO.success("1");
+        String msg=propertyUpdateService.updateProperty(propertyDto);
+        if (msg==null)
+            return JsonVO.success("修改成功,prrId为:"+propertyDto.getPrrId());
+        return JsonVO.fail(msg);
     }
 
     @ApiOperation(value = "修改附件项" )
