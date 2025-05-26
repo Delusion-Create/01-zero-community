@@ -10,6 +10,6 @@ import lombok.Data;
 public class RouteNameQuery {
 
     @ApiModelProperty(value = "巡检路线名称" ,example = "教学楼",required = true)
-    private String inspection_plan_name;
+    private String inspectionPlanName;
 
 }

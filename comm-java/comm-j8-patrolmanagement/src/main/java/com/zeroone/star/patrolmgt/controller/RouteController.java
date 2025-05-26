@@ -1,7 +1,9 @@
 package com.zeroone.star.patrolmgt.controller;
 
+import com.zeroone.star.patrolmgt.service.QueryRouteService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.RouteApis;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -10,6 +12,8 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
 
 import com.zeroone.star.patrolmgt.entity.NiuJiaXu_InspectionRoute;
 import com.zeroone.star.patrolmgt.service.IInspectionRouteService;
@@ -72,12 +76,16 @@ public class RouteController implements RouteApis {
         return JsonVO.success(String.valueOf(inspectionRouteService.removeById(inspectionRouteId)));
     }
 
+    @Resource
+    QueryRouteService  queryRouteService;
+
     //2
     @ApiOperation(value = "获取巡检路线列表（条件+分页）")
     @GetMapping("/query-rout-list")
     @Override
-    public JsonVO<PageDTO<RouteQuery>> queryRouteList(RouteQuery query) {
-        return null;
+    public JsonVO<PageDTO<RouteDTO>> queryRouteList(RouteQuery query) {
+
+        return JsonVO.success(queryRouteService.listAll(query));
     }
 
     //2

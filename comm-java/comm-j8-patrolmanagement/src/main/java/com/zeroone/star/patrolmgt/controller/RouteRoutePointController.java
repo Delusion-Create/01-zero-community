@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 @Api(tags = "巡检路线")
 public class RouteRoutePointController implements RoutePointApis {
 
-    //zhangyvsen
     @ApiOperation(value = "获取巡检路线巡检点列表（条件+分页）")
     @GetMapping("/query-route-point-list")
     @Override

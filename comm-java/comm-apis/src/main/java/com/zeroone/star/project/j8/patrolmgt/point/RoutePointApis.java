@@ -7,19 +7,16 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
- *描述：巡检点查询接口
+ *描述：巡检路线巡检点查询接口
  *
  */
 
 public interface RoutePointApis {
     /**
      * zhangyvsen
-     * @param query 查询对象
-     *
-     * @return
+     * @param query 查询对象 当所有字段为空时，查询所有数据
+     * @return 查询结果
      */
-    @ApiOperation(value = "巡检点查询")
-    @GetMapping("/query-route-point-list")
     JsonVO<PageDTO<RoutePointQuery>> queryRoutePointList(RoutePointQuery query);
 
 }

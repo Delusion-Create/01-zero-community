@@ -2,7 +2,9 @@ package com.zeroone.star.project.j8.patrolmgt.route.query;
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
@@ -11,16 +13,20 @@ import java.util.Date;
  *
 */
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 @ApiModel("巡检路线查询模型")
 public class RouteQuery extends PageQuery{
     //查询条件路线id
     @ApiModelProperty(value = "路线id" ,example = "502025051446110007")
-    private String inspection_route_id;
+    private String inspectionRouteId;
     //查询条件路线名称
     @ApiModelProperty(value = "路线名称" ,example = "沈工大路线")
-    private String route_name;
+    private String routeName;
     //查询条件路线顺序
     @ApiModelProperty(value = "路线顺序" ,example = "1")
     private String seq;
+
+
 
 }
