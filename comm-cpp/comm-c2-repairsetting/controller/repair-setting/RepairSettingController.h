@@ -4,6 +4,7 @@
 #include "oatpp-swagger/Types.hpp"
 #include "domain/query/repair-setting/RepairSettingQuery.h"
 #include "domain/vo/repair-setting/RepairSettingVO.h"
+#include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
 using namespace oatpp;
 
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
@@ -37,23 +38,23 @@ public:
 	// 定义查询所有用户信息接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetDetailQuery, executeRepairSettingQueryAll(query));
 
-	// 定义报修设置描述
+	// 定义添加报修设置描述
 	ENDPOINT_INFO(RepairSettingAdd) {
 		// 定义接口标题
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairsetting.repair-controller.add"));
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(RepairSettingAddJsonVo);
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	// 定义报修设置处理
+	// 定义添加报修设置处理
 	ENDPOINT(API_M_POST, "/repair-setting/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execRepairSettingAdd(dto, authObject->getPayload()));
 	}
 
 	// 定义修改报修接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, RepairSettingModifyJsonVO::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, StringJsonVO::Wrapper);
 
 	// 定义修改报修接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execRepairSettingModify(dto, authObject->getPayload()));
@@ -61,9 +62,9 @@ private:
 	// 查询所有
 	RepairSettingGetPageJsonVO::Wrapper executeRepairSettingQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery);
 	// 修改用户信息
-	RepairSettingAddJsonVo::Wrapper execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改报修数据
-	RepairSettingModifyJsonVO::Wrapper execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
