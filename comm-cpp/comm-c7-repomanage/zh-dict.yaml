@@ -187,6 +187,9 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+  title: 选项标题
+ export:
+    summary: 导出押金报表
 
  #kiki30
 repair-report-fee:
