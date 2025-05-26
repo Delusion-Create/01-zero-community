@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
  * @version 1.0.0
  */
 
+
 @RestController
 @RequestMapping("/patrolmgt/point")
 @Api(tags = "巡检点")
