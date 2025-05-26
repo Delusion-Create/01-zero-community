@@ -25,6 +25,18 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import javax.annotation.Resource;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.format.DateTimeFormatter;
+
+
 /**
  * @author neko
  * #Description：业主车辆控制器
@@ -39,6 +51,10 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     private OwnerVehicleService ownerVehicleService;
     @Autowired
     private MsOwnerVehicleMapper ms;
+
+
+
+
 
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
@@ -70,7 +86,21 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/query-vehicle-info")
     @Override
     public JsonVO<String> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
-        return JsonVO.success("查询成功");
+        // TODO: 实现查询单辆车辆基础信息逻辑
+        // 1. 参数校验 (车牌号)
+        if (query == null || query.getCarNumber() == null || query.getCarNumber().trim().isEmpty()) {
+            return JsonVO.fail("车牌号不能为空");
+        }
+        
+        // 2. 调用服务层根据车牌号查询车辆信息
+        // OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarNumber(query.getCarNumber());
+        
+        // 3. 返回结果
+        // if (vehicleInfo == null) {
+        //     return JsonVO.fail("未找到该车牌号的车辆信息");
+        // }
+        // return JsonVO.success(vehicleInfo);
+        return JsonVO.success("查询成功"); // 占位符返回
     }
 
 
@@ -83,20 +113,67 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/import-vehicle")
     @Override
     public JsonVO<String> importVehicle(MultipartFile file) {
-        return JsonVO.success("导入成功");
+        // TODO: 实现导入逻辑
+        // 1. 参数校验 (文件是否存在、文件类型)
+        if (file == null || file.isEmpty()) {
+            return JsonVO.fail("请选择要导入的文件");
+        }
+        String fileName = file.getOriginalFilename();
+        if (fileName == null || (!fileName.endsWith(".xlsx") && !fileName.endsWith(".xls"))) {
+            return JsonVO.fail("请上传Excel文件");
+        }
+        
+        // 2. 调用服务层处理导入，传入文件流。服务层需要解析Excel，并根据导入字段（车牌号、业主名称、手机号、车辆品牌、车辆类型、颜色、停车场、车位、起租时间、截止时间、停车场类型、车位状态）进行业务处理和数据插入/更新。
+        // ImportVehicleResultVO result = ownerVehicleService.importVehicle(file.getInputStream());
+        
+        // 3. 返回导入结果
+        return JsonVO.success("导入成功"); // 占位符返回
     }
 
 
+
     /**
+     * 导出车辆数据
+     * @param query 查询条件，包含社区ID、车牌号、业主名称等筛选条件
+     * @return 返回Excel文件的字节流
      * @author 岚图
-     * @param carNumber
-     * @return 返回文件下载地址
      */
-    @ApiOperation("导出车辆")
+    @ApiOperation(value = "导出车辆数据", notes = "根据查询条件导出车辆数据，返回Excel文件的字节流")
     @GetMapping("/export-vehicle")
     @Override
-    public JsonVO<String> exportVehicle(String carNumber) {
-        return JsonVO.success("导出成功，文件地址：http://example.com/export.xlsx");
+    public ResponseEntity<byte[]> exportVehicle(CarQuery query) {
+        
+        // 参数校验
+        if (query == null) {
+            return ResponseEntity.badRequest().body("查询参数不能为空".getBytes(StandardCharsets.UTF_8));
+        }
+
+        try {
+            // 调用Service层获取Excel文件字节数组
+            byte[] excelBytes = ownerVehicleService.triggerExport(query);
+
+            if (excelBytes == null || excelBytes.length == 0) {
+
+                return ResponseEntity.ok("未查询到可导出的车辆数据".getBytes(StandardCharsets.UTF_8));
+            }
+
+            // 构建响应Headers
+            HttpHeaders headers = new HttpHeaders();
+            // 设置Content-Disposition，指定文件名
+            String filename = "业主车辆导出-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")) + ".xlsx";
+            // 文件名进行URL编码，防止中文乱码
+            String encodedFilename = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
+            headers.setContentDispositionFormData("attachment", encodedFilename);
+            // 设置Content-Type为Excel文件类型
+            headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+            // 构建并返回ResponseEntity
+            return new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(("导出失败：" + e.getMessage()).getBytes(StandardCharsets.UTF_8));
+        }
     }
 
 
