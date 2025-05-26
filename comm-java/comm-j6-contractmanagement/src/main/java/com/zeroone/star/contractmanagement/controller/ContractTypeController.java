@@ -6,6 +6,7 @@ import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
 import com.zeroone.star.contractmanagement.service.IContractTypeTemplateService;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractTypeApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
@@ -17,10 +18,7 @@ import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTy
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -54,10 +52,10 @@ public class ContractTypeController implements ContractTypeApis {
     }
 
     @ApiOperation(value = "删除合同类型扩展信息")
-    @GetMapping("/delete-contract-type-extend")
+    @DeleteMapping("/delete-contract-type-extend")
     @Override
-    public JsonVO<String> deleteContractTypeExtend(String specCd) {
-        return contractTypeSpecService.deleteSpec(specCd) ? JsonVO.success("删除成功") : JsonVO.fail("删除失败");
+    public JsonVO<String> deleteContractTypeExtend(ContractTypeSpecDTO contractTypeSpecDTO) {
+        return contractTypeSpecService.deleteSpec(contractTypeSpecDTO.getSpecCd()) ? JsonVO.success("删除成功") : JsonVO.fail("删除失败");
     }
 
     @ApiOperation(value = "获取合同类型模板")
@@ -77,7 +75,7 @@ public class ContractTypeController implements ContractTypeApis {
     }
 
     @ApiOperation(value = "修改合同类型模板")
-    @GetMapping("/modify-template")
+    @PostMapping("/modify-template")
     @Override
     public JsonVO<String> modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {
         if (contractTypeTemplateDTO == null) {
