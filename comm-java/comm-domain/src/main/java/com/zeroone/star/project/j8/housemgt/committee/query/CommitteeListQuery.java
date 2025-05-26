@@ -15,6 +15,6 @@ public class CommitteeListQuery extends PageQuery {
     @ApiModelProperty(value = "联系电话", example = "18909711425")
     private String link;  // 请选择电话
 
-    @ApiModelProperty(value = "状态", example = "1000")
+    @ApiModelProperty(value = "状态", example = "1000", required=true)
     private String state;  // 请选择状态
 }
