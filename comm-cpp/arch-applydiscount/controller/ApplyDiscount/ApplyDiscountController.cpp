@@ -1,16 +1,17 @@
 #include "stdafx.h"
 #include "ApplyDiscountController.h"
 
-
-ApplyDiscountRecordPageJsonVO::Wrapper ApplyDiscountController::execQueryRecord(const ApplyDiscountRecordQuery::Wrapper& query)
+ApplyDiscountPageJsonVO::Wrapper ApplyDiscountController::execQueryAll(const ApplyDiscountQuery::Wrapper& query)
 {
 	return {};
 }
 
-ListJsonVO<String>::Wrapper ApplyDiscountController::execRemoveApplyDiscount(const List<String>& id) {
+StringJsonVO::Wrapper ApplyDiscountController::execModifyAll(const ApplyDiscountDTO::Wrapper& dto, const PayloadDTO& payload)
+{
 	return {};
 }
 
-StringJsonVO::Wrapper ApplyDiscountController::execModifyState(const ApplyDiscountStateDTO::Wrapper& dto, const PayloadDTO& payload) {
+StringJsonVO::Wrapper ApplyDiscountController::execAddAll(const ApplyDiscountAddDTO::Wrapper& addDto, const PayloadDTO& payload)
+{
 	return {};
 }
