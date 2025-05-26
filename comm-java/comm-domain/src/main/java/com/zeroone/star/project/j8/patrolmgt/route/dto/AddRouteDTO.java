@@ -19,8 +19,10 @@ import io.swagger.annotations.ApiModel;
 public class AddRouteDTO {
     @ApiModelProperty(value = "路线名称", example = "黄利路", required = true)
     private String routeName;
-    @ApiModelProperty(value = "顺序", example = "1", required = true)
+    @ApiModelProperty(value = "检查项的数量", example = "1", required = true)
     private String seq;
+    @ApiModelProperty(value = "小区id", example = "2025041251140067", required = true)
+    private String communityId;
     @ApiModelProperty(value = "备注", example = "需要仔细巡检，早晚各一次", required = false)
     private String remark;
 }

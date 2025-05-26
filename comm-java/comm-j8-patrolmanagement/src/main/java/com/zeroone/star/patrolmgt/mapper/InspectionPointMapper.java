@@ -8,6 +8,7 @@ import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.PointQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -15,7 +16,7 @@ import org.apache.ibatis.annotations.Param;
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 你的名字 // TODO 修改为你的名字
+ * @author susu,NiuJiaXu
  * @since 2025-05-19 // TODO 修改为当前日期
  */
 @Mapper // 标记这是一个 MyBatis Mapper 接口
@@ -33,4 +34,11 @@ public interface InspectionPointMapper extends BaseMapper<InspectionPoint> { // 
      */
     Page<PointDTO> selectPatrolPointPageWithJoin(Page<InspectionPoint> page, @Param("ew") QueryWrapper<InspectionPoint> queryWrapper, @Param("query") PointQuery query);
 
+    /**
+     * 删除巡检点
+     *
+     * @param inspectionId 巡检点主键
+     * @return 结果
+     */
+    public int deleteInspectionPointByInspectionId(String inspectionId);
 }

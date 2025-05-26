@@ -7,8 +7,12 @@ import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import javax.annotation.Resource;
+import javax.sql.DataSource;
 import java.time.LocalDateTime;
 
 /**
@@ -21,6 +25,8 @@ import java.time.LocalDateTime;
  * @version 1.0.0
  */
 @Configuration
+@EnableTransactionManagement // 开启事务
+@ComponentScan("com.zeroone.star.project.config.mybatis")
 @ComponentScan("com.zeroone.star.patrolmgt.mapper")
 public class MpConfig {
 
@@ -32,35 +38,35 @@ public class MpConfig {
         return new MetaObjectHandler() {
             @Override
             public void insertFill(MetaObject metaObject) {
-                // 必须填充的字段（无用户信息也能工作）
+                // 插入时填充
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
-
-                // 尝试填充用户信息（有则填充，无则跳过）
                 try {
-                    UserDTO user = uh.getCurrentUser();
-                    if (user != null && user.getUsername() != null) {
-                        this.strictInsertFill(metaObject, "createBy", String.class, user.getUsername());
-                    }
-                } catch (Exception ignored) {
-                    // 静默失败（不记录日志）
+                    this.strictInsertFill(metaObject, "createBy", String.class, uh.getCurrentUser().getUsername());
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
 
             @Override
             public void updateFill(MetaObject metaObject) {
-                // 必须填充的字段
+                // 更新时填充
                 this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
-
-                // 尝试填充用户信息
                 try {
-                    UserDTO user = uh.getCurrentUser();
-                    if (user != null && user.getUsername() != null) {
-                        this.strictUpdateFill(metaObject, "updateBy", String.class, user.getUsername());
-                    }
-                } catch (Exception ignored) {
-                    // 静默失败（不记录日志）
+                    this.strictUpdateFill(metaObject, "updateBy", String.class, uh.getCurrentUser().getUsername());
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
         };
+    }
+
+    /**
+     * 配置开启事务
+     * @param dataSource
+     * @return
+     */
+    @Bean
+    public PlatformTransactionManager transactionManager(DataSource dataSource) {
+        return new DataSourceTransactionManager(dataSource);
     }
 }

@@ -37,4 +37,8 @@
         ORDER BY ip.create_time DESC
     </select>
 
+    <delete id="deleteInspectionPointByInspectionId" parameterType="String">
+        delete from inspection_point where inspection_id = #{inspectionId}
+    </delete>
+
 </mapper>

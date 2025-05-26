@@ -2,6 +2,8 @@ package com.zeroone.star.patrolmgt.controller; // 包名保持原样，符合模
 
 import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
+
+import com.zeroone.star.patrolmgt.service.IInspectionPointService;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
@@ -15,6 +17,7 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -80,12 +83,18 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     }
 
     //Niu
+    @Autowired
+    private IInspectionPointService inspectionPointService;
+
+    /**
+     * 删除巡检点
+     */
     @ApiOperation(value = "删除巡检点")
     @DeleteMapping("/remove-point")
     @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
-    public JsonVO<String> removePoint(String inspectionId) {
-        return null;
+    public JsonVO<String> removePoint(String inspectionId){
+        return JsonVO.success(inspectionPointService.deleteInspectionPointByInspectionId(inspectionId));
     }
 
     /**renyifei

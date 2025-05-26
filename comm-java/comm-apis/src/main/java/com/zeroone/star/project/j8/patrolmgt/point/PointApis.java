@@ -45,6 +45,7 @@ public interface PointApis {
 
     /**Niu
      * 删除巡检点
+     *
      * @param inspectionId 巡检点编号
      * @return 删除结果
      */

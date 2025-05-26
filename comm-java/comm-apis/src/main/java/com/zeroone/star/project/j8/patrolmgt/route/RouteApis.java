@@ -22,22 +22,24 @@ public interface RouteApis {
 
     /**1
      * 添加巡检路线
+     *
      * @param addRouteDTO 添加巡检路线数据对象
-     * @return 添加结果
+     * @return 返回添加成功的 id
      */
     JsonVO<String> addRoute(AddRouteDTO addRouteDTO);
 
     /**1
      * 修改巡检路线
+     *
      * @param routeDTO 修改巡检路线数据对象
-     * @return 修改结果
+     * @return 修改结果：成功or失败
      */
     JsonVO<String> modifyRoute(RouteDTO routeDTO);
 
     /**1
      * 删除巡检路线
      * @param inspectionRouteId 巡检路线编号
-     * @return 删除结果
+     * @return 删除结果：成功or失败
      */
     JsonVO<String> removeRoute(String inspectionRouteId);
 
