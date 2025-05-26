@@ -120,6 +120,8 @@ Unrepair:
  get:
   summary: 报修未完成
   export: 导出
+  summary: 报修未完成分页查询
+  export: 导出报修未完成
 
 # hjjrepair_report:
 dissatisfied-repair:
