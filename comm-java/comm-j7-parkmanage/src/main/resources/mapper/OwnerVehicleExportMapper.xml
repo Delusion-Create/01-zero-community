@@ -104,11 +104,23 @@
             <if test="query.leaseType != null and query.leaseType != ''">
                 AND t.lease_type = #{query.leaseType}
             </if>
+            <if test="query.state != null">
+                <choose>
+                    <!-- 使用双引号包裹字符串值 -->
+                    <when test='query.state == "3"'>
+                        AND (t.end_time <![CDATA[ < ]]> now() OR t.state = '3003')
+                    </when>
+                    <!-- 或者使用.equals()方法更明确 -->
+                    <when test='query.state.equals("1")'>
+                        AND t.state = '1001'
+                    </when>
+                    <when test='query.state.equals("2")'>
+                        AND t.state = '2002'
+                    </when>
+                </choose>
+            </if>
             <if test="query.num != null and query.num != ''">
                 AND ps.num LIKE CONCAT('%', #{query.num}, '%')
-            </if>
-            <if test="query.state != null and query.state != ''">
-                AND t.state = #{query.state}
             </if>
             <if test="query.link != null and query.link != ''">
                 AND bow.link LIKE CONCAT('%', #{query.link}, '%')

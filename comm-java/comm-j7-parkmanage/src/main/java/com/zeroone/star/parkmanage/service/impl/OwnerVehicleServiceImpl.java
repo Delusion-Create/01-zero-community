@@ -29,6 +29,7 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
     @Override
     public byte[] triggerExport(CarQuery query) {
         log.info("开始导出车辆数据，查询条件：{}", query);
+
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         try {
@@ -76,6 +77,8 @@ public class OwnerVehicleServiceImpl implements OwnerVehicleService {
     @Override
     public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
+        log.debug("CarQuery state value: {}, type: {}", query.getState(), query.getState() != null ? query.getState().getClass().getName() : "null");
+
         List<ExportVehicleDO> poList = ownerVehicleExportMapper.selectVehiclesForExport(query);
         if (poList == null || poList.isEmpty()) {
             log.warn("未查询到车辆数据");
