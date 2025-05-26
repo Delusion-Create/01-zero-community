@@ -1,0 +1,26 @@
+﻿member:
+ get:
+  summary: 分页查询业主成员 
+ post:
+  summary: 新增一条业主成员
+ put:
+  summary: 修改一条业主成员
+ delete:
+  summary: 删除数据支持批量
+ field:
+  member_id: 业主成员id
+  owner_id: 业主id
+  b_id: 业务id
+  user_id: 用户id
+  community_id: 小区id
+  name: 业主姓名
+  age: 年龄
+  remark: 备注
+  status_cd: 数据状态
+  owner_flag: 业主标识
+  state: 业主成员状态
+  link: 手机号
+  id_card: 身份证
+  sex: 性别
+  owner_type_cd: 成员类型
+  address: 家庭住址
