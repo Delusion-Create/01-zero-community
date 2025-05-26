@@ -27,7 +27,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "unit", ZH_WORDS_GETTER("own.unit"), ZH_WORDS_GETTER("own.uu"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "home", ZH_WORDS_GETTER("own.home"), ZH_WORDS_GETTER("own.rr"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "b_type", ZH_WORDS_GETTER("own.b_type"), ZH_WORDS_GETTER("own.type"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("own.owner_name"), ZH_WORDS_GETTER("own.name"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("own.owner_name"), ZH_WORDS_GETTER("own.name"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_type", ZH_WORDS_GETTER("own.payer_obj_type"), ZH_WORDS_GETTER("own.ob"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "fee", ZH_WORDS_GETTER("own.fee"), ZH_WORDS_GETTER("own.fe"), false);
 	}
