@@ -1,0 +1,10 @@
+﻿owner:
+ query-all:
+  summary: 查询所有业主详细信息
+ field:
+  ownerId: 业主 ID
+  name: 名称
+  sex: 性别
+  age: 年龄
+  idCard: 身份证
+  phone: 联系方式

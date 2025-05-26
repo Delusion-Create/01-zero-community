@@ -24,6 +24,10 @@ file (GLOB_RECURSE SC_FILES ./*.cpp)
 # 编译可执行文件
 add_executable (${appName} ${SC_FILES})
 
+#********************************
+# 链接 OpenSSL
+target_link_libraries(nacos-register PRIVATE OpenSSL::SSL)
+
 # 链接库
 target_link_libraries (${appName} "lib-common" "lib-oatpp")
 
