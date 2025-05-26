@@ -26,13 +26,13 @@ public class RepairTypeServiceImpl extends ServiceImpl<RepairTypeMapper , Repair
      * @param repairQuery
      * @return
      */
-    @SneakyThrows
+
     @Override
     public JsonVO<List<RepairTypeDTO>> queryRepairType(RepairTypeQuery repairQuery) {
         log.info("Service 开始查询报修类型");
         // 1.分页参数校验
         if (repairQuery.getPageIndex() <= 0 || repairQuery.getPageSize() <= 0){
-            throw new Exception("分页参数有误");
+            throw new RuntimeException("分页参数有误");
         }
 
         // 2.构建查询参数

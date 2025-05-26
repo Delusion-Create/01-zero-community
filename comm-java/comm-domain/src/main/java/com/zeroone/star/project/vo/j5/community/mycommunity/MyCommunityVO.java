@@ -7,7 +7,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-@ApiModel("我的小区数据展示模型")
+@ApiModel("单个我的小区数据展示模型")
 public class MyCommunityVO {
     @ApiModelProperty(value = "小区名称",example = "HC演示小区3")
     private String name;
@@ -28,5 +28,5 @@ public class MyCommunityVO {
     @ApiModelProperty(value = "结束时间",example = "2024-05-22 10:14:33")
     private LocalDateTime endTime;
     @ApiModelProperty(value = "状态",example = "1100")
-    private String status;
+    private String state;
 }

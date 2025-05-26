@@ -1,5 +1,6 @@
 package com.zeroone.star.property.service;
 
+import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.property.entity.*;
 
 /**
@@ -15,4 +16,17 @@ public interface IPropertyUpdateService {
             , PropertyRightRegistrationDetail prrd
             , BusinessPropertyRightRegistration bprr
             , FileRel fileRel);
+
+
+    boolean remove(PropertyDTO dto);
+
+
+    String updateProperty(PropertyDTO propertyDTO);
+
+    //修改产权登记
+    boolean checkPrr(PropertyDTO propertyDTO);
+
+    //修改附件项
+    boolean updateFileRel(PropertyDTO propertyDTO);
+
 }

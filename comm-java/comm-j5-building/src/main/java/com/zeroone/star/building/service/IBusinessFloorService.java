@@ -1,0 +1,17 @@
+package com.zeroone.star.building.service;
+
+import com.zeroone.star.building.entity.BusinessFloor;
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO;
+
+/**
+ * <p>
+ *  服务类
+ * </p>
+ *
+ * @author langzi
+ * @since 2025-05-23
+ */
+public interface IBusinessFloorService extends IService<BusinessFloor> {
+    BusinessFloorDTO getFloorNumByCommunityIdAndFloorId(String communityId, String floorId);
+}

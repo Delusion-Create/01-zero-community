@@ -1,8 +1,11 @@
 package com.zeroone.star.notepad.controller;
 
+import cn.hutool.json.JSONUtil;
+import com.zeroone.star.notepad.entity.NotePad;
 import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.j5.community.notepad.NotepadOwnerApis;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
@@ -39,13 +42,15 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @PostMapping("add-notepad")
     @Override
     public JsonVO<String> addNotePad(@RequestBody @Validated AddNotepadDTO addNotepadDTO) {
-        return JsonVO.success("添加成功");
+        NotePad notePad = notepadService.saveNotePad(addNotepadDTO);
+        return JsonVO.success(JSONUtil.toJsonStr(notePad));
     }
 
     @ApiOperation("修改业主反馈")
     @PutMapping("modify-notepad")
     @Override
-    public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
+    public JsonVO<String> modifyNotePad(@RequestBody @Validated ModifyNotepadDTO modifyNotepadDTO) {
+        notepadService.updateNotePad(modifyNotepadDTO);
         return JsonVO.success("修改成功");
     }
 
@@ -53,6 +58,7 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @DeleteMapping("remove-notepad-by-id")
     @Override
     public JsonVO<String> removeNotePad(String noteId) {
+        notepadService.removeNotePad(noteId);
         return JsonVO.success("删除成功");
     }
 }

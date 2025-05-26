@@ -1,5 +1,6 @@
 package com.zeroone.star.project.dto.j5.community.notepad;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.zeroone.star.project.dto.PageDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -28,6 +29,7 @@ public class ChangeToRepairDTO  {
     private String tel;
 
     @ApiModelProperty(value = "预约时间", example = "2025-05-19 11:21:07")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime appointmentTime;
 
     @ApiModelProperty(value = "内容描述", example = "====")

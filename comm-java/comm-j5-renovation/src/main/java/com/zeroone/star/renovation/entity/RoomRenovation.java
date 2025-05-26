@@ -9,7 +9,7 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ * 房屋装修实体类
  * </p>
  *
  * @author tianganwuzao & powfu
@@ -23,7 +23,7 @@ public class RoomRenovation implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 装修id
+     * 主键ID,唯一标识
      */
     @TableId(value = "r_id", type = IdType.ASSIGN_ID)
     private String rId;
@@ -66,7 +66,7 @@ public class RoomRenovation implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**
@@ -97,6 +97,7 @@ public class RoomRenovation implements Serializable {
     /**
      * 审核备注
      */
+    @TableField("examineRemark")
     private String examineRemark;
 
     /**

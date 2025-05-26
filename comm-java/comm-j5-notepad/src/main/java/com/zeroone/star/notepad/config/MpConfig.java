@@ -1,6 +1,7 @@
 package com.zeroone.star.notepad.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.zeroone.star.notepad.entity.NotePadDetail;
 import com.zeroone.star.project.components.user.UserHolder;
 import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.context.annotation.Bean;
@@ -33,13 +34,15 @@ public class MpConfig {
             public void insertFill(MetaObject metaObject) {
                 // 插入时填充
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
-                try {
-                    String username = uh.getCurrentUser().getUsername();
-                    Integer userId = uh.getCurrentUser().getId();
-                    this.strictInsertFill(metaObject, "createUserName", String.class, username);
-                    this.strictInsertFill(metaObject, "createUserId", Integer.class, userId);
-                } catch (Exception e) {
-                    e.printStackTrace();
+                if (metaObject.getOriginalObject() instanceof NotePadDetail){
+                    try {
+                        String username = uh.getCurrentUser().getUsername();
+                        String userId = uh.getCurrentUser().getId() + "";
+                        this.strictInsertFill(metaObject, "createUserName", String.class, username);
+                        this.strictInsertFill(metaObject, "createUserId", String.class, userId);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
             }
 
