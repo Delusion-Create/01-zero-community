@@ -2,7 +2,6 @@ package com.zeroone.star.property.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -16,7 +15,7 @@ import lombok.Setter;
  * </p>
  *
  * @author supoman
- * @since 2025-05-24
+ * @since 2025-05-25
  */
 @Getter
 @Setter
@@ -28,7 +27,6 @@ public class BuildingRoom implements Serializable {
     /**
      * 房屋ID
      */
-    @TableId
     private String roomId;
 
     /**

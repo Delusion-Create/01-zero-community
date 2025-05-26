@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 import java.util.List;
 
 @Mapper
-public interface PropertyDetailMapper extends BaseMapper<PropertyRightRegistrationDetail> {
+public interface PropertyRightRegistrationDetailMapper extends BaseMapper<PropertyRightRegistrationDetail> {
     List<PropertyDetailDTO> listPropertyDetail();
 
 }
