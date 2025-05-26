@@ -96,10 +96,14 @@ repair_report:
  classificationtable: 
   download: 下载
   public_area: 公共区域
-  repair_type: 维修类型
+  repair_type: 类型
   num: 数量
-  query: 维修报表分项列表查询
-  export: 维修报表分项列表导出
+  query: 获取报修分项表列表（条件+分页）
+  export: 导出报修分项表
+  start_date: 起始日期
+  end_date: 终止日期
+  filename: 测试文件名
+  sheet: 报修分项表
 
 # qiu
 Unrepair:
