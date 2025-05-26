@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "controller/analysis_arrears/AnalysisArrearsController.h"
 
 #include "report_management/unpaid_house/UnpaidHouseController.h"
 #include "report_management/owner_payment_mgr/payment_detail/OwnerPayController.h"
