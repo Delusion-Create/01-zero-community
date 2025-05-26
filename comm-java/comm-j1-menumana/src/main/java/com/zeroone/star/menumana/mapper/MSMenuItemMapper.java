@@ -20,7 +20,7 @@ import java.util.List;
  * @Date 2025/5/25
  */
 @Mapper(componentModel = "spring")
-public interface MenuItemMSMapper {
+public interface MSMenuItemMapper {
     @Mappings({
            @Mapping(source = "statusCd",target = "status") ,
             @Mapping(source = "createTime",target = "createTime",qualifiedByName = "dateToString")

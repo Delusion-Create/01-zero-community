@@ -3,8 +3,8 @@ package com.zeroone.star.menumana.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.menumana.entity.MenuItem;
-import com.zeroone.star.menumana.mapper.IMenuItemMapper;
-import com.zeroone.star.menumana.mapper.MenuItemMSMapper;
+import com.zeroone.star.menumana.mapper.MSMenuItemMapper;
+import com.zeroone.star.menumana.mapper.MenuItemMapper;
 import com.zeroone.star.menumana.service.IMenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
@@ -13,12 +13,9 @@ import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-
 import javax.annotation.Resource;
-import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -30,10 +27,10 @@ import java.util.Date;
 public class MenuItemServiceImpl  implements IMenuItemService {
 
     @Autowired
-    MenuItemMSMapper ms;
+    MSMenuItemMapper ms;
 
     @Resource
-    IMenuItemMapper mapper;
+    MenuItemMapper mapper;
     @Override
     public PageDTO<MenuItemDTO> listAllMenuItemsPage(MenuItemQuery query) {
         //获取分页对象
