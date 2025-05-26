@@ -17,9 +17,9 @@ class DissatisfiedRepairQuery : public PageQuery
 	DTO_INIT(DissatisfiedRepairQuery, PageQuery);
 	
 	// 起始日期 start_date
-	API_DTO_FIELD_DEFAULT(String, start_date, ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.start_date"));
+	API_DTO_FIELD_DEFAULT(String, start_date, ZH_WORDS_GETTER("dissatisfied-repair.field.start-date"));
 	// 终止日期 end_date
-	API_DTO_FIELD_DEFAULT(String, end_date, ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.end_date"));
+	API_DTO_FIELD_DEFAULT(String, end_date, ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
