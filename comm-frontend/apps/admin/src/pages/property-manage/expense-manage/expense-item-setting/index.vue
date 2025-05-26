@@ -130,15 +130,12 @@ const pureTableBarProps = ref<PureTableBarProps>({
 });
 
 interface 费用项设置_列表查询_VO {
-	房屋编号?: string;
-	联系人?: string;
-	联系电话?: string;
-	房屋状态?: string;
-	延期状态?: string;
-	装修时间?: string;
-	装修申请开始时间?: string;
-	装修申请结束时间?: string;
-	装修时间范围?: [string, string];
+	费用项ID?: string;
+	收费项目?: string;
+	费用标识?: string;
+	付费类型?: string;
+	账户抵扣?: string;
+	自定义费用?: string;
 }
 
 /**
@@ -147,15 +144,12 @@ interface 费用项设置_列表查询_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 费用项设置_列表查询_VO = {
-	房屋编号: "",
-	联系人: "",
-	联系电话: "",
-	房屋状态: "",
-	延期状态: "",
-	装修时间: "",
-	装修申请开始时间: "",
-	装修申请结束时间: "",
-	装修时间范围: ["", ""],
+	费用项ID: "",
+	收费项目: "",
+	费用标识: "",
+	付费类型: "",
+	账户抵扣: "",
+	自定义费用: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -169,64 +163,57 @@ const plusSearchModel = ref(plusSearchModelRef);
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
 const plusSearchColumns = computed<PlusColumn[]>(() => [
-	// 房屋编号
+	// 费用项ID
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
-		prop: "场地管理编号",
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesID")),
+		prop: "费用项ID",
 		valueType: "input",
 	},
 
-	// 联系人
+	// 收费项目
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
-		prop: "联系人",
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesItem")),
+		prop: "收费项目",
 		valueType: "input",
 	},
 
-	// 联系电话
+	// 费用标识
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
-		prop: "联系电话",
-		valueType: "input",
-	},
-
-	// 房屋状态
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
-		prop: "房屋状态",
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesUnit")),
+		prop: "费用标识",
 		valueType: "select",
 		options: [
 			{
-				label: "待审核",
-				value: "待审核",
+				label: "周期性付费",
+				value: "周期性付费",
 			},
 			{
-				label: "审核不通过",
-				value: "审核不通过",
-			},
-			{
-				label: "装修中",
-				value: "装修中",
-			},
-			{
-				label: "待验收",
-				value: "待验收",
-			},
-			{
-				label: "验收成功",
-				value: "验收成功",
-			},
-			{
-				label: "验收失败",
-				value: "验收失败",
+				label: "一次性付费",
+				value: "一次性付费",
 			},
 		],
 	},
 
-	// 延期状态
+	// 付费类型
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.deferredStatus")),
-		prop: "延期状态",
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesType")),
+		prop: "付费类型",
+		valueType: "select",
+		options: [
+			{
+				label: "预付费",
+				value: "预付费",
+			},
+			{
+				label: "后付费",
+				value: "后付费",
+			},
+		],
+	},
+	//账户抵扣
+	{
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesAmount")),
+		prop: "账户抵扣",
 		valueType: "select",
 		options: [
 			{
@@ -239,36 +226,21 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 			},
 		],
 	},
-
-	// 装修时间
+	//自定义费用
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.renovationTime")),
-		prop: "装修时间",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "date",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-		},
-	},
-
-	{
-		label: "装修时间范围",
-		prop: "装修时间范围",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "daterange",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-			onChange(value: string[] | null) {
-				plusSearchModel.value.装修申请开始时间 = value?.[0] ?? "";
-				plusSearchModel.value.装修申请结束时间 = value?.[1] ?? "";
+		label: transformI18n($t("propertyManage_expensesManage.expenses-setup.expensesAmountType")),
+		prop: "自定义费用",
+		valueType: "select",
+		options: [
+			{
+				label: "默认费用",
+				value: "默认费用",
 			},
-			onClear() {
-				plusSearchModel.value.装修申请开始时间 = "";
-				plusSearchModel.value.装修申请结束时间 = "";
+			{
+				label: "自定义付费",
+				value: "自定义付费",
 			},
-		},
+		],
 	},
 
 	// 装修申请开始时间
@@ -302,7 +274,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 3,
+	showNumber: 6,
 });
 
 async function handleReSearch() {

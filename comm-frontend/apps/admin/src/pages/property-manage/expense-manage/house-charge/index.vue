@@ -136,14 +136,14 @@ const plusSearchModel = ref(plusSearchModelRef);
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 房屋编号
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		label: transformI18n($t("propertyManage_expensesManage.house-charges.houseNumber")),
 		prop: "房屋编号",
 		valueType: "input",
 	},
 
 	// 业主名称
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
+		label: transformI18n($t("propertyManage_expensesManage.house-charges.ownerName")),
 		prop: "业主名称",
 		valueType: "input",
 	},
@@ -179,7 +179,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 3,
+	showNumber: 2,
 });
 
 async function handleReSearch() {
