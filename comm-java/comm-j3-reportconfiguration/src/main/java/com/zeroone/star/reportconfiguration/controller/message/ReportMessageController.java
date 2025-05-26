@@ -80,7 +80,7 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "修改报表信息")
-    @PutMapping("/modify-reportmessage")
+    @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
         if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
@@ -90,7 +90,7 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("/delete-reportmessage")
+    @DeleteMapping("/delete-report-message")
     @Override
     public JsonVO<String> removeReportMessage(String customId) {
         if (reportMessageService.removeById(customId)){
