@@ -1,5 +1,6 @@
 package com.zeroone.star.project.query.j3.reportconfiguration.component.condition;
 
+import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,25 +19,12 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class RCCCQuery {
-    /**
-     * 当前页码，从1开始
-     * 用于分页查询，标识请求的是第几页数据
-     */
-    @ApiModelProperty(value = "当前页码，默认为1", example = "1", required = true)
-    private Integer pageNum=1;
-
-    /**
-     * 每页显示的数据条数，默认10
-     * 控制每页返回多少条记录，用于分页控制
-     */
-    @ApiModelProperty(value = "每页显示的数据条数，默认为10", example = "10", required = true)
-    private Integer pageSize=10;
+public class RCCCQuery extends PageQuery {
 
     /**
      * 排序字段
-     * 用于根据 seq 1为倒叙，2为正序进行排序
+     * 用于根据 seq
      */
-    @ApiModelProperty(value = "排序字段，1为倒叙，2为正序", example = "1", required = true)
+    @ApiModelProperty(value = "排序字段", example = "1", required = false)
     private Integer seq;
 }

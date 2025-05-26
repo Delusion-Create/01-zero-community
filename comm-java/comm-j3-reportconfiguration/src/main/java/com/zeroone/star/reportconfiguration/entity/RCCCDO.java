@@ -36,15 +36,15 @@ public class RCCCDO implements Serializable {
      * 用于标识每一条条件记录的唯一ID
      */
     @ApiModelProperty(value = "条件唯一标识符", example = "102021111302592101")
-    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
+    @TableId(value = "condition_id", type = IdType.ASSIGN_UUID)
     private String conditionId;
-
     /**
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
+     * 默认1
      */
     @ApiModelProperty(value = "序号", example = "1")
-    private String componentId;
+    private String componentId="1";
 
     /**
      * 条件名称
@@ -94,21 +94,13 @@ public class RCCCDO implements Serializable {
 
     /**
      * 排序字段
-     * 控制前端展示顺序，默认值为1，1为倒叙，2为正序
+     * 控制前端展示顺序，默认值为1，
      */
-    @ApiModelProperty(value = "排序字段，1为倒叙，2为正序", example = "1")
+    @ApiModelProperty(value = "排序字段", example = "1")
     private Integer seq = 1;
 
 
-    public RCCCDO(RCCCDTO dto)
-    {
-        this.conditionId = dto.getName();
-        this.componentId = dto.getHoldpace();
-        this.name = dto.getParam();
-        this.type = dto.getType();
-        this.remark = dto.getRemark();
-        this.seq = dto.getSeq();
-    }
+
 
 
 }

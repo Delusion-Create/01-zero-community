@@ -60,9 +60,9 @@ public class RCCCDTO implements Serializable {
 
     /**
      * 排序字段
-     * 控制前端展示顺序，1为倒序，2为正序
+     * 控制前端展示顺序
      */
-    @ApiModelProperty(value = "排序字段，1为倒叙，2为正序", example = "1", required = true)
+    @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
 }
 
