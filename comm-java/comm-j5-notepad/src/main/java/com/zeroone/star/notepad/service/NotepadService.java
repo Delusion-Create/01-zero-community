@@ -3,6 +3,7 @@ package com.zeroone.star.notepad.service;
 import com.zeroone.star.notepad.entity.NotePad;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
 
@@ -11,7 +12,7 @@ public interface NotepadService {
 
     NotePad saveNotePad(AddNotepadDTO addNotepadDTO);
 
-    void updateNotePad(NotepadDTO notepadDTO);
+    void updateNotePad(ModifyNotepadDTO modifyNotepadDTO);
 
     void removeNotePad(String noteId);
 }

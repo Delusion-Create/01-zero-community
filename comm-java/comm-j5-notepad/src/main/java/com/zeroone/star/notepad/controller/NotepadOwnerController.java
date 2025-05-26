@@ -5,6 +5,7 @@ import com.zeroone.star.notepad.entity.NotePad;
 import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.j5.community.notepad.NotepadOwnerApis;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
@@ -48,8 +49,8 @@ public class NotepadOwnerController implements NotepadOwnerApis {
     @ApiOperation("修改业主反馈")
     @PutMapping("modify-notepad")
     @Override
-    public JsonVO<String> modifyNotePad(@RequestBody @Validated NotepadDTO notepadDTO) {
-        notepadService.updateNotePad(notepadDTO);
+    public JsonVO<String> modifyNotePad(@RequestBody @Validated ModifyNotepadDTO modifyNotepadDTO) {
+        notepadService.updateNotePad(modifyNotepadDTO);
         return JsonVO.success("修改成功");
     }
 
