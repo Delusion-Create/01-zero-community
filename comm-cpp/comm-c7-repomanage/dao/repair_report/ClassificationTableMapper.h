@@ -17,8 +17,7 @@ public:
 		return data;
 	}
 };
-
-class PtrClassificationTableMapper : public Mapper<ClassificationTableDO>
+class PtrClassificationTableMapper : public Mapper<PtrClassificationTableDO>
 {
 public:
 	PtrClassificationTableDO mapper(ResultSet* resultSet) const override

@@ -17,7 +17,7 @@ inline std::string ClassificationTableDAO::queryConditionBuilder(const Classific
     // 处理时间范围条件：create_time（需显式转换字符串为日期类型）
     if (query->start_date && query->end_date) {
         sqlCondition << " AND create_time BETWEEN STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s') AND STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
-        SQLPARAMS_PUSH(params, "s", std::string, query.start_date.getValue("")); // 第一个日期参数
+        SQLPARAMS_PUSH(params, "s", std::string, query->start_date.getValue("")); // 第一个日期参数
         SQLPARAMS_PUSH(params, "s", std::string, query->end_date.getValue(""));   // 第二个日期参数
     }
     else if (query->start_date) { 
