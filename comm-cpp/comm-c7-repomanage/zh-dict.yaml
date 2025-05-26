@@ -55,11 +55,9 @@ inspection-report:
   startdate: 开始日期
 
 # cat
-test:
- summary: 这是一个测试接口
 owner-payment-detail:
  get:
-  summary: 分页查询业主缴费明细
+  summary: 获取业主缴费明细列表（条件+分页）
  field:
   ownerName: 业主
   roomNum: 房屋编号
@@ -70,9 +68,9 @@ owner-payment-detail:
   receivedAmount: 预收费用
   feeTypeCd: 收费大类
   pfYear: 年份
-owner-payment-exrort:
+owner-payment-export:
  export:
-  summary: 分页导出业主缴费明细
+  summary: 导出业主缴费明细
  field:
   fileName: 文件名称
   fileType: 文件类型
@@ -112,10 +110,14 @@ repair_report:
  classificationtable: 
   download: 下载
   public_area: 公共区域
-  repair_type: 维修类型
+  repair_type: 类型
   num: 数量
-  query: 维修报表分项列表查询
-  export: 维修报表分项列表导出
+  query: 获取报修分项表列表（条件+分页）
+  export: 导出报修分项表
+  start_date: 起始日期
+  end_date: 终止日期
+  filename: 测试文件名
+  sheet: 报修分项表
 
 # qiu
 Unrepair:
@@ -132,19 +134,24 @@ Unrepair:
  get:
   summary: 报修未完成
   export: 导出
+  summary: 报修未完成分页查询
+  export: 导出报修未完成
 
 # hjjrepair_report:
- dissatisfiedrepair:
-  repair_time: 报修时间
-  repair_location: 报修位置
-  repair_id: 报修单号
+dissatisfied-repair:
+ get: 
+  summary: 获取不满意报修列表（条件+分页）
+ export:
+  summary: 导出不满意报修
+ field: 
+  repair-time: 报修时间
+  repair-location: 报修位置
+  repair-id: 报修单号
   status: 状态
   reason: 不满意原因
-  start_date: 起始日期
-  end_date: 终止日期
-  get:
-   summary: 报修不满意
-  export: 导出
+  start-date: 起始日期
+  end-date: 终止日期
+ 
 
 # siyi
 unpaid-house:
@@ -194,6 +201,22 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+  title: 选项标题
+ export:
+    summary: 导出押金报表
+
+ #kiki30
+repair-report-fee:
+ get:
+  summary: 获取报修收费分页列表
+ export: 
+  summary: 导出报修收费列表
+ field:
+  date: 报修日期
+  name: 报修人
+  phone: 报修人电话
+  location: 报修地点
+  repairId: 报修单号
 
 alex:
  community:

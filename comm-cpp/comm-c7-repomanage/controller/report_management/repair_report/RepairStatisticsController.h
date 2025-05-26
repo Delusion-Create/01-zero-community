@@ -34,7 +34,7 @@ public:
 
 	}
 	//  1.1获取报修统计报表查询接口处理
-	ENDPOINT(API_M_GET, "/repair_report/query-repair-statistics", queryRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c7-repomanage/repair_report/query-repair-statistics", queryRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(RepairStatisticQuery, QueryRepairStatisticsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -52,7 +52,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
 	}
 	//  导出报修统计报表查询接口处理
-	ENDPOINT(API_M_GET, "/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c7-repomanage/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(exportRepairStatisticQuery, QueryRepairStatisticsQuery, queryParams);
 		// 呼叫执行函数响应结果
