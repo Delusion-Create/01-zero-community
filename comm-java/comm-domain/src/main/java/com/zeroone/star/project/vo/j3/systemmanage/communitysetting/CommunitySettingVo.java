@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 /**
  * 小区相关设置数据层封装
  **/
@@ -14,7 +16,12 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @ApiModel("修改小区相关设置")
-public class CommunitySettingVo {
+public class CommunitySettingVo implements Serializable {
+
+    private static final long serialVersionUID = 949787676153998300L;
+
+    @ApiModelProperty(value = "主键ID",  example = "362021102061720025")
+    private String csId;
 
     @ApiModelProperty(value = "名称",  example = "收据开始编号")
     private String settingName;

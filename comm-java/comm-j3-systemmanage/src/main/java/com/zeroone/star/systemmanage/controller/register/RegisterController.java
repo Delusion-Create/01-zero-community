@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class RegisterController implements RegisterApis {
 
     @Override
-    @PutMapping("/updateRegisterProtocol")
+    @PutMapping("/update-register-protocol")
     @ApiOperation("修改注册协议")
     public JsonVO<String> updateRegisterProtocol(@RequestBody RegisterProtocolDto registerProtocolDto){
         return new JsonVO<String>();

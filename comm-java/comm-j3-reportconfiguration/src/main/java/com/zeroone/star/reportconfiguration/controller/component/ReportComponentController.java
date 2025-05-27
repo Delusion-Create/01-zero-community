@@ -10,6 +10,17 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+
+
+/**
+ * <p>
+ * 描述：报表组件
+ * </p>
+ *
+ *
+ * @author huicheng
+ * @version 1.0.0
+ */
 @RestController
 @RequestMapping("/reportcomponent")
 @Api(tags = "报表组件")

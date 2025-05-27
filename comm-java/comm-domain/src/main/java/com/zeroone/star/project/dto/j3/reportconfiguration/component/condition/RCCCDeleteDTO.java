@@ -1,5 +1,6 @@
 package com.zeroone.star.project.dto.j3.reportconfiguration.component.condition;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,5 +26,6 @@ public class RCCCDeleteDTO {
     /**
      * 需要删除的记录 ID 列表
      */
+    @ApiModelProperty(value = "需要删除的记录 ID 列表", example =  "[\"1\",\"2\",\"3\",\"4\"]", required = true)
     private List<String> ids;
 }
