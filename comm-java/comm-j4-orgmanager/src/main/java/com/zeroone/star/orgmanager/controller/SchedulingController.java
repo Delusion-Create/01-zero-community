@@ -44,8 +44,8 @@ public class SchedulingController implements SchedulingApis {
 
     @Override
     @ApiOperation(value = "启用/停用排班设置")
-    @PutMapping("/status")
-    public JsonVO scheduleStatus(@RequestParam long scheduleId)
+    @PutMapping("/status/{scheduleId}")
+    public JsonVO scheduleStatus(@PathVariable long scheduleId)
     {
         schedulingService.scheduleStatus(scheduleId);
         return JsonVO.success("success");

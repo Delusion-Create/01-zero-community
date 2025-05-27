@@ -29,11 +29,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 public class SchedulingServiceImpl implements SchedulingService {
-    private static final AtomicInteger COUNTER = new AtomicInteger(0); // 原子计数器（处理同一毫秒内的并发）
     @Resource
     private SchedulingMapper schedulingMapper;
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public JsonVO scheduleDelete(long schedule_id) {
 
         schedulingMapper.schedulingDelete(schedule_id);
@@ -41,6 +41,7 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void scheduleStatus(long scheduleId) {
 
         int nowState=schedulingMapper.selectSchedulingState(scheduleId);
@@ -52,6 +53,7 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public JsonVO<ScheduleClassChangeVO> scheduleChange(long scheduleId) {
 
         ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
@@ -68,7 +70,7 @@ public class SchedulingServiceImpl implements SchedulingService {
             int day=i%week_flag;
 
             List<String> dayWorkTime = new ArrayList<>();
-            //TODO 干活
+
             DayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
             if(dayToTime.workday == 2002){
                 dayWorkTime.add("");
@@ -84,11 +86,12 @@ public class SchedulingServiceImpl implements SchedulingService {
 
         scheduleClassChangeVO.setTimeList(workTimeDTOList);
 
-        return JsonVO.create(scheduleClassChangeVO, ResultStatus.UNAUTHORIZED);
+        return JsonVO.create(scheduleClassChangeVO, ResultStatus.SUCCESS);
 
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public PageDTO<ScheduleClassStaffVO> schedulePeople(long pageIndex, long pageSize, long scheduleId) {
         PageDTO<ScheduleClassStaffVO> pageDTO = new PageDTO<>();
         pageDTO.setPageSize(pageSize);
