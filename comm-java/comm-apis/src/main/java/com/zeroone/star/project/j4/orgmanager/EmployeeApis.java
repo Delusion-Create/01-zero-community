@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j4.orgmanager;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
@@ -68,7 +69,7 @@ public interface EmployeeApis {
      * @param employeeQuery  查询信息
      * @return 员工列表
      */
-    JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery);
+    JsonVO<PageDTO<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery);
 
     /**
      * 获得员工排班信息

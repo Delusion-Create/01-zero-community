@@ -1,6 +1,8 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.EmployeeService;
 import com.zeroone.star.orgmanager.service.impl.EmployeeServiceImpl;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
@@ -27,10 +29,10 @@ import java.util.List;
 @Api(tags = "员工信息接口")
 public class EmployeeController implements EmployeeApis {
 
-    private final EmployeeServiceImpl employeeService;
+    private final EmployeeService employeeService;
 
     @ApiOperation(value = "删除员工")
-    @DeleteMapping("delete-emp")
+    @DeleteMapping("/delete-emp")
     @ResponseBody
     @Override
     public JsonVO<String> deleteEmployee(String userId) {
@@ -38,7 +40,7 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "获取员工基础信息")
-    @GetMapping("query-emp-base")
+    @GetMapping("/query-emp-base")
     @ResponseBody
     @Override
     public JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
@@ -46,7 +48,7 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "获取员工组织权限信息")
-    @GetMapping("query-emp-orgAndAuth")
+    @GetMapping("/query-emp-orgAndAuth")
     @ResponseBody
     @Override
     public JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId) {
@@ -54,7 +56,7 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "添加员工")
-    @PostMapping("add-emp")
+    @PostMapping("/add-emp")
     @ResponseBody
     @Override
     public JsonVO<String> addEmployee(@ModelAttribute AddEmployeeDTO addEmployeeDTO) {
@@ -62,7 +64,7 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "修改员工")
-    @PutMapping("modify-emp")
+    @PutMapping("/modify-emp")
     @ResponseBody
     @Override
     public JsonVO<String> modifyEmployee(@ModelAttribute ModifyEmployeeDTO modifyEmployeeDTO) {
@@ -70,7 +72,7 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "重置密码")
-    @GetMapping("reset-password")
+    @GetMapping("/reset-password")
     @ResponseBody
     @Override
     public JsonVO<String> resetPassword(String userId) {
@@ -78,15 +80,15 @@ public class EmployeeController implements EmployeeApis {
     }
 
     @ApiOperation(value = "获取员工列表")
-    @GetMapping("get-empList")
+    @GetMapping("/get-empList")
     @ResponseBody
     @Override
-    public JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery) {
+    public JsonVO<PageDTO<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery) {
         return employeeService.emplist(employeeQuery);
     }
 
     @ApiOperation(value = "获得员工排班信息")
-    @GetMapping("get-emp-scheduling")
+    @GetMapping("/get-emp-scheduling")
     @ResponseBody
     @Override
     public JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId) {

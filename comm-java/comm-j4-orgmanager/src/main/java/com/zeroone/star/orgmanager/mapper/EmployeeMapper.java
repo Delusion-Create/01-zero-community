@@ -15,8 +15,8 @@ public interface EmployeeMapper extends BaseMapper<UUser> {
 
     /**
      * 分页多表联查员工列表
-     * MyBatis-Plus 会自动对第一个 Page 参数做分页拦截
+     * 服了兄弟们PageHelp和mybatisplus的分页冲突，mybatisplus的分页用不了！
      */
-    List<EmployeeListVO> selectEmployeeList(Page<?> page,@Param("q") EmployeeQuery query);
+    List<EmployeeListVO> selectEmployeeList(@Param("q") EmployeeQuery query);
 
 }

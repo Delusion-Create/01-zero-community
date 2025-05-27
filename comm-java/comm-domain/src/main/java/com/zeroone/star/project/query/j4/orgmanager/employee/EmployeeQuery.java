@@ -20,7 +20,6 @@ public class EmployeeQuery extends PageQuery {
      * 员工id
      */
     @ApiModelProperty(value = "员工编号", example = "302024022434513355")
-
     private String userID;
 
     /**
@@ -35,4 +34,9 @@ public class EmployeeQuery extends PageQuery {
     @ApiModelProperty(value = "手机号", example = "1311101111")
     private String tel;
 
+    /**
+     * 组织id
+     */
+    @ApiModelProperty(value = "组织id", example = "842019101433980004")
+    private String orgId;
 }
