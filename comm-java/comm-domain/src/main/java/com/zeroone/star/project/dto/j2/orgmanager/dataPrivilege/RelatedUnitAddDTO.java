@@ -2,11 +2,14 @@ package com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
 /**
  * 添加关联单元模型
  * @author 噤玥
  * @version 1.0.0
  */
+@Data
 @ApiModel(value = "添加关联单元模型")
 public class RelatedUnitAddDTO extends RelatedUnitDTO{
     @ApiModelProperty(value="楼栋编号",  example = "D")
