@@ -79,7 +79,7 @@
             resultType="com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO">
         select s_community.community_id, name, address, city_code, state from s_community left join s_community_member
             on s_community.community_id = s_community_member.community_id
-        where s_community_member.community_member_id = #{query.communityMemberId} limit #{pageIndex}, #{pageSize}
+        where s_community_member.community_member_id = #{query.communityMemberId} limit #{pageIndex-1}, #{pageSize}
     </select>
 
 
