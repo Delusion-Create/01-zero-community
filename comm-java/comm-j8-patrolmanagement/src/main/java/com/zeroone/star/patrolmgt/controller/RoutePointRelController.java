@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
 @RequestMapping("/patrolmgt/route")
 @Api(tags="巡检路线巡检点")
