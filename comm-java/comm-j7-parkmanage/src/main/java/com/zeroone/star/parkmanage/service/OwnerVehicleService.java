@@ -33,7 +33,6 @@ public interface OwnerVehicleService extends IService<OwnerCar> {
      */
     OwnerVehicleVO getVehicleInfoByCarId(String carId);
 
-    // TODO: 定义导入车辆数据的方法
-    // TODO: 定义根据车牌号获取车辆基础信息的方法
+
 }
 

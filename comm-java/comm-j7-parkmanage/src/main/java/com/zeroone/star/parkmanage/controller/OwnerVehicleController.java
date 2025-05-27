@@ -77,11 +77,10 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     }
 
 
-
     /**
+     * 获取车辆基础信息
      * @param query
      * @return
-     * @author 岚图
      */
     @ApiOperation("获取车辆基础信息")
     @PostMapping("/query-vehicle-info")
@@ -105,7 +104,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
 
     /**
-     * @author 岚图
+     * 导入车辆
      * @param file
      * @return
      */

@@ -22,5 +22,4 @@ public interface OwnerVehicleExportMapper {
      */
     List<VehicleDO> selectVehiclesForExport(@Param("query") CarQuery query);
 
-    // TODO: 添加其他业主车辆相关的Mapper方法（如分页查询、增删改等）
 } 

@@ -40,6 +40,11 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
     @Resource
     private OwnerVehicleExportMapper ownerVehicleExportMapper;
 
+    /**
+     * 导出车辆数据
+     * @param query 筛选条件 (使用CarQuery)
+     * @return
+     */
     @Override
     public byte[] triggerExport(CarQuery query) {
         log.info("开始导出车辆数据，查询条件：{}", query);
@@ -88,6 +93,11 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         }
     }
 
+    /**
+     * 获取导出数据
+     * @param query 筛选条件 (使用CarQuery)
+     * @return
+     */
     @Override
     public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
@@ -182,6 +192,12 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         return exportVOList;
     }
 
+
+    /**
+     * 根据车辆ID获取车辆信息
+     * @param carId 车辆ID
+     * @return
+     */
     @Override
     public OwnerVehicleVO getVehicleInfoByCarId(String carId) {
         // 调用Mapper根据车辆ID查询车辆信息

@@ -13,6 +13,11 @@ public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
     String selectUserIdByOwnerId(String ownerId);
 
 
+    /**
+     * 根据车辆id查询车辆信息
+     * @param carId
+     * @return
+     */
     VehicleDO getVehicleInfoByCarId(String carId);
 
 }
