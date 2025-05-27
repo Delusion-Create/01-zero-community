@@ -19,8 +19,9 @@ import java.util.List;
 public interface RRepairPoolMapper extends BaseMapper<RRepairPool> {
 
 
-    @Select("SELECT repair_id , state FROM r_repair_pool")
-    List<RRepairPool> selectAll();
+    @Select("SELECT repair_id, state FROM r_repair_pool WHERE community_id = #{communityId}")
+    List<RRepairPool> selectAll(String communityId);
+
 
 
 }

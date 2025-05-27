@@ -7,6 +7,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -35,8 +36,8 @@ public class ConsoleController {
      */
     @GetMapping("/repair-stats")
     @ApiOperation(value = "报修统计")
-    public JsonVO<List<RepairStatisticsVO>> getAllRepairStats(){
-        List<RepairStatisticsVO> allRepairStats = consoleService.getAllRepairStats();
+    public JsonVO<List<RepairStatisticsVO>> getAllRepairStats(@RequestParam("userId") String userId){
+        List<RepairStatisticsVO> allRepairStats = consoleService.getAllRepairStats(userId);
         return JsonVO.success(allRepairStats);
     }
 
@@ -51,8 +52,8 @@ public class ConsoleController {
      */
     @GetMapping("/complaint-stats")
     @ApiOperation(value = "投诉统计")
-    public JsonVO<List<ComplaintStatisticsVO>> getAllComplaintStats(){
-        List<ComplaintStatisticsVO> allComplaintStats = consoleService.getAllComplaintStats();
+    public JsonVO<List<ComplaintStatisticsVO>> getAllComplaintStats(@RequestParam("userId") String userId){
+        List<ComplaintStatisticsVO> allComplaintStats = consoleService.getAllComplaintStats(userId);
         return JsonVO.success(allComplaintStats);
     }
 
@@ -66,9 +67,9 @@ public class ConsoleController {
      */
     @GetMapping("/register-stats")
     @ApiOperation(value = "住户注册统计")
-    public JsonVO<List<ResidentRegistrationStatisticsVO>> getAllRegistrationStats(){
+    public JsonVO<List<ResidentRegistrationStatisticsVO>> getAllRegistrationStats(@RequestParam("userId") String userId){
         //TODO: 调用service 获取所有住户注册统计数据
-        List<ResidentRegistrationStatisticsVO> allRegistrationStats = consoleService.getAllRegistrationStats();
+        List<ResidentRegistrationStatisticsVO> allRegistrationStats = consoleService.getAllRegistrationStats(userId);
         return JsonVO.success(allRegistrationStats);
     }
 
@@ -82,18 +83,16 @@ public class ConsoleController {
      */
     @GetMapping("/business-community")
     @ApiOperation(value ="小区信息")
-    public JsonVO<List<BusinessCommunityVO>> getAllBusinessCommunitys(){
-        //TODO: 调用service 获取所有小区统计数据
-        List<BusinessCommunityVO> allBusinessCommunitys = consoleService.getAllBusinessCommunitys();
+    public JsonVO<List<BusinessCommunityVO>> getAllBusinessCommunitys(@RequestParam("userId") String userId){
+        List<BusinessCommunityVO> allBusinessCommunitys = consoleService.getAllBusinessCommunitys(userId);
         return JsonVO.success(allBusinessCommunitys);
     }
 
 
     @GetMapping("/Feedback")
     @ApiOperation(value = "业主反馈")
-    public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(){
-        //TODO: 调用service 获取所有业主统计数据
-        List<OwnerFeedbackVO> allOwnerFeedback = consoleService.getAllOwnerFeedback();
+    public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(@RequestParam("userId") String userId){
+        List<OwnerFeedbackVO> allOwnerFeedback = consoleService.getAllOwnerFeedback(userId);
         return JsonVO.success(allOwnerFeedback);
     }
 

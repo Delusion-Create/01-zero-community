@@ -1,9 +1,6 @@
 package com.zeroone.star.dashboard.service.impl;
 
-import com.zeroone.star.dashboard.entity.Complaint;
-import com.zeroone.star.dashboard.entity.Notepad;
-import com.zeroone.star.dashboard.entity.RRepairPool;
-import com.zeroone.star.dashboard.entity.TDict;
+import com.zeroone.star.dashboard.entity.*;
 import com.zeroone.star.dashboard.mapper.*;
 import com.zeroone.star.dashboard.service.IConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
@@ -16,44 +13,41 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
- * 控制台数据统计服务实现类
+ * 控制台数据统计服务实现类(默认登录之后已知小区id)
  */
 @Service
-@RequiredArgsConstructor
 public class IConsoleServiceImpl implements IConsoleService {
 
 
-
+    @Autowired
     private RRepairPoolMapper rRepairPoolMapper;
 
-
-
+    @Autowired
     private ComplaintMapper complaintMapper;
 
-
+    @Autowired
     private BuildingOwnerMapper buildingOwnerMapper;
 
 
-
+    @Autowired
     private TDictMapper dictMapper;
 
 
 
 
-
+    @Autowired
     private NotepadMapper notepadMapper;
 
 
-
+    @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 
-
-
-
+    @Autowired
+    private BusinessCommunityMapper businessCommunityMapper;
 
 
     @Override
-    public List<RepairStatisticsVO> getAllRepairStats() {
+    public List<RepairStatisticsVO> getAllRepairStats(String userId) {
 
 
         // 尝试从缓存中获取数据
@@ -71,7 +65,7 @@ public class IConsoleServiceImpl implements IConsoleService {
 
 
         // 查询所有投诉统计实体数据
-        List<RRepairPool> entityList = rRepairPoolMapper.selectAll();
+        List<RRepairPool> entityList = rRepairPoolMapper.selectAll(userId);
 
 
         // 初始化计数器
@@ -115,7 +109,7 @@ public class IConsoleServiceImpl implements IConsoleService {
 
 
     @Override
-    public List<ComplaintStatisticsVO> getAllComplaintStats() {
+    public List<ComplaintStatisticsVO> getAllComplaintStats(String userId) {
 
 
         String cacheKey = "complaintStats";
@@ -130,7 +124,7 @@ public class IConsoleServiceImpl implements IConsoleService {
         List<TDict> allComplaintStatuses = dictMapper.selectByTableNameAndColumn("complaint", "state");
 
         // 查询所有投诉统计实体数据
-        List<Complaint> entityList = complaintMapper.selectAll();
+        List<Complaint> entityList = complaintMapper.selectAll(userId);
 
         // 初始化计数器
         int totalComplaints = 0;
@@ -166,13 +160,13 @@ public class IConsoleServiceImpl implements IConsoleService {
 
 
     @Override
-    public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats() {
+    public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats(String userId) {
         String cacheKey = "registrationStats";
         List<ResidentRegistrationStatisticsVO> cachedResult = (List<ResidentRegistrationStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
         if (cachedResult != null) {
             return cachedResult;
         }
-        Integer registeredCount = buildingOwnerMapper.getRegisteredCount();
+        Integer registeredCount = buildingOwnerMapper.getRegisteredCount(userId);
         Integer unregisteredCount = buildingOwnerMapper.getUnregisteredCount();
         Integer unboundCount = buildingOwnerMapper.getUnboundCount();
         Integer boundCount = buildingOwnerMapper.getBoundCount();
@@ -190,12 +184,31 @@ public class IConsoleServiceImpl implements IConsoleService {
 
 
     @Override
-    public List<BusinessCommunityVO> getAllBusinessCommunitys() {
-        return Collections.emptyList();
+    public List<BusinessCommunityVO> getAllBusinessCommunitys(String userId) {
+        //  缓存
+        String cacheKey = "businessCommunity";
+        List<BusinessCommunityVO> cachedResult = (List<BusinessCommunityVO>) redisTemplate.opsForValue().get(cacheKey);
+        if (cachedResult != null) {
+            return cachedResult;
+        }
+        //  查询所有小区信息
+        List<BuildingOwner> entityList = businessCommunityMapper.selectAllCommunityIdByUserId(userId);
+            String communityId = entityList.get(0).getCommunityId();
+            BusinessCommunityVO vo = BusinessCommunityVO.builder()
+                    .vehicleCount(businessCommunityMapper.getOwnerCarCount(userId))
+                    .buildingCount(businessCommunityMapper.getBuildingUnitCount(userId))
+                    .houseCount(businessCommunityMapper.getBuildingRoomCount(userId))
+                    .shopCount(businessCommunityMapper.getSStoreCount(communityId))
+                    .parkingCount(businessCommunityMapper.getParkingSpaceCount(communityId))
+                    .build();
+            List<BusinessCommunityVO> result = Collections.singletonList(vo);
+            // 将结果存储到缓存中
+            redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
+        return result;
     }
 
     @Override
-    public List<OwnerFeedbackVO> getAllOwnerFeedback() {
+    public List<OwnerFeedbackVO> getAllOwnerFeedback(String userId) {
         // 尝试从缓存中获取数据
         String cacheKey = "OwnerFeedback";
         List<OwnerFeedbackVO> cachedResult = (List<OwnerFeedbackVO>) redisTemplate.opsForValue().get(cacheKey);
@@ -204,14 +217,11 @@ public class IConsoleServiceImpl implements IConsoleService {
             return cachedResult;
         }
 
-        // 查询 table_name 为 complaint 且 table_columns 为 state 的所有记录
-        List<TDict> allOwnerFeedbackStatuses = dictMapper.selectByTableNameAndColumn("notepad", "state");
-
-        // 2. 查询数据（基础查询方式）
-        List<Notepad> notepadList = notepadMapper.selectList(null);
 
 
-        // 3. 数据转换（传统循环写法）
+        List<Notepad> notepadList = notepadMapper.selectList(userId);
+
+
         List<OwnerFeedbackVO> result = new ArrayList<OwnerFeedbackVO>();
         if (notepadList != null) {
             for (Notepad notepad : notepadList) {

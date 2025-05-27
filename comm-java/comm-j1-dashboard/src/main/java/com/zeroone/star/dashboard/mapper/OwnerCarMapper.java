@@ -15,4 +15,7 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface OwnerCarMapper extends BaseMapper<OwnerCar> {
 
+
+    Integer getOwnerCarCount(long communityId);
+
 }

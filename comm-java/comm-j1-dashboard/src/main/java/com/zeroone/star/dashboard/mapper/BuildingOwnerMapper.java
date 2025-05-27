@@ -5,6 +5,8 @@ import com.zeroone.star.dashboard.entity.BuildingOwner;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * <p>
  *  Mapper 接口
@@ -17,7 +19,7 @@ import org.apache.ibatis.annotations.Mapper;
 public interface BuildingOwnerMapper extends BaseMapper<BuildingOwner> {
 
 
-    Integer getRegisteredCount();
+    Integer getRegisteredCount(String userId);
 
 
     Integer getUnregisteredCount();
@@ -27,7 +29,6 @@ public interface BuildingOwnerMapper extends BaseMapper<BuildingOwner> {
 
 
     Integer getBoundCount();
-
 
 
 }

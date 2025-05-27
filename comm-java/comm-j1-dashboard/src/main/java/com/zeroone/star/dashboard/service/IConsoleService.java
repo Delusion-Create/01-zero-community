@@ -13,13 +13,13 @@ public interface IConsoleService {
      *
      * @return
      */
-    List<RepairStatisticsVO> getAllRepairStats();
+    List<RepairStatisticsVO> getAllRepairStats(String userId);
 
     /**
      * 查询所有投诉信息
      * @return
      */
-    List<ComplaintStatisticsVO> getAllComplaintStats();
+    List<ComplaintStatisticsVO> getAllComplaintStats(String userId);
 
 
 
@@ -28,20 +28,20 @@ public interface IConsoleService {
      *
      * @return 返回住户注册统计信息的集合
      */
-    List<ResidentRegistrationStatisticsVO> getAllRegistrationStats();
+    List<ResidentRegistrationStatisticsVO> getAllRegistrationStats(String userId);
 
     /**
      * 查询所有小区信息
      * @return
      */
-    List<BusinessCommunityVO> getAllBusinessCommunitys();
+    List<BusinessCommunityVO> getAllBusinessCommunitys(String userId);
 
 
     /**
      * 查询业主反馈信息
      * @return
      */
-    List<OwnerFeedbackVO> getAllOwnerFeedback();
+    List<OwnerFeedbackVO> getAllOwnerFeedback(String userId);
 
 
 }

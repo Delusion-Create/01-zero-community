@@ -19,7 +19,7 @@ import java.util.List;
 public interface ComplaintMapper extends BaseMapper<Complaint> {
 
 
-    @Select("SELECT complaint_id , state FROM complaint")
-    List<Complaint> selectAll();
+    @Select("SELECT complaint_id , state FROM complaint WHERE community_id = #{communityId}")
+    List<Complaint> selectAll(String communityId);
 
 }

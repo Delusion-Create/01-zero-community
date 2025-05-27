@@ -3,12 +3,14 @@ package com.zeroone.star.project.dto.j1.dashboard.data;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @ApiModel(value = "小区信息传输对象" , description = "小区信息数据")
 public class BusinessCommunityDTO {
 
