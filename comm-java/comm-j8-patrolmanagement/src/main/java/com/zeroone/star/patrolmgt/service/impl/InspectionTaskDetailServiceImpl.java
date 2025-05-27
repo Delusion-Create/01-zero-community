@@ -88,12 +88,22 @@ public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskD
                 //4.巡检路线名称 --- 通过任务ID查到计划ID --- 通过计划ID查到路线ID --- 直查
                 detailDTO.setInspectionRouteName(inspectionRoute.getRouteName());
                 //5.巡检人开始/结束时间 --- 通过任务ID查到巡检人ID --- 直查start_time和end_time
+                LocalDateTime personStartTime = inspectionTask.getPlanInsTime();
+                if(personStartTime != null){
+                    Date startTimeDate = Date.from(personStartTime.atZone(ZoneId.systemDefault()).toInstant());
+                    detailDTO.setInspectionPersonStartTime(startTimeDate);
+                }
+                LocalDateTime personEndTime = inspectionTask.getPlanEndTime();
+                if(personEndTime != null){
+                    Date endTimeDate = Date.from(personEndTime.atZone(ZoneId.systemDefault()).toInstant());
+                    detailDTO.setInspectionPersonEndTime(endTimeDate);
+                }
                 /*SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); //!!硬编码问题!!!
-                Date startTimeDate = sdf.parse(inspectionPlanStaff.getStartTime());
+                Date startTimeDate = sdf.parse(inspectionTask.getPlanInsTime());
                 detailDTO.setInspectionPersonStartTime(startTimeDate);
-                Date endTimeDate = sdf.parse(inspectionPlanStaff.getEndTime());
+                Date endTimeDate = sdf.parse(inspectionTask.getPlanEndTime());
                 detailDTO.setInspectionPersonEndTime(endTimeDate);*/
-                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
+                /*SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
 
                 String startTimeStr = inspectionPlanStaff.getStartTime(); // 如 "02:05"
                 String endTimeStr = inspectionPlanStaff.getEndTime();     // 如 "03:10"
@@ -109,25 +119,25 @@ public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskD
                 }
 
                 detailDTO.setInspectionPersonStartTime(startTimeDate);
-                detailDTO.setInspectionPersonEndTime(endTimeDate);
+                detailDTO.setInspectionPersonEndTime(endTimeDate);*/
 
 
                 //7.实际巡检时间 --- 通过任务ID -- 直查act_ins_time
                 LocalDateTime actInsTime = inspectionTask.getActInsTime();
                 if (actInsTime != null) {
                     Date actInsDate = Date.from(actInsTime.atZone(ZoneId.systemDefault()).toInstant());
-                    detailDTO.setInspectionActualPatrolTime(actInsDate);
+                    detailDTO.setActPatrolTime(actInsDate);
                 } else {
-                    detailDTO.setInspectionActualPatrolTime(null);
+                    detailDTO.setActPatrolTime(null);
                 }
-                //8.实际签到状态 ---  通过任务ID -- 直查state
-                detailDTO.setInspectionActualSignStatus(inspectionTask.getState());
+                //8.实际签到状态 --- 直查state
+                //detailDTO.setInspectionActualSignStatus(inspectionTask.getState());
                 //9.计划巡检人 ---   通过任务ID -- 直查plan_user_name
                 detailDTO.setInspectionPlanPersonName(inspectionTask.getPlanUserName());
-                //11.巡检方式 --- 通过任务ID -- 直查sign_type
-                detailDTO.setInspectionMethod(inspectionTask.getSignType());
+                //11.巡检方式 --- 通过计划ID -- 直查sign_type
+                detailDTO.setInspectionMethod(inspectionTask.getSignType()); // !! 查询到的是字典值 !!
                 //12.任务状态 --- 通过任务ID -- 直查state
-                detailDTO.setInspectionTaskStatus(inspectionTask.getState());
+                detailDTO.setInspectionTaskStatus(inspectionTask.getState());// !! 查询到的是字典值 !!
                 //15.巡检照片 !!!数据库中未找到
                 detailDTO.setInspectionPhoto(null);
 

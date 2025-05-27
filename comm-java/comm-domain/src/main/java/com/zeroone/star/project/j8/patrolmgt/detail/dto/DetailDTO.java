@@ -51,16 +51,16 @@ public class DetailDTO {
     @ApiModelProperty(value = "实际巡检时间", example = "2024-01-11 11:11:11")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date inspectionActualPatrolTime;
+    private Date actPatrolTime;
 
     @ApiModelProperty(value = "实际巡检签到状态",example = "1")
-    private String inspectionActualSignStatus;
+    private String inspectionState;
 
     @ApiModelProperty(value = "计划巡检人名称",example = "张三")
     private String inspectionPlanPersonName;
 
     @ApiModelProperty(value = "实际巡检人名称",example = "李四")
-    private String inspectionActualPersonName;
+    private String actUserName;
 
     @ApiModelProperty(value = "巡检方式",example = "现场拍照(默认定位)")
     private String inspectionMethod;
@@ -69,10 +69,10 @@ public class DetailDTO {
     private String inspectionTaskStatus;
 
     @ApiModelProperty(value = "巡检点状态",example = "未开始")
-    private String inspectionPointStatus;
+    private String state;
 
     @ApiModelProperty(value = "巡检情况",example = "未开始")
-    private String inspectionPatrolStatus;
+    private String patrolType;
 
     @ApiModelProperty(value = "巡检照片",example = "http://www.baidu.com")
     private String inspectionPhoto;
