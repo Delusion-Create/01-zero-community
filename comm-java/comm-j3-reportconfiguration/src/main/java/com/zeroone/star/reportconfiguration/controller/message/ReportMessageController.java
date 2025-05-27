@@ -80,16 +80,22 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "修改报表信息")
-    @PutMapping("/modify-reportmessage")
+    @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
-        return JsonVO.success("修改报表信息成功");
+        if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
+            return JsonVO.success("修改报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("/delete-reportmessage")
+    @DeleteMapping("/delete-report-message")
     @Override
     public JsonVO<String> removeReportMessage(String customId) {
-        return JsonVO.success("删除报表信息成功");
+        if (reportMessageService.removeById(customId)){
+            return JsonVO.success("删除报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 }

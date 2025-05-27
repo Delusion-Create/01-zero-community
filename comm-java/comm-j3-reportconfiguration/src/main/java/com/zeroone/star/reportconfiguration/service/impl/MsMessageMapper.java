@@ -14,7 +14,6 @@ public interface MsMessageMapper {
      * @param dto
      * @return
      */
-//    @Mapping(source = "groupId", target = "groupId")
     Message addDtoToDo(MessageAddDTO dto);
 
     /**
@@ -25,6 +24,13 @@ public interface MsMessageMapper {
      */
 
     Message dtoToDo(MessageDTO dto);
+
+    /**
+     * 实体类转换为DTO
+     * @param message
+     * @return
+     */
+    MessageDTO messageToDto(Message message);
 
     /**
      * message实体转messageVo
