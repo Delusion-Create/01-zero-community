@@ -5,6 +5,7 @@ import com.zeroone.star.orgmanager.mapper.RelatedUnitMapper;
 import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitAddDTO;
+import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.NoRelatedUnitQuery;
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQuery;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     }
 
     @Override
-    public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(RelatedUnitQuery query) {
+    public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
         // TODO：查询未关联单元需要找到社区楼栋与单元的关系表，然后根据条件查询未关联的单元
         return null;
     }
