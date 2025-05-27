@@ -47,5 +47,5 @@ public interface RelatedUnitApis {
      * @param  unitId 删除数据对象
      * @return 删除结果
      */
-    JsonVO<String> removeRelatedUnit(String unitId);
+    JsonVO<String> removeRelatedUnit(String dpUnitId);
 }
