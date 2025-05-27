@@ -8,7 +8,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 修改优惠类型Json对象
+ * 审核退费Json对象
  */
 class ReviewsRefundJsonVO : public JsonVO<ReviewsRefundDTO::Wrapper> {
 	DTO_INIT(ReviewsRefundJsonVO, JsonVO<ReviewsRefundDTO::Wrapper>);

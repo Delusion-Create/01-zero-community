@@ -28,7 +28,7 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		API_DEF_ADD_QUERY_PARAMS(String, "recepitCode", ZH_WORDS_GETTER("supplementrecepit.filed.recepitcode"), "202505100", false);
 	}
 	// 定义查询补打收据接口处理
-	ENDPOINT(API_M_GET, "/SupRecepit", querySupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reprint/get-reprintlist", querySupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -42,7 +42,7 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		API_DEF_ADD_PAGE_PARAMS();
 	}
 	// 定义补打收据处理
-	ENDPOINT(API_M_GET, "/SupRecepit/export", exportSupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reprint/get-recv", exportSupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -56,7 +56,7 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		API_DEF_ADD_PAGE_PARAMS();
 	}
 	// 定义补打小票处理
-	ENDPOINT(API_M_GET, "/SupRecepit/export2", exportSupRecepit2, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reprint/get-reprint", exportSupRecepit2, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -14,9 +14,13 @@ class ReviewsRefundDTO : public oatpp::DTO
 	DTO_INIT(ReviewsRefundDTO, DTO);
 
 	// ÉóºË×´Ì¬
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("refund.field.review_state"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("refund.field.state"));
 	// Ô­Òò
-	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("refund.field.revies_reason"));
+	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("refund.field.reason"));
+	// ÍË·Ñid
+	API_DTO_FIELD_DEFAULT(String, id, ZH_WORDS_GETTER("refund.field.id"));
+
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 #include OATPP_CODEGEN_BEGIN(DTO)

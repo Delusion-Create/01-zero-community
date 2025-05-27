@@ -16,17 +16,25 @@ class OweInformationDTO : public oatpp::DTO
 	// 收费对象
 	API_DTO_FIELD_DEFAULT(String, payer_obj_name, ZH_WORDS_GETTER("owe.payer_obj_name"));
 	// 业主id
-	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("owe.owner_id"));
+	API_DTO_FIELD_DEFAULT(Int64, owner_id, ZH_WORDS_GETTER("owe.owner_id"));
 	// 手机号
-	API_DTO_FIELD_DEFAULT(Int64, owner_tel, ZH_WORDS_GETTER("owe.owner_tel"));
+	API_DTO_FIELD_DEFAULT(String, owner_tel, ZH_WORDS_GETTER("owe.owner_tel"));
 	// 开始时间
-	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("owe.create_time"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owe.create_time"));
 	// 结束时间
 	API_DTO_FIELD_DEFAULT(String, deadline_time, ZH_WORDS_GETTER("owe.deadline_time"));
 	//合计(单位:元)
-	API_DTO_FIELD_DEFAULT(String, bill_amount_owed, ZH_WORDS_GETTER("owe.bill_amount_owed"));
+	API_DTO_FIELD_DEFAULT(Int64, bill_amount_owed, ZH_WORDS_GETTER("owe.bill_amount_owed"));
 	//跟新时间
 	API_DTO_FIELD_DEFAULT(String, fee_end_time, ZH_WORDS_GETTER("owe.fee_end_time"));
+};
+
+/**
+ * 示例分页传输对象
+ */
+class OweInformationPageDTO : public PageDTO<OweInformationDTO::Wrapper>
+{
+	DTO_INIT(OweInformationPageDTO, PageDTO<OweInformationDTO::Wrapper>);
 };
 
 /**

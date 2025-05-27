@@ -6,19 +6,20 @@
 /**
  * 示例数据库实体类
  */
-class YyycDisTypesDO
+class YyycReviewsDO
 {
 	// 审核状态
-	CC_SYNTHESIZE(string, reviewStatus, ReviewStatus);
+	CC_SYNTHESIZE(string, state, State);
 	// 原因
-	CC_SYNTHESIZE(string, reviewReason, ReviewReason);
+	CC_SYNTHESIZE(string, reason, Reason);
+	// 退费id
+	CC_SYNTHESIZE(string, id, Id);
 public:
-	YyycDisTypesDO() {
-		reviewStatus = "";
-		reviewReason = "";
+	YyycReviewsDO() {
+		id = "";
+		state = "";
+		reason = "";
 	}
 };
 
-// 给YyycDisTypesDO智能指针设定一个别名方便使用
-typedef std::types_ptr<YyycReviewsDO> PtrTypesDO;
 #endif 

@@ -5,6 +5,7 @@
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/dto/discount_types/YyycDisTypesDTO.h"
 #include "domain/vo/discount_types/YyycDisTypesVO.h"
+#include "domain/query/discount_types/YyycDisTypesQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
@@ -19,12 +20,12 @@ public: // 定义接口
 	// 1.1 定义修改优惠类型接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("type.update.summary"), modifyTypes, StringJsonVO::Wrapper);
 	// 1.2 定义修改优惠类型接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/discount/types/update", modifyTypes, BODY_DTO(YyycDisTypesDTO::Wrapper, dto), execModifyTypes(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/discount-type/put-discount-type", modifyTypes, BODY_DTO(YyycDisTypesDTO::Wrapper, dto), execModifyTypes(dto, authObject->getPayload()));
 
 	// 2.1 定义删除优惠类型接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("type.delete.summary"), removeTypes, ListJsonVO<String>::Wrapper);
 	// 2.2 定义删除优惠类型接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/discount/types/delete", removeTypes, BODY_DTO(List<String>, ids), execRemoveTypes(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/discount-type/delete-discount-type", removeTypes, BODY_DTO(List<String>, ids), execRemoveTypes(ids));
 
 
 private:// 定义接口执行函数

@@ -1,4 +1,4 @@
-/*
+﻿/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -20,7 +20,9 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "payment_reviews/RefundAndAuditController.h"
+#include "controller/fee_summary_report/SummfeeController.h"
 #include "controller/arrears_reminders/Arrears_RemindersController.h"
+#include "controller/arrears_reminders/ExRmremindersController.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
 #include "../controller/refund_reviews/YyycReviewsController.h"
 #include "controller/refund_reviews/BlueRefundAudit.h"
@@ -29,7 +31,7 @@
 #include "../controller/refund_reviews/RefundReview.h"
 #include "payment_reviews/PaymentAuditController.h"
 #include "controller/fee_cancellations/CancellationFeeController.h"
-
+#include "controller/discount_types/RainDisTypesController.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
 #include "sample/SampleController.h"
@@ -62,7 +64,9 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(RefundAndAuditController);
+	ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
+	ROUTER_SIMPLE_BIND(RmremindersController);
 	ROUTER_SIMPLE_BIND(Arrears_RemindersController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
@@ -71,6 +75,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(OweInformationController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
 	ROUTER_SIMPLE_BIND(CancellationFeeController);
+	ROUTER_SIMPLE_BIND(RainDisTypesController);
 }
 
 #ifdef HTTP_SERVER_DEMO
@@ -82,8 +87,6 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
-
-
 	
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
