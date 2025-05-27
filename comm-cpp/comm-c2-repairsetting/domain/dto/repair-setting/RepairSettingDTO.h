@@ -96,13 +96,12 @@ class RepairSettingAddDTO : public oatpp::DTO
 	// 说明(新)
 	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, "remark");
 
-
-	// 报修类型设置（添加）（错误的）
-	API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
-	// 区域（小区分片ID）（需外联）（错误的）
-	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
-	// 填写说明(错的)
-	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	//// 报修类型设置（添加）（错误的）
+	//API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
+	//// 区域（小区分片ID）（需外联）（错误的）
+	//API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
+	//// 填写说明(错的)
+	//API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
@@ -122,10 +121,10 @@ class RepairSettingModifyDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairSettingModifyDTO, DTO);
 	// 编号
-	DTO_FIELD(String, id);
-	DTO_FIELD_INFO(id) {
-		info->description = ZH_WORDS_GETTER("repairsetting.repair-mysql.id");
-	}
+	//DTO_FIELD(String, id);
+	//DTO_FIELD_INFO(id) {
+	//	info->description = ZH_WORDS_GETTER("repairsetting.repair-mysql.id");
+	//}
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
 
@@ -148,13 +147,12 @@ class RepairSettingModifyDTO : public oatpp::DTO
 	// 说明(新)
 	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, "remark");
 
-
-	// 报修类型设置（添加）（错误的）
-	API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
-	// 区域（小区分片ID）（需外联）（错误的）
-	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
-	// 填写说明(错的)
-	API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
+	//// 报修类型设置（添加）（错误的）
+	//API_DTO_FIELD(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, ZH_WORDS_GETTER("repairsetting.repair-default.setting"));
+	//// 区域（小区分片ID）（需外联）（错误的）
+	//API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.id"));
+	//// 填写说明(错的)
+	//API_DTO_FIELD_DEFAULT(String, instruction, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };

@@ -29,7 +29,9 @@ CREATE TABLE `r_repair_setting` (
 class RepairSettingDO
 {
 	// 编号
-	CC_SYNTHESIZE(string, id, Id);
+	// CC_SYNTHESIZE(string, id, Id);
+	// 工单设置ID
+	CC_SYNTHESIZE(string, setting_id, SettingId);
 	// 业务ID
 	CC_SYNTHESIZE(string, b_id, B_Id);
 	// 报修类型(KEY值)
@@ -61,15 +63,14 @@ class RepairSettingDO
 	// 通知方式，SMS 短信 WECHAT 微信
 	CC_SYNTHESIZE(string, notify_way, NotifyWay);
 
+	//// 修改时间(写错了，先放这，要不出错)（到时候删了）
+	//CC_SYNTHESIZE(string, updateTime, UpdateTime);
 
-	// 修改时间(写错了，先放这，要不出错)（到时候删了）
-	CC_SYNTHESIZE(string, updateTime, UpdateTime);
+	//// 报修类型设置（添加）(写错了，先放这，要不出错)repair_setting_type
+	//CC_SYNTHESIZE(string, repair_type_setting, RepairTypeSetting);
 
-	// 报修类型设置（添加）(写错了，先放这，要不出错)repair_setting_type
-	CC_SYNTHESIZE(string, repair_type_setting, RepairTypeSetting);
-
-	// 填写说明（需添加）(写错了，先放这，要不出错)remark
-	CC_SYNTHESIZE(string, instruction, Instruction);
+	//// 填写说明（需添加）(写错了，先放这，要不出错)remark
+	//CC_SYNTHESIZE(string, instruction, Instruction);
 public:
 	RepairSettingDO() {}
 };
