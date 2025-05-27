@@ -12,5 +12,5 @@ public interface RelatedUnitService {
 
     String addRelatedUnit(RelatedUnitAddDTO relatedUnitAddDTO);
 
-    String removeRelatedUnit(String unitId);
+    String removeRelatedUnit(String dpUnitId);
 }
