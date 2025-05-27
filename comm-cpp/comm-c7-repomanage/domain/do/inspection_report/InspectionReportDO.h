@@ -4,9 +4,9 @@
 #include "do/DoInclude.h"
 
 /**
- * 巡检报表数据库实体类
+ * 巡检点统计列表数据库实体类
  */
-class InspectionReportDO
+class InspectionPointStatisticDO
 {
 	// 编号
 	CC_SYNTHESIZE_VIRTUAL_GET(string, id, Id);
@@ -31,12 +31,12 @@ class InspectionReportDO
 
 	// 实际巡检人员姓名->表business_inspection_task_detail.act_user_name
 	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseName,ActUseName);
-
+	6
 	//巡检人签到状态->表business_inspection_task_detail.inspection_state
 	CC_SYNTHESIZE_VIRTUAL_GET(string, actState, ActState);
 
 public:
-	InspectionReportDO() {
+	InspectionPointStatisticDO() {
 		id = "";
 		inspectionId = "";
 		inspectionName = "";
@@ -49,6 +49,6 @@ public:
 	}
 };
 
-// 给InspectionReportDO智能指针设定一个别名方便使用
-typedef std::shared_ptr<InspectionReportDO> PtrInspectionReportDO;
+// 给InspectionPointStatisticDO智能指针设定一个别名方便使用
+typedef std::shared_ptr<InspectionPointStatisticDO> PtrInspectionReportDO;
 #endif // !_INSPECTIONREPORT_DO_
