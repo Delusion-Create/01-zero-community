@@ -37,8 +37,6 @@ public interface RelatedUnitApis {
      * @return 添加结果
      */
 
-    @ApiOperation(value = "添加关联单元",notes = "根据单元id来添加关联单元")
-    @PutMapping("/add-related-unit")
     JsonVO<String> addRelatedUnit(RelatedUnitAddDTO RelatedUnitAddDTO);
 
     /**
