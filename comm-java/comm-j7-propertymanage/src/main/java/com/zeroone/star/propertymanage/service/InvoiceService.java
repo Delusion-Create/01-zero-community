@@ -16,6 +16,11 @@ import java.util.List;
 
 
 public interface InvoiceService  {
-    JsonVO<PageDTO<QueryInvoiceDTO>> listInvoice(InvoiceQuery query);
+   /**
+   * 获取发票列表
+   * @param query 查询参数
+   * @return 发票列表
+   */
+   List<QueryInvoiceDTO> listInvoice(InvoiceQuery query);
 
 }

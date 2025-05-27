@@ -22,14 +22,7 @@ public class InvoiceServiceImpl implements InvoiceService {
     @Autowired
     private InvoiceMapper invoiceMapper;
     @Override
-    public JsonVO<PageDTO<QueryInvoiceDTO>> listInvoice(InvoiceQuery query) {
-        List<QueryInvoiceDTO> dataList = invoiceMapper.selectInvoice(query);
-        PageDTO<QueryInvoiceDTO> pageData = new PageDTO<>();
-        pageData.setPageIndex(query.getPageIndex());
-        pageData.setPageSize(query.getPageSize());
-        pageData.setTotal((long) dataList.size());
-        pageData.setPages(dataList.size() / query.getPageSize() + 1);
-        pageData.setRows(dataList);
-        return JsonVO.success(pageData);
+    public List<QueryInvoiceDTO> listInvoice(InvoiceQuery query) {
+        return invoiceMapper.selectInvoice(query);
     }
 }

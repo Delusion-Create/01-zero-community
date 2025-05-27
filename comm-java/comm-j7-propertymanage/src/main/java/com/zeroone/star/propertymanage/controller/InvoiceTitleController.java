@@ -60,6 +60,10 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @DeleteMapping("/remove-invoice-title")
     @Override
     public JsonVO<String> removeInvoiceTitle(String oiId) {
-        return invoiceTitleService.removeInvoiceTitle(oiId);
+        int oiID = invoiceTitleService.removeInvoiceTitle(oiId);
+        if (oiID == 0) {
+            return JsonVO.fail("删除失败");
+        }
+        return JsonVO.success("删除成功");
     }
 }

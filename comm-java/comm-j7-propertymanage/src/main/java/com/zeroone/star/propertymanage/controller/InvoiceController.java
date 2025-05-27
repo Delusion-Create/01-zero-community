@@ -36,6 +36,7 @@ public class InvoiceController implements InvoiceApis {
     @Autowired
     private InvoiceService invoiceService;
 
+
     /**
      * 获取发票列表
      * @author ermali
@@ -46,7 +47,14 @@ public class InvoiceController implements InvoiceApis {
     @GetMapping("/query-invoice")
     @Override
     public JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query) {
-        return invoiceService.listInvoice(query);
+        List<QueryInvoiceDTO> dataList = invoiceService.listInvoice(query);
+        PageDTO<QueryInvoiceDTO> pageData = new PageDTO<>();
+        pageData.setPageIndex(query.getPageIndex());
+        pageData.setPageSize(query.getPageSize());
+        pageData.setTotal((long) dataList.size());
+        pageData.setPages(dataList.size() / query.getPageSize() + 1);
+        pageData.setRows(dataList);
+        return JsonVO.success(pageData);
     }
 
     /**
