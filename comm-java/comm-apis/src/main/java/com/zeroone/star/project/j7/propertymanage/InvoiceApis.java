@@ -57,7 +57,7 @@ public interface InvoiceApis {
      * @param communityId 小区Id
      * @return 详细发票信息
      */
-    JsonVO<String> queryInvoiceDetail(String applyId,String communityId);
+    JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId,String communityId);
 
     /**
      * 登记发票

@@ -4,7 +4,9 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.impl.InvoiceServiceImpl;
+import io.swagger.models.auth.In;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -22,5 +24,13 @@ public interface InvoiceService  {
    * @return 发票列表
    */
    List<QueryInvoiceDTO> listInvoice(InvoiceQuery query);
+
+   /**
+   * 获取发票详情
+   * @param applyId 申请ID
+   * @param communityId 小区ID
+   * @return 发票详情
+   */
+   Invoice getInvoiceDetail(String applyId, String communityId);
 
 }

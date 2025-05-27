@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.mapper.InvoiceMapper;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,4 +26,10 @@ public class InvoiceServiceImpl implements InvoiceService {
     public List<QueryInvoiceDTO> listInvoice(InvoiceQuery query) {
         return invoiceMapper.selectInvoice(query);
     }
+
+    @Override
+    public Invoice getInvoiceDetail(String applyId, String communityId) {
+        return invoiceMapper.selectInvoiceDetail(applyId, communityId);
+    }
+
 }

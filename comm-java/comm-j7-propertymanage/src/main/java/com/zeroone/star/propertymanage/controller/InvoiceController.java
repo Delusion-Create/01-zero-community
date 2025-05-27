@@ -5,8 +5,10 @@ import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
@@ -71,8 +73,12 @@ public class InvoiceController implements InvoiceApis {
         @ApiImplicitParam(name = "communityId", value = "小区ID", required = true)
     })
     @Override
-    public JsonVO<String> queryInvoiceDetail(String applyId,String communityId) {
-        return null;
+    public JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId, String communityId) {
+        Invoice invoice = invoiceService.getInvoiceDetail(applyId, communityId);
+
+        QueryInvoiceDTO invoiceDetail =new QueryInvoiceDTO();
+        BeanUtils.copyProperties(invoice, invoiceDetail);
+        return JsonVO.success(invoiceDetail);
     }
 
     /**

@@ -35,4 +35,20 @@
         </if>
 
     </select>
+
+    <select id="selectInvoiceDetail" resultType="com.zeroone.star.propertymanage.entity.Invoice">
+        select
+            ia.apply_id,ia.invoice_type,ia.owner_name,ia.create_user_name,
+            oi.invoice_name,oi.invoice_num,oi.invoice_address,
+            ia.invoice_amount,ia.invoice_code,ia.state,ia.create_time,
+            ia.apply_tel,oi.community_id,ia.create_user_id,oi.oi_id,ia.remark,ia.status_cd
+        from owner_invoice as oi
+        inner join
+             invoice_apply as ia
+        on oi.oi_id = ia.oi_id
+        where
+            ia.apply_id = #{applyId}
+        and oi.community_id = #{communityId}
+    </select>
+
 </mapper>
