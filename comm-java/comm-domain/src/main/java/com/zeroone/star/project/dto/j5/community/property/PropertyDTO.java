@@ -16,7 +16,6 @@ import lombok.Value;
 @Data
 public class PropertyDTO extends AddPropertyDTO{
 
-
     @ApiModelProperty(value="房屋产权ID", example = "102022122430650861",required = true)
     private  String prrId;
 

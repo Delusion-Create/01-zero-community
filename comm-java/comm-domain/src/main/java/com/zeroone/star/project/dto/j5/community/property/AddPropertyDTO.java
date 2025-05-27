@@ -3,7 +3,6 @@ package com.zeroone.star.project.dto.j5.community.property;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-import org.hibernate.validator.constraints.Length;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
@@ -33,15 +32,15 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "数据状态",example = "MOD")
     private String operate;
 
-    @NotBlank(message = "房屋Id不能为空")
-    @ApiModelProperty(value = "房屋Id",example = "505")
+    @Pattern(regexp = "^\\d{18}$", message = "房屋Id必须是18位纯数字")
+    @ApiModelProperty(value = "房屋Id",example = "111222333444556566")
     private String roomId;
 
     @NotBlank(message = "联系方式不能为空")
     @ApiModelProperty(value = "联系方式",example = "13452452141")
     private String link;
 
-    @Length(min = 18,max = 18,message = "身份证号为18位")
+    @Pattern(regexp = "^\\d{18}$", message = "身份证号必须是18位纯数字")
     @ApiModelProperty(value = "身份证号",example = "111222333444556566")
     private String idCard;
 
@@ -50,7 +49,8 @@ public class AddPropertyDTO {
     private String address;
 
     //@NotBlank(message = "小区Id不能为空")
-    @ApiModelProperty(value = "小区Id",example = "23422")
+    @Pattern(regexp = "^\\d{18}$", message = "身份证号必须是18位纯数字")
+    @ApiModelProperty(value = "小区Id",example = "111222333444556566")
     private String communityId;
 
     @ApiModelProperty(value = "楼栋编号",example = "1")
@@ -60,6 +60,7 @@ public class AddPropertyDTO {
     private String floorName;
 
     //@NotBlank(message = "楼号Id不能为空")
+
     @ApiModelProperty(value = "楼号Id",example = "1311")
     private String floorId;
 
