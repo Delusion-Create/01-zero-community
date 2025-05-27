@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 
@@ -23,7 +24,7 @@ import javax.validation.constraints.Pattern;
 @ApiModel(value = "装修记录详情查询对象")
 public class RenovationDetailQuery extends PageQuery {
 
-    @ApiModelProperty(value = "装修记录id",example = "172024021547940360")
+    @ApiModelProperty(value = "装修记录id",example = "172024021547940360",required = true)
     @NotBlank(message = "装修记录id不能为空")
     private String recordId;
 
@@ -31,7 +32,7 @@ public class RenovationDetailQuery extends PageQuery {
     @NotBlank(message = "房屋id不能为空")
     private String roomId;
 
-    @ApiModelProperty(value = "状态",example = "3000",required = true)
+    @ApiModelProperty(value = "状态",example = "3000",required = true,notes = "1000-待审核<br>2000-审核不通过<br>3000-装修中<br>4000-待验收<br>5000-验收成功<br>6000-验收失败")
     @NotBlank(message = "状态不能为空")
     @Pattern(regexp = "^(1000|2000|3000|4000|5000|6000)$",message = "状态只能是1000、2000...6000")
     private String state;
@@ -43,4 +44,5 @@ public class RenovationDetailQuery extends PageQuery {
     @ApiModelProperty(value = "小区id",example = "2023052267100146",required = true)
     @NotBlank(message = "小区id不能为空")
     private String communityId;
+
 }
