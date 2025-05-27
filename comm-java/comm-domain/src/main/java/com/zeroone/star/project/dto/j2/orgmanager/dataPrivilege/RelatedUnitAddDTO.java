@@ -33,4 +33,7 @@ public class RelatedUnitAddDTO extends RelatedUnitDTO{
     @ApiModelProperty(value = "业务ID",example = "-1")
     private String bId;
 
+    @ApiModelProperty(value = "主键ID",example = "102022122003870444")
+    private String dpUnitId;
+
 }
