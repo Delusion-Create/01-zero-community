@@ -14,6 +14,7 @@ AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(co
 	// 查询数据总条数
 	AnalysisArrearsDAO dao;
 	uint64_t count = dao.countBasic(query);
+	cout << count << endl;
 	if (count <= 0)
 	{
 		return pages;

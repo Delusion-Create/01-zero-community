@@ -19,10 +19,10 @@ class AnalysisArrearsQuery : public PageQuery
 	DTO_FIELD_INFO(feeType) {
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-type");
 	}
-	// 짜떠 buildingId
-	DTO_FIELD(String, buildingId);
-	DTO_FIELD_INFO(buildingId) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
+	// 짜떠 buildingNum
+	DTO_FIELD(String, buildingNum);
+	DTO_FIELD_INFO(buildingNum) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num");
 	}
 };
 #include OATPP_CODEGEN_END(DTO)

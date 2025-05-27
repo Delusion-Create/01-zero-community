@@ -87,7 +87,7 @@ analysis-arrears:
     query-month: 获取当月收费情况列表
   field:
     fee-type: 收费类型
-    building-id: 楼栋号
+    building-num: 楼栋号
     room-id: 房号
     total-arrear: 总未收金额
     this-year-total-arrear: 今年未收金额
