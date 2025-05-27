@@ -24,7 +24,7 @@ public interface PropertyQueryService {
      * @param query 房屋产权列表查询条件
      * @return 房屋产权列表
      */
-    public PageDTO<PropertyPageDTO> getPropertyPage(PropertyQuery query);
+    public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query);
 
     /**
      * 获取房屋产权详情
@@ -32,6 +32,6 @@ public interface PropertyQueryService {
      * @return 房屋产权详情
      */
 
-    public List<PropertyDetailDTO> getPropertyDetail(PropertyDetailQuery query);
+    public List<PropertyDetailDTO> listPropertyDetail(PropertyDetailQuery query);
 
 }

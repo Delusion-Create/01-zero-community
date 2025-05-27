@@ -38,12 +38,12 @@ public class PropertyQueryController implements PropertyQueryApis {
     @GetMapping("query-property-list")
     @Override
     public JsonVO<PageDTO<PropertyPageDTO>> queryPropertyList(@Validated PropertyQuery query) {
-        return JsonVO.success(queryService.getPropertyPage(query));
+        return JsonVO.success(queryService.listPropertyPage(query));
     }
     @ApiOperation("获取房屋产权详情")
     @GetMapping("query-property-detail")
     @Override
     public JsonVO<List<PropertyDetailDTO>> queryPropertyDetail(@Validated PropertyDetailQuery query) {
-        return JsonVO.success(queryService.getPropertyDetail(query));
+        return JsonVO.success(queryService.listPropertyDetail(query));
     }
 }

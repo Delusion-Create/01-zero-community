@@ -37,13 +37,13 @@ public class PropertyQueryServiceImpl implements PropertyQueryService {
     @Resource
     MsPropertyMapper msPropertyMapper;
     @Override
-    public PageDTO<PropertyPageDTO> getPropertyPage(PropertyQuery query)
+    public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query)
     {
         // 构建分页查询对象
         Page<PropertyRightRegistration> page = new Page<>(query.getPageIndex(), query.getPageSize());
         QueryWrapper<PropertyRightRegistration> wrapper = new QueryWrapper<>();
-        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomId()),"community_id",query.getRoomId());
-        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomNum()),"room_id",query.getRoomNum());
+        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomId()),"room_id",query.getRoomId());
+        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomNum()),"room_num",query.getRoomNum());
         wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
 
         wrapper.orderBy(true,false,"room_id");
@@ -55,9 +55,9 @@ public class PropertyQueryServiceImpl implements PropertyQueryService {
     }
 
     @Override
-    public List<PropertyDetailDTO> getPropertyDetail(PropertyDetailQuery query)
+    public List<PropertyDetailDTO> listPropertyDetail(PropertyDetailQuery query)
     {
-        return propertyRightRegistrationDetailMapper.listPropertyDetail();
+        return propertyRightRegistrationDetailMapper.selectPropertyDetail();
     }
 
 }

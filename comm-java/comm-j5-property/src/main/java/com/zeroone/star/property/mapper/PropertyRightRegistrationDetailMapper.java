@@ -9,6 +9,6 @@ import java.util.List;
 
 @Mapper
 public interface PropertyRightRegistrationDetailMapper extends BaseMapper<PropertyRightRegistrationDetail> {
-    List<PropertyDetailDTO> listPropertyDetail();
+    List<PropertyDetailDTO> selectPropertyDetail();
 
 }
