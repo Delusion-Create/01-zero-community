@@ -147,4 +147,36 @@
     </insert>
 
 
+    <select id="selectEmployeeList"
+            resultType="com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO">
+        SELECT u.user_id AS userId,
+        u.name AS name,
+        u.tel AS tel,
+        o.org_name AS orgName,
+        d.name AS postName,
+        u.email AS email,
+        u.address AS address,
+        u.sex AS sex
+        FROM u_user u
+        JOIN u_org_staff_rel osr ON u.user_id = osr.staff_id
+        JOIN u_org o ON osr.org_id = o.org_id
+        JOIN t_dict d ON osr.rel_cd = d.status_cd
+        <where>
+            d.table_name = 'u_org_staff_rel'
+            AND d.table_columns = 'rel_cd'
+            AND u.status_cd = '0'
+            <if test="q.userID  != null and q.userID.trim()  != ''">
+                AND u.user_id = #{q.userID}
+            </if>
+            <if test="q.name    != null and q.name.trim()    != ''">
+                AND u.name LIKE CONCAT('%', #{q.name}, '%')
+            </if>
+            <if test="q.tel     != null and q.tel.trim()     != ''">
+                AND u.tel = #{q.tel}
+            </if>
+            <if test="q.orgId   != null and q.orgId.trim()   != ''">
+                AND osr.org_id = #{q.orgId}
+            </if>
+        </where>
+    </select>
 </mapper>

@@ -1,5 +1,7 @@
 package com.zeroone.star.project.vo.j4.orgmanager;
 
+import com.baomidou.mybatisplus.annotation.EnumValue;
+import com.fasterxml.jackson.annotation.JsonValue;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -59,4 +61,5 @@ public class EmployeeListVO {
      */
     @ApiModelProperty(value = "性别", example = "1") //1是男 ,0是女
     private String sex;
+
 }

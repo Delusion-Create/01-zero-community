@@ -10,14 +10,10 @@ import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
-import com.zeroone.star.project.utils.tree.TreeNode;
-import com.zeroone.star.project.utils.tree.TreeNodeMapper;
-import com.zeroone.star.project.utils.tree.TreeUtils;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpAuthTreeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
-import com.zeroone.star.project.vo.login.MenuTreeVO;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.mapstruct.Mapper;
@@ -25,11 +21,19 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.zeroone.star.orgmanager.entity.UUser;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
+import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
+
+
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 interface EmMapper{
@@ -42,8 +46,7 @@ interface EmMapper{
 @Slf4j
 public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> implements EmployeeService {
     @Resource
-    EmployeeMapper employeeMapper;
-
+    private EmployeeMapper employeeMapper;
     @Resource
     EmMapper emMapper;
 
@@ -352,5 +355,28 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
     }
 
 
+    /**
+     * 查询员工列表
+     * @param query
+     * @return
+     */
+    @Override
+    public JsonVO<PageDTO<EmployeeListVO>> emplist(EmployeeQuery query) {
+        // 1. 启动分页
+        PageHelper.startPage((int) query.getPageIndex(), (int) query.getPageSize());
+        // 2. 执行查询（会被 PageHelper 拦截）
+        List<EmployeeListVO> list = employeeMapper.selectEmployeeList(query);
+        // 3. 用 PageInfo 包装
+        PageInfo<EmployeeListVO> page = new PageInfo<>(list);
 
+        PageDTO<EmployeeListVO> pageDTO = new PageDTO<>();
+        pageDTO.setPageIndex((long) page.getPageNum());
+        pageDTO.setPageSize((long) page.getPageSize());
+        pageDTO.setTotal(page.getTotal());
+        pageDTO.setPages((long) page.getPages());
+        pageDTO.setRows(list);
+
+        // 4. 返回 JsonVO 包裹的结果
+        return JsonVO.success(pageDTO);
+    }
 }
