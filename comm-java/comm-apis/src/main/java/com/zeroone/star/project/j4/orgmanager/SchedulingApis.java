@@ -27,6 +27,7 @@ import java.util.List;
 public interface SchedulingApis {
 
     /**
+<<<<<<< HEAD
      * 功能：
      * 获取排班设置名称列表
      *
@@ -114,7 +115,7 @@ public interface SchedulingApis {
      * @return
      * @描述 修改排班状态(启用 / 停用)
      */
-    JsonVO scheduleStatus(long  scheduleId,int status);
+    JsonVO scheduleStatus(long  scheduleId);
 
     /**
      * @描述 查询排班详细信息

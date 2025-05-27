@@ -19,7 +19,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import javax.annotation.Resource;
 import java.util.List;
 
@@ -97,12 +96,11 @@ public class SchedulingController implements SchedulingApis {
 
     @Override
     @ApiOperation(value = "启用/停用排班设置")
-    @PutMapping("/status")
-    public JsonVO scheduleStatus(@RequestParam long scheduleId,
-                                 @RequestParam int status)
+    @PutMapping("/status/{scheduleId}")
+    public JsonVO scheduleStatus(@PathVariable long scheduleId)
     {
-        return schedulingService.scheduleStatus(scheduleId,status);
-
+        schedulingService.scheduleStatus(scheduleId);
+        return JsonVO.success("success");
     }
 
     @Override
@@ -124,8 +122,6 @@ public class SchedulingController implements SchedulingApis {
         return null;
     }
 
-
-
     @ApiOperation("添加排班关联人员")
     @PostMapping("/save-Associated-Personnel")
     @Override
@@ -143,5 +139,4 @@ public class SchedulingController implements SchedulingApis {
         }
         return JsonVO.success("false");
     }
-
 }
