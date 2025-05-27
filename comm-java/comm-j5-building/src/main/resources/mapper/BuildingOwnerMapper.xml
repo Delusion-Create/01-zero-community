@@ -13,5 +13,6 @@
             building_owner
         WHERE
             owner_id = #{ownerId}
+        LIMIT 1
     </select>
 </mapper>

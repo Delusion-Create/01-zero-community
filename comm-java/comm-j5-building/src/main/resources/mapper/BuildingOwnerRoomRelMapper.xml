@@ -9,6 +9,9 @@
             building_owner_room_rel
         WHERE
             room_id = #{roomId}
+        AND
+            status_cd = '0'
+        LIMIT 1
     </select>
 
 </mapper>

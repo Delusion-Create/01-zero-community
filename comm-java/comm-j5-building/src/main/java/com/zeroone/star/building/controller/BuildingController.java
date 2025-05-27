@@ -1,7 +1,5 @@
 package com.zeroone.star.building.controller;
 
-import com.zeroone.star.building.entity.BuildingOwnerRoomRel;
-import com.zeroone.star.building.entity.FeeReceipt;
 import com.zeroone.star.building.service.*;
 import com.zeroone.star.project.dto.j5.community.building.*;
 import com.zeroone.star.project.j5.community.building.BuildingApis;
@@ -61,15 +59,18 @@ public class BuildingController implements BuildingApis {
     @Override
     @GetMapping("query-building-room")
     public JsonVO<List<BuildingRoomVO>> queryRoomStructure(@Validated BuildingRoomQuery query) {
-        System.out.println(query);
+
         //根据query参数获取 unitId unitNum floorId
         BuildingUnitDTO buildingUnitDTO = buildingUnit.getUnitInfoByUnitId(query.getUnitId());
         //floorNum
         BusinessFloorDTO  businessFloorDTO = businessFloor.getFloorNumByCommunityIdAndFloorId(query.getCommunityId(), buildingUnitDTO.getFloorId());
         //获取各个房间的信息
         List<BuildingRoomDTO> buildingRoomDTO = buildingRoom.getRoomsByCommunityIdAndUnitId(query.getCommunityId(), query.getUnitId());
+        //面对情况1 当小区id和单元id查询时候，但是获取的为空，则返回空
         List<BuildingRoomVO> buildingRoomVOList = new ArrayList<>();
-
+        if(buildingRoomDTO.isEmpty()){
+            return JsonVO.success(buildingRoomVOList);
+        }
         for(BuildingRoomDTO info: buildingRoomDTO){
             BuildingRoomVO  buildingRoomVO = new BuildingRoomVO();
             toSet.setInfo_BuildingUnitDTO(buildingRoomVO, buildingUnitDTO);
@@ -90,8 +91,17 @@ public class BuildingController implements BuildingApis {
                 continue;
             }
             //获取当前用户信息 并赋值给BuildingRoomVO
+            //可能存在一个房间 多个业主id
             BuildingOwnerRoomRelDTO buildingOwnerRoomRelDTO = buildingOwnerRoomRel.getByRoomId(info.getRoomId());
+            if(buildingOwnerRoomRelDTO == null){
+                buildingRoomVOList.add(buildingRoomVO);
+                continue;
+            }
             BuildingOwnerDTO buildingOwnerDTO = buildingOwnerService.getOwnerInfoByOwnerId(buildingOwnerRoomRelDTO.getOwnerId());
+            if(buildingOwnerDTO == null){
+                buildingRoomVOList.add(buildingRoomVO);
+                continue;
+            }
             toSet.setInfo_BuildingRoomDTO_owner(buildingRoomVO, buildingOwnerDTO);
             buildingRoomVOList.add(buildingRoomVO);
         }
