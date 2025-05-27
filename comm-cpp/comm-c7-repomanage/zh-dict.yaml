@@ -96,7 +96,7 @@ analysis-arrears:
     fee: 费用
     fee-begin-time: 费用开始时间
     fee-end-time: 费用结束时间
-    this-month-arrear: 本月未收金额
+    every-month-arrear: 每月应收金额
     this-month-collect: 本月实收金额
     this-month-collect-for-this-year: 本月实收中属于之前月部分
     this-month-collect-for-this-month: 本月实收中属于本月部分

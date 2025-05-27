@@ -11,8 +11,8 @@ class AnalysisArrearsBasicDTO : public oatpp::DTO
 {
 	DTO_INIT(AnalysisArrearsBasicDTO, DTO);
 	// 楼栋号
-	DTO_FIELD(String, buildingId);
-	DTO_FIELD_INFO(buildingId) {
+	DTO_FIELD(String, buildingNum);
+	DTO_FIELD_INFO(buildingNum) {
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
 	}
 	// 总未收金额
@@ -37,8 +37,8 @@ class AnalysisArrearsDetailDTO : public AnalysisArrearsBasicDTO
 {
 	DTO_INIT(AnalysisArrearsDetailDTO, AnalysisArrearsBasicDTO);
 	// 房号 
-	DTO_FIELD(String, roomId);
-	DTO_FIELD_INFO(roomId) {
+	DTO_FIELD(String, roomNum);
+	DTO_FIELD_INFO(roomNum) {
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.room-id");
 	}
 	// 面积
@@ -68,14 +68,14 @@ class AnalysisArrearsMonthDTO : public oatpp::DTO
 {
 	DTO_INIT(AnalysisArrearsMonthDTO, DTO);
 	// 楼栋号
-	DTO_FIELD(String, buildingId);
-	DTO_FIELD_INFO(buildingId) {
+	DTO_FIELD(String, buildingNum);
+	DTO_FIELD_INFO(buildingNum) {
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
 	}
-	// 本月应收金额
-	DTO_FIELD(Float64, thisMonthArrear);
-	DTO_FIELD_INFO(thisMonthArrear) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.this-month-arrear");
+	// 每月应收金额
+	DTO_FIELD(Float64, everyMonthArrear);
+	DTO_FIELD_INFO(everyMonthArrear) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.every-month-arrear");
 	}
 	// 本月实收金额
 	DTO_FIELD(Float64, thisMonthCollect);

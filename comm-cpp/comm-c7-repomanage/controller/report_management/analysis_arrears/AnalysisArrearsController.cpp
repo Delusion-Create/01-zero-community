@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "AnalysisArrearsController.h"
+#include "../../../service/report_management/analysis_arrears/AnalysisArrearsService.h"
 #include <iostream>
 #include "../../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
@@ -7,7 +8,14 @@
 
 AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsBasicPageJsonVO::createShared();
+	// 定义一个Service
+	AnalysisArrearsService service;
+	// 查询数据
+	auto result = service.listAllBasic(query);
+	// 响应结果
+	auto jvo = AnalysisArrearsBasicPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query)
