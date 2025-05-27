@@ -16,8 +16,8 @@ class RepairWorkerNameDTO : public oatpp::DTO
 	
 	// 维修类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"));
-	//// 维修师傅名称
-	//API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.staff-name"));
+	// 维修师傅名称
+	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.staff-name"));
 	//// 小区id
 	//API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"));
 	
@@ -34,6 +34,10 @@ class RepairWorkerNameResponDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.staff-name"));
 };
 
+class RepairWorkerNamePageDTO : public PageDTO<RepairWorkerNameDTO::Wrapper>
+{
+	DTO_INIT(RepairWorkerNamePageDTO, PageDTO<RepairWorkerNameDTO::Wrapper>);
+};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // _REPAIRWORKERDTO_H_

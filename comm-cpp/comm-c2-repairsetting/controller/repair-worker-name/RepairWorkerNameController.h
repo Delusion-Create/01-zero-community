@@ -23,7 +23,7 @@ public:
 		// 维修类型名称
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name",
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"),
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-type-name"), true);
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-type-name"), false);
 		//报修工单号
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id",
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"),
@@ -43,7 +43,7 @@ public:
 	
 private:
 	//根据维修类型名称查询师傅名称列表
-	RepairWorkerNameJsonVO::Wrapper execQueryByRepairTypeName(const RepairWorkerNameQuery::Wrapper& query);
+	RepairWorkerNamePageJsonVO::Wrapper execQueryByRepairTypeName(const RepairWorkerNameQuery::Wrapper& query);
 };
 
 

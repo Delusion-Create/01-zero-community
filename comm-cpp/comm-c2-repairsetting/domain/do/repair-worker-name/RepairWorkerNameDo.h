@@ -26,7 +26,7 @@ class RepairWorkerNameDO
 	// 数据状态 1应该为无效
 	CC_SYNTHESIZE(string, status_cd, StatusCd);
 	//创建时间
-	CC_SYNTHESIZE(string, createTime, CreateTime);
+	CC_SYNTHESIZE(string, create_time, CreateTime);
 public:
 	RepairWorkerNameDO() {
 		type_user_id = "";
