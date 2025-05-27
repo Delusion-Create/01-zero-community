@@ -44,6 +44,8 @@ public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskD
     detail_IInspectionPlanStaffService detail_InspectionPlanStaffService;
     @Autowired
     detail_IInspectionRouteService detail_InspectionRouteService;
+    @Autowired
+    detail_t_dictService detail_t_dictService;
 
     @Override
     public PageDTO<DetailDTO> queryAll(DetailQuery query) {
@@ -135,9 +137,16 @@ public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskD
                 //9.计划巡检人 ---   通过任务ID -- 直查plan_user_name
                 detailDTO.setInspectionPlanPersonName(inspectionTask.getPlanUserName());
                 //11.巡检方式 --- 通过计划ID -- 直查sign_type
-                detailDTO.setInspectionMethod(inspectionTask.getSignType()); // !! 查询到的是字典值 !!
+                //detailDTO.setInspectionMethod(inspectionTask.getSignType()); // !! 查询到的是字典值 !!
+                //字典值转换
+                String dictValue1 = inspectionTask.getSignType();
+                String signType = detail_t_dictService.getOne(new QueryWrapper<detail_t_dict>().eq("status_cd", dictValue1)).getName();
+                detailDTO.setInspectionMethod(signType);
                 //12.任务状态 --- 通过任务ID -- 直查state
-                detailDTO.setInspectionTaskStatus(inspectionTask.getState());// !! 查询到的是字典值 !!
+                //detailDTO.setInspectionTaskStatus(inspectionTask.getState());// !! 查询到的是字典值 !!
+                String dictValue2 = inspectionTask.getState();
+                String state = detail_t_dictService.getOne(new QueryWrapper<detail_t_dict>().eq("status_cd", dictValue2)).getName();
+                detailDTO.setInspectionTaskStatus(state);
                 //15.巡检照片 !!!数据库中未找到
                 detailDTO.setInspectionPhoto(null);
 
