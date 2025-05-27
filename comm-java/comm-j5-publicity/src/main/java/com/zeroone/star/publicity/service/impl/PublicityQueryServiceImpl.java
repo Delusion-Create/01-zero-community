@@ -31,7 +31,7 @@ public class PublicityQueryServiceImpl extends ServiceImpl<PublicityMapper, Comm
     @Resource
     private msPublicityMapper msPublicityMapper;
     @Override
-    public PageDTO<PublicityDTO> queryList(PublicityQuery query) {
+    public PageDTO<PublicityDTO> listPublicity(PublicityQuery query) {
         // 构造分页对象
         Page<CommunityPublicity> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
@@ -50,7 +50,7 @@ public class PublicityQueryServiceImpl extends ServiceImpl<PublicityMapper, Comm
     }
 
     @Override
-    public List<PublicityDetailDTO> queryDetail(PublicityDetailQuery query)
+    public List<PublicityDetailDTO> listPublicityDetail(PublicityDetailQuery query)
     {
         return publicityMapper.listPublicityDetail();
     }
