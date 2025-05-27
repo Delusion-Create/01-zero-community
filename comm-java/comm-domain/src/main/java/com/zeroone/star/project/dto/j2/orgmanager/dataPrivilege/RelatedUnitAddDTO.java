@@ -12,16 +12,16 @@ import lombok.Data;
 @Data
 @ApiModel(value = "添加关联单元模型")
 public class RelatedUnitAddDTO extends RelatedUnitDTO{
-    @ApiModelProperty(value="楼栋编号",  example = "D")
+    @ApiModelProperty(value="楼栋编号",  example = "D", required = true)
     private String floorNum;
 
-    @ApiModelProperty(value = "单元编号",  example = "1")
+    @ApiModelProperty(value = "单元编号",  example = "1", required = true)
     private String unitNum;
 
     @ApiModelProperty(value = "楼栋ID",example = "732022081690440002")
     private String floorId;
 
-    @ApiModelProperty(value = "数据权限ID",example = "102022122028720443")
+    @ApiModelProperty(value = "数据权限ID",example = "102022122028720443",  required = true)
     private String dpId;
 
     @ApiModelProperty(value = "数据状态",example = "1")
