@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zeroone.star.orgmanager.mapper.RelatedUnitMapper">
+    <select id="queryRelatedUnitList">
+        select
+            floor_num as floorNum,
+            unit_num as unitNum
+        from zo_community.data_privilege_unit
+        <where>
+            <if test="statusCd != null and statusCd != ''">
+                and status_cd = #{statusCd}
+            </if>
+        </where>
+    </select>
+</mapper>
