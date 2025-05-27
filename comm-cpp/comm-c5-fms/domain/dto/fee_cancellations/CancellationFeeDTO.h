@@ -5,42 +5,42 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * ·ÑÓÃÅú´Î´«Êä¶ÔÏó
+ * è´¹ç”¨æ‰¹æ¬¡ä¼ è¾“å¯¹è±¡
  */
 class CancellationFeeDTO :public oatpp::DTO
 {
 	DTO_INIT(CancellationFeeDTO, DTO);
-	// Åú´Îid
+	// æ‰¹æ¬¡id
 	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
 
-	//Ğ¡Çøid
+	//å°åŒºid
 	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("cancellationfee.field.communityId"));
 
-	//´´½¨ÈËid
+	//åˆ›å»ºäººid
 	API_DTO_FIELD_DEFAULT(String, createUserId, ZH_WORDS_GETTER("cancellationfee.field.createUserId"));
 
-	//´´½¨ÈËĞÕÃû
+	//åˆ›å»ºäººå§“å
 	API_DTO_FIELD_DEFAULT(String, createUserName, ZH_WORDS_GETTER("cancellationfee.field.createUserName"));
 
-	//´´½¨Ê±¼ä
+	//åˆ›å»ºæ—¶é—´
 	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("cancellationfee.field.createTime"));
 
-	//Êı¾İ×´Ì¬:'S'±£´æ£¬'0'ÔÚÓÃ£¬'1'Ê§Ğ§
+	//æ•°æ®çŠ¶æ€:'S'ä¿å­˜ï¼Œ'0'åœ¨ç”¨ï¼Œ'1'å¤±æ•ˆ
 	API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("cancellationfee.field.statusCd"));
 
-	//µ±Ç°×´Ì¬:2006001Õı³£ 2007001´ıÉóºË 2008001 ÉóºËÍ¨¹ı 2009001 ÉóºËÊ§°Ü
+	//å½“å‰çŠ¶æ€:2006001æ­£å¸¸ 2007001å¾…å®¡æ ¸ 2008001 å®¡æ ¸é€šè¿‡ 2009001 å®¡æ ¸å¤±è´¥
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
 
-	//ÉóºËËµÃ÷
+	//å®¡æ ¸è¯´æ˜
 	API_DTO_FIELD_DEFAULT(String, msg, ZH_WORDS_GETTER("cancellationfee.field.msg"));
 
-	//±¸×¢
+	//å¤‡æ³¨
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("cancellationfee.field.remark"));
 
 };
 
 /*
-*È¡Ïû·ÑÓÃÁĞ±í´«Êä¶ÔÏó
+*å–æ¶ˆè´¹ç”¨åˆ—è¡¨ä¼ è¾“å¯¹è±¡
 */
 class CancellationFeePageDTO : public PageDTO<CancellationFeeDTO::Wrapper>
 {
