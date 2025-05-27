@@ -1,41 +1,53 @@
-﻿repair-todo:
-  show:
-    repair-id: 必填，请填写工单编号:822023080257540003
-  field:
-    repair-id: 工单编号
-    repair-name: 报修人姓名
-    tel: 报修人电话
-    repair-type: 报修类型
-    state: 报修状态
-    create-time: 提交时间
-    start-time: 开始时间
-    end-time: 结束时间
-    context: 具体操作
+﻿repairtodo:
+  query:
+    repair_id: 工单编号 （如：822023080257540003）
+    repair_name: 报修人（如：张三）
+    tel: 报修人电话（如：13812345678）
+    repair_type: 报修类型（如：房屋漏水）
+    state: 报修状态（如：接单）
+    staff_id: 维修师傅ID （如：302025052626190081）
+    community_id: 小区ID （如：102025052626190081）
+    state-1100: 接单
+    state-1200: 退单
+    state-1300: 转单 
+    state-1400: 申请支付
+    state-1500: 支付失败
+    state-1600: 支付成功
+    state-1700: 待评价
+    state-1800: 电话回访
+    state-1900: 办理完成
+    state-2000: 未办理结单
   modify:
     finish: 报修管理-报修待办-办结
     suspend: 报修管理-报修待办-暂停
-repairtodo:
-  repair-todo:
-    repair-id-default: 必填 ，报修人工单编号
-    repair-name-default: 必填,报修人姓名
-    tel-default: 必填，报修人电话
-    repair-type-default: 必填，报修类型
-    state-default: 必填，报修状态
-    repair-obj-type-default: 选填，报修位置，如3栋0单元3-201室
-    create-time-default: 选填，报修申请时间，如2023-05-31 23:18:02
-    repair-obj-context-default: 选填，报修内容，如疏通下水道
-    start-time-default: 选填，预约的报修开始时间，如2023-05-31 23:18:02
-    end-time-default: 选填，预约单报修结束时间，如2023-05-31 23:18:02
-    id: 报修id
-    idsc: 请输入报修工单编号
-    name: 姓名
-    namesc: 请输入报修人姓名
-    tel: 电话
-    telsc: 请输入报修人电话
-    type: 报修类型
-    typesc: 请输入报修类型
-    state: 状态
-    statesc: 请输入当前订单状态
+  field:
     query-all: 报修待办--分页查询获取待办列表
     delete: 报修待办--退单处理
     modify: 报修待办--改单处理
+    community_id: 小区ID
+    staff_id: 维修师傅ID
+    repair_id: 报修id
+    repair_name: 报修人姓名
+    tel: 电话
+    type: 报修类型
+    state: 状态
+    repair_obj_name: 位置（报修对象名称）
+    repair_type_name: 维修类型名称
+    appointment_time: 预约时间
+    start_time: 开始时间
+    end_time: 结束时间
+    create_time: 创建时间
+    finish_time: 完成时间
+    suspend_time: 暂停时间
+    repair_obj_type: 报修对象类型
+    context: 报修内容
+    state_detail: 状态详情
+
+    community_id_default: 需要传入账户id作为查询的参数，如：2025052665960005
+    staff_id_default: 需要传入员工id作为查询的参数，如：302025052626190081
+    repair_type_name_default: 请输入报修类型名称（如：电梯维修）
+    repair_id_default: 请输入维修ID（如：822025052766720091）
+    repair_name_default: 请输入报修人姓名（如：张三）
+    tel_default: 请输入报修人电话（如：13812345678）
+    repair_type_default: 请输入报修类型（如：房屋漏水）
+    state_default: 请输入报修状态（如：接单）

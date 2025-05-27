@@ -16,26 +16,26 @@ class RepairToDoJsonVO : public JsonVO<RepairToDoDTO::Wrapper>
 /**
  * 定义报修待办分页显示JsonVO对象，用于响应给客户端
  */
-class RepairToDoPageJsonVO : public JsonVO<RepairToDoDTO::Wrapper>
+class RepairToDoPageJsonVO : public JsonVO<RepairToDoPageDTO::Wrapper>
 {
-	DTO_INIT(RepairToDoPageJsonVO, JsonVO<RepairToDoDTO::Wrapper>);
+	DTO_INIT(RepairToDoPageJsonVO, JsonVO<RepairToDoPageDTO::Wrapper>);
 };
 
 /**
  * 列表显示JsonVO，用于响应给客户端的Json对象
  */
-template<class T>
-class ListRepairToDoPageJsonVO : public JsonVO<List<T>>
-{
-	DTO_INIT(ListRepairToDoPageJsonVO, JsonVO<List<T>>);
-public:
-	ListRepairToDoPageJsonVO() {
-		this->data = {};
-	}
-	void addData(T data) {
-		this->data->push_back(data);
-	}
-};
+//template<class T>
+//class ListRepairToDoPageJsonVO : public JsonVO<List<T>>
+//{
+//	DTO_INIT(ListRepairToDoPageJsonVO, JsonVO<List<T>>);
+//public:
+//	ListRepairToDoPageJsonVO() {
+//		this->data = {};
+//	}
+//	void addData(T data) {
+//		this->data->push_back(data);
+//	}
+//};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // ! _REPAIRTODOVO_H_

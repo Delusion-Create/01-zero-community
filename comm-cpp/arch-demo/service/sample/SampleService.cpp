@@ -18,7 +18,7 @@
 */
 #include "stdafx.h"
 #include "SampleService.h"
-#include "../../dao/sample/SampleDAO.h"
+#include "../../controller/dao/sample/SampleDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
