@@ -1,7 +1,11 @@
 package com.zeroone.star.parkmanage.service.impl;
 
-import com.zeroone.star.parkmanage.Mapper.ParkingInfoMapper;
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ObjectUtil;
+import com.zeroone.star.parkmanage.entity.ParkingSpace;
+import com.zeroone.star.parkmanage.mapper.ParkingSpaceMapper;
 import com.zeroone.star.parkmanage.service.IParkingInfoService;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +21,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class ParkingInfoServiceImpl implements IParkingInfoService {
 
-    private final ParkingInfoMapper parkingInfoMapper;
+    private final ParkingSpaceMapper parkingSpaceMapper;
 
     /**
      * 保存车位信息
@@ -26,13 +30,15 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
     @Override
     public void save(ParkingSpaceDTO parkingSpaceDTO) {
 		log.info("保存车位信息：{}", parkingSpaceDTO);
-		// 放透传
+		// 防止透传
 		parkingSpaceDTO.setPsId(null);
-		// 判断停车场存不存在
-		//parkingInfoMapper.selectById(parkingSpaceDTO.getPaId()).va
-		//if ( == null) {}
-        // 实现保存逻辑，例如：
-        // parkingInfoMapper.insert(parkingSpaceDTO);
+        ParkingSpace saveDo = BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
+        // defaultId
+        saveDo.setCommunityId("default");
+        if (parkingSpaceMapper.insert(saveDo) < 1) {
+            log.error("保存车位失败: {}", parkingSpaceDTO);
+            throw new RuntimeException("保存车位失败");
+        }
     }
 
     /**
@@ -41,8 +47,20 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
      */
     @Override
     public void update(ParkingSpaceDTO parkingSpaceDTO) {
-        // 实现更新逻辑，例如：
-        // parkingInfoMapper.updateById(parkingSpaceDTO);
+        log.info("修改车位信息: {}", parkingSpaceDTO);
+        // 判断存不存在
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(parkingSpaceDTO.getPsId());
+        if (ObjectUtil.isNull(parkingSpace)) {
+            throw new RuntimeException("车位信息不存在, 修改失败");
+        }
+
+        // 车位编码和车位类型
+
+        ParkingSpace updateDo = BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
+        if (parkingSpaceMapper.updateById(updateDo) < 1) {
+            log.error("修改车位信息失败: {}", parkingSpaceDTO);
+            throw new RuntimeException("修改车位信息失败");
+        }
     }
 
     /**
@@ -51,7 +69,13 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
      */
     @Override
     public void remove(Long psId) {
-        // 实现删除逻辑，例如：
-        // parkingInfoMapper.deleteById(psId);
+        // 判断存不存在
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        if (ObjectUtil.isNull(parkingSpace)) {
+            return;
+        }
+        if (parkingSpaceMapper.deleteById(psId) < 1) {
+            log.error("删除车位信息失败: {}", psId);
+        }
     }
 }
