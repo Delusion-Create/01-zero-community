@@ -2,10 +2,12 @@ package com.zeroone.star.orgmanager.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitAddDTO;
+import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.NoRelatedUnitQuery;
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQuery;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
 @Mapper
@@ -18,6 +20,15 @@ public interface RelatedUnitMapper {
     )
     void addRelatedUnit(RelatedUnitAddDTO relatedUnitAddDTO);
 
-    @Update("update zo_community.data_privilege_unit set status_cd = '0' where dp_unit_id = #{dpUnitId}")
+    @Update("update zo_community.data_privilege_unit set status_cd = '1' where dp_unit_id = #{dpUnitId}")
     void removeRelatedUnit(String dpUnitId);
+
+    Page<RelatedUnitVO> queryNoRelatedUnitList(NoRelatedUnitQuery query);
+
+    @Select("select community_id from zo_community.data_privilege where dp_id = #{dpId} and status_cd = #{statusCd}")
+    String getCommunityIdBydpId(String dpId, String statusCd);
+
+    String getUnitId(String unitNum, String floorNum);
+
+    String getFloorId(String unitNum, String floorNum);
 }

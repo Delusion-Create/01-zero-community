@@ -5,9 +5,38 @@
         select unit_num,floor_num
         from zo_community.data_privilege_unit
         <where>
+            <if test="dpId !=null and deId !=''">
+                and dp_id = #{dpId}
+            </if>
             <if test="statusCd != null and statusCd != ''">
                 and status_cd = #{statusCd}
             </if>
         </where>
     </select>
+    <select id="queryNoRelatedUnitList" resultType="com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO">
+        select a.floor_num,b.unit_num
+        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
+        <where>
+            <if test="statusCd != null and statusCd != ''">
+                and b.status_cd = #{statusCd}
+            </if>
+            <if test="floorNum != null and floorNum != ''">
+                and a.floor_num = #{floorNum}
+            </if>
+            <if test="unitNum != null and unitNum!= ''">
+                and b.unit_num = #{unitNum}
+            </if>
+        </where>
+    </select>
+    <select id="getUnitId" resultType="java.lang.String">
+        select b.unit_id
+        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
+        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0'
+    </select>
+    <select id="getFloorId" resultType="java.lang.String">
+        select b.floor_id
+        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
+        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0'
+    </select>
+
 </mapper>

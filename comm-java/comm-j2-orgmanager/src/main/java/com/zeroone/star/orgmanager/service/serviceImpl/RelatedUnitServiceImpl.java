@@ -1,6 +1,6 @@
 package com.zeroone.star.orgmanager.service.serviceImpl;
 
-import com.sun.xml.bind.v2.TODO;
+import cn.hutool.core.util.IdUtil;
 import com.zeroone.star.orgmanager.mapper.RelatedUnitMapper;
 import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -20,14 +20,15 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     private RelatedUnitMapper relatedUnitMapper;
     @Override
     public PageDTO<RelatedUnitVO> queryRelatedUnitList(RelatedUnitQuery query) {
-        query.setStatusCd("0");
         return PageDTO.create(relatedUnitMapper.queryRelatedUnitList(query));
     }
 
     @Override
     public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
-        // TODO：查询未关联单元需要找到社区楼栋与单元的关系表，然后根据条件查询未关联的单元
-        return null;
+        PageDTO<RelatedUnitVO> allUnitList = PageDTO.create(relatedUnitMapper.queryNoRelatedUnitList(query));
+        PageDTO<RelatedUnitVO> relatedUnitList = PageDTO.create(relatedUnitMapper.queryRelatedUnitList(query));
+        allUnitList.getRows().removeAll(relatedUnitList.getRows());
+        return allUnitList;
     }
 
     @Override
@@ -39,8 +40,13 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
         relatedUnitAddDTO.setStatusCd("0");
         relatedUnitAddDTO.setBId("-1");
         relatedUnitAddDTO.setCreateTime(createTimeStr);
-
-        // TODO：主键id(雪花算法),查询数据权限ID,查询楼栋ID,查询单元ID,查询小区ID,单元编号,楼栋编号
+        String statusCd = "0";
+        relatedUnitAddDTO.setCommunityId(relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd));
+        String  unitNum = relatedUnitAddDTO.getUnitNum();
+        String  floorNum = relatedUnitAddDTO.getFloorNum();
+        relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum));
+        relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum));
+        relatedUnitAddDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
         relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
         return "";
     }
