@@ -28,5 +28,5 @@ public interface PropertyManagementMapper {
 
     int updateByStoreId(@Param("dto") CompanyDTO dto);
 
-    List<JoinCommunityVO> queryJoinCommunityList(Long pageIndex, Long pageSize, JoinCommunityQuery query);
+    List<JoinCommunityVO> queryJoinCommunityList(@Param("pageIndex") Long pageIndex, @Param("pageSize") Long pageSize, @Param("query")  JoinCommunityQuery query);
 }
