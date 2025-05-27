@@ -34,7 +34,7 @@ HouseDTO::Wrapper HouseService::getHouseByroom_id(const std::string& room_id)
 
     // 查询到数据转换成DTO
     auto dto = HouseDTO::createShared();
-    ZO_STAR_DOMAIN_DO_TO_DTO_1(dto,res,room_id, RoomId,room_num, RoomNum,unit_id, UnitId,layer, Layer,section, Section,apartment, Apartment,built_up_area, BuiltUpArea,state, State);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, room_id, RoomId, b_id, BId, room_num, RoomNum, unit_id, UnitId, layer, Layer, built_up_area, BuiltUpArea, fee_coefficient, FeeCoefficient, remark, Remark, state, State, room_type, RoomType, room_area, RoomArea);
     return dto;
 }
 
@@ -43,27 +43,17 @@ string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
     // 组装DO数据
     HouseDO data;
     // 移除 RoomId 映射，确保 roomId 由服务端生成
-    ZO_STAR_DOMAIN_DTO_TO_DO(
-        data, dto,
-       // RoomId, room_id,
-        BId, b_id,
-        RoomNum, room_num,          // 房屋编号（必填）
-        UnitId, unit_id,            // 单元ID（必填）
-        Layer, layer,              // 层数（必填）
-        Section, section,          // 室（非必填）
-        Apartment, apartment,      // 户型（必填）
-        BuiltUpArea, built_up_area,  // 建筑面积（必填）
-        FeeCoefficient, fee_coefficient, // 算费系数（默认值 1.0）
-        Remark, remark,  
-        //CreateTime,create_time,
-        State, state,              // 房屋状态（必填）
-        RoomType, room_type,        // 房屋类型（必填）
-        RoomArea, room_area                 // 业务ID（非必填）   
-                   
-    );
+	ZO_STAR_DOMAIN_DTO_TO_DO(
+		data, dto,BId, b_id,RoomNum, room_num,UnitId, unit_id,Layer, layer,BuiltUpArea, built_up_area,FeeCoefficient, fee_coefficient,RoomArea, room_area,State, state,RoomType, room_type,Remark, remark
+	);
+
     // 生成ID
     UuidFacade uf;
-    data.setRoomId(uf.genUuid());
+	std::string uuid = uf.genUuid();
+	if (uuid.size() > 30) {
+		uuid = uuid.substr(0, 30);
+	}
+	data.setRoomId(uuid);
     // 设置创建人
     //data.setCreateBy(dto->getPayload()->getUsername());
     // 设置创建时间
@@ -71,7 +61,6 @@ string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
     // 执行数据添加
     HouseDAO dao;
     return dao.insert(data) == 1 ? data.getRoomId() : "";
- 
 }
 
 //bool HouseService::updateData(const HouseDTO::Wrapper& dto)

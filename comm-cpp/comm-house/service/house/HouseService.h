@@ -38,7 +38,7 @@ public:
      * @param query 查询条件
      * @return 分页结果
      */
-    //HousePageDTO::Wrapper listHouses(const HouseQuery::Wrapper& query);
+    HousePageDTO::Wrapper listHouses(const HouseQuery::Wrapper& query);
 
     /**
      * 根据房屋ID查询详细信息

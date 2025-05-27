@@ -32,63 +32,65 @@ class HouseQuery : public PageQuery
 {
     DTO_INIT(HouseQuery, PageQuery);
 
-    // 房屋基本信息查询条件
-    DTO_FIELD(String, room_id);        // 房屋编号
-    DTO_FIELD_INFO(room_id) {
-        info->description = ZH_WORDS_GETTER("house.field.room_id");
-    }
+	DTO_FIELD(String, room_id);             // 房屋ID（非必填，服务端生成）
+	DTO_FIELD_INFO(room_id) {
+		info->description = ZH_WORDS_GETTER("house.field.room_id");
+		info->required = false;
+	}
 
-    DTO_FIELD(String, b_id);        // 房屋编号
-    DTO_FIELD_INFO(b_id) {
-        info->description = ZH_WORDS_GETTER("house.field.b_id");
-    }
+	DTO_FIELD(String, b_id);                // 楼栋ID（必填）
+	DTO_FIELD_INFO(b_id) {
+		info->description = ZH_WORDS_GETTER("house.field.bid");
+	}
 
-    DTO_FIELD(String, room_num);        // 房屋编号
-    DTO_FIELD_INFO(room_num) {
-        info->description = ZH_WORDS_GETTER("house.field.room_num");
-    }
+	DTO_FIELD(String, room_num);            // 房号（必填）
+	DTO_FIELD_INFO(room_num) {
+		info->description = ZH_WORDS_GETTER("house.field.room_num");
+	}
 
-    DTO_FIELD(String, unit_id);         // 单元ID
-    DTO_FIELD_INFO(unit_id) {
-        info->description = ZH_WORDS_GETTER("house.field.unit_id");
-    }
+	DTO_FIELD(String, unit_id);             // 单元ID（必填）
+	DTO_FIELD_INFO(unit_id) {
+		info->description = ZH_WORDS_GETTER("house.field.unit_id");
+	}
 
-    DTO_FIELD(String, layer);          // 层数
-    DTO_FIELD_INFO(layer) {
-        info->description = ZH_WORDS_GETTER("house.field.layer");
-    }
+	DTO_FIELD(String, layer);               // 层数（必填）
+	DTO_FIELD_INFO(layer) {
+		info->description = ZH_WORDS_GETTER("house.field.layer");
+	}
 
-    DTO_FIELD(Int32, section);         // 室
-    DTO_FIELD_INFO(section) {
-        info->description = ZH_WORDS_GETTER("house.field.section");
-    }
 
-    DTO_FIELD(String, apartment);      // 户型
-    DTO_FIELD_INFO(apartment) {
-        info->description = ZH_WORDS_GETTER("house.field.apartment");
-    }
+	DTO_FIELD(Float64, built_up_area);      // 建筑面积（必填）
+	DTO_FIELD_INFO(built_up_area) {
+		info->description = ZH_WORDS_GETTER("house.field.built_up_area");
+	}
 
-    // 状态相关查询条件
-    DTO_FIELD(String, status_cd);       // 数据状态
-    DTO_FIELD_INFO(status_cd) {
-        info->description = ZH_WORDS_GETTER("house.field.status_cd");
-    }
+	DTO_FIELD(Float64, fee_coefficient);    // 算费系数（必填）
+	DTO_FIELD_INFO(fee_coefficient) {
+		info->description = ZH_WORDS_GETTER("house.field.fee_coeff");
+	}
 
-    DTO_FIELD(String, state);          // 房屋状态
-    DTO_FIELD_INFO(state) {
-        info->description = ZH_WORDS_GETTER("house.field.state");
-    }
+	DTO_FIELD(String, remark);              // 备注（非必填）
+	DTO_FIELD_INFO(remark) {
+		info->description = ZH_WORDS_GETTER("house.field.remark");
+	}
 
-    // 面积范围查询
-    DTO_FIELD(Float64, minbuilt_up_area);// 最小建筑面积
-    DTO_FIELD_INFO(minbuilt_up_area) {
-        info->description = ZH_WORDS_GETTER("house.field.min_built_up_area");
-    }
 
-    DTO_FIELD(Float64, maxbuilt_up_area);// 最大建筑面积
-    DTO_FIELD_INFO(maxbuilt_up_area) {
-        info->description = ZH_WORDS_GETTER("house.field.max_built_up_area");
-    }
+	DTO_FIELD(String, state);               // 房屋状态（必填）
+	DTO_FIELD_INFO(state) {
+		info->description = ZH_WORDS_GETTER("house.field.state");
+	}
+
+	DTO_FIELD(String, room_type);           // 房屋类型（必填）
+	DTO_FIELD_INFO(room_type) {
+		info->description = ZH_WORDS_GETTER("house.field.room_type");
+	}
+
+	DTO_FIELD(Float64, room_area);          // 室内面积（必填）
+	DTO_FIELD_INFO(room_area) {
+		info->description = ZH_WORDS_GETTER("house.field.room_area");
+	}
+
+
 };
 
 #include OATPP_CODEGEN_END(DTO)

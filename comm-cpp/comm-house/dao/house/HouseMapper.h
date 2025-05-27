@@ -33,25 +33,17 @@ public:
     {
         HouseDO data;
 
-        data.setRoomId(resultSet->getString(1));      // roomid
-        data.setBId(resultSet->getString(2));         // bid
-        data.setRoomNum(resultSet->getString(3));     // roomnum
-        data.setUnitId(resultSet->getString(4));      // unitid
-        data.setLayer(resultSet->getString(5));       // layer
-        data.setSection(resultSet->getInt(6));        // section
-        data.setApartment(resultSet->getString(7));   // apartment
-        data.setBuiltUpArea(resultSet->getDouble(8)); // builduparea
-        data.setFeeCoefficient(resultSet->getDouble(9)); // feecoefficient
-        data.setUserId(resultSet->getString(10));     // userid
-        data.setRemark(resultSet->getString(11));     // remark
-        //data.setCreateTime(resultSet->getString(12)); // createtime
-        data.setStatusCd(resultSet->getString(13));   // statuscd
-        data.setState(resultSet->getString(14));      // state
-        data.setCommunityId(resultSet->getString(15));// communityid
-        data.setRoomType(resultSet->getString(16));   // roomtype
-        data.setRoomSubType(resultSet->getString(17));// roomsubtype
-        data.setRoomArea(resultSet->getDouble(18));   // roomarea
-        data.setRoomRent(resultSet->getDouble(19));   // roomrent
+        data.setRoomId(resultSet->getString("room_id"));
+        data.setBId(resultSet->getString("b_id"));
+        data.setRoomNum(resultSet->getString("room_num"));
+        data.setUnitId(resultSet->getString("unit_id"));
+        data.setLayer(resultSet->getString("layer"));
+        data.setBuiltUpArea(resultSet->getDouble("built_up_area"));
+        data.setFeeCoefficient(resultSet->getDouble("fee_coefficient"));
+        data.setRemark(resultSet->getString("remark"));
+        data.setState(resultSet->getString("state"));
+        data.setRoomType(resultSet->getString("room_type"));
+        data.setRoomArea(resultSet->getDouble("room_area"));
         return data;
     }
 };
@@ -66,26 +58,17 @@ public:
     {
         auto data = std::make_shared<HouseDO>();
 
-        data->setRoomId(resultSet->getString(1));      // roomid
-        data->setBId(resultSet->getString(2));         // bid
-        data->setRoomNum(resultSet->getString(3));     // roomnum
-        data->setUnitId(resultSet->getString(4));      // unitid
-        data->setLayer(resultSet->getString(5));       // layer
-        data->setSection(resultSet->getInt(6));        // section
-        data->setApartment(resultSet->getString(7));   // apartment
-        data->setBuiltUpArea(resultSet->getDouble(8)); // builduparea
-        data->setFeeCoefficient(resultSet->getDouble(9)); // feecoefficient
-        data->setUserId(resultSet->getString(10));     // userid
-        data->setRemark(resultSet->getString(11));     // remark
-        //data->setCreateTime(resultSet->getString(12)); // createtime
-        data->setStatusCd(resultSet->getString(13));   // statuscd
-        data->setState(resultSet->getString(14));      // state
-        data->setCommunityId(resultSet->getString(15));// communityid
-        data->setRoomType(resultSet->getString(16));   // roomtype
-        data->setRoomSubType(resultSet->getString(17));// roomsubtype
-        data->setRoomArea(resultSet->getDouble(18));   // roomarea
-        data->setRoomRent(resultSet->getDouble(19));   // roomrent
-        return data;
+        data->setRoomId(resultSet->getString("room_id"));
+        data->setBId(resultSet->getString("b_id"));
+        data->setRoomNum(resultSet->getString("room_num"));
+        data->setUnitId(resultSet->getString("unit_id"));
+        data->setLayer(resultSet->getString("layer"));
+        data->setBuiltUpArea(resultSet->getDouble("built_up_area"));
+        data->setFeeCoefficient(resultSet->getDouble("fee_coefficient"));
+        data->setRemark(resultSet->getString("remark"));
+        data->setState(resultSet->getString("state"));
+        data->setRoomType(resultSet->getString("room_type"));
+        data->setRoomArea(resultSet->getDouble("room_area"));
 
         return data;
     }
