@@ -1,0 +1,16 @@
+#ifndef _CANCELLATIONFEESERVICE_H_
+#define _CANCELLATIONFEESERVICE_H_
+#include"domain/vo/fee_cancellations/CancellationFeeVO.h"
+#include"domain/dto/fee_cancellations/CancellationFeeDTO.h"
+#include"domain/query/fee_cancellations/CancellationFeeQuery.h"
+#include "Macros.h"
+#include"domain/do/fee_cancellations/CancellationFeeDO.h"
+#include"dao/fee_cancellations/CancellationFeeDAO.h"
+#include"dao/fee_cancellations/CancellationFeeMapper.h"
+class CancellationFeeService
+{
+	public:
+	//分页查询所有数据
+		CancellationFeePageDTO::Wrapper listAll(const CancellationFeeQuery::Wrapper& query);
+};
+#endif
