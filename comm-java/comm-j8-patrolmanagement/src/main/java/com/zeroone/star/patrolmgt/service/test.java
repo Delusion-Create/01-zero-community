@@ -1,6 +1,8 @@
 package com.zeroone.star.patrolmgt.service;
 
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import com.zeroone.star.patrolmgt.mapper.RoutePointRelMapper;
 
 public class test {
+
+
 }

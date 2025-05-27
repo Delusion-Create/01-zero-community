@@ -2,6 +2,7 @@ package com.zeroone.star.patrolmgt.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -19,13 +20,14 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("inspection_route_point_rel")
-public class RoutePointRel implements Serializable {
+public class yuxixia_DO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
      * inspection_route and point relation ID
      */
+    @TableId
     private String irpRelId;
 
     /**

@@ -8,9 +8,9 @@ import lombok.Data;
 @Data
 public class AddRoutePointRelListDTO {
 
-    @ApiModelProperty(value = "巡检路线id",  example = "132025051679800029")
+    @ApiModelProperty(value = "巡检路线id",  example = "132025051679800029" , required = true )
     private  String inspectionId;//巡检点id
-    @ApiModelProperty(value = "巡检点状态",  example = "0")
+    @ApiModelProperty(value = "巡检点状态",  example = "0" ,required = true)
     private String statusCd;//巡检点状态
 
 
