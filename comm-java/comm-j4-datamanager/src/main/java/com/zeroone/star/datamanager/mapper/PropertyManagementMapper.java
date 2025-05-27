@@ -3,11 +3,12 @@ package com.zeroone.star.datamanager.mapper;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
-//@Mapper
+@Mapper
 public interface PropertyManagementMapper {
 
     List<CompanyVO> queryCompanyList(@Param("query") CompanyQuery query);

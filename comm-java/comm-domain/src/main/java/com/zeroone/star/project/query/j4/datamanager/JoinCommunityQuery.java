@@ -12,6 +12,10 @@ import lombok.Data;
 @Data
 @ApiModel("查询加入小区列表")
 public class JoinCommunityQuery {
-    @ApiModelProperty(value = "业务id", example = "10202305221014333605000192",  required = true)
+    @ApiModelProperty(value = "物业id", example = "10202305221014333605000192",  required = true)
     private String communityMemberId;
+    @ApiModelProperty(value = "小区id", example = "2024022692080516",  required = false)
+    private String communityId;
+    @ApiModelProperty(value = "小区名称", example = "YF小区",  required = false)
+    private String communityName;
 }
