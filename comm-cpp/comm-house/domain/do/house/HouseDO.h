@@ -37,7 +37,7 @@ class HouseDO
 	// 房屋位置
 	//CC_SYNTHESIZE(string, address, Address);
 	// 房屋面积
-	CC_SYNTHESIZE(int, area, Area);
+	CC_SYNTHESIZE(string, area, Area);
 	// 购房时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
 	
@@ -46,7 +46,7 @@ public:
 		id = "";
 		name = "";
 		doorNumber = "";
-		area = -1;
+		area = "";
 		phoneNumber = "";
 	}
 };

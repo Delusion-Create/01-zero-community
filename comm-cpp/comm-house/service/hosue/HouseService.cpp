@@ -24,6 +24,7 @@
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "SimpleDateTimeFormat.h"
+#include "algorithm"
 
 
 
@@ -51,6 +52,8 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Area, area, DoorNumber, doorNumber, PhoneNumber, phoneNumber);
 	// 生成ID
 	UuidFacade uf;
+	//auto raw = uf.genUuid();
+	//raw.erase(std::remove(raw.begin(), raw.end(), '-'), raw.end()); // 去掉UUID中的'-'字符
 	data.setId(uf.genUuid());
 	// 设置创建人
 	// data.setName(dto->getPayload()->getUsername());

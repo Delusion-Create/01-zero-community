@@ -49,7 +49,7 @@ class HouseAddDTO : public oatpp::DTO
 	}
 
 	// Ãæ»ý
-	DTO_FIELD(Int32, area);
+	DTO_FIELD(String, area);
 	DTO_FIELD_INFO(area) {
 		info->description = ZH_WORDS_GETTER("house.home.area.summary");
 	}

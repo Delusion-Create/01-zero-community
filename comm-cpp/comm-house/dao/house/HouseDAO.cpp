@@ -43,18 +43,15 @@ int HouseDAO::insert(const HouseDO& iObj)
 	// 如果是MySQL数据库，字段名需要加上``
 	// 如果是Oracle数据库，字段名需要加上""
 	// 如果是SQL Server数据库，字段名需要加上[]
-	std::cout<<endl << "HouseDAO::insert() called with id: " << iObj.getId() << ", name: " << iObj.getName()
-		<< ", doorNumber: " << iObj.getDoorNumber() << ", phoneNumber: " << iObj.getPhoneNumber()
-		<< ", area: " << iObj.getArea() << endl;
 
-	string sql = "INSERT INTO `s_store_house` (`house_id`, `house_name`, `house_num`, `house_phone`,`house_area`) VALUES (?, ?, ?, ?, ?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%i", iObj.getId(), iObj.getName(),iObj.getDoorNumber(), iObj.getPhoneNumber(), iObj.getArea());
+	string sql = "INSERT INTO `s_store_house` (`house_id`, `house_name`, `house_num`, `house_phone`,`house_area`,`fee_type_cd`,`fee_price`,`user_id`,`create_time`,`update_time`) VALUES (?, ?, ?, ?, ?,'8001','1000','800625487', ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s", iObj.getId(), iObj.getName(), iObj.getDoorNumber(), iObj.getPhoneNumber(), iObj.getArea(), iObj.getCreateTime(), iObj.getCreateTime()); //插入时创建和更新时间相同
 }
 
 int HouseDAO::update(const HouseDO& uObj)
 {
 	string sql = "UPDATE `s_store_house` SET `house_name`=?, `house_num`=?, `house_phone`=?, `house_area`=?, WHERE `house_id`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%s%d%s", uObj.getName(), uObj.getDoorNumber(), uObj.getPhoneNumber(), uObj.getArea(), uObj.getId());
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s", uObj.getName(), uObj.getDoorNumber(), uObj.getPhoneNumber(), uObj.getArea(), uObj.getId());
 }
 
 int HouseDAO::deleteById(std::string id)
