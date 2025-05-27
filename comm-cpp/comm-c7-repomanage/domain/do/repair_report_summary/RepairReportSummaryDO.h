@@ -58,7 +58,7 @@ public:
 		statusCd = "";
 		examineValue = "";
 	}
-	RepairReportSummaryDO(string, staffId, string, staffName, string, statusCd, string, examineValue) {
+	RepairReportSummaryDO(string staffId, string staffName, string statusCd, string examineValue) {
 		this->staffId = staffId;
 		this->staffName = staffName;
 		this->statusCd = statusCd;
