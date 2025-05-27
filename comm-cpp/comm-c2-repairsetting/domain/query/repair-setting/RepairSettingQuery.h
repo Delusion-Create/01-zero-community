@@ -25,7 +25,7 @@ class RepairSettingGetQuery : public PageQuery
 	// 区域（小区分片ID）区域: public_area（非房屋T，房屋F)
 	API_DTO_FIELD_DEFAULT(String, public_area, ZH_WORDS_GETTER("repairsetting.repair-controller.id"));
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-	API_DTO_FIELD_DEFAULT(String, visit_flag, ZH_WORDS_GETTER("repairsetting.repair-controller.visit"));
+	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-controller.visit"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

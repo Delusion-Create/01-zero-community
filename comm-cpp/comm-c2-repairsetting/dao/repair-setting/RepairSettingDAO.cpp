@@ -17,7 +17,7 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQu
 	if (query->repair_way)
 	{
 		sqlCondition << " AND `repair_way`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->repair_way.getValue(ZH_WORDS_GETTER("repairsetting.repair-default.repway")));
+		SQLPARAMS_PUSH(params, "s", std::string, query->repair_way.getValue("200"));
 	}
 
 	// 报修类型设置(改一下)
@@ -35,10 +35,10 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQu
 	}
 
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-	if (query->visit_flag)
+	if (query->return_visit_flag)
 	{
-		sqlCondition << " AND `visit_flag`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->visit_flag.getValue(ZH_WORDS_GETTER("repairsetting.repair-default.visit")));
+		sqlCondition << " AND `return_visit_flag`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->return_visit_flag.getValue("003"));
 	}
 
 	return sqlCondition.str();
@@ -58,7 +58,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 {
 	SqlParams params;
 	// 创建查询语句
-	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,visit_flag,create_time FROM r_repair_setting ";
+	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,repair_setting_type,create_time FROM r_repair_setting ";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
 	// 构建排序语句（以创建时间排序（还没搞代码）表中无修改时间）

@@ -33,7 +33,7 @@ public:
 		// 区域（小区分片ID）(修改)
 		API_DEF_ADD_QUERY_PARAMS(String, "public_area", ZH_WORDS_GETTER("repairsetting.repair-controller.outid"), ZH_WORDS_GETTER("repairsetting.repair-controller.id"), false);
 		// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
-		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_setting_type", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), false);
 	}
 	// 定义查询所有用户信息接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetQuery, executeRepairSettingQueryAll(query));
