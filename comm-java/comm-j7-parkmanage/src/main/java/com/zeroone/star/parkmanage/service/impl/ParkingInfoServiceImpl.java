@@ -51,16 +51,21 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
         // 判断存不存在
         ParkingSpace parkingSpace = parkingSpaceMapper.selectById(parkingSpaceDTO.getPsId());
         if (ObjectUtil.isNull(parkingSpace)) {
+            log.error("车位信息不存在, 修改失败: {}", parkingSpaceDTO);
             throw new RuntimeException("车位信息不存在, 修改失败");
         }
 
-        // 车位编码和车位类型
-
-        ParkingSpace updateDo = BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
-        if (parkingSpaceMapper.updateById(updateDo) < 1) {
+        if (parkingSpaceMapper.updateById(getParkingSpaceDo(parkingSpaceDTO)) < 1) {
             log.error("修改车位信息失败: {}", parkingSpaceDTO);
             throw new RuntimeException("修改车位信息失败");
         }
+    }
+
+    private static ParkingSpace getParkingSpaceDo(ParkingSpaceDTO parkingSpaceDTO) {
+        // 车位编码和车位类型不能修改
+        parkingSpaceDTO.setNum(null);
+        parkingSpaceDTO.setParkingType(null);
+		return BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
     }
 
     /**
@@ -72,6 +77,7 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
         // 判断存不存在
         ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
         if (ObjectUtil.isNull(parkingSpace)) {
+            log.info("车位信息不存在, 没有进行删除操作, 直接返回: {}", psId);
             return;
         }
         if (parkingSpaceMapper.deleteById(psId) < 1) {
