@@ -12,7 +12,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import java.util.List;
 
 public interface SchedulingService {
-
     /**
      * 获取排班设置名称列表
      * @return

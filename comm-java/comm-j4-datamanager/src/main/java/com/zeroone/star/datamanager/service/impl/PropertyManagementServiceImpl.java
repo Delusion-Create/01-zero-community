@@ -99,7 +99,6 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
             throw new RuntimeException("未找到该公司，修改失败");
         }
     }
-
     /**
      * 分页查询加入小区列表
      * @param query

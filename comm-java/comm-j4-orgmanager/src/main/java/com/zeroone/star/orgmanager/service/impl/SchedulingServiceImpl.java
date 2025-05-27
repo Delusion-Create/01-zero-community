@@ -35,7 +35,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Service
 public class SchedulingServiceImpl implements SchedulingService {
     private static final AtomicInteger COUNTER = new AtomicInteger(0); // 原子计数器（处理同一毫秒内的并发）
-
     @Resource
     private SchedulingMapper schedulingMapper;
     @Autowired
@@ -44,7 +43,6 @@ public class SchedulingServiceImpl implements SchedulingService {
     private ScheduleClassesTimeMapper scheduleClassesTimeMapper;
     @Autowired
     private ClassesTimeMapper classesTimeMapper;
-
     @Override
     public List<SettingNameDTO> listName() {
         //从数据库中读取排班设置名称列表
@@ -102,7 +100,6 @@ public class SchedulingServiceImpl implements SchedulingService {
                     ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
                     scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
                 }
-
             }
         }
 
@@ -158,7 +155,6 @@ public class SchedulingServiceImpl implements SchedulingService {
                     ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
                     scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
                 }
-
             }
         }
         return true;

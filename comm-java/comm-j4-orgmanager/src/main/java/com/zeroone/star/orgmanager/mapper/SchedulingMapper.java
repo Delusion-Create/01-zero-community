@@ -7,7 +7,6 @@ import com.zeroone.star.orgmanager.service.impl.SchedulingServiceImpl;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
-import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -28,7 +27,6 @@ public interface SchedulingMapper {
 
     @Select("select * from schedule_classes where schedule_id=#{dId}")
     ScheduleClasses selectScheduleById(String dId);
-
 
      //TODO 补充
      @Update("update schedule_classes set status_cd=1 where shcedule_id=#{scheduleId}")

@@ -10,7 +10,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.*;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -27,7 +26,6 @@ import java.util.List;
 public interface SchedulingApis {
 
     /**
-<<<<<<< HEAD
      * 功能：
      * 获取排班设置名称列表
      *

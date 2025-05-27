@@ -12,11 +12,11 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author zhangdashuai
- * @since 2025-05-21
+ * @author Alisa
+ * @since 2025-05-25
  */
 @Getter
 @Setter
@@ -28,22 +28,25 @@ public class TDict implements Serializable {
     /**
      * id
      */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
     private Integer id;
 
     /**
      * 表字段状态 取值
      */
+    @TableField(fill = FieldFill.UPDATE)
     private String statusCd;
 
     /**
      * 名称
      */
+    @TableField(fill = FieldFill.UPDATE)
     private String name;
 
     /**
      * 描述
      */
+    @TableField(fill = FieldFill.UPDATE)
     private String description;
 
     /**
@@ -52,12 +55,16 @@ public class TDict implements Serializable {
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
+    /**
+     * 表名
+     */
+    @TableField(fill = FieldFill.UPDATE)
     private String tableName;
 
     /**
      * 表字段说明
      */
+    @TableField(fill = FieldFill.UPDATE)
     private String tableColumns;
-
 
 }

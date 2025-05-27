@@ -67,6 +67,4 @@ public class UOrgStaffRel implements Serializable {
      * 商户ID
      */
     private String storeId;
-
-
 }

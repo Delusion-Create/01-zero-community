@@ -5,7 +5,6 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
@@ -39,7 +38,6 @@ public interface PropertyManagementService {
      * @return
      */
     void modifyCompany(CompanyDTO dto) throws Exception;
-
     /**
      * 分页查询加入小区列表
      * @param query

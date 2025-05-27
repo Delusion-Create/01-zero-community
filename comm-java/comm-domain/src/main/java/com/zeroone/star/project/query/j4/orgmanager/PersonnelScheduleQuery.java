@@ -9,7 +9,11 @@ import java.time.LocalDate;
 
 @Data
 @ApiModel("获取人员排班列表（条件+分页）")
+<<<<<<< HEAD
 public class PersonnelScheduleQuery extends PageQuery {
+=======
+public class PersonnelScheduleQuery {
+>>>>>>> j4-Alisa
 
     @ApiModelProperty(value = "姓名",  example = "李四")
     private String name;
