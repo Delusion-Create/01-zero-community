@@ -67,9 +67,9 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
         // 执行分页查询
         IPage<PersonnelSchedulingVO> result = schedulingTableMapper.selectAttendanceSchedule(page, query);
 
-        // 设置 scheduleInfo（班次+时间）
+        // 设置 scheduleDetail
         for (PersonnelSchedulingVO vo : result.getRecords()) {
-            vo.setScheduleInfo(vo.getClassesName() + " " + vo.getScheduleTime());
+            vo.setScheduleDetails(vo.getScheduleDetails());
         }
 
         // 转换为自定义分页对象

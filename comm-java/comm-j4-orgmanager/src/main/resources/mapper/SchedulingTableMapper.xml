@@ -10,7 +10,6 @@
     </sql>
 
     <resultMap id="ScheduleResultMap" type="com.zeroone.star.project.vo.j4.orgmanager.PersonnelSchedulingVO">
-        <result column="staff_id" property="staffId" />
         <result column="staff_name" property="staffName" />
         <result column="attendanceDate" property="attendanceDate" jdbcType="DATE" />
         <result column="shift_name" property="classesName" /> <!-- 移除多余的 < -->
