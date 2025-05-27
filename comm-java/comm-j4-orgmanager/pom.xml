@@ -37,10 +37,27 @@
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-domain</artifactId>
         </dependency>
+        <!-- druid-->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+        </dependency>
+        <!-- mybatis -->
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>3.5.16</version>
+        </dependency>
         <!-- comm-apis -->
         <dependency>
             <groupId>com.zeroone.star</groupId>
             <artifactId>comm-apis</artifactId>
+        </dependency>
+        <!-- pageHelper  -->
+        <dependency>
+            <groupId>com.github.pagehelper</groupId>
+            <artifactId>pagehelper</artifactId>
+            <version>5.3.3</version>
         </dependency>
         <!-- mybatis plus -->
         <dependency>
