@@ -74,4 +74,31 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
         }
         return JsonVO.success(contractDTO.getContractTypeId());
     }
+
+    @Override
+    public JsonVO<String> addContractType(ContractTypeDTO dto) {
+        //用mapstruct将dto转为do
+        ContractType contractType = msContractTypeMapper.toContractType(dto);
+//        contractType.setStoreId("2323232323");
+        //进行数据插入
+        int insert = baseMapper.insert(contractType);
+        if(insert == 0){
+            //插入失败
+            return JsonVO.fail("新增失败");
+        }
+        //插入成功
+        return JsonVO.success("新增成功");
+    }
+
+    @Override
+    public JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO) {
+        //用mapstruct将dto转为do
+        ContractType contractType = msContractTypeMapper.toContractType(contractTypeDTO);
+        //进行数据修改
+        int updateById = baseMapper.updateById(contractType);
+        if(updateById == 0){
+            return JsonVO.fail("修改失败");
+        }
+        return JsonVO.success("修改成功");
+    }
 }

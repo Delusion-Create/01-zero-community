@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 public class ContractTypeSpecDTO {
     @ApiModelProperty(value = "合同类型号",example = "812025051827870055")
-    private Integer contractTypeId;
+    private String contractTypeId;
 
     @ApiModelProperty(value = "总页数", example = "100")
     private Integer records;
@@ -32,9 +32,9 @@ public class ContractTypeSpecDTO {
 
     @ApiModelProperty(value = "总条数", example = "100000")
     protected Long total;
-
+    @ApiModelProperty(value = "规格ID",example = "822020101329660070")
     private String specCd;
-
+    @ApiModelProperty(value = "数据状态，详细参考c_status表，0：在用，1:失效")
     private Integer statusCd;
 
     @ApiModelProperty(value = "说明", example = "123")

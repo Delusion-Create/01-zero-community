@@ -25,10 +25,11 @@ import javax.validation.Valid;
 public class ContractPartyAController implements ContractPartyAApis {
     @PostMapping("/save-contract-partya")
     @ApiOperation(value = "添加合同甲方", notes = "添加新的合同甲方信息")
+    //TODO 有两个不是必需
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "partyA", value = "合同甲方名称", required = true, example = "爱情物业公司1", paramType = "body", dataType = "string"),
+            @ApiImplicitParam(name = "partyA", value = "合同甲方名称", required = false, example = "爱情物业公司1", paramType = "body", dataType = "string"),
             @ApiImplicitParam(name = "AContacts", value = "合同甲方联系人名称", required = true, example = "张菲菲", paramType = "body", dataType = "string"),
-            @ApiImplicitParam(name = "ALink", value = "合同甲方联系人联系电话", required = true, example = "18909711443", paramType = "body", dataType = "string")
+            @ApiImplicitParam(name = "ALink", value = "合同甲方联系人联系电话", required = false, example = "18909711443", paramType = "body", dataType = "string")
     })
     @Override
     public JsonVO<String> addContractPartya(@RequestBody @Valid ContractPartyaAddDTO addDto) {

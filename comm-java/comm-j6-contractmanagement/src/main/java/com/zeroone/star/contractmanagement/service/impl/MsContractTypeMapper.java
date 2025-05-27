@@ -1,6 +1,7 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
 import com.zeroone.star.contractmanagement.entity.ContractType;
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 import org.mapstruct.Mapper;
@@ -25,4 +26,10 @@ public interface MsContractTypeMapper {
      */
     ContractTypeNameVO toContractTypeNameVO(ContractType contractType);
 
+    /**
+     * 将ContractTypeDTO对象转换为ContractType对象
+     * @param dto
+     * @return
+     */
+    ContractType toContractType(ContractTypeDTO dto);
 }

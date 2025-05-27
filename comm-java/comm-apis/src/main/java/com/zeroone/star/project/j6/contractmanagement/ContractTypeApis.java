@@ -2,6 +2,7 @@ package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
@@ -70,7 +71,7 @@ public interface ContractTypeApis {
      * @param specCd 合同类型编号
      * @return 返回删除结果
      */
-    JsonVO<String> deleteContractTypeExtend(String specCd);
+    JsonVO<String> deleteContractTypeExtend(ContractTypeSpecDTO contractTypeSpecDTO);
 
     /**
      * 获取合同类型模板

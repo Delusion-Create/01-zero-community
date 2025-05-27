@@ -25,4 +25,8 @@ public interface IContractTypeService extends IService<ContractType> {
     JsonVO<List<ContractTypeNameVO>> listContractTypeNames();
 
     JsonVO<String> removeContractType(ContractTypeDTO contractDTO);
+
+    JsonVO<String> addContractType(ContractTypeDTO dto);
+
+    JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO);
 }

@@ -13,6 +13,5 @@ public interface MsContractTypeSpecMapper {
      * @return
      */
     ContractTypeSpecVO toContractTypeSpecVO(ContractTypeSpec record);
-    ContractTypeSpecDTO contractTypeSpecToDTO(ContractTypeSpec cts);
 
 }

@@ -19,7 +19,7 @@ import java.util.Date;
 @NoArgsConstructor
 public class ContractTypeDTO {
     @ApiModelProperty(value = "审计号", example = "1001")
-    private Integer audit;
+    private String audit;
 
     @ApiModelProperty(value = "审计名", example = "审核")
     @NotBlank(message = "审计名不能为空")
@@ -30,7 +30,7 @@ public class ContractTypeDTO {
     private String communityId;
 
     @ApiModelProperty(value = "合同类型号", example = "812025051807070581")
-    @NotBlank(message = "合同类型号不能为空")
+//    @NotBlank(message = "合同类型号不能为空")
     private String  contractTypeId;
 
     @ApiModelProperty(value = "合同类型创建时间", example = "2025-05-18 16:27:08")
@@ -44,7 +44,7 @@ public class ContractTypeDTO {
     private Integer statusCd;
 
     @ApiModelProperty(value = "商店号", example = "102025040775320034")
-    @NotBlank(message = "商店号不能为空")
+//    @NotBlank(message = "商店号不能为空")
     private String storeId;
 
     @ApiModelProperty(value = "合同类型名", example = "zszs")

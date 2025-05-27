@@ -37,9 +37,7 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         if (specCd == null || specCd.isEmpty()) {
             return false;
         }
-
         int deletedRows = baseMapper.deleteById(specCd);
-
         return deletedRows > 0;
     }
     @Override

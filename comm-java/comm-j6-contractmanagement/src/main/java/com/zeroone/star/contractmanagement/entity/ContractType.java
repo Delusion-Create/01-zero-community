@@ -25,7 +25,7 @@ public class ContractType implements Serializable {
     /**
      * ID
      */
-    @TableId(type = IdType.ASSIGN_UUID)
+    @TableId(value = "contract_type_id",type = IdType.ASSIGN_ID)
     private String contractTypeId;
 
     /**
