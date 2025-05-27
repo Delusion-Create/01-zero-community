@@ -29,4 +29,8 @@ public class StaffWorkTimeDTO {
      */
     private LocalTime eveningStartTime;
     private LocalTime eveningEndTime;
+
+    public StaffWorkTimeDTO(boolean b) {
+        this.isBreak = b;
+    }
 }

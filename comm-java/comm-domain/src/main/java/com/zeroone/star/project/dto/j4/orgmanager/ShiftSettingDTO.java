@@ -3,7 +3,10 @@ package com.zeroone.star.project.dto.j4.orgmanager;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
@@ -12,6 +15,9 @@ import java.util.List;
  */
 @ApiModel("班次设置传输数据对象")
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ShiftSettingDTO {
     @ApiModelProperty(value = "班次编号", example = "102025051399570080")
     private String classesId;

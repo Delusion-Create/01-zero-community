@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author: bu
@@ -81,7 +82,7 @@ public class EmployeeController implements EmployeeApis {
     @GetMapping("add-empList")
     @ResponseBody
     @Override
-    public JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery) {
+    public JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery) {
         return null;
     }
 

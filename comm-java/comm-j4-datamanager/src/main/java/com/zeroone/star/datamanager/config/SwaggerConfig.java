@@ -15,6 +15,6 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
 public class SwaggerConfig {
     @Bean
     Docket dataManagerApi(){
-        return SwaggerCore.defaultDocketBuilder("数据管理模块", "com.zeroone.star.datamanager.controller", "datamanager");
+        return SwaggerCore.defaultDocketBuilder("组织管理模块", "com.zeroone.star.datamanager.controller", "datamanager");
     }
 }
