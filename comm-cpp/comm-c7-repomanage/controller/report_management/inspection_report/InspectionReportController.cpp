@@ -19,21 +19,21 @@
 #include "stdafx.h"
 #include "InspectionReportController.h"
 
-InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController::execQueryAll(const InspectionReportQuery::Wrapper& query)
+InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController::execQueryAll(const InspectionPointStatisticQuery::Wrapper& query)
 {
 
 	return InspectionPointStatisticPageJsonVO::Wrapper();
 }
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>InspectionReporStatisticsController::execExportInspectionStatisticsTable(const InspectionReportQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>InspectionReporStatisticsController::execExportInspectionStatisticsTable(const InspectionPointStatisticQuery::Wrapper& query)
 {
 	return nullptr;
 }
-InspectionPointStatisticPageJsonVO::Wrapper todayInspectionTableController::execQueryAll(const todayInspectionTableQuery::Wrapper& query)
+InspectionPointStatisticPageJsonVO::Wrapper TodayInspectionTableController::execQueryAll(const TodayInspectionTableQuery::Wrapper& query)
 {
 
 	return InspectionPointStatisticPageJsonVO::Wrapper();
 }
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>todayInspectionTableController::execExportTodayInspectionTable(const todayInspectionTableQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>TodayInspectionTableController::execExportTodayInspectionTable(const TodayInspectionTableQuery::Wrapper& query)
 {
 	return nullptr;
 }

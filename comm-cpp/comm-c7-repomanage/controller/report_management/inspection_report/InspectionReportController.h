@@ -34,7 +34,7 @@ public:
 	//  定义查询接口处理
 	ENDPOINT(API_M_GET, "/report_management/inspection-statistics-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, InspectionReportQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, InspectionPointStatisticQuery, queryParams);
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
@@ -54,25 +54,25 @@ public:
 	//  定义导出接口处理
 	ENDPOINT(API_M_GET, "/report_management/inspection-statistics-table/export", exportInspectionStatisticsTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, InspectionReportQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, InspectionPointStatisticQuery, queryParams);
 		// 呼叫执行函数响应结果
 		return execExportInspectionStatisticsTable(query);
 	}
 
 private:
 	// 分页查询数据
-	InspectionPointStatisticPageJsonVO::Wrapper execQueryAll(const InspectionReportQuery::Wrapper& query);
+	InspectionPointStatisticPageJsonVO::Wrapper execQueryAll(const InspectionPointStatisticQuery::Wrapper& query);
 	// 演示导出数据
-	std::shared_ptr<OutgoingResponse> execExportInspectionStatisticsTable(const InspectionReportQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExportInspectionStatisticsTable(const InspectionPointStatisticQuery::Wrapper& query);
 };
 
 /**
  * 获取今日巡检列表控制器
  */
-class todayInspectionTableController : public oatpp::web::server::api::ApiController // 1 继承控制器
+class TodayInspectionTableController : public oatpp::web::server::api::ApiController // 1 继承控制器
 {
 	//  定义控制器访问入口
-	API_ACCESS_DECLARE(todayInspectionTableController);
+	API_ACCESS_DECLARE(TodayInspectionTableController);
 	//  定义接口
 public:
 	// 定义查询接口描述
@@ -88,7 +88,7 @@ public:
 	//  定义查询接口处理
 	ENDPOINT(API_M_GET, "/report-management/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, todayInspectionTableQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, TodayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
@@ -107,16 +107,16 @@ public:
 	//  定义导出接口处理
 	ENDPOINT(API_M_GET, "/report-management/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, todayInspectionTableQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, TodayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果
 		return execExportTodayInspectionTable(query);
 	}
 
 private:
 	// 分页查询数据
-	InspectionPointStatisticPageJsonVO::Wrapper execQueryAll(const todayInspectionTableQuery::Wrapper& query);
+	InspectionPointStatisticPageJsonVO::Wrapper execQueryAll(const TodayInspectionTableQuery::Wrapper& query);
 	// 演示导出数据
-	std::shared_ptr<OutgoingResponse> execExportTodayInspectionTable(const todayInspectionTableQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExportTodayInspectionTable(const TodayInspectionTableQuery::Wrapper& query);
 };
 // 0 取消API控制器使用宏
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen

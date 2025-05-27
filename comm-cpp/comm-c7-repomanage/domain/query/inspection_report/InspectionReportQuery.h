@@ -8,9 +8,9 @@
 /**
  * 巡检统计列表分页查询对象
  */
-class InspectionReportQuery : public PageQuery
+class InspectionPointStatisticQuery : public PageQuery
 {
-	DTO_INIT(InspectionReportQuery, PageQuery);
+	DTO_INIT(InspectionPointStatisticQuery, PageQuery);
 	// 起始日期
 	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("inspection-report.field.startdate"));
 	//截止日期
@@ -19,9 +19,9 @@ class InspectionReportQuery : public PageQuery
 /**
  * 今日巡检列表分页查询对象
  */
-class todayInspectionTableQuery : public PageQuery
+class TodayInspectionTableQuery : public PageQuery
 {
-	DTO_INIT(todayInspectionTableQuery, PageQuery);
+	DTO_INIT(TodayInspectionTableQuery, PageQuery);
 	//今天的日期
 	API_DTO_FIELD_DEFAULT(String, todayDate, ZH_WORDS_GETTER("inspection-report.field.today"));
 };
