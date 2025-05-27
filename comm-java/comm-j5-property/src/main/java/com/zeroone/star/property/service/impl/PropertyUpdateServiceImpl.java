@@ -4,7 +4,6 @@ import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.info.ProjectInfoProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,19 +29,11 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
     /**
      * 添加产权登记
-     * @param prr
-     * @param prrd
-     * @param bprr
-     * @param fileRel
-     * @return
      */
     // 添加事务注解，指定回滚条件
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean save(PropertyRightRegistration prr
-            , PropertyRightRegistrationDetail prrd
-            , BusinessPropertyRightRegistration bprr
-            , FileRel fileRel)
+    public boolean save(PropertyRightRegistration prr, PropertyRightRegistrationDetail prrd, BusinessPropertyRightRegistration bprr, FileRel fileRel)
     {
         try {
             //首先插入产权登记表并获取生成的prrId
@@ -69,33 +60,45 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
     /**
      * 删除产权
-     * @param dto
-     * @return
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean  remove(PropertyDTO dto) {
+    public String remove(PropertyDTO dto) {
         String prrId=dto.getPrrId();
         //如果不存在则返回false
-        if (propertyUpdateMapper.countById(prrId)==0) return false;
+        if (propertyUpdateMapper.countById(prrId)==0) return "该Id不存在";
         //否则执行删除操作
         //首先获得bId
-        String bId= propertyUpdateMapper.selectBidById(prrId);
-        propertyUpdateMapper.deletePrrByprrId(prrId);
-        propertyUpdateMapper.deletePrrdByprrId(prrId);
-        propertyUpdateMapper.deleteBPrrByprrId(prrId);
-        propertyUpdateMapper.deletefielRelBybId(bId);
-        return true;
+        try {
+            String bId= propertyUpdateMapper.selectBidById(prrId);
+            propertyUpdateMapper.deletePrrByprrId(prrId);
+            propertyUpdateMapper.deletePrrdByprrId(prrId);
+            propertyUpdateMapper.deleteBPrrByprrId(prrId);
+            propertyUpdateMapper.deleteFileRelBybId(bId);
+            return null;
+        }
+        catch (Exception e)
+        {
+            return "Id重复";
+        }
+
     }
 
-    @Override
-    public String updateProperty(PropertyDTO propertyDTO) {
 
+
+    /**
+     * 修改产权登记
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public String updateProperty(PropertyDTO propertyDTO) {
         FFloor fFloor = ms.dtoToFFloor(propertyDTO);
         BuildingUnit unit = ms.dtoToBuildingUnit(propertyDTO);
         BuildingRoom room = ms.dtoToBuildingRoom(propertyDTO);
-        PropertyRightRegistration prr = ms.addPropertyDtoToPrr(propertyDTO);
+        PropertyRightRegistration prr = ms.dtoToPrr(propertyDTO);
 
+
+        log.info("prrId:{}", prr.getPrrId());
         try {
             propertyUpdateMapper.updateFloor(fFloor);
             propertyUpdateMapper.updateUnit(unit);
@@ -106,14 +109,12 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
             log.info(String.valueOf(e));
             return "传输数据存在问题";
         }
-
-
     }
 
+
+
     /**
-     * 审核产权
-     * @param propertyDTO
-     * @return
+     * 审核产
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
@@ -130,23 +131,21 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
     /**
      * 修改附件项
-     * @param propertyDTO
-     * @return
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean updateFileRel(PropertyDTO propertyDTO)
     {
-
-        String  bId= String.valueOf(propertyUpdateMapper.countById(propertyDTO.getPrrId()));
+        String  bId= propertyUpdateMapper.selectBidById(propertyDTO.getPrrId());
         if (bId!=null)
         {
             //转换为fileRel对象
             FileRel fileRel= ms.dtoToFileRel(propertyDTO);
 
+            fileRel.setBId(bId);
             log.info(fileRel.getRelTypeCd());
             log.info(fileRel.getFileRealName());
-            propertyUpdateMapper.updateFileRel(fileRel,bId);
+            propertyUpdateMapper.updateFileRel(fileRel);
             return true;
         }
         return false;

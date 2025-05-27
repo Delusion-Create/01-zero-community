@@ -16,7 +16,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.UUID;
 
 /**
  * <p>
@@ -86,9 +85,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @DeleteMapping("/delete-by-prrId")
     public JsonVO<String> removeProperty(PropertyDTO dto) {
 
-        if(propertyUpdateService.remove(dto))
+        String msg=propertyUpdateService.remove(dto);
+        if(msg==null)
             return JsonVO.success("删除成功,prrId为:"+dto.getPrrId());
-        return JsonVO.fail("删除失败,prrId不存在");
+        return JsonVO.fail(msg);
 
 
     }

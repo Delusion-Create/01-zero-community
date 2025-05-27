@@ -46,12 +46,11 @@ public interface MsPropertyMapper {
 
     //dtoToDo
 
-
-
     FileRel dtoToFileRel(PropertyDTO dto);
     FFloor dtoToFFloor(PropertyDTO dto);
     BuildingUnit dtoToBuildingUnit(PropertyDTO dto);
     BuildingRoom dtoToBuildingRoom(PropertyDTO dto);
+    PropertyRightRegistration dtoToPrr(PropertyDTO dto);
 
     
 }

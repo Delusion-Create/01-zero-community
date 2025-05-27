@@ -18,9 +18,11 @@ public interface IPropertyUpdateService {
             , FileRel fileRel);
 
 
-    boolean remove(PropertyDTO dto);
+    //删除产权登记
+    String remove(PropertyDTO dto);
 
 
+    //修改产权登记
     String updateProperty(PropertyDTO propertyDTO);
 
     //修改产权登记

@@ -14,7 +14,9 @@ import org.apache.ibatis.annotations.*;
 @Mapper
 public interface PropertyUpdateMapper  {
 
-    //添加操作
+    /**
+     * 添加产权登记
+     */
     @Insert("insert into property_right_registration(prr_id,room_id,name,link,id_card,address,status_cd,community_id,create_user)" +
             "values(#{prrId},#{prr.roomId},#{prr.name},#{prr.link},#{prr.idCard},#{prr.address},#{prr.statusCd},#{prr.communityId},#{prr.createUser})")
     void insertPrr(PropertyRightRegistration prr,String prrId);
@@ -33,11 +35,13 @@ public interface PropertyUpdateMapper  {
             "values(#{fileRelId},#{bId},#{relTypeCd},#{saveWay},#{objId},#{fileRealName},#{fileSaveName},#{statusCd})")
     void insertFileRel(FileRel fileRel);
 
-    //删除操作
+
+    /**
+     * 删除产权登记
+     */
     // 查询是否存在记录（存在返回1，不存在返回null）
     @Select("SELECT count(*) FROM property_right_registration WHERE prr_id = #{id} LIMIT 1")
     Integer countById(String id);
-
     //获取相关的bId
     @Select("select b_id from business_property_right_registration" +
             " where prr_id =#{prrId}")
@@ -53,14 +57,16 @@ public interface PropertyUpdateMapper  {
 
     @Delete(("delete from file_rel" +
             " where b_id=#{bId}"))
-    void deletefielRelBybId(String bId);
+    void deleteFileRelBybId(String bId);
 
     @Delete("delete from business_property_right_registration" +
             " where prr_id=#{prrId}")
     void deleteBPrrByprrId(String prrId);
 
 
-    //审核产权
+    /**
+     * 审核产权
+     */
     @Update("update property_right_registration" +
             " set state=1 where prr_id=#{prrId}")
     void checkPrr(String prrId);
@@ -70,12 +76,9 @@ public interface PropertyUpdateMapper  {
     void checkBPrr(String prrId);
 
 
-    //修改产权相关信息
-    //获得楼栋Id
-    @Select("select floor_id from f_floor" +
-            " where b_id=#{bId}")
-    String selectFloorIdBybId(String bId);
-
+    /**
+     * 修改产权登记
+     */
     //修改楼栋
     @Update("update f_floor set" +
             " floor_num=#{floorNum}," +
@@ -96,26 +99,26 @@ public interface PropertyUpdateMapper  {
     void updateRoom(BuildingRoom buildingRoom);
 
     //修改prr
-    @Update("update property_right_registration set" +
-            " name=#{name}," +
-            " link=#{link}," +
-            " address=#{address}," +
-            " id_card=#{idCard}" +
+    @Update("update property_right_registration set " +
+            "name=#{name}, " +
+            "link=#{link}, " +
+            "address=#{address}, " +
+            "id_card=#{idCard}" +
             " where prr_id=#{prrId}")
     void updatePrr(PropertyRightRegistration prr);
 
 
-
-
-    //修改附件项
+    /**
+     * 修改附件项
+     */
     @Update("update file_rel set " +
-            " rel_type_cd =#{fileRel.relTypeCd}," +
-            "save_way=#{fileRel.saveWay}," +
-            "file_real_name=#{fileRel.fileRealName}," +
-            "file_save_name=#{fileRel.fileSaveName}," +
-            "status_cd=#{fileRel.statusCd}" +
+            "rel_type_cd =#{relTypeCd}," +
+            "save_way=#{saveWay}," +
+            "file_real_name=#{fileRealName}," +
+            "file_save_name=#{fileSaveName}," +
+            "status_cd=#{statusCd}" +
             " where b_id=#{bId}")
-    void updateFileRel(FileRel fileRel,String bId);
+    void updateFileRel(FileRel fileRel);
 
 
 
