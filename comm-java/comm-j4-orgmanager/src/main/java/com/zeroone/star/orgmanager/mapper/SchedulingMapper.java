@@ -5,6 +5,7 @@ import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -25,5 +26,6 @@ public interface SchedulingMapper {
 
     @Select("select * from schedule_classes where schedule_id=#{dId}")
     ScheduleClasses selectScheduleById(String dId);
+    @Delete("delete from schedule_classes where schedule_id=#{scheduleId}")
     void schedulingDelete(long scheduleId);
 }
