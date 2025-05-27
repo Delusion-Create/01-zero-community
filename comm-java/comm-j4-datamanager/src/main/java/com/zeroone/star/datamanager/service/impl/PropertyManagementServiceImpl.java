@@ -25,53 +25,27 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
     private PropertyManagementMapper propertyManagementMapper;
 
     /**
-     * 条件查询物业公司
+     * 获取物业公司（条件+分页接口）
      * @param query
      * @return
      */
     @Override
-    public List<CompanyVO> queryCompanyList(CompanyQuery query) {
-        return propertyManagementMapper.queryCompanyList(query);
-    }
-
-    /**
-     * 分页查询物业公司
-     * @return
-     */
-    @Override
-    public PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize) {
-        CompanyQuery query = new CompanyQuery();
-
-        // 参数校验
-        if (pageNum == null || pageNum <= 0) {
-            pageNum = 1L;
-        }
-        if (pageSize == null || pageSize <= 0) {
-            pageSize = 10L;
-        }
-
-
-        query.setPageIndex(pageNum);
-        query.setPageSize(pageSize);
-
+    public PageDTO<CompanyVO> getCompanyList(CompanyQuery query) {
         //偏移量
-        long offset = (pageNum - 1) * pageSize;
-
-        // 查询当前页数据
-        List<CompanyVO> records = propertyManagementMapper.selectPage(query, offset, pageSize);
-
+        long offset = (query.getPageIndex() - 1) * query.getPageSize();
         // 查询总记录数
         long  total  = propertyManagementMapper.selectCount(query);
-
+        // 查询当前页数据
+        List<CompanyVO> companyList = propertyManagementMapper.selectPage(query, offset, query.getPageSize());
         // 计算总页数
-        long totalPages = (total + pageSize - 1) / pageSize;
+        long totalPages = (total + query.getPageSize() - 1) / query.getPageSize();
 
         PageDTO<CompanyVO> result = new PageDTO<>();
-        result.setTotal(total); // 总记录数
-        result.setPages(totalPages);   // 总页数
-        result.setPageSize(pageSize);
-        result.setPageIndex(pageNum);
-        result.setRows(records);
+        result.setTotal(total);
+        result.setPages(totalPages);
+        result.setPageSize(query.getPageSize());
+        result.setPageIndex(query.getPageIndex());
+        result.setRows(companyList);
         return result;
     }
 

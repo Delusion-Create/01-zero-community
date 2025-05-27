@@ -19,7 +19,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 
 /**
@@ -80,30 +79,16 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    @ApiOperation(value = "条件查询物业公司")
-    @GetMapping(value = "queryCompany")
-    public JsonVO<String> queryCompany(@RequestParam(value = "storeId", required = false) String storeId,
-                                       @RequestParam(value = "storeName", required = false) String storeName,
-                                       @RequestParam(value = "tel", required = false) String tel) {
-        CompanyQuery query = new CompanyQuery();
-        query.setStoreId(storeId);
-        query.setStoreName(storeName);
-        query.setTel(tel);
-        List<CompanyVO> companyList = propertyManagementService.queryCompanyList(query);
-        return JsonVO.success(companyList.toString());
-    }
-
-    @Override
-    @ApiOperation(value = "分页查询物业公司")
-    @GetMapping(value = "queryPageCompany")
-    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestParam("pageNum") Long pageNum, @RequestParam("pageSize") Long pageSize) {
-        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(pageNum, pageSize);
-        return JsonVO.success(pageResult);
+    @ApiOperation("获取物业公司（条件+分页接口）")
+    @GetMapping("/getCompanyList")
+    public JsonVO<PageDTO<CompanyVO>> getCompanyList(@RequestBody CompanyQuery query){
+        PageDTO<CompanyVO> result = propertyManagementService.getCompanyList(query);
+        return JsonVO.success(result);
     }
 
     @Override
     @ApiOperation(value = "添加物业公司")
-    @PostMapping(value = "addCompany")
+    @PostMapping(value = "/addCompany")
     public JsonVO<String> addCompany(@RequestBody CompanyDTO dto) {
         try{
             propertyManagementService.addCompany(dto);
@@ -116,12 +101,9 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "修改物业公司")
-    @PutMapping(value = "modifyCompany")
+    @PutMapping(value = "/modifyCompany")
     public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
         try {
-            if (dto.getStoreId() == null) {
-                return JsonVO.fail("编号不能为空");
-            }
             if (dto.getStoreName() == null) {
                 return JsonVO.fail("名称不能为空");
             }else if(dto.getAddress() == null) {

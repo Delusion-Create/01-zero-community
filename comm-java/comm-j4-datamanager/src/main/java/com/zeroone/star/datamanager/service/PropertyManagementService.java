@@ -6,21 +6,15 @@ import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 
-import java.util.List;
-
 public interface PropertyManagementService {
+
     /**
-     * 条件查询物业公司
+     * 获取物业公司（条件+分页接口）
      * @param query
      * @return
      */
-    List<CompanyVO> queryCompanyList(CompanyQuery query);
+    PageDTO<CompanyVO> getCompanyList(CompanyQuery query);
 
-    /**
-     * 分页查询物业公司
-     * @return
-     */
-    PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize);
 
     /**
      * 分页查询物业公司
@@ -36,4 +30,6 @@ public interface PropertyManagementService {
      * @return
      */
     void modifyCompany(CompanyDTO dto) throws Exception;
+
+
 }
