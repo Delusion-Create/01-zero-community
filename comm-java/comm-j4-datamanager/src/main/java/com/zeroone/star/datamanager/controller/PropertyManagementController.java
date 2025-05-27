@@ -38,22 +38,23 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation("获取加入小区列表")
-    @GetMapping("/joinCommunityList/{communityMemberId}")
-    public PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query) {
-        return null;
+    @GetMapping("/joinCommunityList")
+    public JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(@RequestParam("pageNum") long pageIndex, @RequestParam("pageSize") long pageSize, JoinCommunityQuery query) {
+        PageDTO<JoinCommunityVO> pageDTOJsonVO = propertyManagementService.queryJoinCommunityList(pageIndex, pageSize, query);
+        return JsonVO.success(pageDTOJsonVO);
     }
 
     @Override
     @ApiOperation("获取未加入小区列表")
     @GetMapping("/noJoinCommunityList/{communityMemberId}")
-    public PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query) {
+    public JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query) {
         return null;
     }
 
     @Override
     @ApiOperation("成为加入小区")
     @PutMapping("/becomeJoinCommunity/{communityId}")
-    public JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto) {
+    public JsonVO<String> becomeJoinCommunity( ToJoinCommunityDTO dto) {
         return null;
     }
 
@@ -126,17 +127,23 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    public JsonVO<String> deleteCompany(AllCompanyDTO dto) {
+    @ApiOperation(value = "删除物业公司")
+    @DeleteMapping("/updateCompany/{companyId}")
+    public JsonVO<String> deleteCompany(@RequestParam String companyId) {
         return null;
     }
 
     @Override
-    public JsonVO<String> limitCompanyLogin(LimitLoginCompanyDTO dto) {
+    @ApiOperation(value = "限制物业登录")
+    @PutMapping("/limitCompanyLogin/{companyId}")
+    public JsonVO<String> limitCompanyLogin(@RequestParam String companyId) {
         return null;
     }
 
     @Override
-    public JsonVO<String> resetCompanyPassword(RequstPasswordCompanyDTO dto) {
+    @ApiOperation(value = "重置物业公司密码")
+    @PutMapping("/resetCompanyPassword/{companyId}")
+    public JsonVO<String> resetCompanyPassword(@RequestBody String companyId) {
         return null;
     }
 }

@@ -10,11 +10,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 /**
  * @Author: dashuai
@@ -30,17 +25,20 @@ public interface PropertyManagementApis {
 
     /**
      * 获取加入小区列表
+     *
+     * @param pageIndex
+     * @param pageSize
      * @param query
      * @return 获取加入小区列表
      */
-    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(long pageIndex, long pageSize, JoinCommunityQuery query);
 
     /**
      * 获取未加入小区列表
      * @param query
      * @return
      */
-    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
     /**
      * 成为加入小区
@@ -99,16 +97,29 @@ public interface PropertyManagementApis {
     // 慢慢升空
 
     //叶落孤城
-    @ApiOperation("删除物业公司")
-    @DeleteMapping("/deleteCompany")
-    JsonVO<String> deleteCompany(@RequestBody AllCompanyDTO dto);
 
-    @ApiOperation("限制物业登录")
-    @PutMapping("/limitCompanyLogin")
-    JsonVO<String> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
+    /**
+     * 删除物业公司
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> deleteCompany(String companyId);
 
-    @ApiOperation("重置物业密码")
-    @PutMapping("/resetCompanyPassword")
-    JsonVO<String> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
+    /**
+     * 限制物业登录
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> limitCompanyLogin(String companyId);
+
+    /**
+     * 重置物业密码
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> resetCompanyPassword(String companyId);
     //叶落孤城
 }

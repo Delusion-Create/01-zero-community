@@ -6,7 +6,9 @@ import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
+import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
+import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -70,5 +72,14 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         if (rows == 0) {
             throw new RuntimeException("未找到该公司，修改失败");
         }
+    }
+    /**
+     * 分页查询加入小区列表
+     * @param query
+     * @return
+     */
+    @Override
+    public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageNum, Long pageSize, JoinCommunityQuery query) {
+        return null;
     }
 }

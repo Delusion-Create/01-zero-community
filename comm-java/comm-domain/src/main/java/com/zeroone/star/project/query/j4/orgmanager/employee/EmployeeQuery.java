@@ -34,4 +34,9 @@ public class EmployeeQuery extends PageQuery {
     @ApiModelProperty(value = "手机号", example = "1311101111")
     private String tel;
 
+    /**
+     * 组织id
+     */
+    @ApiModelProperty(value = "组织id", example = "842019101433980004")
+    private String orgId;
 }

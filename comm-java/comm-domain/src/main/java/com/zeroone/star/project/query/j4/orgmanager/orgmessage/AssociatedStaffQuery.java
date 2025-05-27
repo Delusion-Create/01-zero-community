@@ -23,10 +23,11 @@ import lombok.ToString;
 @Getter
 @ApiModel("关联员工查询对象")
 public class AssociatedStaffQuery extends PageQuery {
-
-    @ApiModelProperty(value = "组织ID",example = "102022072555770001",required = true)
+    //添加value信息 Altolia
+    @ApiModelProperty(value = "组织ID,传入根组织id就行",example = "102022072555770001",required = true)
     private String orgId;
-
-    @ApiModelProperty(value = "维修工人",example = "维修工人")
+    //就把value改成员工名称了 Altolia
+    @ApiModelProperty(value = "员工名称",example = "维修工人")
     private String name;
+
 }
