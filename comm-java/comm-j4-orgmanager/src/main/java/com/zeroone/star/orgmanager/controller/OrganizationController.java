@@ -56,8 +56,6 @@ public class OrganizationController implements OrganizationApis {
         return JsonVO.create(organizationTree, ResultStatus.SUCCESS);
     }
 
-
-
     @PostMapping("/add")
     @ApiOperation(value = "添加组织")
     @Override
@@ -77,9 +75,7 @@ public class OrganizationController implements OrganizationApis {
             return JsonVO.create("组织添加异常：" + e.getMessage(), ResultStatus.FAIL.getCode(), "组织添加异常");
         }
     }
-
-
-
+    
     @PutMapping("/put")
     @ApiOperation(value = "修改组织")
     @ApiImplicitParam(name = "userId", value = "用户Id列表")
@@ -101,7 +97,8 @@ public class OrganizationController implements OrganizationApis {
         }
     }    @DeleteMapping("/delete")
     @ApiOperation(value = "删除组织")
-    @ApiImplicitParam(name = "orgId",value = "组织员工id",required = true)
+    @ApiImplicitParam(name = "orgId",value = "组织id",required = true)
+    //Altolia负责的,就改了个value名字,把组织员工id改为上面的那个,其他都没改
     @Override
     public JsonVO<String> removeOrganization(String orgId) {
         return null;
@@ -115,7 +112,7 @@ public class OrganizationController implements OrganizationApis {
     }
 
     @GetMapping("/queryassociated")
-    @ApiOperation("关联员工之前要查询")
+    @ApiOperation("关联员工之前要查询 （分页+条件）")
     @Override
     public JsonVO<PageDTO<AssociatedStaffDTO>> queryAllStaffs(AssociatedStaffQuery associatedStaffQuery) {
         return null;
@@ -123,9 +120,17 @@ public class OrganizationController implements OrganizationApis {
 
     @PostMapping("/associatedstaffs")
     @ApiOperation("关联员工")
-    @ApiImplicitParam(name = "userId",value = "用户Id列表")
+    //Altolia负责的 修改了@ApiImplicitParam和添加@RequestBody注解
+    @ApiImplicitParam(
+            name = "userIds",
+            value = "用户Id列表,传入string[]",
+            required = true,
+            paramType = "body",
+            dataType = "array",
+            dataTypeClass = String.class
+    )
     @Override
-    public JsonVO<String> addStaffs(List<String> userId) {
+    public JsonVO<String> addStaffs(@RequestBody List<String> userId) {
         return null;
     }
 }
