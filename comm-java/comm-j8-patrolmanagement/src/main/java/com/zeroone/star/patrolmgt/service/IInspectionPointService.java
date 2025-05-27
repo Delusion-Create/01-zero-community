@@ -6,6 +6,7 @@ package com.zeroone.star.patrolmgt.service;
  * @author ruoyi
  * @date 2025-05-24
  */
+
 public interface IInspectionPointService 
 {
 
