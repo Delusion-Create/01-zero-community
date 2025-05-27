@@ -23,7 +23,7 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 	inline std::string virtualBasicBuilder(void);
-	inline std::string selectBasicBuilder(void);
+	inline std::string selectBasicBuilder(SqlParams& params);
 public:
 	// 分页查询数据
 	std::list<AnalysisArrearsDO> selectBasicWithPage(const AnalysisArrearsQuery::Wrapper& query);

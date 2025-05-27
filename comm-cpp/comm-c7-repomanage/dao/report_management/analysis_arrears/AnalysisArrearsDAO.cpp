@@ -41,7 +41,7 @@ std::string AnalysisArrearsDAO::virtualBasicBuilder(void) {
 	return sqlWith;
 }
 
-std::string AnalysisArrearsDAO::selectBasicBuilder(void) {
+std::string AnalysisArrearsDAO::selectBasicBuilder(SqlParams& params) {
 	stringstream sqlCondition;
 	
 	sqlCondition << \
@@ -52,7 +52,7 @@ std::string AnalysisArrearsDAO::selectBasicBuilder(void) {
 			WHERE cmt <= ? \
 		) oweAmount,";
 	// TODO: 拿到服务器当前时间
-	// SQLPARAMS_PUSH(params, "s", std::string, "");
+	SQLPARAMS_PUSH(params, "s", std::string, "");
 
 	sqlCondition << \
 		"(\
@@ -61,8 +61,8 @@ std::string AnalysisArrearsDAO::selectBasicBuilder(void) {
 			WHERE cmt <= ? \
 			AND cmt >= ? \
 		) curOweAmount,";
-	// SQLPARAMS_PUSH(params, "s", std::string, "");
-	// SQLPARAMS_PUSH(params, "s", std::string, "");
+	SQLPARAMS_PUSH(params, "s", std::string, "");
+	SQLPARAMS_PUSH(params, "s", std::string, "");
 
 	sqlCondition << \
 		"( \
@@ -70,7 +70,7 @@ std::string AnalysisArrearsDAO::selectBasicBuilder(void) {
 			FROM basic \
 			WHERE cmt < ? \
 		) preOweAmount";
-	// SQLPARAMS_PUSH(params, "s", std::string, "");
+	SQLPARAMS_PUSH(params, "s", std::string, "");
 
 	sqlCondition << "FROM basic ";
 	return sqlCondition.str();
@@ -81,7 +81,7 @@ std::list<AnalysisArrearsDO> AnalysisArrearsDAO::selectBasicWithPage(const Analy
 	SqlParams params;
 	string sql = virtualBasicBuilder();
 	// 添加查询的基本SQL语句
-	sql += selectBasicBuilder();
+	sql += selectBasicBuilder(params);
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
