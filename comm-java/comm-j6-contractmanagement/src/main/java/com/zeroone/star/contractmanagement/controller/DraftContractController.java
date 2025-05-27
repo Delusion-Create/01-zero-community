@@ -1,5 +1,6 @@
 package com.zeroone.star.contractmanagement.controller;
 
+import com.zeroone.star.contractmanagement.service.IDraftContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.List;
 
@@ -25,6 +27,9 @@ import java.util.List;
 @Api(tags = "起草合同")
 public class DraftContractController  implements DraftContractApis {
 
+    @Resource
+    private IDraftContractService draftContractService;
+
 
     @Override
     public JsonVO<PageDTO<ContractListVO>> queryContractList(ContractQuery condition) {
@@ -35,20 +40,20 @@ public class DraftContractController  implements DraftContractApis {
     @GetMapping("/query-contract-select")
     @Override
     public JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition) {
-        return null;
+        return JsonVO.success(draftContractService.listSelectContract(condition));
     }
 
     @ApiOperation(value = "获取合同详情")
     @GetMapping("/query-by-id")
     @Override
     public JsonVO<ContractDTO> queryById(String id) {
-        return null;
+        return JsonVO.success(draftContractService.getContractById(id));
     }
 
     @ApiOperation(value = "获取合同修改记录（条件+分页）")
     @GetMapping("/query-contract-change-plan-by-id")
     public JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition) {
-        return null;
+        return JsonVO.success(draftContractService.listContractChangePlanById(condition));
     }
 
     @Override
