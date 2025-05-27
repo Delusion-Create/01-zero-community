@@ -34,4 +34,6 @@ public class MenuItem implements Serializable {
     private String statusCd;
     @TableField("is_show")
     private String isShow;
+
+
 }

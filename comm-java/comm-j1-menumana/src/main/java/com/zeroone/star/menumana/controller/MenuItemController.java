@@ -5,6 +5,7 @@ import com.zeroone.star.menumana.entity.MenuItem;
 import com.zeroone.star.menumana.service.IMenuItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.j1.menumana.menuitem.MenuItemApis;
@@ -41,25 +42,32 @@ public class MenuItemController implements MenuItemApis {
     @ApiOperation(value = "添加菜单")
     @PostMapping("add-menu")
     public JsonVO<String> addMenuItem(@Validated @RequestBody AddMenuItemDTO menuItemDTO) {
-       if (service.addMenuItem(menuItemDTO).equals("添加成功")){
-           return JsonVO.success(menuItemDTO.getName());
-       }
-       return JsonVO.fail(null);
+//       if (service.addMenuItem(menuItemDTO).equals("添加成功")){
+//           return JsonVO.success(menuItemDTO.getName());
+//       }
+//       return JsonVO.fail("添加失败");
+        return service.addMenuItem(menuItemDTO);
     }
 
     @Override
     @ApiOperation(value = "修改菜单")
     @PostMapping("update-menu")
-    public JsonVO<String> modifyMenuItem(ModifyMenuItemDTO menuItemDTO) {
-        return null;
+    public JsonVO<String> modifyMenuItem(@Validated @RequestBody ModifyMenuItemDTO menuItemDTO) {
+//        if (service.modifyMenuItem(menuItemDTO).equals("修改成功")){
+//            return JsonVO.success(menuItemDTO.getName());
+//        }
+//        return JsonVO.fail("修改失败");
+        return  service.modifyMenuItem(menuItemDTO);
     }
-
 
     @Override
     @ApiOperation(value = "批量删除")
     @DeleteMapping("del-menu")
-    public JsonVO<String> deleteMenuItems(List<String> ids) {
-        return null;
+    public JsonVO<String> deleteMenuItems(@Validated @RequestBody DeleteMenuItemDTO deleteMenuItemDTO) {
+//        if (service.deleteMenuItems(deleteMenuItemDTO).equals("删除成功")){
+//            return JsonVO.success("删除成功");
+//        }
+//        return JsonVO.fail("删除失败");
+        return service.deleteMenuItems(deleteMenuItemDTO);
     }
-
 }

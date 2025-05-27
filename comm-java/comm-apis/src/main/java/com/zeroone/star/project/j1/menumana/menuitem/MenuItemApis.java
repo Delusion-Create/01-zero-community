@@ -3,6 +3,7 @@ package com.zeroone.star.project.j1.menumana.menuitem;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
+import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
@@ -43,12 +44,11 @@ public interface MenuItemApis {
     JsonVO<String> modifyMenuItem(@Valid ModifyMenuItemDTO menuItemDTO);
     /**
      * @Description   删除菜单项
-     * @param ids ：菜单项ID
+     * @param  ：菜单项ID
      * @return  删除结果
      * @Author eu
      */
     /*批量删除*/
-    JsonVO<String> deleteMenuItems(@NotEmpty(message = "ids不能为空")
-                                   @Size(min = 1,message = "至少需要1个id") List<String> ids);
+    JsonVO<String> deleteMenuItems(@Valid DeleteMenuItemDTO deleteMenuItemDTO);
 }
 

@@ -26,6 +26,7 @@ public interface MSMenuItemMapper {
             @Mapping(source = "createTime",target = "createTime",qualifiedByName = "dateToString")
     })
     MenuItemDTO doToDTO(MenuItem menuItem);
+
     @Mappings({
             @Mapping(source = "status",target = "statusCd") ,
             @Mapping(source = "createTime",target = "createTime",qualifiedByName = "stringToDate")
@@ -34,7 +35,8 @@ public interface MSMenuItemMapper {
 
     MenuItem addDtoTODo(AddMenuItemDTO dto);
 
-    MenuItem deleteDtoTODo(DeleteMenuItemDTO dto);
+    //List<MenuItem> deleteDtoTODo(DeleteMenuItemDTO dto);
+
         @Mapping(source = "status",target = "statusCd")
     MenuItem modifyDtoTODo(ModifyMenuItemDTO dto);
 
