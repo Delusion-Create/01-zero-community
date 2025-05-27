@@ -13,7 +13,7 @@ class AnalysisArrearsBasicDTO : public oatpp::DTO
 	// 楼栋号
 	DTO_FIELD(String, buildingNum);
 	DTO_FIELD_INFO(buildingNum) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num");
 	}
 	// 总未收金额
 	DTO_FIELD(Float64, totalArrear);
@@ -42,19 +42,19 @@ class AnalysisArrearsDetailDTO : public AnalysisArrearsBasicDTO
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.room-id");
 	}
 	// 面积
-	DTO_FIELD(Float64, area);
-	DTO_FIELD_INFO(area) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.area");
+	DTO_FIELD(Float64, roomArea);
+	DTO_FIELD_INFO(roomArea) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.room-area");
 	}
 	// 费用
-	DTO_FIELD(Float64, fee);
-	DTO_FIELD_INFO(fee) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee");
+	DTO_FIELD(String, feeName);
+	DTO_FIELD_INFO(feeName) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-name");
 	}
 	// 费用开始时间
-	DTO_FIELD(String, feeBeginTime);
-	DTO_FIELD_INFO(feeBeginTime) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-begin-time");
+	DTO_FIELD(String, feeStartTime);
+	DTO_FIELD_INFO(feeStartTime) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-start-time");
 	}
 	// 费用结束时间
 	DTO_FIELD(String, feeEndTime);
@@ -70,7 +70,7 @@ class AnalysisArrearsMonthDTO : public oatpp::DTO
 	// 楼栋号
 	DTO_FIELD(String, buildingNum);
 	DTO_FIELD_INFO(buildingNum) {
-		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num");
 	}
 	// 每月应收金额
 	DTO_FIELD(Float64, everyMonthArrear);

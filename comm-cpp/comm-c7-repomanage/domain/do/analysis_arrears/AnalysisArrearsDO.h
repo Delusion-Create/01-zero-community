@@ -50,10 +50,10 @@ class AnalysisArrearsDO
 	// 总金额 amount，用于统计费用
 
 	// 费用开始时间 start_time
-	CC_SYNTHESIZE(std::string, startTime, StartTime);
+	CC_SYNTHESIZE(std::string, feeStartTime, FeeStartTime);
 
 	// 费用截止时间 end_time
-	CC_SYNTHESIZE(std::string, endTime, EndTime);
+	CC_SYNTHESIZE(std::string, feeEndTime, FeeEndTime);
 
 	/*
 	**	pay_fee_detail_month表，该表用于统计当月收费情况，并用于统计未收明细表和当月收费情况表
@@ -78,16 +78,16 @@ class AnalysisArrearsDO
 	/*
 	**	未收明细表
 	*/
-	// 房号，building_room表room_num字段
+	// 房号roomNum，building_room表room_num字段
 
-	// 面积，building_room表room_area字段
+	// 面积roomArea，building_room表room_area字段
 
-	// 费用
-	CC_SYNTHESIZE(double, fee, Fee);
+	// 费用名称
+	CC_SYNTHESIZE(std::string, feeName, FeeName);
 
-	// 费用开始时间，pay_fee表start_time字段
+	// 费用开始时间feeStartTime，pay_fee表start_time字段
 	
-	// 费用结束时间，pay_fee表end_time字段
+	// 费用结束时间feeEndTime，pay_fee表end_time字段
 	
 	// 总未收金额，与未收情况表共用
 	// CC_SYNTHESIZE(double, totalArrear, TotalArrear);
@@ -127,13 +127,13 @@ public:
 		roomNum = "";
 		roomArea = 0;
 		amountOwned = 0;
-		startTime = "";
-		endTime = "";
+		feeStartTime = "";
+		feeEndTime = "";
 		receivableAmount = 0;
 		totalArrear = 0;
 		thisYearTotalArrear = 0;
 		beforeTotalArrear = 0;
-		fee = 0;
+		feeName = "";
 		everyMonthArrear = 0;
 		thisMonthCollect = 0;
 		thisMonthCollectForThisYear = 0;

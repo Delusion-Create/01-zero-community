@@ -11,7 +11,7 @@
  */
 class AnalysisArrearsDAO : public BaseDAO
 {
-private:
+public:
 	//************************************
 	// Method:      queryConditionBuilder
 	// FullName:    AnalysisArrearsDAO::queryConditionBuilder
@@ -21,19 +21,10 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据AnalysisArrearsQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
+	std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 	// 获取服务器当前日期
-	inline std::string getCurrentTime(void);
+	std::string getCurrentTime(void);
 	// 获取当前小区ID
-	inline std::string getCommunityId(void);
-	// 构建查询未收情况表的临时表
-	inline std::string virtualBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
-	// 构建查询未收情况表的基本SQL语句
-	inline std::string selectBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
-public:
-	// 分页查询数据
-	std::list<AnalysisArrearsDO> selectBasicWithPage(const AnalysisArrearsQuery::Wrapper& query);
-	// 统计数据条数
-	uint64_t countBasic(const AnalysisArrearsQuery::Wrapper& query);
+	std::string getCommunityId(void);
 };
 #endif // !_ANALYSISARREARS_DAO_

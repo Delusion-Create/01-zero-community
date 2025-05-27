@@ -14,6 +14,8 @@ class AnalysisArrearsService
 public:
 	// 分页查询所有数据
 	AnalysisArrearsBasicListPageDTO::Wrapper listAllBasic(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsDetailListPageDTO::Wrapper listAllDetail(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsMonthListPageDTO::Wrapper listAllMonth(const AnalysisArrearsQuery::Wrapper& query);
 };
 
 #endif // !_ANALYSIS_ARREARS_SERVICE_H_

@@ -92,9 +92,9 @@ analysis-arrears:
     total-arrear: 总未收金额
     this-year-total-arrear: 今年未收金额
     before-total-arrear: 之前未收金额
-    area: 面积
-    fee: 费用
-    fee-begin-time: 费用开始时间
+    room-area: 面积
+    fee-name: 费用名称
+    fee-start-time: 费用开始时间
     fee-end-time: 费用结束时间
     every-month-arrear: 每月应收金额
     this-month-collect: 本月实收金额

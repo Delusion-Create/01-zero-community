@@ -20,10 +20,24 @@ AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnal
 
 AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsDetailPageJsonVO::createShared();
+	// 定义一个Service
+	AnalysisArrearsService service;
+	// 查询数据
+	auto result = service.listAllDetail(query);
+	// 响应结果
+	auto jvo = AnalysisArrearsDetailPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 AnalysisArrearsMonthPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query)
 {
-	return AnalysisArrearsMonthPageJsonVO::createShared();
+	// 定义一个Service
+	AnalysisArrearsService service;
+	// 查询数据
+	auto result = service.listAllMonth(query);
+	// 响应结果
+	auto jvo = AnalysisArrearsMonthPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }

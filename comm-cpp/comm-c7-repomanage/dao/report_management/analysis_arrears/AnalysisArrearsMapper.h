@@ -31,10 +31,15 @@ public:
 	AnalysisArrearsDO mapper(ResultSet* resultSet) const override
 	{
 		AnalysisArrearsDO data;
-		/*data.setId(resultSet->getString(1));
-		data.setName(resultSet->getString(2));
-		data.setSex(resultSet->getString(3));
-		data.setAge(resultSet->getInt(4));*/
+		data.setBuildingNum(resultSet->getString(1));
+		data.setRoomNum(resultSet->getString(2));
+		data.setRoomArea(resultSet->getDouble(3));
+		data.setFeeName(resultSet->getString(4));
+		data.setFeeStartTime(resultSet->getString(5));
+		data.setFeeEndTime(resultSet->getString(6));
+		data.setTotalArrear(resultSet->getDouble(7));
+		data.setThisYearTotalArrear(resultSet->getDouble(8));
+		data.setBeforeTotalArrear(resultSet->getDouble(9));
 		return data;
 	}
 };
@@ -48,10 +53,13 @@ public:
 	AnalysisArrearsDO mapper(ResultSet* resultSet) const override
 	{
 		AnalysisArrearsDO data;
-		/*data.setId(resultSet->getString(1));
-		data.setName(resultSet->getString(2));
-		data.setSex(resultSet->getString(3));
-		data.setAge(resultSet->getInt(4));*/
+		data.setBuildingNum(resultSet->getString(1));
+		data.setEveryMonthArrear(resultSet->getDouble(2));
+		data.setThisMonthCollect(resultSet->getDouble(3));
+		data.setThisMonthCollectForThisYear(resultSet->getDouble(4));
+		data.setThisMonthCollectForThisMonth(resultSet->getDouble(5));
+		data.setThisMonthCollectForNextMonth(resultSet->getDouble(6));
+		data.setThisMonthCollectForBefore(resultSet->getDouble(7));
 		return data;
 	}
 };
