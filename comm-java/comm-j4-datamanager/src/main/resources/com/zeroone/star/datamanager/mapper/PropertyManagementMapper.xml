@@ -87,6 +87,7 @@
            <if test="query.communityName != null and query.communityName != ‘'">
                 and s_community.name like concat('%',#{query.communityName},'%')
            </if>
+               and s_community.status_cd == '0'
        </where>
         limit #{pageIndex}-1, #{pageSize}
     </select>
