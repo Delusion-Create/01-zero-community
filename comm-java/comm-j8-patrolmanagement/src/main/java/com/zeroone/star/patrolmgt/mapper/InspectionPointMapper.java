@@ -22,6 +22,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2025-05-19 // TODO 修改为当前日期
  */
 
+
 @Mapper // 标记这是一个 MyBatis Mapper 接口
 public interface InspectionPointMapper extends BaseMapper<Susu_InspectionPoint> { // 继承 BaseMapper，指定操作的 Entity 为 InspectionPoint
 
