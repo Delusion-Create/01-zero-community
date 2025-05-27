@@ -46,4 +46,6 @@ public class zhangyvsen_InspectionPoint {
 
     // 对象名称
     private String pointObjName;
+    //
+
 }

@@ -17,6 +17,9 @@ import java.util.Date;
 @NoArgsConstructor
 @ApiModel("巡检路线查询模型")
 public class RouteQuery extends PageQuery{
+    //
+    @ApiModelProperty(value = "社区id" ,example = "2024022647620054" ,required = true)
+    private String communityId;
     //查询条件路线id
     @ApiModelProperty(value = "路线id" ,example = "502025051446110007")
     private String inspectionRouteId;

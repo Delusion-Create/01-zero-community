@@ -1,14 +1,14 @@
 package com.zeroone.star.patrolmgt.service;
 
-import com.zeroone.star.patrolmgt.entity.zhangyvsen_InspectionPoint;
-
-import java.util.List;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.j8.patrolmgt.point.query.RoutePointQuery;
+import com.zeroone.star.project.j8.patrolmgt.point.dto.RoutePointDTO;
 
 public interface QueryRoutePointService {
     /**
      * 查询巡检路线巡检点
-     * @param id 巡检路线id
+     * @param
      * @return
      */
-    List<zhangyvsen_InspectionPoint> queryRoutePoint(String id);
+    PageDTO<RoutePointDTO> listAllPoint(RoutePointQuery query);
 }
