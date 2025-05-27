@@ -2,9 +2,11 @@ package com.zeroone.star.orgmanager.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.entity.ScheduleClasses;
 import com.zeroone.star.orgmanager.entity.ScheduleClassesDay;
 import com.zeroone.star.orgmanager.entity.ScheduleClassesTime;
+import com.zeroone.star.orgmanager.mapper.ClassesTimeMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesDayMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesTimeMapper;
 import com.zeroone.star.orgmanager.mapper.SchedulingMapper;
@@ -34,6 +36,9 @@ public class SchedulingServiceImpl implements SchedulingService {
     private ScheduleClassesDayMapper scheduleClassesDayMapper;
     @Autowired
     private ScheduleClassesTimeMapper scheduleClassesTimeMapper;
+    @Autowired
+    private ClassesTimeMapper classesTimeMapper;
+
     @Override
     public List<SettingNameDTO> listName() {
         //从数据库中读取排班设置名称列表
@@ -67,8 +72,8 @@ public class SchedulingServiceImpl implements SchedulingService {
      */
     @Transactional
     @Override
-    public void addSchedule(AddScheduleDTO addScheduleDTO) {
-
+    public void addSchedule(AddScheduleDTO addScheduleDTO)
+    {
         //生成ScheduleClasses实体
         ScheduleClasses scheduleClassesEntity=createScheduleEntity(addScheduleDTO);
         //向schedule_classes插入数据
@@ -81,9 +86,17 @@ public class SchedulingServiceImpl implements SchedulingService {
             scheduleClassesDayMapper.insertScheduleClassesDay(scheduleClassesDayEntity);
             if(scheduleClassesDayEntity.getWorkday()!="2002")
             {
-                //生成ScheduleClassesTime实体
-                ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,detail);
-                scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                //获得对应这一天的班次id
+                String classId=detail.getClassesId();
+                //解析班次id的时间
+                List<ClassesTime> classesTimes=classesTimeMapper.selectClassesTimeById(classId);
+                for(ClassesTime classesTime:classesTimes)
+                {
+                    //生成ScheduleClassesTime实体
+                    ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
+                    scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                }
+
             }
         }
 
@@ -92,7 +105,7 @@ public class SchedulingServiceImpl implements SchedulingService {
     @Transactional
     @Override
     public boolean updateSchedule(SaveScheduleDTO saveScheduleDTO) {
-        //先删除，后添加
+        //先删除，后添加,包括schedule也是重新生成的
         String dId=saveScheduleDTO.getScheduleId();
         ScheduleClasses entity=schedulingMapper.selectScheduleById(dId);
         if(entity==null)
@@ -129,21 +142,29 @@ public class SchedulingServiceImpl implements SchedulingService {
             scheduleClassesDayMapper.insertScheduleClassesDay(scheduleClassesDayEntity);
             if(scheduleClassesDayEntity.getWorkday()!="2002")
             {
-                //生成ScheduleClassesTime实体
-                ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,detail);
-                scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                //获得对应这一天的班次id
+                String classId=detail.getClassesId();
+                //解析班次id的时间
+                List<ClassesTime> classesTimes=classesTimeMapper.selectClassesTimeById(classId);
+                for(ClassesTime classesTime:classesTimes)
+                {
+                    //生成ScheduleClassesTime实体
+                    ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
+                    scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                }
+
             }
         }
         return true;
     }
 
-    public ScheduleClassesTime createScheduleClassesTimeEntity(ScheduleClassesDay scheduleClassesDayEntity, ScheduleClasses scheduleClassesEntity, AddScheduleDTO.ScheduleDetail detail)
+    public ScheduleClassesTime createScheduleClassesTimeEntity(ScheduleClassesDay scheduleClassesDayEntity, ScheduleClasses scheduleClassesEntity,ClassesTime classesTime)
     {
         ScheduleClassesTime scheduleClassesTimeEntity=new ScheduleClassesTime();
         scheduleClassesTimeEntity.setScheduleId(scheduleClassesEntity.getScheduleId());
         scheduleClassesTimeEntity.setTimeId(createUUID());
-        scheduleClassesTimeEntity.setStartTime(detail.getStartTime());
-        scheduleClassesTimeEntity.setEndTime(detail.getEndTime());
+        scheduleClassesTimeEntity.setStartTime(classesTime.getStartTime());
+        scheduleClassesTimeEntity.setEndTime(classesTime.getEndTime());
         scheduleClassesTimeEntity.setCreateTime(scheduleClassesEntity.getCreateTime());
         scheduleClassesTimeEntity.setDayId(scheduleClassesDayEntity.getDayId());
         scheduleClassesTimeEntity.setStatusCd(scheduleClassesEntity.getStatusCd());
@@ -158,7 +179,7 @@ public class SchedulingServiceImpl implements SchedulingService {
         scheduleClassesDayEntity.setScheduleId(scheduleClassesEntity.getScheduleId());
         scheduleClassesDayEntity.setWeekFlag(detail.getWeekFlag());
         scheduleClassesDayEntity.setDay(detail.getDay());
-        scheduleClassesDayEntity.setWorkday(detail.getWorkday());
+        scheduleClassesDayEntity.setWorkday(detail.getWorkdayType());
         scheduleClassesDayEntity.setCreateTime(scheduleClassesEntity.getCreateTime());
         scheduleClassesDayEntity.setStatusCd(scheduleClassesEntity.getStatusCd());
         return scheduleClassesDayEntity;

@@ -58,16 +58,12 @@ public class AddScheduleDTO {
         @Range(min = 1, max = 7, message = "一周的第几天范围在1-7之间")
         private Integer day;          // 一周的第几天（1-7，对应周一到周日，必填）
 
-        @ApiModelProperty(value = "工作日类型", example = "2001", required = true, notes = "默认'2002'表示休息")
+        @ApiModelProperty(value = "工作日类型", example = "2002(2002表示休息，不是2002的话传递过来一个班次id)", required = true, notes = "默认'2002'表示休息")
         @NotBlank(message = "工作日类型不能为空")
-        private String workday;       // 工作日类型（默认"2002"表示休息，必填）
+        private String workdayType;       // 工作日类型（默认"2002"表示休息，必填）
 
-        @ApiModelProperty(value = "开始时间", example = "08:30", notes = "当workday≠2002时必填，格式：HH:mm")
-        @Pattern(regexp = "^([01]\\d|2[0-3]):([0-5]\\d)$", message = "开始时间格式应为HH:mm")
-        private String startTime;     // 开始时间（workday≠2002时必填，格式"HH:mm"）
-
-        @ApiModelProperty(value = "结束时间", example = "17:30", notes = "当workday≠2002时必填，格式：HH:mm")
-        @Pattern(regexp = "^([01]\\d|2[0-3]):([0-5]\\d)$", message = "结束时间格式应为HH:mm")
-        private String endTime;       // 结束时间（workday≠2002时必填，格式"HH:mm"）
+        @ApiModelProperty(value = "班次id", example = "102024022711320386（当这一天不休息时候需要指定一个班次id）",notes = "当这一天不休息时候需要指定一个班次id")
+        @NotBlank(message = "工作日类型不能为空")
+        private String classesId;
     }
 }
