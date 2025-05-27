@@ -20,8 +20,8 @@ class ClassificationTableDTO : public oatpp::DTO
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.repair_type");
 	}
 	// ÊýÁ¿
-	DTO_FIELD(Int32, num);
-	DTO_FIELD_INFO(num) {
+	DTO_FIELD(Int32, type_count);
+	DTO_FIELD_INFO(type_count) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
 	}
 };

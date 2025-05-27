@@ -31,7 +31,7 @@ public:
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ClassificationTableQuery, queryParams);
 		// 呼叫执行函数响应结果
-		API_HANDLER_RESP_VO(execQueryClassificationTable(userQuery));
+		API_HANDLER_RESP_VO(execQueryClassificationTable((userQuery), authObject->getPayload()));
 	}
 
 	/**
@@ -48,7 +48,7 @@ public:
 
 private:
 	
-	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query);
+	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query, const PayloadDTO& payload);
 	// 执行文件导出处理
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportExcel();
 };

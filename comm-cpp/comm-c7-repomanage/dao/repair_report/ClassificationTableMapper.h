@@ -13,7 +13,7 @@ public:
 		ClassificationTableDO data;
 		data.setPublicArea(resultSet->getString(1));
 		data.setRepairTypeName(resultSet->getString(2));
-		data.setNum(resultSet->getInt(3));
+		data.setTypeCount(resultSet->getInt(3));
 		return data;
 	}
 };
@@ -25,7 +25,7 @@ public:
 		auto data = std::make_shared<ClassificationTableDO>();
 		data->setPublicArea(resultSet->getString(1));
 		data->setRepairTypeName(resultSet->getString(2));
-		data->setNum(resultSet->getInt(3));
+		data->setTypeCount(resultSet->getInt(3));
 		return data;
 	}
 };

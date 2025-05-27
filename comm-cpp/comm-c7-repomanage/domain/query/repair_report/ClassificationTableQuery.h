@@ -21,8 +21,8 @@ class ClassificationTableQuery : public PageQuery
 	DTO_FIELD_INFO(repair_type_name) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.repair_type");
 	}
-	DTO_FIELD(Int32, num);
-	DTO_FIELD_INFO(num) {
+	DTO_FIELD(Int32, type_count);
+	DTO_FIELD_INFO(type_count) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
 	}
 	DTO_FIELD(String,start_date);

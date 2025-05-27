@@ -14,10 +14,6 @@ ClassificationTableListPageDTO::Wrapper ClassificationTableService::listAll(cons
 	// 查询数据总条数
 	ClassificationTableDAO dao;
 	uint64_t count = dao.count(query);
-	if (count <= 0)
-	{
-		return pages;
-	}
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
@@ -26,7 +22,7 @@ ClassificationTableListPageDTO::Wrapper ClassificationTableService::listAll(cons
 	for (ClassificationTableDO sub : result)
 	{
 		auto dto = ClassificationTableDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, public_area, PublicArea, repair_type_name, RepairTypeName, num, Num);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, public_area, PublicArea, repair_type_name, RepairTypeName, type_count, TypeCount);
 		pages->addData(dto);
 	}
 	return pages;
