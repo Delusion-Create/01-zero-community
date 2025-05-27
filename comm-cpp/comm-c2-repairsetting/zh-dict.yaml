@@ -17,6 +17,7 @@
   show: 是
   notiway: 微信
   visit: 回访
+  price: 不收费
 
  # controller接口需要的中文
  repair-controller:

@@ -35,10 +35,10 @@ class RepairSettingGetDTO : public oatpp::DTO
 	// 创建时间（新）
 	API_DTO_FIELD_DEFAULT(String, create_time, "create_time");
 
-	// 报修类型设置（添加）(错误内容)
-	API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"));
-	// 区域（小区分片ID）（需外联）(错误内容)
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
+	//// 报修类型设置（添加）(错误内容)
+	//API_DTO_FIELD_DEFAULT(String, repair_type_setting, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"));
+	//// 区域（小区分片ID）（需外联）(错误内容)
+	//API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
 };
 
 // 到时候删掉

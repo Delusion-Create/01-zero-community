@@ -101,4 +101,3 @@ int RepairSettingDAO::update(const RepairSettingDO& uObj)
 		uObj.getRepairWay(), uObj.getPublicArea(), uObj.getIsShow(), \
 		uObj.getNotifyWay(), uObj.getReturnVisitFlag(), uObj.getRemark());
 }
-
