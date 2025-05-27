@@ -35,12 +35,12 @@ today-inspection-table:
  get:
   summary: 获取今日巡检列表（条件+分页）
  export:
-  summary: 导出巡检点统计
+  summary: 导出今日巡检
 inspection-statistics-table:
  get:
   summary: 获取巡检点统计列表（条件+分页）
  export:
-  summary: 导出今日巡检
+  summary: 导出巡检点统计
 inspection-report:
  field:
   area-name: 区域名称

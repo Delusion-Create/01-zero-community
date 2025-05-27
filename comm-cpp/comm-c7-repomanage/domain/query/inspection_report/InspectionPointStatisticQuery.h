@@ -1,9 +1,9 @@
 #pragma once
-#ifndef _INSPECTIONREPORTQUERY_H_
-#define _INSPECTIONREPORTQUERY_H_
+#ifndef _INSPECTION_POINT_STATISTIC_QUERY_H_
+#define _INSPECTION_POINT_STATISTIC_QUERY_H_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
-
+//InspectionPointStatisticQuery
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
  * 巡检统计列表分页查询对象
@@ -16,14 +16,14 @@ class InspectionPointStatisticQuery : public PageQuery
 	//截止日期
 	API_DTO_FIELD_DEFAULT(String, deadline, ZH_WORDS_GETTER("inspection-report.field.deadline"));
 };
-/**
- * 今日巡检列表分页查询对象
- */
-class TodayInspectionTableQuery : public PageQuery
-{
-	DTO_INIT(TodayInspectionTableQuery, PageQuery);
-	//今天的日期
-	API_DTO_FIELD_DEFAULT(String, todayDate, ZH_WORDS_GETTER("inspection-report.field.today"));
-};
-#include OATPP_CODEGEN_END(DTO)
-#endif // !_INSPECTIONREPORTQUERY_H_
+///**
+// * 今日巡检列表分页查询对象
+// */
+//class TodayInspectionTableQuery : public PageQuery
+//{
+//	DTO_INIT(TodayInspectionTableQuery, PageQuery);
+//	//今天的日期
+//	API_DTO_FIELD_DEFAULT(String, todayDate, ZH_WORDS_GETTER("inspection-report.field.today"));
+//};
+//#include OATPP_CODEGEN_END(DTO)
+#endif // !_INSPECTION_POINT_STATISTIC_QUERY_H_

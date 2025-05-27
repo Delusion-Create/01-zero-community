@@ -6,7 +6,9 @@
 #include "report_management/owner_payment_mgr/payment_detail/OwnerPayController.h"
 #include "report_management/owner_payment_mgr/payment_export/OwnerPayExpController.h"
 #include "report_management/analysis_arrears/AnalysisArrearsController.h"
-#include"report_management/inspection_report/InspectionReportController.h"
+#include"report_management/inspection_report/InspectionPointStatisticController.h"
+
+#include"report_management/inspection_report/TodayInspectionTableController.h"
 #include "report_management/deposit_report/DepositReportController.h"
 #include "report_management/repair_report_summary/RepairReportSummaryController.h"
 
