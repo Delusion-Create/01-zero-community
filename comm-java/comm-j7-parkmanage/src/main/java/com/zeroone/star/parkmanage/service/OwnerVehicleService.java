@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 
 import java.util.List;
 
@@ -25,7 +26,13 @@ public interface OwnerVehicleService extends IService<OwnerCar> {
      */
     List<ExportVehicleVO> getExportVehicleData(CarQuery query);
 
-    // TODO: 定义导入车辆数据的方法
-    // TODO: 定义根据车牌号获取车辆基础信息的方法
+    /**
+     * 根据车辆ID获取车辆详细信息
+     * @param carId 车辆ID
+     * @return 车辆详细信息VO
+     */
+    OwnerVehicleVO getVehicleInfoByCarId(String carId);
+
+
 }
 

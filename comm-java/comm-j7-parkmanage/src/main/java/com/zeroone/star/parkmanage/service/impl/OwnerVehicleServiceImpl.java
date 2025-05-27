@@ -7,6 +7,7 @@ import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,11 @@ import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
-import com.zeroone.star.parkmanage.entity.ExportVehicleDO;
+import com.zeroone.star.parkmanage.entity.VehicleDO;
 
 import javax.annotation.Resource;
 import java.text.SimpleDateFormat;
+import org.springframework.beans.BeanUtils;
 
 @Slf4j
 @Service
@@ -38,6 +40,11 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
     @Resource
     private OwnerVehicleExportMapper ownerVehicleExportMapper;
 
+    /**
+     * 导出车辆数据
+     * @param query 筛选条件 (使用CarQuery)
+     * @return
+     */
     @Override
     public byte[] triggerExport(CarQuery query) {
         log.info("开始导出车辆数据，查询条件：{}", query);
@@ -86,12 +93,17 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         }
     }
 
+    /**
+     * 获取导出数据
+     * @param query 筛选条件 (使用CarQuery)
+     * @return
+     */
     @Override
     public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
         log.debug("CarQuery state value: {}, type: {}", query.getState(), query.getState() != null ? query.getState().getClass().getName() : "null");
 
-        List<ExportVehicleDO> poList = ownerVehicleExportMapper.selectVehiclesForExport(query);
+        List<VehicleDO> poList = ownerVehicleExportMapper.selectVehiclesForExport(query);
         if (poList == null || poList.isEmpty()) {
             log.warn("未查询到车辆数据");
             return new ArrayList<>();
@@ -102,7 +114,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         List<ExportVehicleVO> exportVOList = new ArrayList<>();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
-        for (ExportVehicleDO po : poList) {
+        for (VehicleDO po : poList) {
             ExportVehicleVO vo = new ExportVehicleVO();
 
             // 映射基本字段，使用ExportVehicleDO中定义的字段名
@@ -178,5 +190,54 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
         log.debug("数据转换完成，转换后数据量：{}", exportVOList.size());
         return exportVOList;
+    }
+
+
+    /**
+     * 根据车辆ID获取车辆信息
+     * @param carId 车辆ID
+     * @return
+     */
+    @Override
+    public OwnerVehicleVO getVehicleInfoByCarId(String carId) {
+        // 调用Mapper根据车辆ID查询车辆信息
+       VehicleDO vehicleDO = ownerVehicleMapper.getVehicleInfoByCarId(carId);
+
+        // 将DO对象转换为VO对象
+        if (vehicleDO == null) {
+            return null;
+        }
+        OwnerVehicleVO vehicleVO = new OwnerVehicleVO();
+
+        // 使用BeanUtils进行属性复制
+        BeanUtils.copyProperties(vehicleDO, vehicleVO);
+
+        // 手动设置或覆盖VO中的字段，以确保正确映射和格式化
+
+        // 格式化时间字段
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        if (vehicleDO.getStartTime() != null) {
+            vehicleVO.setStartTime(sdf.format(vehicleDO.getStartTime()));
+        }
+        if (vehicleDO.getEndTime() != null) {
+            vehicleVO.setEndTime(sdf.format(vehicleDO.getEndTime()));
+        }
+
+        // 设置从Mapper获取的其他字段
+
+        vehicleVO.setLeaseTypeName(vehicleDO.getLeaseTypeName());
+        vehicleVO.setCarTypeName(vehicleDO.getCarTypeName());
+        vehicleVO.setStatus(vehicleDO.getStatus()); // 状态名称
+        vehicleVO.setParkingSpaceNum(vehicleDO.getParkingSpaceNum());
+        vehicleVO.setCarNumber(vehicleDO.getCarNumber());
+        vehicleVO.setCarBrand(vehicleDO.getCarBrand());
+        vehicleVO.setCarColor(vehicleDO.getCarColor());
+        vehicleVO.setRemark(vehicleDO.getRemark());
+        vehicleVO.setPaName(vehicleDO.getPaName()); // 停车场名称/编号
+
+        vehicleVO.setRoom(vehicleDO.getRoom()); // 设置room字段
+
+
+        return vehicleVO;
     }
 }

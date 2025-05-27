@@ -10,7 +10,7 @@ import java.util.Date;
  * #Date: 2025/5/22
  */
 @Data
-public class ExportVehicleDO {
+public class VehicleDO {
 
     private String carId; // 车辆ID
     private String carNumber; // 车牌号
@@ -32,8 +32,6 @@ public class ExportVehicleDO {
     private String status; // 状态名称 (从字典表获取)
     private String memberVehicle; // 成员车辆数量 (从子查询获取，可能需要转换为其他类型)
     private String room; // 房屋号 (TODO: 需要关联获取)
-
-    // 添加JSON中其他字段对应的DO字段
     private String bId; // building_owner_room_rel ID或其他用途
     private String idCard; // 业主身份证号
     private String carType; // 车辆类型编码

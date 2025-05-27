@@ -3,7 +3,7 @@
 <mapper namespace="com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper">
 
     <!-- ExportVehicleDO 的结果映射 -->
-    <resultMap id="ExportVehicleDOResultMap" type="com.zeroone.star.parkmanage.entity.ExportVehicleDO">
+    <resultMap id="ExportVehicleDOResultMap" type="com.zeroone.star.parkmanage.entity.VehicleDO">
         <id column="car_id" property="carId"/>
         <result column="car_num" property="carNumber"/>
         <result column="car_type_name" property="carTypeName"/>
@@ -42,39 +42,39 @@
         SELECT
             t.car_id,
             t.car_num,
-            t1.name AS car_type_name,
-            t.car_brand,
-            t.car_color,
+            IFNULL(t1.name, '-') AS car_type_name,
+            IFNULL(t.car_brand, '-') AS car_brand,
+            IFNULL(t.car_color, '-') AS car_color,
             t.ps_id,
-            ps.num AS ps_num,
-            pa.num AS area_num,
+            IFNULL(ps.num, '-') AS ps_num,
+            IFNULL(pa.num, '-') AS area_num,
             ps.pa_id,
             bow.member_id AS owner_id,
-            bow.name AS owner_name,
-            bow.link AS owner_tel,
+            IFNULL(bow.name, '-') AS owner_name,
+            IFNULL(bow.link, '-') AS owner_tel,
             t.start_time,
             t.end_time,
             t.community_id,
-            t.remark,
-            t2.name AS state_name,
+            IFNULL(t.remark, '-') AS remark,
+            IFNULL(t2.name, '-') AS state_name,
             (SELECT count(moc.member_id) 
              FROM owner_car moc 
              WHERE moc.car_id = t.car_id 
              AND moc.car_type_cd != t.car_type_cd 
              AND moc.car_type_cd = '1002' 
              AND moc.status_cd = '0') AS member_car_count,
-            '' AS room,
+            IFNULL(r.room_num, '-') AS room,
             t.b_id,
-            bow.id_card,
+            IFNULL(bow.id_card, '-') AS id_card,
             t.car_type,
             t.car_type_cd,
-            t4.name AS car_type_cd_name,
+            IFNULL(t4.name, '-') AS car_type_cd_name,
             t.state,
             t.member_id,
             t.lease_type,
-            t3.name AS lease_type_name,
+            IFNULL(t3.name, '-') AS lease_type_name,
             ps.parking_type,
-            td2.name AS parking_type_name
+            IFNULL(td2.name, '-') AS parking_type_name
         FROM
             owner_car t
         LEFT JOIN
@@ -93,6 +93,10 @@
             t_dict t4 ON t.car_type_cd = t4.status_cd AND t4.table_name = 'owner_car' AND t4.table_columns = 'car_type_cd'
         LEFT JOIN
             t_dict td2 ON ps.parking_type = td2.status_cd AND td2.table_name = 'parking_space' AND td2.table_columns = 'parking_type'
+        LEFT JOIN
+            building_owner_room_rel borr ON t.owner_id = borr.owner_id AND borr.status_cd = '0'
+        LEFT JOIN
+            building_room r ON borr.room_id = r.room_id AND r.status_cd = '0'
         <where>
             t.status_cd = '0'
             <if test="query.carNum != null and query.carNum != ''">
