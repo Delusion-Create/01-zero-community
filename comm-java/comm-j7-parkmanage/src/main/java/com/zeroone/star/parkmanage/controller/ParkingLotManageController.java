@@ -1,6 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
 import com.zeroone.star.parkmanage.service.IParkingAreaService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -48,9 +49,9 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     @ApiOperation(value = "获取停车场列表 (条件+分页)")
     @GetMapping("/list-parking-lots")
     @Override
-    public JsonVO<List<GetParkingLotDTO>> listParkingLots( GetParkingLotQuery query) {
-        List<GetParkingLotDTO> getParkingLotDTOList = parkingAreaService.listParkingLots(query);
-        return JsonVO.success(getParkingLotDTOList);
+    public JsonVO<PageDTO<GetParkingLotDTO>> listParkingLots(GetParkingLotQuery query) {
+        PageDTO<GetParkingLotDTO> getParkingLotDTOPageDTO = parkingAreaService.listParkingLots(query);
+        return JsonVO.success(getParkingLotDTOPageDTO);
     }
 
     @ApiOperation(value = "添加停车场")
