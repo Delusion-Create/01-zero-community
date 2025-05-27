@@ -22,5 +22,4 @@ public class OrgManagerApplication {
     public static void main(String[] args) {
         SpringApplication.run(OrgManagerApplication.class, args);
     }
-
 }

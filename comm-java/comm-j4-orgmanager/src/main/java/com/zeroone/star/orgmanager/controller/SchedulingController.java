@@ -1,7 +1,7 @@
 package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.orgmanager.service.SchedulingService;
-import com.zeroone.star.orgmanager.service.AddAssociatedPersonnelService;
+import com.zeroone.star.orgmanager.service.AssociatedPersonnelService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddAssociatedPersonnelDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
@@ -37,6 +37,9 @@ public class SchedulingController implements SchedulingApis {
      */
     @Resource
     private SchedulingService schedulingService;
+
+    @Resource
+    private AssociatedPersonnelService associatedPersonnelService;
 
 
     @ApiOperation("获取排班设置名称列表")
@@ -122,20 +125,23 @@ public class SchedulingController implements SchedulingApis {
     }
 
 
-    private AddAssociatedPersonnelService addAssociatedPersonnelService;
+
     @ApiOperation("添加排班关联人员")
     @PostMapping("/save-Associated-Personnel")
     @Override
     public JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
-        addAssociatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
-        return null;
+        associatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
+        return JsonVO.success("success");
     }
 
     @ApiOperation("删除排班关联人员")
-    @DeleteMapping("/delete-Associated-Personnel")
+    @DeleteMapping("/delete-Associated-Personnel/{userID}")
     @Override
-    public JsonVO deleteAssociatedPersonnel(int userID) {
-        return null;
+    public JsonVO deleteAssociatedPersonnel(@PathVariable String userID) {
+        if(associatedPersonnelService.deleteAssociatedPersonnel(userID)){
+            return JsonVO.success("success");
+        }
+        return JsonVO.success("false");
     }
 
 }
