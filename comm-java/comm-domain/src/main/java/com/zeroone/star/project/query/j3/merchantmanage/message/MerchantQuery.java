@@ -15,7 +15,7 @@ import lombok.Data;
 public class MerchantQuery extends PageQuery {
     @ApiModelProperty(value = "商户名称", example = "YF物业")
     private String storeName;
-    @ApiModelProperty(value = "商户类型", example = "800900000005")
+    @ApiModelProperty(value = "商户类型", example = "商家")
     private String storeType;
     @ApiModelProperty(value = "电话", example = "18502260001")
     private String tel;

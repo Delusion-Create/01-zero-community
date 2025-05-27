@@ -14,6 +14,11 @@ import lombok.Data;
 public class UpdateStatusDTO {
     @ApiModelProperty(value = "管理员ID", example = "302024021945972511")
     private String userId;
-    @ApiModelProperty(value = "状态", example = "0")
-    private String statusCd;
+    /**
+     * 状态
+     * 48001 商户正常状态
+     * 48002 限制商户登录
+     */
+    @ApiModelProperty(value = "状态", example = "48001 商户正常状态 48002 限制商户登录")
+    private String status;
 }
