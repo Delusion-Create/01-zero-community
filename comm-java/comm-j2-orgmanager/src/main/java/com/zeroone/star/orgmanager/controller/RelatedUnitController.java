@@ -4,6 +4,7 @@ import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitAddDTO;
 import com.zeroone.star.project.j2.orgmanager.data_priviledge.RelatedUnitApis;
+import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.NoRelatedUnitQuery;
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
@@ -27,7 +28,7 @@ public class RelatedUnitController implements RelatedUnitApis {
     @ApiOperation(value = "获取未关联单元列表（条件+分页）",notes = "根据数据状态来查询未关联单元列表")
     @Override
     @GetMapping("/no-related-unit")
-    public JsonVO<PageDTO<RelatedUnitVO>> queryNoRelatedUnitList(RelatedUnitQuery query) {
+    public JsonVO<PageDTO<RelatedUnitVO>> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
 
         return JsonVO.success(relatedUnitService.queryNoRelatedUnitList(query));
     }
