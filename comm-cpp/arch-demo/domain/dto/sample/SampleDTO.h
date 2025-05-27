@@ -50,7 +50,7 @@ class SampleAddDTO : public oatpp::DTO
 };
 
 /**
- * 示例传输对象
+ * 分页传输对象
  */
 class SampleDTO : public SampleAddDTO
 {

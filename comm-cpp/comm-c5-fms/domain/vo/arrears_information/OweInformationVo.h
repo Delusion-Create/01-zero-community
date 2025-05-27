@@ -9,8 +9,8 @@ class OweInformationJsonVO : public JsonVO<OweInformationDTO::Wrapper> {
 	DTO_INIT(OweInformationJsonVO, JsonVO<OweInformationDTO::Wrapper>);
 };
 
-class CombineOweInformationJsonVO : public JsonVO<CombineOweInformationDTO::Wrapper> {
-	DTO_INIT(CombineOweInformationJsonVO, JsonVO<CombineOweInformationDTO::Wrapper>);
+class CombineOweInformationJsonVO : public JsonVO<OweInformationPageDTO::Wrapper> {
+	DTO_INIT(CombineOweInformationJsonVO, JsonVO<OweInformationPageDTO::Wrapper>);
 };
 #include OATPP_CODEGEN_END(DTO)
 

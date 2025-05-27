@@ -174,7 +174,7 @@ blue:
   beginsubmittime: 缴费起始时间
 owe:
   b_type: 房屋类型
-  owner_name: 业主
+  owner_name: 业主名称
   payer_obj_type: 付费对象
   type: 住宅
   name: 演示业主
@@ -202,7 +202,31 @@ owe:
   download:
     summary1: 导出欠费列表
     summary2: 欠费报表
+    info1: 欠费编号
+    info2: 收费对象
+    info3: 业主编号
+    info4: 手机号
+    info5: 开始时间
+    info6: 结束时间
+    info7: 合计
+    info8: 更新时间
 
+refund:
+  download:
+    summary1: 导出退费审核
+    summary2: 退费审核报表
+  return_fee_id: 退款单号
+  b_id: 缴费单号
+  fee_type_cd: 费用类型
+  fee_id: 付费对象
+  cycles: 付费周期
+  received_amount: 应付金额/实付金额
+  create_time: 申请时间
+  reason: 退费原因
+  apply_person_name: 申请人
+  state: 审核状态
+  audit_person_name: 审核人
+  status_cd: 退款情况
 
 cancellationfee:
  get:
