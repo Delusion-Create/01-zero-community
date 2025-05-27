@@ -31,6 +31,7 @@ import java.util.List;
  * @author yuanzijie
  * @since 2025-05-24
  */
+
 @Service
 public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskDetailMapper, InspectionTaskDetail> implements IInspectionTaskDetailService {
 
