@@ -55,15 +55,14 @@ StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const Rep
 	// 执行数据修改
 	dto->setPayload(&payload);
 	// 瞎写的，本来要传个id
-	if (service.updateData(dto)) {
-		jvo->success(dto->repair_type_name);
+	if (service.updateData(dto))
+	{
+		jvo->success("1");
 	}
 	else
 	{
-		jvo->fail(dto->repair_type_name);
+		jvo->fail("0");
 	}
 	// 响应结果
 	return jvo;
 }
-
-
