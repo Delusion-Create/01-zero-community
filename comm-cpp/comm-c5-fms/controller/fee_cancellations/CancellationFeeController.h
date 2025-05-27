@@ -1,7 +1,7 @@
 #ifndef _CANCELLATIONFEECONTROLLER_H_
 #define _CANCELLATIONFEECONTROLLER_H_
 #include"domain/vo/fee_cancellations/CancellationFeeVO.h"
-#include"domain/dto/fee_cancellations/CancellationFeeDto.h"
+#include"domain/dto/fee_cancellations/CancellationFeeDTO.h"
 #include"domain/query/fee_cancellations/CancellationFeeQuery.h"
 #include "domain/vo/BaseJsonVO.h"
 #include "ApiHelper.h"
