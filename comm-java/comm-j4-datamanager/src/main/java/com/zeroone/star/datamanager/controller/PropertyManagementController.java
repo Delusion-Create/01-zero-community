@@ -96,8 +96,8 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "分页查询物业公司")
     @GetMapping(value = "queryPageCompany")
-    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestParam("pageNum") Long pageNum, @RequestParam("pageSize") Long pageSize) {
-        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(pageNum, pageSize);
+    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestParam("pageNum") Long pageIndex, @RequestParam("pageSize") Long pageSize) {
+        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(pageIndex, pageSize);
         return JsonVO.success(pageResult);
     }
 

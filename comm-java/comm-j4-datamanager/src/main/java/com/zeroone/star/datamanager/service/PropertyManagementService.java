@@ -20,7 +20,7 @@ public interface PropertyManagementService {
      * 分页查询物业公司
      * @return
      */
-    PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize);
+    PageDTO<CompanyVO> queryPageCompany(Long pageIndex, Long pageSize);
 
     /**
      * 分页查询物业公司

@@ -39,23 +39,23 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      * @return
      */
     @Override
-    public PageDTO<CompanyVO> queryPageCompany(Long pageNum, Long pageSize) {
+    public PageDTO<CompanyVO> queryPageCompany(Long pageIndex, Long pageSize) {
         CompanyQuery query = new CompanyQuery();
 
         // 参数校验
-        if (pageNum == null || pageNum <= 0) {
-            pageNum = 1L;
+        if (pageIndex == null || pageIndex <= 0) {
+            pageIndex = 1L;
         }
         if (pageSize == null || pageSize <= 0) {
             pageSize = 10L;
         }
 
 
-        query.setPageIndex(pageNum);
+        query.setPageIndex(pageIndex);
         query.setPageSize(pageSize);
 
         //偏移量
-        long offset = (pageNum - 1) * pageSize;
+        long offset = (pageIndex - 1) * pageSize;
 
         // 查询当前页数据
         List<CompanyVO> records = propertyManagementMapper.selectPage(query, offset, pageSize);
@@ -70,7 +70,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         result.setTotal(total); // 总记录数
         result.setPages(totalPages);   // 总页数
         result.setPageSize(pageSize);
-        result.setPageIndex(pageNum);
+        result.setPageIndex(pageIndex);
         result.setRows(records);
         return result;
     }
