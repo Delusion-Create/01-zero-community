@@ -41,27 +41,6 @@ class RepairSettingGetDTO : public oatpp::DTO
 	//API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
 };
 
-// 到时候删掉
-/**
-/* 定义一个获取详细报修设置类型列表的数据传输模型
-*/
-//class RepairSettingDetailGetDTO : public RepairSettingGetDTO
-//{
-//	DTO_INIT(RepairSettingDetailGetDTO, DTO);
-//	// 业主端展示 Y 是  N 否
-//	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
-//	// 通知方式，SMS 短信 WECHAT 微信
-//	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"));
-//};
-
-// 修改继承类为RepairSettingGetDTO
-/**
- * 定义一个获取报修设置类型列表分页传输对象
- */
-//class RepairSettingGetPageDTO : public PageDTO<RepairSettingDetailGetDTO::Wrapper>
-//{
-//	DTO_INIT(RepairSettingGetPageDTO, PageDTO<RepairSettingDetailGetDTO::Wrapper>);
-//};
 
 class RepairSettingGetPageDTO : public PageDTO<RepairSettingGetDTO::Wrapper>
 {

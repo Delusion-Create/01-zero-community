@@ -18,6 +18,7 @@ public:
 		data.setCommunityId(resultSet->getString(4));
 		data.setIsShow(resultSet->getString(5));
 		data.setNotifyWay(resultSet->getString(6));
+		data.setCreateTime(resultSet->getString(7));
 
 		return data;
 	}
@@ -38,6 +39,7 @@ public:
 		data->setCommunityId(resultSet->getString(4));
 		data->setIsShow(resultSet->getString(5));
 		data->setNotifyWay(resultSet->getString(6));
+		data->setCreateTime(resultSet->getString(7));
 
 		return data;
 	}

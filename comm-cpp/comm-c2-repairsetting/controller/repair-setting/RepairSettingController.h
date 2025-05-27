@@ -30,8 +30,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_way", ZH_WORDS_GETTER("repairsetting.repair-controller.outway"), ZH_WORDS_GETTER("repairsetting.repair-controller.way"), true);
 		// 报修类型设置
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairsetting.repair-controller.outset"), ZH_WORDS_GETTER("repairsetting.repair-controller.set"), true);
-		// 区域（小区分片ID）（需外联）(修改)
-		// API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.repair-controller.outid"), ZH_WORDS_GETTER("repairsetting.repair-controller.id"), true);
+		// 区域（小区分片ID）(修改)
 		API_DEF_ADD_QUERY_PARAMS(String, "public_area", ZH_WORDS_GETTER("repairsetting.repair-controller.outid"), ZH_WORDS_GETTER("repairsetting.repair-controller.id"), true);
 		// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), true);

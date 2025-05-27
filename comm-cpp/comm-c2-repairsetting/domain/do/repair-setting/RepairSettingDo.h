@@ -33,7 +33,7 @@ class RepairSettingDO
 	// 工单设置ID
 	CC_SYNTHESIZE(string, setting_id, SettingId);
 	// 业务ID
-	CC_SYNTHESIZE(string, b_id, B_Id);
+	// CC_SYNTHESIZE(string, b_id, B_Id);
 	// 报修类型(KEY值)
 	CC_SYNTHESIZE(string, repair_type, RepairType);
 	// 报修类型名称
@@ -45,15 +45,15 @@ class RepairSettingDO
 	// 说明（备注）
 	CC_SYNTHESIZE(string, remark, Remark);
 	// 数据状态(0)
-	CC_SYNTHESIZE(string, status_cd, StatusCd);
+	// CC_SYNTHESIZE(string, status_cd, StatusCd);
 	// 创建时间
 	CC_SYNTHESIZE(string, create_time, CreateTime);
 	// 房屋内外 (是否为公共区域)
 	CC_SYNTHESIZE(string, public_area, PublicArea);
 	// 是否收费(默认F)
-	CC_SYNTHESIZE(string, pay_fee_flag, PayFeeFlag);
+	// CC_SYNTHESIZE(string, pay_fee_flag, PayFeeFlag);
 	// 收费范围（默认不收费）
-	CC_SYNTHESIZE(string, price_scope, PriceScope);
+	// CC_SYNTHESIZE(string, price_scope, PriceScope);
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	CC_SYNTHESIZE(string, return_visit_flag, ReturnVisitFlag);
 	// 报修设置类型(100保洁单 200维修单)

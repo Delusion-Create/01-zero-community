@@ -58,11 +58,11 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 {
 	SqlParams params;
 	// 创建查询语句
-	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,visit_flag FROM tt ";
+	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,visit_flag,create_time FROM r_repair_setting ";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
 	// 构建排序语句（以创建时间排序（还没搞代码）表中无修改时间）
-	sql += " ORDER BY `create_time` DESC ";
+	sql += " ORDER BY `create_time` DESC, community_id DESC";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 	// 执行查询
@@ -72,12 +72,12 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 
 int RepairSettingDAO::insert(const RepairSettingDO& iObj)
 {
-	string sql = "INSERT INTO `r_repair_setting` (`setting_id`, `b_id`, `repair_type`, `repair_type_name`, `repair_way`, `community_id`, `remark`, `status_cd`, `create_time`, `public_area`, `pay_fee_flag`, `price_scope`, `return_visit_flag`, `repair_setting_type`， `is_show`，`notify_way`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?，?，?，?，?，?，?，?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s", \
-		iObj.getSettingId(), iObj.getB_Id(), iObj.getRepairType(), \
+	string sql = "INSERT INTO `r_repair_setting` (`setting_id`, `repair_type`, `repair_type_name`, `repair_way`, `community_id`, `remark`, `create_time`, `public_area`, `return_visit_flag`, `repair_setting_type`， `is_show`，`notify_way`) VALUES (?, ?, ?, ?, ?, ?，?，?，?，?，?，?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s", \
+		iObj.getSettingId(),  iObj.getRepairType(), \
 		iObj.getRepairTypeName(), iObj.getRepairWay(), iObj.getCommunityId(),\
-		iObj.getRemark(), iObj.getStatusCd(), iObj.getCreateTime(), \
-		iObj.getPublicArea(), iObj.getPayFeeFlag(), iObj.getPriceScope(), \
+		iObj.getRemark(), iObj.getCreateTime(), \
+		iObj.getPublicArea(), \
 		iObj.getReturnVisitFlag(), iObj.getRepairSettingType(), iObj.getIsShow(), iObj.getNotifyWay());
 }
 int RepairSettingDAO::update(const RepairSettingDO& uObj)
