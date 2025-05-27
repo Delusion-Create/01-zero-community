@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ScheduleMapper">
+    <!-- 定义常用的日期格式化片段 -->
+    <sql id="dateFormats">
+        scd.day AS attendanceDate,
+        DATE_FORMAT(scd.day, '%Y-%m') AS scheduleMonth,
+        DATE_FORMAT(scd.day, '%d日') AS scheduleDate
+    </sql>
+
+    <resultMap id="ScheduleResultMap" type="com.zeroone.star.project.vo.j4.orgmanager.PersonnelSchedulingVO">
+        <result column="staff_id" property="staffId" />
+        <result column="staff_name" property="staffName" />
+        <result column="attendanceDate" property="attendanceDate" jdbcType="DATE" />
+        <result column="shift_name" property="classesName" /> <!-- 移除多余的 < -->
+        <result column="work_time" property="scheduleTime" />
+    </resultMap>
+
+    <!-- ScheduleMapper.xml -->
+    <select id="selectAttendanceSchedule" resultMap="ScheduleResultMap">
+        SELECT
+        scs.staff_id AS staffId,
+        scs.staff_name AS staffName,
+        <include refid="dateFormats" />,
+        sc.name AS shift_name,
+        CONCAT(sc.name, ' ', sct.start_time, '-', sct.end_time) AS work_time
+        FROM
+        schedule_classes_staff scs
+        LEFT JOIN schedule_classes sc ON scs.schedule_id = sc.schedule_id
+        LEFT JOIN schedule_classes_day scd ON sc.schedule_id = scd.schedule_id
+        LEFT JOIN schedule_classes_time sct ON scd.day_id = sct.day_id
+        WHERE
+        sc.store_id = #{query.orgId}  <!-- 使用 PageQuery 中的 orgId -->
+        <if test="query.name != null and query.name != ''">
+            AND scs.staff_name LIKE CONCAT('%', #{query.name}, '%')
+        </if>
+        <if test="query.shiftName != null and query.shiftName != ''">
+            AND sc.name LIKE CONCAT('%', #{query.shiftName}, '%')
+        </if>
+        <if test="query.time != null">
+            AND DATE_FORMAT(scd.day, '%Y-%m') = DATE_FORMAT(#{query.time}, '%Y-%m')
+        </if>
+        ORDER BY
+        scd.day ASC, scs.staff_name ASC
+    </select>
+</mapper>

@@ -29,4 +29,5 @@ public class AssociatedStaffQuery extends PageQuery {
 
     @ApiModelProperty(value = "维修工人",example = "维修工人")
     private String name;
+
 }
