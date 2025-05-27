@@ -25,13 +25,18 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
 
     /**
      * 保存车位信息
+     *
      * @param parkingSpaceDTO 车位信息传输对象
      */
     @Override
     public void save(ParkingSpaceDTO parkingSpaceDTO) {
-		log.info("保存车位信息：{}", parkingSpaceDTO);
-		// 防止透传
-		parkingSpaceDTO.setPsId(null);
+        if (ObjectUtil.isNull(parkingSpaceDTO)) {
+            log.error("车位信息不能为空");
+            throw new RuntimeException("车位信息不能为空");
+        }
+        log.info("保存车位信息：{}", parkingSpaceDTO);
+        // 防止透传
+        parkingSpaceDTO.setPsId(null);
         ParkingSpace saveDo = BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
         // defaultId
         saveDo.setCommunityId("default");
@@ -43,10 +48,15 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
 
     /**
      * 更新车位信息
+     *
      * @param parkingSpaceDTO 车位信息传输对象
      */
     @Override
     public void update(ParkingSpaceDTO parkingSpaceDTO) {
+        if (ObjectUtil.isNull(parkingSpaceDTO)) {
+            log.error("车位信息不能为空");
+            throw new RuntimeException("车位信息不能为空");
+        }
         log.info("修改车位信息: {}", parkingSpaceDTO);
         // 判断存不存在
         ParkingSpace parkingSpace = parkingSpaceMapper.selectById(parkingSpaceDTO.getPsId());
@@ -65,11 +75,12 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
         // 车位编码和车位类型不能修改
         parkingSpaceDTO.setNum(null);
         parkingSpaceDTO.setParkingType(null);
-		return BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
+        return BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
     }
 
     /**
      * 删除车位信息
+     *
      * @param psId 停车位信息ID
      */
     @Override
