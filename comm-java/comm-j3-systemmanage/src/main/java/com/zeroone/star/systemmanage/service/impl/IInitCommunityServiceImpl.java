@@ -44,6 +44,26 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
     BuildingRoomMapper buildingRoomMapper;
     @Autowired
     BuildingOwnerRoomRelMapper buildingOwnerRoomRelMapper;
+    @Autowired
+    BuildingOwnerMapper buildingOwnerMapper;
+    @Autowired
+    OwnerAppUserMapper ownerAppUserMapper;
+    @Autowired
+    AccountMapper accountMapper;
+    @Autowired
+    PayFeeMapper payFeeMapper;
+    @Autowired
+    ReportOweFeeMapper reportOweFeeMapper;
+    @Autowired
+    PayFeeDetailMapper payFeeDetailMapper;
+    @Autowired
+    PayFeeDetailMonthMapper payFeeDetailMonthMapper;
+    @Autowired
+    ParkingAreaMapper parkingAreaMapper;
+    @Autowired
+    ParkingSpaceMapper parkingSpaceMapper;
+    @Autowired
+    OwnerCarMapper ownerCarMapper;
 
     //md5加盐秘钥
     public final static String PASSWD_SALT = "hc@java110";
@@ -162,6 +182,67 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             //根据Cid删除building_room表中的数据，并加入message
             int deleteFlagRoot = buildingRoomMapper.delete(buildingRoomQueryWrapper);
             message.append("房屋初始化完成，清理数据【"+deleteFlagRoot+"】条！");
+
+            //根据CID删除building_owner对应表数据
+            QueryWrapper<BuildingOwner> buildingOwnerQueryWrapper = new QueryWrapper<>();
+            buildingOwnerQueryWrapper.eq("community_id", communityId);
+            int deleteFlagOwner = buildingOwnerMapper.delete(buildingOwnerQueryWrapper);
+
+            //根据CID查询ownerAppUser得到UIDs
+            QueryWrapper<OwnerAppUser> ownerAppUserQueryWrapper = new QueryWrapper<OwnerAppUser>();
+            ownerAppUserQueryWrapper.eq("community_id", communityId);
+            List<OwnerAppUser> ownerAppUsers = ownerAppUserMapper.selectList(ownerAppUserQueryWrapper);
+            ArrayList<String> userIds = new ArrayList<>();
+            for (OwnerAppUser ownerAppUser : ownerAppUsers) {
+                userIds.add(ownerAppUser.getUserId());
+            }
+
+            //根据UID删除user表对应数据
+            if (userIds.size() > 0) {
+                userQueryWrapper = new QueryWrapper<User>().in("user_id", userIds);
+                userMapper.delete(userQueryWrapper);
+            }
+
+            //根据CID删除ownerAppUser，和Account表对应数据
+            ownerAppUserMapper.delete(ownerAppUserQueryWrapper);
+            QueryWrapper<Account> accountQueryWrapper = new QueryWrapper<>();
+            accountQueryWrapper.eq("part_id",communityId);
+            accountMapper.delete(accountQueryWrapper);
+
+            //加入信息到message
+            message.append("业主初始化完成，清理数据【"+deleteFlagOwner+"】条！");
+
+            //根据CID删除PayFee，PayFeeDetail，ReportOweFee，PayFeeDetailMonth
+            QueryWrapper<PayFee> payFeeQueryWrapper = new QueryWrapper<>();
+            QueryWrapper<ReportOweFee> reportOweFeeQueryWrapper = new QueryWrapper<>();
+            QueryWrapper<PayFeeDetail> payFeeDetailQueryWrapper = new QueryWrapper<>();
+            QueryWrapper<PayFeeDetailMonth> payFeeDetailMonthQueryWrapper = new QueryWrapper<>();
+            payFeeQueryWrapper.eq("community_id",communityId);
+            reportOweFeeQueryWrapper.eq("community_id",communityId);
+            payFeeDetailQueryWrapper.eq("community_id",communityId);
+            payFeeDetailMonthQueryWrapper.eq("community_id",communityId);
+            int deleteFlagFee = payFeeMapper.delete(payFeeQueryWrapper);
+            reportOweFeeMapper.delete(reportOweFeeQueryWrapper);
+            payFeeDetailMapper.delete(payFeeDetailQueryWrapper);
+            payFeeDetailMonthMapper.delete(payFeeDetailMonthQueryWrapper);
+
+            //添加信息到message
+            message.append("费用初始化完成，清理数据【"+deleteFlagFee+"】条！");
+
+            //ParkingArea,ParkingSpace,OwnerCar格式化
+            QueryWrapper<ParkingArea> parkingAreaQueryWrapper = new QueryWrapper<>();
+            parkingAreaQueryWrapper.eq("community_id", communityId);
+            int deleteFlagArea = parkingAreaMapper.delete(parkingAreaQueryWrapper);
+            message.append("停车场初始化完成，清理数据【"+deleteFlagArea+"】条！");
+            QueryWrapper<ParkingSpace> parkingSpaceQueryWrapper = new QueryWrapper<>();
+            parkingSpaceQueryWrapper.eq("community_id", communityId);
+            int deleteFlagSpace = parkingSpaceMapper.delete(parkingSpaceQueryWrapper);
+            message.append("停车位初始化完成，清理数据【"+deleteFlagSpace+"】条！");
+            QueryWrapper<OwnerCar> ownerCarQueryWrapper = new QueryWrapper<>();
+            ownerCarQueryWrapper.eq("community_id", communityId);
+            int deleteFlagCar = ownerCarMapper.delete(ownerCarQueryWrapper);
+            message.append("车辆初始化完成，清理数据【"+deleteFlagCar+"】条！");
+
 
             return JsonVO.success(message.toString());
         }
