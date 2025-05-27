@@ -5,6 +5,7 @@ import com.zeroone.star.project.dto.j4.orgmanager.AddEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ModifyEmployeeDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.ScheduleClassesDTO;
 import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
+import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeSchedulingInfoQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
@@ -73,8 +74,8 @@ public interface EmployeeApis {
 
     /**
      * 获得员工排班信息
-     * @param userId 员工id
+     * @param employeeSchedulingInfoQuery  员工id+查询时间
      * @return 员工排班信息
      */
-    JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(String userId);
+    JsonVO<ScheduleClassesDTO> getEmployeeSchedulingInfo(EmployeeSchedulingInfoQuery employeeSchedulingInfoQuery);
 }
