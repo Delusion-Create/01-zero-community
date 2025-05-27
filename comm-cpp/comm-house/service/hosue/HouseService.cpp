@@ -47,12 +47,13 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	HouseDO data;
+	
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Area, area, DoorNumber, doorNumber, PhoneNumber, phoneNumber);
 	// 生成ID
 	UuidFacade uf;
 	data.setId(uf.genUuid());
 	// 设置创建人
-	data.setName(dto->getPayload()->getUsername());
+	// data.setName(dto->getPayload()->getUsername());
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format()); // 用写好的SimpleDateTimeFormat接口即可
 	// 执行数据添加

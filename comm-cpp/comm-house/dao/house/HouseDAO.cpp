@@ -43,8 +43,12 @@ int HouseDAO::insert(const HouseDO& iObj)
 	// 如果是MySQL数据库，字段名需要加上``
 	// 如果是Oracle数据库，字段名需要加上""
 	// 如果是SQL Server数据库，字段名需要加上[]
-	string sql = "INSERT INTO `s_store_house` (`house_id`, `house_name`, `house_num`, `house_phone`,`house_area`) VALUES (?, ?, ?, ?, ?, ?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%d", iObj.getId(), iObj.getName(),iObj.getDoorNumber(), iObj.getPhoneNumber(), iObj.getArea());
+	std::cout<<endl << "HouseDAO::insert() called with id: " << iObj.getId() << ", name: " << iObj.getName()
+		<< ", doorNumber: " << iObj.getDoorNumber() << ", phoneNumber: " << iObj.getPhoneNumber()
+		<< ", area: " << iObj.getArea() << endl;
+
+	string sql = "INSERT INTO `s_store_house` (`house_id`, `house_name`, `house_num`, `house_phone`,`house_area`) VALUES (?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%i", iObj.getId(), iObj.getName(),iObj.getDoorNumber(), iObj.getPhoneNumber(), iObj.getArea());
 }
 
 int HouseDAO::update(const HouseDO& uObj)
