@@ -11,6 +11,7 @@ import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -66,7 +67,6 @@ public class DictSpecController implements DictSpecApis {
     @ApiImplicitParam( name = "id", value = "字典类型编号", required = true, dataType = "String" )
     @Override
     public JsonVO<String> deleteDictSpec( String id) {
-        //根据id获取dictSpec
         DictSpec dictSpec = service.getById(id);
         dictSpec.setStatusCd("1");
         if (service.updateById(dictSpec))
@@ -77,8 +77,8 @@ public class DictSpecController implements DictSpecApis {
     @GetMapping("/query-names")
     @ApiOperation(value = "查询字典类型名称列表")
     @Override
-    public JsonVO<List<Object>> queryListNames() {
-        return JsonVO.success(service.queryListNames());
+    public JsonVO<List<DictSpecAddDTO>> queryListNames() {
+         return JsonVO.success(service.queryListNames());
     }
 
     @GetMapping("/query-all")

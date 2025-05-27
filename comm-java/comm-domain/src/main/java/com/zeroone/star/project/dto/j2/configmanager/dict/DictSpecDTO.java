@@ -25,7 +25,7 @@ public class DictSpecDTO extends DictSpecAddDTO {
     @NotNull(message = "编号不能为空")
     private String specId;
 
-    @ApiModelProperty(value = "状态", example = "0", required = true)
+    @ApiModelProperty(value = "状态,0-正常，1-停用", example = "0", required = true)
     @Pattern(regexp = "[01]", message = "性别只能是0或1")
     private String statusCd;
 

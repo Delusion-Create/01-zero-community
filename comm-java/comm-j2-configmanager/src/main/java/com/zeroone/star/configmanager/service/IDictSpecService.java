@@ -3,6 +3,7 @@ package com.zeroone.star.configmanager.service;
 import com.zeroone.star.configmanager.entity.DictSpec;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecAddDTO;
 import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecDTO;
 import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 
@@ -29,5 +30,5 @@ public interface IDictSpecService extends IService<DictSpec> {
      * 查询字典类型的所有名称列表
      * @return 字典类型名称列表
      * */
-    List<Object> queryListNames();
+    List<DictSpecAddDTO> queryListNames();
 }

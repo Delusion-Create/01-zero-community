@@ -7,6 +7,7 @@ import com.zeroone.star.configmanager.mapper.DictSpecMapper;
 import com.zeroone.star.configmanager.service.IDictSpecService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecAddDTO;
 import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecDTO;
 import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -46,13 +48,16 @@ public class DictSpecServiceImpl extends ServiceImpl<DictSpecMapper, DictSpec> i
     }
 
     @Override
-    public List<Object> queryListNames() {
+    public List<DictSpecAddDTO> queryListNames() {
         // 构建查询条件
         QueryWrapper<DictSpec> wrapper = new QueryWrapper<>();
         wrapper.select("spec_name");
         wrapper.orderBy(true,false,"spec_id");
-        // 查询数据
-        return baseMapper.selectObjs(wrapper);
+        // 查询数据并转换为ADDTO
+        List<DictSpecAddDTO> list = baseMapper.selectList(wrapper).stream().
+                map(ms::dictSpecToAddDto).collect(Collectors.toList());
+
+        return list;
     }
 
 }

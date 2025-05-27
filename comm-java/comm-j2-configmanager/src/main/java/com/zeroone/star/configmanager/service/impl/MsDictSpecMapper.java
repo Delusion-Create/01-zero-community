@@ -24,6 +24,13 @@ public interface MsDictSpecMapper {
     DictSpecDTO dictSpecToDto(DictSpec ddo);
 
     /**
+    * 将实体类转换为Add DTO
+    * @param ddo 实体类
+    * @return 转换结果
+    * */
+    DictSpecAddDTO dictSpecToAddDto(DictSpec ddo);
+
+    /**
      * 将Add DTO转换为实体类
      * @param dto Add DTO
      * @return 转换结果
