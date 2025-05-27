@@ -87,7 +87,7 @@ public interface PropertyManagementApis {
      *
      * @return
      */
-    JsonVO<PageDTO<CompanyVO>> queryPageCompany(Long pageNum, Long pageSize);
+    JsonVO<PageDTO<CompanyVO>> queryPageCompany(Long pageIndex, Long pageSize);
 
     /**
      * 新增物业公司
