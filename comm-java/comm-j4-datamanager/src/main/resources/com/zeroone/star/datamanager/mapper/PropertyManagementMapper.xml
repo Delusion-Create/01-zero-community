@@ -77,14 +77,7 @@
     </select>
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
-        INSERT INTO s_store (
-            store_id,
-            name,
-            address,
-            tel,
-            nearby_landmarks,
-            create_time
-        ) VALUES (
+        INSERT INTO s_store  VALUES (
                      #{dto.storeId},
                      #{dto.storeName},
                      #{dto.address},
