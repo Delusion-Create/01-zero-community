@@ -25,11 +25,11 @@ class BuRefundDTO : public oatpp::DTO
 	//申请时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("refund.create_time"));
 	//退费原因
-	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("refund.reason"));
+	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("refund.reasons"));
 	//申请人
 	API_DTO_FIELD_DEFAULT(String, apply_person_name, ZH_WORDS_GETTER("refund.apply_person_name"));
 	//审核状态
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("refund.state"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("refund.states"));
 	//审核人
 	API_DTO_FIELD_DEFAULT(String, audit_person_name, ZH_WORDS_GETTER("refund.audit_person_name"));
 	//退款情况

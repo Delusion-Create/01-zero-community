@@ -56,7 +56,6 @@ discount-type:
   creat_time: 创建时间
   status: 数据状态   
 type:
-  summary: 新增一条示例数据
  update:
   summary: 修改优惠类型
  delete:
@@ -69,16 +68,9 @@ type:
   creat_time: 创建时间
   status: 数据状态
 
-refund:
- download:
-   summary1: 导出退费审核
-   summary2: 退费审核报表
- field:
-  state: 审核状态
-  reason: 审核原因
-  id: 退费id
- put:
-  summary: 审核退费  
+
+
+  
 arrears_reminders:
  get:
   summary: 分页查询催缴数据
@@ -208,8 +200,14 @@ owe:
     info6: 结束时间
     info7: 合计
     info8: 更新时间
-
+  
 refund:
+  field:
+  state: 审核状态
+  reason: 审核原因
+  id: 退费id
+  put:
+    summary: 审核退费
   download:
     summary1: 导出退费审核
     summary2: 退费审核报表
@@ -220,9 +218,9 @@ refund:
   cycles: 付费周期
   received_amount: 应付金额/实付金额
   create_time: 申请时间
-  reason: 退费原因
+  reasons: 退费原因
   apply_person_name: 申请人
-  state: 审核状态
+  states: 审核状态
   audit_person_name: 审核人
   status_cd: 退款情况
 
