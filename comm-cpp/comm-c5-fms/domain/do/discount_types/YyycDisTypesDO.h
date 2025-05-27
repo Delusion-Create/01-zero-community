@@ -9,28 +9,26 @@
 class YyycDisTypesDO
 {
 	// 类型名称
-	CC_SYNTHESIZE(string, name, Name);
+	CC_SYNTHESIZE(string, type_name, Type_Name);
 	// 类型描述
-	CC_SYNTHESIZE(string, describe, Describe);
+	CC_SYNTHESIZE(string, type_desc, Type_Desc);
 	// 类型id
-	CC_SYNTHESIZE(string, typeId, TypeId);
+	CC_SYNTHESIZE(string, type_id, Type_Id);
 	// 小区id
-	CC_SYNTHESIZE(int, communityId, CommunityId);
+	CC_SYNTHESIZE(int, community_id, Community_Id);
 	// 创建时间
-	CC_SYNTHESIZE(string, createTime, CreateTime);
+	CC_SYNTHESIZE(string, create_time, Create_Time);
 	// 数据状态
-	CC_SYNTHESIZE(string, status, Status);
+	CC_SYNTHESIZE(string, state, State);
 public:
 	YyycDisTypesDO() {
-		name = "";
-		describe = "";
-		typeId = "";
-		//communityId = "";
-		createTime = "";
-		status = "";
+		type_name = "";
+		type_desc = "";
+		type_id = "";
+		community_id = 1;
+		create_time = "";
+		state = "";
 	}
 };
 
-// 给YyycDisTypesDO智能指针设定一个别名方便使用
-typedef std::types_ptr<YyycDisTypesDO> PtrTypesDO;
 #endif 

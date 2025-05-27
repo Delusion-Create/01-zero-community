@@ -6,18 +6,18 @@
 #include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
-class YyycReviewQuery : public PageQuery
+class YyycReviewsQuery : public PageQuery
 {
-	DTO_INIT(YyycReviewQuery, PageQuery);
+	DTO_INIT(YyycReviewsQuery, PageQuery);
 	// ÉóºË×´Ì¬
-	DTO_FIELD(String, review_state);
-	DTO_FIELD_INFO(review_state) {
-		info->description = ZH_WORDS_GETTER("refund.field.review_state");
+	DTO_FIELD(String, state);
+	DTO_FIELD_INFO(state) {
+		info->description = ZH_WORDS_GETTER("refund.field.state");
 	}
 	// Ô­Òò
-	DTO_FIELD(String, review_reason);
-	DTO_FIELD_INFO(review_reason) {
-		info->description = ZH_WORDS_GETTER("refund.field.review_reason");
+	DTO_FIELD(String, reason);
+	DTO_FIELD_INFO(reason) {
+		info->description = ZH_WORDS_GETTER("refund.field.reason");
 	}
 
 };

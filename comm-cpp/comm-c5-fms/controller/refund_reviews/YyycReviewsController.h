@@ -10,13 +10,18 @@
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
 /*
-	修改优惠类型模型
+	审核退费模型
 */
 class YyycReviewsController : public oatpp::web::server::api::ApiController // 1 继承控制器
 {
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(YyycReviewsController);
 public: // 定义接口
+	// 1.1 定义审核退费接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("refund.put.summary"), AddRefundReview, StringJsonVO::Wrapper);
+	// 1.2 定义审核退费接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/refund/put-refund", AddRefundReview, BODY_DTO(ReviewsRefundDTO::Wrapper, dto), execAddRefundReview(dto, authObject->getPayload()));
+
 	//定义审核退费接口描述
 	ENDPOINT_INFO(addRefundCancel) {
 		//API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("review.post.refund"), StringJsonVO::Wrapper);
@@ -32,7 +37,7 @@ public: // 定义接口
 		API_HANDLER_RESP_VO(execAddRefundCancel(dto, authObject->getPayload()));
 	}
 private:// 定义接口执行函数
-	StringJsonVO::Wrapper execAddRefundCancel(const ReviewsRefundDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execAddRefundReview(const ReviewsRefundDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 #include OATPP_CODEGEN_END(ApiController)
 #endif
