@@ -27,13 +27,13 @@ class DiscountAddDTO : public oatpp::DTO {
 	}
 
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(List<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(List<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}
@@ -93,13 +93,13 @@ class DiscountChangeDTO : public oatpp::DTO {
 	}
 
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(List<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(List<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}
@@ -137,13 +137,13 @@ class DiscountPageShowDTO : public oatpp::DTO {
 	}
 
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(List<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(List<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}

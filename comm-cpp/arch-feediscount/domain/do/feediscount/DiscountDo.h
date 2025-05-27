@@ -34,13 +34,13 @@ class DiscountDo {
 	CC_SYNTHESIZE(string,discount_spec_id,DiscountSpecId);
 
 	//spec_id	(2)	规格ID
-	CC_SYNTHESIZE(string,spec_id,SpecId);
+	CC_SYNTHESIZE(List<String>,spec_id,SpecId);
 
 	//spec_name	(2)	规格名称
-	CC_SYNTHESIZE(string,spec_name,SpecName);
+	CC_SYNTHESIZE(List<String>,spec_name,SpecName);
 
 	//spec_value	(2)	规格值
-	CC_SYNTHESIZE(string,spec_value,SpecValue);
+	CC_SYNTHESIZE(List<String>,spec_value,SpecValue);
 };
 
 
