@@ -8,6 +8,7 @@ import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
+import org.springframework.http.ResponseEntity;
 
 /**
  * @Author: dashuai
@@ -31,7 +32,7 @@ public interface EmployeeApis {
      * @param userId 员工的user_id字段
      * @return 响应基础信息
      */
-    JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
+    ResponseEntity<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
 
     /**
      * 获取员工组织权限信息

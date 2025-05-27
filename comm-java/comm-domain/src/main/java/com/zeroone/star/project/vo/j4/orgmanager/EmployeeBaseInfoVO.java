@@ -23,7 +23,7 @@ public class EmployeeBaseInfoVO {
      * 编号
      */
     @ApiModelProperty(value = "编号", example = "302024022434513355")
-    private int userId;
+    private String userId;
     /**
      * 名称
      */
@@ -53,5 +53,5 @@ public class EmployeeBaseInfoVO {
      * 头像
      */
     @ApiModelProperty(value = "头像", example = "")
-    private MultipartFile picture;
+    private byte[] picture;
 }

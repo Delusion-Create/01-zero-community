@@ -5,7 +5,10 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
@@ -19,6 +22,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("file_rel")
+@AllArgsConstructor
+@NoArgsConstructor
 public class FileRel implements Serializable {
 
     private static final long serialVersionUID = 1L;
