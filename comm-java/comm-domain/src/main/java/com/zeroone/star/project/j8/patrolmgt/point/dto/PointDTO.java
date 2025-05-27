@@ -13,7 +13,7 @@ import java.time.LocalDateTime; // 或者使用 java.util.Date
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 你的名字 // TODO 修改为你的名字
+ * @author Susu //
  * @version 1.0.0
  */
 @ApiModel("巡检点数据对象")

@@ -3,10 +3,10 @@ package com.zeroone.star.patrolmgt.entity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime; // 根据你的数据库时间类型和项目规范选择使用 java.time.LocalDateTime 或 java.util.Date
+import java.time.LocalDateTime;
 import java.io.Serializable;
 import lombok.Data;
-import lombok.EqualsAndHashCode; // 引入 EqualsAndHashCode
+import lombok.EqualsAndHashCode;
 
 /**
  * <p>
@@ -14,20 +14,20 @@ import lombok.EqualsAndHashCode; // 引入 EqualsAndHashCode
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author 你的名字 // TODO 修改为你的名字
- * @since 2025-05-19 // TODO 修改为当前日期
+ * @author Susu //
+ * @since 2025-05-19 //
  */
 @Data
-@EqualsAndHashCode(callSuper = false) // Entity 类通常不需要继承其他类，所以 callSuper=false
-@TableName("inspection_point") // 映射到数据库的 inspection_point 表
-public class InspectionPoint implements Serializable {
+@EqualsAndHashCode(callSuper = false)
+@TableName("inspection_point")
+public class Susu_InspectionPoint implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
      * 唯一标识
      */
-    @TableId(value = "inspection_id", type = IdType.ASSIGN_ID) // 映射主键字段，并指定ID生成策略，ASSIGN_ID 通常用于分布式ID
+    @TableId(value = "inspection_id", type = IdType.ASSIGN_ID)
     private String inspectionId;
 
     /**
@@ -53,7 +53,7 @@ public class InspectionPoint implements Serializable {
     /**
      * 创建时间
      */
-    private LocalDateTime createTime; // 根据实际数据库字段类型调整，如果是 DATETIME 或 TIMESTAMP，LocalDateTime 是一个好的选择
+    private LocalDateTime createTime;
 
     /**
      * 状态码，可能与数据字典关联
@@ -85,14 +85,5 @@ public class InspectionPoint implements Serializable {
      */
     private String nfcCode;
 
-    // 根据你提供的建表语句，还应该有 update_by 和 update_time 字段，请根据实际情况添加：
-    // /**
-    //  * 修改人
-    //  */
-    // private String updateBy;
-    //
-    // /**
-    //  * 修改时间
-    //  */
-    // private LocalDateTime updateTime; // 根据实际数据库字段类型调整
+
 }

@@ -84,7 +84,7 @@ public class PointController implements PointApis { // 类名修改为 PointCont
 
     //susu
     @ApiOperation(value = "修改巡检点信息")
-    @PutMapping("/modify-point")
+    @PutMapping("//modify-point")
     @Override
     public JsonVO<String> modifyPoint(@RequestBody @Validated PointDTO pointDto) {
         int updatedCount = patrolPointService.updateExistingPatrolPoint(pointDto);
