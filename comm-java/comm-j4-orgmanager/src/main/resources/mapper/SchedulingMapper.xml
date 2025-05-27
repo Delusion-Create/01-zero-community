@@ -24,19 +24,19 @@
         COUNT(DISTINCT scs.staff_id) AS staffCount
         FROM
         schedule_classes sc
-        LEFT JOIN
-        schedule_classes_staff scs ON sc.schedule_id = scs.schedule_id
+        LEFT JOIN schedule_classes_staff scs ON sc.schedule_id = scs.schedule_id
         <where>
             <if test="name != null and name != ''">
                 sc.name LIKE CONCAT('%', #{name}, '%')
             </if>
             <if test="state != null and state != ''">
-                sc.state = #{state}
+                AND sc.state = #{state}  <!-- 显式添加AND连接符 -->
             </if>
         </where>
         GROUP BY
         sc.schedule_id
     </select>
+
     <insert id="insertScheduleClasses">
         INSERT INTO schedule_classes
         (schedule_id,b_id,name, schedule_type, schedule_cycle, store_id,state,remark,compute_time,create_time,status_cd)

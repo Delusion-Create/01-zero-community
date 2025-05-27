@@ -18,16 +18,16 @@ import lombok.*;
 @NoArgsConstructor
 @ApiModel("排班信息视图对象")
 public class ScheduleVO {
-    @ApiModelProperty(value = "排班ID", example = "1", notes = "对应 schedule_classes.schedule_id 主键字段")
+    @ApiModelProperty(value = "排班ID", example = "102022103028120105", notes = "对应 schedule_classes.schedule_id 主键字段")
     private String scheduleId; // 排班ID（主键）
 
     @ApiModelProperty(value = "班次名称", example = "早班")
     private String name; // 班次名称
 
-    @ApiModelProperty(value = "排班类型", example = "123123", notes = "对应 schedule_classes.schedule_type 字段")
+    @ApiModelProperty(value = "排班类型", example = "1001(1001 按日排班 2002 按周排班 3003 按月排班)", notes = "对应 schedule_classes.schedule_type 字段")
     private String scheduleType; // 排班类型（对应 schedule_classes.schedule_type）
 
-    @ApiModelProperty(value = "排班周期", example = "3003", notes = "对应 schedule_classes.schedule_cycle 字段")
+    @ApiModelProperty(value = "排班周期", example = "1", notes = "对应 schedule_classes.schedule_cycle 字段")
     private String scheduleCycle; // 排班周期（对应 schedule_classes.schedule_cycle）
 
     @ApiModelProperty(value = "生效时间", example = "2024-01-01 00:00:00", notes = "对应 schedule_classes.compute_time 字段，格式：yyyy-MM-dd")
