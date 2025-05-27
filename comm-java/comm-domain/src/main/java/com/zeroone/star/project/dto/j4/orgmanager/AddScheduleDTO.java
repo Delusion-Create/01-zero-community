@@ -25,15 +25,15 @@ import java.util.List;
 @NoArgsConstructor
 @ApiModel("排班添加数据传输对象")
 public class AddScheduleDTO {
-    @ApiModelProperty(value = "排班名称", example = "早班", required = true)
+    @ApiModelProperty(value = "排班名称", example = "123123", required = true)
     @NotBlank(message = "排班名称不能为空")
     private String name;              // 排班名称（必填）
 
-    @ApiModelProperty(value = "排班类型", example = "按周", required = true, notes = "可选值：按日/周/月")
+    @ApiModelProperty(value = "排班类型", example = "1001", required = true, notes = "可选值：按日/周/月")
     @NotBlank(message = "排班类型不能为空")
     private String scheduleType;      // 排班类型（按日/周/月，必填）
 
-    @ApiModelProperty(value = "排班周期", example = "每周一、三", required = true)
+    @ApiModelProperty(value = "排班周期", example = "3", required = true)
     @NotBlank(message = "排班周期不能为空")
     private String scheduleCycle;     // 排班周期（如"每周一、三"，必填）
 

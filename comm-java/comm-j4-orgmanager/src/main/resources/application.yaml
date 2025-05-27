@@ -3,3 +3,5 @@ server:
 spring:
   application:
     name: ${sn.orgmanager}
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml

@@ -13,6 +13,8 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * @Author: bu
  * @Description: 员工信息controller
@@ -74,7 +76,7 @@ public class EmployeeController implements EmployeeApis {
     @GetMapping("add-empList")
     @ResponseBody
     @Override
-    public JsonVO<EmployeeListVO> getEmployeeList(EmployeeQuery employeeQuery) {
+    public JsonVO<List<EmployeeListVO>> getEmployeeList(EmployeeQuery employeeQuery) {
         return null;
     }
 
