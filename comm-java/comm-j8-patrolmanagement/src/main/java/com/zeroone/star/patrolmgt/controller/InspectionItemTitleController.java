@@ -1,8 +1,7 @@
 package com.zeroone.star.patrolmgt.controller;
 
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.patrolmgt.entity.TangSenQuan_InspectionItemTitle;
 import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import com.zeroone.star.patrolmgt.service.impl.MsInspectionItemTitleMapper;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleAddDTO;
@@ -43,11 +42,27 @@ public class InspectionItemTitleController implements InspectionTitleApis {
     @Override
     @ApiOperation(value = "增加巡检题目")
     public JsonVO<String> addInspectionTitle(@Validated @RequestBody InspectionTitleAddDTO addDTO) {
-        InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
+        TangSenQuan_InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
         if (service.save(inspectionItemTitle)){
             return JsonVO.success(inspectionItemTitle.getTitleId());
         }
         return JsonVO.fail(null);
+//        // 保存主表
+//        InspectionItemTitle inspectionItemTitle = ms.addDoToDo(addDTO);
+//        if (service.save(inspectionItemTitle)){
+//            // 保存选项列表（如果有）
+//            if (addDTO.getValues() != null && !addDTO.getValues().isEmpty()) {
+//                List<InspectionItemTitleValue> values = addDTO.getValues().stream()
+//                        .map(dto -> {
+//                            InspectionItemTitleValue value = msInspectionItemTitleValueMapper.addDoTODo(dto);
+//                            value.setTitleId(inspectionItemTitle.getTitleId());
+//                            return value;
+//                        }).collect(Collectors.toList());
+//                inspectionItemTitleValueService.saveBatch(values);
+//            }
+//            return JsonVO.success(inspectionItemTitle.getTitleId());
+//        }
+//        return JsonVO.fail(null);
     }
 
     @Override
@@ -61,6 +76,28 @@ public class InspectionItemTitleController implements InspectionTitleApis {
             return JsonVO.success(dto.getTitleId());
         }
         return JsonVO.fail(null);
+        // 验证主表是否存在
+
+
+//        // 更新主表
+//        service.updateById(ms.dtoToDo(dto));
+//
+//        // 处理选项列表更新（先删后增）
+//        if (dto.getValues() != null) {
+//            LambdaQueryWrapper<InspectionItemTitleValue> wrapper = new LambdaQueryWrapper<>();
+//            wrapper.eq(InspectionItemTitleValue::getTitleId, dto.getTitleId());
+//            inspectionItemTitleValueService.remove(wrapper);
+//
+//            List<InspectionItemTitleValue> values = dto.getValues().stream()
+//                    .map(valueDto -> {
+//                        InspectionItemTitleValue value = msInspectionItemTitleValueMapper.dtoToDo(valueDto);
+//                        value.setTitleId(dto.getTitleId());
+//                        return value;
+//                    }).collect(Collectors.toList());
+//            inspectionItemTitleValueService.saveBatch(values);
+//        }
+//
+//        return JsonVO.success(dto.getTitleId());
     }
 
     @Override

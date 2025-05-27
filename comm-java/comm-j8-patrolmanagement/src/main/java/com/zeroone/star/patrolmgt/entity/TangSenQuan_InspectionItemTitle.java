@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @TableName("inspection_item_title")
-public class InspectionItemTitle implements Serializable {
+public class TangSenQuan_InspectionItemTitle implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

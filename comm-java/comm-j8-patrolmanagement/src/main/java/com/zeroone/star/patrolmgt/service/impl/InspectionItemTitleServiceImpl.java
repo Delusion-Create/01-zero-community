@@ -1,9 +1,7 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
-import com.alibaba.cloud.commons.lang.StringUtils;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.patrolmgt.entity.TangSenQuan_InspectionItemTitle;
 import com.zeroone.star.patrolmgt.mapper.InspectionItemTitleMapper;
 import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import org.springframework.stereotype.Service;
@@ -17,7 +15,7 @@ import org.springframework.stereotype.Service;
  * @since 2025-05-16
  */
 @Service
-public class InspectionItemTitleServiceImpl extends ServiceImpl<InspectionItemTitleMapper, InspectionItemTitle> implements IInspectionItemTitleService {
+public class InspectionItemTitleServiceImpl extends ServiceImpl<InspectionItemTitleMapper, TangSenQuan_InspectionItemTitle> implements IInspectionItemTitleService {
 
 
 }
