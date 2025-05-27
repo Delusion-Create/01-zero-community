@@ -15,5 +15,7 @@ public interface OrganizationModifyMapper {
      * @return 影响的行数，1表示成功，0表示失败
      */
     @Update("UPDATE t_dict SET org_name = #{orgname}, pid = COALESCE(#{parentOrgId}, pid), description = COALESCE(#{description}, description) WHERE org_name = #{orgname}")
-    int updateOrganization(@Param("modifyOrganizationDTO") ModifyOrganizationDTO modifyOrganizationDTO);
+    int modifyOrganization(@Param("modifyOrganizationDTO") ModifyOrganizationDTO modifyOrganizationDTO);
+
+
 }

@@ -10,13 +10,13 @@ import javax.annotation.Resource;
 @Service
 public class OrganizationModifyServiceImpl implements OrganizationModifyService {
     @Resource
-    private OrganizationModifyMapper organizationUpdateMapper;
+    private OrganizationModifyMapper organizationModifyMapper;
 
     @Override
     public boolean modifyOrganization(ModifyOrganizationDTO modifyOrganizationDTO) {
         // 实现修改逻辑，例如通过Mapper更新数据库
         // 这里假设有一个updateOrganization方法用于更新操作
-        int rowsAffected = organizationUpdateMapper.updateOrganization(modifyOrganizationDTO);
+        int rowsAffected = organizationModifyMapper.modifyOrganization(modifyOrganizationDTO);
         return rowsAffected > 0;
     }
 }
