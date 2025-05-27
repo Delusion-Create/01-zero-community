@@ -10,18 +10,13 @@
 /**
  * 定义一个获取详细报修设置类型列表的数据的JsonVO对象，用于响应给客户端
  */
-//class DetailRepairSettingGetJsonVO : public JsonVO<RepairSettingDetailGetDTO::Wrapper>
-//{
-//	DTO_INIT(DetailRepairSettingGetJsonVO, JsonVO<RepairSettingDetailGetDTO::Wrapper>);
-//};
-
 class DetailRepairSettingGetJsonVO : public JsonVO<RepairSettingGetDTO::Wrapper>
 {
 	DTO_INIT(DetailRepairSettingGetJsonVO, JsonVO<RepairSettingGetDTO::Wrapper>);
 };
 
 /**
- * 定义一个获取详细报修设置类型列表的数据的分页显示JsonVO对象，用于响应给客户端
+ * 定义一个获取报修设置类型列表的数据的分页显示JsonVO对象，用于响应给客户端
  */
 class RepairSettingGetPageJsonVO : public JsonVO<RepairSettingGetPageDTO::Wrapper>
 {

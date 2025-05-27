@@ -62,15 +62,6 @@ class RepairSettingDO
 	CC_SYNTHESIZE(string, is_show, IsShow);
 	// 通知方式，SMS 短信 WECHAT 微信
 	CC_SYNTHESIZE(string, notify_way, NotifyWay);
-
-	//// 修改时间(写错了，先放这，要不出错)（到时候删了）
-	//CC_SYNTHESIZE(string, updateTime, UpdateTime);
-
-	//// 报修类型设置（添加）(写错了，先放这，要不出错)repair_setting_type
-	//CC_SYNTHESIZE(string, repair_type_setting, RepairTypeSetting);
-
-	//// 填写说明（需添加）(写错了，先放这，要不出错)remark
-	//CC_SYNTHESIZE(string, instruction, Instruction);
 public:
 	RepairSettingDO() {}
 };

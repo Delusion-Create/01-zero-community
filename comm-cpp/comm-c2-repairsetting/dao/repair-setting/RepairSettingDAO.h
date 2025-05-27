@@ -1,5 +1,4 @@
 #pragma once
-
 #ifndef _RepairSettingDAO_H_
 #define _RepairSettingDAO_H_
 #include "BaseDAO.h"
@@ -7,7 +6,7 @@
 #include "../../domain/query/repair-setting/RepairSettingQuery.h"
 
 /**
- * 数据库操作实现
+ * 报修列表数据库操作实现
  */
 class RepairSettingDAO : public BaseDAO
 {

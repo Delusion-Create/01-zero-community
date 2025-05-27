@@ -19,12 +19,6 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQu
 		sqlCondition << " AND `repair_way`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_way.getValue(ZH_WORDS_GETTER("repairsetting.repair-default.repway")));
 	}
-	//// 报修类型设置
-	//if (query->repair_type)
-	//{
-	//	sqlCondition << " AND `repair_type`=?";
-	//	SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue("repairsetting.repair-default.setting"));
-	//}
 
 	// 报修类型设置(改一下)
 	if (query->repair_setting_type)
@@ -32,13 +26,6 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQu
 		sqlCondition << " AND `repair_setting_type`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_setting_type.getValue("200"));
 	}
-
-	//// 区域
-	//if (query->community_id)
-	//{
-	//	sqlCondition << " AND `community_id`=?";
-	//	SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(ZH_WORDS_GETTER("repairsetting.repair-default.id")));
-	//}
 
 	// 区域(改一下)
 	if (query->public_area)
@@ -70,7 +57,7 @@ uint64_t RepairSettingDAO::count(const RepairSettingGetQuery::Wrapper& query)
 std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingGetQuery::Wrapper& query)
 {
 	SqlParams params;
-	// string sql = "SELECT repair_type_name,repair_way,repair_type,community_id,visit_flag FROM tt ";
+	// 创建查询语句
 	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,visit_flag FROM tt ";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
