@@ -2,9 +2,7 @@ package com.zeroone.star.reportconfiguration.entity;
 
 
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,6 +24,7 @@ public class RCCDO implements Serializable {
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      */
+    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
     private String componentId;
 
     /**

@@ -6,11 +6,6 @@ import lombok.Data;
 @Data
 public class RCCVO {
 
-    /*
-     * 组件id
-     * */
-    @ApiModelProperty(value = "组件id",example = "102023070480690007")
-    private String componentId;
 
     /*
      * 组件名称
