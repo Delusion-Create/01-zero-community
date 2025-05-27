@@ -16,9 +16,9 @@ class OwnerListDTO : public oatpp::DTO
 	// 账户编号
 	API_DTO_FIELD_DEFAULT(String, acct_id, ZH_WORDS_GETTER("owneraccount.owner-list.acct-id"));
 	// 账户名称
-	API_DTO_FIELD_DEFAULT(String, acct_name, ZH_WORDS_GETTER("owneraccount.owner-list.acct-name"));
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("owneraccount.owner-list.name"));
 	// 身份证号
-	API_DTO_FIELD_DEFAULT(String, id_card, ZH_WORDS_GETTER("owneraccount.owner-list.idcard"));
+	API_DTO_FIELD_DEFAULT(String, id_card, ZH_WORDS_GETTER("owneraccount.owner-list.id-card"));
 	// 手机号
 	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-list.list"));
 	// 账户类型
@@ -27,6 +27,9 @@ class OwnerListDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Float32, amount, ZH_WORDS_GETTER("owneraccount.owner-list.amount"));
 	// 创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owneraccount.owner-list.create-time"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 
 };
 

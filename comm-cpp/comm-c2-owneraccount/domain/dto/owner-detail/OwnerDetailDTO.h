@@ -12,19 +12,45 @@
 class OwnerDetailAddDTO : public oatpp::DTO
 {
 	DTO_INIT(OwnerDetailAddDTO, DTO);
-
+	
 	// 业主手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"), true);
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"));
 	// 业主名称
-	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"), true);
+	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
 	// 预存金额
-	API_DTO_FIELD_DEFAULT(Float32, receivable_amount, ZH_WORDS_GETTER("owneraccount.owner-detail.receivable-amount"), true);
+	API_DTO_FIELD_DEFAULT(Float32, receivable_amount, ZH_WORDS_GETTER("owneraccount.owner-detail.receivable-amount"));
 	// 支付方式
-	API_DTO_FIELD_DEFAULT(String, prime_rate, ZH_WORDS_GETTER("owneraccount.owner-detail.prime-rate"), true);
-	// 账户类型
-	API_DTO_FIELD_DEFAULT(String, acct_type, ZH_WORDS_GETTER("owneraccount.owner-detail.acct-type"), true);
+	API_DTO_FIELD_DEFAULT(String, prime_rate, ZH_WORDS_GETTER("owneraccount.owner-detail.prime-rate"));
+	// 账户类型（对象类型）
+	API_DTO_FIELD_DEFAULT(String, obj_type, ZH_WORDS_GETTER("owneraccount.owner-detail.obj-type"));
 	// 备注（说明）
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"), false);
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+	// 账户id
+	API_DTO_FIELD_DEFAULT(String, acct_id, ZH_WORDS_GETTER("owneraccount.owner-detail.acct-id"));
+	// 业主ID（对象ID）
+	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-id"));
+	// 小区ID
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("owneraccount.owner-detail.community-id"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+	
+};
+
+/**
+* 撤销预存（账户明细）传输模型
+*/
+class OwnerDetailUndoDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerDetailUndoDTO, DTO);
+
+	// 账户编号
+	API_DTO_FIELD_DEFAULT(String, pre_detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"));
+	// 撤销原因
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 
 };
 
@@ -35,27 +61,60 @@ class OwnerDetailDTO : public OwnerDetailAddDTO
 {
 	DTO_INIT(OwnerDetailDTO, OwnerDetailAddDTO);
 
-	// 账户id
-	API_DTO_FIELD_DEFAULT(String, acct_id, ZH_WORDS_GETTER("owneraccount.owner-detail.acct-id"));
-	// 交易id
-	API_DTO_FIELD_DEFAULT(String, ar_id, ZH_WORDS_GETTER("owneraccount.owner-detail.ar-id"));
-	// 明细id
+	// 明细编号
 	API_DTO_FIELD_DEFAULT(String, detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"));
+	// 交易编号
+	API_DTO_FIELD_DEFAULT(String, order_id, ZH_WORDS_GETTER("owneraccount.owner-detail.order-id"));
 	// 明细类型
 	API_DTO_FIELD_DEFAULT(String, detail_type, ZH_WORDS_GETTER("owneraccount.owner-detail.detial-type"));
 	// 交易时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owneraccount.owner-detail.create-time"));
 	// 账户金额
-	API_DTO_FIELD_DEFAULT(String, amount, ZH_WORDS_GETTER("owneraccount.owner-detail.amount"));
-
+	API_DTO_FIELD_DEFAULT(Float32, amount, ZH_WORDS_GETTER("owneraccount.owner-detail.amount"));
+	// 收据ID
+	API_DTO_FIELD_DEFAULT(String, ar_id, ZH_WORDS_GETTER("owneraccount.owner-detail.ar-id"));
+	// 实收金额
+	API_DTO_FIELD_DEFAULT(Float32, received_amount, ZH_WORDS_GETTER("owneraccount.owner-detail.received_amount"));
+	// 数据状态
+	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("owneraccount.owner-detail.status-cd"));
+	// 关联账户
+	API_DTO_FIELD_DEFAULT(String, rel_acct_id, ZH_WORDS_GETTER("owneraccount.owner-detail.rel-acct-id"));
+	// 业务ID
+	API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("owneraccount.owner-detail.b-id"));
+	
 };
+
+
+/**
+* 账户明细获取（条件+分页）传输模型
+*/
+class OwnerDetailGetDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerDetailGetDTO, DTO);
+
+	// 明细编号
+	API_DTO_FIELD_DEFAULT(String, detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"));
+	// 交易编号
+	API_DTO_FIELD_DEFAULT(String, order_id, ZH_WORDS_GETTER("owneraccount.owner-detail.order-id"));
+	// 账户名称
+	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
+	// 明细类型
+	API_DTO_FIELD_DEFAULT(String, detail_type, ZH_WORDS_GETTER("owneraccount.owner-detail.detial-type"));
+	// 金额/积分
+	API_DTO_FIELD_DEFAULT(Float32, amount, ZH_WORDS_GETTER("owneraccount.owner-detail.amount"));
+	// 交易时间
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owneraccount.owner-detail.create-time"));
+	// 说明
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+};
+
 
 /**
  * 账户明细分页传输对象
  */
-class OwnerDetailPageDTO : public PageDTO<OwnerDetailDTO::Wrapper>
+class OwnerDetailPageDTO : public PageDTO<OwnerDetailGetDTO::Wrapper>
 {
-	DTO_INIT(OwnerDetailPageDTO, PageDTO<OwnerDetailDTO::Wrapper>);
+	DTO_INIT(OwnerDetailPageDTO, PageDTO<OwnerDetailGetDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

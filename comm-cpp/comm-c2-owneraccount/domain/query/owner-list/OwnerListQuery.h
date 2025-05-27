@@ -17,9 +17,9 @@ class OwnerListQuery : public PageQuery
 
 
 	// 账户名称
-	API_DTO_FIELD_DEFAULT(String, acct_name, ZH_WORDS_GETTER("owneraccount.owner-list.acct-name"));
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("owneraccount.owner-list.name"));
 	// 身份证号
-	API_DTO_FIELD_DEFAULT(String, idcard, ZH_WORDS_GETTER("owneraccount.owner-list.idcard"));
+	API_DTO_FIELD_DEFAULT(String, id_card, ZH_WORDS_GETTER("owneraccount.owner-list.id-card"));
 	// 手机号
 	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-list.list"));
 

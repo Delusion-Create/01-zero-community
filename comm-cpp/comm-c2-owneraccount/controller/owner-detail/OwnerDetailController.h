@@ -24,7 +24,7 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		// 账户id
+		// 账户编号
 		API_DEF_ADD_QUERY_PARAMS(String, "acct_id", ZH_WORDS_GETTER("owneraccount.owner-detail.acct-id"), ZH_WORDS_GETTER("owneraccount.owner-detail.default-acct-id"), true);
 	}
 	// 定义账户明细查询接口处理
@@ -40,10 +40,10 @@ public:
 	// 预存（新增）接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/owner-detail/add", addOwnerDetail, BODY_DTO(OwnerDetailAddDTO::Wrapper, dto), execAddOwnerDetail(dto, authObject->getPayload()));
 
-	// 撤销（删除）接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("owneraccount.owner-detail.summary-delete"), removeOwnerDetail, ListJsonVO<String>::Wrapper);
-	// 撤销（删除）接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/owner-detail/delete", removeOwnerDetail, BODY_DTO(List<String>, ids), execRemoveOwnerDetail(ids));
+	// 撤销（新增）接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("owneraccount.owner-detail.summary-undo"), undoOwnerDetail, StringJsonVO::Wrapper);
+	// 撤销（新增）接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/owner-detail/undo", undoOwnerDetail, BODY_DTO(OwnerDetailUndoDTO::Wrapper, dto), execUndoOwnerDetail(dto, authObject->getPayload()));
 
 private:
 	// 账户明细分页查询数据
@@ -52,8 +52,8 @@ private:
 	// 预存（新增）数据
 	StringJsonVO::Wrapper execAddOwnerDetail(const OwnerDetailAddDTO::Wrapper& dto, const PayloadDTO& payload);
 
-	// 撤销（删除）数据
-	ListJsonVO<String>::Wrapper execRemoveOwnerDetail(const List<String>& ids);
+	// 撤销（新增）数据
+	StringJsonVO::Wrapper execUndoOwnerDetail(const OwnerDetailUndoDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
