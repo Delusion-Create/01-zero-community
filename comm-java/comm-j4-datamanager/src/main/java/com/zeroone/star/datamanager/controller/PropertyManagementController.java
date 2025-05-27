@@ -39,9 +39,10 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation("获取加入小区列表")
-    @GetMapping("/joinCommunityList/{communityMemberId}")
-    public JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(JoinCommunityQuery query) {
-        return null;
+    @GetMapping("/joinCommunityList")
+    public JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(@RequestParam("pageNum") long pageIndex, @RequestParam("pageSize") long pageSize, JoinCommunityQuery query) {
+        PageDTO<JoinCommunityVO> pageDTOJsonVO = propertyManagementService.queryJoinCommunityList(pageIndex, pageSize, query);
+        return JsonVO.success(pageDTOJsonVO);
     }
 
     @Override
@@ -54,7 +55,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("成为加入小区")
     @PutMapping("/becomeJoinCommunity/{communityId}")
-    public JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto) {
+    public JsonVO<String> becomeJoinCommunity( ToJoinCommunityDTO dto) {
         return null;
     }
 
