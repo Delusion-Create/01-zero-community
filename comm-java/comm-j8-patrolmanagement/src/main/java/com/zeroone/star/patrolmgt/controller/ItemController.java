@@ -6,6 +6,8 @@ import com.zeroone.star.project.j8.patrolmgt.item.query.ItemQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemVO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import com.alibaba.cloud.commons.lang.StringUtils;
+import com.zeroone.star.patrolmgt.service.ItemService;
 import com.zeroone.star.project.j8.patrolmgt.item.ItemApis;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.AddItemDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.ItemDTO;
@@ -15,6 +17,8 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * <p>
@@ -27,7 +31,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("patrolmgt/item")
 @Api(tags = "巡检项目")
 public class ItemController implements ItemApis {
-    
+
     @Override
     @GetMapping("/query-item-name-list")
     @ApiOperation(value = "获取巡检项目名称列表")
@@ -35,7 +39,7 @@ public class ItemController implements ItemApis {
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
         return JsonVO.success(null);
     }
-    
+
     @Override
     @GetMapping("/query-item-list")
     @ApiOperation(value = "获取巡检项目列表（条件＋分页）")
@@ -43,6 +47,8 @@ public class ItemController implements ItemApis {
         return JsonVO.success(null);
     }
 
+    @Resource
+    private ItemService itemService;
     /**
      * 添加巡检项目
      * @param addItemDTO
@@ -52,7 +58,15 @@ public class ItemController implements ItemApis {
     @ApiOperation("添加巡检项目")
     @Override
     public JsonVO<String> addItem(@RequestBody AddItemDTO addItemDTO) {
-        return null;
+        // 检验传输对象是否为空
+        if(addItemDTO==null){
+            return JsonVO.fail("添加对象不能为空");
+        }
+        if(addItemDTO.getCommunityId()==null || addItemDTO.getItemName()==null || addItemDTO.getRemark()==null
+                ||addItemDTO.getCommunityId().isEmpty() || addItemDTO.getItemName().isEmpty() || addItemDTO.getRemark().isEmpty()){
+            return JsonVO.fail("添加对象时属性不能为null或者是空字符串");
+        }
+        return itemService.saveItem(addItemDTO);
     }
 
     /**
@@ -64,7 +78,10 @@ public class ItemController implements ItemApis {
     @ApiOperation("修改巡检项目")
     @Override
     public JsonVO<String> modifyItem(@RequestBody ItemDTO itemDTO) {
-        return null;
+        if(itemDTO==null){
+            return JsonVO.fail("修改对象不能为空");
+        }
+        return itemService.updateItem(itemDTO);
     }
 
     /**
@@ -77,6 +94,9 @@ public class ItemController implements ItemApis {
     @ApiImplicitParam(name="itemId",value="巡检项目的主键id",required=true,example="102022050608420018")
     @Override
     public JsonVO<String> removeItem(@PathVariable("itemId")String itemId) {
-        return null;
+        if(StringUtils.isBlank(itemId)){
+            return JsonVO.fail("没有传输正确的主键");
+        }
+        return itemService.removeItem(itemId);
     }
 }

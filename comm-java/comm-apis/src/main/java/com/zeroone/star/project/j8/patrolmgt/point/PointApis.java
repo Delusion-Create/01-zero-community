@@ -10,6 +10,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import org.springframework.validation.annotation.Validated;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
 import com.zeroone.star.project.vo.JsonVO;
+
 /**
  * <p>
  * 描述：巡检点接口

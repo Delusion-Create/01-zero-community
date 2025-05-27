@@ -4,6 +4,7 @@ import com.zeroone.star.patrolmgt.service.IPatrolPointService;
 import com.zeroone.star.project.dto.PageDTO;
 
 import com.zeroone.star.patrolmgt.service.IInspectionPointService;
+import com.zeroone.star.patrolmgt.service.PointService;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.AddPointDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.PointDTO;
@@ -24,6 +25,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+
 //
 import com.zeroone.star.patrolmgt.service.IInspectionPointService;
 import com.zeroone.star.project.j8.patrolmgt.point.PointApis;
@@ -106,6 +110,8 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         return JsonVO.success(inspectionPointService.deleteInspectionPointByInspectionId(inspectionId));
     }
 
+    @Resource
+    PointService pointService;
     /**renyifei
      * 添加巡检点
      * @param addPointDTO
@@ -115,6 +121,21 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     @PostMapping("/add-point")
     @Override
     public JsonVO<String> addPoint(@RequestBody AddPointDTO addPointDTO) {
-        return null;
+        if(addPointDTO==null){
+            return JsonVO.fail("添加对象不能为空");
+        }
+        if(     addPointDTO.getInspectionName()==null||addPointDTO.getPointObjType()==null
+                ||addPointDTO.getPointObjName()==null||addPointDTO.getItemId()==null
+                ||addPointDTO.getNfcCode()==null||addPointDTO.getRemark()==null
+                ||addPointDTO.getCommunityId()==null||addPointDTO.getPointObjId()==null
+                ||addPointDTO.getInspectionName().isEmpty()||addPointDTO.getPointObjType().isEmpty()
+                ||addPointDTO.getPointObjName().isEmpty()||addPointDTO.getItemId().isEmpty()
+                ||addPointDTO.getCommunityId().isEmpty()||addPointDTO.getPointObjId().isEmpty()
+           )
+        {
+            return JsonVO.fail("添加对象的属性不能为null或空字符串");
+        }
+        return pointService.savePoint(addPointDTO);
+
     }
 }
