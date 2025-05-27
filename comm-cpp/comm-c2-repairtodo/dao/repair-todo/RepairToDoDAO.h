@@ -1,0 +1,30 @@
+#pragma once
+#ifndef _REPAIRTODO_DAO_
+#define _REPAIRTODO_DAO_
+#include "BaseDAO.h"
+#include "../../domain/do/repair-todo/RepairTodoDO.h"
+#include "../../domain/query/repair-todo/RepairToDoQuery.h"
+
+/**
+ * 示例表数据库操作实现
+ */
+class RepairToDoDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    RepairToDoDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const RepairToDoQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据RepairToDoQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const RepairToDoQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const RepairToDoQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<RepairToDoDO> selectWithPage(const RepairToDoQuery::Wrapper& query);
+};
+#endif // !_REPAIRTODO_DAO_

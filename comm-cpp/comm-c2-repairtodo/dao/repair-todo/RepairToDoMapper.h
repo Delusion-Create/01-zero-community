@@ -1,0 +1,46 @@
+#pragma once
+
+#ifndef _REPAIRTODO_MAPPER_
+#define _REPAIRTODO_MAPPER_
+#include "Mapper.h"
+#include "../../domain/do/repair-todo/RepairToDoDO.h"
+
+/**
+ * 示例表字段匹配映射
+ */
+class RepairToDoMapper : public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setRepairObjName(resultSet->getString(1));
+		data.setRepairTypeName(resultSet->getString(2));
+		data.setRepairName(resultSet->getString(3));
+		data.setTel(resultSet->getString(4));
+		data.setAppointmentTime(resultSet->getString(5));
+		data.setState(resultSet->getString(6));
+		return data;
+	}
+};
+
+/**
+ * 示例表字段匹配映射-创建智能指针对象
+ */
+class PtrRepairToDoMapper : public Mapper<PtrRepairToDoDO>
+{
+public:
+	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<RepairToDoDO>();
+		data->setRepairObjName(resultSet->getString(1));
+		data->setRepairTypeName(resultSet->getString(2));
+		data->setRepairName(resultSet->getString(3));
+		data->setTel(resultSet->getString(4));
+		data->setAppointmentTime(resultSet->getString(5));
+		data->setState(resultSet->getString(6));
+		return data;
+	}
+};
+
+#endif // !_REPAIRTODO_MAPPER_

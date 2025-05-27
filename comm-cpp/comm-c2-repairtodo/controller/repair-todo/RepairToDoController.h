@@ -63,7 +63,7 @@ public:
 	    //获取待办报修人电话
 		 API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("repairtodo.field.tel"), ZH_WORDS_GETTER("repairtodo.field.tel_default"),false);
 		//获取待办报修类型
-		 API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairtodo.field.repair_type_name"), ZH_WORDS_GETTER("repairtodo.field.repair_type__name_default"),false);
+		 API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairtodo.field.repair_type_name"), ZH_WORDS_GETTER("repairtodo.field.repair_type_name_default"),false);
 		//获取待办报修状态
 		 API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repairtodo.field.state"), ZH_WORDS_GETTER("repairtodo.field.state_default"), false);
 	}
