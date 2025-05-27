@@ -9,6 +9,11 @@ import java.util.List;
 
 public interface OwnerVehicleService extends IService<OwnerCar> {
 
+    /**
+     * 获取添加车辆所需的userId
+     * @param ownerId
+     * @return 用户id
+     */
     String selectUserIdByOwnerId(String ownerId);
 
     /**

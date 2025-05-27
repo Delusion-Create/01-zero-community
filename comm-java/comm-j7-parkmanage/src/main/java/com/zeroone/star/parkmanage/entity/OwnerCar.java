@@ -8,6 +8,7 @@ import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -21,19 +22,15 @@ public class OwnerCar implements Serializable {
     private String carId;
 
     // 车牌号
-    @NotBlank(message = "车牌号不能为空")
     private String carNum;
 
     // 9901 家用小汽车，9902 客车，9903 货车
-    @NotBlank(message = "车类型不能为空")
     private String carType;
 
     // 租赁类型，H 月租车 S 出售车 I 内部车 NM 免费车 默认H
-    @NotBlank(message = "租赁类型不能为空")
     private String leaseType;
 
     // 起租时间
-    @NotNull(message = "起租时间不能为空")
     private LocalDateTime startTime;
 
     // 业主ID
@@ -55,7 +52,6 @@ public class OwnerCar implements Serializable {
     private String carColor;
 
     // 结租时间
-    @NotNull(message = "结租时间不能为空")
     private LocalDateTime endTime;
 
     // 车位ID
