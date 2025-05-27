@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 public class CommitteeController implements CommitteeApis {
 
     @Override
-    @ApiOperation("新增业委会")
+    @ApiOperation("添加业委会")
     @PostMapping("/add-committee")
     public JsonVO<String> addCommittee(@RequestBody AddCommitteeDTO addCommitteeDTO) {
         return null;

@@ -13,7 +13,7 @@ import io.swagger.annotations.ApiOperation;
 @Api(tags = "业委会管理")
 public interface CommitteeApis {
 
-    @ApiOperation("新增业委会")
+    @ApiOperation("添加业委会")
     JsonVO<String> addCommittee(AddCommitteeDTO addCommitteeDTO);
 
     @ApiOperation("修改业委会")
