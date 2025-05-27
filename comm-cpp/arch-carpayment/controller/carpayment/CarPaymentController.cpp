@@ -1,12 +1,13 @@
 #include "stdafx.h"
 #include "CarPaymentController.h"
 
-StringJsonVO::Wrapper CarPaymentController::execModifyGetFeeModificationRecords(const GetFeeModificationRecordsDTO::Wrapper& dto, const PayloadDTO& payload)
+GetFeeModificationRecordsPageJsonVO::Wrapper CarPaymentController::execQueryGetFeeModificationRecords(const GetFeeModificationRecordsQuery::Wrapper& query, const PayloadDTO& payload)
 {
 	return {};
 }
 
-GetPaymentDetailedRecordJsonVO::Wrapper CarPaymentController::execQueryById(const String& id)
+
+GetPaymentDetailedRecordPageJsonVO::Wrapper CarPaymentController::execQueryGetPaymentDetailedRecord(const GetPaymentDetailedRecordQuery::Wrapper& query, const PayloadDTO& payload)
 {
 	return {};
 }

@@ -1,0 +1,36 @@
+#pragma once
+#pragma once
+
+#ifndef _Car_Payment_QUERY_
+#define _Car_Payment_QUERY_
+
+#include "../../GlobalInclude.h"
+#include "domain/query/PageQuery.h"
+
+#include OATPP_CODEGEN_BEGIN(DTO)
+
+/**
+ * 车辆费用分页查询对象
+ */
+class CarPaymentQuery : public PageQuery
+{
+	DTO_INIT(CarPaymentQuery, PageQuery);
+	//停车场—车位名称
+	DTO_FIELD(String, payer_obj_name);
+	DTO_FIELD_INFO(payer_obj_name) {
+		info->description = ZH_WORDS_GETTER("carpayment.field.payer_obj_name");
+	}
+	// 车牌号
+	DTO_FIELD(String, car_num);
+	DTO_FIELD_INFO(car_num) {
+		info->description = ZH_WORDS_GETTER("carpayment.field.car_num");
+	}
+	// 业主名称
+	DTO_FIELD(String, owner_name);
+	DTO_FIELD_INFO(owner_name) {
+		info->description = ZH_WORDS_GETTER("carpayment.field.owner_name");
+	}
+};
+
+#include OATPP_CODEGEN_END(DTO)
+#endif 

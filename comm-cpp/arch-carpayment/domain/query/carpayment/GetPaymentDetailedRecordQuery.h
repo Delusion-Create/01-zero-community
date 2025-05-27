@@ -33,13 +33,13 @@ class GetPaymentDetailedRecordQuery : public PageQuery
 	DTO_INIT(GetPaymentDetailedRecordQuery, PageQuery);
 
     // 费用项
-    API_DTO_FIELD_DEFAULT(String, feeType, ZH_WORDS_GETTER("fee.feeUsage.sumary"));
+    API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee.feeName.summary"));
     // 收费对象
-    API_DTO_FIELD_DEFAULT(String, chargeObject, ZH_WORDS_GETTER("usr.fee.charged"));
+    API_DTO_FIELD_DEFAULT(String, value, ZH_WORDS_GETTER("usr.fee.value"));
     // 周期(单位:月)
-    API_DTO_FIELD_DEFAULT(Int32, periodMonth, ZH_WORDS_GETTER("fee.periodMonth.sumary"));
+    API_DTO_FIELD_DEFAULT(Float64, cycle, ZH_WORDS_GETTER("fee.cycle.summary"));
     // 应收金额/实收金额(单位:元)
-    API_DTO_FIELD_DEFAULT(Float64, receivableAmountall, ZH_WORDS_GETTER("fee.receivableAmount.sumary"));
+    API_DTO_FIELD_DEFAULT(Float64, receivable_amount, ZH_WORDS_GETTER("fee.receivableAmount.summary"));
     // 缴费方式
     API_DTO_FIELD_DEFAULT(String, paymentMethod, ZH_WORDS_GETTER("fee.field.paymentMethod"));
 };

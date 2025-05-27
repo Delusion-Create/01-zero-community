@@ -32,38 +32,14 @@ class GetFeeModificationRecordsQuery : public PageQuery
 {
 	DTO_INIT(GetFeeModificationRecordsQuery, PageQuery);
 
-    // 费用类型
-    API_DTO_FIELD_DEFAULT(String, feeType, ZH_WORDS_GETTER("fee.field.feeType"));
-    // 收费项目
-    API_DTO_FIELD_DEFAULT(String, feeItem, ZH_WORDS_GETTER("fee.field.feeItem"));
-    // 费用标识
-    API_DTO_FIELD_DEFAULT(String, feeCode, ZH_WORDS_GETTER("fee.field.feeCode"));
-    // 催缴类型
-    API_DTO_FIELD_DEFAULT(String, urgeType, ZH_WORDS_GETTER("fee.field.urgeType"));
-    // 付费类型
-    API_DTO_FIELD_DEFAULT(String, payType, ZH_WORDS_GETTER("fee.field.payType"));
-    // 缴费周期(单位:月)
-    API_DTO_FIELD_DEFAULT(Int32, chargePeriodMonth, ZH_WORDS_GETTER("fee.field.chargePeriodMonth"));
-    // 有效期
-    API_DTO_FIELD_DEFAULT(String, validityPeriod, ZH_WORDS_GETTER("fee.field.validityPeriod"));
-    // 计费单价(单位:元)
-    API_DTO_FIELD_DEFAULT(Float64, unitPrice, ZH_WORDS_GETTER("fee.field.unitPrice"));
-    // 附加/固定费用(单位:元)
-    API_DTO_FIELD_DEFAULT(Float64, extraOrFixedFee, ZH_WORDS_GETTER("fee.field.extraOrFixedFee"));
-    // 账户抵扣
-    API_DTO_FIELD_DEFAULT(String, isAccountDeductible, ZH_WORDS_GETTER("fee.field.isAccountDeductible"));
-    // 手机缴费
-    API_DTO_FIELD_DEFAULT(String, isMobilePay, ZH_WORDS_GETTER("fee.field.isMobilePay"));
-    // 进位方式
-    API_DTO_FIELD_DEFAULT(String, carryMode, ZH_WORDS_GETTER("fee.field.carryMode"));
-    // 保留小数
-    API_DTO_FIELD_DEFAULT(Int32, decimalLength, ZH_WORDS_GETTER("fee.field.decimalLength"));
-    // 动作
-    API_DTO_FIELD_DEFAULT(String, action, ZH_WORDS_GETTER("common.field.action"));
+    // 费用项
+    API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee.feeName.summary"));
+    // 建账时间
+    API_DTO_FIELD_DEFAULT(String, creat_time, ZH_WORDS_GETTER("time.filed.creatTime"));
+    // 应收开始时间
+    API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("time.filed.startTime"));
     // 操作人
-    API_DTO_FIELD_DEFAULT(String, operatorName, ZH_WORDS_GETTER("common.field.operatorName"));
-    // 操作时间
-    API_DTO_FIELD_DEFAULT(String, operateTime, ZH_WORDS_GETTER("common.field.operateTime"));
+    API_DTO_FIELD_DEFAULT(String, create_user_name, ZH_WORDS_GETTER("usr.fee.createUserName"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

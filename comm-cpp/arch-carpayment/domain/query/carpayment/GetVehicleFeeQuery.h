@@ -33,9 +33,9 @@ class GetVehicleFeeQuery : public PageQuery
 	DTO_INIT(GetVehicleFeeQuery, PageQuery);
 
 	// 业主名称
-	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("user.field.ownerName"));
+	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("user.field.ownerName"));
 	// 业主联系方式
-	API_DTO_FIELD_DEFAULT(String, ownerPhone, ZH_WORDS_GETTER("fee.field.ownerPhone"));
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("fee.field.link"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
