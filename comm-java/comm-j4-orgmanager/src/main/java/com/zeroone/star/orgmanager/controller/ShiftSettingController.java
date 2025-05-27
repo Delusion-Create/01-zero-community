@@ -17,7 +17,6 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
-
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.Set;
@@ -41,6 +40,9 @@ public class ShiftSettingController implements ShiftSettingApis {
 
     @Autowired
     private RedisTemplate redisTemplate;
+
+    @Resource
+    ShiftSettingService shiftSettingService;
 
     /**
      * 获取当前登录用户的id
@@ -125,27 +127,31 @@ public class ShiftSettingController implements ShiftSettingApis {
     @GetMapping("/{classId}")
     @Override
     public JsonVO<ClassManagerVO> queryByClassId(@PathVariable String classId) {
-        return null;
+        ClassManagerVO classManagerVO = shiftSettingService.getByClassId(classId);
+        return JsonVO.success(classManagerVO);
     }
 
     @ApiOperation(value = "修改班次信息")
     @PutMapping("/class")
     @Override
     public JsonVO<String> modifyClass(@RequestBody ClassManagerDTO classManagerDTO) {
-        return null;
+        if(shiftSettingService.updateClasses(classManagerDTO)) return JsonVO.success("success");
+        return JsonVO.fail("修改班次信息失败");
     }
 
     @ApiOperation(value = "删除班次")
     @DeleteMapping("/{classId}")
     @Override
     public JsonVO<String> removeByClassId(@PathVariable String classId) {
-        return null;
+        if(shiftSettingService.removeByClassId(classId)) return JsonVO.success("success");;
+        return JsonVO.fail("删除班次信息失败");
     }
 
     @ApiOperation("修改班次状态")
     @PutMapping("/{classId}")
     @Override
     public JsonVO<String> modifyClassStatus(@PathVariable String classId) {
-        return null;
+        if(shiftSettingService.updateClassesStatus(classId)) return JsonVO.success("success");
+        return JsonVO.fail("修改班次状态失败");
     }
 }
