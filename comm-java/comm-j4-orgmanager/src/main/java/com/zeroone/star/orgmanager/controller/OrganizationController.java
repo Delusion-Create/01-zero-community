@@ -1,5 +1,9 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.OrganizationAddService;
+import com.zeroone.star.orgmanager.service.OrganizationInfoService;
+import com.zeroone.star.orgmanager.service.OrganizationModifyService;
+import com.zeroone.star.orgmanager.service.OrganizationModifyService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AddOrganizationDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
@@ -12,14 +16,17 @@ import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQu
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrganizationQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
+
 /**
- * @Author: dashuai
+ * @Author: Alisa
  * @Description: 组织信息接口
  */
 @RestController
@@ -27,31 +34,74 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "组织信息接口")
 public class OrganizationController implements OrganizationApis {
 
-    @GetMapping("/get-tree")
+
+    @Resource
+    private OrganizationInfoService organizationInfoService;
+
+    @Resource
+    private OrganizationAddService organizationAddService;
+
+    @Resource
+    private OrganizationModifyService organizationModifyService;
+
+
+
+    @GetMapping("/get")
     @ApiOperation(value = "获取组织名称树")
     @Override
     public JsonVO<List<ClassOrganizationVO>> getOrganizationTree(OrganizationQuery query) {
-        return null;
+        String orgId = query.getOrgId();
+        List<ClassOrganizationVO> organizationTree = organizationInfoService.getOrganizationTree(orgId);
+        if (organizationTree == null || organizationTree.isEmpty()) {
+            return JsonVO.create(null, ResultStatus.FAIL);
+        }
+        return JsonVO.create(organizationTree, ResultStatus.SUCCESS);
     }
+
+
 
     @PostMapping("/add")
     @ApiOperation(value = "添加组织")
     @Override
     public JsonVO<String> addOrganization(@RequestBody AddOrganizationDTO addOrganizationDTO) {
-        return null;
+        try {
+            // 调用service中的添加方法
+            boolean result = organizationAddService.addOrganization(addOrganizationDTO);
+            if (result) {
+                // 添加成功
+                return JsonVO.success("组织添加成功");
+            } else {
+                // 添加失败
+                return JsonVO.fail("组织添加失败");
+            }
+        } catch (Exception e) {
+            // 处理异常情况
+            return JsonVO.create("组织添加异常：" + e.getMessage(), ResultStatus.FAIL.getCode(), "组织添加异常");
+        }
     }
+
+
 
     @PutMapping("/put")
     @ApiOperation(value = "修改组织")
     @ApiImplicitParam(name = "userId", value = "用户Id列表")
     @Override
     public JsonVO<String> modifyOrganization(@RequestBody ModifyOrganizationDTO modifyOrganizationDTO) {
-        return  null;
-    }
-
-
-    //Ai
-    @DeleteMapping("/delete")
+        try {
+            // 调用service中的修改方法
+            boolean result = organizationModifyService.modifyOrganization(modifyOrganizationDTO);
+            if (result) {
+                // 修改成功
+                return JsonVO.success("组织修改成功");
+            } else {
+                // 修改失败
+                return JsonVO.fail("组织修改失败");
+            }
+        } catch (Exception e) {
+            // 处理异常情况
+            return JsonVO.create("组织修改异常：" + e.getMessage(), ResultStatus.FAIL.getCode(), "组织修改异常");
+        }
+    }    @DeleteMapping("/delete")
     @ApiOperation(value = "删除组织")
     @ApiImplicitParam(name = "orgId",value = "组织员工id",required = true)
     @Override
