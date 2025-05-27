@@ -1,6 +1,6 @@
 package com.zeroone.star.parkmanage.mapper;
 
-import com.zeroone.star.parkmanage.entity.ExportVehicleDO;
+import com.zeroone.star.parkmanage.entity.VehicleDO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -20,7 +20,7 @@ public interface OwnerVehicleExportMapper {
      * @param query 查询条件 (CarQuery)
      * @return 包含导出字段的PO列表
      */
-    List<ExportVehicleDO> selectVehiclesForExport(@Param("query") CarQuery query);
+    List<VehicleDO> selectVehiclesForExport(@Param("query") CarQuery query);
 
     // TODO: 添加其他业主车辆相关的Mapper方法（如分页查询、增删改等）
 } 
