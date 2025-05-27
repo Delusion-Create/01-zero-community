@@ -44,10 +44,8 @@ public class EmployeeController implements EmployeeApis {
     @ApiOperation(value = "获取员工基础信息")
     @GetMapping("query-emp-base")
     @Override
-    public ResponseEntity<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
-        return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(employeeService.getEmployeeBaseInfo(userId));
+    public JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
+        return JsonVO.success(employeeService.getEmployeeBaseInfo(userId));
     }
 
     @ApiOperation(value = "获取员工组织权限信息")

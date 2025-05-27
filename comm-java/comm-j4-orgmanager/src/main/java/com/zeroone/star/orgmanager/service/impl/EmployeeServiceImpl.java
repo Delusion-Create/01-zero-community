@@ -89,9 +89,11 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
         String url = employeeMapper.getFileSaveName(userId);
         employeeBaseInfoVO.setPicture(null);
         if(url != null){
-            FastDfsFileInfo fastDfsFileInfo = getFastDfsFileInfo(url);
-            byte[] picture = dfs.downloadFile(fastDfsFileInfo);
-            employeeBaseInfoVO.setPicture(picture);
+//            FastDfsFileInfo fastDfsFileInfo = getFastDfsFileInfo(url);
+//            byte[] picture = dfs.downloadFile(fastDfsFileInfo);
+//            employeeBaseInfoVO.setPicture(picture);
+            url = url.substring(0, url.indexOf('?'));
+            employeeBaseInfoVO.setPicture(url);
         }
         return employeeBaseInfoVO;
     }

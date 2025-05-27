@@ -34,7 +34,7 @@ public interface EmployeeApis {
      * @param userId 员工的user_id字段
      * @return 响应基础信息
      */
-    ResponseEntity<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
+    JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
 
     /**
      * 获取员工组织权限信息
