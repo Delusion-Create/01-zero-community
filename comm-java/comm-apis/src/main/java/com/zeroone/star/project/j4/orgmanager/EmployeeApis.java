@@ -10,9 +10,6 @@ import com.zeroone.star.project.vo.j4.orgmanager.EmpOrgAuthorityVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeBaseInfoVO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
-import org.springframework.http.ResponseEntity;
-
-import java.util.List;
 
 /**
  * @Author: dashuai
