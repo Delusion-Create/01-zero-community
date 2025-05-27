@@ -14,6 +14,7 @@ import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTy
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
     ContractTypeMapper contractTypeMapper;
 
     @Override
-    public JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query) {
+    public List<ContractTypeVO> listContractTypes(ContractTypeQuery query) {
         LambdaQueryWrapper<ContractType> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getTypeName()!=null&&query.getTypeName()!="",ContractType::getTypeName,query.getTypeName())
                 .eq(query.getAudit()!=null&&query.getAudit()!="",ContractType::getAudit,query.getAudit());
@@ -49,11 +50,11 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
         for(int i=0;i<records.size();i++){
             contractTypeVOS.add(msContractTypeMapper.toContractTypeVO(records.get(i)));
         }
-        return JsonVO.success(contractTypeVOS);
+        return contractTypeVOS;
     }
 
     @Override
-    public JsonVO<List<ContractTypeNameVO>> listContractTypeNames() {
+    public List<ContractTypeNameVO> listContractTypeNames() {
         List<ContractType> contractTypes = baseMapper.selectList(null);
         //把contractType转换成contractTypeNameVO
         ArrayList<ContractTypeNameVO> contractTypeNameVOS = new ArrayList<>();
@@ -62,43 +63,31 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
                 contractTypeNameVOS.add(msContractTypeMapper.toContractTypeNameVO(contractTypes.get(i)));
             }
         }
-        return JsonVO.success(contractTypeNameVOS);
+        return contractTypeNameVOS;
     }
 
     @Override
-    public JsonVO<String> removeContractType(ContractTypeDTO contractDTO) {
+    public Integer removeContractType(ContractTypeDTO contractDTO) {
         String contractTypeId = contractDTO.getContractTypeId();
-        Integer num = contractTypeMapper.deleteByContractTypeId(contractTypeId);
-        if (num==0){
-            return JsonVO.fail("删除失败");
-        }
-        return JsonVO.success(contractDTO.getContractTypeId());
+        return  contractTypeMapper.deleteByContractTypeId(contractTypeId);
+
     }
 
     @Override
-    public JsonVO<String> addContractType(ContractTypeDTO dto) {
+    public Integer addContractType(ContractTypeDTO dto) {
         //用mapstruct将dto转为do
         ContractType contractType = msContractTypeMapper.toContractType(dto);
 //        contractType.setStoreId("2323232323");
         //进行数据插入
-        int insert = baseMapper.insert(contractType);
-        if(insert == 0){
-            //插入失败
-            return JsonVO.fail("新增失败");
-        }
-        //插入成功
-        return JsonVO.success("新增成功");
+        return baseMapper.insert(contractType);
     }
 
     @Override
-    public JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO) {
+    public Integer updateContractType(ContractTypeDTO contractTypeDTO) {
         //用mapstruct将dto转为do
         ContractType contractType = msContractTypeMapper.toContractType(contractTypeDTO);
         //进行数据修改
-        int updateById = baseMapper.updateById(contractType);
-        if(updateById == 0){
-            return JsonVO.fail("修改失败");
-        }
-        return JsonVO.success("修改成功");
+         return  baseMapper.updateById(contractType);
+
     }
 }

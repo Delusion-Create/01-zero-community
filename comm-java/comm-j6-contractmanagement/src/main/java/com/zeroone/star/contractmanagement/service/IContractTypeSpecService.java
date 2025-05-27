@@ -14,6 +14,6 @@ import java.util.List;
  */
 public interface IContractTypeSpecService extends IService<ContractTypeSpec> {
     public boolean deleteSpec(String specCd);
-    JsonVO<List<ContractTypeSpecVO>> listContractTypeSpec(ContractTypeSpecQuery condition);
+    List<ContractTypeSpecVO> listContractTypeSpec(ContractTypeSpecQuery condition);
 
 }

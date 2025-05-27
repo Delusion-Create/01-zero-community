@@ -20,13 +20,13 @@ import java.util.List;
  */
 public interface IContractTypeService extends IService<ContractType> {
 
-    JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query);
+   List<ContractTypeVO> listContractTypes(ContractTypeQuery query);
 
-    JsonVO<List<ContractTypeNameVO>> listContractTypeNames();
+    List<ContractTypeNameVO> listContractTypeNames();
 
-    JsonVO<String> removeContractType(ContractTypeDTO contractDTO);
+    Integer removeContractType(ContractTypeDTO contractDTO);
 
-    JsonVO<String> addContractType(ContractTypeDTO dto);
+    Integer addContractType(ContractTypeDTO dto);
 
-    JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO);
+    Integer updateContractType(ContractTypeDTO contractTypeDTO);
 }

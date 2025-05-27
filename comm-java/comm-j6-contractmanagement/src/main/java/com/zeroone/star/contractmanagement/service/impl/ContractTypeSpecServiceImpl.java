@@ -41,7 +41,7 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         return deletedRows > 0;
     }
     @Override
-    public JsonVO<List<ContractTypeSpecVO>> listContractTypeSpec(ContractTypeSpecQuery condition) {
+    public List<ContractTypeSpecVO> listContractTypeSpec(ContractTypeSpecQuery condition) {
         LambdaQueryWrapper<ContractTypeSpec> wrapper = new LambdaQueryWrapper<>();
 
         // 动态构建查询条件
@@ -71,6 +71,6 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         for (ContractTypeSpec record : records) {
             specVOList.add(msContractTypeSpecMapper.toContractTypeSpecVO(record));
         }
-        return JsonVO.success(specVOList);
+        return specVOList;
     }
 }
