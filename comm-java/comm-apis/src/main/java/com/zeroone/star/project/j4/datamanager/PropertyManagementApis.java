@@ -108,23 +108,26 @@ public interface PropertyManagementApis {
 
     /**
      * 删除物业公司
-     * @param dto
+     *
+     * @param String
      * @return
      */
-    JsonVO<String> deleteCompany(DelectCompanyDTO dto);
+    JsonVO<String> deleteCompany(String companyId);
 
     /**
      * 限制物业登录
-     * @param dto
+     *
+     * @param String
      * @return
      */
-    JsonVO<String> limitCompanyLogin(LimitLoginCompanyDTO dto);
+    JsonVO<String> limitCompanyLogin(String companyId);
 
     /**
      * 重置物业密码
-     * @param dto
+     *
+     * @param String
      * @return
      */
-    JsonVO<String> resetCompanyPassword(RequstPasswordCompanyDTO dto);
+    JsonVO<String> resetCompanyPassword(String companyId);
     //叶落孤城
 }
