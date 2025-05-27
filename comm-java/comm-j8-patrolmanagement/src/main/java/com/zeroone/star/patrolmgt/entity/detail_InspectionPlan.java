@@ -148,7 +148,7 @@ public class detail_InspectionPlan implements Serializable {
     /**
      * 创建时间（自动填充）
      */
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(fill = FieldFill.INSERT,  value = "create_time")
     private LocalDateTime createTime;
 
     /**
