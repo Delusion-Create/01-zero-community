@@ -18,6 +18,17 @@ import java.util.List;
  * @since 2025-05-25
  */
 public interface PublicityQueryService {
-    PageDTO<PublicityDTO> queryList(PublicityQuery query);
-    List<PublicityDetailDTO> queryDetail(PublicityDetailQuery query);
+
+    /**
+     * 获取小区公示列表（条件+分页）
+     * @param query 小区公示查询条件
+     * @return 小区公示列表
+     */
+    PageDTO<PublicityDTO> listPublicity(PublicityQuery query);
+    /**
+     * 获取小区公示详情
+     * @param query 小区公示详情查询条件
+     * @return 小区公示详情
+     */
+    List<PublicityDetailDTO> listPublicityDetail(PublicityDetailQuery query);
 }
