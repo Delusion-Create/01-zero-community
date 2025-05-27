@@ -1,11 +1,14 @@
 package com.zeroone.star.project.query.j5.community.renovation;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
 
 /**
  * <p>
@@ -20,9 +23,9 @@ import javax.validation.constraints.NotBlank;
 @ApiModel(description = "房屋装修记录分页查询")
 public class RenovationRecordQuery extends PageQuery {
 
-    @ApiModelProperty(value = "装修id",example = "172024021592960348",required = true)
+    @ApiModelProperty(value = "装修id",name ="rId",example = "172024021592960348",required = true)
     @NotBlank(message = "装修id不能为空")
-    private String rId;
+    private String renovationId;
 
     @ApiModelProperty(value = "房屋id",example = "752024010438310020",required = true)
     @NotBlank(message = "房屋id不能为空")
