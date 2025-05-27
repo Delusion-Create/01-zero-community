@@ -67,7 +67,7 @@ public class SchedulingController implements SchedulingApis {
                                                                 @RequestParam long scheduleId)
     {
         PageDTO<ScheduleClassStaffVO> pageDTO=schedulingService.schedulePeople(pageIndex,pageSize,scheduleId);
-        return null;
+        return JsonVO.success(pageDTO);
     }
 
 }
