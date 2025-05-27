@@ -1,8 +1,4 @@
 ﻿type:
- get:
-  summary: 分页查询示例数据
- post:
-  summary: 新增一条示例数据
  update:
   summary: 修改优惠类型
  delete:
@@ -17,7 +13,8 @@
 
 refund:
  field:
-  review_state: 审核状态
-  revies_reason: 审核原因
- post:
+  state: 审核状态
+  reason: 审核原因
+  id: 退费id
+ put:
   summary: 审核退费  

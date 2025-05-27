@@ -5,6 +5,7 @@
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/dto/discount_types/YyycDisTypesDTO.h"
 #include "domain/vo/discount_types/YyycDisTypesVO.h"
+#include "domain/query/discount_types/YyycDisTypesQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
