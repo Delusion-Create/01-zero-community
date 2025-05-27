@@ -21,12 +21,12 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string RepairSettingQueryBuilder(const RepairSettingGetDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string RepairSettingQueryBuilder(const RepairSettingGetQuery::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数
-	uint64_t count(const RepairSettingGetDetailQuery::Wrapper& query);
+	uint64_t count(const RepairSettingGetQuery::Wrapper& query);
 	// 分页查询数据
-	std::list<RepairSettingDO> selectWithPage(const RepairSettingGetDetailQuery::Wrapper& query);
+	std::list<RepairSettingDO> selectWithPage(const RepairSettingGetQuery::Wrapper& query);
 	// 插入数据
 	int insert(const RepairSettingDO& iObj);
 	// 修改数据

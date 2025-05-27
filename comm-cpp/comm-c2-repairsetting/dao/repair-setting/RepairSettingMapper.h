@@ -13,7 +13,8 @@ public:
 	{
 		RepairSettingDO data;
 		data.setRepairTypeName(resultSet->getString(1));
-		data.setRepairTypeSetting(resultSet->getString(2));
+		data.setRepairSettingType(resultSet->getString(2));
+		// data.setRepairTypeSetting(resultSet->getString(2));
 		data.setRepairWay(resultSet->getString(3));
 		data.setCommunityId(resultSet->getString(4));
 		data.setIsShow(resultSet->getString(5));

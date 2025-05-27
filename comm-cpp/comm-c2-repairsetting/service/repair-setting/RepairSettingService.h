@@ -11,7 +11,7 @@ class RepairSettingService
 {
 public:
 	// 分页查询所有数据
-	RepairSettingGetPageDTO::Wrapper listAll(const RepairSettingGetDetailQuery::Wrapper& query);
+	RepairSettingGetPageDTO::Wrapper listAll(const RepairSettingGetQuery::Wrapper& query);
 	// 保存数据
 	std::string saveData(const RepairSettingAddDTO::Wrapper& dto);
 	// 修改数据

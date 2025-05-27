@@ -5,55 +5,58 @@
 #include "SimpleDateTimeFormat.h"
 
 
-RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSettingGetDetailQuery::Wrapper& query)
+RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSettingGetQuery::Wrapper& query)
 {
-	// 构建返回对象
-	auto pages = RepairSettingGetPageDTO::createShared();
-	pages->pageIndex = query->pageIndex;
-	pages->pageSize = query->pageSize;
+	//// 构建返回对象
+	//auto pages = RepairSettingGetPageDTO::createShared();
+	//pages->pageIndex = query->pageIndex;
+	//pages->pageSize = query->pageSize;
 
-	// 查询数据总条数
-	RepairSettingDAO dao;
-	uint64_t count = dao.count(query);
-	if (count <= 0)
-	{
-		return pages;
-	}
-	// 分页查询数据
-	pages->total = count;
-	pages->calcPages();
-	list<RepairSettingDO> result = dao.selectWithPage(query);
-	for (RepairSettingDO sub : result)
-	{
-		auto dto = RepairSettingDetailGetDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_type_name, RepairTypeName, repair_type_setting, RepairTypeSetting, repair_way, RepairWay, community_id, CommunityId, is_show, IsShow, notify_way, NotifyWay);
-		pages->addData(dto);
-	}
-	return pages;
+	//// 查询数据总条数
+	//RepairSettingDAO dao;
+	//uint64_t count = dao.count(query);
+	//if (count <= 0)
+	//{
+	//	return pages;
+	//}
+	//// 分页查询数据
+	//pages->total = count;
+	//pages->calcPages();
+	//list<RepairSettingDO> result = dao.selectWithPage(query);
+	//for (RepairSettingDO sub : result)
+	//{
+	//	auto dto = RepairSettingDetailGetDTO::createShared();
+	//	ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_type_name, RepairTypeName, repair_type_setting, RepairTypeSetting, repair_way, RepairWay, community_id, CommunityId, is_show, IsShow, notify_way, NotifyWay);
+	//	pages->addData(dto);
+	//}
+	//return pages;
+	return {};
 }
 
 std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& dto)
 {
-	// 组装DO数据
-	RepairSettingDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairTypeSetting, repair_type_setting, RepairWay, repair_way, CommunityId, community_id, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Instruction, instruction);
-	// 生成ID
-	UuidFacade uf;
-	data.setId(uf.genUuid());
-	// 设置创建时间
-	data.setCreateTime(SimpleDateTimeFormat::format());
-	RepairSettingDAO dao;
-	return dao.insert(data) == 1 ? data.getId() : "";
+	//// 组装DO数据
+	//RepairSettingDO data;
+	//ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairTypeSetting, repair_type_setting, RepairWay, repair_way, CommunityId, community_id, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Instruction, instruction);
+	//// 生成ID
+	//UuidFacade uf;
+	//data.setId(uf.genUuid());
+	//// 设置创建时间
+	//data.setCreateTime(SimpleDateTimeFormat::format());
+	//RepairSettingDAO dao;
+	//return dao.insert(data) == 1 ? data.getId() : "";
+	return {};
 }
 
 bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto)
 {
-	// 组装DO数据
-	RepairSettingDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairTypeSetting, repair_type_setting, RepairWay, repair_way, CommunityId, community_id, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Instruction, instruction);
-	// 设置修改时间
-	data.setUpdateTime(SimpleDateTimeFormat::format());
-	// 执行数据修改
-	RepairSettingDAO dao;
-	return dao.update(data) == 1;
+	//// 组装DO数据
+	//RepairSettingDO data;
+	//ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairTypeSetting, repair_type_setting, RepairWay, repair_way, CommunityId, community_id, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Instruction, instruction);
+	//// 设置修改时间
+	//data.setUpdateTime(SimpleDateTimeFormat::format());
+	//// 执行数据修改
+	//RepairSettingDAO dao;
+	//return dao.update(data) == 1;
+	return {};
 }

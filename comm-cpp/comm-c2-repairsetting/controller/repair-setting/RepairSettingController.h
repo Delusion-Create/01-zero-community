@@ -36,7 +36,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "visit_flag", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetDetailQuery, executeRepairSettingQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetQuery, executeRepairSettingQueryAll(query));
 
 	// 定义添加报修设置描述
 	ENDPOINT_INFO(RepairSettingAdd) {
@@ -60,7 +60,7 @@ public:
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execRepairSettingModify(dto, authObject->getPayload()));
 private:
 	// 查询所有
-	RepairSettingGetPageJsonVO::Wrapper executeRepairSettingQueryAll(const RepairSettingGetDetailQuery::Wrapper& userQuery);
+	RepairSettingGetPageJsonVO::Wrapper executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery);
 	// 修改用户信息
 	StringJsonVO::Wrapper execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改报修数据
