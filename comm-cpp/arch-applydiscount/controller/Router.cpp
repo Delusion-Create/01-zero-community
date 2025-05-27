@@ -21,7 +21,9 @@
 #include "ApiHelper.h"
 
 #ifndef __APPLY_DISCOUNT_CONTROLLER_H__
-#include "ApplyDiscount/ApplyDiscountController.h"
+#include "ApplyDiscount/ApplyDiscountRecordController.h"
+#include "ApplyDiscount/TrackRecordController.h"
+#include"ApplyDiscount/ApplyDiscountController.h"
 #endif
 
 // 如果定义了关闭Swagger文档宏
@@ -48,5 +50,7 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(ApplyDiscountRecordController);
+	ROUTER_SIMPLE_BIND(TrackRecordController);
 	ROUTER_SIMPLE_BIND(ApplyDiscountController);
 }

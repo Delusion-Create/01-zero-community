@@ -1,6 +1,6 @@
 #pragma once
-#ifndef _APPLYDISCOUNTVO_H
-#define _APPLYDISCOUNTVO_H
+#ifndef _APPLYDISCOUNTRECORDVO_H
+#define _APPLYDISCOUNTRECORDVO_H
 
 #include "../../GlobalInclude.h"
 #include "../../dto//ApplyDiscount/ApplyDiscountRecordDTO.h"
