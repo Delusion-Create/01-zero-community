@@ -46,7 +46,5 @@ public class AddNotepadDTO {
     @ApiModelProperty(value="内容",example = "W",required = true)
     private String title;
 
-    @ApiModelProperty(value="创建人id",example = "302022081574590429",required = true)
-    private String createUserId;
 
 }

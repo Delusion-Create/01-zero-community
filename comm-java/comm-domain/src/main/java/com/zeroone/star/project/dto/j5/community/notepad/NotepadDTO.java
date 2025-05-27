@@ -30,5 +30,7 @@ public class NotepadDTO extends AddNotepadDTO{
     @ApiModelProperty(value="其他关联ID（例如报修ID）",example = "822022082293540003")
     private String thirdId;
 
+    @ApiModelProperty(value="创建人id",example = "302022081574590429")
+    private String createUserId;
 
 }
