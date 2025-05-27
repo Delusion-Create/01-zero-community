@@ -62,7 +62,7 @@ std::string OweInformationDAO::queryConditionBuilder(const OweInformationQuery::
 std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformationQuery::Wrapper& query) {
     SqlParams params;
 
-    //多表联合查询SQL（包含分页和排序
+    //多表联合查询SQL
     string sql = R"(
         SELECT 
             bill_owe_fee.owe_id,
