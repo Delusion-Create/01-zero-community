@@ -75,6 +75,13 @@
         order by s.create_time desc
         limit #{offset}, #{pageSize}
     </select>
+    <select id="queryJoinCommunityList"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO">
+        select s_community.community_id, name, address, city_code, state from s_community left join s_community_member
+            on s_community.community_id = s_community_member.community_id
+        where s_community_member.community_member_id = #{query.communityMemberId} limit #{pageIndex}, #{pageSize}
+    </select>
+
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
         INSERT INTO s_store (

@@ -1,6 +1,7 @@
 package com.zeroone.star.datamanager.service.impl;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -9,6 +10,7 @@ import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -106,7 +108,16 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      * @return
      */
     @Override
-    public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageNum, Long pageSize, JoinCommunityQuery query) {
-        return null;
+    public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageIndex, Long pageSize, JoinCommunityQuery query) {
+        // 分页查询
+        List<JoinCommunityVO> list = propertyManagementMapper.queryJoinCommunityList(pageIndex, pageSize, query);
+        PageDTO<JoinCommunityVO> pageResult = new PageDTO<>();
+        //当前页码
+        pageResult.setPageIndex(pageIndex);
+        //每页显示最大数据条数
+        pageResult.setPageSize(pageSize);
+        //数据
+        pageResult.setRows(list);
+        return pageResult;
     }
 }
