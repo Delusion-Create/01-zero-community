@@ -28,7 +28,7 @@ public class MerchantMessageController implements MerchantMessageApis {
      * @param query 查询条件
      * @return 商户信息列表
      * @author: 零一星
-     * TODO : 数据校验和边界测试
+     *
      */
     @Override
     @ApiOperation("获取商户列表（条件+分页）")

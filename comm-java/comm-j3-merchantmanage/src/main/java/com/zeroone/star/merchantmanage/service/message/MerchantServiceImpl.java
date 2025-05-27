@@ -27,27 +27,7 @@ public class MerchantServiceImpl implements IMerchantService {
      */
     public PageDTO<MerchantDTO> listAllMerchants(MerchantQuery query) {
         Page<MerchantDTO> page = new Page<>(query.getPageIndex(), query.getPageSize());
-
-        // 构建查询条件 - 注意这里要构建针对s_store表的条件
-        QueryWrapper<MerchantDTO> queryWrapper = new QueryWrapper<>();
-
-        // 商户名称模糊查询
-        if (!StringUtils.isEmpty(query.getStoreName())) {
-            queryWrapper.like("s.name", query.getStoreName());
-        }
-
-        // 商户类型精确查询
-        if (!StringUtils.isEmpty(query.getStoreType())) {
-            queryWrapper.eq("s.store_type_cd", query.getStoreType());
-        }
-
-        // 联系电话模糊查询
-        if (!StringUtils.isEmpty(query.getTel())) {
-            queryWrapper.like("s.tel", query.getTel());
-        }
-
-        // 查询数据
-        Page<MerchantDTO> pageResult = merchantMapper.listAllMerchants(page, queryWrapper);
-        return PageDTO.create(pageResult);
+        Page<MerchantDTO> resultPage = merchantMapper.listAllMerchants(page, query);
+        return PageDTO.create(resultPage);
     }
 }

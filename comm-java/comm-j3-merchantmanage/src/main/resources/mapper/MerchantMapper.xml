@@ -7,13 +7,25 @@
         s.name AS name,
         s.address,
         s.tel,
-        s.store_type_cd AS storeType,
+        st.name AS storeType,
         MAX(CASE WHEN sa.spec_cd = '100201903001' THEN sa.value END) AS corporate,
         MAX(CASE WHEN sa.spec_cd = '100201903003' THEN sa.value END) AS establishDate
         FROM s_store s
         LEFT JOIN s_store_attr sa ON s.store_id = sa.store_id
-        WHERE s.status_cd = '0'
-        GROUP BY s.store_id, s.name, s.address, s.tel, s.store_type_cd
+        LEFT JOIN store_type st ON s.store_type_cd = st.store_type_cd
+        WHERE s.state = '48001'
+        <if test="query.storeName != null and query.storeName != ''">
+            AND s.name LIKE CONCAT('%', #{query.storeName}, '%')
+        </if>
+
+        <if test="query.tel != null and query.tel != ''">
+            AND s.tel LIKE CONCAT('%', #{query.tel}, '%')
+        </if>
+
+        <if test="query.storeType != null and query.storeType != ''">
+            AND st.name = #{query.storeType}
+        </if>
+        GROUP BY s.store_id, s.name, s.address, s.tel, st.name
     </select>
 
 </mapper>
