@@ -19,6 +19,7 @@ import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import lombok.Getter;
+import lombok.Setter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -240,10 +241,8 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public JsonVO scheduleDelete(long schedule_id) {
-
+    public void scheduleDelete(long schedule_id) {
         schedulingMapper.schedulingDelete(schedule_id);
-        return JsonVO.success("成功删除排班任务");
     }
 
     @Override
@@ -259,7 +258,6 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public JsonVO<ScheduleClassChangeVO> scheduleChange(long scheduleId) {
 
         ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
@@ -269,25 +267,32 @@ public class SchedulingServiceImpl implements SchedulingService {
         int typeTime=typeToDays(Integer.parseInt(scheduleClassChangeVO.getScheduleType()));
         int sumDays=scheduleClassChangeVO.getScheduleCycle()*typeTime;
 
-        int week_flag=scheduleClassChangeVO.getScheduleCycle();
-        if(!scheduleClassChangeVO.getScheduleType().equals("2002")){week_flag=1;}
+        int week_flag_t=scheduleClassChangeVO.getScheduleCycle();
+        if(!scheduleClassChangeVO.getScheduleType().equals("2002")){week_flag_t=1;}
 
+        int week_flag=1;
         for(int i=1;i<=sumDays;i++){
-            int day=i%week_flag;
+            int day=i%typeTime;
+            if(day==0){day=typeTime;}
 
             List<String> dayWorkTime = new ArrayList<>();
 
+            System.out.println("======="+day+"====="+i+"======="+week_flag);
             DayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
             if(dayToTime.workday == 2002){
                 dayWorkTime.add("");
             }else{
-                List<WorkTime> workTime = schedulingMapper.selectWorkTime(dayToTime.day_id);
+                List<WorkTime> workTime = schedulingMapper.selectWorkTime(dayToTime.dayId);
                 for (WorkTime wt : workTime) {
                     String time = wt.getStartTime().toString() + "-" + wt.getEndTime().toString();
                     dayWorkTime.add(time);
                 }
             }
             workTimeDTOList.add(dayWorkTime);
+
+            if(week_flag<week_flag_t && day==typeTime){
+                week_flag++;
+            }
         }
 
         scheduleClassChangeVO.setTimeList(workTimeDTOList);
@@ -297,7 +302,6 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public PageDTO<ScheduleClassStaffVO> schedulePeople(long pageIndex, long pageSize, long scheduleId) {
         PageDTO<ScheduleClassStaffVO> pageDTO = new PageDTO<>();
         pageDTO.setPageSize(pageSize);
@@ -321,16 +325,16 @@ public class SchedulingServiceImpl implements SchedulingService {
         return 31;
 
     }
-
+    @Setter
     public static class DayToTime {
-        long day_id;
-        int workday;
+        long dayId;
+        long workday;
     }
 
     @Getter
     public static class WorkTime {
-        LocalTime startTime;
-        LocalTime endTime;
+        String startTime;
+        String endTime;
 
     }
 }
