@@ -19,7 +19,7 @@ public interface IPropertyUpdateService {
 
 
     //删除产权登记
-    String remove(PropertyDTO dto);
+    String remove(String prrId);
 
 
     //修改产权登记

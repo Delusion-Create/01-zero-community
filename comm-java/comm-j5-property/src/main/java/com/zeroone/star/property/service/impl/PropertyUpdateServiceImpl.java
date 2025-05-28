@@ -63,8 +63,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String remove(PropertyDTO dto) {
-        String prrId=dto.getPrrId();
+    public String remove(String prrId) {
         //如果不存在则返回false
         if (propertyUpdateMapper.countById(prrId)==0) return "该Id不存在";
         //否则执行删除操作
@@ -79,7 +78,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         }
         catch (Exception e)
         {
-            return "Id重复";
+            return "数据库该id有多条数据,请检查数据库数据";
         }
 
     }

@@ -25,7 +25,7 @@ public interface PropertyUpdateApis {
      * @param
      * @return
      */
-    JsonVO<String> removeProperty(PropertyDTO dto);
+    JsonVO<String> removeProperty(String prrId);
 
     /**
      * 修改房屋产权

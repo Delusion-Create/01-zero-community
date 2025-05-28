@@ -83,11 +83,11 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
-    public JsonVO<String> removeProperty(PropertyDTO dto) {
+    public JsonVO<String> removeProperty(String prrId) {
 
-        String msg=propertyUpdateService.remove(dto);
+        String msg=propertyUpdateService.remove(prrId);
         if(msg==null)
-            return JsonVO.success("删除成功,prrId为:"+dto.getPrrId());
+            return JsonVO.success("删除成功,prrId为:"+prrId);
         return JsonVO.fail(msg);
 
 
