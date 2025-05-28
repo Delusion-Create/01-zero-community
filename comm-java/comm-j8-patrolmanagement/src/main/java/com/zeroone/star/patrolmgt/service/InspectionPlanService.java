@@ -5,7 +5,7 @@ import com.zeroone.star.patrolmgt.entity.InspectionPlan;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
 
 
-public interface InspectionPlanService extends IService<InspectionPlan> {
+public interface InspectionPlanService {
     void addInspectionPlan(InspectionPlanDTO inspectionPlanDTO);
 
     void updateInspectionPlan(InspectionPlanDTO inspectionPlanDTO);
