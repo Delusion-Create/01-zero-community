@@ -94,10 +94,4 @@ public class ContractDTO {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime signingTime;
 
-    /**
-     * 合同附件需要单独查
-     */
-    // 附件信息
-    @ApiModelProperty(value = "合同附件URL列表")
-    private String[] attachments;
 }

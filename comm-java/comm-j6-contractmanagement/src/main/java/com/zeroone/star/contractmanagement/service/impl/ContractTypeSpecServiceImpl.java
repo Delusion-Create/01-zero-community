@@ -27,10 +27,10 @@ import java.util.List;
 public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMapper, ContractTypeSpec> implements IContractTypeSpecService {
 
     @Resource
-    ContractTypeSpecMapper contractTypeSpecMapper;
+    private ContractTypeSpecMapper contractTypeSpecMapper;
 
     @Resource
-    MsContractTypeSpecMapper msContractTypeSpecMapper;
+    private MsContractTypeSpecMapper msContractTypeSpecMapper;
 
     @Override
     public boolean deleteSpec(String specCd) {

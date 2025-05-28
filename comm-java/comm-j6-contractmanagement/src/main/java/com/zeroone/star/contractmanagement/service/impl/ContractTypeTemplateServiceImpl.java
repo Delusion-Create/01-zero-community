@@ -28,10 +28,10 @@ import javax.annotation.Resource;
 public class ContractTypeTemplateServiceImpl extends ServiceImpl<ContractTypeTemplateMapper, ContractTypeTemplate> implements IContractTypeTemplateService {
 
     @Resource
-    ContractTypeTemplateMapper contractTypeTemplateMapper;
+    private ContractTypeTemplateMapper contractTypeTemplateMapper;
 
     @Resource
-    MsContractTypeTemplateMapper msContractTypeTemplateMapper;
+    private MsContractTypeTemplateMapper msContractTypeTemplateMapper;
 
     @Override
     public boolean modifyContractTypeTemplate(ContractTypeTemplateDTO contractTypeTemplateDTO) {

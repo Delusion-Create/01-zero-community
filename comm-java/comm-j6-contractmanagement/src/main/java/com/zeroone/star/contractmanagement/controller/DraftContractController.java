@@ -1,5 +1,6 @@
 package com.zeroone.star.contractmanagement.controller;
 
+import com.zeroone.star.contractmanagement.service.IDraftContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
@@ -10,7 +11,11 @@ import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.List;
 
@@ -24,6 +29,9 @@ import java.util.List;
 @Api(tags = "起草合同")
 public class DraftContractController  implements DraftContractApis {
 
+    @Resource
+    private IDraftContractService draftContractService;
+
 
     @GetMapping("/query-contract")
     @ApiOperation(value = "分页获取查询合同列表")
@@ -31,24 +39,24 @@ public class DraftContractController  implements DraftContractApis {
     public JsonVO<PageDTO<ContractListVO>> queryContractList( ContractQuery condition) {
         return null;
     }
-
-    @GetMapping("/get-contract-list")
-    @ApiOperation("选择合同列表（条件+分页）")
+    @ApiOperation(value = "选择合同列表（条件+分页）")
+    @GetMapping("/query-contract-select")
     @Override
-    public JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition) {
-        return null;
+    public JsonVO<SelectContractsVO> selectContractList(ContractQuery condition) {
+        return JsonVO.success(draftContractService.listSelectContract(condition));
     }
 
-    @GetMapping("/get-contract-info")
-    @ApiOperation("获取合同详情")
+    @ApiOperation(value = "获取合同详情")
+    @GetMapping("/query-by-id")
     @Override
-    public JsonVO<ContractDTO> queryById(String id) {
-        return null;
+    public JsonVO<ContractDTO> queryById(@RequestParam String contractTypeId) {
+        ContractDTO contractDTO = draftContractService.getContractById(contractTypeId);
+        return JsonVO.success(contractDTO);
     }
 
-    @GetMapping("/get-contract-change-record")
-    @ApiOperation("获取合同修改记录（条件+分页）")
-    @Override
+    //TODO 页面找不到
+    @ApiOperation(value = "获取合同修改记录（条件+分页）")
+    @GetMapping("/query-contract-change-plan-by-id")
     public JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition) {
         return null;
     }

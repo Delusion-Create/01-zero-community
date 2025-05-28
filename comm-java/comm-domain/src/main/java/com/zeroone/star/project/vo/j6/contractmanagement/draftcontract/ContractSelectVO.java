@@ -1,6 +1,7 @@
 package com.zeroone.star.project.vo.j6.contractmanagement.draftcontract;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
@@ -9,7 +10,7 @@ import lombok.ToString;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.NotBlank;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * <p>
@@ -22,9 +23,8 @@ import java.time.LocalDate;
  */
 @Getter
 @Setter
-@ToString
 @ApiModel("选择合同列表数据传输对象")
-public class ContractSelectVO {
+public class ContractSelectVO  {
     @ApiModelProperty(value = "合同名称", required = true, example = "合同1")
     @NotBlank(message = "合同名称不能为空")
     private String contractName;
@@ -49,8 +49,7 @@ public class ContractSelectVO {
     private String partyB;
 
     @ApiModelProperty(value = "签订时间", required = true, example = "2023-03-15")
-    @NotBlank(message = "签订时间不能为空")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate signDate;
+    private LocalDateTime signingTime;
 }

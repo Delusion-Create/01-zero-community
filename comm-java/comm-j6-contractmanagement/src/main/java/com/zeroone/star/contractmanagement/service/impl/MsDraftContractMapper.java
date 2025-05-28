@@ -1,0 +1,17 @@
+package com.zeroone.star.contractmanagement.service.impl;
+
+import com.zeroone.star.contractmanagement.entity.Contract;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractSelectVO;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface MsDraftContractMapper {
+    /**
+     * 将实体类转换为DTO
+     * @param contractDo 实体类
+     * @return 转换结果
+     */
+    ContractSelectVO contractDoTOcontractSelectVO (Contract contractDo);
+
+}

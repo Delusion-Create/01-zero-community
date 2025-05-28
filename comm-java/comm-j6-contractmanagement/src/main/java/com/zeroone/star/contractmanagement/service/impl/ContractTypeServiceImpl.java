@@ -30,10 +30,10 @@ import java.util.List;
 public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, ContractType> implements IContractTypeService {
 
     @Resource
-    MsContractTypeMapper msContractTypeMapper;
+    private MsContractTypeMapper msContractTypeMapper;
 
     @Resource
-    ContractTypeMapper contractTypeMapper;
+    private ContractTypeMapper contractTypeMapper;
 
     @Override
     public List<ContractTypeVO> listContractTypes(ContractTypeQuery query) {
