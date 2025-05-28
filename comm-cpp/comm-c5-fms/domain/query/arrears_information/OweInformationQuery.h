@@ -37,7 +37,8 @@ class OweInformationQuery : public PageQuery
 	DTO_FIELD_INFO(fee_id) {
 		info->description = ZH_WORDS_GETTER("owe.fee");
 	}
-	};
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_OWEINFORMATIONQUERY_H_

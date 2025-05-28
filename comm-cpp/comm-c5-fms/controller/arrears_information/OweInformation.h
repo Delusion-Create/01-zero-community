@@ -30,7 +30,6 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("owe.owner_name"), ZH_WORDS_GETTER("owe.name"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_type", ZH_WORDS_GETTER("owe.payer_obj_type"), ZH_WORDS_GETTER("owe.ob"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "fee", ZH_WORDS_GETTER("owe.fee"), ZH_WORDS_GETTER("owe.fe"), false);
-
 	}
 	// 1.2 定义查询接口处理
 	ENDPOINT(API_M_GET, "/owe/get-owe", queryOweIn, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {

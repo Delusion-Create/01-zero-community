@@ -42,7 +42,7 @@ std::string OweInformationDAO::queryConditionBuilder(const OweInformationQuery::
     // 业主名称条件（bill_owe_fee.owner_name）
     if (query->owner_name) {
         sqlCondition << " AND bill_owe_fee.owner_name=?";
-        SQLPARAMS_PUSH(params, "s", std::string,query->owner_name.getValue(""));
+        SQLPARAMS_PUSH(params, "s", std::string, query->owner_name.getValue(""));
     }
 
     //付费对象类型条件（bill_owe_fee.payer_obj_type)
@@ -93,7 +93,7 @@ std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformati
 //查询需要导出的数据
 std::list<OweInformationDo> OweInformationDAO::getAll()
 {
-	std::string sql = "select owe_id,payer_obj_name,owner_id,owner_tel,create_time,deadline_time,bill_amount_owed,fee_end_time from bill_owe_fee";
-	OweInformationMapper mapper;
-	return sqlSession->executeQuery<OweInformationDo, OweInformationMapper>(sql, mapper);
+    std::string sql = "select owe_id,payer_obj_name,owner_id,owner_tel,create_time,deadline_time,bill_amount_owed,fee_end_time from bill_owe_fee";
+    OweInformationMapper mapper;
+    return sqlSession->executeQuery<OweInformationDo, OweInformationMapper>(sql, mapper);
 }
