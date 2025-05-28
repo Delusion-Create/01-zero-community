@@ -64,6 +64,14 @@ public class RCCCDTO implements Serializable {
      */
     @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
+
+    /**
+     * 组件ID
+     * 关联的组件唯一标识，用于区分不同组件的条件配置
+     * 默认1
+     */
+    @ApiModelProperty(value = "组件ID", example = "1", required = true)
+    private String componentId;
 }
 
 

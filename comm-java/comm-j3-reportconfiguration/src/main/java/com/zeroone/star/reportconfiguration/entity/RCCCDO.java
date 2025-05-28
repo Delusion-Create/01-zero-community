@@ -43,7 +43,7 @@ public class RCCCDO implements Serializable {
      * 默认1
      */
     @ApiModelProperty(value = "序号", example = "1")
-    private String componentId="1";
+    private String componentId;
 
     /**
      * 条件名称
