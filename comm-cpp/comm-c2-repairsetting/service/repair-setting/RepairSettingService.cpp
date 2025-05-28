@@ -58,3 +58,8 @@ bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto
 	RepairSettingDAO dao;
 	return dao.modify_r_repair_setting(data) == 1;
 }
+
+bool RepairSettingService::removeData(const oatpp::List<oatpp::String>& ids)
+{
+	return {};
+}

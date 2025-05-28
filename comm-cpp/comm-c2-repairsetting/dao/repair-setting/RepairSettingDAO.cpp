@@ -88,3 +88,8 @@ int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
 		uObj.getRepairWay(), uObj.getPublicArea(), uObj.getIsShow(), \
 		uObj.getNotifyWay(), uObj.getReturnVisitFlag(), uObj.getRemark());
 }
+
+int RepairSettingDAO::deleteById(std::string id)
+{
+
+}

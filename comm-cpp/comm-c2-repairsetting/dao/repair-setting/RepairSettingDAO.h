@@ -30,5 +30,7 @@ public:
 	int add_r_repair_setting(const RepairSettingDO& iObj);
 	// 修改数据
 	int modify_r_repair_setting(const RepairSettingDO& uObj);
+	// 通过ID删除数据
+	int deleteById(std::string id);
 };
 #endif // !_RepairSettingDAO_H_

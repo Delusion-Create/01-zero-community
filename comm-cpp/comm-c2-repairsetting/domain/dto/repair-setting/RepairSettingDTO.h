@@ -115,5 +115,7 @@ class RepairSettingModifyPageDTO : public PageDTO<RepairSettingModifyDTO::Wrappe
 	DTO_INIT(RepairSettingModifyPageDTO, PageDTO<RepairSettingModifyDTO::Wrapper>);
 };
 
+
+
 #include OATPP_CODEGEN_END(DTO)
 #endif // _REPAIRSETTINGDTO_H_
