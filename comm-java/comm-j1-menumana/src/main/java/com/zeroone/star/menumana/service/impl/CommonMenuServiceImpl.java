@@ -48,7 +48,7 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
     public PageDTO<CommonMenuDTO> listAllCommonMenu(CommonMenuQuery query)  throws Exception{
         Page<UserMenu> page = new Page<>(query.getPageIndex(),query.getPageSize());
         UserDTO currentUser = userHolder.getCurrentUser();
-        String staffId = currentUser.getId();
+        String staffId = currentUser.getId().toString();
         QueryWrapper<UserMenu> wrapper = new QueryWrapper<>();
         wrapper.eq("staff_id",staffId);
         wrapper.orderBy(true,true,"seq");
@@ -60,7 +60,7 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
     @Override
     public List<MixMenuDTO> listMixMenu() throws Exception {
         UserDTO currentUser = userHolder.getCurrentUser();
-        String userId = currentUser.getId();
+        String userId = currentUser.getId().toString();
         String pId = iCommonMenuMapper.selectPId(userId);
         System.out.println(pId);
         List<EasyMenu> menuList = iCommonMenuMapper.listMenuName(pId);
@@ -79,7 +79,7 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
     @Override
     public String addMenu(@RequestBody AddCommonMenuDTO addCommonMenuDTO) throws Exception {
         UserDTO currentUser = userHolder.getCurrentUser();
-        String userId = currentUser.getId();
+        String userId = currentUser.getId().toString();
         String mixName = addCommonMenuDTO.getMixName();
         String[] splitName = mixName.split("-");
         String name = splitName[1];
