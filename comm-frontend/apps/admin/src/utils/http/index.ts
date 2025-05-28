@@ -50,6 +50,7 @@ class PureHttp {
 
 	/** 请求拦截 */
 	private httpInterceptorsRequest(): void {
+		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
 		PureHttp.axiosInstance.interceptors.request.use(
 			async (config: PureHttpRequestConfig): Promise<any> => {
 				// 开启进度条动画
@@ -106,6 +107,7 @@ class PureHttp {
 
 	/** 响应拦截 */
 	private httpInterceptorsResponse(): void {
+		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
 		const instance = PureHttp.axiosInstance;
 		instance.interceptors.response.use(
 			(response: PureHttpResponse) => {
