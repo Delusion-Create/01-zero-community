@@ -1,5 +1,7 @@
 package com.zeroone.star.menumana.service;
 
+import com.zeroone.star.menumana.entity.GroupCatalog;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.menudir.GroupCatalogDelDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.GroupCatalogQuery;
@@ -13,7 +15,7 @@ public interface IGroupCatalogService {
     /**
      * 查询对应菜单组
      */
-    List<GroupCatalogQueryVO> listMenuCatalogGroup(GroupCatalogQuery groupCatalogQuery);
+    PageDTO<GroupCatalogQueryVO> listMenuCatalogGroup(GroupCatalogQuery groupCatalogQuery);
     /**
      * 添加对应菜单组
      */
