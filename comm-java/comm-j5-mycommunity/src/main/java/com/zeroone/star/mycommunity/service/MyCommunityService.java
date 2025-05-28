@@ -16,7 +16,7 @@ public interface MyCommunityService extends IService<SCommunity> {
      * @param query 查询条件
      * @return 我的小区数据展示模型
      */
-    IPage<MyCommunityVO> getMyCommunity(MyCommunityQuery query);
+    PageDTO<MyCommunityVO> getMyCommunity(MyCommunityQuery query);
 
     /**
      * 修改入驻小区
@@ -30,5 +30,5 @@ public interface MyCommunityService extends IService<SCommunity> {
      * @param query 查询我的所有小区信息的参数
      * @return 我的所有小区数据展示模型
      */
-    IPage<AllMyCommunityVO> listMyCommunity(AllMyCommunityQuery query);
+    PageDTO<AllMyCommunityVO> listMyCommunity(AllMyCommunityQuery query);
 }

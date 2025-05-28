@@ -31,7 +31,7 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
      * @return 我的小区数据展示模型
      */
     @Override
-    public IPage<MyCommunityVO> getMyCommunity(MyCommunityQuery query) {
+    public PageDTO<MyCommunityVO> getMyCommunity(MyCommunityQuery query) {
         //TODO 获取当前登录用户的id,暂时写死
         String userId = "30202305221014327189000174";
         //TODO 从tt数据库中的s_store表中根据用户id查询商户id,暂时写死
@@ -42,7 +42,7 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
         //根据商户id和小区id从hc_community数据库中查找vo数据
         IPage<MyCommunityVO> myCommunityPage = myCommunityMapper.selectMyCommunity(page,query.getCommunityId(), storeIds);
 
-        return myCommunityPage;
+        return PageDTO.create((Page<MyCommunityVO>) myCommunityPage);
     }
 
     /**
@@ -63,7 +63,7 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
      * @return 我的所有小区数据展示模型
      */
     @Override
-    public IPage<AllMyCommunityVO> listMyCommunity(AllMyCommunityQuery query) {
+    public PageDTO<AllMyCommunityVO> listMyCommunity(AllMyCommunityQuery query) {
         //TODO 获取当前登录用户的id,暂时写死
         String userId = "30202305221014327189000174";
         //TODO 从tt数据库中的s_store表中根据用户id查询商户id,暂时写死
@@ -73,6 +73,7 @@ public class MyCommunityServiceImpl extends ServiceImpl<MyCommunityMapper, SComm
         Page<AllMyCommunityVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
         //根据商户id从hc_community数据库中查找vo数据
         IPage<AllMyCommunityVO> allMyCommunityPage = myCommunityMapper.selectAllMyCommunity(page,query.getName(),storeIds);
-        return allMyCommunityPage;
-    }
+        return PageDTO.create((Page<AllMyCommunityVO>) allMyCommunityPage);
+    };
+
 }
