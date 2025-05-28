@@ -1,0 +1,13 @@
+#费用项设置
+expenses-setup:
+  expensesID: expenses id
+  expensesItem: expenses item
+  expensesUnit: expenses unit
+  expensesType: expenses type
+  expensesAmount: expenses amount
+  expensesAmountType: expenses amount type
+
+#房屋收费
+house-charges:
+  houseNumber: house number
+  ownerName: owner name

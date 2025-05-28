@@ -10,35 +10,35 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 interface 场地预约订单_列表数据 {
-	房屋: string;
-	联系人: string;
-	联系电话: string;
-	装修时间: string;
-	申请时间: string;
-	装修单位: string;
-	负责人电话: string;
+	订单编号: string;
+	场馆: string;
+	场地: string;
+	预约人: string;
+	预约电话: string;
+	预约日期: string;
+	预约时间: string;
+	应收金额: string;
+	实收金额: string;
+	支付方式: string;
 	状态: string;
-	是否延期: string;
-	延期时间: string;
-	是否违规: string;
-	违规说明: string;
+	创建时间: string;
 	备注: string;
 }
 
 const tableDataItem: 场地预约订单_列表数据 = {
-	房屋: "房屋",
-	联系人: "联系人",
-	联系电话: "联系电话",
-	装修时间: "装修时间",
-	申请时间: "申请时间",
-	装修单位: "装修单位",
-	负责人电话: "负责人电话",
-	状态: "状态",
-	是否延期: "是否延期",
-	延期时间: "延期时间",
-	是否违规: "是否违规",
-	违规说明: "违规说明",
-	备注: "备注",
+	订单编号: "102025052255590204	",
+	场馆: "室内体育馆",
+	场地: "羽毛球馆",
+	预约人: "张三",
+	预约电话: "18909711234",
+	预约日期: "2025-05-22",
+	预约时间: "11,13,",
+	应收金额: "360.00",
+	实收金额: "360.00",
+	支付方式: "微信",
+	状态: "预约成功",
+	创建时间: "2025-05-22 00:10:27	",
+	备注: "54",
 };
 
 /** 表格数据 */
@@ -51,39 +51,54 @@ const tableData = ref<场地预约订单_列表数据[]>(
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
-		label: "房屋",
-		prop: "房屋",
+		label: "订单编号",
+		prop: "订单编号",
 		width: 120,
 		fixed: true,
 	},
 	{
-		label: "联系人",
-		prop: "联系人",
+		label: "场馆",
+		prop: "场馆",
 		width: 120,
 	},
 	{
-		label: "联系电话",
-		prop: "联系电话",
+		label: "场地",
+		prop: "场地",
 		width: 120,
 	},
 	{
-		label: "装修时间",
-		prop: "装修时间",
+		label: "预约人",
+		prop: "预约人",
 		width: 120,
 	},
 	{
-		label: "申请时间",
-		prop: "申请时间",
+		label: "预约电话",
+		prop: "预约电话",
 		width: 120,
 	},
 	{
-		label: "装修单位",
-		prop: "装修单位",
+		label: "预约日期",
+		prop: "预约日期",
 		width: 120,
 	},
 	{
-		label: "负责人电话",
-		prop: "负责人电话",
+		label: "预约时间",
+		prop: "预约时间",
+		width: 120,
+	},
+	{
+		label: "应收金额",
+		prop: "应收金额",
+		width: 120,
+	},
+	{
+		label: "实收金额",
+		prop: "实收金额",
+		width: 120,
+	},
+	{
+		label: "支付方式",
+		prop: "支付方式",
 		width: 120,
 	},
 	{
@@ -92,23 +107,13 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: "是否延期",
-		prop: "是否延期",
+		label: "创建时间",
+		prop: "创建时间",
 		width: 120,
 	},
 	{
-		label: "延期时间",
-		prop: "延期时间",
-		width: 120,
-	},
-	{
-		label: "是否违规",
-		prop: "是否违规",
-		width: 120,
-	},
-	{
-		label: "违规说明",
-		prop: "违规说明",
+		label: "备注",
+		prop: "备注",
 		width: 120,
 	},
 	{
@@ -138,15 +143,11 @@ const pureTableBarProps = ref<PureTableBarProps>({
 });
 
 interface 场地预约订单_列表查询_VO {
-	房屋编号?: string;
-	联系人?: string;
-	联系电话?: string;
-	房屋状态?: string;
-	延期状态?: string;
-	装修时间?: string;
-	装修申请开始时间?: string;
-	装修申请结束时间?: string;
-	装修时间范围?: [string, string];
+	预约时间?: string;
+	预约人?: string;
+	预约电话?: string;
+	选择状态?: string;
+	预约场地?: string;
 }
 
 /**
@@ -155,15 +156,11 @@ interface 场地预约订单_列表查询_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 场地预约订单_列表查询_VO = {
-	房屋编号: "",
-	联系人: "",
-	联系电话: "",
-	房屋状态: "",
-	延期状态: "",
-	装修时间: "",
-	装修申请开始时间: "",
-	装修申请结束时间: "",
-	装修时间范围: ["", ""],
+	预约时间: "",
+	预约人: "",
+	预约电话: "",
+	选择状态: "",
+	预约场地: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -177,106 +174,101 @@ const plusSearchModel = ref(plusSearchModelRef);
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
 const plusSearchColumns = computed<PlusColumn[]>(() => [
-	// 房屋编号
+	// 预约时间
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
-		prop: "场地预约订单编号",
+		label: transformI18n($t("propertyManage_housePropertyManage.field-order.fieldTime")),
+		prop: "预约时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+
+	// 预约人
+	{
+		label: transformI18n($t("propertyManage_housePropertyManage.field-order.fieldMan")),
+		prop: "预约人",
 		valueType: "input",
 	},
 
-	// 联系人
+	// 预约电话
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
-		prop: "联系人",
+		label: transformI18n($t("propertyManage_housePropertyManage.field-order.fieldPhone")),
+		prop: "预约电话",
 		valueType: "input",
 	},
 
-	// 联系电话
+	// 预约状态
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
-		prop: "联系电话",
-		valueType: "input",
-	},
-
-	// 房屋状态
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
-		prop: "房屋状态",
+		label: transformI18n($t("propertyManage_housePropertyManage.field-order.orderState")),
+		prop: "选择状态",
 		valueType: "select",
 		options: [
+			{
+				label: "预约成功",
+				value: "预约成功",
+			},
+			{
+				label: "预约失败",
+				value: "预约失败",
+			},
 			{
 				label: "待审核",
 				value: "待审核",
 			},
 			{
-				label: "审核不通过",
-				value: "审核不通过",
-			},
-			{
-				label: "装修中",
-				value: "装修中",
-			},
-			{
-				label: "待验收",
-				value: "待验收",
-			},
-			{
-				label: "验收成功",
-				value: "验收成功",
-			},
-			{
-				label: "验收失败",
-				value: "验收失败",
+				label: "待支付",
+				value: "待支付",
 			},
 		],
 	},
 
-	// 延期状态
+	// 预约场地
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.deferredStatus")),
-		prop: "延期状态",
+		label: transformI18n($t("propertyManage_housePropertyManage.field-order.fieldType")),
+		prop: "预约场地",
 		valueType: "select",
 		options: [
 			{
-				label: "是",
-				value: "是",
+				label: "健身房",
+				value: "健身房",
+			},
+
+			{
+				label: "第三会议室",
+				value: "第三会议室",
+			},
+
+			{
+				label: "高新健身房",
+				value: "高新健身房",
+			},
+
+			{
+				label: "会议室",
+				value: "会议室",
+			},
+
+			{
+				label: "篮球馆",
+				value: "篮球馆",
+			},
+
+			{
+				label: "羽毛球馆",
+				value: "羽毛球馆",
 			},
 			{
-				label: "否",
-				value: "否",
+				label: "棒球馆",
+				value: "棒球馆",
+			},
+			{
+				label: "乒乓球馆",
+				value: "乒乓球馆",
 			},
 		],
-	},
-
-	// 装修时间
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.renovationTime")),
-		prop: "装修时间",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "date",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-		},
-	},
-
-	{
-		label: "装修时间范围",
-		prop: "装修时间范围",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "daterange",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-			onChange(value: string[] | null) {
-				plusSearchModel.value.装修申请开始时间 = value?.[0] ?? "";
-				plusSearchModel.value.装修申请结束时间 = value?.[1] ?? "";
-			},
-			onClear() {
-				plusSearchModel.value.装修申请开始时间 = "";
-				plusSearchModel.value.装修申请结束时间 = "";
-			},
-		},
 	},
 
 	// 装修申请开始时间
@@ -310,7 +302,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 3,
+	showNumber: 5,
 });
 
 async function handleReSearch() {

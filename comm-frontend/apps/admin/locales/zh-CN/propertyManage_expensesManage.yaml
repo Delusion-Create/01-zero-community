@@ -1,0 +1,13 @@
+#费用项设置
+expenses-setup:
+  expensesID: 费用项ID
+  expensesItem: 收费项目
+  expensesUnit: 费用标识
+  expensesType: 付费类型
+  expensesAmount: 账户抵扣
+  expensesAmountType: 自定义费用
+
+#房屋收费
+house-charges:
+  houseNumber: 房屋编号
+  ownerName: 业主名称
