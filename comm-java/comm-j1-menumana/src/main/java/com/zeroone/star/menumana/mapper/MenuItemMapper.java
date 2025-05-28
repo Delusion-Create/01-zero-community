@@ -18,7 +18,7 @@ import java.util.List;
  * @Date 2025/5/25
  */
 @Mapper
-public interface IMenuItemMapper extends BaseMapper<MenuItem> {
+public interface MenuItemMapper extends BaseMapper<MenuItem> {
 //    @Select("")
 //    List<MenuItemDTO> selectMenuItem(MenuItemQuery query);
 //
@@ -30,4 +30,6 @@ public interface IMenuItemMapper extends BaseMapper<MenuItem> {
 //
 //    @Update("")
 //    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
+      @Select("select * from m_menu where name = #{name}")
+      MenuItem selectByName(String name);
 }

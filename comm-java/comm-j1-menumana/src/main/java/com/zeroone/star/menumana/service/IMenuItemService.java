@@ -6,6 +6,8 @@ import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import springfox.documentation.spring.web.json.Json;
 
 import java.util.List;
 
@@ -14,7 +16,7 @@ import java.util.List;
  * @Author eu
  * @Date 2025/5/25
  */
-public interface MenuItemService {
+public interface IMenuItemService {
     /**
     * @Description 分页查询
     * @param    query ：查询条件
@@ -30,7 +32,7 @@ public interface MenuItemService {
     * @Author eu
     * @Date
     */
-    String addMenuItem(AddMenuItemDTO addMenuItemDTO);
+    JsonVO<String> addMenuItem(AddMenuItemDTO addMenuItemDTO);
     /**
     * @Description 删除菜单项
     * @param
@@ -38,7 +40,7 @@ public interface MenuItemService {
     * @Author eu
     * @Date
     */
-    String deleteMenuItems(DeleteMenuItemDTO deleteMenuItemDTO);
+    JsonVO<String> deleteMenuItems(DeleteMenuItemDTO deleteMenuItemDTO);
     /**
     * @Description   修改菜单项
     * @param
@@ -46,5 +48,5 @@ public interface MenuItemService {
     * @Author eu
     * @Date
     */
-    String modifyMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
+    JsonVO<String> modifyMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
 }
