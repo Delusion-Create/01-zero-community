@@ -6,6 +6,7 @@ import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.Contra
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -36,6 +37,13 @@ public interface DraftContractApis {
      * @return 合同详情
      */
     JsonVO<ContractDTO> queryById(String id);
+
+    /**
+     * 获取合同附件
+     * @param condition 分页参数
+     * @return 合同详情
+     */
+    JsonVO<PageDTO<ContractFileVo>> queryFiles(ContractQuery condition);
 
 
 

@@ -8,8 +8,11 @@ import com.zeroone.star.contractmanagement.entity.ContractType;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeMapper;
 import com.zeroone.star.contractmanagement.mapper.ContractMapper;
 import com.zeroone.star.contractmanagement.service.IDraftContractService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangePlanPageVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractFileVo;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractSelectVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.SelectContractsVO;
 import org.springframework.beans.BeanUtils;
@@ -64,6 +67,49 @@ public class DraftContractServiceImpl extends ServiceImpl<ContractMapper, Contra
         selectContractsVO.setPageIndex(contractQuery.getPageIndex());
         selectContractsVO.setPageSize(contractQuery.getPageSize());
         return selectContractsVO;
+    }
+
+    @Override
+    public PageDTO<ContractFileVo> getFilesById(ContractQuery condition) {
+        condition.setPageIndex(condition.getPageIndex()-1);
+        List<ContractFileVo> list = contractMapper.selectFilesById(condition);
+        Page<ContractFileVo> pageResult = new Page<>(condition.getPageIndex(),condition.getPageSize());
+        pageResult.setRecords(list);
+        return PageDTO.create(pageResult);
+    }
+
+    @Override
+    public PageDTO<ContractChangePlanPageVO> listContractChangePlanById(ContractQuery condition) {
+        condition.setPageIndex(condition.getPageIndex()-1);
+        //查找基本数据
+        List<ContractChangePlanPageVO> contractChangePlanPageVOS = contractMapper.selectContractChangePlansById(condition);
+        Page<ContractChangePlanPageVO> pageResult = new Page<>(condition.getPageIndex(),condition.getPageSize());
+        //补充其他数据
+        for (ContractChangePlanPageVO record : contractChangePlanPageVOS) {
+            record.setContractTypeName(contractTypeMapper.selectById(record.getContractType()).getTypeName());
+            //需要联查，我直接写了，后面有别人写的再改
+            record.setChangePersonName(contractMapper.getUserNameByUserId(record.getChangePerson()));
+            //typeId转名称，找不到表，应该是这样
+            //变更类型,1001 主体变更,2002租期调整,3003资产调整,4004费用标准调整,5005退约管理,6006续约管理
+            switch (record.getPlanType()){
+                case "1001": record.setPlanTypeName("主体变更"); break;
+                case "2002": record.setPlanTypeName("租期调整"); break;
+                case "3003": record.setPlanTypeName("资产调整"); break;
+                case "4004": record.setPlanTypeName("费用标准调整"); break;
+                case "5005": record.setPlanTypeName("退约管理"); break;
+                case "6006": record.setPlanTypeName("续约管理"); break;
+            }
+            //state转Name同理
+            //11 待审核 22 审核通过 33 审核失败
+            switch (record.getState()){
+                case "11": record.setStateName("待审核"); break;
+                case "22": record.setStateName("审核通过"); break;
+                case "33": record.setStateName("审核失败"); break;
+            }
+        }
+        //封装返回
+        pageResult.setRecords(contractChangePlanPageVOS);
+        return PageDTO.create(pageResult);
     }
 
 
