@@ -1,18 +1,18 @@
 #pragma once
-#ifndef _INSPECTIONREPORT_DO_
-#define _INSPECTIONREPORT_DO_
+#ifndef _TODAY_INSPECTION_TABLE_DO_H_
+#define _TODAY_INSPECTION_TABLE_DO_H_
 #include "do/DoInclude.h"
-
+//TodayInspectionTableDO
 /**
- * 巡检点统计列表数据库实体类
+ * 今日巡检列表数据库实体类
  */
-class InspectionPointStatisticDO
+class TodayInspectionTableDO
 {
 	// 编号
 	CC_SYNTHESIZE_VIRTUAL_GET(string, id, Id);
 
 	// 巡检点ID->表business_inspection_task_detail.inspection_id
-	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionId,InspectionId);
+	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionId, InspectionId);
 
 	// 巡检点名称->表business_inspection_task_detail.inspection_name
 	CC_SYNTHESIZE_VIRTUAL_GET(string, inspectionName, InspectionName);
@@ -30,13 +30,13 @@ class InspectionPointStatisticDO
 	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseId, ActUseId);
 
 	// 实际巡检人员姓名->表business_inspection_task_detail.act_user_name
-	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseName,ActUseName);
-	6
+	CC_SYNTHESIZE_VIRTUAL_GET(string, actUseName, ActUseName);
+
 	//巡检人签到状态->表business_inspection_task_detail.inspection_state
 	CC_SYNTHESIZE_VIRTUAL_GET(string, actState, ActState);
 
 public:
-	InspectionPointStatisticDO() {
+	TodayInspectionTableDO() {
 		id = "";
 		inspectionId = "";
 		inspectionName = "";
@@ -50,5 +50,5 @@ public:
 };
 
 // 给InspectionPointStatisticDO智能指针设定一个别名方便使用
-typedef std::shared_ptr<InspectionPointStatisticDO> PtrInspectionReportDO;
-#endif // !_INSPECTIONREPORT_DO_
+typedef std::shared_ptr<TodayInspectionTableDO> PtrTodayInspectionTableDO;
+#endif // !_TODAY_INSPECTION_TABLE_DO_H_

@@ -29,7 +29,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "pfYear", ZH_WORDS_GETTER("owner-payment-detail.field.pfYear"), "2025", false); // Int32
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/owner-payment-detail", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "report_management/owner-payment-detail", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, OwnerPaymentQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -10,7 +10,7 @@
 
 class UnrepairQuery :public PageQuery
 {
-	DTO_INIT(UnrepairQuery,DTO);
+	DTO_INIT(UnrepairQuery,PageQuery);
 
 	//报修开始日期
 	API_DTO_FIELD_DEFAULT(String, repairStartDate, ZH_WORDS_GETTER("Unrepair.repairStartDate"));
