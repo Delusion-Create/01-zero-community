@@ -51,5 +51,6 @@ style
 # 忽略文档配置 不考虑让AI参与文档制作
 .vitepress
 
-# 忽略全部的例子 避免过度索引
-examples
+# 忽略部分的例子 避免过度索引
+examples/10wms
+examples/vue-pure-admin
