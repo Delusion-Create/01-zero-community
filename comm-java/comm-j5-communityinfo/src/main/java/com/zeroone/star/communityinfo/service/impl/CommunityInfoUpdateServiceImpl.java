@@ -6,11 +6,13 @@ import com.zeroone.star.communityinfo.service.CommunityInfoUpdateService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j5.info.communityinfo.AddCommunityDTO;
 import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityDTO;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * <p>
@@ -26,6 +28,8 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     private CommunityInfoUpdateMapper mapper;
     @Resource
     private MsCommunityInfoMapper msMapper;
+    @Resource
+    private StringRedisTemplate stringRedisTemplate;
 
     @Override
     @Transactional
@@ -33,12 +37,12 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         //  DTO转DO
         SCommunity community = msMapper.addDtoToDo(addCommunityDTO);
         // 获取经纬度
-        Map<String, String> lonAndLat = mapper.listLonAndLatByAreaCode(addCommunityDTO.getCityCode());
+        Map<Object, Object> lonAndLat = listLonAndLatByAreaCode(addCommunityDTO.getCityCode());
         if (lonAndLat == null || lonAndLat.get("lon") == null || lonAndLat.get("lat") == null) {
             throw new IllegalArgumentException("无效的城市编码或缺少经纬度数据");
         }
-        community.setMapY(lonAndLat.get("lon"));
-        community.setMapX(lonAndLat.get("lat"));
+        community.setMapY((String) lonAndLat.get("lon"));
+        community.setMapX((String) lonAndLat.get("lat"));
         community.setStatusCd("1");
         community.setState("1000");
         if (mapper.insert(community) != 1) {
@@ -60,9 +64,30 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     @Override
     @Transactional
     public String removeCommunity(String communityId) {
-        if (mapper.deleteById(communityId) == 0) {
+        SCommunity  community = mapper.selectById(communityId);
+        community.setStatusCd("1");
+        if (mapper.updateById(community) == 0) {
             throw new RuntimeException("删除小区失败");
         }
         return communityId;
+    }
+
+    public Map<Object, Object> listLonAndLatByAreaCode(String areaCode) {
+        String areaCodeKey = "cityArea:" + areaCode;
+
+        // 先从缓存获取
+        Map<Object, Object> lonAndLat = stringRedisTemplate.opsForHash().entries(areaCodeKey);
+        if (!lonAndLat.isEmpty()) {
+            return lonAndLat;
+        }
+
+        // 缓存没有则查询数据库
+        lonAndLat = mapper.listLonAndLatByAreaCode(areaCode);
+        if (lonAndLat != null && !lonAndLat.isEmpty()) {
+            // 存入缓存，设置过期时间(30天)
+            stringRedisTemplate.opsForHash().putAll(areaCodeKey, lonAndLat);
+            stringRedisTemplate.expire(areaCodeKey, 30, TimeUnit.DAYS);
+        }
+        return lonAndLat;
     }
 }
