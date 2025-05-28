@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "ClassificationTableService.h"
-#include "../../dao/repair_report/ClassificationTableDAO.h"
-#include "../../../lib-common/include/id/SnowFlake.h"
-#include "../../../lib-common/include/SimpleDateTimeFormat.h"
-#include "../../../lib-oatpp/include/domain/dto/PayloadDTO.h"
+#include "../comm-c7-repomanage/dao/report_management/repair_report/ClassificationTableDAO.h"
+#include "../../lib-common/include/id/SnowFlake.h"
+#include "../../lib-common/include/SimpleDateTimeFormat.h"
+#include "../../lib-oatpp/include/domain/dto/PayloadDTO.h"
 
 ClassificationTableListPageDTO::Wrapper ClassificationTableService::listAll(const ClassificationTableQuery::Wrapper& query)
 {

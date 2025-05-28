@@ -3,8 +3,8 @@
 #define _CLASSIFICATIONTABLE_DAO_H_
 
 #include "BaseDAO.h"
-#include "../../domain/do/repair_report/ClassificationTableDO.h"
-#include "../../domain/query/repair_report/ClassificationTableQuery.h"
+#include "../../../domain/do/repair_report/ClassificationTableDO.h"
+#include "../../../domain/query/repair_report/ClassificationTableQuery.h"
 
 class ClassificationTableDAO :public BaseDAO
 {

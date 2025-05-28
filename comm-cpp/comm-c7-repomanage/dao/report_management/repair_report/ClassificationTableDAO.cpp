@@ -2,6 +2,7 @@
 #include "ClassificationTableDAO.h"
 #include "ClassificationTableMapper.h"
 #include <sstream>
+
 std::string ClassificationTableDAO::queryConditionBuilder(const ClassificationTableQuery::Wrapper& query, SqlParams& params)
 {
     cout << query->start_date.getValue("") << " " << query->end_date.getValue("") << endl;

@@ -3,7 +3,7 @@
 #define _CLASSIFICATIONTABLE_MAPPER_
 
 #include "Mapper.h"
-#include "../../domain/do/repair_report/ClassificationTableDO.h"
+#include "../../../domain/do/repair_report/ClassificationTableDO.h"
 
 class ClassificationTableMapper : public Mapper<ClassificationTableDO>
 {

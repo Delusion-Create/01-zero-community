@@ -33,6 +33,10 @@ class ClassificationTableQuery : public PageQuery
 	DTO_FIELD_INFO(end_date) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.end_date");
 	}
+	DTO_FIELD(String, filename);
+	DTO_FIELD_INFO(filename) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.filename");
+	}
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_CLASSIFICATIONTABlE_QUERY_
