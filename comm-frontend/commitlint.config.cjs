@@ -63,6 +63,11 @@ const otherScopesConfigs = [
 		value: "i18n",
 		desc: "国际化",
 	},
+	{
+		code: "prompt",
+		value: "prompt",
+		desc: "提示词。特指和AI协作使用的提示词文件。",
+	},
 ];
 
 /**

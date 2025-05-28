@@ -50,7 +50,6 @@ const newHomeRoute2 = {
 		icon: "ep/home-filled",
 		title: $t("common.menus.pureHome"),
 		rank: RouterOrderEnums.home,
-		// TODO: 补充布局插件所需要的额外属性
 		layout: "index",
 	},
 	children: [
