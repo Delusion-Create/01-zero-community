@@ -188,7 +188,7 @@ owe:
   unit: 单元
   home: 房屋编号
   get:
-    summary3: 获取欠费列表
+    summary3: 获取欠费列表(条件+分页)
   download:
     summary1: 导出欠费列表
     summary2: 欠费报表
