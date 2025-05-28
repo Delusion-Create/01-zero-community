@@ -10,6 +10,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -78,36 +79,34 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     }
 
 
-
     /**
+     * 获取车辆基础信息
      * @param query
      * @return
-     * @author 岚图
      */
     @ApiOperation("获取车辆基础信息")
     @PostMapping("/query-vehicle-info")
     @Override
-    public JsonVO<String> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
+    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
         // TODO: 实现查询单辆车辆基础信息逻辑
         // 1. 参数校验 (车牌号)
-        if (query == null || query.getCarNumber() == null || query.getCarNumber().trim().isEmpty()) {
-            return JsonVO.fail("车牌号不能为空");
+        if (query == null || query.getCarId() == null || query.getCarId().trim().isEmpty()) {
+            return JsonVO.fail(null);
         }
         
         // 2. 调用服务层根据车牌号查询车辆信息
-        // OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarNumber(query.getCarNumber());
+        OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(query.getCarId());
         
         // 3. 返回结果
-        // if (vehicleInfo == null) {
-        //     return JsonVO.fail("未找到该车牌号的车辆信息");
-        // }
-        // return JsonVO.success(vehicleInfo);
-        return JsonVO.success("查询成功"); // 占位符返回
+         if (vehicleInfo == null) {
+             return JsonVO.fail( null);
+         }
+        return JsonVO.success(vehicleInfo);
     }
 
 
     /**
-     * @author 岚图
+     * 导入车辆
      * @param file
      * @return
      */

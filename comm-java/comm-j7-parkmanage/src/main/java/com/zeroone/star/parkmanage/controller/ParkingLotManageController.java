@@ -1,5 +1,6 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.IParkingAreaService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -10,6 +11,7 @@ import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,6 +30,9 @@ import java.util.List;
 @Api(tags = "停车场管理")
 public class ParkingLotManageController implements ParkingLotManageApis {
 
+    @Autowired
+    private IParkingAreaService parkingAreaService;
+
     @ApiOperation("获取停车场名称列表")
     @PostMapping("list-parkingArea-name")
     public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {return null;}
@@ -44,20 +49,23 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     @GetMapping("/list-parking-lots")
     @Override
     public JsonVO<List<GetParkingLotDTO>> listParkingLots( GetParkingLotQuery query) {
-        return null;
+        List<GetParkingLotDTO> getParkingLotDTOList = parkingAreaService.listParkingLots(query);
+        return JsonVO.success(getParkingLotDTOList);
     }
 
     @ApiOperation(value = "添加停车场")
     @PostMapping("/insert-parking-lot")
     @Override
     public JsonVO<String> insertParkingLot(@RequestBody InsertParkingLotDTO insertParkingLotDTO) {
-        return null;
+        parkingAreaService.insertParkingLot(insertParkingLotDTO);
+        return JsonVO.success("操作成功");
     }
 
     @ApiOperation(value = "修改停车场")
     @PutMapping("/update-parking-lot")
     @Override
     public JsonVO<String> updateParkingLot(@RequestBody UpdateParkingLotDTO updateParkingLotDTO) {
-        return null;
+        parkingAreaService.updateParkingLot(updateParkingLotDTO);
+        return JsonVO.success("操作成功");
     }
 }

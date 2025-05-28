@@ -13,7 +13,7 @@ import lombok.Data;
 @Data
 public class OwnerVehicleQuery {
 
-    @ApiModelProperty(value = "车牌号", example = "AW2222", required = true)
-    private String carNumber;
+    @ApiModelProperty(value = "车辆ID", example = "802025052521740010", required = true)
+    private String carId;
 
 } 
