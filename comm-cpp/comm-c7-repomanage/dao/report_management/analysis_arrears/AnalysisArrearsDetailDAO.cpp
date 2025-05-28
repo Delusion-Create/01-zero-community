@@ -62,7 +62,7 @@ std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQ
 		<< "AND fn = f.floor_num "
 		<< ") curOweAmount, ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
@@ -70,7 +70,7 @@ std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQ
 		<< "WHERE cmt < ? "
 		<< "AND fn = f.floor_num "
 		<< ") preOweAmount ";
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "FROM detail d "
 				 << "INNER JOIN f_floor f "

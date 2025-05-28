@@ -36,20 +36,51 @@ std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQue
 		<< "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
 		<< "FROM month "
-		<< "WHERE cmt = ? "
+		<< "WHERE cmt < ? "
+		<< "AND cmt >= ? "
 		<< "AND fn = f.floor_num "
 		<< ")  receivableAmount, ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
 
 	sqlCondition << "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
 		<< "FROM month "
-		<< "WHERE pft >= ? "
-		<< "AND pft < ? "
+		<< "WHERE pft < ? "
+		<< "AND pft >= ? "
 		<< "AND fn = f.floor_num "
 		<< ") receivedAmount, ";
+	// cout << currentTime.substr(0, 7) + "-01 00:00:00" << endl;
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
+
+	sqlCondition << "( "
+		<< "SELECT ifnull(SUM(ra), 0) "
+		<< "FROM month "
+		<< "WHERE cmt < ? "
+		<< "AND cmt >= ? "
+		<< "AND pft < ? "
+		<< "AND pft >= ? "
+		<< "AND fn = f.floor_num "
+		<< ") thisMonthCollectForThisYear, ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
+
+	sqlCondition << "( "
+		<< "SELECT ifnull(SUM(ra), 0) "
+		<< "FROM month "
+		<< "WHERE cmt < ? "
+		<< "AND cmt >= ? "
+		<< "AND pft < ? "
+		<< "AND pft >= ? "
+		<< "AND fn = f.floor_num "
+		<< ") thisMonthCollectForThisMonth, ";
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
 
 	sqlCondition << "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
@@ -57,49 +88,23 @@ std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQue
 		<< "WHERE cmt < ? "
 		<< "AND cmt >= ? "
 		<< "AND pft >= ? "
-		<< "AND pft < ? "
-		<< "AND fn = f.floor_num "
-		<< ") thisMonthCollectForThisYear, ";
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-
-	sqlCondition << "( "
-		<< "SELECT ifnull(SUM(ra), 0) "
-		<< "FROM month "
-		<< "WHERE cmt = ? "
-		<< "AND pft >= ? "
-		<< "AND pft < ? "
-		<< "AND fn = f.floor_num "
-		<< ") thisMonthCollectForThisMonth, ";
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-
-	sqlCondition << "( "
-		<< "SELECT ifnull(SUM(ra), 0) "
-		<< "FROM month "
-		<< "WHERE cmt >= ? "
-		<< "AND pft >= ? "
-		<< "AND pft < ? "
 		<< "AND fn = f.floor_num "
 		<< ") thisMonthCollectForNextMonth, ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
 
 	sqlCondition << "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
 		<< "FROM month "
 		<< "WHERE cmt < ? "
-		<< "AND pft >= ? "
+		<< "AND cmt >= ? "
 		<< "AND pft < ? "
 		<< "AND fn = f.floor_num "
 		<< ") preOweAmount ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 7) + "-01 00:00:00");
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "FROM f_floor f ";
 	sqlCondition << "WHERE 1=1";

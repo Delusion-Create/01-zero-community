@@ -49,7 +49,8 @@ std::string AnalysisArrearsBasicDAO::selectBasicBuilder(const AnalysisArrearsQue
 		<< "AND fn = f.floor_num "
 		<< ") curOweAmount, ";
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	// cout << currentTime.substr(0, 4) + "-01-01 00:00:00" << endl;
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "( "
 		<< "SELECT ifnull(SUM(ra), 0) "
@@ -57,7 +58,7 @@ std::string AnalysisArrearsBasicDAO::selectBasicBuilder(const AnalysisArrearsQue
 		<< "WHERE cmt < ? "
 		<< "AND fn = f.floor_num "
 		<< ") preOweAmount ";
-	SQLPARAMS_PUSH(params, "s", std::string, currentTime);
+	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "FROM f_floor f ";
 	sqlCondition << "WHERE 1=1";
