@@ -1,6 +1,5 @@
 package com.zeroone.star.contractmanagement.controller;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.contractmanagement.service.IDraftContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
@@ -66,8 +65,7 @@ public class DraftContractController  implements DraftContractApis {
     @ApiOperation(value = "获取合同修改记录（条件+分页）")
     @GetMapping("/query-contract-change-plan-by-id")
     @Override
-    public JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition) {
-
+    public JsonVO<ContractChangePlansVO> listContractChangePlanById(ContractQuery condition) {
         return JsonVO.success(draftContractService.listContractChangePlanById(condition));
     }
 

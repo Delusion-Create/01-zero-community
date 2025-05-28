@@ -1,7 +1,6 @@
 server:
-  port: 12400
-#port: ${sp.contractmanagement}
+  port: ${sp.contractmanagement}
 spring:
   application:
-    #name: ${sn.contractmanagement}
-    name: comm-contract-management
+    name: ${sn.contractmanagement}
+#    name: comm-contract-management

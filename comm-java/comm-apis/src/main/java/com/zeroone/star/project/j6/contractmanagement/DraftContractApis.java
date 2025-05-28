@@ -6,7 +6,6 @@ import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.Contra
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -52,7 +51,7 @@ public interface DraftContractApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition);
+    JsonVO<ContractChangePlansVO> listContractChangePlanById(ContractQuery condition);
 
 
 
