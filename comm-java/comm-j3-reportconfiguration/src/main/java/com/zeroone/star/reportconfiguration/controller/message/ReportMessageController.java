@@ -1,77 +1,82 @@
 package com.zeroone.star.reportconfiguration.controller.message;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.j3.reportconfiguration.message.ReportMessageApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.query.PageQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
-import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentVo;
+import com.zeroone.star.reportconfiguration.entity.Message;
+import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
+import com.zeroone.star.reportconfiguration.service.ReportMessageService;
+import com.zeroone.star.reportconfiguration.service.impl.MsMessageMapper;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import jdk.nashorn.internal.runtime.arrays.ArrayLikeIterator;
-import org.springframework.web.bind.annotation.*;
-import springfox.documentation.spring.web.json.Json;
 
-import java.util.ArrayList;
+import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
 @RequestMapping("/reportmessage")
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
-
+    @Resource
+    private MsMessageMapper ms;
+    @Resource
+    private ReportMessageService reportMessageService;
+    @Resource
+    private IReportCustomComponentRelService reportCustomComponentRel;
 
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")
     @Override
-    public JsonVO<PageDTO<MessageDTO>> listReportMessage(@Validated MessageQuery query) {
-        PageDTO<MessageDTO> objectPageDTO = new PageDTO<MessageDTO>();
-        return JsonVO.success(objectPageDTO);
+    public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
+        PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        return JsonVO.success(voPageDTO);
     }
 
     @PostMapping("/add-reportmessage")
     @ApiOperation(value = "新增报表信息")
     @Override
-    public JsonVO<String> addReportMessage(@RequestBody MessageAddDTO addDto) {
-
-        // 成功返回
-        return JsonVO.success("新增报表信息成功");
+    public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
+        Message message = ms.addDtoToDo(addDto);
+        message.setStatusCd("1");
+        if(reportMessageService.save(message)){
+            return JsonVO.success(message.getCustomId());
+        }
+        return JsonVO.fail(null);
     }
+
 
     @GetMapping("/component-rel/pageList")
     @ApiOperation("获取关联组件列表")
     @Override
-    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(@RequestBody ReportComponentRelQuery query) {
-        ReportComponentRelVo result = new ReportComponentRelVo();
-        result.setComponentId("123456");
-        List<ReportComponentRelVo> list = new ArrayList();
-        list.add(result);
-        return JsonVO.success(list);
+    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(ReportComponentRelQuery query) {
+
+        List<ReportComponentRelVo> reportComponentRelVos = reportCustomComponentRel.ComponentRelPageList(query);
+        return JsonVO.success(reportComponentRelVos);
     }
 
-    @PutMapping("/save-component-rel")
+    @PostMapping("/save-component-rel")
     @ApiOperation("关联组件")
     @Override
     public JsonVO<String> saveComponentRel(@RequestBody ComponentRelDTO componentRelDTO) {
-        return JsonVO.success("保存成功");
+        String s = reportCustomComponentRel.saveComponentRel(componentRelDTO);
+        return JsonVO.success(s);
     }
 
     @DeleteMapping("/delete-component-rel")
     @ApiOperation("删除关联组件")
     @Override
     public JsonVO<String> deleteComponentRel(@RequestBody ReportComponentRelDTO componentRelDTO) {
-        return JsonVO.success("删除成功");
+        return JsonVO.success(reportCustomComponentRel.deleteComponentRel(componentRelDTO));
     }
 
     @ApiOperation(value = "修改报表信息")

@@ -23,7 +23,7 @@ public class InitializedCommunityDTO {
     @ApiModelProperty(value = "城市编码", example = "340103",required = true)
     private String cityCode;
 
-    @ApiModelProperty(value = "状态", example = "1100",required = true)
+    @ApiModelProperty(value = "状态（说明：'业务状态 1000为待审核 1100审核完成 1200审核拒绝'）", example = "1100-审核完成",required = true)
     private String state;
 
 }

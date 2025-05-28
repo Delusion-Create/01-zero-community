@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.*;
 public class PasswordController implements PasswordApis {
 
     @Override
-    @PutMapping("/changeStaffPwd")
+    @PutMapping("/modify-staff-pwd")
     @ApiOperation("修改密码")
-    public JsonVO<String> changeStaffPwd(@RequestBody UserDto userDto){
-            return new JsonVO<String>();
+    public JsonVO<String> modifyStaffPwd(@RequestBody UserDto userDto){
+        return new JsonVO<String>();
     }
 }

@@ -1,8 +1,8 @@
 # 应用版本描述
 application:
-  title: 零壹社区
+  title: Arthur
   version: 1.0.0-SNAPSHOT
-  company: 01星球
+  company: Arthur
 
 # 自定义starter配置
 zo:
