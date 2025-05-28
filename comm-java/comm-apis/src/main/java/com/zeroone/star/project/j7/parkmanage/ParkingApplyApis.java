@@ -53,10 +53,14 @@ public interface  ParkingApplyApis {
      */
     JsonVO<String> reviewApplication(ReviewApplicationDTO reviewApplicationDTO);
 
-   /**
-     * 获取申请列表
+
+
+  /**
+     * 获取申请列表（分页+条件）
      * @param query 查询模型
      * @return 申请列表
      */
-    JsonVO<PageDTO<AddApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query);
+    JsonVO<PageDTO<ApplyDTO>> queryParkingApplyQuery(GetParkingApplyQuery query,String id, String applyPersonName, String carBrand);
+
+
 }

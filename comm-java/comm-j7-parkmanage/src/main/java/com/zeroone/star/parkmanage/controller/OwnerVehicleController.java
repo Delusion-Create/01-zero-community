@@ -1,5 +1,9 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.netflix.ribbon.proxy.annotation.ResourceGroup;
+import com.zeroone.star.parkmanage.service.IMemberVehicleService;
+import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
+import com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
@@ -16,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 
+import java.lang.reflect.Member;
 import java.util.List;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
@@ -23,6 +28,8 @@ import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * @author neko
@@ -33,6 +40,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 public class OwnerVehicleController implements OwnerVehicleApis {
+
+    @Resource
+    IMemberVehicleService memberVehicleService;
+
+    @Resource
+    MsMemberVehicleMapper ms;
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
@@ -135,14 +148,23 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "修改成员车辆")
     @PutMapping("add-owner-vehicle")
     @Override
-    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO reviewApplicationDTO){
-        return null;
+    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
+       if (memberVehicleService.updateById(ms.toMemberVehicle(dto))){
+           return JsonVO.success(dto.getCarId());
+       }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除成员车辆")
+    @ApiImplicitParam(name = "carId", value = "车辆ID", required = true, example = "802023061661080002")
     @DeleteMapping("delete-owner-vehicle")
     @Override
     public JsonVO<String> deleteOwnerVehicle(String carId){
-        return null;
+        boolean isDeleted = memberVehicleService.removeById(carId);
+        if (isDeleted) {
+            return JsonVO.success("删除成功");
+        } else {
+            return JsonVO.fail("删除失败，车辆不存在或已被删除");
+        }
     }
 }

@@ -51,11 +51,9 @@ under the License.
    |
    | Default: ${user.home}/.m2/repository
   -->
-<<<<<<< HEAD
-  <localRepository>E:\Maven\storehouse</localRepository>
-=======
+
   <localRepository>D:\up\learn\apache-maven-3.9.9-bin\apache-maven-3.9.9\repo</localRepository>
->>>>>>> remotes/origin/j7-zhangjiaqi
+
   
 
   <!-- interactiveMode

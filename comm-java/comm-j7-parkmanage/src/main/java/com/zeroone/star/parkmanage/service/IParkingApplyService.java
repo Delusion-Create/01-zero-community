@@ -4,6 +4,7 @@ import com.zeroone.star.parkmanage.entity.ParkingApply;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkingapply.GetParkingApplyQuery;
 
 /**
@@ -16,11 +17,13 @@ import com.zeroone.star.project.query.j7.parkmanage.parkingapply.GetParkingApply
  */
 public interface IParkingApplyService extends IService<ParkingApply> {
 
+
+
     /**
-     * 获取申请列表（条件+分页）
+     * 获取申请列表（分页+条件）
      *
      * @param query 查询条件
      * @return 申请列表
      */
-    PageDTO<AddApplyDTO> listAll(GetParkingApplyQuery query);
+    PageDTO<ApplyDTO> queryParkingApplyQuery(GetParkingApplyQuery query,String id, String apply_person_name, String car_Brand);
 }

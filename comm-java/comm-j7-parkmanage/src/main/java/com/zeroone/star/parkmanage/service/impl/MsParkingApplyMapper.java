@@ -2,6 +2,7 @@ package com.zeroone.star.parkmanage.service.impl;
 
 import com.zeroone.star.parkmanage.entity.ParkingApply;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import org.mapstruct.Mapper;
 
 
@@ -13,7 +14,7 @@ public interface MsParkingApplyMapper {
      * @param entity 实体
      * @return DTO
      */
-    AddApplyDTO toAddApplyDTO(ParkingApply entity);
+   ApplyDTO toApplyDTO(ParkingApply entity);
 
     /**
      * 将DTO转换为实体
@@ -21,5 +22,5 @@ public interface MsParkingApplyMapper {
      * @param dto DTO
      * @return 实体
      */
-    ParkingApply toParkingApply(AddApplyDTO dto);
+    ParkingApply toParkingApply(ApplyDTO dto);
 }
