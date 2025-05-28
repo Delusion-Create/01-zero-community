@@ -2,7 +2,7 @@
 #include "RepairSettingTypeController.h"
 #include "../../service/repair-setting/RepairSettingService.h"
 
-ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingTypeController::execRemoveRepairSettingType(const List<String>& ids)
+ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingController::execRemoveRepairSettingType(const List<String>& ids)
 {
 	// 定义返回数据对象
 	auto jvo = ListJsonVO<String>::createShared();

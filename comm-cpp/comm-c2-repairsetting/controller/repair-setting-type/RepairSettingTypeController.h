@@ -13,9 +13,9 @@ class RepairSettingTypeController : public oatpp::web::server::api::ApiControlle
 	API_ACCESS_DECLARE(RepairSettingTypeController);
 public://定义接口
 
-	// 定义删除维修设置类型接口描述
+	// 3.1 定义删除维修设置类型接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsettingtype.delete.summary"), removeRepairSettingType, ListJsonVO<String>::Wrapper);
-	// 定义删除维修设置类型接口处理
+	// 3.2 定义删除维修设置类型接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-setting-type/delete", removeRepairSettingType, BODY_DTO(List<String>, ids), execRemoveRepairSettingType(ids));
 
 private://定义维修设置类型接口执行函数
