@@ -243,6 +243,8 @@ export function getPluginsList(
 						"TableColumns",
 						// 表格组件整体的props配置
 						"PureTableProps",
+						// 表格组件 分页配置
+						"PaginationProps",
 					],
 					type: true,
 				},
