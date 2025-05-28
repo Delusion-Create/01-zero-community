@@ -34,7 +34,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_setting_type", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), false);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/query-all", RepairSettingGetQueryAll, RepairSettingGetQuery, executeRepairSettingQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting-type/query-all", RepairSettingGetQueryAll, RepairSettingGetQuery, executeRepairSettingQueryAll(query));
 
 	// 定义添加报修设置描述
 	ENDPOINT_INFO(RepairSettingAdd) {
@@ -46,7 +46,7 @@ public://定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义添加报修设置处理
-	ENDPOINT(API_M_POST, "/repair-setting/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/repair-setting-type/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execRepairSettingAdd(dto, authObject->getPayload()));
 	}
@@ -55,7 +55,7 @@ public://定义接口
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, StringJsonVO::Wrapper);
 
 	// 定义修改报修接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execRepairSettingModify(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting-type/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), execRepairSettingModify(dto, authObject->getPayload()));
 	// 3.1 定义删除维修设置类型接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsettingtype.delete.summary"), removeRepairSettingType, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除维修设置类型接口处理
