@@ -4,6 +4,8 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.context.annotation.Import;
+import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 
 /**
  * <p>
@@ -18,9 +20,9 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication
 @MapperScan("com.zeroone.star.parkmanage.mapper")
 @EnableDiscoveryClient
+@Import(EasyExcelComponent.class)
 public class ParkManageApplication {
     public static void main(String[] args) {
         SpringApplication.run(ParkManageApplication.class, args);
     }
-
 }

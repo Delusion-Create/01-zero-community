@@ -15,14 +15,14 @@ import lombok.Data;
 @ApiModel("发票信息查询模型")
 @Data
 public class InvoiceQuery extends PageQuery {
-    @ApiModelProperty(value = "发票号",example = "102021101844540055" )
-    private String oiId;
+    @ApiModelProperty(value = "发票编号",example = "123789" )
+    private String invoiceCode;
     @ApiModelProperty(value = "发票类型",example = "1001" )
     private String invoiceType;
     @ApiModelProperty(value = "业主名称",example = "孙悟空" )
     private String ownerName;
-    @ApiModelProperty(value = "申请人",example = "张三" )
+    @ApiModelProperty(value = "申请人",example = "asd" )
     private String createUserName;
-    @ApiModelProperty(value = "申请人电话",example = "12345678910" )
+    @ApiModelProperty(value = "申请人电话",example = "123456" )
     private String applyTel;
 }

@@ -4,20 +4,29 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Data
 @ApiModel("添加车辆模型")
 public class AddCarDTO {
     @ApiModelProperty(value = "车牌号", example = "渝A12112", required = true)
+    @NotBlank(message = "车牌号不能为空")
     private String carNum;
 
     @ApiModelProperty(value = "车类型", example = "9901", required = true)
+    @NotBlank(message = "车类型不能为空")
     private String carType;
 
-    @ApiModelProperty(value = "车牌类型", example = "H")
+    @ApiModelProperty(value = "车牌类型", example = "H", required = true)
+    @NotBlank(message = "租赁类型不能为空")
     private String leaseType;
 
-    @ApiModelProperty(value = "起租时间", example = "2025-05-20 15:41:28", required = true)
-    private String startTime;
+    @ApiModelProperty(value = "起租时间", example = "2025-05-20", required = true)
+    @NotNull(message = "起租时间不能为空")
+    private LocalDate startTime;
 
     @ApiModelProperty(value = "业主id", example = "772024022641420195", required = true)
     private String ownerId;
@@ -34,9 +43,13 @@ public class AddCarDTO {
     @ApiModelProperty(value = "颜色", example = "珍珠白")
     private String carColor;
 
-    @ApiModelProperty(value = "结租时间", example = "2050-01-01 00:00:00", required = true)
-    private String endTime;
+    @ApiModelProperty(value = "结租时间", example = "2050-01-01", required = true)
+    @NotNull(message = "结租时间不能为空")
+    private LocalDate endTime;
 
     @ApiModelProperty(value = "车位id", example = "792025052097620012", required = true)
     private String psId;
+
+    @ApiModelProperty(value = "社区id", example = "2024022643710121")
+    private String communityId;
 }
