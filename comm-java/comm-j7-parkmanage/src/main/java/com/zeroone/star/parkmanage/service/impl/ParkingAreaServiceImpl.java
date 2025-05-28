@@ -10,6 +10,7 @@ import com.zeroone.star.parkmanage.mapper.ParkingAreaMapper;
 import com.zeroone.star.parkmanage.service.IParkingAreaAttrService;
 import com.zeroone.star.parkmanage.service.IParkingAreaService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -44,7 +45,7 @@ public class ParkingAreaServiceImpl extends ServiceImpl<ParkingAreaMapper, Parki
     private ParkingAreaAttrMapper parkingAreaAttrMapper;
 
     @Override
-    public List<GetParkingLotDTO> listParkingLots(GetParkingLotQuery query) {
+    public PageDTO<GetParkingLotDTO> listParkingLots(GetParkingLotQuery query) {
 
         Page<ParkingArea> page =new Page<>(query.getPageIndex(), query.getPageSize());
         QueryWrapper<ParkingArea> queryWrapper = new QueryWrapper<>();
@@ -73,7 +74,14 @@ public class ParkingAreaServiceImpl extends ServiceImpl<ParkingAreaMapper, Parki
             }
         }
 
-        return getParkingLotDTOList;
+        PageDTO<GetParkingLotDTO> pageDTO=new PageDTO<>();
+        pageDTO.setPageIndex(page.getCurrent());
+        pageDTO.setPageSize(page.getSize());
+        pageDTO.setPages(page.getPages());
+        pageDTO.setTotal(page.getTotal());
+        pageDTO.setRows(getParkingLotDTOList);
+
+        return pageDTO;
     }
 
     //TODO 新增了小区id的字段
