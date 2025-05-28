@@ -23,7 +23,7 @@ CancellationFeePageDTO::Wrapper CancellationFeeService::listAll(const Cancellati
 	for (CancellationFeeDO sub : result)
 	{
 		auto dto = CancellationFeeDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, batchId, BatchId, communityId, CommunityId, createUserId, CreateUserId, createUserName, CreateUserName, createTime, CreateTime, statusCd, StatusCd, state, State, msg, Msg, remark, Remark);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, batchId, BatchId,  createUserName, CreateUserName, createTime, CreateTime, msg, Msg, state, State, remark, Remark);
 		pages->addData(dto);
 	}
 	return pages;

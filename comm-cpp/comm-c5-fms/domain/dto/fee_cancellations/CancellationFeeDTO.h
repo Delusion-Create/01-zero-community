@@ -13,11 +13,11 @@ class CancellationFeeDTO :public oatpp::DTO
 	// 批次id
 	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
 
-	//小区id
-	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("cancellationfee.field.communityId"));
+	////小区id
+	//API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("cancellationfee.field.communityId"));
 
-	//创建人id
-	API_DTO_FIELD_DEFAULT(String, createUserId, ZH_WORDS_GETTER("cancellationfee.field.createUserId"));
+	////创建人id
+	//API_DTO_FIELD_DEFAULT(String, createUserId, ZH_WORDS_GETTER("cancellationfee.field.createUserId"));
 
 	//创建人姓名
 	API_DTO_FIELD_DEFAULT(String, createUserName, ZH_WORDS_GETTER("cancellationfee.field.createUserName"));
@@ -25,14 +25,14 @@ class CancellationFeeDTO :public oatpp::DTO
 	//创建时间
 	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("cancellationfee.field.createTime"));
 
-	//数据状态:'S'保存，'0'在用，'1'失效
-	API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("cancellationfee.field.statusCd"));
-
-	//当前状态:2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
+	////数据状态:'S'保存，'0'在用，'1'失效
+	//API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("cancellationfee.field.statusCd"));
 
 	//审核说明
 	API_DTO_FIELD_DEFAULT(String, msg, ZH_WORDS_GETTER("cancellationfee.field.msg"));
+
+	//当前状态:2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
 
 	//备注
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("cancellationfee.field.remark"));
