@@ -29,7 +29,7 @@ public class InspectionPlanDTO implements Serializable {
      */
     @NotBlank(message="[巡检计划ID]不能为空")
     @Size(max= 30,message="编码长度不能超过30")
-    @ApiModelProperty(name = "巡检计划ID", required = true)
+    @ApiModelProperty(value = "巡检计划ID", required = true)
     @Length(max= 30,message="编码长度不能超过30")
     private String inspectionPlanId;
 
