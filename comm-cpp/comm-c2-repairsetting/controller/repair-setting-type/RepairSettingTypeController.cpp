@@ -79,7 +79,14 @@ ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettin
 	}
 	// 定义一个Service
 	RepairSettingService service;
-
-
-	return {};
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
 }

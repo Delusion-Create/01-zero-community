@@ -81,7 +81,7 @@ int RepairSettingDAO::add_r_repair_setting(const RepairSettingDO& iObj)
 		iObj.getRemark(), iObj.getSettingId(), iObj.getRepairType(), iObj.getCreateTime());
 }
 int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
-{// "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?"
+{
 	string sql = "UPDATE `r_repair_setting` SET `repair_type_name`=?, `repair_setting_type`=?, `repair_way`=?, `public_area`=?, `is_show`=?, `notify_way`=?, `return_visit_flag`=?, `remark`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s", \
 		uObj.getRepairTypeName(), uObj.getRepairSettingType(), \
@@ -91,5 +91,6 @@ int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
 
 int RepairSettingDAO::deleteById(std::string id)
 {
-	return {};
+	string sql = "UPDATE `r_repair_setting` SET `status_cd`=1 WHERE `setting_id`=?";
+	return sqlSession->executeUpdate(sql, "%s", id);
 }

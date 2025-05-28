@@ -61,5 +61,22 @@ bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto
 
 bool RepairSettingService::removeData(const oatpp::List<oatpp::String>& ids)
 {
-	return {};
+	RepairSettingDAO dao;
+	// 开启事务
+	dao.getSqlSession()->beginTransaction();
+	// 循环删除
+	int rows = 0;
+	for (auto one : *ids.get())
+	{
+		rows += dao.deleteById(one.getValue({}));
+	}
+	// 判断是否全部删除成功
+	if (rows == ids->size()) {
+		// 提交事务
+		dao.getSqlSession()->commitTransaction();
+		return true;
+	}
+	// 回滚事务
+	dao.getSqlSession()->rollbackTransaction();
+	return false;
 }
