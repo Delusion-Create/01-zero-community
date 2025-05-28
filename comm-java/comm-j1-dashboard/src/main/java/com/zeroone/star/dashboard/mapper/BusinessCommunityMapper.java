@@ -20,13 +20,15 @@ public interface BusinessCommunityMapper extends BaseMapper<BuildingOwner> {
 
     List<BuildingOwner> selectAllCommunityIdByUserId(String userId);
 
+    List<BuildingOwner> selectAllUserIdByCommunityId(String communityId);
+
     Integer getBuildingRoomCount(String userId);
 
     Integer getRegisteredCount(String userId);
 
     Integer getBuildingUnitCount(String userId);
 
-    Integer getOwnerCarCount(String userId);
+    Integer getOwnerCarCount(String communityId);
 
     Integer getParkingSpaceCount(String communityId);
 

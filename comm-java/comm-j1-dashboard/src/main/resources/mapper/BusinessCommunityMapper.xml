@@ -7,6 +7,11 @@
         SELECT community_id FROM building_owner WHERE user_id = #{userId} GROUP BY community_id
     </select>
 
+
+    <select id="selectAllUserIdByCommunityId" resultType="com.zeroone.star.dashboard.entity.BuildingOwner">
+        SELECT user_id FROM building_owner WHERE community_id = #{communityId} GROUP BY user_id
+    </select>
+
     <!-- 已注册住户数量 -->
     <select id="getRegisteredCount" resultType="java.lang.Integer">
         SELECT COUNT(*) AS registered_count

@@ -19,7 +19,7 @@ public interface IConsoleService {
      * 查询所有投诉信息
      * @return
      */
-    List<ComplaintStatisticsVO> getAllComplaintStats(String userId);
+    List<ComplaintStatisticsVO> getAllComplaintStats(String communityId);
 
 
 
