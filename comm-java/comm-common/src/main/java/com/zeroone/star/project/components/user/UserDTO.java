@@ -33,4 +33,17 @@ public class UserDTO {
      * 用户拥有角色列表
      */
     private List<String> roles;
+    
+    /**
+     * 用户ID
+     */
+    private String userId;
+    
+    /**
+     * 获取用户ID
+     * @return 用户ID
+     */
+    public String getUserId() {
+        return userId;
+    }
 }
