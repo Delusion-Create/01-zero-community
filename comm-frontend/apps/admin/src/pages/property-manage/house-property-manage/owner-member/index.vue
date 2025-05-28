@@ -10,7 +10,7 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 interface 业主成员_列表数据 {
-	成员人数: string;
+	成员人脸: string;
 	名称: string;
 	性别: string;
 	类型: string;
@@ -19,18 +19,22 @@ interface 业主成员_列表数据 {
 	家庭住址: string;
 	创建人: string;
 	备注: string;
+	门禁钥匙: string;
+	操作: string;
 }
 
 const tableDataItem: 业主成员_列表数据 = {
-	成员人数: "成员人数",
+	成员人脸: "成员人脸",
 	名称: "名称",
 	性别: "性别",
 	类型: "类型",
 	身份证: "身份证",
-	联系方式: "联类型",
+	联系方式: "联系方式",
 	家庭住址: "家庭住址",
 	创建人: "创建人",
 	备注: "备注",
+	门禁钥匙: "门禁钥匙",
+	操作: "操作",
 };
 
 /** 表格数据 */
@@ -42,50 +46,19 @@ const tableData = ref<业主成员_列表数据[]>(
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
-	{
-		label: "成员人数",
-		prop: "成员人数",
-		width: 120,
-		fixed: true,
-	},
-	{
-		label: "名称",
-		prop: "名称",
-		width: 120,
-	},
-	{
-		label: "性别",
-		prop: "性别",
-		width: 120,
-	},
-	{
-		label: "类型",
-		prop: "类型",
-		width: 120,
-	},
-	{
-		label: "身份证",
-		prop: "身份证",
-		width: 120,
-	},
-	{
-		label: "联系方式",
-		prop: "联系方式",
-		width: 120,
-	},
-	{
-		label: "家庭住址",
-		prop: "家庭住址",
-		width: 120,
-	},
-	{
-		label: "创建人",
-		prop: "创建人",
-		width: 120,
-	},
+	{ label: "成员人脸", prop: "成员人脸", width: 120, fixed: true },
+	{ label: "名称", prop: "名称", width: 120 },
+	{ label: "性别", prop: "性别", width: 80 },
+	{ label: "类型", prop: "类型", width: 100 },
+	{ label: "身份证", prop: "身份证", width: 160 },
+	{ label: "联系方式", prop: "联系方式", width: 120 },
+	{ label: "家庭住址", prop: "家庭住址", width: 180 },
+	{ label: "创建人", prop: "创建人", width: 100 },
+	{ label: "备注", prop: "备注", width: 120 },
+	{ label: "门禁钥匙", prop: "门禁钥匙", width: 100 },
 	{
 		label: transformI18n($t("common.table.operation")),
-		minWidth: 240,
+		minWidth: 180,
 		fixed: "right",
 		slot: "operation",
 	},
@@ -107,13 +80,193 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
+interface 业主信息_列表查询_VO {
+	房屋编号?: string;
+	联系人?: string;
+	联系电话?: string;
+	房屋状态?: string;
+	延期状态?: string;
+	装修时间?: string;
+	装修申请开始时间?: string;
+	装修申请结束时间?: string;
+	装修时间范围?: [string, string];
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 业主信息_列表查询_VO = {
+	房屋编号: "",
+	联系人: "",
+	联系电话: "",
+	房屋状态: "",
+	延期状态: "",
+	装修时间: "",
+	装修申请开始时间: "",
+	装修申请结束时间: "",
+	装修时间范围: ["", ""],
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 房屋编号
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		prop: "房屋编号",
+		valueType: "input",
+	},
+
+	// 联系人
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
+		prop: "联系人",
+		valueType: "input",
+	},
+
+	// 联系电话
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
+		prop: "联系电话",
+		valueType: "input",
+	},
+
+	// 房屋状态
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
+		prop: "房屋状态",
+		valueType: "select",
+		options: [
+			{
+				label: "待审核",
+				value: "待审核",
+			},
+			{
+				label: "审核不通过",
+				value: "审核不通过",
+			},
+			{
+				label: "装修中",
+				value: "装修中",
+			},
+			{
+				label: "待验收",
+				value: "待验收",
+			},
+			{
+				label: "验收成功",
+				value: "验收成功",
+			},
+			{
+				label: "验收失败",
+				value: "验收失败",
+			},
+		],
+	},
+
+	// 延期状态
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.deferredStatus")),
+		prop: "延期状态",
+		valueType: "select",
+		options: [
+			{
+				label: "是",
+				value: "是",
+			},
+			{
+				label: "否",
+				value: "否",
+			},
+		],
+	},
+
+	// 装修时间
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.renovationTime")),
+		prop: "装修时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+
+	{
+		label: "装修时间范围",
+		prop: "装修时间范围",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "daterange",
+			valueFormat: "YYYY-MM-DD",
+			format: "YYYY-MM-DD",
+			onChange(value: string[] | null) {
+				plusSearchModel.value.装修申请开始时间 = value?.[0] ?? "";
+				plusSearchModel.value.装修申请结束时间 = value?.[1] ?? "";
+			},
+			onClear() {
+				plusSearchModel.value.装修申请开始时间 = "";
+				plusSearchModel.value.装修申请结束时间 = "";
+			},
+		},
+	},
+
+	// 装修申请开始时间
+	// {
+	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.startTimeForDecorationApplication")),
+	// 	prop: "装修申请开始时间",
+	// 	valueType: "date-picker",
+	// 	fieldProps: {
+	// 		type: "date",
+	// 		valueFormat: "YYYY-MM-DD",
+	// 		format: "YYYY-MM-DD",
+	// 	},
+	// },
+
+	// 装修申请结束时间
+	// {
+	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.endTimeForDecorationApplication")),
+	// 	prop: "装修申请结束时间",
+	// 	valueType: "date-picker",
+	// 	fieldProps: {
+	// 		type: "date",
+	// 		valueFormat: "YYYY-MM-DD",
+	// 		format: "YYYY-MM-DD",
+	// 	},
+	// },
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
 function handleReSearch() {
 	console.log("重新搜索");
+}
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 		<!-- <PlusSearch></PlusSearch> -->
 		<!-- <PlusSearch
 			v-model="state"
