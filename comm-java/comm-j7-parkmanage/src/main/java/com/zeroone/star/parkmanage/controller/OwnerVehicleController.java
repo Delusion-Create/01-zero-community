@@ -182,17 +182,20 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation("添加车辆")
     @Override
     public JsonVO<String> addCar(@Validated @RequestBody AddCarDTO addCarDTO) {
-
-        // 校验起租和结组时间
-        if (addCarDTO.getStartTime().isAfter(addCarDTO.getEndTime())) {
-            return JsonVO.fail("起租时间不能晚于结租时间");
-        }
-
         // 将addCarDTO转为ownerVehicle
         OwnerCar ownerCar = ms.addCarDTOToDo(addCarDTO);
 
-        // 判断租赁类型是否为出租车
-        if (!"H".equals(ownerCar.getLeaseType())) {
+        // 判断车牌类型是否为月租车
+        if ("H".equals(ownerCar.getLeaseType())) {
+            if (ownerCar.getStartTime() == null || ownerCar.getEndTime() == null) {
+                return JsonVO.fail("起租时间或结组时间不能为空");
+            }
+
+            // 校验起租和结组时间
+            if (ownerCar.getStartTime().isAfter(ownerCar.getEndTime())) {
+                return JsonVO.fail("起租时间不能晚于结租时间");
+            }
+        } else {
             // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
             ownerCar.setStartTime(LocalDate.now().atStartOfDay());
             ownerCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
@@ -218,9 +221,21 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation("修改车辆")
     @Override
     public JsonVO<String> modifyCar(@RequestBody CarDTO carDTO) {
-        // 校验起租和结组时间
-        if (carDTO.getStartTime().isAfter(carDTO.getEndTime())) {
-            return JsonVO.fail("起租时间不能晚于结租时间");
+
+        // 判断车牌类型是否为月租车
+        if ("H".equals(carDTO.getLeaseType())) {
+            if (carDTO.getStartTime() == null || carDTO.getEndTime() == null) {
+                return JsonVO.fail("起租时间或结组时间不能为空");
+            }
+
+            // 校验起租和结组时间
+            if (carDTO.getStartTime().isAfter(carDTO.getEndTime())) {
+                return JsonVO.fail("起租时间不能晚于结租时间");
+            }
+        } else {
+            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
+            carDTO.setStartTime(LocalDate.now().atStartOfDay());
+            carDTO.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
         }
 
         LambdaUpdateWrapper<OwnerCar> updateWrapper = new LambdaUpdateWrapper<>();

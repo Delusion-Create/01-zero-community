@@ -27,10 +27,9 @@ public class AddCarDTO {
     @NotBlank(message = "车牌类型不能为空")
     private String leaseType;
 
-    @ApiModelProperty(value = "起租时间", example = "2025-05-20 00:00:00", required = true)
-    @NotNull(message = "起租时间不能为空")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime startTime;
+    @ApiModelProperty(value = "起租时间", example = "2025-05-20")
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate startTime;
 
     @ApiModelProperty(value = "业主id", example = "772024022641420195", required = true)
     @NotBlank(message = "业主不能为空")
@@ -51,10 +50,9 @@ public class AddCarDTO {
     @Size(max = 12, message = "颜色长度超出限制")
     private String carColor;
 
-    @ApiModelProperty(value = "结租时间", example = "2050-01-01 00:00:00", required = true)
-    @NotNull(message = "结租时间不能为空")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime endTime;
+    @ApiModelProperty(value = "结租时间", example = "2050-01-01")
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate endTime;
 
     @ApiModelProperty(value = "车位id", example = "792025052097620012", required = true)
     @NotBlank(message = "车位不能为空")
