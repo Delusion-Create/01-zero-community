@@ -90,7 +90,8 @@ public class SchedulingController implements SchedulingApis {
     @DeleteMapping("/delete/{scheduleId}")
     public JsonVO scheduleDelete(@PathVariable long scheduleId) {
 
-        return schedulingService.scheduleDelete(scheduleId);
+       schedulingService.scheduleDelete(scheduleId);
+        return JsonVO.success("success");
     }
 
     @Override

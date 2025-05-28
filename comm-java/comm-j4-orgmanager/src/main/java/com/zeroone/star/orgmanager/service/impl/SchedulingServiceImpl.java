@@ -19,6 +19,7 @@ import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import lombok.Getter;
+import lombok.Setter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -240,10 +241,8 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public JsonVO scheduleDelete(long schedule_id) {
-
+    public void scheduleDelete(long schedule_id) {
         schedulingMapper.schedulingDelete(schedule_id);
-        return JsonVO.success("成功删除排班任务");
     }
 
     @Override
@@ -259,7 +258,6 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public JsonVO<ScheduleClassChangeVO> scheduleChange(long scheduleId) {
 
         ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
@@ -274,14 +272,16 @@ public class SchedulingServiceImpl implements SchedulingService {
 
         for(int i=1;i<=sumDays;i++){
             int day=i%week_flag;
+            if(week_flag==1){day=i;}
 
             List<String> dayWorkTime = new ArrayList<>();
 
+            System.out.println("======="+day+"====="+i+"======="+week_flag);
             DayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
             if(dayToTime.workday == 2002){
                 dayWorkTime.add("");
             }else{
-                List<WorkTime> workTime = schedulingMapper.selectWorkTime(dayToTime.day_id);
+                List<WorkTime> workTime = schedulingMapper.selectWorkTime(dayToTime.dayId);
                 for (WorkTime wt : workTime) {
                     String time = wt.getStartTime().toString() + "-" + wt.getEndTime().toString();
                     dayWorkTime.add(time);
@@ -297,7 +297,6 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public PageDTO<ScheduleClassStaffVO> schedulePeople(long pageIndex, long pageSize, long scheduleId) {
         PageDTO<ScheduleClassStaffVO> pageDTO = new PageDTO<>();
         pageDTO.setPageSize(pageSize);
@@ -321,16 +320,16 @@ public class SchedulingServiceImpl implements SchedulingService {
         return 31;
 
     }
-
+    @Setter
     public static class DayToTime {
-        long day_id;
-        int workday;
+        long dayId;
+        long workday;
     }
 
     @Getter
     public static class WorkTime {
-        LocalTime startTime;
-        LocalTime endTime;
+        String startTime;
+        String endTime;
 
     }
 }
