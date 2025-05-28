@@ -70,6 +70,15 @@ public:
 	// 定义查询所有用户信息接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-todo/query-all", queryAll, RepairToDoQuery, execQueryAll(query));
 
+	// 定义获取待办单列表信息接口端点描述
+	ENDPOINT_INFO(queryAllRepairType) {
+		// 定义接口通用信息
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-repair-type"), RepairToDoPageJsonVO::Wrapper);
+	}
+	// 定义查询所有用户信息接口端点处理
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-todo/query-all-repair-type", queryAllRepairType, RepairToDoQuery, execQueryAllRepairType(query));
+
+
 	
 	//  定义报修待办改单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.modify"), modifyrepairtodo, StringJsonVO::Wrapper);
@@ -89,8 +98,12 @@ private:
 	RepairToDoJsonVO::Wrapper executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto);
 	// 报修待办分页查询执行
 	RepairToDoPageJsonVO::Wrapper execQueryAll(const RepairToDoQuery::Wrapper& Query);
+
+	// 维修类型查询执行
+	RepairToDoQueryAllRepairTypePageJsonVO::Wrapper execQueryAllRepairType(const RepairToDoQuery::Wrapper& Query);
+
 	// 报修待办转单处理执行
-	RepairToDoPageJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
 	//报修待办退单处理执行
 	RepairToDoPageJsonVO::Wrapper execRemove(const List<String>& ids);
 };

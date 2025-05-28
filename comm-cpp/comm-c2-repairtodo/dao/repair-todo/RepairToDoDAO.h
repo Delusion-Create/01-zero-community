@@ -26,5 +26,23 @@ public:
 	uint64_t count(const RepairToDoQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<RepairToDoDO> selectWithPage(const RepairToDoQuery::Wrapper& query);
+
+	std::list<RepairToDoDO> selectAllRepairType(const RepairToDoQuery::Wrapper& query);
+
+
+
+	PtrRepairToDoDO selectByRepairId(std::string RepairId);
+
+	int insert_repair_user_modify(const RepairToDoDO& iObj);
+
+
+
+	int update_repair_pool_modify(const RepairToDoDO& uObj);
+
+	int update_repair_user_modify(const RepairToDoDO& uObj);
+
+
+
+
 };
 #endif // !_REPAIRTODO_DAO_

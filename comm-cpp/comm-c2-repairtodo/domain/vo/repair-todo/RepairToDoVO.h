@@ -21,6 +21,16 @@ class RepairToDoPageJsonVO : public JsonVO<RepairToDoPageDTO::Wrapper>
 	DTO_INIT(RepairToDoPageJsonVO, JsonVO<RepairToDoPageDTO::Wrapper>);
 };
 
+
+/**
+ * 定义报修待办分页显示JsonVO对象，用于响应给客户端
+ */
+class RepairToDoQueryAllRepairTypePageJsonVO : public JsonVO<RepairToDoQueryAllRepairTypePageDTO::Wrapper>
+{
+	DTO_INIT(RepairToDoQueryAllRepairTypePageJsonVO, JsonVO<RepairToDoQueryAllRepairTypePageDTO::Wrapper>);
+};
+
+
 /**
  * 列表显示JsonVO，用于响应给客户端的Json对象
  */

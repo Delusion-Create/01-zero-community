@@ -26,6 +26,7 @@ class RepairToDoQuery : public PageQuery
 	DTO_FIELD_INFO(repair_id) {
 		info->description = ZH_WORDS_GETTER("repairtodo.query.repair_id");
 	}
+
 	// 报修人
 	DTO_FIELD(String, repair_name);
 	DTO_FIELD_INFO(repair_name) {
@@ -37,6 +38,7 @@ class RepairToDoQuery : public PageQuery
 	DTO_FIELD_INFO(repair_type_name) {
 		info->description = ZH_WORDS_GETTER("repairtodo.query.repair_type_name");
 	}
+
 	// 报修状态
 	DTO_FIELD(String, state);
 	DTO_FIELD_INFO(state) {
@@ -48,11 +50,14 @@ class RepairToDoQuery : public PageQuery
 	DTO_FIELD_INFO(tel) {
 		info->description = ZH_WORDS_GETTER("repairtodo.query.tel");
 	}
+
 	// 小区ID
 	DTO_FIELD(String, community_id);
 	DTO_FIELD_INFO(community_id) {
 		info->description = ZH_WORDS_GETTER("repairtodo.query.community_id");
 	}
+
+
 
 };
 

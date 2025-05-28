@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "RepairToDoService.h"
 #include "../../dao/repair-todo/RepairToDoDAO.h"
+#include "id/SnowFlake.h"
+#include "SimpleDateTimeFormat.h"
+#include <string>
 
 RepairToDoPageDTO::Wrapper RepairToDoService::listAll(const RepairToDoQuery::Wrapper& query)
 {
@@ -34,19 +37,76 @@ RepairToDoPageDTO::Wrapper RepairToDoService::listAll(const RepairToDoQuery::Wra
 	return pages;
 }
 
+RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairType(const RepairToDoQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = RepairToDoQueryAllRepairTypePageDTO::createShared();
+	RepairToDoDAO dao;
+
+	list<RepairToDoDO> result = dao.selectAllRepairType(query);
+	// 将DO转换成DTO
+	for (RepairToDoDO sub : result)
+	{
+		auto dto = RepairToDoQueryAllRepairTypeDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_type_name, RepairTypeName);
+		pages->addData(dto);
+	}
+	return pages;
+}
+
 
 //转单操作
-bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoDTO::Wrapper& dto)
+bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrapper& dto)
 {
-	// 组装DO数据
-	//RepairToDoDO data;
-	//ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Context, context, StaffName, staff_name);
-	//// 设置修改人
-	//data.setUpdateBy(dto->getPayload()->getUsername());
-	//// 设置修改时间
-	//data.setUpdateTime(SimpleDateTimeFormat::format());
-	//// 执行数据修改
-	//SampleDAO dao;
-	//return dao.update(data) == 1;
-	return 1;
+	// 组装修改DO数据
+	RepairToDoDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Context, context, RuStaffName, staff_name,RepairId,repair_id);
+
+	// 执行数据查询和修改
+	RepairToDoDAO dao;
+	//通过repair_id查询r_repair_user表中数据
+	auto select_data = dao.selectByRepairId(data.getRepairId());
+
+	if (!select_data)
+		return nullptr;
+	data.setEndTime(SimpleDateTimeFormat::format());
+	//组装新增数据
+	RepairToDoDO insert_data;
+	/*
+	    新增字段类型
+		设置上一节点处理员工
+		设置上一节点处理员工名称
+		设置上一节点处理ID
+		设置小区ID
+		设置开始时间
+		设置修改时间
+		设置事件类型
+	*/
+	insert_data.setPreStaffId(select_data->getPreStaffId());
+	insert_data.setPreStaffName(select_data->getPreStaffName());
+	insert_data.setPreRuId(select_data->getPreRuId());
+	insert_data.setCommunityId(select_data->getCommunityId());
+	insert_data.setCreateTime(SimpleDateTimeFormat::format());
+	insert_data.setStartTime(SimpleDateTimeFormat::format());
+	insert_data.setRepairEvent("auditUser");
+	insert_data.setRuState("10001");
+	SnowFlake snowFlake(1,1);
+	insert_data.setRuId(to_string(snowFlake.nextId()));
+	insert_data.setRepairId(data.getRepairId());
+	insert_data.setBId(to_string(snowFlake.nextId()));
+	insert_data.setRuStatusCd("0");
+	insert_data.setRuStaffId("114514");	    //还要再查询
+	insert_data.setRuStaffName(data.getRuStaffName());
+	bool flag = false;
+	dao.update_repair_pool_modify(data);
+
+	if (dao.insert_repair_user_modify(insert_data) == 1) {
+		if (dao.update_repair_user_modify(data) == 1) {
+			flag = true;
+		}
+	}
+	
+	return flag;
+
+
 }

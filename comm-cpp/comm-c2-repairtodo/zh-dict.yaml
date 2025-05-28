@@ -21,6 +21,7 @@
     finish: 报修管理-报修待办-办结
     suspend: 报修管理-报修待办-暂停
   field:
+    query-all-repair-type: 查询所有维修类型
     query-all: 报修待办--分页查询获取待办列表
     delete: 报修待办--退单处理
     modify: 报修待办--改单处理
@@ -42,6 +43,10 @@
     repair_obj_type: 报修对象类型
     context: 报修内容
     state_detail: 状态详情
+    ru_id: 报修派单ID
+    staff_name: 维修师傅姓名
+    repair_type: 报修类型
+
 
     community_id_default: 需要传入账户id作为查询的参数，如：2025052665960005
     staff_id_default: 需要传入员工id作为查询的参数，如：302025052626190081

@@ -77,3 +77,45 @@ std::list<RepairToDoDO> RepairToDoDAO::selectWithPage(const RepairToDoQuery::Wra
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
 }
 
+std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT repair_type_name FROM r_repair_setting";
+	RepairToDoSelectAllRepairTypeMapper mapper;
+	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
+
+}
+
+
+// 改单操作：根据repair_id查询repair_user表
+PtrRepairToDoDO RepairToDoDAO::selectByRepairId(std::string RepairId)
+{
+	string sql = "SELECT ru_id,community_id,staff_id,staff_name FROM r_repair_user WHERE repair_id=? AND state='10001'";
+	PtrRepairToDoSelectMapper mapper;
+	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
+}
+
+
+
+// 改单操作：插入repair_user表
+int RepairToDoDAO::insert_repair_user_modify(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `r_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, create_time, state, status_cd, staff_id, staff_name, pre_staff_id, pre_staff_name, start_time, repair_event, pre_ru_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s", iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(), iObj.getCreateTime(), iObj.getRuState(), iObj.getRuStatusCd(), iObj.getRuStaffId(), iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(), iObj.getRepairEvent(), iObj.getPreRuId());
+}
+
+
+// 改单操作：修改repair_pool表
+int RepairToDoDAO::update_repair_pool_modify(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE `r_repair_pool` SET `state`='1300' WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
+}
+
+// 改单操作：修改repair_user表
+int RepairToDoDAO::update_repair_user_modify(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE r_repair_user SET state = '10004', `end_time` = ?, `context` = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getEndTime(), uObj.getContext(),uObj.getRepairId());
+}
+

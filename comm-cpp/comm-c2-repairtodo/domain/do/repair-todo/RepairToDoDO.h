@@ -3,28 +3,6 @@
 #define _REPAIRTODO_DO_
 #include "../DoInclude.h"
 
-/*
-* 数据库表名：repair_pool
-  `repair_id` varchar(30) NOT NULL COMMENT '报修ID',
-  `b_id` varchar(30) DEFAULT '-1' COMMENT '业务ID',
-  `community_id` varchar(30) NOT NULL COMMENT '小区ID',
-  `repair_type` varchar(30) NOT NULL COMMENT '报修类型',
-  `repair_name` varchar(30) NOT NULL COMMENT '报修人姓名',
-  `tel` varchar(11) NOT NULL COMMENT '手机号',
-  `context` longtext NOT NULL COMMENT '报修内容',
-  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `state` varchar(4) NOT NULL COMMENT '报修状态，请查看state 表',
-  `status_cd` varchar(30) NOT NULL DEFAULT '0' COMMENT '数据状态',
-  `repair_obj_type` varchar(12) NOT NULL COMMENT '报修对象类型 001 小区 002 楼栋 003 单元 004 房屋',
-  `repair_obj_id` varchar(30) NOT NULL COMMENT '报修对象ID',
-  `repair_obj_name` varchar(30) NOT NULL COMMENT '报修对象名称',
-  `appointment_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '预约时间',
-  `maintenance_type` varchar(10) DEFAULT NULL COMMENT '维修类型  1001有偿服务  1002无偿服务',
-  `repair_channel` varchar(2) DEFAULT NULL COMMENT '报修渠道  D员工代客报修  T电话报修 Z业主自主保修',
-  `repair_materials` varchar(255) DEFAULT NULL COMMENT '维修物料',
-  `repair_fee` varchar(255) DEFAULT NULL COMMENT '费用明细：单价*数量=总价',
-  `pay_type` varchar(255) DEFAULT NULL COMMENT '支付方式1、现金2、微信转账3、微信公众号4支付宝',
-*/
 /**
  * 示例数据库实体类
  */
@@ -51,14 +29,46 @@ class RepairToDoDO
 	// 状态
 	CC_SYNTHESIZE(string, state, State);
 
-	// 报修内容
-	CC_SYNTHESIZE(string, context, Context);
 
 	// 维修师傅名称
 	CC_SYNTHESIZE(string, staff_name, StaffName);
 
 	// 状态明细
 	CC_SYNTHESIZE(string, state_detail, StateDetail);
+
+	/*
+	* 以下是r_repair_user表的字段
+	*/
+	// 保修派单ID
+	CC_SYNTHESIZE(string, ru_id, RuId);
+	// 业务ID
+	CC_SYNTHESIZE(string, b_id, BId);
+	// 小区ID
+	CC_SYNTHESIZE(string, community_id, CommunityId);
+	// 创建时间
+	CC_SYNTHESIZE(string, create_time, CreateTime);
+	// r_repair_user状态
+	CC_SYNTHESIZE(string, ru_state, RuState);
+	// 报修内容
+	CC_SYNTHESIZE(string, context, Context);
+	// 数据状态
+	CC_SYNTHESIZE(string, ru_status_cd, RuStatusCd);
+	// 当前处理员工
+	CC_SYNTHESIZE(string, ru_staff_id, RuStaffId);
+	// 当前处理员工名称
+	CC_SYNTHESIZE(string, ru_staff_name, RuStaffName);
+	//上一节点处理员工
+	CC_SYNTHESIZE(string, pre_staff_id, PreStaffId);
+	//上一节点处理员工名称
+	CC_SYNTHESIZE(string, pre_staff_name, PreStaffName);
+	// 开始时间
+	CC_SYNTHESIZE(string, start_time, StartTime);
+	// 结束时间
+	CC_SYNTHESIZE(string, end_time, EndTime);
+	// 事件 startUser开始用户，auditUser审核处理员工
+	CC_SYNTHESIZE(string, repair_event, RepairEvent);
+	// 上一节点处理ID
+	CC_SYNTHESIZE(string, pre_ru_id, PreRuId);
 
 
 public:
@@ -73,6 +83,20 @@ public:
 		appointment_time = "";
 		state = "";
 		context = "";
+		staff_name = "";
+		state_detail = "";
+		ru_id = "";
+		b_id = "";
+		community_id = "";
+		create_time = "";
+		ru_state = "";
+		ru_status_cd = "";
+		ru_staff_id = "";
+		ru_staff_name = "";
+		pre_staff_id = "";
+		pre_staff_name = "";
+
+
 	}
 
 

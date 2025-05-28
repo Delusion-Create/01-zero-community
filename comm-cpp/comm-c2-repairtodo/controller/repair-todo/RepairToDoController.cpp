@@ -18,6 +18,7 @@ RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(cons
 
 }
 
+//查询维修代办
 RepairToDoPageJsonVO::Wrapper RepairToDoController::execQueryAll(const RepairToDoQuery::Wrapper & query)
 {
 	auto jvo = RepairToDoPageJsonVO::createShared();
@@ -38,29 +39,39 @@ RepairToDoPageJsonVO::Wrapper RepairToDoController::execQueryAll(const RepairToD
 	return jvo;
 }
 
-RepairToDoPageJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload)
+//查询所有维修类型
+RepairToDoQueryAllRepairTypePageJsonVO::Wrapper RepairToDoController::execQueryAllRepairType(const RepairToDoQuery::Wrapper& Query)
 {
-	// 定义返回数据对象
-	//auto jvo = StringJsonVO::createShared();
-	//// 参数校验
-	//if (!dto->staff_name && !dto->context)
-	//{
-	//	jvo->init(nullptr, RS_PARAMS_INVALID);
-	//	return jvo;
-	//}
-	//// 定义一个Service
-	//RepairToDoService service;
-	//// 执行数据修改
-	//dto->setPayload(&payload);
-	//if (service.ModifyDataToTransferBill(dto)) {
-	//	jvo->success(dto->id);
-	//}
-	//else
-	//{
-	//	jvo->fail(dto->id);
-	//}
-	//// 响应结果
-	return {};
+	auto jvo = RepairToDoQueryAllRepairTypePageJsonVO::createShared();
+	RepairToDoService service;
+	auto result = service.listAllRepairType(Query);
+	jvo->success(result);
+	return jvo;
+}
+
+StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+	 /*定义返回数据对象*/
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	if (!dto->staff_name && !dto->context)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	RepairToDoService service;
+	// 执行数据修改
+	dto->setPayload(&payload);
+	if (service.ModifyDataToTransferBill(dto)) {
+		jvo->success(dto->repair_id);
+	}
+	else
+	{
+		jvo->fail(dto->repair_id);
+	}
+	// 响应结果
+	return jvo;
 }
 
 
