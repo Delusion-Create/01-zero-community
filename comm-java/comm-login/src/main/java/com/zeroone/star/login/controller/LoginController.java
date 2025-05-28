@@ -113,7 +113,6 @@ public class LoginController implements LoginApis {
         if (currentUser == null) {
             return JsonVO.fail(null);
         } else {
-            // TODO:这里需要根据业务需求，重新实现
             LoginVO vo = new LoginVO();
             BeanUtil.copyProperties(currentUser, vo);
             return JsonVO.success(vo);

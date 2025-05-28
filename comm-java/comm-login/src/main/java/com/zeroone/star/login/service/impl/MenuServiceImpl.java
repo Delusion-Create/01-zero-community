@@ -62,6 +62,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements IM
             //通过角色名获取菜单列表
             List<Menu> tMenus = baseMapper.selectByRoleName(roleName);
             if (tMenus != null && !tMenus.isEmpty()) {
+                //将这个角色的菜单列表添加进来
                 menus.addAll(tMenus);
             }
         });
