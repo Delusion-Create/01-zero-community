@@ -34,6 +34,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ShiftSettingServiceImpl implements ShiftSettingService {
 
     String userId;
+    private static final String STATE_ENABLE = "1001";
+    private static final String STAYUSCD_ENABLE = "0";
+    private static final String BID_ENABLE = "-1";
 
     @Resource
     private UserHolder userHolder;
@@ -65,8 +68,8 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
     public List<ShiftSettingDTO> listClassName() {
         Classes  classes = Classes.builder()
                 .storeId(getLoginUserId())
-                .state("1001")
-                .statusCd("0")
+                .state(STATE_ENABLE)
+                .statusCd(STAYUSCD_ENABLE)
                 .build();
         //根据相关信息查询DTO数据返回List的Map数据，eg[ {"name":"zhangsan1","time":"6:00~11:00, 15:00~20:00"},
         //                                       {"name":"zhangsan2","time":"11:00~18:00"},                              ]
@@ -100,8 +103,8 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         Classes classes = Classes.builder()
                 .storeId(getLoginUserId())
                 .name(query.getName())
-                .state("1001")
-                .statusCd("0")
+                .state(STATE_ENABLE)
+                .statusCd(STAYUSCD_ENABLE)
                 .build();
         List<Map<String,Object>> MaplistClass = shiftSettingMapper.listClassWithTime(classes);
 
@@ -113,7 +116,7 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
             ShiftSettingVO shiftSettingVO = ShiftSettingVO.builder()
                     .classesId(String.valueOf(map.get("classesId")))
                     .name(String.valueOf(map.get("name")))
-                    .state("1001".equals(String.valueOf(map.get("state")))?"启用":"停用")
+                    .state(STATE_ENABLE.equals(String.valueOf(map.get("state")))?"启用":"停用")
                     .remark(String.valueOf(map.get("remark")))
                     .createTime(map.get("createTime") instanceof Timestamp ? (Timestamp) map.get("createTime") : null)
                     .build();
@@ -142,13 +145,13 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         //添加班次信息
         Classes classes = Classes.builder()
                 .classesId(classesId)
-                .bId("-1")
+                .bId(BID_ENABLE)
                 .name(addShiftSettingDTO.getName())
                 .storeId(getLoginUserId())
-                .state("1001")
+                .state(STATE_ENABLE)
                 .remark(addShiftSettingDTO.getRemark())
                 .createTime(LocalDateTime.now(ZoneId.of("Asia/Shanghai")))
-                .statusCd("0")
+                .statusCd(STAYUSCD_ENABLE)
                 .build();
         Boolean r1 = shiftSettingMapper.addClassesInfo(classes);
         if (!r1){
@@ -163,7 +166,7 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
                     .startTime(workTimeList.get(i).split("~")[0])
                     .endTime(workTimeList.get(i).split("~")[1])
                     .createTime(LocalDateTime.now(ZoneId.of("Asia/Shanghai")))
-                    .statusCd("0")
+                    .statusCd(STAYUSCD_ENABLE)
                     .build();
             Boolean r2 = shiftSettingMapper.addClassesTimeInfo(classesTime);
             if (!r2){
