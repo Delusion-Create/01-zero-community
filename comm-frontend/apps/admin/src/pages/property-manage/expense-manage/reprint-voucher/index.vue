@@ -119,7 +119,6 @@ const pureTableProps = ref<PureTableProps>({
 		</PureTable>
 	</section>
 </template>
-// eslint-disable-next-line prettier/prettier
 
 <style lang="scss" scoped>
 .index-root {
