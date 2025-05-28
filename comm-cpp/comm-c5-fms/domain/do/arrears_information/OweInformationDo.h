@@ -3,6 +3,9 @@
 #define _OWEINFORMATIONDO_H_
 #include "../DoInclude.h"
 #include "../../../Macros.h"
+/**
+ * 欠费数据表
+ */
 class OweInformationDo
 {
 	CC_SYNTHESIZE(int, owe_id, Owe_Id);
