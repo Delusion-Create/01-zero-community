@@ -37,4 +37,16 @@ public class LoginDTO {
      */
     @ApiModelProperty(value = "验证码", example = "999818")
     private String code;
+    
+    /**
+     * 验证码ID
+     */
+    @ApiModelProperty(value = "验证码ID", example = "a1b2c3d4-e5f6-g7h8-i9j0")
+    private String captchaId;
+    
+    /**
+     * 验证码内容
+     */
+    @ApiModelProperty(value = "验证码内容", example = "123456")
+    private String captchaCode;
 }

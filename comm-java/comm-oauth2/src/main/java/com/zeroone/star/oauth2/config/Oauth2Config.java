@@ -13,6 +13,6 @@ import org.springframework.context.annotation.Configuration;
  * @version 1.0.0
  */
 @Configuration
-@EnableZoOauth2
+@EnableZoOauth2  // 重新启用OAuth2自动配置
 public class Oauth2Config {
 }

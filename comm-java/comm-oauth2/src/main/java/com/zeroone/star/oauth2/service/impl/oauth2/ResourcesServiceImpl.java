@@ -38,31 +38,54 @@ public class ResourcesServiceImpl {
      * @param isClearCacheBeforeLoad 加载前是否清除缓存
      */
     public void loadData(boolean isClearCacheBeforeLoad) {
+        try {
         // 清除缓存
         if (isClearCacheBeforeLoad) {
             redisTemplate.delete(RedisConstant.RESOURCE_ROLES_MAP);
         }
 
-        // TODO：缓存权限资源逻辑,需要根据自己数据库设计来初始化--start
         // 定义缓存map
         Map<String, List<String>> resourceRolesMap = new TreeMap<>();
+            
         // 1 获取所有菜单
         List<Menu> tMenus = menuService.listAllLinkUrl();
+            if (tMenus != null && !tMenus.isEmpty()) {
         tMenus.forEach(menu -> {
+                    try {
             // 2 获取菜单对应的角色
             List<Role> rolesMenu = roleService.listRoleByMenuPath(menu.getLinkUrl());
             List<String> roles = new ArrayList<>();
-            rolesMenu.forEach(role -> roles.add(role.getKeyword()));
+                        if (rolesMenu != null) {
+                            rolesMenu.forEach(role -> {
+                                if (role.getKeyword() != null) {
+                                    roles.add(role.getKeyword());
+                                }
+                            });
+                        }
             resourceRolesMap.put(menu.getLinkUrl(), roles);
+                    } catch (Exception e) {
+                        System.err.println("处理菜单权限失败: " + menu.getLinkUrl() + ", 错误: " + e.getMessage());
+                    }
         });
-        // TODO：缓存权限资源逻辑,需要根据自己数据库设计来初始化--end
+            }
 
         // 将资源缓存到redis
+            if (!resourceRolesMap.isEmpty()) {
         redisTemplate.opsForHash().putAll(RedisConstant.RESOURCE_ROLES_MAP, resourceRolesMap);
+                System.out.println("权限资源缓存初始化完成，共缓存 " + resourceRolesMap.size() + " 个资源");
+            } else {
+                System.out.println("未找到任何菜单资源，跳过权限缓存初始化");
+            }
+        } catch (Exception e) {
+            System.err.println("权限资源缓存初始化失败: " + e.getMessage());
+            e.printStackTrace();
+            // 不抛出异常，避免影响服务启动
+        }
     }
 
     @PostConstruct
     public void init() {
+        System.out.println("开始初始化权限资源缓存...");
         loadData(false);
     }
 }

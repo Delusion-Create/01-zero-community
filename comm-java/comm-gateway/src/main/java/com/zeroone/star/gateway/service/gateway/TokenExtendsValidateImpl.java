@@ -1,7 +1,10 @@
 package com.zeroone.star.gateway.service.gateway;
 
 import com.zeroone.cloud.starter.gateway.service.TokenExtendsValidate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
 
 /**
  * <p>
@@ -14,9 +17,16 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class TokenExtendsValidateImpl implements TokenExtendsValidate {
+    
+    @Resource
+    private StringRedisTemplate stringRedisTemplate;
+    
+    private static final String TOKEN_BLACKLIST_PREFIX = "token:blacklist:";
+    
     @Override
     public boolean isLogout(String token) {
-        // TODO：判断凭证是否注销需要在此补充逻辑
-        return false;
+        // 判断凭证是否在Redis的黑名单中
+        Boolean isInBlacklist = stringRedisTemplate.hasKey(TOKEN_BLACKLIST_PREFIX + token);
+        return Boolean.TRUE.equals(isInBlacklist);
     }
 }
