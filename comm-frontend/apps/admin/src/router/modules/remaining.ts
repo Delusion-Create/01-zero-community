@@ -10,7 +10,6 @@ export default [
 			title: $t("common.menus.pureLogin"),
 			showLink: false,
 			rank: 101,
-			// TODO: 补充布局插件所需要的额外属性
 			layout: "simple",
 		},
 	},
