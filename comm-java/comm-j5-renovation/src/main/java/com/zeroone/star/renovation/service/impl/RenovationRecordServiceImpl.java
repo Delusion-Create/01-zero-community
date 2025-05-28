@@ -55,6 +55,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         PageDTO<RenovationRecordDTO> pageDTO = PageDTO.create(result, src -> {
             RenovationRecordDTO renovationRecordDTO = ms.doToDTO(src);
             renovationRecordDTO.setIsTure(src.getIsTrue());
+            renovationRecordDTO.setStateName(stateName(src.getState()));
             return renovationRecordDTO;
         });
         if(result.getTotal()==0){
@@ -99,6 +100,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         PageDTO<RenovationRecordDTO> pageDTO = PageDTO.create(result, src -> {
             RenovationRecordDTO renovationRecordDTO = ms.doToDTO(src);
             renovationRecordDTO.setIsTure(src.getIsTrue());
+            renovationRecordDTO.setStateName(stateName(src.getState()));
             return renovationRecordDTO;
         });
         if(result.getTotal()==0){
@@ -110,7 +112,11 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         });
         return pageDTO;
     }
-
+    /**
+     * 添加装修记录
+     * @param dto 添加参数
+     * @return 是否添加成功
+     */
     @Override
     public boolean saveRenovationRecord(AddRenovationRecordDTO dto) {
         RoomRenovationRecord roomRenovationRecord = ms.addDtoToDo(dto);
@@ -126,5 +132,24 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         roomRenovationRecord.setStaffId("30202305221014327189000174");
         roomRenovationRecord.setStaffName("HC演示物业2");
         return baseMapper.insert(roomRenovationRecord) > 0;
+    }
+
+    public String stateName(String state){
+        switch (state) {
+            case "1000":
+                return "待审核";
+            case "2000":
+                return "审核不通过";
+            case "3000":
+                return "装修中";
+            case "4000":
+                return "待验收";
+            case "5000":
+                return "验收成功";
+            case "6000":
+                return "验收失败";
+            default:
+                return "未知状态";
+        }
     }
 }
