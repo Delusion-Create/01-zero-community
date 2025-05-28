@@ -277,6 +277,10 @@ export function getPluginsList(
 				{
 					glob: "src/utils/**/*",
 				},
+				// 手动导入 配置
+				{
+					glob: "src/config/**/*",
+				},
 				/**
 				 * 手动导入 组件内部对外暴露出来的类型
 				 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
