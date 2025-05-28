@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
     public JsonVO<String> exceptionHandler(Exception e) {
         if (e instanceof HttpMediaTypeException) {
             return JsonVO.create(e.getMessage(), ResultStatus.CONTENT_TYPE_ERR);
-        }
+        } 
         return JsonVO.create(e.getMessage(), ResultStatus.SERVER_ERROR);
     }
 

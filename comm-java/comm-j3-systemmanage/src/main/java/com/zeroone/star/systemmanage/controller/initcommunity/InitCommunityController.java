@@ -11,14 +11,13 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/systemmanage")
 @Api(tags = "初始化小区")
+@Validated
 public class InitCommunityController implements InitCommunityApis {
 
     @Autowired
@@ -33,7 +32,7 @@ public class InitCommunityController implements InitCommunityApis {
     @Override
     @GetMapping("/query-coummunities")
     public JsonVO<PageDTO<InitializedCommunityDTO>> queryCommunities(InitializedCommunityPageQuery query) {
-        return JsonVO.success(service.listAll(query));
+        return service.listAll(query);
     }
 
     /**
@@ -45,9 +44,9 @@ public class InitCommunityController implements InitCommunityApis {
      */
     @ApiOperation("格式化数据")
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "communityId",value = "小区ID",required = true),
-            @ApiImplicitParam(name = "userId",value = "用户ID",required = true),
-            @ApiImplicitParam(name = "password",value = "用户密码",required = true)
+            @ApiImplicitParam(name = "communityId",value = "小区ID",required = true,example = "2024021911282483"),
+            @ApiImplicitParam(name = "userId",value = "用户ID",required = true,example = "30518939884421922816"),
+            @ApiImplicitParam(name = "password",value = "用户密码",required = true,example = "admin")
     })
     @Override
     @DeleteMapping("/remove-data")

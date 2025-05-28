@@ -11,10 +11,11 @@ public interface IInitCommunityService extends IService<SCommunity> {
 
     /**
      * 查询小区列表
+     *
      * @param query
      * @return
      */
-    PageDTO<InitializedCommunityDTO> listAll(InitializedCommunityPageQuery query);
+    JsonVO<PageDTO<InitializedCommunityDTO>> listAll(InitializedCommunityPageQuery query);
 
     /**
      * 格式化小区数据
