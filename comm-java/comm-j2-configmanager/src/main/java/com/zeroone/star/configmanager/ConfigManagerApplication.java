@@ -25,5 +25,4 @@ public class ConfigManagerApplication {
     public static void main(String[] args) {
         SpringApplication.run(ConfigManagerApplication.class, args);
     }
-
 }

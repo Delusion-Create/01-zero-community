@@ -1,15 +1,29 @@
 package com.zeroone.star.configmanager.service;
 
+import com.zeroone.star.configmanager.entity.CMappingDO;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.AddConfigDTO;
-import com.zeroone.star.project.dto.j2.configmanager.mappingdomain.ConfigDTO;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigAddDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigDTO;
+import com.zeroone.star.project.dto.j2.configmanager.config.ConfigUpdateDTO;
+import com.zeroone.star.project.query.j2.configmanager.ConfigQuery;
+import com.zeroone.star.project.vo.JsonVO;
 
-public interface ConfigmanagerService extends IService<ConfigDTO> {
+/**
+ * <p>
+ *  服务类
+ * </p>
+ *
+ * @author xq
+ * @since 2025-05-24
+ */
+public interface ConfigManagerService extends IService<CMappingDO> {
 
-    /**
-     * 添加配置项
-     * @param addConfigDTO
-     * @return
-     */
-    Boolean addConfig(AddConfigDTO addConfigDTO);
+    PageDTO<ConfigDTO> listAllConfig(ConfigQuery query);
+
+    String saveConfig(ConfigAddDTO configAddDTO);
+
+    String updateConfig(ConfigUpdateDTO configUpdateDTO);
+
+    String deleteConfig(String id);
 }

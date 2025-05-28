@@ -2,7 +2,7 @@ package com.zeroone.star.configmanager.controller;
 
 
 
-import com.zeroone.star.configmanager.service.ConfigmanagerService;
+import com.zeroone.star.configmanager.service.ConfigmanagerMappingService;
 import com.zeroone.star.configmanager.service.ICMappingDomainService;
 import com.zeroone.star.configmanager.service.impl.MsMappingDomainMapper;
 import com.zeroone.star.project.dto.PageDTO;
@@ -14,7 +14,6 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,14 +29,17 @@ import java.util.List;
 @Api(tags = "配置管理-配置项")
 @RestController
 @RequestMapping("/configmanager/c-mapping-domain")
-@RequiredArgsConstructor
 public class CMappingDomainController implements MappingDomainApis {
     @Autowired
     private ICMappingDomainService service;
     @Autowired
     private MsMappingDomainMapper ms;
 
-    private final ConfigmanagerService configmanagerService;
+    private final ConfigmanagerMappingService configmanagerService;
+
+    public CMappingDomainController(ConfigmanagerMappingService configmanagerService) {
+        this.configmanagerService = configmanagerService;
+    }
 
 
     /**
