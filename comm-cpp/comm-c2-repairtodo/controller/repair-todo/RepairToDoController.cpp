@@ -4,20 +4,6 @@
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
-
-// 修改报修状态——》办结
-RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
-{
-	return {};
-
-}
-// 修改报修状态——》暂停
-RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
-{
-	return {};
-
-}
-
 //查询维修代办
 RepairToDoPageJsonVO::Wrapper RepairToDoController::execQueryAll(const RepairToDoQuery::Wrapper & query)
 {
@@ -74,7 +60,18 @@ StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO
 	return jvo;
 }
 
+// 修改报修状态——》办结
+RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
+{
+	return {};
 
+}
+// 修改报修状态——》暂停
+StringJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
+{
+	return {};
+
+}
 
 RepairToDoPageJsonVO::Wrapper RepairToDoController::execRemove(const List<String>& ids)
 {

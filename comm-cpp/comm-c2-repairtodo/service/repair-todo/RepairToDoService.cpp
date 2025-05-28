@@ -31,6 +31,7 @@ RepairToDoPageDTO::Wrapper RepairToDoService::listAll(const RepairToDoQuery::Wra
 		if (sub.getState() == "1100") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1100");
 		else if (sub.getState() == "1200") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1200");
 		else if (sub.getState() == "1300") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1300");
+		else if (sub.getState() == "2001") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-2001");
 
 		pages->addData(dto);
 	}
@@ -109,4 +110,10 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	return flag;
 
 
+}
+
+bool RepairToDoService::ModifyDataToSuspend(const RepairToDoUpdateDTO::Wrapper& dto)
+{
+	
+	return false;
 }

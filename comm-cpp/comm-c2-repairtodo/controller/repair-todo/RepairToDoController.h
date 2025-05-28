@@ -95,7 +95,7 @@ private:
 	// 修改报修状态——》办结
 	RepairToDoJsonVO::Wrapper executeModifyStateToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto);
 	// 修改报修状态——》暂停
-	RepairToDoJsonVO::Wrapper executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto);
+	StringJsonVO::Wrapper executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto);
 	// 报修待办分页查询执行
 	RepairToDoPageJsonVO::Wrapper execQueryAll(const RepairToDoQuery::Wrapper& Query);
 

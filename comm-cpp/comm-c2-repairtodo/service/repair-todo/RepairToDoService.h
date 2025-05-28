@@ -20,6 +20,9 @@ public:
 	// ÐÞ¸ÄÊý¾Ý
 	bool ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrapper& dto);
 
+	// ÔÝÍ£
+	bool ModifyDataToSuspend(const RepairToDoUpdateDTO::Wrapper& dto);
+
 };
 
 #endif // !_REPAIRTODO_SERVICE_

@@ -17,6 +17,7 @@
     state-1800: 电话回访
     state-1900: 办理完成
     state-2000: 未办理结单
+    state-2001: 暂停
   modify:
     finish: 报修管理-报修待办-办结
     suspend: 报修管理-报修待办-暂停
