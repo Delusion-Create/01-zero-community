@@ -2,6 +2,8 @@ package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyDeleteVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyUpdateVo;
 import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -33,12 +35,13 @@ public interface ContractPartyAApis {
      * @param contractPartyDTO 修改的数据
      * @return 修改结果
      */
-    JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
+    JsonVO<ContractPartyUpdateVo> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
     /**
      * 删除合同甲方
+     *
      * @param contractPartyDTO
      * @return 删除结果
      */
-    JsonVO<String> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
+    JsonVO<ContractPartyDeleteVO> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
 
 }

@@ -1,5 +1,6 @@
 package com.zeroone.star.contractmanagement.controller;
 
+import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
@@ -11,6 +12,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.List;
 
@@ -24,12 +26,14 @@ import java.util.List;
 @Api(tags = "起草合同")
 public class DraftContractController  implements DraftContractApis {
 
+    @Resource
+    IContractService contractService;
 
     @GetMapping("/query-contract")
     @ApiOperation(value = "分页获取查询合同列表")
     @Override
-    public JsonVO<PageDTO<ContractListVO>> queryContractList( ContractQuery condition) {
-        return null;
+    public JsonVO<PageDTO<ContractListVO>> queryContractList(ContractQuery condition) {
+        return contractService.listContract(condition);
     }
 
     @GetMapping("/get-contract-list")

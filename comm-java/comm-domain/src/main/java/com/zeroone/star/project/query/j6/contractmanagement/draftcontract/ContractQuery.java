@@ -1,5 +1,6 @@
 package com.zeroone.star.project.query.j6.contractmanagement.draftcontract;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
@@ -13,12 +14,18 @@ import javax.validation.constraints.Min;
 @Setter
 public class ContractQuery extends PageQuery {
 
-    @ApiModelProperty(value = "合同名称",example = "测试合同")
-    private String contractName;
-    @ApiModelProperty(value = "合同编号",example = "23")
-    private String contractNumber;
-    @ApiModelProperty(value = "合同类型",example = "租房合同")
-    private String contractType;
     @ApiModelProperty(value = "合同id", example = "812025051694590145")
     private Long contractId;
+
+    @ApiModelProperty(value = "合同名称", example = "测试合同")
+    private String contractName;
+
+    @ApiModelProperty(value = "合同编号", example = "23")
+    private String contractCode;
+
+    @ApiModelProperty(value = "合同类型", example = "812025051689920006")
+    private String contractType;
+
+    @ApiModelProperty(value = "状态")
+    private String state;
 }

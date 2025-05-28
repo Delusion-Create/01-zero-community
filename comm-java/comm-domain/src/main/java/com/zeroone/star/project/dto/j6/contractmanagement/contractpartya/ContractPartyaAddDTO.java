@@ -22,6 +22,8 @@ import javax.validation.constraints.Pattern;
 @ToString
 @ApiModel("添加合同甲方数据传输对象")
 public class ContractPartyaAddDTO {
+    @ApiModelProperty(value = "合同甲方ID", example = "282025051577620088")
+    private String partyAid;
 
     @ApiModelProperty(value = "合同甲方名称", example = "爱情物业公司1")
     @NotBlank(message = "合同甲方名称不能为空")
