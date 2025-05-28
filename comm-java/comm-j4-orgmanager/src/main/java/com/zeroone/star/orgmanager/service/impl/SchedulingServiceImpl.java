@@ -277,7 +277,6 @@ public class SchedulingServiceImpl implements SchedulingService {
 
             List<String> dayWorkTime = new ArrayList<>();
 
-            System.out.println("======="+day+"====="+i+"======="+week_flag);
             DayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
             if(dayToTime.workday == 2002){
                 dayWorkTime.add("");
