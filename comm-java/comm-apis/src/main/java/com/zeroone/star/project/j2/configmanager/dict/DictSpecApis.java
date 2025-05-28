@@ -46,7 +46,7 @@ public interface DictSpecApis {
      * 测试查询所有名称列表
      *
      * */
-    JsonVO<List<Object>> queryListNames();
+    JsonVO<List<DictSpecAddDTO>> queryListNames();
 
     /**
      * 测试分页查询

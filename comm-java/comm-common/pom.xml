@@ -6,6 +6,7 @@
         <artifactId>comm-java</artifactId>
         <groupId>com.zeroone.star</groupId>
         <version>${revision}</version>
+        <!--父pom相对路径-->
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>comm-common</artifactId>
