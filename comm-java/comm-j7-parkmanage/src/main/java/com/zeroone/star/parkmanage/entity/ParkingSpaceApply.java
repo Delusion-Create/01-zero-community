@@ -1,4 +1,4 @@
-package com.zeroone.star.parkmanage.enity;
+package com.zeroone.star.parkmanage.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.IdType;

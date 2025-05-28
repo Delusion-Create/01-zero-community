@@ -27,6 +27,11 @@ public class AddApplyDTO  {
     private String applyPersonLink;
     @ApiModelProperty(value = "备注", example = "审核意见：可以通过")
     private String remark;
+    @ApiModelProperty(value = "申请人id", example = "772024022183707296")
+    private String applyPersonId;
+    @ApiModelProperty(value = "小区id", example = "2023052267100146")
+    private String communityId;;
+
 
 }
 

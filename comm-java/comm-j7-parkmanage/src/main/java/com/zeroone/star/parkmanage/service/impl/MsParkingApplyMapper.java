@@ -1,6 +1,6 @@
 package com.zeroone.star.parkmanage.service.impl;
 
-import com.zeroone.star.parkmanage.enity.ParkingSpaceApply;
+import com.zeroone.star.parkmanage.entity.ParkingSpaceApply;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import org.mapstruct.Mapper;
