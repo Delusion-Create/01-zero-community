@@ -1,6 +1,7 @@
 package com.zeroone.star.property.service;
 
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
@@ -18,13 +19,13 @@ import java.util.List;
  * @version 1.0.0
  */
 
-public interface PropertyQueryService {
+public interface PropertyQueryService  {
     /**
      * 获取房屋产权列表（条件+分页）
      * @param query 房屋产权列表查询条件
      * @return 房屋产权列表
      */
-    public PageDTO<PropertyPageDTO> getPropertyPage(PropertyQuery query);
+    public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query);
 
     /**
      * 获取房屋产权详情
@@ -32,6 +33,6 @@ public interface PropertyQueryService {
      * @return 房屋产权详情
      */
 
-    public List<PropertyDetailDTO> getPropertyDetail(PropertyDetailQuery query);
+    public List<PropertyDetailDTO> listPropertyDetail(PropertyDetailQuery query);
 
 }

@@ -21,7 +21,7 @@ public class PropertyDetailDTO  {
     private  String securities;//00sec1身份证,002购房合同,003维修基金,004契税
 
     @ApiModelProperty(value="是否缴费", example = "是",required = true)
-    private  boolean isTrue;
+    private  String isTrue;
 
 
     @ApiModelProperty(value="创建时间", example = "2022-12-24 16:16:45",required = true)

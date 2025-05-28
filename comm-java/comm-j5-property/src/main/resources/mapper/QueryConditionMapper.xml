@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.property.mapper.QueryConditionMapper">
+    <select id="selectPropertyList"
+            resultType="com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO"
+            parameterType="com.zeroone.star.project.query.j5.community.property.PropertyQuery">
+        SELECT p.prr_id,p.room_id,p.`name`,p.link,p.id_card,p.address,p.state,b.room_num
+        FROM property_right_registration p
+        JOIN building_room b ON p.room_id = b.room_id
+        WHERE p.room_id = #{roomId};
+
+    </select>
+</mapper>
