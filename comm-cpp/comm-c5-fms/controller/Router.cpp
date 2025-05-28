@@ -19,7 +19,7 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-#include "../controller/arrears_information/OweInformation.h"
+#include "../controller/arrears_information/OweInformationController.h"
 #include "../controller/refund_reviews/RefundReview.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"

@@ -59,7 +59,7 @@ std::string OweInformationDAO::queryConditionBuilder(const OweInformationQuery::
     return sqlCondition.str();
 }
 //执行分页查询
-std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformationQuery::Wrapper& query) {
+std::list<OweInformationDO> OweInformationDAO::selectWithPage(const OweInformationQuery::Wrapper& query) {
     SqlParams params;
 
     //多表联合查询SQL
@@ -87,13 +87,13 @@ std::list<OweInformationDo> OweInformationDAO::selectWithPage(const OweInformati
     sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
     //执行查询
     OweInformationMapper mapper;
-    return sqlSession->executeQuery<OweInformationDo>(sql, mapper, params);
+    return sqlSession->executeQuery<OweInformationDO>(sql, mapper, params);
 }
 
 //查询需要导出的数据
-std::list<OweInformationDo> OweInformationDAO::getAll()
+std::list<OweInformationDO> OweInformationDAO::getAll()
 {
 	std::string sql = "select owe_id,payer_obj_name,owner_id,owner_tel,create_time,deadline_time,bill_amount_owed,fee_end_time from bill_owe_fee";
 	OweInformationMapper mapper;
-	return sqlSession->executeQuery<OweInformationDo, OweInformationMapper>(sql, mapper);
+	return sqlSession->executeQuery<OweInformationDO, OweInformationMapper>(sql, mapper);
 }

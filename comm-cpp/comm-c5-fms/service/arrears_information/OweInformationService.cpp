@@ -18,9 +18,9 @@ OweInformationPageDTO::Wrapper OweInformationService::listAll(const OweInformati
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<OweInformationDo> result = dao.selectWithPage(query);
+	list<OweInformationDO> result = dao.selectWithPage(query);
 	// 将DO转换成DTO
-	for (OweInformationDo sub : result)
+	for (OweInformationDO sub : result)
 	{
 		auto dto = OweInformationDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owe_id, Owe_Id);

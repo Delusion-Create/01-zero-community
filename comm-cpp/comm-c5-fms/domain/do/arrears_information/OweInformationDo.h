@@ -6,7 +6,7 @@
 /**
  * 欠费数据表
  */
-class OweInformationDo
+class OweInformationDO
 {
 	CC_SYNTHESIZE(int, owe_id, Owe_Id);
 	CC_SYNTHESIZE(int, bill_id, Bill_Id);
@@ -24,7 +24,7 @@ class OweInformationDo
 	CC_SYNTHESIZE(std::string, create_time, Create_Time);
 	CC_SYNTHESIZE(std::string, deadline_time, Deadline_Time);
 public:
-	OweInformationDo()
+	OweInformationDO()
 		: owe_id(0),
 		 bill_id(0),
 		 fee_id(0),
