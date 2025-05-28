@@ -45,21 +45,15 @@ public class DictSpecController implements DictSpecApis {
     @ApiOperation(value = "添加字典类型")
     @Override
     public JsonVO<String> addDictSpec(@Validated @RequestBody DictSpecAddDTO addDto) {
-        DictSpec dictSpec = ms.addDtoToDo(addDto);
-        if (service.save(dictSpec))
-            return JsonVO.success(dictSpec.getSpecId());
-        return JsonVO.fail("添加失败");
+        return null;
     }
 
     @PutMapping ("/modify")
     @ApiOperation(value = "修改字典类型")
     @Override
     public JsonVO<String> modifyDictSpec(@Validated @RequestBody DictSpecDTO dto) {
-        System.out.println(dto.getSpecId());
-        DictSpec dictSpec = ms.dtoToDo(dto);
-        if (service.updateById(dictSpec))
-            return JsonVO.success(dto.getSpecId());
-        return JsonVO.fail("修改失败");
+        return null;
+
     }
 
     @DeleteMapping("/delete")
@@ -67,11 +61,7 @@ public class DictSpecController implements DictSpecApis {
     @ApiImplicitParam( name = "id", value = "字典类型编号", required = true, dataType = "String" )
     @Override
     public JsonVO<String> deleteDictSpec( String id) {
-        DictSpec dictSpec = service.getById(id);
-        dictSpec.setStatusCd("1");
-        if (service.updateById(dictSpec))
-            return JsonVO.success(id);
-        return JsonVO.fail("删除失败");
+        return null;
     }
 
     @GetMapping("/query-names")
