@@ -68,6 +68,8 @@ class OwnerDetailDO
 	CC_SYNTHESIZE(string, b_id, BId);
 	// 原明细ID
 	CC_SYNTHESIZE(string, pre_detail_id, PreDetailId);
+	// 明细类型中文映射
+	CC_SYNTHESIZE(string, detail_type_text, DetailTypeText);
 
 public:
 	OwnerDetailDO() {

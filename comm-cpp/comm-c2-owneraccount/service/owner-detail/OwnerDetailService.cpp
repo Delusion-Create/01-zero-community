@@ -49,15 +49,10 @@ OwnerDetailPageDTO::Wrapper OwnerDetailService::listAll(const OwnerDetailQuery::
 	for (OwnerDetailDO sub : result)
 	{
 		auto dto = OwnerDetailGetDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, detail_id, DetailId, order_id, OrderId, owner_name, OwnerName, amount, Amount, create_time, CreateTime);
-		// 字符映射
-		// 明细分类
-		if (sub.getDetailType() == "1001") dto->detail_type = ZH_WORDS_GETTER("owneraccount.owner-detail.mapping-detail-type-1001");
-		else if (sub.getDetailType() == "2002") dto->detail_type = ZH_WORDS_GETTER("owneraccount.owner-detail.mapping-detail-type-2002");
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, detail_id, DetailId, detail_type, DetailType, order_id, OrderId, owner_name, OwnerName, amount, Amount, create_time, CreateTime, detail_type_text, DetailTypeText);
 		// 说明
 		if (sub.getRemark() == "") dto->remark = ZH_WORDS_GETTER("owneraccount.owner-detail.mapping-remark-null");
 		else dto->remark = sub.getRemark();
-
 
 		pages->addData(dto);
 	}
@@ -75,7 +70,7 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	// 执行account数据更改
 	// 组装DO数据
 	OwnerDetailDO data_a;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data_a, dto, AcctId, acct_id);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data_a, dto, Link, link, OwnerName, owner_name);
 	data_a.setAmount(dto->receivable_amount.getValue({}));
 	// 执行数据修改
 	OwnerDetailDAO dao_a;
@@ -104,7 +99,7 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	*/
 	// 前端
 	OwnerDetailDO data_ad;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data_ad, dto, AcctId, acct_id, Remark, remark, Amount, receivable_amount, ObjType, obj_type, ObjId, owner_id);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data_ad, dto, Remark, remark, Amount, receivable_amount, ObjType, obj_type, OwnerName, owner_name, Link, link);
 
 	// 生成
 	// 雪花算法生成detail_id
@@ -140,7 +135,7 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	// 前端
 	//account_receipt表
 	OwnerDetailDO data_ar;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data_ar, dto, AcctId, acct_id, CommunityId, community_id, Link, link, OwnerId, owner_id, OwnerName, owner_name, PrimeRate, prime_rate, ReceivedAmount, receivable_amount, ReceivableAmount, receivable_amount, Remark, remark);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data_ar, dto, CommunityId, community_id, Link, link, OwnerName, owner_name, PrimeRate, prime_rate, ReceivedAmount, receivable_amount, ReceivableAmount, receivable_amount, Remark, remark);
 
 	// 生成
 	// 雪花算法生成ar_id
@@ -158,7 +153,7 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	dao_ad.add_insert_account_detail(data_ad);
 	//account_receipt表
 	OwnerDetailDAO dao_ar;
-	return dao_ar.add_insert_account_receipt(data_ar) == 1 ? data_ar.getAcctId() : "";
+	return dao_ar.add_insert_account_receipt(data_ar) == 1 ? data_ar.getArId() : "";
 }
 
 std::string OwnerDetailService::undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto)
@@ -214,5 +209,5 @@ std::string OwnerDetailService::undo_saveData(const OwnerDetailUndoDTO::Wrapper&
 	dao_a.undo_update_account(data_ad);
 	// account_detail表
 	OwnerDetailDAO dao_ad;
-	return dao_ad.undo_insert_account_detail(data_ad) == 1 ? data_ad.getAcctId() : "";
+	return dao_ad.undo_insert_account_detail(data_ad) == 1 ? data_ad.getDetailId() : "";
 }

@@ -39,6 +39,7 @@ public:
 		data.setAmount(resultSet->getDouble(5));
 		data.setCreateTime(resultSet->getString(6));
 		data.setRemark(resultSet->getString(7));
+		data.setDetailTypeText(resultSet->getString(8));
 		return data;
 	}
 };
@@ -59,6 +60,7 @@ public:
 		data->setAmount(resultSet->getDouble(5));
 		data->setCreateTime(resultSet->getString(6));
 		data->setRemark(resultSet->getString(7));
+		data->setDetailTypeText(resultSet->getString(8));
 		return data;
 	}
 };

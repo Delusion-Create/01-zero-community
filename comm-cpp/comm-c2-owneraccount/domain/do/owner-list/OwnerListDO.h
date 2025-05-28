@@ -40,6 +40,11 @@ class OwnerListDO
 	CC_SYNTHESIZE(double, amount, Amount);
 	// 创建时间
 	CC_SYNTHESIZE(string, create_time, CreateTime);
+	// 小区ID
+	CC_SYNTHESIZE(string, community_id, CommunityId);
+	// 账户类型中文映射
+	CC_SYNTHESIZE(string, acct_type_text, AcctTypeText);
+
 public:
 	OwnerListDO() {
 		acct_id = "";

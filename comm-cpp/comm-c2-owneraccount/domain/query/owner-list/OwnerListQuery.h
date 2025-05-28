@@ -22,6 +22,8 @@ class OwnerListQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, id_card, ZH_WORDS_GETTER("owneraccount.owner-list.id-card"));
 	// 手机号
 	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-list.list"));
+	// 小区ID
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("owneraccount.owner-list.community-id"));
 
 };
 

@@ -38,7 +38,9 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+
 public:
 	// 统计数据条数
 	uint64_t count(const OwnerDetailQuery::Wrapper& query);

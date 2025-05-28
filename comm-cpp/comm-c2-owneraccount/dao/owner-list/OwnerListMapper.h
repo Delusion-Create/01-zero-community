@@ -39,6 +39,7 @@ public:
 		data.setAcctType(resultSet->getString(5));
 		data.setAmount(resultSet->getDouble(6));
 		data.setCreateTime(resultSet->getString(7));
+		data.setAcctTypeText(resultSet->getString(8));
 		return data;
 	}
 };
@@ -59,6 +60,7 @@ public:
 		data->setAcctType(resultSet->getString(5));
 		data->setAmount(resultSet->getDouble(6));
 		data->setCreateTime(resultSet->getString(7));
+		data->setAcctTypeText(resultSet->getString(8));
 		return data;
 	}
 };

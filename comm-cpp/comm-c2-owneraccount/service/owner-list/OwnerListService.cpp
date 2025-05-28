@@ -28,12 +28,8 @@ OwnerListPageDTO::Wrapper OwnerListService::listAll(const OwnerListQuery::Wrappe
 	for (OwnerListDO sub : result)
 	{
 		auto dto = OwnerListDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, acct_id, AcctId, name, Name, id_card, IdCard, link, Link, amount, Amount, create_time, CreateTime);
-		// 中文映射
-		// 账户类型
-		if (sub.getAcctType() == "2003") dto->acct_type = ZH_WORDS_GETTER("owneraccount.owner-list.mapping-acct-type-2003");
-		else if (sub.getAcctType() == "2004") dto->acct_type = ZH_WORDS_GETTER("owneraccount.owner-list.mapping-acct-type-2004");
-		else if (sub.getAcctType() == "2005") dto->acct_type = ZH_WORDS_GETTER("owneraccount.owner-list.mapping-acct-type-2005");
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, acct_id, AcctId, acct_type, AcctType, name, Name, id_card, IdCard, link, Link, amount, Amount, create_time, CreateTime, acct_type_text, AcctTypeText);
+
 		pages->addData(dto);
 	}
 	return pages;

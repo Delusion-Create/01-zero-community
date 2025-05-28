@@ -40,8 +40,6 @@ StringJsonVO::Wrapper OwnerDetailController::execAddOwnerDetail(const OwnerDetai
   "prime_rate": "1",
   "obj_type": "6006",
   "remark": "yesyesyes",
-  "acct_id": "312025051870320017",
-  "owner_id": "772024022624100162",
   "community_id": "2024022647620054"
 }
 */

@@ -25,31 +25,41 @@
 std::string OwnerListDAO::queryConditionBuilder(const OwnerListQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
-	sqlCondition << " WHERE building_owner.community_id = '2024022647620054' AND account.link=building_owner.link AND building_owner.name=account.acct_name";
-	//账户名称
+	sqlCondition << " WHERE account.link=building_owner.link AND building_owner.name=account.acct_name";
+	// 账户名称
 	if (query->name) {
 		//sqlCondition << " AND building_owner.name=account.acct_name";
 		sqlCondition << " AND building_owner.name=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->name.getValue(""));
 	}
-	//身份证号
+	// 身份证号
 	if (query->id_card) {
 		sqlCondition << " AND building_owner.id_card=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->id_card.getValue(""));
 	}
-	//手机号
+	// 手机号
 	if (query->link) {
 		//sqlCondition << " AND account.link=building_owner.link";
 		sqlCondition << " AND building_owner.link=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
 	}
+	// 小区ID
+	if (query->community_id) {
+		sqlCondition << " AND building_owner.community_id =?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+	}
+	// acct_type_text
+	sqlCondition << " AND t_dict.status_cd=account.acct_type AND t_dict.table_name='account' AND t_dict.table_columns='acct_type'";
+	// prime_rate
+
+
 	return sqlCondition.str();
 }
 
 uint64_t OwnerListDAO::count(const OwnerListQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM account, building_owner";
+	string sql = "SELECT COUNT(*) FROM account, building_owner, t_dict";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -58,9 +68,10 @@ uint64_t OwnerListDAO::count(const OwnerListQuery::Wrapper& query)
 
 std::list<OwnerListDO> OwnerListDAO::selectWithPage(const OwnerListQuery::Wrapper& query)
 {
+	//acct_type_text:599-602行
 	SqlParams params;
 	string sql = 
-		"SELECT account.acct_id, building_owner.name, building_owner.id_card, building_owner.link, account.acct_type, account.amount, building_owner.create_time FROM account, building_owner"
+		"SELECT account.acct_id, building_owner.name, building_owner.id_card, building_owner.link, account.acct_type, account.amount, building_owner.create_time, t_dict.name FROM account, building_owner, t_dict"
 	;
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);

@@ -25,10 +25,6 @@ class OwnerDetailAddDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, obj_type, ZH_WORDS_GETTER("owneraccount.owner-detail.obj-type"));
 	// 备注（说明）
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
-	// 账户id
-	API_DTO_FIELD_DEFAULT(String, acct_id, ZH_WORDS_GETTER("owneraccount.owner-detail.acct-id"));
-	// 业主ID（对象ID）
-	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-id"));
 	// 小区ID
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("owneraccount.owner-detail.community-id"));
 
@@ -106,6 +102,8 @@ class OwnerDetailGetDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owneraccount.owner-detail.create-time"));
 	// 说明
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+	// 明细类型
+	API_DTO_FIELD_DEFAULT(String, detail_type_text, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-type-txt"));
 };
 
 

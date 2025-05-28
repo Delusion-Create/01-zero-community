@@ -27,6 +27,8 @@ class OwnerListDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Float32, amount, ZH_WORDS_GETTER("owneraccount.owner-list.amount"));
 	// 创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("owneraccount.owner-list.create-time"));
+	// 创建时间
+	API_DTO_FIELD_DEFAULT(String, acct_type_text, ZH_WORDS_GETTER("owneraccount.owner-list.acct-type-text"));
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
