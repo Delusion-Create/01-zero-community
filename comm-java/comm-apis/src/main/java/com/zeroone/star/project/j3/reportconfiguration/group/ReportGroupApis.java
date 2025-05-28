@@ -16,7 +16,7 @@ public interface ReportGroupApis {
     /**
      * 获取报表组列表（条件+分页）
      */
-    JsonVO<PageDTO<ReportGroupVO>> queryAll(@RequestBody ReportGroupQuery query);
+    JsonVO<PageDTO<ReportGroupVO>> queryAll(ReportGroupQuery query);
 
     /**
      * 获取报表组名称列表

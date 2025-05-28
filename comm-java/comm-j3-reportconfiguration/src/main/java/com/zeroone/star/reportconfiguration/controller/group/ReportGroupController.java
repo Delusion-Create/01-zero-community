@@ -5,8 +5,10 @@ import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.AddGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
 import com.zeroone.star.project.j3.reportconfiguration.group.ReportGroupApis;
+import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.group.ReportGroupVO;
 import com.zeroone.star.reportconfiguration.service.IReportGroupService;
 import io.swagger.annotations.Api;
@@ -31,7 +33,7 @@ public class ReportGroupController implements ReportGroupApis {
     @ApiOperation("获取报表组列表（条件+分页）")
     @GetMapping("query-all")
     @Override
-    public JsonVO<PageDTO<ReportGroupVO>> queryAll(@RequestBody(required = false) ReportGroupQuery query) {
+    public JsonVO<PageDTO<ReportGroupVO>> queryAll(ReportGroupQuery query) {
         return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
