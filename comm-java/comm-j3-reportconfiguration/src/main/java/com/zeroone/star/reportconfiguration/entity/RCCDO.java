@@ -1,23 +1,26 @@
 package com.zeroone.star.reportconfiguration.entity;
 
 
+
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
+
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * report_custom_component
+ * 对应表 report_custom_component
  */
 
 @Getter
 @Setter
 @TableName("report_custom_component")
-public class RCC implements Serializable {
+public class RCCDO implements Serializable {
 
     /**
      * 组件ID
@@ -60,6 +63,7 @@ public class RCC implements Serializable {
      * 创建时间
      */
     @TableField(fill = FieldFill.INSERT)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createTime;
 
     /**

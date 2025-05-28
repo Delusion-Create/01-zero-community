@@ -11,7 +11,10 @@ import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportCompo
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
+import com.zeroone.star.reportconfiguration.entity.Message;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
+import com.zeroone.star.reportconfiguration.service.ReportMessageService;
+import com.zeroone.star.reportconfiguration.service.impl.MsMessageMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
@@ -24,28 +27,32 @@ import java.util.List;
 @RequestMapping("/reportmessage")
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
-
-
+    @Resource
+    private MsMessageMapper ms;
+    @Resource
+    private ReportMessageService reportMessageService;
     @Resource
     private IReportCustomComponentRelService reportCustomComponentRel;
 
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")
     @Override
-    public JsonVO<PageDTO<MessageVo>> listReportMessage(@Validated MessageQuery query) {
-
-        return null;
+    public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
+        PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        return JsonVO.success(voPageDTO);
     }
 
     @PostMapping("/add-reportmessage")
     @ApiOperation(value = "新增报表信息")
     @Override
-    public JsonVO<String> addReportMessage(@RequestBody MessageAddDTO addDto) {
-
-        // 成功返回
-        return JsonVO.success("新增报表信息成功");
+    public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
+        Message message = ms.addDtoToDo(addDto);
+        message.setStatusCd("1");
+        if(reportMessageService.save(message)){
+            return JsonVO.success(message.getCustomId());
+        }
+        return JsonVO.fail(null);
     }
-
 
 
     @GetMapping("/component-rel/pageList")

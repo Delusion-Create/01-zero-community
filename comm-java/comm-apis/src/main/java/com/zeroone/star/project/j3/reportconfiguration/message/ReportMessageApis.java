@@ -24,7 +24,7 @@ public interface ReportMessageApis {
      */
 
 
-    JsonVO<PageDTO<MessageVo>> listReportMessage(@Validated MessageQuery query);
+    JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query);
     /**
      * 新增报表信息
      *
