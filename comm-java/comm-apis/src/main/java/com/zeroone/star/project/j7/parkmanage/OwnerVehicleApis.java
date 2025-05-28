@@ -1,27 +1,15 @@
 package com.zeroone.star.project.j7.parkmanage;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddMemberVehicleDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyRecordDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.vo.JsonVO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ImportVehicleDTO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import cn.hutool.db.Page;
-import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.CarDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
-import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 
 /**
  * @author neko
@@ -29,11 +17,27 @@ import com.zeroone.star.project.vo.JsonVO;
  * #Date: 2025/5/19 17:55
  */
 public interface OwnerVehicleApis {
-    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String car_num);
 
-    JsonVO<PageDTO<ModifyRecordDTO>> queryMemberVehicleList(String car_num);
-
+    /**
+     * 获取车辆修改信息列表（条件+分页）
+     * @param carId
+     * @return
+     */
+    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId);
+    /**
+     * 获取成员车辆信息（条件+分页）
+     * @param carId
+     * @return
+     */
+    JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId);
+    /**
+     * 添加成员车辆
+     * @param memberVehicleDTO
+     * @return
+     */
     JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO);
+
+
 
 
 
@@ -41,6 +45,7 @@ public interface OwnerVehicleApis {
 
     /**
      * 获取车辆信息
+     *
      * @param query
      * @return
      */
@@ -57,10 +62,10 @@ public interface OwnerVehicleApis {
 
     /**
      * 导出车辆
-     * @param carNumber
+     * @param query
      * @return
      */
-    JsonVO<String> exportVehicle(@RequestParam(value = "carNumber", required = false, defaultValue = "AW2222") String carNumber);
+    ResponseEntity<byte[]> exportVehicle(CarQuery query);
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象
@@ -97,8 +102,20 @@ public interface OwnerVehicleApis {
 
     /**
      * 续租车位
-     * @param carId 业主车辆id
-     * @return 续费车位返回的结果
+     * @param  dto 续租车位数据对象
+     * @return 续租车位返回的结果
      */
-    JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(String carId);
+    JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto);
+  /**
+     * 修改业主车辆信息
+     * @param modifyownermehicleDTO 修改业主车辆信息参数
+     * @return 修改业主车辆信息结果
+     */
+    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO modifyownermehicleDTO);
+   /**
+     * 删除业主车辆信息
+     * @param car_id 车辆id
+     * @return 删除业主车辆信息结果
+     */
+    JsonVO<String> deleteOwnerVehicle(String car_id);
 }

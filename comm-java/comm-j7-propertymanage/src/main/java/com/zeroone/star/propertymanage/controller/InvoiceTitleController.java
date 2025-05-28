@@ -5,16 +5,15 @@ import com.zeroone.star.project.dto.j7.propertymanage.Invoicetitle.AddInvoicetit
 import com.zeroone.star.project.dto.j7.propertymanage.Invoicetitle.InvoicetitleDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceTitleApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.propertymanage.service.InvoiceTitleService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.propertymanage.Invoicetitle.InvoicetitleQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -26,11 +25,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/property-manage/invoice-title")
 @Api(tags = "发票抬头")
 public class InvoiceTitleController implements InvoiceTitleApis {
+    @Autowired
+    private InvoiceTitleService invoiceTitleService;
 
     @ApiOperation("获取发票抬头列表（条件+分页）")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(@RequestBody InvoicetitleQuery query) {
+    public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(InvoicetitleQuery query) {
         return null;
     }
 
@@ -49,11 +50,16 @@ public class InvoiceTitleController implements InvoiceTitleApis {
         return null;
     }
 
+    /**
+     * 删除发票抬头
+     * @param oiId 业主发票Id
+     * @return
+     */
     @ApiOperation(value = "删除发票抬头")
-    @ApiImplicitParam(name = "oiId", value = "业主发票Id", required = true)
-    @DeleteMapping("/remove-invoicetitle")
+    @ApiImplicitParam(name = "oiId", value = "编号", required = true)
+    @DeleteMapping("/remove-invoice-title")
     @Override
-    public JsonVO<String> removeInvoice(String oiId) {
-        return null;
+    public JsonVO<String> removeInvoiceTitle(String oiId) {
+        return invoiceTitleService.removeInvoiceTitle(oiId);
     }
 }

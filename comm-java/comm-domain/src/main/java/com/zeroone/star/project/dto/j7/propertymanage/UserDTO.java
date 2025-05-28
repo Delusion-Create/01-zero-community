@@ -5,6 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 import java.util.List;
 
+// 用户领域模型
 @Data
 public class UserDTO implements Serializable {
     public static final String LEVEL_CD_MALL = "03";//商城用户

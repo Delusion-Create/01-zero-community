@@ -1,43 +1,70 @@
 package com.zeroone.star.parkmanage.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
+import com.baomidou.mybatisplus.annotation.TableName;
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class BusinessParkingArea {
-    @TableId(value = "pa_id", type = IdType.ASSIGN_ID)
-    @ApiModelProperty(value = "停车场id",example = "102025051959481447")
+/**
+ * <p>
+ * 
+ * </p>
+ *
+ * @author wuven
+ * @since 2025-05-26
+ */
+@Getter
+@Setter
+@TableName("business_parking_area")
+public class BusinessParkingArea implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 停车场ID
+     */
+    @TableId
     private String paId;
 
-    @ApiModelProperty(value = "业务id",example = "102025051959481447")
+    /**
+     * 业务ID
+     */
     private String bId;
 
-    @ApiModelProperty(value = "小区id",example = "102025051959481447")
+    /**
+     * 小区ID
+     */
     private String communityId;
 
-    @ApiModelProperty(value = "停车场编号",example = "56")
+    /**
+     * 停车场编号
+     */
     private String num;
 
-    @ApiModelProperty(value = "停车场类型",example = "地上停车场")
+    /**
+     * 停车场类型，1001 地上停车场 2001 地下停车场
+     */
     private String typeCd;
 
-    @ApiModelProperty(value = "备注",example = "1")
+    /**
+     * 备注
+     */
     private String remark;
 
+    /**
+     * 创建时间
+     */
     @TableField(fill = FieldFill.INSERT)
-    @ApiModelProperty(value = "创建时间",example = "2025-05-20 15:37:05")
     private LocalDateTime createTime;
 
-    @ApiModelProperty(value = "操作",example = "DEL")
+    /**
+     * 数据状态，添加ADD，修改MOD 删除DEL
+     */
     private String operate;
+
+
 }

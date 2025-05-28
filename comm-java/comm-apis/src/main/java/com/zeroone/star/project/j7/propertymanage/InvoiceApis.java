@@ -2,15 +2,14 @@ package com.zeroone.star.project.j7.propertymanage;
 
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import springfox.documentation.spring.web.json.Json;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
-import com.zeroone.star.project.vo.JsonVO;
+
+import java.util.List;
 
 /**
  * @author neko
@@ -21,7 +20,7 @@ public interface InvoiceApis {
 
     /**
      * 添加发票信息
-     *
+     * @author douya266
      * @param addInvoiceDTO 添加发票信息
      * @return 添加发票信息
      */
@@ -29,7 +28,7 @@ public interface InvoiceApis {
 
     /**
      * 修改发票信息
-     *
+     * @author douya266
      * @param invoiceDTO 修改发票信息
      * @return 修改发票信息
      */
@@ -37,7 +36,7 @@ public interface InvoiceApis {
 
     /**
      * 删除发票信息
-     *
+     * @author douya266
      * @param invoiceId 删除发票信息
      * @return 删除发票信息
      */
@@ -49,18 +48,30 @@ public interface InvoiceApis {
      * @param query 查询条件
      * @return 发票信息列表
      */
-    JsonVO<PageDTO<InvoiceDTO>> queryInvoice(InvoiceQuery query);
+    JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query);
 
     /**
      * 获取发票详细
      *
      * @param applyId 申请Id
+     * @param communityId 小区Id
      * @return 详细发票信息
      */
-    JsonVO<String> queryInvoiceDetail(String applyId);
+    JsonVO<String> queryInvoiceDetail(String applyId,String communityId);
 
+    /**
+     * 登记发票
+     *
+     * @param requestParam 请求参数
+     * @return 登记状态
+     */
     public JsonVO registerInvoiceApply(RegisterInvoiceQuery requestParam);
 
-
+    /**
+     *上传发票
+     *
+     * @param requestParam 请求参数
+     * @return 上传状态
+     */
     public JsonVO uploadInvoicePhoto(InvoicePhotoUploadQuery requestParam);
 }
