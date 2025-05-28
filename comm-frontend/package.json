@@ -38,6 +38,7 @@
 	"devDependencies": {
 		"@antfu/eslint-config": "^4.3.0",
 		"@changesets/cli": "^2.28.1",
+		"@plus-pro-components/resolver": "^0.0.3",
 		"@ruan-cat/commitlint-config": "^1.1.0",
 		"@ruan-cat/domains": "^0.4.1",
 		"@ruan-cat/generate-code-workspace": "^0.4.4",
