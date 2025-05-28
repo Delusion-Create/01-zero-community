@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
 
 /**
  * <p>
@@ -21,9 +22,16 @@ import javax.validation.constraints.Min;
 @ToString
 public class PageQuery {
     @Min(value = 1, message = "页码最小值为1")
-    @ApiModelProperty(value = "查询页码", example = "1")
+    @ApiModelProperty(value = "查询页码", example = "1",required = true)
     private long pageIndex;
+
     @Min(value = 1, message = "条数最小值为1")
-    @ApiModelProperty(value = "查询条数", example = "10")
+    @ApiModelProperty(value = "查询条数", example = "10",required = true)
     private long pageSize;
+
+//    @ApiModelProperty(value = "组织id", example = "742023120517690335")
+//    @NotBlank(message = "组织名称不能为空")
+//    private String orgId;
+//谁多写了个这个,前端说pageIndex和pageSize都要设置为必须字段
+// 加了required和注释了下面那个PageQuery其他没改
 }

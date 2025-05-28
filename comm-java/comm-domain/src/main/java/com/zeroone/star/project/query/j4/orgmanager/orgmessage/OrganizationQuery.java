@@ -11,11 +11,11 @@ import lombok.ToString;
 import javax.validation.constraints.NotBlank;
 /**
  * <p>
- * 描述：获取组织员工列表
+ * 描述：获取组织名称树
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
- * @author Altlia
+ * @author Alisa
  * @version 1.0.0
  */
 @Data

@@ -1,11 +1,6 @@
 package com.zeroone.star.project.j4.datamanager;
 
-import com.zeroone.star.project.dto.ExtendPageDTO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
@@ -15,10 +10,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.*;
-import java.util.Map;
-
 
 /**
  * @Author: dashuai
@@ -34,17 +25,20 @@ public interface PropertyManagementApis {
 
     /**
      * 获取加入小区列表
+     *
+     * @param pageIndex
+     * @param pageSize
      * @param query
      * @return 获取加入小区列表
      */
-    PageDTO<JoinCommunityVO> getJoinCommunityList(JoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getJoinCommunityList(long pageIndex, long pageSize, JoinCommunityQuery query);
 
     /**
      * 获取未加入小区列表
      * @param query
      * @return
      */
-    PageDTO<JoinCommunityVO> getNoJoinCommunityList(NoJoinCommunityQuery query);
+    JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
     /**
      * 成为加入小区
@@ -79,19 +73,11 @@ public interface PropertyManagementApis {
     // 慢慢升空
 
     /**
-     * 条件查询物业公司
+     * 获取物业公司列表（条件+分页接口）
      * @param query
      * @return
      */
-    JsonVO<String> queryCompany(CompanyQuery query);
-
-    /**
-     * 分页查询物业公司
-     *
-     * @param query
-     * @return
-     */
-    JsonVO<PageDTO<CompanyVO>> queryPageCompany(CompanyQuery query);
+    JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query);
 
     /**
      * 新增物业公司
@@ -111,16 +97,29 @@ public interface PropertyManagementApis {
     // 慢慢升空
 
     //叶落孤城
-    @ApiOperation("删除物业公司")
-    @DeleteMapping("/deleteCompany")
-    JsonVO<String> deleteCompany(@RequestBody AllCompanyDTO dto);
 
-    @ApiOperation("限制物业登录")
-    @PutMapping("/limitCompanyLogin")
-    JsonVO<String> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto);
+    /**
+     * 删除物业公司
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> deleteCompany(String companyId);
 
-    @ApiOperation("重置物业密码")
-    @PutMapping("/resetCompanyPassword")
-    JsonVO<String> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto);
+    /**
+     * 限制物业登录
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> limitCompanyLogin(String companyId);
+
+    /**
+     * 重置物业密码
+     *
+     * @param String
+     * @return
+     */
+    JsonVO<String> resetCompanyPassword(String companyId);
     //叶落孤城
 }
