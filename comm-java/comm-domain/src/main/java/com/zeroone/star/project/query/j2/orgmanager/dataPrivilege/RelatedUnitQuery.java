@@ -14,6 +14,6 @@ import lombok.Data;
 public class RelatedUnitQuery extends PageQuery {
     @ApiModelProperty(value = "数据状态",example = "0")
     String statusCd="0";
-    @ApiModelProperty(value = "数据权限",example = "102025051938291445")
+    @ApiModelProperty(value = "数据权限",example = "102025051938291445",required = true)
     String dpId;
 }
