@@ -39,7 +39,7 @@ public class AddRenovationRecordDTO {
     @NotBlank(message = "小区id不能为空")
     private String communityId;
 
-    @ApiModelProperty(value = "状态",example = "3000",required = true,notes = "1000-待审核")
+    @ApiModelProperty(value = "状态",example = "3000",required = true,notes = "1000-待审核 2000-审核不通过 3000-装修中 4000-待验收 5000-验收成功 6000-验收失败")
     @NotBlank(message = "状态不能为空")
     @Pattern(regexp = "^(1000|2000|3000|4000|5000|6000)$",message = "状态只能是1000、2000...6000")
     private String state;

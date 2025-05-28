@@ -36,4 +36,8 @@ public class RenovationRecordDTO extends AddRenovationRecordDTO{
 
     @ApiModelProperty(value = "数据状态",example = "0")
     private String statusCd;
+
+    @ApiModelProperty(value = "状态名称",example = "装修中")
+    private String stateName;
+
 }
