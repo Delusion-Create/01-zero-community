@@ -28,7 +28,7 @@ public class OwnerFeedbackVO {
 
     @ApiModelProperty(value = "创建时间", example = "2025-05-04T20:37:28")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime createTime;
+    private String createTime;
 
 
     @ApiModelProperty(value = "状态描述", example = "跟进中")

@@ -247,7 +247,7 @@ public class IConsoleServiceImpl implements IConsoleService {
                             .roomName(notepad.getRoomName())//  房屋名称
                             .title(notepad.getTitle())       // 反馈内容
                             .state(statusName.equals("W")? "跟进中" : "完成")              // 状态名称
-                            .createTime(notepad.getCreateTime()) // 创建时间
+                            .createTime(String.valueOf(notepad.getCreateTime())) // 创建时间
                             .build();
                     result.add(vo);
                 }
