@@ -35,11 +35,11 @@ public interface ReportMessageApis {
 
 
     /**
-     *
+     * 分页查询报表组件关系
      * @param query
      * @return
      */
-    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList( ReportComponentRelQuery query);
+    public PageDTO<ReportComponentRelVo> queryComponentRelPageList( ReportComponentRelQuery query);
 
 
     /**
