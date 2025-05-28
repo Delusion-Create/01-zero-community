@@ -40,8 +40,8 @@ public class MyCommunityController implements MyCommunityApis {
     @GetMapping("query-my-community")
     @ApiOperation("根据小区id查看入驻小区")
     @Override
-    public JsonVO<IPage<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query) {
-        IPage<MyCommunityVO> myCommunity = myCommunityService.getMyCommunity(query);
+    public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query) {
+        PageDTO<MyCommunityVO> myCommunity = myCommunityService.getMyCommunity(query);
         return JsonVO.success(myCommunity);
     }
 
@@ -66,8 +66,8 @@ public class MyCommunityController implements MyCommunityApis {
     @Override
     @ApiOperation("查看所有入驻小区")
     @GetMapping("query-all-my-community")
-    public JsonVO<IPage<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query) {
-        IPage<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
+    public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query) {
+        PageDTO<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
         return JsonVO.success(allMyCommunity);
     }
 }

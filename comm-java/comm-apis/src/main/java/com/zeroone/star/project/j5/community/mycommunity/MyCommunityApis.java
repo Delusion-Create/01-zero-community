@@ -24,7 +24,7 @@ public interface MyCommunityApis {
      * @param query 查询小区信息的参数
      * @return 我的小区数据展示模型
      */
-    JsonVO<IPage<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query);
+    JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query);
 
     /**
      * 修改入住小区
@@ -38,5 +38,5 @@ public interface MyCommunityApis {
      * @param query 查询我的所有小区信息的参数
      * @return 我的所有小区数据展示模型
      */
-    JsonVO<IPage<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
+    JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
 }
