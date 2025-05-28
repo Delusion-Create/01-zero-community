@@ -8,5 +8,5 @@ import lombok.Data;
 @Data
 public class ModifyOwnerVehicleDTO extends MemberVehicleDTO {
     @ApiModelProperty(value = "车辆id",example = "802023061661080002",required = true)
-    private String carId;
+    private Long id;
 }

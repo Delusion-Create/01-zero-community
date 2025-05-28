@@ -2,6 +2,7 @@ package com.zeroone.star.parkmanage.mapper;
 
 import com.zeroone.star.parkmanage.entity.MemberVehicle;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

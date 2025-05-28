@@ -2,7 +2,10 @@ package com.zeroone.star.parkmanage.service.impl;
 
 import com.zeroone.star.parkmanage.entity.MemberVehicle;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 
 /**
  * <p>
@@ -21,7 +24,7 @@ public interface MsMemberVehicleMapper {
      * @param entity 实体
      * @return DTO
      */
-    MemberVehicleDTO toMemberVehicleDTO(MemberVehicle entity);
+    ModifyOwnerVehicleDTO toMemberVehicleDTO(MemberVehicle entity);
 
     /**
      * 将 DTO 转换为 实体
@@ -29,5 +32,6 @@ public interface MsMemberVehicleMapper {
      * @param dto DTO
      * @return 实体
      */
-    MemberVehicle toMemberVehicle(MemberVehicleDTO dto);
+
+    MemberVehicle toMemberVehicle(ModifyOwnerVehicleDTO dto);
 }

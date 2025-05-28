@@ -146,17 +146,18 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         return null;
     }
     @ApiOperation(value = "修改成员车辆")
-    @PutMapping("add-owner-vehicle")
+    @PutMapping("modify-owner-vehicle")
     @Override
-    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
-       if (memberVehicleService.updateById(ms.toMemberVehicle(dto))){
-           return JsonVO.success(dto.getCarId());
+    public JsonVO<Long> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
+
+        if (memberVehicleService.updateById(ms.toMemberVehicle(dto))){
+           return JsonVO.success(dto.getId());
        }
         return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除成员车辆")
-    @ApiImplicitParam(name = "carId", value = "车辆ID", required = true, example = "802023061661080002")
+    @ApiImplicitParam(name = "id", value = "车辆ID", required = true, example = "802023061661080002")
     @DeleteMapping("delete-owner-vehicle")
     @Override
     public JsonVO<String> deleteOwnerVehicle(String carId){
