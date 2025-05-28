@@ -39,4 +39,6 @@ public class AddInvoiceDTO {
     private String remark;
     @ApiModelProperty(value = "开票内容", example = "1001 账户预存 2002 物业缴费",  required = true)
     private String itemName;
+    @ApiModelProperty(value = "缴费时间(选择费用项时填）", example = "2025-05-14 19:40:51")
+    private String payTime;
 }
