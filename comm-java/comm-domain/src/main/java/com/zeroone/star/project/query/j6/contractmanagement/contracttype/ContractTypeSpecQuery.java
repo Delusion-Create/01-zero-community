@@ -1,5 +1,7 @@
 package com.zeroone.star.project.query.j6.contractmanagement.contracttype;
 
+import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,9 +13,8 @@ import lombok.NoArgsConstructor;
  * @version 1.0
  */
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class ContractTypeSpecQuery {
+@ApiModel("合同扩展信息对象")
+public class ContractTypeSpecQuery  extends PageQuery {
     @ApiModelProperty(value = "合同类型拓展名",example = "eee")
     private String specName;
     @ApiModelProperty(value = "规格是否展示",example = "是")
@@ -22,9 +23,4 @@ public class ContractTypeSpecQuery {
     private String contractTypeId;
     @ApiModelProperty(value = "规格ID",example = "822020101329660070")
     private String specCd;
-    @ApiModelProperty(value = "页码",example = "1")
-    private Integer page;
-    @ApiModelProperty(value = "条数",example = "10")
-    private Integer row;
-
 }

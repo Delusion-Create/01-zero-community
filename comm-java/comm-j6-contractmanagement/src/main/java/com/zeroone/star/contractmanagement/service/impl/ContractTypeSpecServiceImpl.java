@@ -59,7 +59,7 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         }
 
         // 设置分页参数
-        Page<ContractTypeSpec> ContractTypeSpecPage = new Page<>(condition.getPage(), condition.getRow());
+        Page<ContractTypeSpec> ContractTypeSpecPage = new Page<>(condition.getPageIndex(), condition.getPageSize());
 
         // 执行分页查询
         Page<ContractTypeSpec> resultPage = contractTypeSpecMapper.selectPage(ContractTypeSpecPage, wrapper);
