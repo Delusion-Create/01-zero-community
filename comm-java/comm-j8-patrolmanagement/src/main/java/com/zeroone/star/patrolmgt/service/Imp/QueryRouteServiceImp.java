@@ -9,10 +9,15 @@ import com.zeroone.star.patrolmgt.mapper.QueryRouteMapper;
 import com.zeroone.star.patrolmgt.service.QueryRouteService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteNameDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
 
 @Service
 public class QueryRouteServiceImp extends ServiceImpl<QueryRouteMapper, zhangyvsen_InspectionRoute> implements QueryRouteService {
@@ -25,23 +30,41 @@ public class QueryRouteServiceImp extends ServiceImpl<QueryRouteMapper, zhangyvs
         Page<zhangyvsen_InspectionRoute> page = new Page<zhangyvsen_InspectionRoute>(query.getPageIndex(),query.getPageSize());
         QueryWrapper<zhangyvsen_InspectionRoute> wrapper = new QueryWrapper<zhangyvsen_InspectionRoute>();
         //当查询条件为空时，查询所有数据
-        if (query.getRouteName()==null&&query.getSeq()==null&&query.getSeq()==null) {
-            Page<zhangyvsen_InspectionRoute> pageResult = baseMapper.selectPage(page,null);
+        if (query.getRouteName()==null&&query.getSeq()==null&&query.getInspectionRouteId()==null) {
+            wrapper.eq("community_id", query.getCommunityId());
+            Page<zhangyvsen_InspectionRoute> pageResult = baseMapper.selectPage(page,wrapper);
             return PageDTO.create(page, src-> msInspectionRouteMapper.toDTO(src));
         }
 
         //构建查询条件
+        //社区id不能为空
+        if (StringUtils.isBlank(query.getCommunityId())) {
+            throw new IllegalArgumentException("communityId 不能为空");
+        }
         wrapper
-                .like(StringUtils.isNotBlank(query.getInspectionRouteId()), "inspection_route_id", query.getInspectionRouteId())
-                .or()
-                .like(StringUtils.isNotBlank(query.getRouteName()), "route_name", query.getRouteName())
-                .or()
-                .like(StringUtils.isNotBlank(query.getSeq()), "seq", query.getSeq());
-
+                .eq(StringUtils.isNotBlank(query.getCommunityId()), "community_id", query.getCommunityId())
+                    .eq( "inspection_route_id", query.getInspectionRouteId())
+                        .or()
+                    .eq( "route_name", query.getRouteName())
+                        .or()
+                    .eq( "seq", query.getSeq());
         //查询结果
         Page<zhangyvsen_InspectionRoute> pageResult = baseMapper.selectPage(page,wrapper);
         //返回结果
         return PageDTO.create(pageResult, src-> msInspectionRouteMapper.toDTO(src));
     }
 
+    @Override
+    public List<String> listRouteName(RouteNameQuery query) {
+        //构建查询对象
+        QueryWrapper wrapper=new QueryWrapper<>();
+        wrapper
+                .select("route_name")
+                .eq("community_id",query.getCommunityId());
+        // 查询结果并转换为 List<String>
+        List<String> routeNames = baseMapper.selectObjs(wrapper);
+        return routeNames;
+
+
+    }
 }

@@ -7,5 +7,5 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface QueryRouteMapper extends BaseMapper<zhangyvsen_InspectionRoute>{
-    RouteDTO toDTO(zhangyvsen_InspectionRoute entity);
+
 }
