@@ -111,25 +111,6 @@ public class RenovationRecordController implements RenovationRecordApis {
     }
 
     @SneakyThrows
-    @ApiOperation(value = "下载图片")
-    @GetMapping(value = "/file/download", produces = "image/png")
-    public ResponseEntity<byte[]> downloadImage(String group, String storageId) {
-        // 下载文件
-        byte[] bytes = dfs.downloadFile(FastDfsFileInfo.builder().group(group).storageId(storageId).build());
-        if (bytes == null) {
-            return ResponseEntity.notFound().build();
-        }
-        // 构建响应数据
-        HttpHeaders headers = new HttpHeaders();
-        // 设置附件名称
-        String filename = "img-" + DateTime.now().toString("yyyyMMddHHmmssS") + ".png";
-        headers.setContentDispositionFormData("attachment", filename);
-        headers.setContentType(MediaType.IMAGE_PNG);
-        // 响应数据
-        return new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);
-    }
-
-    @SneakyThrows
     @ApiOperation(value = "删除文件")
     @DeleteMapping("/file/delete")
     @ResponseBody
