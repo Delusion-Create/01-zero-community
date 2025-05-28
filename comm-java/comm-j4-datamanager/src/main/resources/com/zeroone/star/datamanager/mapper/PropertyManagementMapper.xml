@@ -77,20 +77,26 @@
     </select>
     <select id="queryJoinCommunityList"
             resultType="com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO">
-        select s_community.community_id, name, address, city_code, state from s_community left join s_community_member
+        select s_community.community_id as communityId,
+               name as communityName,
+               address as communityAddress,
+               city_code as cityCode,
+               state
+        from s_community left join s_community_member
             on s_community.community_id = s_community_member.community_id
        <where>
-           and s_community_member.community_member_id = #{query.communtiyMemberId}
-           <if test="query.communityMemberId != null and query.communityMemberId != ‘'">
+           and s_community_member.community_member_id = #{query.communityMemberId}
+           <if test="query.communityId != null and query.communityId != ''">
                 and s_community.community_id = #{query.communityId}
            </if>
-           <if test="query.communityName != null and query.communityName != ‘'">
+           <if test="query.communityName != null and query.communityName != ''">
                 and s_community.name like concat('%',#{query.communityName},'%')
            </if>
-               and s_community.status_cd == '0'
+               and s_community.status_cd = '0'
        </where>
-        limit #{pageIndex}-1, #{pageSize}
+        limit #{pageIndex}, #{pageSize}
     </select>
+
 
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">

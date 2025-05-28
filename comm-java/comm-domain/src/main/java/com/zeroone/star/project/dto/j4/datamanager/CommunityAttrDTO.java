@@ -5,9 +5,9 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 修改小区属性
+ * 小区属性
  */
-@ApiModel("修改小区属性")
+@ApiModel("小区属性")
 @Data
 public class CommunityAttrDTO {
     @ApiModelProperty(value = "小区id", example = "2022092200930358", required = true)

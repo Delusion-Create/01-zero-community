@@ -11,6 +11,8 @@ import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
+import java.util.List;
+
 /**
  * @Author: dashuai
  * @Description:
@@ -38,15 +40,15 @@ public interface PropertyManagementApis {
      * @param query
      * @return
      */
-    JsonVO<PageDTO<JoinCommunityVO>> getNoJoinCommunityList(NoJoinCommunityQuery query);
+    JsonVO<List<String>> getNoJoinCommunityList(NoJoinCommunityQuery query);
 
     /**
-     * 成为加入小区
+     * 添加加入小区
      * @param dto
      * @return ok
      */
 
-    JsonVO<String> becomeJoinCommunity(ToJoinCommunityDTO dto);
+    JsonVO<String> addJoinCommunity(CommunityAttrDTO dto);
 
     /**
      * 退出小区
