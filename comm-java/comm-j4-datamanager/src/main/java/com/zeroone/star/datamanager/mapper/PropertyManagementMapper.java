@@ -1,7 +1,6 @@
 package com.zeroone.star.datamanager.mapper;
 
-import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -45,7 +44,7 @@ public interface PropertyManagementMapper {
     void updateJoinCommunity(String communityId);
 
 
-    void updateCommunityAttr(CommunityAttrDTO dto);
+    void updateCommunityAttr(CommunityMenuGroupDTO dto);
 
 
 }

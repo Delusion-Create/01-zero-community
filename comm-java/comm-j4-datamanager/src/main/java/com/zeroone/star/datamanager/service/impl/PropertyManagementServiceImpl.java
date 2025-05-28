@@ -1,18 +1,16 @@
 package com.zeroone.star.datamanager.service.impl;
 
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -114,7 +112,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      */
     @Override
     @Transactional
-    public void becomeJoinCommunity(CommunityAttrDTO dto) {
+    public void becomeJoinCommunity(CommunityMenuGroupDTO dto) {
         // 加入小区
         propertyManagementMapper.updateJoinCommunity(dto.getCommunityId());
         // 更新小区功能

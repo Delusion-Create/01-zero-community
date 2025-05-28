@@ -48,7 +48,7 @@ public interface PropertyManagementApis {
      * @return ok
      */
 
-    JsonVO<String> addJoinCommunity(CommunityAttrDTO dto);
+    JsonVO<String> addJoinCommunity(CommunityMenuGroupDTO dto);
 
     /**
      * 退出小区
@@ -62,14 +62,14 @@ public interface PropertyManagementApis {
      * @param query
      * @return 小区属性
      */
-    JsonVO<CommunityAttrVO> getCommunityAttr(CommunityMenuGroupQuery query);
+    JsonVO<CommunityAttrVO> getCommunityMenuGroup(CommunityMenuGroupQuery query);
 
     /**
      * 修改小区属性
      * @param dto
      * @return ok
      */
-    JsonVO<String> updateCommunityAttr(CommunityAttrDTO dto);
+    JsonVO<String> updateCommunityMenuGroup(CommunityMenuGroupDTO dto);
     //玺朽
 
     // 慢慢升空

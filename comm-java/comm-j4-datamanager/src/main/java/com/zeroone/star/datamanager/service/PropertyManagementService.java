@@ -2,7 +2,7 @@ package com.zeroone.star.datamanager.service;
 
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -52,5 +52,5 @@ public interface PropertyManagementService {
      * 添加小区
      * @param dto
      */
-    void becomeJoinCommunity(CommunityAttrDTO dto);
+    void becomeJoinCommunity(CommunityMenuGroupDTO dto);
 }
