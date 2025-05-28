@@ -91,5 +91,5 @@ int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
 
 int RepairSettingDAO::deleteById(std::string id)
 {
-
+	return {};
 }

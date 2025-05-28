@@ -1,68 +1,68 @@
-#include "stdafx.h"
-#include "RepairSettingController.h"
-#include "../../service/repair-setting/RepairSettingService.h"
-#include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
-
-RepairSettingGetPageJsonVO::Wrapper RepairSettingController::executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
-{
-	// 定义一个Service
-	RepairSettingService service;
-	// 查询数据
-	auto result = service.listAll(userQuery);
-	// 响应结果
-	auto jvo = RepairSettingGetPageJsonVO::createShared();
-	jvo->success(result);
-	return jvo;
-}
-StringJsonVO::Wrapper RepairSettingController::execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload)
-{
-	// 定义返回数据对象
-	auto jvo = StringJsonVO::createShared();
-	// 参数校验
-	// 非空校验
-	if (!dto->repair_type_name)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-	// 定义一个Service
-	RepairSettingService service;
-	// 执行数据新增
-	dto->setPayload(&payload);
-	std::string id = service.saveData(dto);
-	if (id != "") {
-		jvo->success(id);
-	}
-	else
-	{
-		jvo->fail("");
-	}
-	//响应结果
-	return jvo;
-}
-
-StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload)
-{
-	// 定义返回数据对象
-	auto jvo = StringJsonVO::createShared();
-	if (!dto->repair_type_name)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-	// 定义一个Service
-	RepairSettingService service;
-	// 执行数据修改
-	dto->setPayload(&payload);
-	// 瞎写的，本来要传个id
-	if (service.updateData(dto))
-	{
-		jvo->success("1");
-	}
-	else
-	{
-		jvo->fail("0");
-	}
-	// 响应结果
-	return jvo;
-}
+//#include "stdafx.h"
+//#include "RepairSettingController.h"
+//#include "../../service/repair-setting/RepairSettingService.h"
+//#include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
+//
+//RepairSettingGetPageJsonVO::Wrapper RepairSettingController::executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
+//{
+//	// 定义一个Service
+//	RepairSettingService service;
+//	// 查询数据
+//	auto result = service.listAll(userQuery);
+//	// 响应结果
+//	auto jvo = RepairSettingGetPageJsonVO::createShared();
+//	jvo->success(result);
+//	return jvo;
+//}
+//StringJsonVO::Wrapper RepairSettingController::execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload)
+//{
+//	// 定义返回数据对象
+//	auto jvo = StringJsonVO::createShared();
+//	// 参数校验
+//	// 非空校验
+//	if (!dto->repair_type_name)
+//	{
+//		jvo->init(nullptr, RS_PARAMS_INVALID);
+//		return jvo;
+//	}
+//	// 定义一个Service
+//	RepairSettingService service;
+//	// 执行数据新增
+//	dto->setPayload(&payload);
+//	std::string id = service.saveData(dto);
+//	if (id != "") {
+//		jvo->success(id);
+//	}
+//	else
+//	{
+//		jvo->fail("");
+//	}
+//	//响应结果
+//	return jvo;
+//}
+//
+//StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload)
+//{
+//	// 定义返回数据对象
+//	auto jvo = StringJsonVO::createShared();
+//	if (!dto->repair_type_name)
+//	{
+//		jvo->init(nullptr, RS_PARAMS_INVALID);
+//		return jvo;
+//	}
+//	// 定义一个Service
+//	RepairSettingService service;
+//	// 执行数据修改
+//	dto->setPayload(&payload);
+//	// 瞎写的，本来要传个id
+//	if (service.updateData(dto))
+//	{
+//		jvo->success("1");
+//	}
+//	else
+//	{
+//		jvo->fail("0");
+//	}
+//	// 响应结果
+//	return jvo;
+//}

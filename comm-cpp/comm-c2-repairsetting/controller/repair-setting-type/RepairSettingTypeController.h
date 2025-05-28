@@ -2,8 +2,8 @@
 #ifndef _REPAIRSETTINGTYPECONTROLLER_H_
 #define _REPAIRSETTINGTYPECONTROLLER_H_
 #include "oatpp-swagger/Types.hpp"
-#include "domain/query/repair-setting/RepairSettingQuery.h"
-#include "domain/vo/repair-setting/RepairSettingVO.h"
+#include "../../domain/query/repair-setting-type/RepairSettingQuery.h"
+#include "../../domain/vo/repair-setting-type/RepairSettingVO.h"
 #include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
 using namespace oatpp;
 

@@ -3,7 +3,7 @@
 #define _REPAIRSETTINGVO_H_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/repair-setting/RepairSettingDTO.h"
+#include "../../dto/repair-setting-type/RepairSettingDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 

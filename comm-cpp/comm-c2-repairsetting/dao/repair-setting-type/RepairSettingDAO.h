@@ -2,8 +2,8 @@
 #ifndef _RepairSettingDAO_H_
 #define _RepairSettingDAO_H_
 #include "BaseDAO.h"
-#include "../../domain/do/repair-setting/RepairSettingDO.h"
-#include "../../domain/query/repair-setting/RepairSettingQuery.h"
+#include "../../domain/do/repair-setting-type/RepairSettingDO.h"
+#include "../../domain/query/repair-setting-type/RepairSettingQuery.h"
 
 /**
  * 报修列表数据库操作实现

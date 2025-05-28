@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "RepairSettingTypeController.h"
-#include "../../service/repair-setting/RepairSettingService.h"
+#include "../../service/repair-setting-type/RepairSettingService.h"
 #include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
 
 RepairSettingGetPageJsonVO::Wrapper RepairSettingController::executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
@@ -83,4 +83,3 @@ ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettin
 
 	return {};
 }
-

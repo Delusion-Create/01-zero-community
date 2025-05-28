@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "RepairSettingService.h"
-#include "../../dao/repair-setting/RepairSettingDAO.h"
+#include "../../dao/repair-setting-type/RepairSettingDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 #include "../../../lib-common/include/id/SnowFlake.h"
