@@ -39,10 +39,13 @@ public class ReportMessageController implements ReportMessageApis {
     @Override
     public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
         PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        if (voPageDTO.getRows().isEmpty()) {
+            return JsonVO.fail(null);
+        }
         return JsonVO.success(voPageDTO);
     }
 
-    @PostMapping("/add-reportmessage")
+    @PostMapping("/add-report-message")
     @ApiOperation(value = "新增报表信息")
     @Override
     public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
@@ -53,8 +56,6 @@ public class ReportMessageController implements ReportMessageApis {
         }
         return JsonVO.fail(null);
     }
-
-
     @GetMapping("/component-rel/pageList")
     @ApiOperation("分页获取关联组件列表")
     @Override
