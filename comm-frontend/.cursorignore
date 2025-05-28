@@ -53,3 +53,5 @@ style
 
 # 忽略全部的例子 避免过度索引
 examples
+# 允许索引原版项目的例子
+!examples/01s-origin
