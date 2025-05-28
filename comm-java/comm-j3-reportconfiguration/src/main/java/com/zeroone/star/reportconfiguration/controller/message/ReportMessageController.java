@@ -47,12 +47,14 @@ public class ReportMessageController implements ReportMessageApis {
 
 
     @GetMapping("/component-rel/pageList")
-    @ApiOperation("获取关联组件列表")
+    @ApiOperation("分页获取关联组件列表")
     @Override
-    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(ReportComponentRelQuery query) {
+    public PageDTO<ReportComponentRelVo> queryComponentRelPageList(ReportComponentRelQuery query) {
 
-        List<ReportComponentRelVo> reportComponentRelVos = reportCustomComponentRel.ComponentRelPageList(query);
-        return JsonVO.success(reportComponentRelVos);
+        PageDTO<ReportComponentRelVo> reportComponentRelVoPageDTO = reportCustomComponentRel.ComponentRelPageList(query);
+
+        return reportComponentRelVoPageDTO;
+
     }
 
     @PostMapping("/save-component-rel")

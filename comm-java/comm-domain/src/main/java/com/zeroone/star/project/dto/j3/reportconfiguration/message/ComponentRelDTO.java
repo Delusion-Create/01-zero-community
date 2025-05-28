@@ -14,9 +14,6 @@ public class ComponentRelDTO {
     @ApiModelProperty(value = "报表编号", example = "1020211112807918355")
     private String customId;
 
-    @ApiModelProperty(value = "组件名称", example = "业主房屋费用统计")
-    private String componentName;
-
     @ApiModelProperty(value = "序号", example = "1")
     private int seq;
 }
