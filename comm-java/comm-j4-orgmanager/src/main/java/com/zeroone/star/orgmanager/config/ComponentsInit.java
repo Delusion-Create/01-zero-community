@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @ComponentScan({
         "com.zeroone.star.project.components.fastdfs",
+        "com.zeroone.star.project.config.redis",
 })
 public class ComponentsInit {
 }

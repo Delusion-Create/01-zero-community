@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.service.impl;
+package com.zeroone.star.orgmanager.service.Impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -18,6 +18,7 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.mapstruct.Mapper;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -31,6 +32,7 @@ import com.zeroone.star.orgmanager.entity.UUser;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
+import com.alibaba.fastjson2.JSON;
 
 
 import java.util.List;
@@ -56,6 +58,9 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
     @Resource
     FastDfsClientComponent dfs;
 
+    @Resource
+    RedisTemplate<String, String> redisTemplate;
+
     /**
      * 删除员工
      * @param userId 员工的user_id字段
@@ -63,7 +68,6 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      */
     @Override
     public String deleteEmployee(String userId) {
-        log.info("deleteEmployee:userId:", userId);
         try{
             LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
             lambdaUpdateWrapper.set(UUser::getStatusCd,1).eq(UUser::getUserId,userId);
@@ -165,7 +169,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
             uUser.setUserId(userId);
             String relCd = employeeMapper.selectRelCd(addEmployeeDTO.getJob());
             String orgId = employeeMapper.selectOrgId(addEmployeeDTO.getAssociatedOrg());
-            String bId = getRandomId("20");;
+            String bId = getRandomId("20");
             String storeId = "400000000000000001";
             UOrgStaffRel uOrgStaffRel = new UOrgStaffRel(
                     getRandomId("84"),bId,orgId,userId,relCd,now,"0",storeId
@@ -205,7 +209,6 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      */
     @Override
     public String modifyEmployee(ModifyEmployeeDTO modifyEmployeeDTO) {
-
         try{
             LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = getModifyEmployeeLambdaUpdateWrapper(modifyEmployeeDTO);
             if(lambdaUpdateWrapper != null) employeeMapper.update(null, lambdaUpdateWrapper);
@@ -305,6 +308,9 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
     }
 
     private List<EmpAuthTreeVO> getEmpAuth(String domain){
+        //先从redis中查找
+        String authJson = redisTemplate.opsForValue().get("EmpAuth_"+domain);
+        if(authJson != null) return JSON.parseArray(authJson, EmpAuthTreeVO.class);
         List<EmpAuthTreeVO> rootNodes = new ArrayList<>();
         Map<String,EmpAuthTreeVO> nodeMap = new HashMap<>();
         List<EmpAuthTreeVO> nodes = new ArrayList<>();
@@ -350,7 +356,8 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
                 }
             }
         }
-
+        authJson = JSON.toJSONString(rootNodes);
+        redisTemplate.opsForValue().set("EmpAuth_"+domain,authJson);
         return rootNodes;
     }
 
