@@ -89,6 +89,7 @@ const pureTableProps = ref<PureTableProps>({
 <template>
 	<section class="index-root">
 		<h2>取消费用</h2>
+		<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 		<PureTable :="pureTableProps">
 			<template #operation="{ row }">
 				<ElButton type="default">{{ transformI18n($t("欠费缴费")) }}</ElButton>
