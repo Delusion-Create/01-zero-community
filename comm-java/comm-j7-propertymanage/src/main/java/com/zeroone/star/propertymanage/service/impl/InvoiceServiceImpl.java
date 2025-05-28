@@ -102,7 +102,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                     continue; // 跳过空文件
                 }
 
-                String fileId = UUID.randomUUID().toString().replace("-", ""); // 为每个文件生成唯一ID
+                String fileId = UUID.randomUUID().toString().replace("-", "").substring(0, 30); // 为每个文件生成唯一ID
                 String suffix = "";
                 // 获取文件后缀名
                 if (originalFileName != null && originalFileName.contains(".")) {
@@ -117,8 +117,6 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                 }
                 logger.debug("文件 {} (原始名: {}) 上传到FastDFS成功，group: {}, storageId: {}", fileId, originalFileName, fastDfsFileInfo.getGroup(), fastDfsFileInfo.getStorageId());
 
-                // 构建 FastDFS 文件存储路径 (group/storageId)
-                // String fastDfsFileSavePath = fastDfsFileInfo.getGroup() + "/" + fastDfsFileInfo.getStorageId();
                 String fastDfsFileSavePath = fastDfsClientComponent.fetchUrl(fastDfsFileInfo, serverUrl, true);
 
                 /** 保存文件元数据到 hc_file 表 **/
@@ -149,7 +147,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
                 /** 创建 FileRelPo 记录文件与发票申请的关联 **/
                 FileRelDO fileRelDO = FileRelDO.builder()
-                        .fileRelId(UUID.randomUUID().toString().replace("-", ""))
+                        .fileRelId(UUID.randomUUID().toString().replace("-", "").substring(0, 30))
                         .bId("-1")
                         .relTypeCd(FILE_REL_TYPE_INVOICE_IMAGE)
                         .saveWay(FILE_SAVE_WAY_FASTDFS)

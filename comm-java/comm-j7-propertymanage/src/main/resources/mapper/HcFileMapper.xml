@@ -10,9 +10,9 @@
     <!-- 参数类型使用 Map -->
     <insert id="saveFile" parameterType="map">
         insert into hc_file(
-            file_id, community_id, file_name, suffix, create_time, status_cd
+            file_id, community_id, file_name, suffix, create_time, status_cd, context
         ) values (
-                     #{fileId}, #{communityId}, #{fileName}, #{suffix}, #{createTime}, #{statusCd}
+                     #{fileId}, #{communityId}, #{fileName}, #{suffix}, #{createTime}, #{statusCd}, "invoice_photo"
                  )
     </insert>
 </mapper>
