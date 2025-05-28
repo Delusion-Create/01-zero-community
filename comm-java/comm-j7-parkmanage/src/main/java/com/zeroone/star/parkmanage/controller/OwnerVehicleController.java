@@ -8,6 +8,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ImportVehicleResultVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
+
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -86,7 +89,6 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/query-vehicle-info")
     @Override
     public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
-        // TODO: 实现查询单辆车辆基础信息逻辑
         // 1. 参数校验 (车牌号)
         if (query == null || query.getCarId() == null || query.getCarId().trim().isEmpty()) {
             return JsonVO.fail(null);
@@ -123,7 +125,16 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         }
         
         // 2. 调用服务层处理导入，传入文件流。服务层需要解析Excel，并根据导入字段（车牌号、业主名称、手机号、车辆品牌、车辆类型、颜色、停车场、车位、起租时间、截止时间、停车场类型、车位状态）进行业务处理和数据插入/更新。
-        // ImportVehicleResultVO result = ownerVehicleService.importVehicle(file.getInputStream());
+        ImportVehicleResultVO result = null;
+        try {
+            result = ownerVehicleService.importVehicle(file.getInputStream());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if (result == null) {
+            return JsonVO.fail("导入失败");
+        }
         
         // 3. 返回导入结果
         return JsonVO.success("导入成功"); // 占位符返回

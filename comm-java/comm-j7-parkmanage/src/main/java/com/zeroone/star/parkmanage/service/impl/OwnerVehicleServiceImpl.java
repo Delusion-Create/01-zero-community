@@ -1,5 +1,6 @@
 package com.zeroone.star.parkmanage.service.impl;
 
+import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
@@ -7,11 +8,14 @@ import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ImportVehicleResultVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
+
+import java.io.InputStream;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
@@ -239,5 +243,23 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
 
         return vehicleVO;
+    }
+
+    @Override
+    public ImportVehicleResultVO importVehicle(InputStream inputStream) {
+        //  TODO: 实现导入逻辑
+        // 使用Excel工具读取文件内容，例如EasyExcel
+
+
+        //检验内容是否合法
+
+
+
+        //检验数据是否重复
+
+
+        //插入数据库
+
+        return null;
     }
 }

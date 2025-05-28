@@ -32,7 +32,7 @@ public class OwnerVehicleVO implements Serializable {
     @ApiModelProperty(value = "起租时间", example = "2025-05-16 00:00:00")
     private String startTime;
 
-    @ApiModelProperty(value = "结束时间", example = "2050-01-01 00:00:00")
+    @ApiModelProperty(value = "结租时间", example = "2050-01-01 00:00:00")
     private String endTime;
 
     @ApiModelProperty(value = "备注", example = "www1241")
@@ -47,7 +47,7 @@ public class OwnerVehicleVO implements Serializable {
     @ApiModelProperty(value = "关联房屋", example = "1号楼-101")
     private String room;
 
-    @ApiModelProperty(value = "车辆类型名称", example = "家用小汽车")
+    @ApiModelProperty(value = "车牌类型", example = "家用小汽车")
     private String carTypeName;
 
     @ApiModelProperty(value = "停车场名称", example = "东区停车场")
