@@ -8,13 +8,13 @@ import lombok.Data;
 @TableName("m_menu_org")
 public class MMenuOrg {
     @TableId
-    private String mId;
-    private String name;
-    private String pId;
+    private String mId; // 菜单ID
     private String gId;
+    private String pId; // 权限ID
+    private String name;
     private String url;
     private Integer seq;
     private String createTime;
+    private String statusCd;
     private String isShow;
-    private String statusCd;//0=在用，1=失效
 }

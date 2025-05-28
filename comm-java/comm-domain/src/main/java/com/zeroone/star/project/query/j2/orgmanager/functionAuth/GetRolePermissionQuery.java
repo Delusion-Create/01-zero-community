@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 public class GetRolePermissionQuery {
     @ApiModelProperty(value = "指定角色Id", example = "6002",required = true)
     private String pgId;
-    @ApiModelProperty(value = "商户类型id", example = "111",required = false)
+    @ApiModelProperty(value = "商户类型id--用来查询出不同的菜单树", example = "111",required = false)
     private String storeId;
-
 }

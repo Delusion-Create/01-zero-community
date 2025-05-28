@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 public class GetMenuTreeQuery {
     @ApiModelProperty(value = "商户类型id--用来查询出不同的菜单树", example = "111",required = true)
     private String storeId;
-    @ApiModelProperty(value = "角色种类", example = "User",required = false)
+    @ApiModelProperty(value = "角色种类--user,admin", example = "User",required = false)
     private String roleType;
 }
 
