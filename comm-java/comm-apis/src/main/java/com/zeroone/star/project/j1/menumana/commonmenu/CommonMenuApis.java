@@ -7,19 +7,21 @@ import com.zeroone.star.project.dto.j1.menumana.commonmenu.MixMenuDTO;
 import com.zeroone.star.project.query.j1.menumana.commonmenu.CommonMenuQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+import java.util.List;
+
 public interface CommonMenuApis {
     /**
      * 分页查询菜单
      * @param query 查询常用菜单数据对象
      * @return 查询结果
      */
-    JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query);
+    JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query) throws Exception;
 
     /**
      * 查询所有菜单组-菜单名称
      * @return
      */
-    JsonVO<MixMenuDTO> queryMixMenu();
+    JsonVO<List<MixMenuDTO>> queryMixMenu();
 
     /**
      * 添加常用菜单

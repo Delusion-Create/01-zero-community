@@ -1,8 +1,9 @@
 package com.zeroone.star.menumana.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
+
+import java.sql.Date;
 
 @Getter
 @Setter
@@ -10,11 +11,11 @@ import lombok.*;
 public class UserMenu {
     private String muId;
     private String mId;
-    private String stuffId;
+    private String staffId;
     private String name;
     private String icon;
     private String url;
     private String seq;
-    private String createTime;
+    private Date createTime;
     private String statusCd;
 }

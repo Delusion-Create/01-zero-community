@@ -21,6 +21,9 @@ public class CommonMenuDTO {
     @ApiModelProperty(value = "图标id",example = "fa fa-female",required = true)
     private String icon;
 
+    @ApiModelProperty(value = "url地址",example = "/#/pages/common/enterCommunity",required = true)
+    private String url;
+
     @ApiModelProperty(value = "列顺序",example = "1",required = true)
     private String seq;
 }
