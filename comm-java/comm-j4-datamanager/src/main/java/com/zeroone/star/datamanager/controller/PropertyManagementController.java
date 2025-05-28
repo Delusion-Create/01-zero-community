@@ -4,7 +4,7 @@ import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
-import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
+import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
@@ -70,8 +70,8 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation("获取小区功能")
-    @GetMapping("/getCommunityAttrList/{communityId}")
-    public JsonVO<CommunityAttrVO> getCommunityAttr(CommunityAttrQuery query) {
+    @GetMapping("/getCommunityMenuGroupList/{communityId}")
+    public JsonVO<CommunityAttrVO> getCommunityAttr(CommunityMenuGroupQuery query) {
         return null;
     }
 
