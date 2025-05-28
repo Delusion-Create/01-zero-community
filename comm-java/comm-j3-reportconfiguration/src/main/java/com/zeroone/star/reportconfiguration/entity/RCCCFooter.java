@@ -21,6 +21,7 @@ import lombok.Setter;
 @TableName("report_custom_component_footer")
 public class RCCCFooter implements Serializable{
     
+    @TableId(value = "footer_id")
     private String footerId;
     
     private String componentId;

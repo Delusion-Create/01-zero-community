@@ -2,6 +2,7 @@ package com.zeroone.star.reportconfiguration.entity;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
 import io.swagger.annotations.ApiModelProperty;
@@ -19,6 +20,7 @@ public class ReportGroupDO implements Serializable {
     }
 
     @ApiModelProperty(value = "组ID",example = "102021111007300001")
+    @TableId
     private String group_id;
 
     @ApiModelProperty(value = "组名称",example = "报修报表")
@@ -30,7 +32,7 @@ public class ReportGroupDO implements Serializable {
     @ApiModelProperty(value = "描述",example = "报修报表1")
     private String remark;
 
-    @TableField(fill = FieldFill.INSERT)
+//    @TableField(fill = FieldFill.INSERT)
     @ApiModelProperty(value = "创表时间",example = "2021-11-10 00:52:57")
     private String create_time;
 

@@ -14,7 +14,7 @@ public class MessageQuery extends PageQuery {
     @ApiModelProperty(value = "报表编号", example = "1020211112807918355")
     private String customId;
 
-    @ApiModelProperty(value = "组编号", example = "报修报表")
+    @ApiModelProperty(value = "组编号", example = "102021111007300001")
     private String groupId;
 
     @ApiModelProperty(value = "选项标题", example = "报修分项表")

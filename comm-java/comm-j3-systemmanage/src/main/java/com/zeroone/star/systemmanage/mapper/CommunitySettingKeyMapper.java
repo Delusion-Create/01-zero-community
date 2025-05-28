@@ -2,6 +2,7 @@ package com.zeroone.star.systemmanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.systemmanage.entity.CommunitySettingKey;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import com.zeroone.star.project.dto.j3.systemmanage.communitysetting.CommunitySettingKeyDTO;
 
@@ -10,6 +11,7 @@ import java.util.List;
 /**
  * 小区设置值Mapper
  */
+@Mapper
 public interface CommunitySettingKeyMapper extends BaseMapper<CommunitySettingKey> {
 
     /**

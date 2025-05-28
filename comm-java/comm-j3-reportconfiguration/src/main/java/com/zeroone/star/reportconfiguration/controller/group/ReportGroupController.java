@@ -29,14 +29,14 @@ public class ReportGroupController implements ReportGroupApis {
     @Resource
     IReportGroupService iReportGroupService;
     @ApiOperation("获取报表组列表（条件+分页）")
-    @PostMapping
+    @GetMapping("query-all")
     @Override
     public JsonVO<PageDTO<ReportGroupVO>> queryAll(@RequestBody(required = false) ReportGroupQuery query) {
         return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
     @ApiOperation("获取报表组名称列表")
-    @GetMapping("query-reportcomponentname")
+    @GetMapping("query-report-component-name")
     @Override
     public JsonVO<List<ReportGroupVO>> queryReportConfigurationName() {
         return JsonVO.success(iReportGroupService.getGroupNameList());
@@ -45,14 +45,16 @@ public class ReportGroupController implements ReportGroupApis {
     @PostMapping ("/add-group")
     @Override
     public JsonVO<String> addGroup(@RequestBody AddGroupDTO addGroupDTO) {
-        return null;
+        iReportGroupService.saveGroup(addGroupDTO);
+        return JsonVO.success("添加成功");
     }
 
     @ApiOperation(value = "修改报表组")
     @PutMapping("/modify-group")
     @Override
     public JsonVO<String> modifyGroup(@RequestBody GroupDTO groupDTO) {
-        return null;
+        iReportGroupService.updateGroup(groupDTO);
+        return JsonVO.success("修改成功");
     }
 
     @ApiOperation(value = "删除报表组")
@@ -60,6 +62,7 @@ public class ReportGroupController implements ReportGroupApis {
     @DeleteMapping("/remove-group")
     @Override
     public JsonVO<String> removeGroup(String groupId) {
-        return null;
+        iReportGroupService.removeGroup(groupId);
+        return JsonVO.success("删除成功");
     }
 }
