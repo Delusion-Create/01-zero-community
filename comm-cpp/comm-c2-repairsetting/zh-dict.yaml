@@ -77,8 +77,8 @@ repairsetting:
     staff-name: 维修师傅姓名
     summary-query-all: 查询符合条件的所有维修师傅的名字
     default-repair-type-name: 请输入维修类型名称（例如：下水道堵塞）
-    default-community-id: 请输入小区分片id（例如：2023052267100146）
-    default-repair-id: 请输入报修工单id（例如：822023053180260013）
+    default-community-id:
+    default-repair-id: 
   repair-worker:
     state: 维修师傅状态
     staff_id: 维修师傅id

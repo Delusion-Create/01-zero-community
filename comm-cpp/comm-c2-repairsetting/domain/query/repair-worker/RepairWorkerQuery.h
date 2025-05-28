@@ -9,7 +9,6 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
-<<<<<<< HEAD
  * 定义一个查询维修师傅信息的数据传输模型
  */
 class RepairWorkerQuery : public PageQuery
@@ -18,8 +17,8 @@ class RepairWorkerQuery : public PageQuery
 	DTO_INIT(RepairWorkerQuery, PageQuery);
 	// 小区id
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"));
-	// 报修类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"));
+	// 传入单号
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"));
 };
 
 /**

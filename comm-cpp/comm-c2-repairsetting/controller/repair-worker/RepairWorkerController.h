@@ -26,14 +26,14 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
-		// 维修类型名称
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name",
-			ZH_WORDS_GETTER("repairsetting.repair-worker.repair-type-name"),
-			ZH_WORDS_GETTER("repairsetting.repair-worker.default-repair-type-name"), true);
+		//报修工单号
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_id",
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"),
+			"822024022794890018", true);
 		// 小区分片名
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
-			ZH_WORDS_GETTER("repairsetting.repair-worker.community-id"),
-			ZH_WORDS_GETTER("repairsetting.repair-worker.default-community-id"), true);
+			"repairsetting.repair-worker.community-id",
+			"2024022154856948", true);
 	}
 	// 定义查询维修师傅接口处理
 	ENDPOINT(API_M_GET, "/repair-worker/query-all", queryAllRepairWorker, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {

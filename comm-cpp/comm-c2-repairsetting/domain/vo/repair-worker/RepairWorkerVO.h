@@ -10,9 +10,9 @@
 /**
  * 定义一个维修师傅信息显示JsonVO对象，用于响应给客户端
  */
-class RepairWorkerJsonVO : public JsonVO<RepairWorkerDTO::Wrapper>
+class RepairWorkerQueryJsonVO : public JsonVO<RepairWorkerQueryDTO::Wrapper>
 {
-	DTO_INIT(RepairWorkerJsonVO, JsonVO<RepairWorkerDTO::Wrapper>);
+	DTO_INIT(RepairWorkerQueryJsonVO, JsonVO<RepairWorkerQueryDTO::Wrapper>);
 };
 
 /**

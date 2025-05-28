@@ -27,11 +27,11 @@ public:
 		//报修工单号
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id",
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"),
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-id"), true);
+			"822024022794890018", true);
 		// 小区分片名
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"), 
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-community-id"), true);
+			"2024022154856948", true);
 	}
 	ENDPOINT(API_M_GET, "/repair-worker-name/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型

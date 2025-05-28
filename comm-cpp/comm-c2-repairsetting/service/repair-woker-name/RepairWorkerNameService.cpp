@@ -6,13 +6,11 @@
 //查询维修师傅名称service层实现
 RepairWorkerNamePageDTO::Wrapper RepairWorkerNameService::listAll(const RepairWorkerNameQuery::Wrapper& query)
 {
-
 	// 构建返回对象
 	auto pages = RepairWorkerNamePageDTO::createShared();
 	
 	RepairWorkerNameDAO dao;
 	// 分页查询数据
-
 	list<RepairWorkerNameDO> result = dao.selectWithPage(query);
 	// 将DO转换成DTO
 	for (RepairWorkerNameDO sub : result)
