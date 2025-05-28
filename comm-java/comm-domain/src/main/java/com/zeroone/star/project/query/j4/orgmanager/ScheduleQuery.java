@@ -24,9 +24,9 @@ public class ScheduleQuery {
     @ApiModelProperty(value = "状态", example = "1001", notes = "可选值根据业务定义，留空则不筛选")
     private String state; // 状态
 
-    @ApiModelProperty(value = "页码（从1开始）", example = "1", notes = "默认值1，留空时取1")
-    private Integer pageNum = 1; // 页码（当前页）
+    @ApiModelProperty(value = "页码（从1开始）", example = "1", notes = "默认值1，留空时取1",required = true)
+    private Integer pageIndex = 1; // 页码（当前页）
 
-    @ApiModelProperty(value = "每页数量", example = "10", notes = "默认值10，留空时取10")
+    @ApiModelProperty(value = "每页数量", example = "10", notes = "默认值10，留空时取10",required = true)
     private Integer pageSize = 10; // 每页显示数量
 }

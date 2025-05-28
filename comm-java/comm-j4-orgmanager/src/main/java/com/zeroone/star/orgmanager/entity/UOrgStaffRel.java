@@ -7,6 +7,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
@@ -21,6 +22,7 @@ import lombok.Setter;
 @Setter
 @TableName("u_org_staff_rel")
 @AllArgsConstructor
+@NoArgsConstructor
 public class UOrgStaffRel implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -65,6 +67,4 @@ public class UOrgStaffRel implements Serializable {
      * 商户ID
      */
     private String storeId;
-
-
 }

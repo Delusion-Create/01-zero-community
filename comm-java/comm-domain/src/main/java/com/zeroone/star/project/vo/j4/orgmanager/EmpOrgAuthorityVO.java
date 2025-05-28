@@ -1,5 +1,6 @@
 package com.zeroone.star.project.vo.j4.orgmanager;
 
+import com.zeroone.star.project.vo.login.MenuTreeVO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -43,6 +44,51 @@ public class EmpOrgAuthorityVO {
     /**
      * 权限
      */
-    @ApiModelProperty(value = "权限", example = "[\"员工信息\", \"角色权限\", \"组织信息\"]")
-    List<String> authorities;
+    @ApiModelProperty(value = "权限", example = "[\n" +
+            "      {\n" +
+            "        \"id\": \"800201904004\",\n" +
+            "        \"name\": \"小区\",\n" +
+            "        \"children\": [\n" +
+            "          {\n" +
+            "            \"id\": \"702019091772280004\",\n" +
+            "            \"name\": \"审核小区\",\n" +
+            "            \"pid\": \"800201904004\",\n" +
+            "            \"children\": [\n" +
+            "              {\n" +
+            "                \"id\": \"502019091773700003\",\n" +
+            "                \"name\": \"审核小区\",\n" +
+            "                \"pid\": \"702019091772280004\",\n" +
+            "                \"children\": []\n" +
+            "              }\n" +
+            "            ]\n" +
+            "          },\n" +
+            "          {\n" +
+            "            \"id\": \"702019091754830002\",\n" +
+            "            \"name\": \"小区信息\",\n" +
+            "            \"pid\": \"800201904004\",\n" +
+            "            \"children\": []\n" +
+            "          }\n" +
+            "        ]\n" +
+            "      },\n" +
+            "      {\n" +
+            "        \"id\": \"802020021776010055\",\n" +
+            "        \"name\": \"商户\",\n" +
+            "        \"children\": [\n" +
+            "          {\n" +
+            "            \"id\": \"702020021777330057\",\n" +
+            "            \"name\": \"商户信息\",\n" +
+            "            \"pid\": \"802020021776010055\",\n" +
+            "            \"children\": [\n" +
+            "              {\n" +
+            "                \"id\": \"502020021737880056\",\n" +
+            "                \"name\": \"商户信息\",\n" +
+            "                \"pid\": \"702020021777330057\",\n" +
+            "                \"children\": []\n" +
+            "              }\n" +
+            "            ]\n" +
+            "          }\n" +
+            "        ]\n" +
+            "      }\n" +
+            "\t  ]")
+    List<EmpAuthTreeVO> authorities;
 }

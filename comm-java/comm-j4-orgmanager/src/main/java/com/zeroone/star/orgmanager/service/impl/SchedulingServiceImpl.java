@@ -1,11 +1,14 @@
 package com.zeroone.star.orgmanager.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.entity.ScheduleClasses;
 import com.zeroone.star.orgmanager.entity.ScheduleClassesDay;
 import com.zeroone.star.orgmanager.entity.ScheduleClassesTime;
+import com.zeroone.star.orgmanager.mapper.ClassesTimeMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesDayMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesTimeMapper;
+import com.github.pagehelper.PageInfo;
 import com.zeroone.star.orgmanager.mapper.SchedulingMapper;
 import com.zeroone.star.orgmanager.service.SchedulingService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -14,6 +17,8 @@ import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
+import com.zeroone.star.project.vo.ResultStatus;
+import lombok.Getter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,6 +28,7 @@ import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -35,6 +41,8 @@ public class SchedulingServiceImpl implements SchedulingService {
     private ScheduleClassesDayMapper scheduleClassesDayMapper;
     @Autowired
     private ScheduleClassesTimeMapper scheduleClassesTimeMapper;
+    @Autowired
+    private ClassesTimeMapper classesTimeMapper;
     @Override
     public List<SettingNameDTO> listName() {
         //从数据库中读取排班设置名称列表
@@ -47,11 +55,11 @@ public class SchedulingServiceImpl implements SchedulingService {
      */
     @Override
     public PageDTO<ScheduleVO> listSchedule(ScheduleQuery query) {
-        PageHelper.startPage(query.getPageNum(), query.getPageSize());
+        PageHelper.startPage(query.getPageIndex(), query.getPageSize());
         List<ScheduleVO> list= schedulingMapper.selectSchedule(query);
         PageDTO<ScheduleVO> pageResult = new PageDTO<>();
         Long size=query.getPageSize().longValue();
-        Long num=query.getPageNum().longValue();
+        Long num=query.getPageIndex().longValue();
         //当前页码
         pageResult.setPageIndex(num);
         //每页显示最大数据条数
@@ -68,8 +76,8 @@ public class SchedulingServiceImpl implements SchedulingService {
      */
     @Transactional
     @Override
-    public void addSchedule(AddScheduleDTO addScheduleDTO) {
-
+    public void addSchedule(AddScheduleDTO addScheduleDTO)
+    {
         //生成ScheduleClasses实体
         ScheduleClasses scheduleClassesEntity=createScheduleEntity(addScheduleDTO);
         //向schedule_classes插入数据
@@ -82,9 +90,16 @@ public class SchedulingServiceImpl implements SchedulingService {
             scheduleClassesDayMapper.insertScheduleClassesDay(scheduleClassesDayEntity);
             if(scheduleClassesDayEntity.getWorkday()!="2002")
             {
-                //生成ScheduleClassesTime实体
-                ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,detail);
-                scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                //获得对应这一天的班次id
+                String classId=detail.getClassesId();
+                //解析班次id的时间
+                List<ClassesTime> classesTimes=classesTimeMapper.selectClassesTimeById(classId);
+                for(ClassesTime classesTime:classesTimes)
+                {
+                    //生成ScheduleClassesTime实体
+                    ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
+                    scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                }
             }
         }
 
@@ -93,7 +108,7 @@ public class SchedulingServiceImpl implements SchedulingService {
     @Transactional
     @Override
     public boolean updateSchedule(SaveScheduleDTO saveScheduleDTO) {
-        //先删除，后添加
+        //先删除，后添加,包括schedule也是重新生成的
         String dId=saveScheduleDTO.getScheduleId();
         ScheduleClasses entity=schedulingMapper.selectScheduleById(dId);
         if(entity==null)
@@ -130,21 +145,28 @@ public class SchedulingServiceImpl implements SchedulingService {
             scheduleClassesDayMapper.insertScheduleClassesDay(scheduleClassesDayEntity);
             if(scheduleClassesDayEntity.getWorkday()!="2002")
             {
-                //生成ScheduleClassesTime实体
-                ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,detail);
-                scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                //获得对应这一天的班次id
+                String classId=detail.getClassesId();
+                //解析班次id的时间
+                List<ClassesTime> classesTimes=classesTimeMapper.selectClassesTimeById(classId);
+                for(ClassesTime classesTime:classesTimes)
+                {
+                    //生成ScheduleClassesTime实体
+                    ScheduleClassesTime scheduleClassesTimeEntity=createScheduleClassesTimeEntity(scheduleClassesDayEntity,scheduleClassesEntity,classesTime);
+                    scheduleClassesTimeMapper.insertScheduleClassesTime(scheduleClassesTimeEntity);
+                }
             }
         }
         return true;
     }
 
-    public ScheduleClassesTime createScheduleClassesTimeEntity(ScheduleClassesDay scheduleClassesDayEntity, ScheduleClasses scheduleClassesEntity, AddScheduleDTO.ScheduleDetail detail)
+    public ScheduleClassesTime createScheduleClassesTimeEntity(ScheduleClassesDay scheduleClassesDayEntity, ScheduleClasses scheduleClassesEntity,ClassesTime classesTime)
     {
         ScheduleClassesTime scheduleClassesTimeEntity=new ScheduleClassesTime();
         scheduleClassesTimeEntity.setScheduleId(scheduleClassesEntity.getScheduleId());
         scheduleClassesTimeEntity.setTimeId(createUUID());
-        scheduleClassesTimeEntity.setStartTime(detail.getStartTime());
-        scheduleClassesTimeEntity.setEndTime(detail.getEndTime());
+        scheduleClassesTimeEntity.setStartTime(classesTime.getStartTime());
+        scheduleClassesTimeEntity.setEndTime(classesTime.getEndTime());
         scheduleClassesTimeEntity.setCreateTime(scheduleClassesEntity.getCreateTime());
         scheduleClassesTimeEntity.setDayId(scheduleClassesDayEntity.getDayId());
         scheduleClassesTimeEntity.setStatusCd(scheduleClassesEntity.getStatusCd());
@@ -159,7 +181,7 @@ public class SchedulingServiceImpl implements SchedulingService {
         scheduleClassesDayEntity.setScheduleId(scheduleClassesEntity.getScheduleId());
         scheduleClassesDayEntity.setWeekFlag(detail.getWeekFlag());
         scheduleClassesDayEntity.setDay(detail.getDay());
-        scheduleClassesDayEntity.setWorkday(detail.getWorkday());
+        scheduleClassesDayEntity.setWorkday(detail.getWorkdayType());
         scheduleClassesDayEntity.setCreateTime(scheduleClassesEntity.getCreateTime());
         scheduleClassesDayEntity.setStatusCd(scheduleClassesEntity.getStatusCd());
         return scheduleClassesDayEntity;
@@ -217,70 +239,77 @@ public class SchedulingServiceImpl implements SchedulingService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public JsonVO scheduleDelete(long schedule_id) {
 
         schedulingMapper.schedulingDelete(schedule_id);
-          return JsonVO.success("成功删除排班任务");
+        return JsonVO.success("成功删除排班任务");
     }
 
     @Override
-    public JsonVO scheduleStatus(long scheduleId, int status) {
+    @Transactional(rollbackFor = Exception.class)
+    public void scheduleStatus(long scheduleId) {
 
-//        int nowState=schedulingMapper.selectSchedulingState(scheduleId);
-//        if(nowState==1001){
-//            schedulingMapper.schedulingState(2002, scheduleId);
-//        }else if(nowState==2002){
-//            schedulingMapper.schedulingState(1001, scheduleId);
-//        }
-        return JsonVO.success("成功修改排班状态");
+        int nowState=schedulingMapper.selectSchedulingState(scheduleId);
+        if(nowState==1001){
+            schedulingMapper.schedulingState(2002, scheduleId);
+        }else if(nowState==2002){
+            schedulingMapper.schedulingState(1001, scheduleId);
+        }
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public JsonVO<ScheduleClassChangeVO> scheduleChange(long scheduleId) {
-//
-//        ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
-//        scheduleClassChangeVO=schedulingMapper.schedulingChange(scheduleId);
-//
-//        List<StaffWorkTimeDTO> workTimeDTOList=new ArrayList<StaffWorkTimeDTO>();
-//        int typeTime=typeToDays(scheduleClassChangeVO.getScheduleType());
-//        int sumDays=scheduleClassChangeVO.getScheduleCycle()*typeTime;
-//
-//        for(int i=1;i<=sumDays;i++){
-//            int week_flag=scheduleClassChangeVO.getScheduleCycle();
-//            if(scheduleClassChangeVO.getScheduleType()!=2002){week_flag=1;}
-//
-//            int day=i%week_flag;
-//
-//            //TODO 干活
-//            dayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
-//            if(dayToTime.workday==2002){
-//                workTimeDTOList.add(new StaffWorkTimeDTO(true));
-//            }else{
-//
-//                StaffWorkTimeDTO staffWorkTimeDTO=new StaffWorkTimeDTO(false);
-//                staffWorkTimeDTO=schedulingMapper.selectMorningWorkTime(dayToTime.day_id);//TODO 干活
-//                staffWorkTimeDTO=schedulingMapper.selectEveningWorkTime(dayToTime.day_id);//TODO 干活
-//                workTimeDTOList.add(staffWorkTimeDTO);
-//            }
-//        }
-//
-//       // scheduleClassChangeVO.setTimeList(workTimeDTOList);
-//
-//       return JsonVO.create(scheduleClassChangeVO, ResultStatus.UNAUTHORIZED);
-return null;
+
+        ScheduleClassChangeVO scheduleClassChangeVO=new ScheduleClassChangeVO();
+        scheduleClassChangeVO=schedulingMapper.schedulingChange(scheduleId);
+
+        List<List<String>> workTimeDTOList= new ArrayList<>();
+        int typeTime=typeToDays(Integer.parseInt(scheduleClassChangeVO.getScheduleType()));
+        int sumDays=scheduleClassChangeVO.getScheduleCycle()*typeTime;
+
+        int week_flag=scheduleClassChangeVO.getScheduleCycle();
+        if(!scheduleClassChangeVO.getScheduleType().equals("2002")){week_flag=1;}
+
+        for(int i=1;i<=sumDays;i++){
+            int day=i%week_flag;
+
+            List<String> dayWorkTime = new ArrayList<>();
+
+            DayToTime dayToTime=schedulingMapper.selectWorkDay(scheduleId,week_flag,day);
+            if(dayToTime.workday == 2002){
+                dayWorkTime.add("");
+            }else{
+                List<WorkTime> workTime = schedulingMapper.selectWorkTime(dayToTime.day_id);
+                for (WorkTime wt : workTime) {
+                    String time = wt.getStartTime().toString() + "-" + wt.getEndTime().toString();
+                    dayWorkTime.add(time);
+                }
+            }
+            workTimeDTOList.add(dayWorkTime);
+        }
+
+        scheduleClassChangeVO.setTimeList(workTimeDTOList);
+
+        return JsonVO.create(scheduleClassChangeVO, ResultStatus.SUCCESS);
+
     }
 
     @Override
-    public PageDTO<ScheduleClassStaffVO> schedulePeople(long pageIndex, long pagesize, long scheduleId) {
+    @Transactional(rollbackFor = Exception.class)
+    public PageDTO<ScheduleClassStaffVO> schedulePeople(long pageIndex, long pageSize, long scheduleId) {
+        PageDTO<ScheduleClassStaffVO> pageDTO = new PageDTO<>();
+        pageDTO.setPageSize(pageSize);
+        pageDTO.setPageIndex(pageIndex);
 
-//        PageDTO<ScheduleClassStaffVO> pageDTO=new PageDTO<>();
-//        pageDTO.setPageSize(pagesize);
-//        pageDTO.setPageIndex(pageIndex);
-//
+        PageHelper.startPage((int) pageIndex, (int) pageSize);
+        List<ScheduleClassStaffVO> staffs = schedulingMapper.selectStaff(scheduleId);
+        PageInfo<ScheduleClassStaffVO> pageInfo = new PageInfo<>(staffs);
 
-
-
-        return null;
+        pageDTO.setTotal(pageInfo.getTotal()); // 设置总记录数
+        pageDTO.setRows(pageInfo.getList());   // 设置当前页数据
+        return pageDTO;
     }
 
     private int typeToDays(int scheduleType) {
@@ -289,13 +318,19 @@ return null;
         }else if(scheduleType==2002){
             return 7;
         }
-
         return 31;
 
     }
 
-    public class dayToTime{
+    public static class DayToTime {
         long day_id;
-        long workday;
+        int workday;
+    }
+
+    @Getter
+    public static class WorkTime {
+        LocalTime startTime;
+        LocalTime endTime;
+
     }
 }

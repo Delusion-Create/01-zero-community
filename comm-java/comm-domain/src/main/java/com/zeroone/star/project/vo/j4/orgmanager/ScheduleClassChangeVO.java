@@ -29,7 +29,7 @@ public class ScheduleClassChangeVO {
      * @按月排班 3003
      */
     @ApiModelProperty(value = "排班类型",example = "按周排班")
-    private int scheduleType;
+    private String scheduleType;
 
     /**
      * 排班周期
@@ -41,6 +41,6 @@ public class ScheduleClassChangeVO {
      * 排班时间段
      */
     @ApiModelProperty(value = "排班时间段",example = "9:00-11:00")
-    private List<StaffWorkTime> timeList;
+    private List<List<String>> timeList;
 
 }

@@ -14,9 +14,6 @@ import java.util.Date;
 @ApiModel(value = "物业公司查询返回结果")
 public class CompanyVO implements Serializable {
 
-    @ApiModelProperty(value = "编号", example = "102025052380300003")
-    private String storeId;
-
     @ApiModelProperty(value = "名称", example = "坤坤物业")
     private String storeName;
 
@@ -44,5 +41,4 @@ public class CompanyVO implements Serializable {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
-
 }

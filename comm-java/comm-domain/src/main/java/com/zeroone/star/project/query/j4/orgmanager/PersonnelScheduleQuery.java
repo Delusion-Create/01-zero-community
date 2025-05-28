@@ -1,5 +1,6 @@
 package com.zeroone.star.project.query.j4.orgmanager;
 
+import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -8,7 +9,7 @@ import java.time.LocalDate;
 
 @Data
 @ApiModel("获取人员排班列表（条件+分页）")
-public class PersonnelScheduleQuery {
+public class PersonnelScheduleQuery extends PageQuery {
 
     @ApiModelProperty(value = "姓名",  example = "李四")
     private String name;

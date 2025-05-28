@@ -95,19 +95,21 @@
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
         INSERT INTO s_store (
-            store_id,
-            name,
-            address,
-            tel,
-            nearby_landmarks,
-            create_time
+            store_id, name, address, tel,
+            nearby_landmarks, user_id,
+            map_x, map_y, create_time, status_cd, state
         ) VALUES (
-                     #{dto.storeId},
+                     COALESCE(#{dto.storeId}, UUID()),
                      #{dto.storeName},
                      #{dto.address},
                      #{dto.tel},
                      #{dto.nearbyLandmarks},
-                     #{dto.createDate}
+                     #{dto.userName},
+                     COALESCE(#{dto.mapX}, '0'),
+                     COALESCE(#{dto.mapY}, '0'),
+                     NOW(),
+                     '0',
+                     '48001'
                  )
     </insert>
 

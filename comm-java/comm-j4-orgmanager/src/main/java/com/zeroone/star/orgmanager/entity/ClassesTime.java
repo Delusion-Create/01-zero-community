@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
+
+import lombok.*;
 
 /**
  * <p>
@@ -19,6 +19,9 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("classes_time")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ClassesTime implements Serializable {
 
     private static final long serialVersionUID = 1L;

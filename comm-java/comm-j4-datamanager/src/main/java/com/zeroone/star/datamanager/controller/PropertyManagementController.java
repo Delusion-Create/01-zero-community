@@ -81,25 +81,11 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    @ApiOperation(value = "条件查询物业公司")
-    @GetMapping(value = "queryCompany")
-    public JsonVO<String> queryCompany(@RequestParam(value = "storeId", required = false) String storeId,
-                                       @RequestParam(value = "storeName", required = false) String storeName,
-                                       @RequestParam(value = "tel", required = false) String tel) {
-        CompanyQuery query = new CompanyQuery();
-        query.setStoreId(storeId);
-        query.setStoreName(storeName);
-        query.setTel(tel);
-        List<CompanyVO> companyList = propertyManagementService.queryCompanyList(query);
-        return JsonVO.success(companyList.toString());
-    }
-
-    @Override
-    @ApiOperation(value = "分页查询物业公司")
-    @GetMapping(value = "queryPageCompany")
-    public JsonVO<PageDTO<CompanyVO>> queryPageCompany(@RequestParam("pageNum") Long pageNum, @RequestParam("pageSize") Long pageSize) {
-        PageDTO<CompanyVO> pageResult = propertyManagementService.queryPageCompany(pageNum, pageSize);
-        return JsonVO.success(pageResult);
+    @ApiOperation("获取物业公司（条件+分页接口）")
+    @GetMapping("/getCompanyList")
+    public JsonVO<PageDTO<CompanyVO>> getCompanyList(@RequestBody CompanyQuery query){
+        PageDTO<CompanyVO> result = propertyManagementService.getCompanyList(query);
+        return JsonVO.success(result);
     }
 
     @Override
@@ -120,9 +106,6 @@ public class PropertyManagementController implements PropertyManagementApis {
     @PutMapping(value = "modifyCompany")
     public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
         try {
-            if (dto.getStoreId() == null) {
-                return JsonVO.fail("编号不能为空");
-            }
             if (dto.getStoreName() == null) {
                 return JsonVO.fail("名称不能为空");
             }else if(dto.getAddress() == null) {
@@ -146,22 +129,22 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "删除物业公司")
-    @DeleteMapping("/updateCompany")
-    public JsonVO<String> deleteCompany(@RequestBody DelectCompanyDTO dto) {
+    @DeleteMapping("/updateCompany/{companyId}")
+    public JsonVO<String> deleteCompany(@RequestParam String companyId) {
         return null;
     }
 
     @Override
     @ApiOperation(value = "限制物业登录")
-    @PutMapping("/limitCompanyLogin")
-    public JsonVO<String> limitCompanyLogin(@RequestBody LimitLoginCompanyDTO dto) {
+    @PutMapping("/limitCompanyLogin/{companyId}")
+    public JsonVO<String> limitCompanyLogin(@RequestParam String companyId) {
         return null;
     }
 
     @Override
-    @ApiOperation(value = "请求重置物业密码")
-    @PutMapping("/resetCompanyPassword")
-    public JsonVO<String> resetCompanyPassword(@RequestBody RequstPasswordCompanyDTO dto) {
+    @ApiOperation(value = "重置物业公司密码")
+    @PutMapping("/resetCompanyPassword/{companyId}")
+    public JsonVO<String> resetCompanyPassword(@RequestBody String companyId) {
         return null;
     }
 }

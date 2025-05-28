@@ -53,5 +53,5 @@ public class EmployeeBaseInfoVO {
      * 头像
      */
     @ApiModelProperty(value = "头像", example = "")
-    private MultipartFile picture;
+    private String picture;
 }

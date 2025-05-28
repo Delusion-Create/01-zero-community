@@ -10,7 +10,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
 import com.zeroone.star.project.vo.j4.orgmanager.*;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -114,7 +113,7 @@ public interface SchedulingApis {
      * @return
      * @描述 修改排班状态(启用 / 停用)
      */
-    JsonVO scheduleStatus(long  scheduleId,int status);
+    JsonVO scheduleStatus(long  scheduleId);
 
     /**
      * @描述 查询排班详细信息
@@ -140,5 +139,5 @@ public interface SchedulingApis {
     *@param 工作人员id
     *@return ture or false
      */
-    JsonVO deleteAssociatedPersonnel(int user_id);
+    JsonVO deleteAssociatedPersonnel(String user_id);
 }
