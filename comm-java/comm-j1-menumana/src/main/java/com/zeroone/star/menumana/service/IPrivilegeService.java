@@ -1,9 +1,10 @@
 package com.zeroone.star.menumana.service;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.menumana.entity.Privilege;
-import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 
@@ -19,9 +20,22 @@ public interface IPrivilegeService extends IService<Privilege> {
     * @Param query 查询条件
     * @return 查询结果
     * */
-    PageDTO<PrivilegeDTO> listByCondition(PrivilegeQuery query);
+    Page<PrivilegeDTO> listByCondition(PrivilegeQuery query);
 
 
+    /*
+    *
+    * 实现添加代码
+    * */
+    String addPrivilege(PrivilegeAddDTO privilegeAddDTO);
 
+    /*
+    * 实现修改方法
+    * */
+    boolean modifyPrivilege(PrivilegeDTO privilegeDTO);
 
+    /*
+    * 实现删除方法
+    * */
+    boolean deletePrivilege(String id);
 }

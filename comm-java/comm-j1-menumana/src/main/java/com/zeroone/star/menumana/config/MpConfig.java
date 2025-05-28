@@ -30,7 +30,6 @@ public class MpConfig {
 
             @Override
             public void updateFill(MetaObject metaObject) {
-                this.strictInsertFill(metaObject,"createTime", LocalDateTime.class, LocalDateTime.now());
             }
         };
     }

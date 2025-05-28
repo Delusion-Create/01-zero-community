@@ -8,19 +8,21 @@ import com.zeroone.star.menumana.mapper.MsPrivilegeMapper;
 import com.zeroone.star.menumana.mapper.PrivilegeMapper;
 import com.zeroone.star.menumana.service.IPrivilegeService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -53,52 +55,106 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
     /*
     * 实现查询代码（分页+条件）
     * */
-    @Override
-    public PageDTO<PrivilegeDTO> listByCondition(PrivilegeQuery query) {
+    public Page<PrivilegeDTO> listByCondition(PrivilegeQuery query) {
         if (query.getMId() == null) {
             throw new IllegalArgumentException("mId不能为空");
         }
-        /*
-        * 生成缓存key
-        * */
+
         String cacheKey = generateCacheKey(query);
-        // 尝试从Redis获取缓存
         Map<Object, Object> cacheMap = redisTemplate.opsForHash().entries(cacheKey);
+
         // 缓存存在则直接返回
         if (!cacheMap.isEmpty()) {
             return buildPageDTOFromCache(cacheMap, query);
         }
-        //缓存不存在，查询数据库
+
+        // 缓存不存在，查询数据库
         QueryWrapper<Privilege> wrapper = new QueryWrapper<>();
         wrapper.eq("m_id", query.getMId())
                 .eq(query.getPId() != null, "p_id", query.getPId())
                 .like(!StringUtils.isEmpty(query.getName()), "name", query.getName())
-                .orderBy(true,true,"p_id");
+                .orderBy(true, true, "p_id");
+
         long pageIndex = query.getPageIndex() > 0 ? query.getPageIndex() : 1;
         long pageSize = query.getPageSize() > 0 ? query.getPageSize() : 10;
-        Page<Privilege> page = new Page<>(pageIndex,pageSize);
-        Page<Privilege> pageResult = privilegeMapper.selectPage(page,wrapper);
-        //将查询结果存入Redis
-        saveResultToRedis(cacheKey,pageResult);
-        return PageDTO.create(pageResult,ms::PrivilegeToDto);
+        Page<Privilege> entityPage = new Page<>(pageIndex, pageSize);
+        Page<Privilege> pageResult = privilegeMapper.selectPage(entityPage, wrapper);
+
+        // 转换为DTO列表
+        List<PrivilegeDTO> dtoList = pageResult.getRecords().stream()
+                .map(ms::PrivilegeToDto)
+                .collect(Collectors.toList());
+
+        Page<PrivilegeDTO> dtoPage = new Page<>(pageIndex, pageSize);
+        dtoPage.setTotal(pageResult.getTotal());
+        dtoPage.setRecords(dtoList);
+        saveResultToRedis(cacheKey, dtoPage);
+
+        return dtoPage;
+    }
+    /*
+    *
+    * 实现添加代码
+    * */
+    @Override
+    @Transactional
+    public String addPrivilege(PrivilegeAddDTO privilegeAddDTO) {
+        Privilege privilege = ms.addDtoToPrivilege(privilegeAddDTO);
+
+        if (save(privilege)) {
+            PrivilegeQuery query = new PrivilegeQuery();
+            query.setMId(privilegeAddDTO.getMId());
+            clearCache(query);
+            return privilege.getPId();
+        }
+        return null; // 失败返回null
+    }
+    /*
+    * 实现修改方法
+    * */
+    @Override
+    @Transactional
+    public boolean modifyPrivilege(PrivilegeDTO privilegeDTO) {
+        Privilege privilege = ms.dtoToDo(privilegeDTO);
+
+        boolean result = updateById(privilege);
+        if (result) {
+            // 清除关联菜单的缓存
+            PrivilegeQuery query = new PrivilegeQuery();
+            query.setMId(privilege.getMId());
+            clearCache(query);
+        }
+        return result;
     }
 
+    /*
+    * 实现删除方法
+    * */
+    @Override
+    @Transactional
+    public boolean deletePrivilege(String id) {
+        Privilege privilege = getById(id);
+        if (privilege == null) return false;
+
+        boolean result = removeById(id);
+        if (result) {
+            // 清除关联菜单的缓存
+            PrivilegeQuery query = new PrivilegeQuery();
+            query.setMId(privilege.getMId());
+            clearCache(query);
+        }
+        return result;
+    }
 
     /*
     * 将查询结果存入Redis
     * */
-    private void saveResultToRedis(String cacheKey, Page<Privilege> pageResult) {
+    private void saveResultToRedis(String cacheKey, Page<PrivilegeDTO> dtoPage) { // 参数改为Page<PrivilegeDTO>
         HashOperations<String, Object, Object> hashOps = redisTemplate.opsForHash();
-        // 存储分页信息
-        hashOps.put(cacheKey, "total", pageResult.getTotal());
-        hashOps.put(cacheKey, "size", pageResult.getSize());
-        hashOps.put(cacheKey, "current", pageResult.getCurrent());
-        // 存储数据列表
-        List<PrivilegeDTO> dtoList = pageResult.getRecords().stream()
-                .map(ms::PrivilegeToDto)
-                .collect(Collectors.toList());
-        hashOps.put(cacheKey, "records", dtoList);
-        // 设置缓存过期时间
+        hashOps.put(cacheKey, "total", dtoPage.getTotal());
+        hashOps.put(cacheKey, "size", dtoPage.getSize());
+        hashOps.put(cacheKey, "current", dtoPage.getCurrent());
+        hashOps.put(cacheKey, "records", dtoPage.getRecords()); // 直接存储DTO列表
         redisTemplate.expire(cacheKey, CACHE_EXPIRE_TIME, TimeUnit.MINUTES);
     }
     /*
@@ -119,20 +175,32 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         keyBuilder.append(",page:").append(pageIndex).append(",pageSize:").append(pageSize);
         return keyBuilder.toString();
     }
-/*
-* 从缓存构建PageDTO
-* */
-    private PageDTO<PrivilegeDTO> buildPageDTOFromCache(Map<Object, Object> cacheMap, PrivilegeQuery query) {
+    /*
+    * 从缓存构建PageDTO
+    * */
+    private Page<PrivilegeDTO> buildPageDTOFromCache(Map<Object, Object> cacheMap, PrivilegeQuery query) { // 返回Page类型
         long total = Long.valueOf(cacheMap.get("total").toString());
         long current = Long.valueOf(cacheMap.get("current").toString());
         long size = Long.valueOf(cacheMap.get("size").toString());
-
-        @SuppressWarnings("unchekched")
+        @SuppressWarnings("unchecked")
         List<PrivilegeDTO> records = (List<PrivilegeDTO>) cacheMap.get("records");
-        Page<PrivilegeDTO> page = new Page<>(current,size,total);
+        if (records == null) { // 添加空值校验
+            records = new ArrayList<>();
+        }
+        Page<PrivilegeDTO> page = new Page<>(current, size, total);
         page.setRecords(records);
-        return PageDTO.create(page,dto->dto);
+        return page; // 直接返回Page对象
     }
+    /*
+     * 清除缓存
+     * */
+    public void clearCache(PrivilegeQuery query) {
+        String cacheKeyPattern = PRIVILEGE_CACHE_KEY + "mid:" + query.getMId() + "*";
+        Set<String> keys = redisTemplate.keys(cacheKeyPattern);
 
+        if (keys != null && !keys.isEmpty()) {
+            redisTemplate.delete(keys);
+        }
+    }
 
 }
