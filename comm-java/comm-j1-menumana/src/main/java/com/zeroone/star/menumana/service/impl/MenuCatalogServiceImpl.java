@@ -21,11 +21,10 @@ public class MenuCatalogServiceImpl extends ServiceImpl<IMenuCatalogMapper, Menu
     MsMenuCatalogMapper ms;
 
     @Override
-    public PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) {
+    public PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) throws Exception{
         Page<MenuCatalog> page = new Page<>(query.getPageIndex(), query.getPageSize());
         QueryWrapper<MenuCatalog> wrapper = new QueryWrapper<>();
 
-        // 使用 String.isEmpty() 或 Objects.nonNull() 替代 isNotBlank
         wrapper.lambda()
                 .eq(query.getName() != null && !query.getName().isEmpty(), MenuCatalog::getName, query.getName())
                 .eq(query.getStoreType() != null && !query.getStoreType().isEmpty(), MenuCatalog::getStoreType, query.getStoreType())
@@ -37,17 +36,17 @@ public class MenuCatalogServiceImpl extends ServiceImpl<IMenuCatalogMapper, Menu
     }
 
     @Override
-    public MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) {
+    public MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) throws Exception{
         return null;
     }
 
     @Override
-    public MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) {
+    public MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO)throws Exception {
         return null;
     }
 
     @Override
-    public MenuCatalogDTO removeMenuCatalog(String id) {
+    public MenuCatalogDTO removeMenuCatalog(String caId) throws Exception{
         return null;
     }
 

@@ -16,26 +16,26 @@ public interface IMenuCatalogService extends IService<MenuCatalog> {
      * @param query
      * @return
      */
-    PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query);
+    PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) throws Exception;
 
     /**
      * 新增菜单目录
      * @param addMenuCatalogDTO
      * @return
      */
-    MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO);
+    MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) throws Exception;
 
     /**
      * 修改菜单目录
      * @param updateMenuCatalogDTO
      * @return
      */
-    MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO);
+    MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) throws Exception;
 
     /**
      * 删除菜单目录
-     * @param id
+     * @param caId
      * @return
      */
-    MenuCatalogDTO removeMenuCatalog(String id);
+    MenuCatalogDTO removeMenuCatalog(String caId) throws Exception;
 }

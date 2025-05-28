@@ -29,7 +29,11 @@ public class MenuCatalogController implements MenuCatalogApis {
     @GetMapping("/query-menucatalogpage")
     @ApiOperation(value = "分页查询菜单目录")
     public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery condition) {
-        return JsonVO.success(service.listMenuCatalogPage(condition));
+        try {
+            return JsonVO.success(service.listMenuCatalogPage(condition));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -49,13 +53,10 @@ public class MenuCatalogController implements MenuCatalogApis {
     public JsonVO<String> modifyMenuCatalog(
             @PathVariable String id,
             @RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
-
-        // 1. 校验路径ID与DTO中的ID是否一致
+        // 校验路径ID与DTO中的ID是否一致
         if (!id.equals(updateMenuCatalogDTO.getCaId())) {
             return JsonVO.fail("路径ID与请求体ID不一致");
         }
-
-        // 2. 执行更新
         try {
             boolean success = service.updateById(ms.updateDtoToDo(updateMenuCatalogDTO));
             return success ? JsonVO.success(id)
