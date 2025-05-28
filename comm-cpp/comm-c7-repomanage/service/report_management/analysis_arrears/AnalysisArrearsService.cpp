@@ -6,7 +6,7 @@
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
-AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
 {
 	// 构建返回对象
 	auto pages = AnalysisArrearsBasicListPageDTO::createShared();
@@ -15,7 +15,7 @@ AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(co
 
 	// 查询数据总条数
 	AnalysisArrearsBasicDAO dao;
-	uint64_t count = dao.countBasic(query);
+	uint64_t count = dao.countBasic(query, payload);
 	cout << count << endl;
 	if (count <= 0)
 	{
@@ -25,7 +25,7 @@ AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(co
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<AnalysisArrearsDO> result = dao.selectBasicWithPage(query);
+	list<AnalysisArrearsDO> result = dao.selectBasicWithPage(query, payload);
 	// 将DO转换成DTO
 	for (AnalysisArrearsDO sub : result)
 	{
@@ -36,7 +36,7 @@ AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(co
 	return pages;
 }
 
-AnalysisArrearsDetailListPageDTO::Wrapper AnalysisArrearsService::listAllDetail(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsDetailListPageDTO::Wrapper AnalysisArrearsService::listAllDetail(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
 {
 	// 构建返回对象
 	auto pages = AnalysisArrearsDetailListPageDTO::createShared();
@@ -45,7 +45,7 @@ AnalysisArrearsDetailListPageDTO::Wrapper AnalysisArrearsService::listAllDetail(
 
 	// 查询数据总条数
 	AnalysisArrearsDetailDAO dao;
-	uint64_t count = dao.countDetail(query);
+	uint64_t count = dao.countDetail(query, payload);
 	cout << count << endl;
 	if (count <= 0)
 	{
@@ -55,7 +55,7 @@ AnalysisArrearsDetailListPageDTO::Wrapper AnalysisArrearsService::listAllDetail(
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<AnalysisArrearsDO> result = dao.selectDetailWithPage(query);
+	list<AnalysisArrearsDO> result = dao.selectDetailWithPage(query, payload);
 	// 将DO转换成DTO
 	for (AnalysisArrearsDO sub : result)
 	{
@@ -66,7 +66,7 @@ AnalysisArrearsDetailListPageDTO::Wrapper AnalysisArrearsService::listAllDetail(
 	return pages;
 }
 
-AnalysisArrearsMonthListPageDTO::Wrapper AnalysisArrearsService::listAllMonth(const AnalysisArrearsQuery::Wrapper& query)
+AnalysisArrearsMonthListPageDTO::Wrapper AnalysisArrearsService::listAllMonth(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
 {
 	// 构建返回对象
 	auto pages = AnalysisArrearsMonthListPageDTO::createShared();
@@ -75,7 +75,7 @@ AnalysisArrearsMonthListPageDTO::Wrapper AnalysisArrearsService::listAllMonth(co
 
 	// 查询数据总条数
 	AnalysisArrearsMonthDAO dao;
-	uint64_t count = dao.countMonth(query);
+	uint64_t count = dao.countMonth(query, payload);
 	cout << count << endl;
 	if (count <= 0)
 	{
@@ -85,7 +85,7 @@ AnalysisArrearsMonthListPageDTO::Wrapper AnalysisArrearsService::listAllMonth(co
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<AnalysisArrearsDO> result = dao.selectMonthWithPage(query);
+	list<AnalysisArrearsDO> result = dao.selectMonthWithPage(query, payload);
 	// 将DO转换成DTO
 	for (AnalysisArrearsDO sub : result)
 	{
