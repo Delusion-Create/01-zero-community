@@ -1,7 +1,6 @@
 package com.zeroone.star.notepad.entity;
 
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -15,7 +14,7 @@ import java.time.LocalDateTime;
 public class NotePad {
 
     @ApiModelProperty(value = "业务受理进度主表Id", example = "2023052267100146", required = true)
-    @TableField(value = "note_id" )
+    @TableId(value = "note_id", type = IdType.ASSIGN_ID)
     private String noteId;
 
     @ApiModelProperty(value = "业务类型", example = "1", required = true)
@@ -46,11 +45,11 @@ public class NotePad {
     private String objName;
 
     @ApiModelProperty(value = "受理人Id", example = "752021012579820037", required = true)
-    @TableField(value ="create_user_id")
+    @TableField(value ="create_user_id",fill = FieldFill.INSERT)
     private String createUserId; // 登记人
 
     @ApiModelProperty(value = "受理人名称", example = "东北雨姐", required = true)
-    @TableField(value ="create_user_name")
+    @TableField(value ="create_user_name",fill = FieldFill.INSERT)
     private String createUserName; // 登记人名称
 
     @ApiModelProperty(value = "其他关联ID（例如报修ID）", example = "822022082293540003", required = true)
@@ -61,7 +60,7 @@ public class NotePad {
     private String state;
 
     @ApiModelProperty(value = "创建时间", example = "2025-04-05 10:00:00", required = true)
-    @TableField(value ="create_time")
+    @TableField(value ="create_time" , fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     @ApiModelProperty(value = "数据状态（S保存，0在用，1失效）", example = "0", required = true)

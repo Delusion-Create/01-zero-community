@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.Pattern;
+
 /**
  * <p>
  * 描述：查询房屋产权列表的参数
@@ -15,7 +17,8 @@ import lombok.Data;
 @Data
 public class PropertyQuery extends PageQuery {
 
-    @ApiModelProperty(value="房屋ID", example = "752022121911900401")
+    @ApiModelProperty(value="房屋ID", example = "752022121911900401",required = true)
+    @Pattern(regexp = "\\d{18}",message = "房屋ID必须是18位纯数字")
     private  String roomId;
 
     @ApiModelProperty(value="房屋编号", example = "3-201")

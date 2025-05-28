@@ -2,6 +2,7 @@ package com.zeroone.star.project.j5.community.notepad;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -22,7 +23,7 @@ public interface NotepadOwnerApis {
      * @param query 查询条件
      * @return 业主反馈列表
      */
-    JsonVO<PageDTO<NotepadDTO>> queryNotepad(NotepadQuery query);
+    JsonVO<PageDTO<NotepadDTO>> listNotepad(NotepadQuery query);
 
     /**
      * 添加业主反馈
@@ -33,10 +34,10 @@ public interface NotepadOwnerApis {
 
     /**
      * 修改业主反馈
-     * @param notepadDTO 业主反馈dto
+     * @param modifyNotepadDTO 业主反馈dto
      * @return 修改结果
      */
-    JsonVO<String> modifyNotePad(NotepadDTO notepadDTO);
+    JsonVO<String> modifyNotePad(ModifyNotepadDTO modifyNotepadDTO);
 
     /**
      * 删除业主反馈

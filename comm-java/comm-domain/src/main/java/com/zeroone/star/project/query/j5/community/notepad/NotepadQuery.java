@@ -15,12 +15,12 @@ import lombok.Data;
 @Data
 public class NotepadQuery extends PageQuery {
 
-    @ApiModelProperty(value="类型",example = "其他")
+    @ApiModelProperty(value="类型",example = "1")
     private String noteType;
 
-    @ApiModelProperty(value="房间名称",example = "1-1-1-1")
+    @ApiModelProperty(value="房间名称",example = "D-1-1001")
     private String roomName;
 
-    @ApiModelProperty(value="状态",example = "报修 跟进中")
+    @ApiModelProperty(value="状态",example = "W")
     private String state;
 }

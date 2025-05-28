@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.renovation.mapper.RenovationMapper">
+
+    <update id="updateByRId">
+        update room_renovation set state = 5000 where r_id = #{rId}
+    </update>
+    <update id="updateStatus">
+        UPDATE room_renovation
+        <set>
+            state = #{state},
+            <if test="examineRemark != null and examineRemark != ''">
+                examine_remark = #{examineRemark}
+            </if>
+        </set>
+        WHERE r_id = #{rId}
+    </update>
+</mapper>

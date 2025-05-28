@@ -2,10 +2,11 @@ package com.zeroone.star.project.dto.j5.community.property;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
 
 /**
  * <p>
@@ -20,12 +21,23 @@ import org.hibernate.validator.constraints.Length;
 public class AddPropertyDTO {
 
     @ApiModelProperty(value = "姓名",example = "Jungle")
+    @NotBlank(message = "姓名不能为空")
     private String name;
 
+    @Pattern(regexp = "0|1|2", message = "状态只能是:0 未审核  1 审核通过  2 审核拒绝")
+    @ApiModelProperty(value = "审核状态",example = "0")
+    private String state;
 
+
+    @Pattern(regexp = "ADD|MOD|DEL", message = "数据状态，添加ADD，修改MOD 删除DEL")
+    @ApiModelProperty(value = "数据状态",example = "MOD")
+    private String operate;
+
+    @NotBlank(message = "房屋Id不能为空")
     @ApiModelProperty(value = "房屋Id",example = "505")
     private String roomId;
 
+    @NotBlank(message = "联系方式不能为空")
     @ApiModelProperty(value = "联系方式",example = "13452452141")
     private String link;
 
@@ -33,31 +45,83 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "身份证号",example = "111222333444556566")
     private String idCard;
 
+    @NotBlank(message = "地址不能为空")
     @ApiModelProperty(value = "地址",example = "北京中路999号")
     private String address;
 
+    //@NotBlank(message = "小区Id不能为空")
     @ApiModelProperty(value = "小区Id",example = "23422")
     private String communityId;
 
-    @ApiModelProperty(value = "楼栋编号",example = "一号楼")
+    @ApiModelProperty(value = "楼栋编号",example = "1")
     private String floorNum;
 
+    @ApiModelProperty(value = "楼栋名",example = "一号楼")
+    private String floorName;
+
+    //@NotBlank(message = "楼号Id不能为空")
     @ApiModelProperty(value = "楼号Id",example = "1311")
     private String floorId;
+
+    @ApiModelProperty(value = "单元Id",example = "1")
+    private String unitId;
 
     @ApiModelProperty(value = "单元编号",example = "一单元")
     private String unitNum;
 
+
     @ApiModelProperty(value = "房屋编号",example = "一号房")
     private String roomNum;
 
-    @ApiModelProperty(value = "材料类型",example = "身份证")
+
+    @Pattern(regexp = "001|002|003|004", message = " 材料状态只能为这些值:001身份证   002购房合同   003维修基金   004契税")
+    @ApiModelProperty(value = "材料类型",example = "001")
     private String securities;
 
-    @ApiModelProperty(value = "是否缴费",example = "未缴费")
+    @Pattern(regexp = "是|否", message = "缴费状态只能为   是|否|null")
+    @ApiModelProperty(value = "是否缴费",example = "否")
     private String isTrue;
 
+    @Pattern(regexp = "0|1|s", message = "状态只能是0(有效的，在用的)|1(无效的，不在用的)|s(保存成功),")
     @ApiModelProperty(value = "数据状态",example = "1")
     private String statusCd;
+
+    @ApiModelProperty(value = "创建人",example = "111")
+    private String createUser;
+
+
+
+    //file_rel相关参数
+    /**
+     * 文件类型,用来做分区,业主照片，商户照片，具体查看t_dict表
+     */
+    @ApiModelProperty(value = "文件类型",example = "业主照片")
+    private String relTypeCd;
+
+    /**
+     * 存放方式，ftp table,fastdfs 具体查看t_dict表
+     */
+    @ApiModelProperty(value = "存放方式",example = "fastdfs")
+    private String saveWay;
+
+    /**
+     * 对象ID，及说明这个文件归宿于谁，业主则填写业主ID
+     */
+    @ApiModelProperty(value = "对象ID",example = "111111")
+    private String objId;
+
+    /**
+     * 文件真实名称
+     */
+    @ApiModelProperty(value = "文件真实名称",example = "业主照片")
+    private String fileRealName;
+
+    /**
+     * 文件存储名称
+     */
+    @ApiModelProperty(value = "文件存储名称",example = "文件存储名称")
+    private String fileSaveName;
+
+
 
 }

@@ -18,17 +18,14 @@ public class PropertyDetailDTO  {
     private  String prrdId;
 
     @ApiModelProperty(value="材料类型", example = "001",required = true)
-    private  String security;//00sec1身份证,002购房合同,003维修基金,004契税
+    private  String securities;//00sec1身份证,002购房合同,003维修基金,004契税
 
     @ApiModelProperty(value="是否缴费", example = "是",required = true)
     private  boolean isTrue;
 
-    @ApiModelProperty(value="图片", example = "img/20240218/5c124f9c-9e57-479e-a513-572e7f6a2cef.jpg",required = true)
-    private  String image;
 
     @ApiModelProperty(value="创建时间", example = "2022-12-24 16:16:45",required = true)
     private  String createTime;
 
-    @ApiModelProperty(value="操作", example = "MOD")
-    private  String modify;
+
 }

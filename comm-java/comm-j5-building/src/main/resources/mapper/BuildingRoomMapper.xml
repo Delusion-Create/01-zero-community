@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.building.mapper.BuildingRoomMapper">
+
+    <select id="getRoomsByCommunityIdAndUnitId" resultType="com.zeroone.star.project.dto.j5.community.building.BuildingRoomDTO">
+        SELECT
+            room_id AS roomId,
+            room_num AS roomNum,
+            room_area AS roomArea,
+            room_rent AS roomRent,
+            room_type AS roomType,
+            room_sub_type AS roomSubType,
+            layer,
+            built_up_area AS builtUpArea,
+            fee_coefficient AS feeCoefficient,
+            section,
+            status_cd AS statusCd,
+            apartment,
+            create_time AS createTime,
+            state,
+            community_id AS communityId,
+            unit_id AS unitId
+        FROM building_room
+        WHERE community_id = #{communityId}
+          AND unit_id = #{unitId}
+    </select>
+</mapper>
