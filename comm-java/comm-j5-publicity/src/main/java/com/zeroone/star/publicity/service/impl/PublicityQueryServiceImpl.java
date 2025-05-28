@@ -10,7 +10,6 @@ import com.zeroone.star.project.query.j5.community.publicity.PublicityQuery;
 import com.zeroone.star.publicity.entity.CommunityPublicity;
 import com.zeroone.star.publicity.mapper.PublicityMapper;
 import com.zeroone.star.publicity.service.PublicityQueryService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.zeroone.star.publicity.mapper.msPublicityMapper;
 import javax.annotation.Resource;
@@ -25,7 +24,7 @@ import java.util.List;
  * @since 2025-05-25
  */
 @Service
-public class PublicityQueryServiceImpl extends ServiceImpl<PublicityMapper, CommunityPublicity> implements PublicityQueryService {
+public class PublicityQueryServiceImpl  implements PublicityQueryService {
     @Resource
     private PublicityMapper publicityMapper;
     @Resource

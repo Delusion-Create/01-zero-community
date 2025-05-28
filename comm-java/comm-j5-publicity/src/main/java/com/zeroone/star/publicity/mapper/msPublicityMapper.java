@@ -1,6 +1,5 @@
 package com.zeroone.star.publicity.mapper;
 
-import com.zeroone.star.project.dto.j5.community.publicity.AddPublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.PublicityDTO;
 import com.zeroone.star.project.dto.j5.community.publicity.PublicityDetailDTO;
 
