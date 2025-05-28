@@ -32,6 +32,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), ZH_WORDS_GETTER("analysis-arrears.field-example.electricity-fee"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-basic", queryAnalysisArrearsBasic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -53,6 +54,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), ZH_WORDS_GETTER("analysis-arrears.field-example.electricity-fee"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-detail", queryAnalysisArrearsDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -74,6 +76,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), ZH_WORDS_GETTER("analysis-arrears.field-example.electricity-fee"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-month", queryAnalysisArrearsMonth, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -84,9 +87,9 @@ public:
 
 private:
 	// 执行文件导出处理
-	AnalysisArrearsBasicPageJsonVO::Wrapper execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload);
-	AnalysisArrearsDetailPageJsonVO::Wrapper execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload);
-	AnalysisArrearsMonthPageJsonVO::Wrapper execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload);
+	AnalysisArrearsBasicPageJsonVO::Wrapper execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsDetailPageJsonVO::Wrapper execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsMonthPageJsonVO::Wrapper execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)

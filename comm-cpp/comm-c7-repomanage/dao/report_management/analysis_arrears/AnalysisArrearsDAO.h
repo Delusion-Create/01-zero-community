@@ -21,10 +21,8 @@ public:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据AnalysisArrearsQuery对象动态构建查询条件相关参数
 	//************************************
-	std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload);
+	std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 	// 获取服务器当前日期
 	std::string getCurrentTime(void);
-	// 获取当前小区ID
-	std::string getCommunityId(const PayloadDTO& payload);
 };
 #endif // !_ANALYSISARREARS_DAO_

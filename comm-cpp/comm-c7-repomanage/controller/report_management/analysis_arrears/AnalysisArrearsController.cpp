@@ -6,7 +6,7 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query)
 {
 	// 定义一个Service
 	AnalysisArrearsService service;
@@ -18,7 +18,7 @@ AnalysisArrearsBasicPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnal
 	return jvo;
 }
 
-AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query)
 {
 	// 定义一个Service
 	AnalysisArrearsService service;
@@ -30,7 +30,7 @@ AnalysisArrearsDetailPageJsonVO::Wrapper AnalysisArrearsController::execQueryAna
 	return jvo;
 }
 
-AnalysisArrearsMonthPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+AnalysisArrearsMonthPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query)
 {
 	// 定义一个Service
 	AnalysisArrearsService service;

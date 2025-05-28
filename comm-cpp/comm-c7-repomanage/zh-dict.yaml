@@ -88,6 +88,7 @@ analysis-arrears:
   field:
     fee-type: 收费类型
     building-num: 楼栋号
+    community-id: 小区ID
     room-id: 房号
     total-arrear: 总未收金额
     this-year-total-arrear: 今年未收金额

@@ -10,14 +10,14 @@ class AnalysisArrearsBasicDAO : public AnalysisArrearsDAO
 {
 private:
 	// 构建查询未收情况表的临时表
-	std::string virtualBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload);
+	std::string virtualBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 	// 构建查询未收情况表的基本SQL语句
-	std::string selectBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload);
+	std::string selectBasicBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 public:
 	// 分页查询未收情况表数据
-	std::list<AnalysisArrearsDO> selectBasicWithPage(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload);
+	std::list<AnalysisArrearsDO> selectBasicWithPage(const AnalysisArrearsQuery::Wrapper& query);
 	// 统计未收情况表数据条数
-	uint64_t countBasic(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload);
+	uint64_t countBasic(const AnalysisArrearsQuery::Wrapper& query);
 	// 分页查询未收明细表数据
 };
 

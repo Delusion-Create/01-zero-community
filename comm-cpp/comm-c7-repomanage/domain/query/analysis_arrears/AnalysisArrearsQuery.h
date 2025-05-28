@@ -24,6 +24,11 @@ class AnalysisArrearsQuery : public PageQuery
 	DTO_FIELD_INFO(buildingNum) {
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num");
 	}
+	// Ð¡Çøid communityId
+	DTO_FIELD(String, communityId);
+	DTO_FIELD_INFO(communityId) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.community-id");
+	}
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_ANALYSISARREARS_QUERY_H_

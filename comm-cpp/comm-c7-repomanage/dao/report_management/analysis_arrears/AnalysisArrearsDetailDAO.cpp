@@ -3,7 +3,7 @@
 #include "AnalysisArrearsMapper.h"
 #include <sstream>
 
-std::string AnalysisArrearsDetailDAO::virtualDetailBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload) {
+std::string AnalysisArrearsDetailDAO::virtualDetailBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlWith;
 	sqlWith << "with detail as ( "
 		<< "select f.floor_num fn, t.receivable_amount ra, t.cur_month_time cmt, "
@@ -33,12 +33,12 @@ std::string AnalysisArrearsDetailDAO::virtualDetailBuilder(const AnalysisArrears
 		sqlWith << " AND pf.fee_type_cd=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeType.getValue(""));
 	}
-	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params, payload);
+	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	sqlWith << ")";
 	return sqlWith.str();
 }
 
-std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload) {
+std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlCondition;
 	string currentTime = AnalysisArrearsDAO::getCurrentTime();
 	// TODO: 修正传参
@@ -76,17 +76,17 @@ std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQ
 				 << "INNER JOIN f_floor f "
 				 << "ON d.fn = f.floor_num ";
 	sqlCondition << "WHERE 1=1 ";
-	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params, payload);
+	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	return sqlCondition.str();
 }
 
-std::list<AnalysisArrearsDO> AnalysisArrearsDetailDAO::selectDetailWithPage(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+std::list<AnalysisArrearsDO> AnalysisArrearsDetailDAO::selectDetailWithPage(const AnalysisArrearsQuery::Wrapper& query)
 {
 	SqlParams params;
 	// 构建查询未收情况表的临时表
-	string sql = virtualDetailBuilder(query, params, payload);
+	string sql = virtualDetailBuilder(query, params);
 	// 添加查询未收情况表的基本SQL语句
-	sql += selectDetailBuilder(query, params, payload);
+	sql += selectDetailBuilder(query, params);
 
 	// 构建排序语句
 	sql += " ORDER BY f.floor_num DESC ";
@@ -99,10 +99,10 @@ std::list<AnalysisArrearsDO> AnalysisArrearsDetailDAO::selectDetailWithPage(cons
 	return sqlSession->executeQuery<AnalysisArrearsDO>(sql, mapper, params);
 }
 
-uint64_t AnalysisArrearsDetailDAO::countDetail(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+uint64_t AnalysisArrearsDetailDAO::countDetail(const AnalysisArrearsQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = virtualDetailBuilder(query, params, payload);
+	string sql = virtualDetailBuilder(query, params);
 	sql += "SELECT COUNT(DISTINCT roomName) FROM detail ";
 	// 执行查询
 	cout << sql << endl;

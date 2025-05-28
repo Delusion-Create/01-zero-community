@@ -3,7 +3,7 @@
 #include "AnalysisArrearsMapper.h"
 #include <sstream>
 
-std::string AnalysisArrearsMonthDAO::virtualMonthBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload) {
+std::string AnalysisArrearsMonthDAO::virtualMonthBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlWith;
 	sqlWith << "with month as ( "
 		<< "select f.floor_num fn, t.receivable_amount ra, t.cur_month_time cmt, t.pay_fee_time pft "
@@ -22,12 +22,12 @@ std::string AnalysisArrearsMonthDAO::virtualMonthBuilder(const AnalysisArrearsQu
 		sqlWith << " AND pf.fee_type_cd=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeType.getValue(""));
 	}
-	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params, payload);
+	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	sqlWith << ")";
 	return sqlWith.str();
 }
 
-std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload) {
+std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlCondition;
 	string currentTime = AnalysisArrearsDAO::getCurrentTime();
 	// TODO: 修正传参
@@ -108,17 +108,17 @@ std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQue
 
 	sqlCondition << "FROM f_floor f ";
 	sqlCondition << "WHERE 1=1";
-	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params, payload);
+	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	return sqlCondition.str();
 }
 
-std::list<AnalysisArrearsDO> AnalysisArrearsMonthDAO::selectMonthWithPage(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+std::list<AnalysisArrearsDO> AnalysisArrearsMonthDAO::selectMonthWithPage(const AnalysisArrearsQuery::Wrapper& query)
 {
 	SqlParams params;
 	// 构建查询未收情况表的临时表
-	string sql = virtualMonthBuilder(query, params, payload);
+	string sql = virtualMonthBuilder(query, params);
 	// 添加查询未收情况表的基本SQL语句
-	sql += selectMonthBuilder(query, params, payload);
+	sql += selectMonthBuilder(query, params);
 
 	// 构建排序语句
 	sql += " ORDER BY floor_num DESC";
@@ -131,10 +131,10 @@ std::list<AnalysisArrearsDO> AnalysisArrearsMonthDAO::selectMonthWithPage(const 
 	return sqlSession->executeQuery<AnalysisArrearsDO>(sql, mapper, params);
 }
 
-uint64_t AnalysisArrearsMonthDAO::countMonth(const AnalysisArrearsQuery::Wrapper& query, const PayloadDTO& payload)
+uint64_t AnalysisArrearsMonthDAO::countMonth(const AnalysisArrearsQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = virtualMonthBuilder(query, params, payload);
+	string sql = virtualMonthBuilder(query, params);
 	sql += "SELECT COUNT(DISTINCT fn) FROM month ";
 	// 执行查询
 	cout << sql << endl;

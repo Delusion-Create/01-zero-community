@@ -16,19 +16,13 @@ std::string AnalysisArrearsDAO::getCurrentTime(void) {
 	// return "2025-05-28 00:00:00";
 }
 
-std::string AnalysisArrearsDAO::getCommunityId(const PayloadDTO& payload) {
-	string id = payload.getId();
-	cout << id << endl;
-	// TODO, tt.s_community±í
-	return "2024022643710121";
-}
-
-std::string AnalysisArrearsDAO::queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params, const PayloadDTO& payload)
+std::string AnalysisArrearsDAO::queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
-	sqlCondition << " AND f.community_id=?";
-	SQLPARAMS_PUSH(params, "s", std::string, getCommunityId(payload));
-	
+	if (query->communityId) {
+		sqlCondition << " AND f.community_id=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	}
 	if (query->buildingNum) {
 		sqlCondition << " AND f.floor_num=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->buildingNum.getValue(""));
