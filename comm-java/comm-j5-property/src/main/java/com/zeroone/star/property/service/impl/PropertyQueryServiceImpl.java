@@ -10,6 +10,7 @@ import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
 import com.zeroone.star.property.entity.PropertyRightRegistration;
 import com.zeroone.star.property.mapper.PropertyRightRegistrationDetailMapper;
 import com.zeroone.star.property.mapper.PropertyRightRegistrationMapper;
+import com.zeroone.star.property.mapper.QueryConditionMapper;
 import com.zeroone.star.property.service.PropertyQueryService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -32,7 +33,8 @@ public class PropertyQueryServiceImpl implements PropertyQueryService {
 
     @Resource
     PropertyRightRegistrationDetailMapper propertyRightRegistrationDetailMapper;
-
+    @Resource
+    QueryConditionMapper queryConditionMapper;
 
     @Resource
     MsPropertyMapper msPropertyMapper;
@@ -40,17 +42,9 @@ public class PropertyQueryServiceImpl implements PropertyQueryService {
     public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query)
     {
         // 构建分页查询对象
-        Page<PropertyRightRegistration> page = new Page<>(query.getPageIndex(), query.getPageSize());
-        QueryWrapper<PropertyRightRegistration> wrapper = new QueryWrapper<>();
-        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomId()),"room_id",query.getRoomId());
-        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getRoomNum()),"room_num",query.getRoomNum());
-        wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
-
-        wrapper.orderBy(true,false,"room_id");
-
+        Page<PropertyPageDTO> page = new Page<>(query.getPageIndex(), query.getPageSize());
         // 查询数据
-        Page<PropertyRightRegistration> pageResult = propertyRightRegistrationMapper.selectPage(page, wrapper);
-        return PageDTO.create(pageResult, src -> msPropertyMapper.propertyRightRegistrationToDTO(src));
+        return queryConditionMapper.selectPropertyList();
 
     }
 

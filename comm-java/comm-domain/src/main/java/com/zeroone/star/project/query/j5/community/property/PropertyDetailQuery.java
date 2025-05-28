@@ -4,6 +4,7 @@ import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.validation.constraints.Pattern;
 
@@ -13,9 +14,10 @@ import javax.validation.constraints.Pattern;
  * </p>
  * @author 苏坡man
  */
-@ApiModel("分页查询房屋产权详情")
+@ApiModel("查询房屋产权详情")
 @Data
 public class PropertyDetailQuery extends PageQuery {
+
     @ApiModelProperty(value="房屋产权ID", example = "102024022019845984",required = true)
     @Pattern(regexp = "\\d{18}",message = "房屋产权ID必须是18位纯数字")
     private  String prrId;
