@@ -13,12 +13,13 @@ public:
 	{
 		RepairSettingDO data;
 		data.setRepairTypeName(resultSet->getString(1));
-		// data.setRepairSettingType(resultSet->getString(2));
+		data.setRepairSettingType(resultSet->getString(2));
 		data.setRepairWay(resultSet->getString(3));
-		data.setCommunityId(resultSet->getString(4));
+		data.setPublicArea(resultSet->getString(4));
 		data.setIsShow(resultSet->getString(5));
 		data.setNotifyWay(resultSet->getString(6));
-		data.setCreateTime(resultSet->getString(7));
+		data.setReturnVisitFlag(resultSet->getString(7));
+		data.setCreateTime(resultSet->getString(8));
 
 		return data;
 	}
@@ -36,10 +37,11 @@ public:
 		data->setRepairTypeName(resultSet->getString(1));
 		data->setRepairSettingType(resultSet->getString(2));
 		data->setRepairWay(resultSet->getString(3));
-		data->setCommunityId(resultSet->getString(4));
+		data->setPublicArea(resultSet->getString(4));
 		data->setIsShow(resultSet->getString(5));
 		data->setNotifyWay(resultSet->getString(6));
-		data->setCreateTime(resultSet->getString(7));
+		data->setReturnVisitFlag(resultSet->getString(7));
+		data->setCreateTime(resultSet->getString(8));
 
 		return data;
 	}
