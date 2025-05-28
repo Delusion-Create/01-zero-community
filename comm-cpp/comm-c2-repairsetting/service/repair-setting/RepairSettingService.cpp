@@ -41,6 +41,7 @@ std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& d
 	SnowFlake sf(1, 2);
 	data.setSettingId(std::to_string(sf.nextId()));
 	data.setRepairType(data.getSettingId());
+
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	RepairSettingDAO dao;

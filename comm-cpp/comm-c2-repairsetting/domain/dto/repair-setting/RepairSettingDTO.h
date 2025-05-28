@@ -88,23 +88,18 @@ class RepairSettingModifyDTO : public oatpp::DTO
 
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
-
 	// 报修类型设置 维修单200
 	API_DTO_FIELD(String, repair_setting_type, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, "200");
-
 	// 派单方式 100 抢单 200 指派 300 轮训
 	API_DTO_FIELD(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"), true, "200");
-
 	// 公共区域(public_area)
 	API_DTO_FIELD(String, public_area, ZH_WORDS_GETTER("repairsetting.repair-mysql.parea"), true, "F");
-
 	// 业主端展示 Y 是  N 否
 	API_DTO_FIELD(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"), true, "Y");
 	// 通知方式，SMS 短信 WECHAT 微信
 	API_DTO_FIELD(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"), true, "WECHAT");
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	API_DTO_FIELD(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"), true, "003");
-
 	// 说明(新)
 	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("repairsetting.repair-mysql.remark"), false, ZH_WORDS_GETTER("repairsetting.repair-default.remark"));
 
