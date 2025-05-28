@@ -39,14 +39,6 @@ class RepairToDoQueryDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("repairtodo.field.appointment_time"));
 	// 状态明细
 	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairtodo.field.state_detail"));
-	// 报修派单ID
-	API_DTO_FIELD_DEFAULT(String, ru_id, ZH_WORDS_GETTER("repairtodo.field.ru_id"));
-	// 小区ID
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairtodo.field.community_id"));
-	// 处理员工ID
-	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairtodo.field.staff_id"));
-	// 处理员工姓名
-	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
 
 };
 
