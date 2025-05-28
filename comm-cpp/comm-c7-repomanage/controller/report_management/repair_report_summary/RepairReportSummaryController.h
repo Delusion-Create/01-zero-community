@@ -29,7 +29,7 @@
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
 /**
- * 示例控制器，演示基础接口的使用
+ * 获取报修汇总表统计控制器
  */
 class RepairReportSummaryController : public oatpp::web::server::api::ApiController // 1 继承控制器
 {
@@ -53,7 +53,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "wan jie", false);
 	}
 	//  定义查询接口处理
-	ENDPOINT(API_M_GET, "/repair_report_summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report_management/repair_report_summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairReportSummaryQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -76,7 +76,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "wan jie", false);
 	}
 	//  定义导出接口处理
-	ENDPOINT(API_M_GET, "/repair_report_summary/export", exportRepairReportSummary, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report_management/repair_report_summary/export", exportRepairReportSummary, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairReportSummaryQuery, queryParams);
 		// 呼叫执行函数响应结果

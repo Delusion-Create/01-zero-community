@@ -42,7 +42,7 @@ class UnrepairDTO:public oatpp::DTO {
 */
 class UnrepairPageDTO :public PageDTO<UnrepairDTO::Wrapper>
 {
-	DTO_INIT(UnrepairPageDTO,PageDTO<UnrepairDTO::Wrapper>);
+	DTO_INIT(UnrepairPageDTO, PageDTO<UnrepairDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO);

@@ -24,10 +24,10 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		/*API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);*/
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("repair_report.classificationtable.start_date"), "2025-5-25", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("repair_report.classificationtable.end_date"), "2025-5-26", false);
 	}
-	ENDPOINT(API_M_GET, "/ClassificationTable/query", queryClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-report/classification-table/query", queryClassificationTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ClassificationTableQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -39,15 +39,17 @@ public:
 	 */
 	ENDPOINT_INFO(exportExcelClassificationTable) {
 		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
+		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("repair_report.classificationtable.filename"), "ClassificationTable.xlsx", true);
 	}
 	// 定义端点
-	ENDPOINT(API_M_GET, "/ClassificationTable/export", exportExcelClassificationTable) {
+	ENDPOINT(API_M_GET, "/repair-report/classification-table/export", exportExcelClassificationTable) {
 		return execExportExcel();
 	};
 
 private:
-	// 执行文件导出处理
+	
 	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query);
+	// 执行文件导出处理
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportExcel();
 };
 
