@@ -2,6 +2,7 @@ package com.zeroone.star.project.dto.j3.reportconfiguration.component;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
@@ -18,6 +19,7 @@ public class RCCDTO {
     /*
      * 组件id
      * */
+    @NotNull
     @ApiModelProperty(value = "组件id",example = "102023070480690007")
     private String componentId;
 
@@ -35,7 +37,8 @@ public class RCCDTO {
     /*
      * 查询方式
      * */
-    @ApiModelProperty(value = "查询方式",example = "1")
+    @ApiModelProperty(value = "查询方式",example =  "1 sql" +
+                                                  "2 java")
     private String queryModel;
 
     /*
@@ -69,4 +72,10 @@ public class RCCDTO {
      */
     @ApiModelProperty(value = "执行sql",example = "1")
     private String componentSql;
+
+    /**
+     * 执行java
+     */
+    @ApiModelProperty(value = "执行java",example = "1")
+    private String javaScript;
 }

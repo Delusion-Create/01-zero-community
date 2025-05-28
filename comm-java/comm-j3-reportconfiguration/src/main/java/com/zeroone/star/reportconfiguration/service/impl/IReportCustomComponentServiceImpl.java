@@ -10,7 +10,6 @@ import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCDO;
 import com.zeroone.star.reportconfiguration.mapper.RCCMapper;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentService;
-import javafx.util.converter.LocalDateTimeStringConverter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +24,11 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     @Autowired
     private MsRCCMapper msRCCMapper;
 
+    /**
+     * 进行分页查询
+     * @param query 包含前端查询所必须要的字段
+     * @return
+     */
     @Override
     public PageDTO<RCCVO> queryRCC(RCCQuery query) {
         Page<RCCDO> page= new Page<>(query.getPageIndex(),query.getPageSize());
@@ -37,18 +41,25 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
         return PageDTO.create(resultPage,src -> msRCCMapper.DO_VO(src));
     }
 
+    /**
+     * 实现添加逻辑
+     *
+     * @param rcc 前端传递给后端添加的表
+     * @return
+     */
     @Override
     public String saveRCC(RCCDTO rcc) {
         //将数据转化为DO再进行添加
         RCCDO rccDO = msRCCMapper.DTO_DO(rcc);
-        System.out.println("----------");
         LocalDateTime now = LocalDateTime.now();
-        rccDO.setCreateTime(now);
-        System.out.println("----------");
-        if(rccMapper.insert(rccDO) == 1)return rcc.getComponentId();
-        return "";
+        return String.valueOf(rccMapper.insert(rccDO));
     }
 
+    /**
+     * 实现更新逻辑
+     * @param rcc 前端传递给后端更新的表
+     * @return
+     */
     @Override
     public String updateRCC(RCCDTO rcc) {
         QueryWrapper<RCCDO> wrapper = new QueryWrapper<>();
@@ -56,15 +67,18 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
         wrapper.eq("component_id", rcc.getComponentId());
         //将改的转化为DO
         RCCDO rccDO = msRCCMapper.DTO_DO(rcc);
-        if(rccMapper.update(rccDO,wrapper)==1)return rcc.getComponentId();
-        return "";
+        return String.valueOf(rccMapper.update(rccDO,wrapper));
     }
 
+    /**
+     * 实现删除的逻辑
+     * @param id 要删除的id
+     * @return
+     */
     @Override
     public String deleteRCC(String id) {
         QueryWrapper<RCCDO> wrapper = new QueryWrapper<>();
         wrapper.eq("component_id", id);
-       if(rccMapper.delete(wrapper)==1)return id;
-       return "";
+       return String.valueOf(rccMapper.delete(wrapper));
     }
 }
