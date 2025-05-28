@@ -138,10 +138,7 @@ export function getPluginsList(
 					/**
 					 * 在我们项目中，页面放在 views 文件夹下。
 					 * 文档建议是写在pages内
-					 * src: "src/pages",
 					 */
-					// src: "src/views/10wms",
-					// src: "src/views",
 					src: "src/pages",
 					// 目前不需要路由前缀来区分标识了
 					// path: "10wms-pages-",
@@ -243,6 +240,8 @@ export function getPluginsList(
 						"TableColumns",
 						// 表格组件整体的props配置
 						"PureTableProps",
+						// 表格组件 分页配置
+						"PaginationProps",
 					],
 					type: true,
 				},
@@ -274,6 +273,10 @@ export function getPluginsList(
 				// 手动导入 工具
 				{
 					glob: "src/utils/**/*",
+				},
+				// 手动导入 配置
+				{
+					glob: "src/config/**/*",
 				},
 				/**
 				 * 手动导入 组件内部对外暴露出来的类型
