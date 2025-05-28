@@ -25,6 +25,7 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
 
     @Override
     public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
+        query.setCommunityId(relatedUnitMapper.getCommunityIdBydpId(query.getDpId(),query.getStatusCd()));
         PageDTO<RelatedUnitVO> allUnitList = PageDTO.create(relatedUnitMapper.queryNoRelatedUnitList(query));
         PageDTO<RelatedUnitVO> relatedUnitList = PageDTO.create(relatedUnitMapper.queryRelatedUnitList(query));
         allUnitList.getRows().removeAll(relatedUnitList.getRows());

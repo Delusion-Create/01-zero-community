@@ -26,6 +26,9 @@
             <if test="unitNum != null and unitNum!= ''">
                 and b.unit_num = #{unitNum}
             </if>
+            <if test="communityId != null and communityId != ''">
+                and a.community_id = #{communityId}
+            </if>
         </where>
     </select>
     <select id="getUnitId" resultType="java.lang.String">
