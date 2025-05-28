@@ -1,6 +1,5 @@
 package com.zeroone.star.dashboard.mapper;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.zeroone.star.dashboard.entity.BuildingOwner;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
@@ -17,17 +16,16 @@ import org.apache.ibatis.annotations.Mapper;
 public interface BuildingOwnerMapper extends BaseMapper<BuildingOwner> {
 
 
-    Integer getRegisteredCount();
+    Integer getRegisteredCount(String communityId);
 
 
-    Integer getUnregisteredCount();
+    Integer getUnregisteredCount(String communityId);
 
 
-    Integer getUnboundCount();
+    Integer getUnboundCount(String communityId);
 
 
-    Integer getBoundCount();
-
+    Integer getBoundCount(String communityId);
 
 
 }

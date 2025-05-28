@@ -15,4 +15,6 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface BuildingRoomMapper extends BaseMapper<BuildingRoom> {
 
+    Integer getBuildingRoomCount(String communityId);
+
 }

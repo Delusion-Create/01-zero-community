@@ -21,7 +21,7 @@ import java.util.List;
 public interface NotepadMapper extends BaseMapper<Notepad> {
 
 
-    List<Notepad> selectList();
+    List<Notepad> selectList(String communityId);
 
 
 }
