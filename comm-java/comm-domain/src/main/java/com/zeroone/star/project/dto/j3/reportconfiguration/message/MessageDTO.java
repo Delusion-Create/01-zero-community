@@ -21,7 +21,7 @@ import lombok.Setter;
 @Setter
 @ApiModel("报表信息DTO")
 public class MessageDTO extends MessageAddDTO {
-    @ApiModelProperty(value = "报表编号", example = "102021111204870302")
+    @ApiModelProperty(value = "报表编号", example = "102021111204870302",required = true)
     private String customId;
 
 }
