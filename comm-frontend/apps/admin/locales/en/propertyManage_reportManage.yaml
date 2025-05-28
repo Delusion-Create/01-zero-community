@@ -1,0 +1,11 @@
+#报表管理
+report:
+  chargeCategories: chargeCategories
+  cell: cell
+  chargeItem: chargeItem
+  employerName: employerName
+  startTime: startTime
+  endTime: endTime
+  payMethod: payMethod
+  payState: payState
+  houseNumberCarNumber: houseNumberCarNumber
