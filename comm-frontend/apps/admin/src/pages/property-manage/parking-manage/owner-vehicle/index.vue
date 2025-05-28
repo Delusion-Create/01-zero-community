@@ -8,7 +8,6 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import TurboAdapter from "@logicflow/extension/es/turbo-adapter";
 
 interface 业主车辆_列表数据 {
 	车牌号: string;
@@ -230,7 +229,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 6,
+	showNumber: 3,
 });
 
 async function handleReSearch() {
