@@ -43,7 +43,7 @@
 		"@ruan-cat/generate-code-workspace": "^0.4.4",
 		"@ruan-cat/utils": "^4.3.2",
 		"@ruan-cat/vercel-deploy-tool": "^0.8.15",
-		"@ruan-cat/vitepress-preset-config": "^0.11.2",
+		"@ruan-cat/vitepress-preset-config": "^0.12.0",
 		"@svitejs/changesets-changelog-github-compact": "^1.2.0",
 		"@types/eslint-config-prettier": "^6.11.3",
 		"@types/js-yaml": "^4.0.9",
