@@ -96,13 +96,7 @@ class HouseDTO : public HouseAddDTO
     DTO_FIELD(String, room_id);             // 房屋ID（主键）
     DTO_FIELD_INFO(room_id) {
         info->description = ZH_WORDS_GETTER("house.field.room_id");
-        info->required = true;
     }
-	// 创建时间
-	DTO_FIELD(String, createTime);
-	DTO_FIELD_INFO(createTime) {
-		info->description = ZH_WORDS_GETTER("house.field.createTime");
-	}
 };
 
 /**

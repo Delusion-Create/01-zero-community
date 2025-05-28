@@ -35,15 +35,15 @@ class HouseController : public oatpp::web::server::api::ApiController
     API_ACCESS_DECLARE(HouseController);
 
 public:
-    // 3.1 定义ID查询接口描述
-    ENDPOINT_INFO(queryHouseByroom_id) {
-        // 定义通用描述
-        API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("house.query-by-id.summary"), HouseJsonVO::Wrapper);
-        // 定义参数描述
-        API_DEF_ADD_QUERY_PARAMS(String, "room_id", ZH_WORDS_GETTER("house.field.id"), "d934050a8bb373e8f8eed0bf7507ec17", true);
-    }
-    // 3.2 定义ID查询接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/house/query-by-roomid", queryHouseByroom_id, QUERY(String, room_id), execQueryByroom_id(room_id));
+    //// 3.1 定义ID查询接口描述
+    //ENDPOINT_INFO(queryHouseByroom_id) {
+    //    // 定义通用描述
+    //    API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("house.query-by-id.summary"), HouseJsonVO::Wrapper);
+    //    // 定义参数描述
+    //    API_DEF_ADD_QUERY_PARAMS(String, "room_id", ZH_WORDS_GETTER("house.field.id"), "d934050a8bb373e8f8eed0bf7507ec17", true);
+    //}
+    //// 3.2 定义ID查询接口处理
+    //API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/house/query-by-roomid", queryHouseByroom_id, QUERY(String, room_id), execQueryByroom_id(room_id));
 
 	// 3.1 定义新增接口描述
 	ENDPOINT_INFO(addHouse) {
@@ -60,10 +60,10 @@ public:
 		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));
 	}
 
-	//// 3.1 定义修改接口描述
-	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.controller.update.summary"), modifyHouse, StringJsonVO::Wrapper);
-	//// 3.2 定义修改接口处理
-	//API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/modifyHouse", modifyHouse, BODY_DTO(HouseDTO::Wrapper, dto), execModifyHouse(dto, authObject->getPayload()));
+	// 3.1 定义修改接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.controller.update.summary"), modifyHouse, StringJsonVO::Wrapper);
+	// 3.2 定义修改接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/modifyHouse", modifyHouse, BODY_DTO(HouseDTO::Wrapper, dto), execModifyHouse(dto, authObject->getPayload()));
 
 
     // 3.1 定义删除接口描述
@@ -73,7 +73,7 @@ public:
 
 private:
     // 3.3 演示ID查询数据
-    HouseJsonVO::Wrapper execQueryByroom_id(const String& room_id);
+    //HouseJsonVO::Wrapper execQueryByroom_id(const String& room_id);
 	// 3.3 演示新增数据
 	StringJsonVO::Wrapper execAddHouse(const HouseAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.3 演示修改数据

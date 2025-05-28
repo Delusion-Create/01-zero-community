@@ -63,19 +63,21 @@ string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
     return dao.insert(data) == 1 ? data.getRoomId() : "";
 }
 
-//bool HouseService::updateData(const HouseDTO::Wrapper& dto)
-//{
-//    // 组装DO数据
-//    HouseDO data;
-//    ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Sex, sex, Age, age, Id, id);
-//    // 设置修改人
-//    data.setUpdateBy(dto->getPayload()->getUsername());
-//    // 设置修改时间
-//    data.setUpdateTime(SimpleDateTimeFormat::format());
-//    // 执行数据修改
-//    HouseDAO dao;
-//    return dao.update(data) == 1;
-//}
+bool HouseService::updateData(const HouseDTO::Wrapper& dto)
+{
+    // 组装DO数据
+    HouseDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(
+		data, dto, BId, b_id, RoomNum, room_num, UnitId, unit_id, Layer, layer, BuiltUpArea, built_up_area, FeeCoefficient, fee_coefficient, RoomArea, room_area, State, state, RoomType, room_type, Remark, remark, RoomId, room_id
+	);
+    // 设置修改人
+    //data.setUpdateBy(dto->getPayload()->getUsername());
+    // 设置修改时间
+    data.setCreateTime(SimpleDateTimeFormat::format());
+    // 执行数据修改
+    HouseDAO dao;
+    return dao.update(data) == 1;
+}
 
 bool HouseService::removeHouse(const oatpp::List<oatpp::String>& room_id)
 {

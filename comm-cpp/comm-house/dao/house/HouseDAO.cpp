@@ -94,11 +94,10 @@ int HouseDAO::insert(const HouseDO& iObj) {
 //	string sql = "INSERT INTO `building_room` (`room_id`, `b_id`, `room_num`, `unit_id`, `layer`, `apartment`,`built_up_area`, `fee_coefficient`, `remark`, `create_time`, `state`,`room_type`, `room_area`, `user_id`, `community_id`) VALUES(? , ? , ? , ? , ? , ` ` , ` ` , ? , ? , ? , ? , ? , ? , ? , ` `, ` `)";
 //	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%f%f%s%s%s%s%f", uObj.getRoomId(), uObj.getBId(), uObj.getRoomNum(), uObj.getUnitId(), uObj.getLayer(), uObj.getBuiltUpArea(), uObj.getFeeCoefficient(), uObj.getRemark(), uObj.getCreateTime(), uObj.getState(), uObj.getRoomType(), uObj.getRoomArea());
 //}
-//int HouseDAO::update(const HouseDO& uObj)
-//{
-//	string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
-//	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getSex(), uObj.getAge(), uObj.getUpdateBy(), uObj.getUpdateTime(), uObj.getId());
-//}
+int HouseDAO::update(const HouseDO& uObj) {
+	string sql = "UPDATE `building_room` SET `b_id`=?, `room_num`=?, `unit_id`=?, `layer`=?, `built_up_area`=?, `fee_coefficient`=?, `room_area`=?, `status_cd`=?, `room_type`=?, `remark`=?, `apartment`='10101', `user_id`='-1' WHERE `room_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%d%d%d%s%s%s%s", uObj.getBId(), uObj.getRoomNum(), uObj.getUnitId(), uObj.getLayer(), uObj.getBuiltUpArea(), uObj.getFeeCoefficient(), uObj.getRoomArea(), uObj.getState(), uObj.getRoomType(), uObj.getRemark(), uObj.getRoomId());
+}
 
 int HouseDAO::deleteByroomId(std::string room_id)
 {
