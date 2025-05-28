@@ -1,8 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
-import com.zeroone.star.orgmanager.service.OrganizationAddService;
-import com.zeroone.star.orgmanager.service.OrganizationInfoService;
-import com.zeroone.star.orgmanager.service.OrganizationModifyService;
+import com.zeroone.star.orgmanager.service.*;
 import com.zeroone.star.orgmanager.service.OrganizationModifyService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
@@ -33,7 +31,8 @@ import javax.annotation.Resource;
 @Api(tags = "组织信息接口")
 public class OrganizationController implements OrganizationApis {
 
-
+    @Resource
+    OrganizationService organizationService;
 
     @Resource
     private OrganizationInfoService organizationInfoService;
@@ -95,12 +94,21 @@ public class OrganizationController implements OrganizationApis {
             // 处理异常情况
             return JsonVO.create("组织修改异常：" + e.getMessage(), ResultStatus.FAIL.getCode(), "组织修改异常");
         }
-    }    @DeleteMapping("/delete")
+    }
+
+    @DeleteMapping("/delete")
     @ApiOperation(value = "删除组织")
     @ApiImplicitParam(name = "orgId",value = "组织id",required = true)
-    //Altolia负责的,就改了个value名字,把组织员工id改为上面的那个,其他都没改
     @Override
     public JsonVO<String> removeOrganization(String orgId) {
+        //todo 后续这边逻辑要改
+        try {
+            if(organizationService.removeOrganization(orgId)) {
+                return JsonVO.success("删除组织成功");
+            }
+        } catch (Exception e) {
+            return JsonVO.fail("删除组织异常" + e.getMessage());
+        }
         return null;
     }
 
