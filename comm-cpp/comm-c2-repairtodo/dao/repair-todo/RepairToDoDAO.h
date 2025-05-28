@@ -30,13 +30,11 @@ public:
 	std::list<RepairToDoDO> selectAllRepairType(const RepairToDoQuery::Wrapper& query);
 
 
-
+	//¸Äµ¥²Ù×÷
 	PtrRepairToDoDO selectByRepairId(std::string RepairId);
+	std::list<RepairToDoDO> selectAllStaffByRepairType(const RepairToDoQuery::Wrapper& query);
 
 	int insert_repair_user_modify(const RepairToDoDO& iObj);
-
-
-
 	int update_repair_pool_modify(const RepairToDoDO& uObj);
 
 	int update_repair_user_modify(const RepairToDoDO& uObj);

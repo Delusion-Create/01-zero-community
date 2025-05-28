@@ -12,6 +12,7 @@ WHERE
 	AND s.repair_type_name = ?;
 */
 
+// 查询所有维修代办
 inline std::string RepairToDoDAO::queryConditionBuilder(const RepairToDoQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
@@ -48,8 +49,6 @@ inline std::string RepairToDoDAO::queryConditionBuilder(const RepairToDoQuery::W
 
 	return sqlCondition.str();
 }
-
-
 uint64_t RepairToDoDAO::count(const RepairToDoQuery::Wrapper& query)
 {
 	SqlParams params;
@@ -59,8 +58,6 @@ uint64_t RepairToDoDAO::count(const RepairToDoQuery::Wrapper& query)
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
-
-
 std::list<RepairToDoDO> RepairToDoDAO::selectWithPage(const RepairToDoQuery::Wrapper& query)
 {
 	SqlParams params;
@@ -83,7 +80,6 @@ std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoQuery
 	string sql = "SELECT repair_type_name FROM r_repair_setting";
 	RepairToDoSelectAllRepairTypeMapper mapper;
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
-
 }
 
 
@@ -93,6 +89,16 @@ PtrRepairToDoDO RepairToDoDAO::selectByRepairId(std::string RepairId)
 	string sql = "SELECT ru_id,community_id,staff_id,staff_name FROM r_repair_user WHERE repair_id=? AND state='10001'";
 	PtrRepairToDoSelectMapper mapper;
 	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
+}
+
+// 改单操作：查询所有报修师傅
+std::list<RepairToDoDO> RepairToDoDAO::selectAllStaffByRepairType(const RepairToDoQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT staff_name FROM r_repair_type_user WHERE repair_type=?";
+	SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
+	RepairToDoSelectAllStaffMapper mapper;
+	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
 }
 
 

@@ -57,7 +57,11 @@ class RepairToDoQuery : public PageQuery
 		info->description = ZH_WORDS_GETTER("repairtodo.query.community_id");
 	}
 
-
+	// ±¨ÐÞÀàÐÍID
+	DTO_FIELD(String, repair_type);
+	DTO_FIELD_INFO(repair_type) {
+		info->description = ZH_WORDS_GETTER("repairtodo.query.repair_type");
+	}
 
 };
 

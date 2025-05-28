@@ -52,6 +52,19 @@ class RepairToDoQueryAllRepairTypeDTO : public oatpp::DTO
 
 };
 
+//定义一个查询所有维修师傅的DTO
+class RepairToDoQueryAllStaffDTO : public oatpp::DTO
+{
+	DTO_INIT(RepairToDoQueryAllStaffDTO, DTO);
+	// 维修类型名称
+	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
+
+};
+
+
+
+
+
 /**
  * 定义一个维修代办信息明细
  */
@@ -84,18 +97,20 @@ class RepairToDoDTO :public RepairToDoAddDTO
 class RepairToDoUpdateDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateDTO, DTO);
-	// 维修单ID
+	// 报修单ID
 	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
 	// 处理意见
 	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
-	// 维修师傅
+	// 报修师傅
 	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
+
+
 /**
- * 定义一个维修代办信息分页传输对象
+ * 定义一个报修代办信息分页传输对象
  */
 class RepairToDoPageDTO : public PageDTO<RepairToDoQueryDTO::Wrapper>
 {
@@ -104,13 +119,21 @@ class RepairToDoPageDTO : public PageDTO<RepairToDoQueryDTO::Wrapper>
 
 
 /**
- * 定义一个维修类型信息分页传输对象
+ * 定义一个报修类型信息分页传输对象
  */
 class RepairToDoQueryAllRepairTypePageDTO : public PageDTO<RepairToDoQueryAllRepairTypeDTO::Wrapper>
 {
 	DTO_INIT(RepairToDoQueryAllRepairTypePageDTO, PageDTO<RepairToDoQueryAllRepairTypeDTO::Wrapper>);
 };
 
+
+/**
+ * 定义一个报修师傅信息分页传输对象
+ */
+class RepairToDoQueryAllStaffPageDTO : public PageDTO<RepairToDoQueryAllStaffDTO::Wrapper>
+{
+	DTO_INIT(RepairToDoQueryAllStaffPageDTO, PageDTO<RepairToDoQueryAllStaffDTO::Wrapper>);
+};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // ! _REPAIRTODODTO_H_

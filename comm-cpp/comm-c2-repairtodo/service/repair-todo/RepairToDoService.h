@@ -17,6 +17,9 @@ public:
 	// 分页查询维修类型所有数据
 	RepairToDoQueryAllRepairTypePageDTO::Wrapper listAllRepairType(const RepairToDoQuery::Wrapper& query);
 
+	// 分页查询报修师傅所有数据
+	RepairToDoQueryAllStaffPageDTO::Wrapper listAllStaffByStaffType(const RepairToDoQuery::Wrapper& query);
+
 	// 修改数据
 	bool ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrapper& dto);
 

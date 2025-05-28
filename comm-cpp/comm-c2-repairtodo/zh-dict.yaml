@@ -1,12 +1,12 @@
 ﻿repairtodo:
   query:
-    repair_id: 工单编号 （如：822023080257540003）
-    repair_name: 报修人（如：张三）
-    tel: 报修人电话（如：13812345678）
-    repair_type: 报修类型（如：房屋漏水）
+    repair_id: 工单编号 
+    repair_name: 报修人
+    tel: 报修人电话
+    repair_type: 报修类型ID
     state: 报修状态（如：接单）
-    staff_id: 维修师傅ID （如：302025052626190081）
-    community_id: 小区ID （如：102025052626190081）
+    staff_id: 维修师傅ID 
+    community_id: 小区ID 
     state-1100: 接单
     state-1200: 退单
     state-1300: 转单 
@@ -23,6 +23,7 @@
     suspend: 报修管理-报修待办-暂停
   field:
     query-all-repair-type: 查询所有维修类型
+    query-all-staff: 查询所有维修师傅
     query-all: 报修待办--分页查询获取待办列表
     delete: 报修待办--退单处理
     modify: 报修待办--改单处理
@@ -46,7 +47,7 @@
     state_detail: 状态详情
     ru_id: 报修派单ID
     staff_name: 维修师傅姓名
-    repair_type: 报修类型
+    repair_type: 报修类型ID
 
 
     community_id_default: 需要传入账户id作为查询的参数，如：2025052665960005
@@ -55,5 +56,5 @@
     repair_id_default: 请输入维修ID（如：822025052766720091）
     repair_name_default: 请输入报修人姓名（如：张三）
     tel_default: 请输入报修人电话（如：13812345678）
-    repair_type_default: 请输入报修类型（如：房屋漏水）
+    repair_type_default: 请输入报修类型ID（如：102025052701090065）
     state_default: 请输入报修状态（如：接单）

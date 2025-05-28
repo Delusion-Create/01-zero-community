@@ -18,7 +18,17 @@ public:
 	}
 };
 
-
+// 查询所有报修师傅映射
+class RepairToDoSelectAllStaffMapper : public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setStaffName(resultSet->getString(1));
+		return data;
+	}
+};
 
 
 /**

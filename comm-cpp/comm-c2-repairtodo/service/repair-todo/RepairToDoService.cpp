@@ -55,6 +55,22 @@ RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairTyp
 	return pages;
 }
 
+RepairToDoQueryAllStaffPageDTO::Wrapper RepairToDoService::listAllStaffByStaffType(const RepairToDoQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = RepairToDoQueryAllStaffPageDTO::createShared();
+	RepairToDoDAO dao;
+	list<RepairToDoDO> result = dao.selectAllStaffByRepairType(query);
+	// 将DO转换成DTO
+	for (RepairToDoDO sub : result)
+	{
+		auto dto = RepairToDoQueryAllStaffDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,staff_name,StaffName);
+		pages->addData(dto);
+	}
+	return pages;
+}
+
 
 //转单操作
 bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrapper& dto)
@@ -68,9 +84,11 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	//通过repair_id查询r_repair_user表中数据
 	auto select_data = dao.selectByRepairId(data.getRepairId());
 
+
 	if (!select_data)
 		return nullptr;
 	data.setEndTime(SimpleDateTimeFormat::format());
+
 	//组装新增数据
 	RepairToDoDO insert_data;
 	/*
@@ -100,14 +118,7 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	insert_data.setRuStaffName(data.getRuStaffName());
 	bool flag = false;
 	dao.update_repair_pool_modify(data);
-
-	if (dao.insert_repair_user_modify(insert_data) == 1) {
-		if (dao.update_repair_user_modify(data) == 1) {
-			flag = true;
-		}
-	}
-	
-	return flag;
+	return dao.update_repair_user_modify(data) == 1 && dao.insert_repair_user_modify(insert_data) == 1;
 
 
 }

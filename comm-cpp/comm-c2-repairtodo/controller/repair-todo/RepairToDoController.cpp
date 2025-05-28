@@ -35,6 +35,25 @@ RepairToDoQueryAllRepairTypePageJsonVO::Wrapper RepairToDoController::execQueryA
 	return jvo;
 }
 
+//查询所有维修人员
+RepairToDoQueryAllStaffPageJsonVO::Wrapper RepairToDoController::execQueryAllStaffByRepairType(const RepairToDoQuery::Wrapper& Query)
+{
+	auto jvo = RepairToDoQueryAllStaffPageJsonVO::createShared();
+	if (!Query->repair_type)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	RepairToDoService service;
+	auto result = service.listAllStaffByStaffType(Query);
+	jvo->success(result);
+	return jvo;
+	
+}
+
+
+// 转单处理
 StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	 /*定义返回数据对象*/
