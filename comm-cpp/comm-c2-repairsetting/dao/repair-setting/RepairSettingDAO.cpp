@@ -58,7 +58,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 {
 	SqlParams params;
 	// 创建查询语句
-	string sql = "SELECT repair_type_name,repair_way,repair_setting_type,community_id,repair_setting_type,create_time FROM r_repair_setting ";
+	string sql = "SELECT repair_type_name,repair_setting_type,repair_way,repair_setting_type,community_id,repair_setting_type,create_time FROM r_repair_setting ";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
 	// 构建排序语句（以创建时间排序（还没搞代码）表中无修改时间）
