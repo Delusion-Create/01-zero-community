@@ -3,9 +3,10 @@ package com.zeroone.star.reportconfiguration.service;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
-import com.zeroone.star.reportconfiguration.entity.RCCCDO;
+
 
 import java.util.List;
 /**
@@ -38,7 +39,7 @@ public interface IReportCustomComponentConditionService {
      * @param condition 包含更新数据的 DTO 对象
      * @return 操作是否成功（true 成功，false 失败）
      */
-    String updateCondition(RCCCDTO condition);
+    String updateCondition(RCCCUpdateDTO condition);
 
     /**
      * 新增条件信息

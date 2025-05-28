@@ -4,6 +4,7 @@ package com.zeroone.star.reportconfiguration.controller.component.condition;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.j3.reportconfiguration.component.condition.ReportComponentConditionApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
@@ -57,7 +58,7 @@ public class ReportComponentConditionController implements ReportComponentCondit
     @PutMapping("modify")
     @ApiOperation(value = "修改条件",notes = "返回条件id")
 
-    public JsonVO<String> modifyCondition(@RequestBody RCCCDTO rcccdto)
+    public JsonVO<String> modifyCondition(@RequestBody RCCCUpdateDTO rcccdto)
     {
         String result = reportCustomComponentConditionService.updateCondition(rcccdto);
         if(result != null)
