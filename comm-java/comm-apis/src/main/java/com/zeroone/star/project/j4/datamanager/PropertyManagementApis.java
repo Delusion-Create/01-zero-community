@@ -3,6 +3,7 @@ package com.zeroone.star.project.j4.datamanager;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.query.j4.datamanager.CommunityAttrQuery;
+import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -72,20 +73,11 @@ public interface PropertyManagementApis {
     // 慢慢升空
 
     /**
-     * 条件查询物业公司
-     * @param storeId
-     * @param storeName
-     * @param tel
+     * 获取物业公司列表（条件+分页接口）
+     * @param query
      * @return
      */
-    JsonVO<String> queryCompany(String storeId, String storeName, String tel);
-
-    /**
-     * 分页查询物业公司
-     *
-     * @return
-     */
-    JsonVO<PageDTO<CompanyVO>> queryPageCompany(Long pageIndex, Long pageSize);
+    JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query);
 
     /**
      * 新增物业公司

@@ -12,17 +12,11 @@ import java.util.List;
 
 public interface PropertyManagementService {
     /**
-     * 条件查询物业公司
+     * 获取物业公司（条件+分页接口）
      * @param query
      * @return
      */
-    List<CompanyVO> queryCompanyList(CompanyQuery query);
-
-    /**
-     * 分页查询物业公司
-     * @return
-     */
-    PageDTO<CompanyVO> queryPageCompany(Long pageIndex, Long pageSize);
+    PageDTO<CompanyVO> getCompanyList(CompanyQuery query);
 
     /**
      * 分页查询物业公司
