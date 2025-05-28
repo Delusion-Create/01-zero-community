@@ -138,10 +138,7 @@ export function getPluginsList(
 					/**
 					 * 在我们项目中，页面放在 views 文件夹下。
 					 * 文档建议是写在pages内
-					 * src: "src/pages",
 					 */
-					// src: "src/views/10wms",
-					// src: "src/views",
 					src: "src/pages",
 					// 目前不需要路由前缀来区分标识了
 					// path: "10wms-pages-",
