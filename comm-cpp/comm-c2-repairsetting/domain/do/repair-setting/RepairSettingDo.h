@@ -44,16 +44,10 @@ class RepairSettingDO
 	CC_SYNTHESIZE(string, community_id, CommunityId);
 	// 说明（备注）
 	CC_SYNTHESIZE(string, remark, Remark);
-	// 数据状态(0)
-	// CC_SYNTHESIZE(string, status_cd, StatusCd);
 	// 创建时间
 	CC_SYNTHESIZE(string, create_time, CreateTime);
 	// 房屋内外 (是否为公共区域)
 	CC_SYNTHESIZE(string, public_area, PublicArea);
-	// 是否收费(默认F)
-	// CC_SYNTHESIZE(string, pay_fee_flag, PayFeeFlag);
-	// 收费范围（默认不收费）
-	// CC_SYNTHESIZE(string, price_scope, PriceScope);
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	CC_SYNTHESIZE(string, return_visit_flag, ReturnVisitFlag);
 	// 报修设置类型(100保洁单 200维修单)

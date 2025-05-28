@@ -61,7 +61,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 	string sql = "SELECT repair_type_name,repair_setting_type,repair_way,public_area,is_show,notify_way,return_visit_flag,create_time FROM r_repair_setting ";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
-	// 构建排序语句（以创建时间排序（还没搞代码）表中无修改时间）
+	// 构建排序语句（以创建时间排序）
 	sql += " ORDER BY `create_time` DESC, community_id DESC";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
@@ -72,13 +72,13 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 
 int RepairSettingDAO::insert(const RepairSettingDO& iObj)
 {
-	string sql = "INSERT INTO `r_repair_setting` (`setting_id`, `repair_type`, `repair_type_name`, `repair_way`, `community_id`, `remark`, `create_time`, `public_area`, `return_visit_flag`, `repair_setting_type`， `is_show`，`notify_way`) VALUES (?, ?, ?, ?, ?, ?，?，?，?，?，?，?)";
+	string sql = "INSERT INTO `r_repair_setting` (`repair_type_name`,`repair_setting_type`,`repair_way`,`public_area`,`is_show`,`notify_way`,`return_visit_flag`,`community_id`,`remark`,`setting_id`,`repair_type`,`create_time`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s", \
-		iObj.getSettingId(),  iObj.getRepairType(), \
-		iObj.getRepairTypeName(), iObj.getRepairWay(), iObj.getCommunityId(),\
-		iObj.getRemark(), iObj.getCreateTime(), \
-		iObj.getPublicArea(), \
-		iObj.getReturnVisitFlag(), iObj.getRepairSettingType(), iObj.getIsShow(), iObj.getNotifyWay());
+		iObj.getRepairTypeName(),  iObj.getRepairSettingType(), \
+		iObj.getRepairWay(), iObj.getPublicArea(), iObj.getIsShow(),\
+		iObj.getNotifyWay(), iObj.getReturnVisitFlag(), \
+		iObj.getCommunityId(), \
+		iObj.getRemark(), iObj.getSettingId(), iObj.getRepairType(), iObj.getCreateTime());
 }
 int RepairSettingDAO::update(const RepairSettingDO& uObj)
 {

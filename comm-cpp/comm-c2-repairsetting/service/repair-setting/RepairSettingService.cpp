@@ -3,6 +3,7 @@
 #include "../../dao/repair-setting/RepairSettingDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
+#include "../../../lib-common/include/id/SnowFlake.h"
 
 RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSettingGetQuery::Wrapper& query)
 {
@@ -35,11 +36,11 @@ std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& d
 {
 	// 组装DO数据
 	RepairSettingDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Remark, remark);
-	// 设置setting_id,repair_type的值(==community_id)
-	data.setSettingId(data.getCommunityId());
-	data.setRepairType(data.getCommunityId());
-
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, CommunityId, community_id, Remark, remark);
+	// 设置setting_id,repair_type的值
+	SnowFlake sf(1, 2);
+	data.setSettingId(std::to_string(sf.nextId()));
+	data.setRepairType(data.getSettingId());
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	RepairSettingDAO dao;
