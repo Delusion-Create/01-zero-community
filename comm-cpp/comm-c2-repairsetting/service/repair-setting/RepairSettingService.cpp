@@ -46,7 +46,7 @@ std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& d
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	RepairSettingDAO dao;
 
-	return dao.insert(data) == 1 ? data.getSettingId() : "";
+	return dao.add_r_repair_setting(data) == 1 ? data.getSettingId() : "";
 }
 
 bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto)
@@ -56,5 +56,5 @@ bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Remark, remark);
 	// 执行数据修改
 	RepairSettingDAO dao;
-	return dao.update(data) == 1;
+	return dao.modify_r_repair_setting(data) == 1;
 }

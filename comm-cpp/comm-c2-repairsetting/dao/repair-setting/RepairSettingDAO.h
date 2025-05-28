@@ -27,8 +27,8 @@ public:
 	// 分页查询数据
 	std::list<RepairSettingDO> selectWithPage(const RepairSettingGetQuery::Wrapper& query);
 	// 插入数据
-	int insert(const RepairSettingDO& iObj);
+	int add_r_repair_setting(const RepairSettingDO& iObj);
 	// 修改数据
-	int update(const RepairSettingDO& uObj);
+	int modify_r_repair_setting(const RepairSettingDO& uObj);
 };
 #endif // !_RepairSettingDAO_H_

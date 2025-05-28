@@ -21,7 +21,6 @@ public://定义接口
 private://定义维修设置类型接口执行函数
 	//声明维修设置类型执行函数
 	ListJsonVO<String>::Wrapper execRemoveRepairSettingType(const List<String>& ids);
-
 };	
 
 
