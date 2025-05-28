@@ -16,12 +16,26 @@ carpayment:
   unit_price: 缴费单价
   sur_fix_fee: 附加固定费用
   payer_obj_name: 请填写停车场-车位，如1-101
+  payer_obj_id: 付款方id
   car_num: 请填写车牌号
   owner_name: 业主名称
   text: 可填，请填写备注
   pay_way: 必填，请选择支付
 
-create:
- create_time: 必填,请填写建帐时间
- start_time: 必填,请填写应收开始时间
- end_time: 必填,请填写应收结束时间
+ create:
+  create_time: 必填,请填写建帐时间
+  start_time: 必填,请填写应收开始时间
+  end_time: 必填,请填写应收结束时间
+
+ get:
+  summary: 获取车辆费用
+ post:
+  summary: 创建车辆费用
+ put:
+  summary: 变更车辆费用
+ delete:
+  summary: 删除车辆费用
+
+fee:
+ put:
+  summary: 缴纳车辆费用

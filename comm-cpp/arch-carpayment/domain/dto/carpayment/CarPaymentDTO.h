@@ -18,12 +18,19 @@ class CarPaymentAddDTO: public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String,fee_type,ZH_WORDS_GETTER("carpayment.field.fee_type"));
 	// 收费项目
 	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("carpayment.field.fee_name"));
-	//收费金额
-	API_DTO_FIELD_DEFAULT(Float64, amount, ZH_WORDS_GETTER("carpayment.field.amount"));
+
 	//计费起始时间
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("carpayment.field.start_time"));
 	//计费结束时间
 	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("carpayment.field.end_time"));
+	//费用标识
+	API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("carpayment.field.fee_flag"));
+	//建账时间
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("carpayment.create.create_time"));
+	//应收款
+	API_DTO_FIELD_DEFAULT(Float64, rece_pay, ZH_WORDS_GETTER("carpayment.field.recr_pay"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 	
 };
 
@@ -34,8 +41,8 @@ class CarPaymentDTO : public::CarPaymentAddDTO
 
 	//费用项ID
 	API_DTO_FIELD_DEFAULT(Int32, fee_item_id, ZH_WORDS_GETTER("carpayment.field.fee_item_id"));
-	//费用标识
-	API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("carpayment.field.fee_flag"));
+	//收费金额
+	API_DTO_FIELD_DEFAULT(Float64, amount, ZH_WORDS_GETTER("carpayment.field.amount"));
 	//催缴类型
 	API_DTO_FIELD_DEFAULT(String, call_type, ZH_WORDS_GETTER("carpayment.field.call_type"));
 	//付款类型
@@ -55,18 +62,15 @@ class CarPaymentDTO : public::CarPaymentAddDTO
 
 
 	//费用ID
-	API_DTO_FIELD_DEFAULT(Int32, fee_id, ZH_WORDS_GETTER("carpayment.field.fee_id"));
+	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("carpayment.field.fee_id"));
 	//备注
 	API_DTO_FIELD_DEFAULT(String, text, ZH_WORDS_GETTER("carpayment.field.text"));
-	//应收款
-	API_DTO_FIELD_DEFAULT(Float64,rece_pay , ZH_WORDS_GETTER("carpayment.field.recr_pay"));
+	
 	//支付方式
 	API_DTO_FIELD_DEFAULT(String, pay_way, ZH_WORDS_GETTER("carpayment.field.pay_way"));
 	//实收款
-	API_DTO_FIELD_DEFAULT(Float64, act_pay, ZH_WORDS_GETTER("carpayment.field.act_pay"))
+	API_DTO_FIELD_DEFAULT(Float64, act_pay, ZH_WORDS_GETTER("carpayment.field.act_pay"));
 
-	//建账时间
-	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("carpayment.create.create_time"));
 	//应收开始时间
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("carpayment.create.start_time"));
 	//应收结束时间

@@ -56,7 +56,7 @@ uint64_t SampleDAO::count(const SampleQuery::Wrapper& query)
 std::list<SampleDO> SampleDAO::selectWithPage(const SampleQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT id,name,sex,age FROM sample ";
+	string sql = "SELECT id,name,sex,age FROM  carpayment"
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句

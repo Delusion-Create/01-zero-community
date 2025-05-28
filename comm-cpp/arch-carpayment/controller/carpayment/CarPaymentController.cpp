@@ -26,7 +26,7 @@ StringJsonVO::Wrapper CarPaymentController::execAddCarPayment(const CarPaymentAd
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
-	if (!dto->fee_type || !dto->fee_name || !dto->start_time||!dto->end_time|| dto->end_time <= dto->start_time)
+	if (!dto->fee_type || !dto->fee_name || !dto->start_time||!dto->end_time)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -60,7 +60,7 @@ StringJsonVO::Wrapper CarPaymentController::execModifyCarPayment(const CarPaymen
 	/*/ 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (!dto->create_time||!dto->start_time||!dto->end_time|| dto->end_time <= dto->start_time)
+	if (!dto->create_time||!dto->start_time||!dto->end_time)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -70,11 +70,11 @@ StringJsonVO::Wrapper CarPaymentController::execModifyCarPayment(const CarPaymen
 	// 执行数据修改
 	dto->setPayload(&payload);
 	if (service.updateData(dto)) {
-		jvo->success(dto->id);
+		jvo->success(dto->fee_id);
 	}
 	else
 	{
-		jvo->fail(dto->id);
+		jvo->fail(dto->fee_id);
 	}
 	// 响应结果
 	return jvo;*/
@@ -111,7 +111,7 @@ StringJsonVO::Wrapper CarPaymentController::execPayment(const CarPaymentDTO::Wra
 	/*/ 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (!dto->create_time || !dto->start_time || !dto->end_time || dto->end_time <= dto->start_time)
+	if (!dto->pay_cycle|| !dto->amount)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -121,11 +121,11 @@ StringJsonVO::Wrapper CarPaymentController::execPayment(const CarPaymentDTO::Wra
 	// 执行数据修改
 	dto->setPayload(&payload);
 	if (service.updateData(dto)) {
-		jvo->success(dto->id);
+		jvo->success(dto->fee_id);
 	}
 	else
 	{
-		jvo->fail(dto->id);
+		jvo->fail(dto->fee_id);
 	}
 	// 响应结果
 	return jvo;*/

@@ -14,7 +14,9 @@
  */
 class CarPaymentQuery : public PageQuery
 {
+	
 	DTO_INIT(CarPaymentQuery, PageQuery);
+	/* 这段好像写错了
 	//停车场—车位名称
 	DTO_FIELD(String, payer_obj_name);
 	DTO_FIELD_INFO(payer_obj_name) {
@@ -29,6 +31,11 @@ class CarPaymentQuery : public PageQuery
 	DTO_FIELD(String, owner_name);
 	DTO_FIELD_INFO(owner_name) {
 		info->description = ZH_WORDS_GETTER("carpayment.field.owner_name");
+	}
+	*/
+	DTO_FIELD(String, payer_obj_id);
+	DTO_FIELD_INFO(payer_obj_id) {
+		info->description = ZH_WORDS_GETTER("carpayment.field.payer_obj_id");
 	}
 };
 
