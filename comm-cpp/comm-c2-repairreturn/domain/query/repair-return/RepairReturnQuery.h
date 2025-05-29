@@ -14,13 +14,13 @@ class RepairReturnQuery : public PageQuery
 	// 工单编码
 	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("repairreturn.repair-return.setting_id"));
 	// 报修类型 
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type_name"));
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"));
 	// 联系方式
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.repair-return.tel"));
 	// 回访状态
-	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairreturn.repair-return.return_visit_flag"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRRETURNQUERY_H_

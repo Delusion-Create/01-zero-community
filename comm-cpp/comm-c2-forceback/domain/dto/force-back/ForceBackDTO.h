@@ -9,9 +9,13 @@ class ForceBackAddDTO : public oatpp::DTO
 {
 	DTO_INIT(ForceBackAddDTO, DTO);
 	//提交时间
-	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
 	//状态
-	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("forceback.force-back.status_cd"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
+
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 //定义一个强制回单的数据传输模型
@@ -23,19 +27,35 @@ class ForceBackDTO : public oatpp::DTO
 	//位置
 	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.force-back.repair_obj_name"));
 	// 报修类型 
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("forceback.force-back.repair_type_name"));
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.force-back.repair_type"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.force-back.repair_name"));
 	//联系方式
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.force-back.tel"));
 	//预约时间
-	API_DTO_FIELD_DEFAULT(Int64, timestamp, ZH_WORDS_GETTER("forceback.force-back.timestamp"));
+	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("forceback.force-back.appointment_time"));
 	//提交时间
-	API_DTO_FIELD_DEFAULT(Int64, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
 	//状态
-	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("forceback.force-back.status_cd"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
+
+ // 定义一个修改强制回单状态的数据传输模型
+ 
+class ForceBackModifyDTO : public oatpp::DTO
+{
+	DTO_INIT(ForceBackModifyDTO, DTO);
+	//状态
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
+	//联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.force-back.tel"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
 /**
  * 定义一个强制回单分页传输对象
  */

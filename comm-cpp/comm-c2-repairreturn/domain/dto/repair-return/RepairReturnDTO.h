@@ -8,11 +8,18 @@
 class RepairReturnAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReturnAddDTO, DTO);
+	// 小区id
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"));
+	// 回访人
+	API_DTO_FIELD_DEFAULT(String, visit_person_name, ZH_WORDS_GETTER("repairreturn.repair-return.visit_person_name"));
 
 	// 满意度
 	API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
 	// 回访内容
 	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 
 };
 //定义一个报修回访的数据传输模型
@@ -24,17 +31,22 @@ class RepairReturnDTO : public oatpp::DTO
 	//位置
 	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_obj_name"));
 	// 报修类型 
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type_name"));
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"));
 	// 联系方式
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.repair-return.tel"));
 	// 预约时间
-	API_DTO_FIELD_DEFAULT(Int64, timestamp, ZH_WORDS_GETTER("repairreturn.repair-return.timestamp"));
+	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("repairreturn.repair-return.appointment_time"));
+	// 回访状态
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
 	// 满意度
 	API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
 	// 回访内容
 	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**

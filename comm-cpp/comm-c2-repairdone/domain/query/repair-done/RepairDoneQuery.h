@@ -1,5 +1,4 @@
 #pragma once
-
 #ifndef _REPAIRDONE_QUERY_
 #define _REPAIRDONE_QUERY_
 
@@ -12,31 +11,16 @@
 class RepairDoneQuery :public PageQuery
 {
 	DTO_INIT(RepairDoneQuery, PageQuery);
-	// 报修已办 维修类型
-	DTO_FIELD(String, maintenance_type);
-	DTO_FIELD_INFO(maintenance_type) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.maintenance-type");
-	}
-	// 报修已办 报修人
-	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.repair-name");
-	}
-	// 报修已办 联系方式
-	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.tel");
-	}
-	// 报修已办 报修类型
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.repair-type");
-	}
-	// 报修已办 报修状态
-	DTO_FIELD(String, state);
-	DTO_FIELD_INFO(state) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.state");
-	}
+	// 维修类型 
+	API_DTO_FIELD_DEFAULT(String, maintenance_type, ZH_WORDS_GETTER("repairdone.repair-done.maintenance_type"));
+	// 报修人
+	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairdone.repair-done.repair_name"));
+	//联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairdone.repair-done.tel"));
+	// 报修类型 
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairdone.repair-done.repair_type"));
+	//报修状态
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairdone.repair-done.state"));
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRDONE_QUERY_

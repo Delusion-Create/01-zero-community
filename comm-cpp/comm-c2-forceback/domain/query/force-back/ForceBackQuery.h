@@ -12,7 +12,7 @@ class ForceBackQuery : public PageQuery
 	// 定义初始化
 	DTO_INIT(ForceBackQuery, PageQuery);
 	// 报修类型 
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("forceback.force-back.repair_type_name"));
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.force-back.repair_type"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.force-back.repair_name"));
 	//报修电话

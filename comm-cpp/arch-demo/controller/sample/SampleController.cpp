@@ -22,7 +22,7 @@
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
-
+//分页查询函数
 SamplePageJsonVO::Wrapper SampleController::execQuerySample(const SampleQuery::Wrapper& query)
 {
 	// 定义一个Service
@@ -103,7 +103,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Sample
 	// 影响成功结果
 	return response;
 }
-
+//post添加函数
 StringJsonVO::Wrapper SampleController::execAddSample(const SampleAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	// 定义返回数据对象
