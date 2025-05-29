@@ -32,5 +32,7 @@ public:
 	int update(const RepairWorkerModifyDO& uObj);
 	// 通过ID删除数据
 	int deleteById(std::string staff_id);
+	//用于查重
+	bool isDuplicate(const std::string& repairTypeName, const std::string& staffName, const std::string& communityId, const std::string& orgName);
 };
 #endif // _REPAIRWORKERDAO_H_

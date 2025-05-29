@@ -91,17 +91,61 @@ int RepairWorkerDAO::deleteById(std::string staff_id)
 	return sqlSession->executeUpdate(sql, "%s", staff_id);
 }
 
+bool RepairWorkerDAO::isDuplicate(const std::string& repairTypeName, const std::string& staffName, const std::string& communityId, const std::string& orgName)
+{
+	const std::string sql = R"(
+            SELECT COUNT(*)
+            FROM r_repair_type_user
+            WHERE repair_type = (SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1)
+              AND staff_id = (SELECT u.user_id FROM u_user u INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id INNER JOIN u_org o ON rel.org_id = o.org_id WHERE u.name = ? AND o.org_name = ? LIMIT 1)
+              AND community_id = ?
+              AND status_cd = '0'
+        )";
+	/*return sqlSession->executeQuery(
+		sql,
+		"%s%s%s%s",
+		repairTypeName, staffName, orgName, communityId
+	);*/
+    return true;
+}
+
+//int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
+//{
+//
+//	// ===== 构建动态SQL =====
+//	const std::string sql = R"(INSERT INTO r_repair_type_user (type_user_id,b_id,repair_type,staff_id,staff_name,community_id,
+//	state,remark,status_cd,create_time
+//        ) VALUES (
+//		?, ?, 
+//		(SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1),(SELECT u.user_idFROM u_user u
+//		INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id
+//		INNER JOIN u_org o ON rel.org_id = o.org_id
+//		WHERE u.name = ? AND o.org_name = ? 
+//		LIMIT 1),
+//		?,  
+//		?, 
+//		?, 
+//		?,
+//		'0',
+//		? 
+//        )
+//    )";
+//	return sqlSession->executeUpdate(
+//		sql,
+//		"%s%s%s%s%s%s%s%s%s%s",
+//		iObj.getTypeUserId(),iObj.getBId(),iObj.getRepairTypeName(),iObj.getStaffName(),
+//      iObj.getOrgName(),iObj.getStaffName(),iObj.getCommunityId(),iObj.getState(),
+//      iObj.getRemark(),iObj.getCreateTime()
+//	);
+//}
 int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
 {
-	// ===== 1. 参数校验 =====
-	if (iObj.getRepairTypeName().empty() ||
-		iObj.getStaffName().empty() ||
-		iObj.getOrgName().empty()) {
-		return 0;
-	}
+		// ***** 步骤 1: 确保 SQL 语句是干净的 *****
+		// 强烈建议手动重新输入或仔细检查以下 SQL 字符串，
+		// 以确保没有隐藏的、不可见的字符（如零宽度空格等）。
+		// 特别关注 'FROM u_user u' 这一行及其周围的空白字符。
 
-	// ===== 2. 构建动态SQL =====
-	const std::string sql = R"(
+		const std::string sql = R"(
         INSERT INTO r_repair_type_user (
             type_user_id,
             b_id,
@@ -114,31 +158,28 @@ int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
             status_cd,
             create_time
         ) VALUES (
-            ?, 
-            ?, 
+            ?, ?,
             (SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1),
             (SELECT u.user_id
              FROM u_user u
              INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id
              INNER JOIN u_org o ON rel.org_id = o.org_id
-             WHERE u.name = ? AND o.org_name = ? 
+             WHERE u.name = ? AND o.org_name = ?
              LIMIT 1),
-            ?,  
-            ?, 
-            ?, 
+            ?,
+            ?,
+            ?,
             ?,
             '0',
-            ? 
+            ?
         )
     )";
-
-	// ===== 3. 参数绑定 =====
-	SqlParams params;
-	return sqlSession->executeInsert(
-		sql,
-		"%s%s%s%s%s%s%s%s%s%s",
-		iObj.getTypeUserId(),iObj.getBId(),iObj.getRepairTypeName(),iObj.getStaffName(),
-        iObj.getOrgName(),iObj.getStaffName(),iObj.getCommunityId(),iObj.getState(),
-        iObj.getRemark(),iObj.getCreateTime()
-	);
+		return sqlSession->executeUpdate(
+			sql,
+			"%s%s%s%s%s%s%s%s%s%s",
+			iObj.getTypeUserId(), iObj.getBId(), iObj.getRepairTypeName(), iObj.getStaffName(),
+			iObj.getOrgName(), iObj.getStaffName(), iObj.getCommunityId(), iObj.getState(),
+			iObj.getRemark(), iObj.getCreateTime()
+		);
+		
 }

@@ -45,7 +45,7 @@ StringJsonVO::Wrapper RepairWorkerController::execAddRepairWorker(const RepairWo
 	}
 	else
 	{
-		jvo->fail("");
+		jvo->fail("fail");
 	}
 	//响应结果
 	return jvo;

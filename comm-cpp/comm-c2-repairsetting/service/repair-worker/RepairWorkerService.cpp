@@ -3,6 +3,7 @@
 #include "../../dao/repair-worker/RepairWorkerDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
+#include "../../../lib-common/include/id/SnowFlake.h"
 
 RepairWorkerPageDTO::Wrapper RepairWorkerService::listAll(const RepairWorkerQuery::Wrapper& query)
 {
@@ -38,7 +39,9 @@ bool RepairWorkerService::updateData(const RepairWorkerModifyDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	RepairWorkerModifyDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto,  StaffId, staff_id, Remark, remark, State ,state);
+	data.setStaffId(dto->staff_id.getValue({})); 
+	data.setRemark(dto->remark.getValue({})); 
+	data.setState(dto->state.getValue({}));;
 	// 执行数据修改
 	RepairWorkerDAO dao;
 	return dao.update(data) == 1;
@@ -70,14 +73,21 @@ std::string RepairWorkerService::saveData(const RepairWorkerAddDTO::Wrapper& dto
 {
 	// 组装DO数据
 	RepairWorkerAddDO data;
-	//ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, OrgName, org_name, StaffName, staff_name, RepairTypeName, repair_type_name
-		//CommunityId,community_id);
+	/*ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, OrgName, org_name, StaffName, staff_name,
+		RepairTypeName, repair_type_name，CommunityId, community_id);*/
+	data.setOrgName(dto->org_name.getValue({}));
+	data.setStaffName(dto->staff_name.getValue({}));
+	data.setRepairTypeName(dto->repair_type_name.getValue({}));;
+	data.setCommunityId(dto->community_id.getValue({}));;
 	// 生成ID
-	UuidFacade uf;
-	data.setTypeUserId(uf.genUuid());
+	SnowFlake sf(1,1);
+	data.setTypeUserId(std::to_string(sf.nextId()));
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	// 执行数据添加
 	RepairWorkerDAO dao;
+	//if (dao.isDuplicate(data.getRepairTypeName(), data.getStaffName(), data.getCommunityId(), data.getOrgName())) { // 需要将 orgName 传递给 isDuplicate
+	//	return ""; // 如果重复，直接返回空字符串，表示添加失败或已存在
+	//}
 	return dao.insert(data) == 1 ? data.getTypeUserId() : "";
 }
