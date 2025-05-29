@@ -2,14 +2,25 @@ package com.zeroone.star.parkmanage.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.parkmanage.entity.ParkingArea;
 import com.zeroone.star.parkmanage.entity.ParkingSpace;
+import com.zeroone.star.parkmanage.mapper.ParkingLotManageMapper;
 import com.zeroone.star.parkmanage.mapper.ParkingSpaceMapper;
 import com.zeroone.star.parkmanage.service.IParkingInfoService;
 import com.zeroone.star.project.components.user.UserHolder;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
+import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingInfoQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import javax.annotation.Resource;
 
 /**
  * 车位服务层实现
@@ -19,9 +30,15 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class ParkingInfoServiceImpl implements IParkingInfoService {
+public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, ParkingSpace> implements IParkingInfoService {
 
     private final ParkingSpaceMapper parkingSpaceMapper;
+
+    @Resource
+    private MsParkingSpaceMapper msParkingSpaceMapper;
+
+    @Resource
+    private ParkingLotManageMapper parkingLotManageMapper;
 
     /**
      * 保存车位信息
@@ -94,5 +111,33 @@ public class ParkingInfoServiceImpl implements IParkingInfoService {
         if (parkingSpaceMapper.deleteById(psId) < 1) {
             log.error("删除车位信息失败: {}", psId);
         }
+    }
+
+    /**
+     * 分页查询车位信息
+     * @param query 查询参数
+     * @return 车位信息
+     */
+    @Override
+    public PageDTO<GetParkingSpaceDTO> listAll(ParkingInfoQuery query) {
+
+        // 构建分页查询对象
+        Page<ParkingSpace> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        // 构建查询条件
+        //TODO 获取停车场编号
+        QueryWrapper<ParkingSpace> wrapper = new QueryWrapper<>();
+        wrapper.eq(!StringUtils.isEmpty(query.getPaId()),"pa_id",query.getPaId());
+        wrapper.like(!StringUtils.isEmpty(query.getNum()),"num",query.getNum());
+        wrapper.eq(!StringUtils.isEmpty(query.getState()),"state",query.getState());
+        wrapper.eq(!StringUtils.isEmpty(query.getPsId()),"ps_id",query.getPsId());
+        wrapper.eq("status_cd","0");
+        wrapper.orderBy(true,false,"create_time");
+        wrapper.orderBy(true,false,"ps_id");
+        // 查询数据
+
+        Page<ParkingSpace> pageResult = parkingSpaceMapper.selectPage(page, wrapper);
+
+
+        return PageDTO.create(pageResult, src -> msParkingSpaceMapper.GetParkingSpaceToDTO(src));
     }
 }

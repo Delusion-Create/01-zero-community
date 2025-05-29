@@ -1,6 +1,7 @@
 package com.zeroone.star.parkmanage.controller;
 
 import com.zeroone.star.parkmanage.service.IParkingInfoService;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingInfoApis;
 import com.zeroone.star.project.vo.JsonVO;
@@ -58,8 +59,8 @@ public class ParkingInfoController implements ParkingInfoApis {
     @ApiOperation("获取车位列表 (条件+分页)")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<BatchAddParkingSpacesDTO>> queryParkingInfo(ParkingInfoQuery query) {
-        return null;
+    public JsonVO<PageDTO<GetParkingSpaceDTO>> queryParkingInfo(ParkingInfoQuery query) {
+        return JsonVO.success(parkingInfoService.listAll(query));
     }
 
     @ApiOperation("批量添加车位")
