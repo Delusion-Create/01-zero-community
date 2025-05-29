@@ -13,7 +13,7 @@ import java.util.Date;
 @ApiModel(value = "ParkingSpace对象", description = "车位信息表")
 public class ParkingSpace {
 
-    @TableId(value = "ps_id", type = IdType.AUTO)
+    @TableId(value = "ps_id", type = IdType.ASSIGN_ID)
     @ApiModelProperty(value = "车位ID", example = "PS20230001", required = true)
     private String psId;
 
