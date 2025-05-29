@@ -1,9 +1,7 @@
 package com.zeroone.star.housemgt.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -20,15 +18,15 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("owner_committee")  // 根据数据库表名设置
-public class OwnerCommittee implements Serializable {
+public class gzx_OwnerCommittee implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
      * 编号（主键）
      */
-    @TableId
-    private String ocId;
+    @TableId(type = IdType.ASSIGN_ID) // 改为雪花算法
+    private Long ocId; // 改为Long类型
 
     /**
      * 姓名

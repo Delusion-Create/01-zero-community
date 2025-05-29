@@ -21,4 +21,5 @@ public class CommitteeContactDTO {
 
 //    @ApiModelProperty(value = "备注", example = "老父亲", required = false)
 //    private String remark;
+
 }
