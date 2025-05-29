@@ -50,6 +50,8 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
                 .like(StringUtils.isNotBlank(query.getRoomName()), NotePad::getRoomName, query.getRoomName())
                 .eq(StringUtils.isNotBlank(query.getState()), NotePad::getState, query.getState())
                 .eq(StringUtils.isNotBlank(query.getNoteType()), NotePad::getNoteType, query.getNoteType())
+                .eq(StringUtils.isNotBlank(query.getCreateUserName()), NotePad::getCreateUserName, query.getCreateUserName())
+                .eq(StringUtils.isNotBlank(query.getObjName()), NotePad::getObjName, query.getObjName())
                 .eq(NotePad::getStatusCd, "0")
                 .orderByDesc(NotePad::getCreateTime)
                 .page(page);

@@ -1,6 +1,7 @@
 package com.zeroone.star.project.query.j5.community.notepad;
 
 import com.zeroone.star.project.query.PageQuery;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -23,4 +24,10 @@ public class NotepadQuery extends PageQuery {
 
     @ApiModelProperty(value="状态",example = "W")
     private String state;
+
+    @ApiModelProperty(value="创建人",example = "wuxw")
+    private String createUserName;
+
+    @ApiModelProperty(value = "业主名称",example = "张三")
+    private String objName;
 }
