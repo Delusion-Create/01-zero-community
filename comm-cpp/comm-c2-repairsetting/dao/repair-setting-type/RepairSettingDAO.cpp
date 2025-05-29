@@ -58,7 +58,8 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 {
 	SqlParams params;
 	// 创建查询语句
-	string sql = "SELECT r_s.repair_type_name, \
+	string sql = "SELECT \
+		r_s.repair_type_name, \
 		t_d_rst.description AS repair_setting_type, \
 		t_d_rw.description AS repair_way, \
 		t_d_pa.description AS public_area, \
@@ -68,17 +69,17 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 		r_s.create_time \
 		FROM r_repair_setting r_s \
 		INNER JOIN t_dict t_d_rst \
-		ON r_s.repair_setting_type = t_d_rst.status_cd AND 'repair_setting_type' = t_d_rst.table_columns \
+		ON r_s.repair_setting_type = t_d_rst.status_cd AND 'repair_setting_type' = t_d_rst.table_columns AND 'r_repair_setting' = t_d_rst.table_name \
 		INNER JOIN t_dict t_d_rw \
-		ON r_s.repair_way = t_d_rw.status_cd AND 'repair_way' = t_d_rw.table_columns \
+		ON r_s.repair_way = t_d_rw.status_cd AND 'repair_way' = t_d_rw.table_columns AND 'r_repair_setting' = t_d_rw.table_name \
 		INNER JOIN t_dict t_d_pa \
-		ON r_s.public_area = t_d_pa.status_cd AND 'public_area' = t_d_pa.table_columns \
+		ON r_s.public_area = t_d_pa.status_cd AND 'public_area' = t_d_pa.table_columns AND 'r_repair_setting' = t_d_pa.table_name \
 		INNER JOIN t_dict t_d_is \
 		ON r_s.is_show = t_d_is.status_cd AND 'housekeeping_type' = t_d_is.table_name \
 		INNER JOIN t_dict t_d_nw \
 		ON r_s.notify_way = t_d_nw.status_cd AND 'owe_fee_callable' = t_d_nw.table_name \
 		INNER JOIN t_dict t_d_rvf \
-		ON r_s.return_visit_flag = t_d_rvf.status_cd AND 'return_visit_flag' = t_d_rvf.table_columns";
+		ON r_s.return_visit_flag = t_d_rvf.status_cd AND 'return_visit_flag' = t_d_rvf.table_columns AND 'r_repair_setting' = t_d_rvf.table_name";
 	// 构建查询条件
 	sql += RepairSettingQueryBuilder(query, params);
 	// 构建排序语句（以创建时间排序）
