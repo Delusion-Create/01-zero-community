@@ -13,8 +13,7 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
 /**
  * @Author: dashuai
- * @Description:
- * 物业公司接口
+ * @Description: 物业公司接口
  * 包含获取物业公司列表、添加物业公司、修改物业公司、删除物业公司、限制物业登录、重置物业密码、
  * 获取加入小区列表、加入小区、退出小区、修改小区功能
  * 负责人：
@@ -35,6 +34,7 @@ public interface PropertyManagementApis {
 
     /**
      * 获取未加入小区列表
+     *
      * @param query
      * @return
      */
@@ -42,6 +42,7 @@ public interface PropertyManagementApis {
 
     /**
      * 成为加入小区
+     *
      * @param dto
      * @return ok
      */
@@ -50,6 +51,7 @@ public interface PropertyManagementApis {
 
     /**
      * 退出小区
+     *
      * @param dto
      * @return ok
      */
@@ -57,6 +59,7 @@ public interface PropertyManagementApis {
 
     /**
      * 获取小区属性
+     *
      * @param query
      * @return 小区属性
      */
@@ -64,6 +67,7 @@ public interface PropertyManagementApis {
 
     /**
      * 修改小区属性
+     *
      * @param dto
      * @return ok
      */
@@ -74,6 +78,7 @@ public interface PropertyManagementApis {
 
     /**
      * 获取物业公司列表（条件+分页接口）
+     *
      * @param query
      * @return
      */
@@ -112,7 +117,7 @@ public interface PropertyManagementApis {
      * @param String
      * @return
      */
-    JsonVO<String> limitCompanyLogin(String companyId);
+    JsonVO<String> limitCompanyLogin(String companyId, String opeerate);
 
     /**
      * 重置物业密码

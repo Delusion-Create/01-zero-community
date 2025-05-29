@@ -59,7 +59,7 @@ public interface PropertyManagementService {
      * @param storeId
      * @return
      */
-    void limitCompanyLogin(String storeId);
+    void limitCompanyLogin(String storeId,String operate);
 
     /**
      * 重置物业公司密码

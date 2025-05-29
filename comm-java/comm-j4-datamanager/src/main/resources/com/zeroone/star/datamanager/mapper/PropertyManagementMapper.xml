@@ -113,14 +113,14 @@
             s.nearby_landmarks = #{dto.nearbyLandmarks}
         WHERE s.store_id = #{dto.storeId};
     </update>
-    <update id="limitCompanyLogin" parameterType="java.lang.String">
-        UPDATE s_store
-        SET status_cd = '1'
-        WHERE store_id = #{storeId};
-    </update>
     <update id="resetCompanyPassword">
         UPDATE s_store
         SET password = #{newPassword}
+        WHERE store_id = #{storeId};
+    </update>
+    <update id="limitCompanyLogin">
+        UPDATE s_store
+        SET status_cd = #{operate}
         WHERE store_id = #{storeId};
     </update>
 

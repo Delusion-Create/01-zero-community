@@ -106,8 +106,8 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      * @param storeId
      */
     @Override
-    public void limitCompanyLogin(String storeId) {
-        propertyManagementMapper.limitCompanyLogin(storeId);
+    public void limitCompanyLogin(String storeId, String operate) {
+        propertyManagementMapper.limitCompanyLogin(storeId,  operate);
     }
 
     /**

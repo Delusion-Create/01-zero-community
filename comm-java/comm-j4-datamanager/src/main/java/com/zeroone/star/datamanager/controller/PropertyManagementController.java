@@ -138,9 +138,9 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "限制物业登录")
-    @PutMapping("/limitCompanyLogin/{storeId}")
-    public JsonVO<String> limitCompanyLogin(@RequestParam String storeId) {
-        propertyManagementService.limitCompanyLogin(storeId);
+    @PutMapping("/limitCompanyLogin/{storeId}/{operate}")
+    public JsonVO<String> limitCompanyLogin(@RequestParam String storeId, @RequestParam String operate) {
+        propertyManagementService.limitCompanyLogin(storeId, operate);
         return JsonVO.success("限制成功");
     }
 
