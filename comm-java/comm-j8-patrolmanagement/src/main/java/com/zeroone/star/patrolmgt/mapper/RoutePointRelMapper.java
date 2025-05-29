@@ -16,6 +16,10 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface RoutePointRelMapper extends BaseMapper<yuxixia_DO> {
+<<<<<<< HEAD
+=======
+    String selectCreatTime(String inspectionId);
+>>>>>>> c427d3f8bd8364dd31e63e64fdd72d1ec5732d13
 
     void modifyRoutePoint(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
 
