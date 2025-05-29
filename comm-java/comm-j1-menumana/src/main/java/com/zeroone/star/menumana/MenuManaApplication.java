@@ -19,7 +19,6 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication
 @EnableDiscoveryClient
 public class MenuManaApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(MenuManaApplication.class, args);
     }

@@ -36,18 +36,17 @@ public class MenuCatalogServiceImpl extends ServiceImpl<IMenuCatalogMapper, Menu
     }
 
     @Override
-    public MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) throws Exception{
-        return null;
+    public Boolean saveMenuCatalog(MenuCatalog menuCatalog) throws Exception{
+        return save(menuCatalog);
     }
 
     @Override
-    public MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO)throws Exception {
-        return null;
+    public Boolean updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO)throws Exception {
+          return updateById(ms.updateDtoToDo(updateMenuCatalogDTO));
     }
 
     @Override
-    public MenuCatalogDTO removeMenuCatalog(String caId) throws Exception{
-        return null;
+    public Boolean removeMenuCatalog(String caId) throws Exception{
+        return removeById(caId);
     }
-
 }

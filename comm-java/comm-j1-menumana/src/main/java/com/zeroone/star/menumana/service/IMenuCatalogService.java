@@ -20,22 +20,22 @@ public interface IMenuCatalogService extends IService<MenuCatalog> {
 
     /**
      * 新增菜单目录
-     * @param addMenuCatalogDTO
+     * @param menuCatalog
      * @return
      */
-    MenuCatalogDTO saveMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) throws Exception;
+    Boolean saveMenuCatalog(MenuCatalog menuCatalog) throws Exception;
 
     /**
      * 修改菜单目录
      * @param updateMenuCatalogDTO
      * @return
      */
-    MenuCatalogDTO updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) throws Exception;
+    Boolean updateMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) throws Exception;
 
     /**
      * 删除菜单目录
      * @param caId
      * @return
      */
-    MenuCatalogDTO removeMenuCatalog(String caId) throws Exception;
+    Boolean removeMenuCatalog(String caId) throws Exception;
 }
