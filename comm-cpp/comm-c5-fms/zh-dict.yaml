@@ -1,15 +1,67 @@
 supplementrecepit:
  filed:
-  select: 查询补打收据
+  select: 查询补打凭据列表(条件+分页)
   recepitid: 收据id
-  recepitcode: 收据编号
+  feetype: 收费类型
+  feetypedetail: 房屋费/车位费
+  message: 车位或房屋信息
   objtype: 费用类型
   feename: 费用项
   roomname: 房屋
   ownername: 业主
   carpark: 车位
   receviableamount: 总金额
+  starttime: 开始时间
   createtime: 创建时间
+  endtimr: 截止时间
+  needpay: 应收金额
+  pay: 实收金额
+  recepitPayId: 支付订单id
+  objname: 对象名称
  export:
-  reprint: 补打收据  
-  reprint2: 补打小票
+  reprint: 打印收据  
+  reprint2: 打印小票
+ objtype:
+  room: 房屋费
+  car: 车位费
+ roommessage:
+  unit: 单元
+  room: 室
+ reprint:
+  objname: 收费项目
+  message: 摘要
+  latefee: 滞纳金
+  amount: 金额
+  zhi: 至
+  odd: 单号
+ number:
+  zero: 零
+  one: 壹
+  two: 贰
+  three: 叁
+  four: 肆
+  five: 伍
+  six: 陆
+  seven: 柒
+  eight: 捌
+  nine: 玖
+  yuan: 元
+  shi: 拾
+  bai: 佰
+  qian: 仟
+  wan: 万
+  yi: 亿
+  fen: 分
+  jiao: 角
+ regex:
+  zeroqian: 零仟
+  zerobai: 零佰
+  zeroshi: 零拾
+  zeroyi: 零亿
+  zerowan: 零万
+  zeroyuan: 零元
+  zerojiao: 零角
+  zerofen: 零分
+  doublezero: 零零
+  threezero: 零零零
+  yiwan: 亿万
