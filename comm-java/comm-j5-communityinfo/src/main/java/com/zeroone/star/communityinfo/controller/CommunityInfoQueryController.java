@@ -48,7 +48,7 @@ public class CommunityInfoQueryController implements CommunityInfoQueryApis {
     @GetMapping("/query-not-entered")
     @Override
     public JsonVO<List<CommunityNameVO>> queryNotEnteredCommunityNameList() {
-        return JsonVO.success(queryService.listNotEnteredCommunityName());
+        return JsonVO.success(queryService.listNotEnteredCommunityNameWithCache());
     }
 
     @ApiOperation("获取城市地名列表")

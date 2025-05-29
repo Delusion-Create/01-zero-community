@@ -59,6 +59,7 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
         wrapper.like(!StringUtils.isEmpty(query.getCommunityId()),"community_id",query.getCommunityId());
         wrapper.like(!StringUtils.isEmpty(query.getCityCode()),"city_code",query.getCityCode());
         wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
+        wrapper.like("status_cd", 0);
 
         wrapper.orderBy(true,false,"create_time");
         wrapper.orderBy(true,false,"community_id");
@@ -78,7 +79,7 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
     private static final String COMMUNITY_NAME_LIST_LOCK_KEY = "info:community.info:name.list.lock";
 
     @Override
-    public List<CommunityNameVO> listNotEnteredCommunityName() {
+    public List<CommunityNameVO> listNotEnteredCommunityNameWithCache() {
         List<CommunityNameVO> communityNameList = nameListRedisTemplate.opsForValue().get(COMMUNITY_NAME_LIST_KEY);
         if (communityNameList == null) {
 
@@ -98,13 +99,8 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
                 lockAcquired = nameListLockRedisTemplate.opsForValue().setIfAbsent(COMMUNITY_NAME_LIST_LOCK_KEY, uuid, 30, TimeUnit.SECONDS);
             }
             try {
-                // TODO 增加主动更新机制，后续考虑基于RocketMQ订阅的方式，当数据库数据有更新时主动更新缓存
                 communityNameList = Optional.ofNullable(nameListRedisTemplate.opsForValue().get(COMMUNITY_NAME_LIST_KEY))
-                        .orElseGet(() -> {
-                            List<CommunityNameVO> list = communityInfoMapper.selectNotEnteredCommunityName();
-                            nameListRedisTemplate.opsForValue().set(COMMUNITY_NAME_LIST_KEY, list, new Random().nextInt(1) + 1, TimeUnit.MINUTES);
-                            return list;
-                        });
+                        .orElseGet(this::ListNotEnteredCommunityNameWithNoCache);
             } finally {
                 String script = "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
                 nameListLockRedisTemplate.execute(new DefaultRedisScript<>(script, Long.class), Collections.singletonList(COMMUNITY_NAME_LIST_LOCK_KEY), uuid);
@@ -113,6 +109,12 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
         }
 
         return communityNameList;
+    }
+
+    public List<CommunityNameVO> ListNotEnteredCommunityNameWithNoCache() {
+        List<CommunityNameVO> list = communityInfoMapper.selectNotEnteredCommunityName();
+        nameListRedisTemplate.opsForValue().set(COMMUNITY_NAME_LIST_KEY, list, new Random().nextInt(1) + 1, TimeUnit.MINUTES);
+        return list;
     }
 
     @Override
