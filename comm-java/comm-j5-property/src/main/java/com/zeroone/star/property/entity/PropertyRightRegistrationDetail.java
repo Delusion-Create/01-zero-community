@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.annotation.*;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,6 +17,7 @@ import lombok.Setter;
  * @author Jungle
  * @since 2025-05-24
  */
+@Data
 @Getter
 @Setter
 @TableName("property_right_registration_detail")
