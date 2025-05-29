@@ -37,10 +37,7 @@ const tableData = ref<折扣设置_列表数据[]>(
 
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [
 		{

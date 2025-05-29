@@ -43,10 +43,7 @@ const tableData = ref<退费审核_列表数据[]>(
 );
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [
 		{
