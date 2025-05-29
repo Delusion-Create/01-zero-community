@@ -1,4 +1,5 @@
 #include "PayRemainBuController.h"
+#include "stdafx.h"
 #include "../../service/arrears_reminders/PayRemainBuService.h"
 CombinePayRemainBuJsonVO::Wrapper PayRemainBuController::execQueryAll(const PayRemainBuQuery::Wrapper& query)
 {

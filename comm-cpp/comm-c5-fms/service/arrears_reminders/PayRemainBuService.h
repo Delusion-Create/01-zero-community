@@ -14,7 +14,7 @@ class PayRemainBuService
 {
 public:
 	// 分页查询所有数据
-	PayRemainBuDTO::Wrapper listALL(const PayRemainBuQuery::Wrapper& query);
+	PayRemainBuPageDTO::Wrapper listALL(const PayRemainBuQuery::Wrapper& query);
 };
 
 

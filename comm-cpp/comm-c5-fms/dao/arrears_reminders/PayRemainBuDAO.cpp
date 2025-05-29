@@ -11,26 +11,26 @@ inline std::string PayRemainBuDAO::queryConditionBuilder(const PayRemainBuQuery:
     stringstream sqlCondition;
     sqlCondition << " WHERE 1=1";
     if (query->owner_name) {
-        sqlCondition << " AND owe_fee_callable.owner_name=?";
+        sqlCondition << " AND owner_name=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->owner_name.getValue(""));
     }
 
     if (query->fee_name) {
-        sqlCondition << " AND owe_fee_callable.fee_name=?";
+        sqlCondition << " AND fee_name=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->fee_name.getValue(""));
     }
 
     if (query->callable_way) {
-        sqlCondition << " AND owe_fee_callable.callable_way=?";
+        sqlCondition << " AND callable_way=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->callable_way.getValue(""));
     }
 
     if (query->staff_name) {
-        sqlCondition << " AND owe_fee_callable.staff_name=?";
+        sqlCondition << " AND staff_name=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->staff_name.getValue(""));
     }
     if (query->state) {
-        sqlCondition << " AND owe_fee_callable.state=?";
+        sqlCondition << " AND state=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
     }
     return sqlCondition.str();
@@ -50,7 +50,6 @@ std::list<PayRemainBuDO> PayRemainBuDAO::selectWithPage(const PayRemainBuQuery::
 {
     SqlParams params;
 
-    //多表联合查询SQL
     string sql = R"(
         SELECT 
             ofc_id,
@@ -60,9 +59,9 @@ std::list<PayRemainBuDO> PayRemainBuDAO::selectWithPage(const PayRemainBuQuery::
             amountd_owed,
             start_time,
             callable_way,
-            staff_name
-            state
-            remark
+            staff_name,
+            state,
+            remark,
             create_time
         FROM 
             owe_fee_callable

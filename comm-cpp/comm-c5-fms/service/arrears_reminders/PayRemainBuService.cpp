@@ -1,6 +1,7 @@
 ﻿#include "PayRemainBuService.h"
+#include "stdafx.h"
 // 分页查询所有数据
-PayRemainBuDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::Wrapper& query)
+PayRemainBuPageDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = PayRemainBuPageDTO::createShared();
