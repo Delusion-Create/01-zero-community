@@ -7,7 +7,7 @@
 /**
  * 单元信息数据库实体类
  */
-class UnitDo 
+class UnitDO
 {
 	//单元ID
 	CC_SYNTHESIZE(string, unit_id, UnitId);
@@ -32,15 +32,35 @@ class UnitDo
 	//单元面积
 	CC_SYNTHESIZE(string, unit_area, UnitArea);
 public:
-	UnitDo() {
+	UnitDO() {
 		unit_id = "";
 		b_id = "";
 		unit_num = "";
 		floor_id = "";
-		layer_count = "";
-		lift = "2020";//默认无电梯状态
+		layer_count = 0;
+		lift = "2020";
 		user_id = "";
 		remark = "";
+		create_time = "";
+		status_cd = "";
+		unit_area = "";
+	}
+	UnitDO(string unit_id, string b_id, string unit_num, string floor_id, int layer_count,
+		string lift, string user_id, string remark, string create_time, string status_cd, string unit_area) {
+		this->unit_id = unit_id;
+		this->b_id = b_id;
+		this->unit_num = unit_num;
+		this->floor_id = floor_id;
+		this->layer_count = layer_count;
+		this->lift = lift;
+		this->user_id = user_id;
+		this->remark = remark;
+		this->create_time = create_time;
+		this->status_cd = status_cd;
+		this->unit_area = unit_area;
 	}
 };
+// 给UnitDO智能指针设定一个别名方便使用
+typedef std::shared_ptr<UnitDO> PtrUnitDO;
+
 #endif

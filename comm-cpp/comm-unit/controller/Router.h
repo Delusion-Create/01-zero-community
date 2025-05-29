@@ -45,6 +45,8 @@ private:
 	// 创建演示路由
 	void createSampleRouter();
 #endif
+	//创建Unit单元路由
+	void createUnitRouter();
 };
 
 #endif // !_ROUTER_

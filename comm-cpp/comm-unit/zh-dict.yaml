@@ -5,3 +5,15 @@
   summary: 修改一条单元数据
  delete:
   summary: 删除单元数据支持批量
+ field:
+  unitid: 单元ID
+  bid: 业务ID
+  unitnum: 单元编号
+  floorid: 楼ID
+  layercount: 总层数
+  lift: 电梯状态
+  userid: 用户ID
+  remark: 备注
+  create_time: 创建时间
+  statuscd: 数据状态
+  unitarea: 单元面积

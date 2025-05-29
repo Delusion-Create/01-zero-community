@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "UnitController.h"
+#include "../../service/unit/UnitService.h"
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
@@ -21,18 +22,18 @@ StringJsonVO::Wrapper UnitController::execAddUnit(const UnitDTO::Wrapper& dto, c
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	//// 定义一个Service
-	//UnitService service;
-	//// 执行数据新增
-	//dto->setPayload(&payload);
-	//std::string id = service.saveData(dto);
-	//if (id != "") {
-	//	jvo->success(id);
-	//}
-	//else
-	//{
-	//	jvo->fail("");
-	//}
+	// 定义一个Service
+	UnitService service;
+	// 执行数据新增
+	dto->setPayload(&payload);
+	std::string id = service.saveData(dto);
+	if (id != "") {
+		jvo->success(id);
+	}
+	else
+	{
+		jvo->fail("");
+	}
 	//响应结果
 	return jvo;
 }
@@ -47,18 +48,18 @@ StringJsonVO::Wrapper UnitController::execModifyUnit(const UnitDTO::Wrapper& dto
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	//// 定义一个Service
-	//UnitService service;
-	//// 执行数据修改
-	//dto->setPayload(&payload);
-	//if (service.updateData(dto)) {
-	//	jvo->success(dto->unit_id);
-	//}
-	//else
-	//{
-	//	jvo->fail(dto->unit_id);
-	//}
-	//// 响应结果
+	// 定义一个Service
+	UnitService service;
+	// 执行数据修改
+	dto->setPayload(&payload);
+	if (service.updateData(dto)) {
+		jvo->success(dto->unit_id);
+	}
+	else
+	{
+		jvo->fail(dto->unit_id);
+	}
+	// 响应结果
 	return jvo;
 }
 
@@ -72,16 +73,16 @@ ListJsonVO<String>::Wrapper UnitController::execRemoveUnit(const List<String>& i
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	//// 定义一个Service
-	//UnitService service;
-	//// 执行数据删除
-	//if (service.removeData(ids)) {
-	//	jvo->success(ids);
-	//}
-	//else
-	//{
-	//	jvo->fail(nullptr);
-	//}
+	// 定义一个Service
+	UnitService service;
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
 	// 响应结果
 	return jvo;
 }

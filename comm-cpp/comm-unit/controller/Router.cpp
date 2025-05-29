@@ -24,6 +24,7 @@
 #include "user/UserController.h"
 #include "sample/SampleController.h"
 #include "file/FileController.h"
+#include "UnitController/UnitController.h"
 #include "ws/WSController.h"
 #endif
 #include "UnitController/UnitController.h"
@@ -69,3 +70,12 @@ void Router::createSampleRouter()
 	router->addController(WSContorller::createShared());
 }
 #endif
+
+void Router::createUnitRouter()
+{
+	// 绑定单元控制器
+	ROUTER_SIMPLE_BIND(UnitController);
+
+	//// 绑定WebSocket控制器
+	//router->addController(WSContorller::createShared());
+}
