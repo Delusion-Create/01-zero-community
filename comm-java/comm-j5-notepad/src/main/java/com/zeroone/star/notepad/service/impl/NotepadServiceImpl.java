@@ -136,7 +136,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
                 .eq("status_cd", "0")
         );
         if(list == null || list.isEmpty()){
-            throw new RuntimeException("不存在跟进进度捉着已经删除");
+            return ;
         }
         //删除细节表的相关信息
         notepadDetailMapper.updateByNoteId(notepadId);
