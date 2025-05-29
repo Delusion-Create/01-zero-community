@@ -11,6 +11,7 @@ import java.util.Date;
  * 巡检路线巡检点关联表
  */
 
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
