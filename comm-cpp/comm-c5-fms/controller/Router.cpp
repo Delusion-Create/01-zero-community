@@ -20,6 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "../controller/arrears_information/OweInformationController.h"
+#include "../controller/arrears_reminders/PayRemainBuController.h"
 #include "../controller/refund_reviews/RefundReview.h"
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -55,6 +56,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(OweInformationController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
+	ROUTER_SIMPLE_BIND(PayRemainBuController);
 }
 
 #ifdef HTTP_SERVER_DEMO

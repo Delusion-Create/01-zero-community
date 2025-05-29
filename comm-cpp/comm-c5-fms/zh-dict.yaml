@@ -53,3 +53,26 @@ refund:
   state: 审核状态
   audit_person_name: 审核人
   status_cd: 退款情况
+
+
+Bupayremind:
+ get:
+  summary: 获取催缴列表(条件+分页)
+ post1:
+  summary: 催缴登记
+ post2:
+  summary: 新增催缴
+ field:
+   ofc_id: 编号
+   owner_name: 业主名称
+   fee_name: 费用名称
+   amountd_owed: 催缴金额
+   start_time: 欠费时间段
+   callable_way: 催收方式
+   staff_name: 催缴人
+   state: 状态
+   payer_obj_name: 付费对象
+   remark: 说明
+   create_time: 创建时间
+   DTOList: 欠费列表
+   total: 总数
