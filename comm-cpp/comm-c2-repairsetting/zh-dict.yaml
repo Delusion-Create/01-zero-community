@@ -1,7 +1,6 @@
 ﻿repairsetting:
  # DTO等跟数据库相关需要的中文
  repair-mysql:
-  # id: controller要用的id
   retypename: 类型名称
   rway: 派单方式
   parea: 公共区域
@@ -13,13 +12,6 @@
   remark: 填写说明
  # DTO等跟数据库相关需要的默认值（这里是add维修单的）
  repair-default:
-  # setting: 维修单
-  # repway: 指派
-  # id: 房屋
-  # show: 是
-  # notiway: 微信
-  # visit: 回访
-  # price: 不收费
   remark: 说明
 
  # controller接口需要的中文
@@ -27,6 +19,7 @@
   get: 获取报修设置类型
   add: 添加报修设置类型
   modify: 修改报修设置类型
+  delete: 删除报修设置类型
  
   outtypename: 类型名称
   typename: 修水管(任意名称)

@@ -34,7 +34,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_setting_type", ZH_WORDS_GETTER("repairsetting.repair-controller.outvisit"), ZH_WORDS_GETTER("repairsetting.repair-controller.visit"), false);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting-type/query-all", RepairSettingGetQueryAll, RepairSettingGetQuery, RepairSettingTypeQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-setting/repair-setting-type/query", RepairSettingGetQueryAll, RepairSettingGetQuery, RepairSettingTypeQueryAll(query));
 
 	// 定义添加报修设置描述
 	ENDPOINT_INFO(RepairSettingAdd) {
@@ -46,7 +46,7 @@ public://定义接口
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义添加报修设置处理
-	ENDPOINT(API_M_POST, "/repair-setting-type/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/repair-setting/repair-setting-type/add", RepairSettingAdd, BODY_DTO(RepairSettingAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(RepairSettingTypeAdd(dto, authObject->getPayload()));
 	}
@@ -55,11 +55,12 @@ public://定义接口
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.modify"), RepairSettingModify, StringJsonVO::Wrapper);
 
 	// 定义修改报修接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting-type/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), RepairSettingTypeModify(dto, authObject->getPayload()));
-	// 3.1 定义删除维修设置类型接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsettingtype.delete.summary"), removeRepairSettingType, ListJsonVO<String>::Wrapper);
-	// 3.2 定义删除维修设置类型接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-setting-type/delete", removeRepairSettingType, BODY_DTO(List<String>, ids), RepairSettingTypeDelete(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-setting/repair-setting-type/modify", RepairSettingModify, BODY_DTO(RepairSettingModifyDTO::Wrapper, dto), RepairSettingTypeModify(dto, authObject->getPayload()));
+
+	// 定义删除报修接口处理
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-controller.delete"), removeRepairSettingType, ListJsonVO<String>::Wrapper);
+	// 定义删除报修接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-setting/repair-setting-type/delete", removeRepairSettingType, BODY_DTO(List<String>, ids), RepairSettingTypeDelete(ids));
 
 private:
 	//定义维修设置类型接口执行函数
