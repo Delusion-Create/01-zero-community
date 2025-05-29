@@ -4,14 +4,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.contractmanagement.entity.ContractTypeSpec;
-import com.zeroone.star.contractmanagement.entity.ContractTypeTemplate;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeSpecMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
-import org.mapstruct.Mapper;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import org.springframework.stereotype.Service;
 
@@ -74,14 +69,17 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         }
         return specVOList;
     }
-    //TODO 缺少storeid
     @Override
     public void addContractExtInfo(ContractTypeSpec contractExtType) {
+        //TODO 缺少storeid
+        contractExtType.setStoreId("111111111111111111");
         contractTypeSpecMapper.addContractExtInfo(contractExtType);
     }
 
     @Override
     public void modifyContractExtInfo(ContractTypeSpec contractExtType) {
+        //TODO 缺少storeid
+        contractExtType.setStoreId("111111111111111111");
         contractTypeSpecMapper.modifyContractExtInfo(contractExtType);
     }
 }
