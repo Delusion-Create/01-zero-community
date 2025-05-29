@@ -76,3 +76,4 @@ Bupayremind:
    create_time: 创建时间
    DTOList: 欠费列表
    total: 总数
+   community_id: 社区编号

@@ -46,7 +46,6 @@ std::string PayRemainBuService::saveData(const PayRemainBuDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	PayRemainBuDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Ofc_Id, ofc_id);
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Owner_Name, owner_name);
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Payer_Obj_Name, payer_obj_name);
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Fee_Name, fee_name);
@@ -58,12 +57,12 @@ std::string PayRemainBuService::saveData(const PayRemainBuDTO::Wrapper& dto)
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Remark, remark);
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Create_Time, create_time);
 	// 使用雪花算法生成UUId
-	SnowFlake sf(1, 1000);
+	SnowFlake sf(1, 1);
 	data.setOfc_Id(sf.nextId());
 	// 设置创建人
 	data.setOwner_Name(dto->getPayload()->getUsername());
 	// 设置创建时间
-	data.setCreate_Time(SimpleDateTimeFormat::format());
+	//data.setCreate_Time(SimpleDateTimeFormat::format());
 	// 执行数据添加
 	PayRemainBuDAO dao;
 	return dao.insert(data) == 1 ? to_string(data.getOfc_Id()) : "";
