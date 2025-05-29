@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitAddDTO;
@@ -23,14 +24,19 @@ public class RelatedUnitController implements RelatedUnitApis {
     @Override
     @GetMapping("/has-related-unit")
     public JsonVO<PageDTO<RelatedUnitVO>> queryRelatedUnitList(RelatedUnitQuery query) {
-        return JsonVO.success(relatedUnitService.queryRelatedUnitList(query));
+        // 将你的 RelatedUnitQuery 转换成 Page 对象
+        Page<RelatedUnitVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
+
+        // 调用 Service 时传入 Page 和其他查询条件
+        return JsonVO.success(relatedUnitService.queryRelatedUnitList(page, query));
     }
-    @ApiOperation(value = "获取未关联单元列表（条件+分页）",notes = "根据数据状态来查询未关联单元列表")
+
+    @ApiOperation(value = "获取未关联单元列表（条件+分页）",notes = " 根据数据状态来查询未关联单元列表")
     @Override
     @GetMapping("/no-related-unit")
     public JsonVO<PageDTO<RelatedUnitVO>> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
-
-        return JsonVO.success(relatedUnitService.queryNoRelatedUnitList(query));
+        Page<RelatedUnitVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        return JsonVO.success(relatedUnitService.queryNoRelatedUnitList(page,query));
     }
     @ApiOperation(value = "添加关联单元",notes = "根据单元id来添加关联单元")
     @Override

@@ -1,6 +1,7 @@
 package com.zeroone.star.orgmanager.service.serviceImpl;
 
 import cn.hutool.core.util.IdUtil;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.orgmanager.mapper.RelatedUnitMapper;
 import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -19,15 +20,17 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     @Autowired
     private RelatedUnitMapper relatedUnitMapper;
     @Override
-    public PageDTO<RelatedUnitVO> queryRelatedUnitList(RelatedUnitQuery query) {
-        return PageDTO.create(relatedUnitMapper.queryRelatedUnitList(query));
+    public PageDTO<RelatedUnitVO> queryRelatedUnitList(Page<RelatedUnitVO> page, RelatedUnitQuery query) {
+        // 将 page 和 query 一起传给 mapper
+        return PageDTO.create(relatedUnitMapper.queryRelatedUnitList(page, query));
     }
 
+
     @Override
-    public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(NoRelatedUnitQuery query) {
+    public PageDTO<RelatedUnitVO> queryNoRelatedUnitList(Page<RelatedUnitVO> page,NoRelatedUnitQuery query) {
         query.setCommunityId(relatedUnitMapper.getCommunityIdBydpId(query.getDpId(),query.getStatusCd()));
-        PageDTO<RelatedUnitVO> allUnitList = PageDTO.create(relatedUnitMapper.queryNoRelatedUnitList(query));
-        PageDTO<RelatedUnitVO> relatedUnitList = PageDTO.create(relatedUnitMapper.queryRelatedUnitList(query));
+        PageDTO<RelatedUnitVO> allUnitList = PageDTO.create(relatedUnitMapper.queryNoRelatedUnitList(page,query));
+        PageDTO<RelatedUnitVO> relatedUnitList = PageDTO.create(relatedUnitMapper.queryRelatedUnitList(page,query));
         allUnitList.getRows().removeAll(relatedUnitList.getRows());
         return allUnitList;
     }
@@ -42,11 +45,12 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
         relatedUnitAddDTO.setBId("-1");
         relatedUnitAddDTO.setCreateTime(createTimeStr);
         String statusCd = "0";
-        relatedUnitAddDTO.setCommunityId(relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd));
+        String  communityId = relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd);
+        relatedUnitAddDTO.setCommunityId(communityId);
         String  unitNum = relatedUnitAddDTO.getUnitNum();
         String  floorNum = relatedUnitAddDTO.getFloorNum();
-        relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum));
-        relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum));
+        relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum,communityId));
+        relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum,communityId));
         relatedUnitAddDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
         relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
         return "";

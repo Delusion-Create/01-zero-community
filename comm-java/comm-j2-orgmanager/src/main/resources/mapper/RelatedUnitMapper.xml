@@ -3,43 +3,43 @@
 <mapper namespace="com.zeroone.star.orgmanager.mapper.RelatedUnitMapper">
     <select id="queryRelatedUnitList" resultType="com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO">
         select unit_num,floor_num
-        from zo_community.data_privilege_unit
+        from data_privilege_unit
         <where>
-            <if test="dpId !=null and deId !=''">
-                and dp_id = #{dpId}
+            <if test="query.dpId !=null and query.dpId !=''">
+                and dp_id = #{query.dpId}
             </if>
-            <if test="statusCd != null and statusCd != ''">
-                and status_cd = #{statusCd}
+            <if test="query.statusCd != null and query.statusCd != ''">
+                and status_cd = #{query.statusCd}
             </if>
         </where>
     </select>
     <select id="queryNoRelatedUnitList" resultType="com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO">
         select a.floor_num,b.unit_num
-        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
+        from business_floor a left join building_unit b on a.floor_id = b.floor_id
         <where>
-            <if test="statusCd != null and statusCd != ''">
-                and b.status_cd = #{statusCd}
+            <if test="query.statusCd != null and query.statusCd != ''">
+                and b.status_cd = #{query.statusCd}
             </if>
-            <if test="floorNum != null and floorNum != ''">
-                and a.floor_num = #{floorNum}
+            <if test="query.floorNum != null and query.floorNum != ''">
+                and a.floor_num = #{query.floorNum}
             </if>
-            <if test="unitNum != null and unitNum!= ''">
-                and b.unit_num = #{unitNum}
+            <if test="query.unitNum != null and query.unitNum!= ''">
+                and b.unit_num = #{query.unitNum}
             </if>
-            <if test="communityId != null and communityId != ''">
-                and a.community_id = #{communityId}
+            <if test="query.communityId != null and query.communityId != ''">
+                and a.community_id = #{query.communityId}
             </if>
         </where>
     </select>
     <select id="getUnitId" resultType="java.lang.String">
         select b.unit_id
-        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
-        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0'
+        from business_floor a left join building_unit b on a.floor_id = b.floor_id
+        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0' and a.community_id = #{communityId}
     </select>
     <select id="getFloorId" resultType="java.lang.String">
         select b.floor_id
-        from zo_community.business_floor a left join zo_community.building_unit b on a.floor_id = b.floor_id
-        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0'
+        from business_floor a left join building_unit b on a.floor_id = b.floor_id
+        where a.floor_num = #{floorNum} and b.unit_num = #{unitNum} and b.status_cd='0' and a.community_id = #{communityId}
     </select>
 
 </mapper>
