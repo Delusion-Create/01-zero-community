@@ -53,7 +53,7 @@ public class DraftContractController  implements DraftContractApis {
         ContractDTO contractDTO = draftContractService.getContractById(contractTypeId);
         return JsonVO.success(contractDTO);
     }
-
+    //TODO 不知道是返回数据信息，还是文件
     @ApiOperation(value = "获取合同附件")
     @GetMapping("/query-files")
     @Override
