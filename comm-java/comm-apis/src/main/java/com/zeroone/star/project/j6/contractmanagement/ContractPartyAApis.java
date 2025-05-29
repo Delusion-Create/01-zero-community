@@ -17,7 +17,7 @@ public interface ContractPartyAApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<PageDTO<ContractPartyaVO>> queryAll(ContractPartyaQuery condition);
+    JsonVO<PageDTO<ContractPartyaVO>> queryAll(ContractPartyaQuery condition) throws Exception;
 
 
     /**
@@ -25,7 +25,7 @@ public interface ContractPartyAApis {
      * @param addDto 新增数据
      * @return 新增结果
      */
-    JsonVO<String> addContractPartya(ContractPartyaAddDTO addDto);
+    JsonVO<String> addContractPartya(ContractPartyaAddDTO addDto) throws Exception;
 
 
     /**

@@ -22,7 +22,6 @@ import javax.validation.constraints.Pattern;
 public class ContractPartyaQuery extends PageQuery {
 
     @ApiModelProperty(value = "合同甲方名称", example = "爱情物业公司1")
-    @NotBlank(message = "合同甲方名称不能为空")
     private String partyA;
 
     @ApiModelProperty(value = "合同甲方联系人名称", example = "张菲菲")
