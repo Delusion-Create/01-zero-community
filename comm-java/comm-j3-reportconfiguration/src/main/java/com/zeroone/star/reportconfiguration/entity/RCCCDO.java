@@ -35,7 +35,7 @@ public class RCCCDO implements Serializable {
      * 用于标识每一条条件记录的唯一ID
      */
     @ApiModelProperty(value = "条件唯一标识符", example = "102021111302592101")
-    @TableId(value = "condition_id", type = IdType.ASSIGN_UUID)
+    @TableId(value = "condition_id", type = IdType.ASSIGN_ID)
     private String conditionId;
     /**
      * 组件ID
