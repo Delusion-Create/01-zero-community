@@ -246,6 +246,14 @@ export function getPluginsList(
 					type: true,
 				},
 
+				// 全局导入 框架自带的工具
+				{
+					"@pureadmin/utils": [
+						// https://pure-admin-utils.netlify.app/utils/device/device#devicedetection
+						"deviceDetection",
+					],
+				},
+
 				// 全局导入 表单组件类型
 				{
 					from: "plus-pro-components",
