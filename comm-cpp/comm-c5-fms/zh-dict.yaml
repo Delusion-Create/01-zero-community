@@ -229,19 +229,10 @@ cancellationfee:
   summary: 获取取消费用列表（条件+分页）
  post:
   apply: 申请取消
+  apply_state: 待审核
   audit: 审核取消
  put:
   summary: 修改一条示例数据
- delete:
-  summary: 删除数据支持批量
- query-by-id:
-  summary: 通过ID获取单条数据
- export:
-  summary: 导出示例数据
- query-one:
-  summary: 使用声明式服务查询一条数据
- query-all:
-  summary: 使用声明式服务查询多条数据
  field:
   batchId: 批次id
   communityId: 小区id
@@ -249,7 +240,7 @@ cancellationfee:
   createUserName: 创建人姓名
   createTime: 创建时间
   statusCd: 数据状态
-  state: 当前状态
+  state: 当前状态(2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败)
   msg: 审核说明
   remark: 备注
 
