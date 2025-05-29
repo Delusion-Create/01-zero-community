@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ImportVehicleResultVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 
 import java.io.InputStream;
@@ -35,7 +34,11 @@ public interface OwnerVehicleService extends IService<OwnerCar> {
      */
     OwnerVehicleVO getVehicleInfoByCarId(String carId);
 
-
-    ImportVehicleResultVO importVehicle(InputStream inputStream);
+    /**
+     * 导入车辆
+     * @param tempFilePath 临时文件路径
+     * @return 导入结果信息（成功/失败原因）
+     */
+    String importVehicleData(String tempFilePath);
 }
 
