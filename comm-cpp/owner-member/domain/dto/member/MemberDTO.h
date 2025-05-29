@@ -52,7 +52,15 @@ class MemberAddDTO : public oatpp::DTO
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
-
+class MemberDTO : public MemberAddDTO
+{
+	DTO_INIT(MemberDTO, MemberAddDTO);
+	// 编号
+	DTO_FIELD(String, member_id);
+	DTO_FIELD_INFO(member_id) {
+		info->description = ZH_WORDS_GETTER("member.field.member_id");
+	}
+};
 
 /**
  * 示例分页传输对象

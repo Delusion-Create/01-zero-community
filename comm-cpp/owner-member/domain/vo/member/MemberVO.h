@@ -8,13 +8,6 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 示例显示JsonVO，用于响应给客户端的Json对象
- */
-class MemberJsonVO : public JsonVO<MemberAddDTO::Wrapper> {
-	DTO_INIT(MemberJsonVO, JsonVO<MemberAddDTO::Wrapper>);
-};
-
-/**
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
 class MemberPageJsonVO : public JsonVO<MemberPageDTO::Wrapper> {
