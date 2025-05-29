@@ -15,15 +15,15 @@ import java.util.Date;
 public class DetailQuery extends PageQuery {
 
     @ApiModelProperty(value = "计划巡检人名称",example = "张三")
-    private String plan_user_name;
+    private String planUserName;
 
     @ApiModelProperty(value = "巡检点开始时间", example = "2024-01-11 11:11:11")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date point_start_time;
+    private Date pointStartTime;
 
     @ApiModelProperty(value = "巡检点结束时间", example = "2024-01-11 11:11:11")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date point_end_time;
+    private Date pointEndTime;
 }
