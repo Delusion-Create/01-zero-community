@@ -28,3 +28,10 @@ discount-apply:
   discountType: 优惠类型
   phoneApply: 电话申请
   export: 导出
+
+# 折扣设置
+discount-setting:
+  discountID: 折扣ID
+  discountName: 折扣名称
+  discountType: 折扣类型
+  ruleName: 规则名称

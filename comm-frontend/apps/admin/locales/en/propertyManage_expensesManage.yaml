@@ -28,3 +28,10 @@ discount-apply:
   discountType: discount type
   phoneApply: phone apply
   export: export
+
+# 折扣设置
+discount-setting:
+  discountID: discount ID
+  discountName: discount name
+  discountType: discount type
+  ruleName: rule name
