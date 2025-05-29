@@ -54,10 +54,7 @@ public:
 		state = "2001";
 		user_id = "-1";
 		remark = "";
-		create_time = "";
 		status_cd = "1";
-		start_time = "";
-		end_time = "";
 	}
 };
 
