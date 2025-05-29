@@ -32,7 +32,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "expenseTypeItem", ZH_WORDS_GETTER("payet.expenseTypeItem"), "物业费", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "expenseStatus", ZH_WORDS_GETTER("payet.expenseStatus"), "已支付", false);
 	}
-	ENDPOINT(API_M_GET, "/reportmanage/paydet-query", getPayDetList,
+	ENDPOINT(API_M_GET, "/reportmanage/paydetQuery", getPayDetList,
 		QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(query, GetPaydetListQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryGetPaydetList(query));
@@ -44,7 +44,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(ExportPaydetVO);
 	}
-	ENDPOINT(API_M_GET, "/reportmanage/paydet-export", exportPayDet,
+	ENDPOINT(API_M_GET, "/reportmanage/paydetExport", exportPayDet,
 		QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(query, ExportPaydetQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryExportPaydet(query));

@@ -46,10 +46,10 @@ public:
         API_DEF_ADD_PAGE_PARAMS();
         API_DEF_ADD_QUERY_PARAMS(String, "startDate", ZH_WORDS_GETTER("datastat.field.startDate"), "2023-01-01", false);
         API_DEF_ADD_QUERY_PARAMS(String, "endDate", ZH_WORDS_GETTER("datastat.field.endDate"), "2023-09-30", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", true);
         API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("datastat.field.communityName"), "aaaa", false);
     }
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/expense-query", queryExpenseStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/reportmanage/datastat/expenseQuery", queryExpenseStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, ExpenseStatQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryExpenseStat(query));
     }
@@ -63,10 +63,10 @@ public:
         API_DEF_ADD_PAGE_PARAMS();
         API_DEF_ADD_QUERY_PARAMS(String, "startDate", ZH_WORDS_GETTER("datastat.field.startDate"), "2023-01-01", false);
         API_DEF_ADD_QUERY_PARAMS(String, "endDate", ZH_WORDS_GETTER("datastat.field.endDate"), "2023-09-30", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", true);
         API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("datastat.field.communityName"), "aaaa", false);
     }
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/work-order-query", queryWorkOrderStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/reportmanage/datastat/workOrderQuery", queryWorkOrderStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, WorkOrderStatQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryWorkOrderStat(query));
     }
@@ -80,10 +80,10 @@ public:
         API_DEF_ADD_PAGE_PARAMS();
         API_DEF_ADD_QUERY_PARAMS(String, "startDate", ZH_WORDS_GETTER("datastat.field.startDate"), "2023-01-01", false);
         API_DEF_ADD_QUERY_PARAMS(String, "endDate", ZH_WORDS_GETTER("datastat.field.endDate"), "2023-09-30", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", true);
         API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("datastat.field.communityName"), "aaaa", false);
     }
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/access-query", queryAccessStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/reportmanage/datastat/accessQuery", queryAccessStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, AccessStatQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAccessStat(query));
     }
@@ -97,10 +97,10 @@ public:
         API_DEF_ADD_PAGE_PARAMS();
         API_DEF_ADD_QUERY_PARAMS(String, "startDate", ZH_WORDS_GETTER("datastat.field.startDate"), "2023-01-01", false);
         API_DEF_ADD_QUERY_PARAMS(String, "endDate", ZH_WORDS_GETTER("datastat.field.endDate"), "2023-09-30", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.communityId"), "12345678", true);
         API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("datastat.field.communityName"), "aaaa", false);
     }
-    ENDPOINT(API_M_GET, "/reportmanage/datastat/other-query", queryOtherStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/reportmanage/datastat/otherQuery", queryOtherStat, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, OtherStatQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryOtherStat(query));
     }
@@ -109,28 +109,28 @@ public:
 	//定义查询实收统计接口端点描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou.summary"), queryShishou, DataStatFinalCostVO::Wrapper);
 	//定义查询实收统计接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receipts-query", queryShishou, DataStatALLSearchQuery, executeQueryShishou(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receiptsQuery", queryShishou, DataStatALLSearchQuery, executeQueryShishou(query));
 
 	//定义实收明细接口端点描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou-detail.summary"), queryShishouDetail, DataStatDetailCostVO::Wrapper);
 	//定义实收查询接口端点描述
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receipts-detail-query", queryShishouDetail, DataStatDetailSearchQuery, executeQueryShishouDetail(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receiptsDetailQuery", queryShishouDetail, DataStatDetailSearchQuery, executeQueryShishouDetail(query));
 
 	//定义查询收款方式接口端点描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-method.summary"), queryMethod, DataStatMethodVO::Wrapper);
 	//处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/method-query", queryMethod, DataStatALLSearchQuery, executeQueryMethod(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/methodQuery", queryMethod, DataStatALLSearchQuery, executeQueryMethod(query));
 
 	//定义欠费统计方式接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-qianfei.summary"), queryQianfei, DataStatQianfeiVO::Wrapper);
 	//处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/arrears-query", queryQianfei, DataStatALLSearchQuery, executeQueryQianfei(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/arrearsQuery", queryQianfei, DataStatALLSearchQuery, executeQueryQianfei(query));
 
 	//Excel导出业主明细
 	//定义导出实收明细接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary2"), exportShishouDetail, Void);
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-detail-export", exportShishouDetail, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/receiptsDetailExport", exportShishouDetail, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(DetailQuery, oatpp::Object<DataStatDetailSearchQuery>, queryDetail);
 		// 呼叫执行函数响应结果
@@ -139,7 +139,7 @@ public:
 
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary1"), exportShishou, Void);
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/receipts-export", exportShishou, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/receiptsExport", exportShishou, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(ShishouQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
 		// 呼叫执行函数响应结果
@@ -148,7 +148,7 @@ public:
 
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary3"), exportMethod, Void);
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/method-export", exportMethod, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/methodExport", exportMethod, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(MethodQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
 		// 呼叫执行函数响应结果
@@ -157,7 +157,7 @@ public:
 
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.export.summary4"), exportQianfei, Void);
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/arrears-xport", exportQianfei, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/arrearsExport", exportQianfei, QUERIES(QueryParams, queryDetail), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(QianfeiQuery, oatpp::Object<DataStatALLSearchQuery>, queryDetail);
 		// 呼叫执行函数响应结果
@@ -175,12 +175,12 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.module1.house"), "11", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ow", ZH_WORDS_GETTER("datastat.field.module1.ow"), "11", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.module1.phone"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "11", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/fee-detaile-query", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileQuery", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -195,12 +195,12 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.module1.house"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ow", ZH_WORDS_GETTER("datastat.field.module1.ow"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.module1.phone"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "test", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/fee-detaile-export", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -219,7 +219,7 @@ public:
 
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/charge-detaile-query", queryChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/chargeDetaileQuery", queryChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatChargeDetailQuery, queryParams);
 		API_HANDLER_RESP_VO(executeQueryChargeDetaile(userQuery));
 	}
@@ -233,7 +233,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/charge-detaile-export", exportChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/chargeDetaileExport", exportChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatChargeDetailQuery, queryParams);
 		return execExportChargeDetaile(userQuery);
 	}
@@ -253,7 +253,7 @@ public:
 
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-detaile-query", queryMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthDetaileQuery", queryMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthDetailQuery, queryParams);
 		API_HANDLER_RESP_VO(executeQueryMonthDetaile(userQuery));
 	}
@@ -269,7 +269,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-detaile-export", exportMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthDetaileExport", exportMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthDetailQuery, queryParams);
 		return execExportMonthDetaile(userQuery);
 	}
@@ -289,7 +289,7 @@ public:
 
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-fee-query", queryMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthFeeQuery", queryMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
 		API_HANDLER_RESP_VO(executeQueryMonthFee(userQuery));
 	}
@@ -305,7 +305,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/month-fee-export", exportMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthFeeExport", exportMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
 		return execExportMonthFee(userQuery);
 	}

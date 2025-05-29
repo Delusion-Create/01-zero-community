@@ -27,7 +27,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "logColumn", ZH_WORDS_GETTER("experem.field.logColumn"), "Water", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/pre-experem-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/preExperemQuery", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -46,7 +46,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "logColumn", ZH_WORDS_GETTER("experem.field.logColumn"), "Water", false);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/pre-experem-export", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/preExperemExport", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -71,7 +71,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "Expenses", ZH_WORDS_GETTER("experem.field.Expenses"), ZH_WORDS_GETTER("experem.query.Expenses"), false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/experem/post-experem-query", query_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/reportmanage/experem/postExperemQuery", query_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpeRemQuery, queryParams);
@@ -92,7 +92,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "Expenses", ZH_WORDS_GETTER("experem.field.Expenses"), ZH_WORDS_GETTER("experem.query.Expenses"), false);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/experem/post-experem-export", export_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/experem/postExperemExport", export_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -49,15 +49,15 @@ class ExpeRemDTO : public oatpp::DTO
 {
 	DTO_INIT(ExpeRemDTO, DTO);
 	// 费用编号
-	API_DTO_FIELD_DEFAULT(Int32, seq, ZH_WORDS_GETTER("experem.field.seq"));
+	API_DTO_FIELD_DEFAULT(String, feeId, ZH_WORDS_GETTER("experem.field.seq"));
 	// 房号/车辆/合同
-	API_DTO_FIELD_DEFAULT(String, assets, ZH_WORDS_GETTER("experem.field.assets"));
+	API_DTO_FIELD_DEFAULT(String, objName, ZH_WORDS_GETTER("experem.field.assets"));
 	// 费用项
-	API_DTO_FIELD_DEFAULT(String, item, ZH_WORDS_GETTER("experem.field.item"));
+	API_DTO_FIELD_DEFAULT(String, feeName, ZH_WORDS_GETTER("experem.field.item"));
 	// 费用开始时间
-	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("experem.field.createTime"));
+	API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("experem.field.createTime"));
 	// 距离费用开始时间（天）
-	API_DTO_FIELD_DEFAULT(Int32, daysToStart, ZH_WORDS_GETTER("experem.field.daysToStart"));
+	API_DTO_FIELD_DEFAULT(String, endTime, ZH_WORDS_GETTER("experem.field.daysToStart"));
 
 	DTO_FIELD(String, BuildingNo);
 	DTO_FIELD_INFO(BuildingNo) {

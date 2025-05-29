@@ -302,14 +302,14 @@ oerpaydet-export:
   month12: 12月
 
 expesum:
- searchsum: 获取汇总数据
- time: 费用记录时间
- feeItemId: 费用项ID
- feeItemName: 费用项名称
- receivableAmount: 应收金额（单位元）
- receivedAmount: 实收金额（单位元）
- records: 当前页的费用记录列表
- export: 导出汇总数据
+ searchsum: 查询费用汇总表
+ timebegin: 开始时间
+ timeend: 结束时间
+ ownerName: 业主名字
+ buildNumber: 房屋编号
+ ownerPhone: 业主手机号
+ export: 导出费用汇总表
+
 common:
  pageIndex: 当前页码，从1开始
  pageSize: 每页记录数

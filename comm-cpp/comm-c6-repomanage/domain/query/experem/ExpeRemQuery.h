@@ -32,16 +32,16 @@ class ExpeRemQuery : public PageQuery
 {
 	DTO_INIT(ExpeRemQuery, DTO);
 	// 房屋编号/合同名称
-	API_DTO_FIELD_DEFAULT(String, pId, ZH_WORDS_GETTER("experem.field.pId"));
+	API_DTO_FIELD_DEFAULT(String, objName, ZH_WORDS_GETTER("experem.field.pId"));
 
 	// 业主名称
-	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("experem.field.name"));
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("experem.field.name"));
 
 	// 业主手机号
-	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("experem.field.tel"));
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("experem.field.tel"));
 
 	// 费用项
-	API_DTO_FIELD_DEFAULT(String, logColumn, ZH_WORDS_GETTER("experem.field.logColumn"));
+	API_DTO_FIELD_DEFAULT(String, feeName, ZH_WORDS_GETTER("experem.field.logColumn"));
 
 
 

@@ -49,15 +49,15 @@ class ExpeSumQuery :public PageQuery
 {
 	DTO_INIT(ExpeSumQuery, PageQuery);
 	//时间
-	API_DTO_FIELD_DEFAULT(String, time, ZH_WORDS_GETTER("expe_sum.time"));
-	//费用项ID
-	API_DTO_FIELD_DEFAULT(String, feeItemId, ZH_WORDS_GETTER("expe_sum.feeItemId"));
-	//费用项名称	
-	API_DTO_FIELD_DEFAULT(String, feeItemName, ZH_WORDS_GETTER("expe_sum.feeItemName"));
-	//应收金额(单位:元)	
-	API_DTO_FIELD_DEFAULT(Float32, receivableAmount, ZH_WORDS_GETTER("expe_sum.receivableAmount"));
-	//实收金额(单位:元)
-	API_DTO_FIELD_DEFAULT(Float32, receivedAmount, ZH_WORDS_GETTER("expe_sum.receivedAmount"));
+	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expe_sum.timebegin"));
+	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expe_sum.timeend"));
+
+	//业主名字
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("expe_sum.ownerName"));
+	//房屋编号	
+	API_DTO_FIELD_DEFAULT(String, buildNumber, ZH_WORDS_GETTER("expe_sum.buildNumber"));
+	//业主手机号
+	API_DTO_FIELD_DEFAULT(Float32, ownerPhone, ZH_WORDS_GETTER("expe_sum.ownerPhone"));
 
 };
 

@@ -78,15 +78,15 @@ class ExpeSumDTO : public oatpp::DTO {
 
 	DTO_INIT(ExpeSumDTO, DTO);
 
-	API_DTO_FIELD_DEFAULT(String, time, "expe_sum.time");
+	API_DTO_FIELD_DEFAULT(String, timeBegin, "expe_sum.timebegin");
 
-	API_DTO_FIELD_DEFAULT(Int64, feeItemId, "expe_sum.feeItemId");
+	API_DTO_FIELD_DEFAULT(String, timeEnd, "expe_sum.timeend");
 
-	API_DTO_FIELD_DEFAULT(String, feeItemName, "expe_sum.feeItemName");
+	API_DTO_FIELD_DEFAULT(String, ownerName, "expe_sum.ownerName");
 
-	API_DTO_FIELD_DEFAULT(Float64, receivableAmount, "expe_sum.receivableAmount");
+	API_DTO_FIELD_DEFAULT(Int64, buildNumber, "expe_sum.buildNumber");
 
-	API_DTO_FIELD_DEFAULT(Float64, receivedAmount, "expe_sum.rreceivableAmount");
+	API_DTO_FIELD_DEFAULT(Int64, ownerPhone, "expe_sum.ownerPhone");
 
 };
 
