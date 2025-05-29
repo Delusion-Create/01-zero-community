@@ -9,6 +9,9 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
 interface 费用项设置_列表数据 {
 	编号: string;
 	费用类型: string;
@@ -104,7 +107,6 @@ const columns = ref<TableColumnList>([
 	},
 
 	{
-		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
 		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
@@ -113,14 +115,31 @@ const columns = ref<TableColumnList>([
 	},
 ]);
 
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
+	pagination: pagination.value,
 });
 
 /** 表格操作栏组件 配置  */
@@ -242,30 +261,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 			},
 		],
 	},
-
-	// 装修申请开始时间
-	// {
-	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.startTimeForDecorationApplication")),
-	// 	prop: "装修申请开始时间",
-	// 	valueType: "date-picker",
-	// 	fieldProps: {
-	// 		type: "date",
-	// 		valueFormat: "YYYY-MM-DD",
-	// 		format: "YYYY-MM-DD",
-	// 	},
-	// },
-
-	// 装修申请结束时间
-	// {
-	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.endTimeForDecorationApplication")),
-	// 	prop: "装修申请结束时间",
-	// 	valueType: "date-picker",
-	// 	fieldProps: {
-	// 		type: "date",
-	// 		valueFormat: "YYYY-MM-DD",
-	// 		format: "YYYY-MM-DD",
-	// 	},
-	// },
 ]);
 
 /** 表格搜索栏组件 配置  */
@@ -274,7 +269,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 6,
+	showNumber: 3,
 });
 
 async function handleReSearch() {
@@ -283,6 +278,29 @@ async function handleReSearch() {
 
 async function handleSearch() {
 	console.log("搜索");
+}
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: "add" | "edit" | "info";
+}
+
+const { mode, modeText, setMode } = useMode();
+
+/** 表单组件需要的props */
+const formProps: ExpenseItemSettingFormProps = {
+	form: defaultForm,
+};
+
+/** 打开弹框 */
+function openDialog({ mode }: OpenDialogParams) {
+	setMode(mode);
+	addDialog({
+		...defaultAddDialogParams,
+		title: `${modeText.value}费用项设置`,
+		props: formProps,
+		contentRenderer: () => h(ExpenseItemSettingForm),
+	});
 }
 </script>
 
@@ -294,12 +312,20 @@ async function handleSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
 					<template #operation="{ row }">
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>

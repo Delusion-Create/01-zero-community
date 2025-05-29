@@ -70,10 +70,7 @@ const columns = ref<TableColumnList>([
 
 /** 表格组件配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 	columns: columns.value,
 });

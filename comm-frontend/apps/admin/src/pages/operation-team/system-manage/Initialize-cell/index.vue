@@ -34,10 +34,7 @@ const tableData = ref<初始化小区_获取小区列表[]>(
 
 /** 表格配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 
 	columns: [
