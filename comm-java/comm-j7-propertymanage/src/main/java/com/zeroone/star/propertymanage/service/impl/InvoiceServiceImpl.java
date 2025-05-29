@@ -2,6 +2,7 @@ package com.zeroone.star.propertymanage.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
@@ -55,6 +56,16 @@ public class InvoiceServiceImpl implements InvoiceService {
     @Override
     public List<InvoiceDetailsDTO> listInvoiceDetails(InvoiceDetailsQuery details) {
         return invoiceMapper.selectInvoiceDetails(details);
+    }
+
+    /**
+     * 获取发票详情----审核记录
+     * @param
+     * @return 审核记录
+     */
+    @Override
+    public List<AuditRecordsDTO> listAuditRecords(InvoiceDetailsQuery auditRecords) {
+        return invoiceMapper.selectAuditRecords(auditRecords);
     }
 
 }

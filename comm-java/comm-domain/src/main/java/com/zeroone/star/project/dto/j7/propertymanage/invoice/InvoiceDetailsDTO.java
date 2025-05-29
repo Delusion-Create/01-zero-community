@@ -1,6 +1,7 @@
 package com.zeroone.star.project.dto.j7.propertymanage.invoice;
 
 import cn.hutool.core.date.DateTime;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -12,6 +13,7 @@ import java.sql.Timestamp;
  * @version 1.0
  */
 
+@ApiModel("查询发票详情-----开票明细领域模型")
 @Data
 public class InvoiceDetailsDTO {
     @ApiModelProperty(value = "项目ID",example = "112321212312122132")

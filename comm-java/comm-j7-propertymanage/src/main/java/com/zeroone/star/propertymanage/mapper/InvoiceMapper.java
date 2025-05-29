@@ -1,6 +1,7 @@
 package com.zeroone.star.propertymanage.mapper;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
@@ -42,4 +43,12 @@ public interface InvoiceMapper {
      * @return 发票详情
      */
     List<InvoiceDetailsDTO> selectInvoiceDetails(InvoiceDetailsQuery details);
+
+    /**
+     * 获取发票详情----审核记录
+     * @param
+     * @return 审核记录
+     */
+    List<AuditRecordsDTO> selectAuditRecords(InvoiceDetailsQuery auditRecords);
+
 }

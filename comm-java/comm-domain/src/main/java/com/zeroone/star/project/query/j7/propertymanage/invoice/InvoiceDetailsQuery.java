@@ -14,9 +14,9 @@ import lombok.Data;
 @Data
 public class InvoiceDetailsQuery extends PageQuery {
 
-    @ApiModelProperty(value = "发票申请ID",example = "111111111111111111")
+    @ApiModelProperty(value = "发票申请ID",example = "111111111111111111", required = true)
     private String applyId;
 
-    @ApiModelProperty(value = "小区ID",example = "2024022647620054")
+    @ApiModelProperty(value = "小区ID",example = "2024022647620054", required = true)
     private String communityId;
 }

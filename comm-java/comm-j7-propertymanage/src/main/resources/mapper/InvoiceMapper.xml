@@ -60,5 +60,14 @@
             apply_id = #{applyId}
           and community_id = #{communityId}
     </select>
+    <select id="selectAuditRecords"
+            resultType="com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO">
+        select event_id,apply_id,community_id,create_time,create_user_id,create_user_name,event_id,event_type,
+               remark,status_cd
+        from invoice_event
+        where
+            apply_id = #{applyId}
+          and community_id = #{communityId}
+    </select>
 
 </mapper>

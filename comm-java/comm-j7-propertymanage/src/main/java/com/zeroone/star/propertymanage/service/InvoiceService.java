@@ -2,6 +2,7 @@ package com.zeroone.star.propertymanage.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
@@ -35,7 +36,14 @@ public interface InvoiceService  {
    /**
    * 获取发票详情----开票明细
    * @param
-   * @return 发票详情
+   * @return 开票明细
    */
    List<InvoiceDetailsDTO> listInvoiceDetails(InvoiceDetailsQuery details);
+
+   /**
+   * 获取发票详情----审核记录
+   * @param
+   * @return 审核记录
+   */
+   List<AuditRecordsDTO> listAuditRecords(InvoiceDetailsQuery auditRecords);
 }
