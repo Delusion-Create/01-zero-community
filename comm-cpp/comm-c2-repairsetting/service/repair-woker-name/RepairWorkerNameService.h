@@ -1,6 +1,6 @@
 ﻿#pragma once
-#ifndef _SAMPLE_SERVICE_
-#define _SAMPLE_SERVICE_
+#ifndef _REPAIRWORKERNAMESERVICE_
+#define _REPAIRWORKERNAMESERVICE_
 #include "domain/vo/repair-worker-name/RepairWorkerNameVO.h"
 #include "domain/query/repair-worker-name/RepairWorkerNameQuery.h"
 #include "domain/dto/repair-worker-name/RepairWorkerNameDTO.h"

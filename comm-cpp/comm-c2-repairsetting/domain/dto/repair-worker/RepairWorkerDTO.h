@@ -7,25 +7,34 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 维修师傅新增数据传输对象
+ * 查询维修师傅数据传输对象
  */
 class RepairWorkerQueryDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairWorkerQueryDTO, DTO);
 	// 维修师傅id
-	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairworker.field.name"));
+	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 	// 维修师傅名称
-	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairworker.field.level_cd"));
+	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairsetting.repair-worker.staff-name"));
 	// 维修类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairworker.field.tel"));
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker.repair_type_name"));
 	// 状态编码
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairworker.field.sex"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairsetting.repair-worker.state"));
+	// 状态编码
+	API_DTO_FIELD_DEFAULT(String, state_txt, ZH_WORDS_GETTER("repairsetting.repair-worker.state_txt"));
 	// 说明
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("repairworker.field.email"));
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("repairsetting.repair-worker.remark"));
 	// 创建时间
-	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairworker.field.address"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairsetting.repair-worker.create_time"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
+/**
+ * 定义一个维修师傅分页传输对象
+ */
+class RepairWorkerPageDTO : public PageDTO<RepairWorkerQueryDTO::Wrapper>
+{
+	DTO_INIT(RepairWorkerPageDTO, PageDTO<RepairWorkerQueryDTO::Wrapper>);
 };
 
 /**
@@ -34,35 +43,16 @@ class RepairWorkerQueryDTO : public oatpp::DTO
 class RepairWorkerAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairWorkerAddDTO, DTO);
-	//id
-	API_DTO_FIELD_DEFAULT(String, id, ZH_WORDS_GETTER("repairworker.field.id"));
-	//用户ID
-	API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("repairworker.field.user_id"));
-	//用户密码
-	API_DTO_FIELD_DEFAULT(String, password, ZH_WORDS_GETTER("repairworker.field.password"));
-	// 创建时间
-	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairworker.field.create_time"));
-	//用户地区
-	API_DTO_FIELD_DEFAULT(String, location_cd, ZH_WORDS_GETTER("repairworker.field.location_cd"));
-
-	//用户年龄
-	API_DTO_FIELD_DEFAULT(Int32, age, ZH_WORDS_GETTER("repairworker.field.age"));
-
-	//业务ID
-	API_DTO_FIELD_DEFAULT(String, b_id, ZH_WORDS_GETTER("repairworker.field.b_id"));
-
-	//数据状态
-	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("repairworker.field.status_cd"));
+	// 组织名
+	API_DTO_FIELD_DEFAULT(String, org_name, ZH_WORDS_GETTER("repairsetting.repair-worker.org-name"));
+	// 员工名称
+	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairsetting.repair-worker.staff-name"));
+	// 维修类型名称
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker.repair-type-name"));
+	// 小区分片ID
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker.community-id"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
-};
-
-/**
- * 定义一个维修师傅分页传输对象
- */
-class RepairWorkerPageDTO : public PageDTO<RepairWorkerQueryDTO::Wrapper>
-{
-	DTO_INIT(RepairWorkerPageDTO, PageDTO<RepairWorkerQueryDTO::Wrapper>);
 };
 
 /**
@@ -77,7 +67,8 @@ class RepairWorkerModifyDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 	//备注
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("repairsetting.repair-worker.remark"));
-
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 #include OATPP_CODEGEN_END(DTO)

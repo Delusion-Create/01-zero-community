@@ -33,7 +33,7 @@ public:
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"), 
 			"2024022154856948", true);
 	}
-	ENDPOINT(API_M_GET, "/repair-worker-name/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c2-repairsetting/repair-worker-name/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairWorkerNameQuery, queryParams);
 		// 呼叫执行函数响应结果

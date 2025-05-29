@@ -27,16 +27,16 @@ public:
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		//报修工单号
-		API_DEF_ADD_QUERY_PARAMS(String, "repair_id",
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"),
-			"822024022794890018", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name",
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair_type_name"),
+			ZH_WORDS_GETTER("repairsetting.repair-worker.default-repair-type-name"), true);
 		// 小区分片名
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
 			"repairsetting.repair-worker.community-id",
 			"2024022154856948", true);
 	}
 	// 定义查询维修师傅接口处理
-	ENDPOINT(API_M_GET, "/repair-worker/query-all", queryAllRepairWorker, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c2-repairsetting/repair-worker/query-all", queryAllRepairWorker, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairWorkerQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -53,7 +53,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义新增维修师傅接口处理
-	ENDPOINT(API_M_POST, "/repair-worker/add", addRepairWorker, BODY_DTO(RepairWorkerAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/comm-c2-repairsetting/repair-worker/add", addRepairWorker, BODY_DTO(RepairWorkerAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddRepairWorker(dto, authObject->getPayload()));
 	}
@@ -61,14 +61,14 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-modify"), modifyRepairWorker, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-worker/modify-state", modifyRepairWorker, BODY_DTO(RepairWorkerModifyDTO::Wrapper, dto),
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/comm-c2-repairsetting/repair-worker/modify", modifyRepairWorker, BODY_DTO(RepairWorkerModifyDTO::Wrapper, dto),
 		execModifyRepairWorker(dto, authObject->getPayload()));
 	
 	//定义维修师傅删除接口
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-remove"), removeRepairWorker, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/repair-worker/delete", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/comm-c2-repairsetting/repair-worker/delete", removeRepairWorker, BODY_DTO(List<String>, ids), execRemoveRepairWorker(ids));
 
 private:
 	// 分页查询维修师傅数据

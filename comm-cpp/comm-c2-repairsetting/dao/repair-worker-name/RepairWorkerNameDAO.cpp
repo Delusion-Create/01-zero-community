@@ -20,7 +20,7 @@ std::string RepairWorkerNameDAO::queryRepairWorkNameConditionBuilder(const Repai
 		sqlCondition << " AND r_repair_type_user.community_id=?"; // 指定表名
 		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 	}
-
+	
 	return sqlCondition.str();
 }
 
