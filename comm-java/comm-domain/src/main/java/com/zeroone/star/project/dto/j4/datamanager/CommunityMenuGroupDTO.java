@@ -4,15 +4,25 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.util.List;
+
 /**
- *  小区属性
+ *  小区功能
  */
 @ApiModel("小区功能")
 @Data
 public class CommunityMenuGroupDTO {
     @ApiModelProperty(value = "小区id", example = "2022092200930358", required = true)
     private String communityId;
-    @ApiModelProperty(value = "小区属性id", example = "10202305221014333605000192", required = true)
-    private String communityAttrId;
-    //TODO
+    @ApiModelProperty(value = "菜单组列表", required = true)
+    private List<MenuGroup> menuGroups;
+
+    @ApiModel(value = "菜单组")
+    @Data
+    public static class MenuGroup{
+        @ApiModelProperty(value = "菜单组id", example = "800201904009", required = true)
+        private String gId;
+        @ApiModelProperty(value = "状态码", example = "0", required = true)
+        private String statusCd;
+    }
 }

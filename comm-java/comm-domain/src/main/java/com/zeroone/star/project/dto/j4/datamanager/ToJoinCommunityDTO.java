@@ -5,7 +5,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 成为加入小区
+ * 加入小区
  * @author: 玺朽
  */
 @ApiModel("加入小区")
