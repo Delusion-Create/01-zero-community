@@ -13,16 +13,16 @@ import com.zeroone.star.project.query.j1.menumana.menudir.GroupCatalogQuery;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogAddVO;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogDelVO;
 import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogQueryVO;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class GroupCatalogServiceImpl implements IGroupCatalogService {
-    @Autowired
-    MsGroupCatalogMapper msGroupCatalogMapper;
-    @Autowired
-    GroupCatalogMapper groupCatalogMapper;
+    private final MsGroupCatalogMapper msGroupCatalogMapper;
+    private final GroupCatalogMapper groupCatalogMapper;
 
     @Override
     public PageDTO<GroupCatalogQueryVO> listMenuCatalogGroup(GroupCatalogQuery groupCatalogQuery) {
