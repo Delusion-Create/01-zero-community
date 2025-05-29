@@ -262,22 +262,15 @@ export function getPluginsList(
 			],
 			ignore: ["vue-router", "src/views/**/svg/**"],
 			dirs: [
-				{
-					glob: "src/**/*,!src/views/**/svg/**",
-					types: true,
-				},
+				{ glob: "src/**/*,!src/views/**/svg/**", types: true },
 				// 手动导入 插件
-				{
-					glob: "src/plugins/**/*",
-				},
-				// 手动导入 工具
-				{
-					glob: "src/utils/**/*",
-				},
-				// 手动导入 配置
-				{
-					glob: "src/config/**/*",
-				},
+				{ glob: "src/plugins/**/*" },
+				// 工具
+				{ glob: "src/utils/**/*" },
+				// 配置
+				{ glob: "src/config/**/*" },
+				// 组合式api
+				{ glob: "src/composables/**/*", types: true },
 				/**
 				 * 手动导入 组件内部对外暴露出来的类型
 				 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
