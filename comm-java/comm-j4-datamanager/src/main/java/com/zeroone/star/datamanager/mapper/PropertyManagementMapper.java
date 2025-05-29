@@ -29,7 +29,5 @@ public interface PropertyManagementMapper {
 
     void limitCompanyLogin(@Param("storeId") String storeId);
 
-    void resetCompanyPassword(@Param("storeId") String storeId);
-
-    String getResetCompanyPassword(@Param("storeId") String storeId);
+    void resetCompanyPassword(@Param("storeId") String storeId, String newPassword);
 }

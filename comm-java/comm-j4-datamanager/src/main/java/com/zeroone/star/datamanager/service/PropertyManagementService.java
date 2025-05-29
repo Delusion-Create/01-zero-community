@@ -67,5 +67,5 @@ public interface PropertyManagementService {
      * @param storeId
      * @return
      */
-    void resetCompanyPassword(String storeId, String newPassword);
+    String resetCompanyPassword(String storeId);
 }

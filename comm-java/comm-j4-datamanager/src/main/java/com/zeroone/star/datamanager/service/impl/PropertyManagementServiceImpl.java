@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Random;
 
 /**
  * @author Henry
@@ -89,15 +90,38 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         return null;
     }
 
+    /**
+     * 删除物业公司
+     *
+     * @param storeId
+     */
     @Override
     public void deleteCompany(String storeId) {
+        propertyManagementMapper.deleteByStoreId(storeId);
     }
 
+    /**
+     * 限制物业登录
+     *
+     * @param storeId
+     */
     @Override
     public void limitCompanyLogin(String storeId) {
+        propertyManagementMapper.limitCompanyLogin(storeId);
     }
 
+    /**
+     * 重置物业公司密码
+     *
+     * @param storeId
+     * @return
+     */
     @Override
-    public void resetCompanyPassword(String storeId, String newPassword) {
+    public String resetCompanyPassword(String storeId) {
+        Random random = new Random();
+        int password = random.nextInt(900000) + 100000;
+        String newPassword = Integer.toString(password);
+        propertyManagementMapper.resetCompanyPassword(storeId, newPassword);
+        return newPassword;
     }
 }
