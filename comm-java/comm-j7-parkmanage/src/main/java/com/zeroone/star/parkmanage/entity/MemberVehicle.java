@@ -30,7 +30,7 @@ public class MemberVehicle implements Serializable {
      * 主键ID
      */
     @TableId(value = "id", type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /**
      * 车牌号

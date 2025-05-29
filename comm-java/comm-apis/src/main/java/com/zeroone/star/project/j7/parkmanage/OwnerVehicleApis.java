@@ -109,7 +109,7 @@ public interface OwnerVehicleApis {
      * @param modifyownermehicleDTO 修改业主车辆信息参数
      * @return 修改业主车辆信息结果
      */
-    JsonVO<Long> modifyOwnerVehicle(ModifyOwnerVehicleDTO modifyownermehicleDTO);
+    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO modifyownermehicleDTO);
    /**
      * 删除业主车辆信息
      * @param car_id 车辆id

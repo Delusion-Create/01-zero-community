@@ -148,7 +148,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "修改成员车辆")
     @PutMapping("modify-owner-vehicle")
     @Override
-    public JsonVO<Long> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
+    public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
 
         if (memberVehicleService.updateById(ms.toMemberVehicle(dto))){
            return JsonVO.success(dto.getId());
