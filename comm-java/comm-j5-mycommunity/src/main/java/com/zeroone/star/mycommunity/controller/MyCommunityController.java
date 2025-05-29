@@ -17,6 +17,8 @@ import io.swagger.annotations.ApiParam;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -50,6 +52,7 @@ public class MyCommunityController implements MyCommunityApis {
     @GetMapping("query-my-community")
     @ApiOperation("根据小区id查看入驻小区")
     @Override
+    @Cacheable(cacheNames = "mycommunityCache",key = "#query.communityId")
     public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query) {
         PageDTO<MyCommunityVO> myCommunity = myCommunityService.getMyCommunity(query);
         return JsonVO.success(myCommunity);
@@ -63,6 +66,7 @@ public class MyCommunityController implements MyCommunityApis {
     @PutMapping("modify-my-community")
     @Override
     @ApiOperation("修改入驻小区（部分信息）")
+    @CacheEvict(cacheNames = "mycommunityCache",key = "#myCommunityDTO.communityId")
     public JsonVO<String> modifyMyCommunity(@Validated @RequestBody MyCommunityDTO myCommunityDTO) {
         boolean result = myCommunityService.updateMyCommunity(myCommunityDTO);
         return result ? JsonVO.success(""):JsonVO.fail("");
