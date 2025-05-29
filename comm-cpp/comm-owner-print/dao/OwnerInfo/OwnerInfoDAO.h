@@ -21,7 +21,6 @@
 #define _OWNERINFO_DAO_
 #include "BaseDAO.h"
 #include "../../domain/do/building_owner_room_rel/building_owner_room_relDO.h"
-#include "../../domain/query/OwnerInfo/OwnerInfoQuery.h"
 
 /**
  * 入住房屋的数据库操作实现
@@ -37,4 +36,4 @@ public:
 	int deleteById(std::string id);
 };
 
-#endif#pragma once
+#endif

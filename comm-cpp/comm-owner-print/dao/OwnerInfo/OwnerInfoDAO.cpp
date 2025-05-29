@@ -30,9 +30,9 @@ int OwnerInfoDAO::insert(const BuildingOwnerRoomRelDO& iObj) {
 
 int OwnerInfoDAO::update(const BuildingOwnerRoomRelDO& uObj)
 {
-	string sql = "UPDATE `building_owner_room_rel` SET `rel_id`=?, `owner_id`=?, `room_id`=?, `b_id`=?, `state`=?, `user_id`=?, `remark`=?, `create_time`=?, `status_cd`=?, `start_time`=?, `end_time`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s", uObj.getRel_id(), uObj.getOwner_id(), uObj.getRoom_id(), uObj.getB_id(), uObj.getState(),
-		uObj.getUser_id(), uObj.getRemark(), uObj.getCreate_time(), uObj.getStatus_cd(), uObj.getStart_time(), uObj.getEnd_time());
+	string sql = "UPDATE `building_owner_room_rel` SET `owner_id`=?, `room_id`=?, `state`=?, `user_id`=?, `remark`=?, `status_cd`=? WHERE `rel_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s", uObj.getOwner_id(), uObj.getRoom_id(), uObj.getState(),uObj.getUser_id(), uObj.getRemark(), 
+		uObj.getStatus_cd(), uObj.getRel_id());
 }
 int OwnerInfoDAO::deleteById(std::string id) {
 	string sql = "DELETE FROM `building_owner_room_rel` WHERE `rel_id`=?";
