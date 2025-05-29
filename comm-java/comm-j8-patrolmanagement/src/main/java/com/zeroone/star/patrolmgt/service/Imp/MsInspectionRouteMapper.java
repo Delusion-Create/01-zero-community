@@ -8,6 +8,10 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface MsInspectionRouteMapper {
+    /**
+     *
+     */
+
     RouteDTO toDTO(zhangyvsen_InspectionRoute entity);
 
 }
