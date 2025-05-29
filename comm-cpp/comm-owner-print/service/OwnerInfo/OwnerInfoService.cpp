@@ -26,12 +26,15 @@
 std::string OwnerInfoService::saveData(const OwnerInfoAddDTO::Wrapper& dto) {
 	// 组装DO数据
 	BuildingOwnerRoomRelDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Owner_id, owner_id, Room_id, room_id, User_id, user_id, Remark, remark);	// remark有问题不填值会失败
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Owner_id, owner_id, Room_id, room_id, User_id, user_id, Remark, remark);
 	// 关系ID(主键)
-	SnowFlake sf(1, 1);
-	data.setRel_id(std::to_string(sf.nextId()));
+	UuidFacade uf;
+	std::string uuid = uf.genUuid();
+	//uuid = ;
+	data.setRel_id(uuid.substr(0, 30));
 	// 业务id
- 	data.setB_id("16611619");
+	SnowFlake sf(1, 1);
+ 	data.setB_id(std::to_string(sf.nextId()));
 	// 设置业务状态
 	data.setState("2002");
 	// 设置创建时间
@@ -41,7 +44,7 @@ std::string OwnerInfoService::saveData(const OwnerInfoAddDTO::Wrapper& dto) {
 	// 设置起租时间
 	data.setStart_time(SimpleDateTimeFormat::format());
 	// 设置结束时间			demo里是随机生成的
-	data.setEnd_time(SimpleDateTimeFormat::format());
+	data.setEnd_time("2037-01-01 00:00:00");
 
 	// 执行数据添加
 	OwnerInfoDAO dao;
@@ -51,15 +54,12 @@ std::string OwnerInfoService::saveData(const OwnerInfoAddDTO::Wrapper& dto) {
 bool OwnerInfoService::updateData(const OwnerInfoDTO::Wrapper& dto) {
 	// 组装DO数据
 	BuildingOwnerRoomRelDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Owner_id, owner_id, Room_id, room_id, User_id, user_id, Remark, remark);
-	// 业务id
-	data.setB_id("16915");
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Owner_id, owner_id, Room_id, room_id, User_id, user_id, Remark, remark, Rel_id, rel_id);
 	// 设置业务状态
 	data.setState("2003");
 	// 数据状态
 	data.setStatus_cd("1");
-	// 设置结束时间
-	data.setEnd_time(SimpleDateTimeFormat::format());
+
 	OwnerInfoDAO dao;
 	return dao.update(data) == 1;
 }
