@@ -79,6 +79,7 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
         inspectionPlanStaffMapper.insert(staff);
     }
 
+
     @Override
     public void updateInspectionPlan(InspectionPlanDTO inspectionPlanDTO) {
         InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlan.class);
