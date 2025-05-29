@@ -17,6 +17,8 @@ public class ParkingVO {
     @ApiModelProperty(value = "楼编号", example = "1")
     private String floorNum;
 
+
+
    /* @ApiModelProperty(value = "身份证号码", example = "")
     private String idCard;*/
 
