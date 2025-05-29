@@ -1,8 +1,7 @@
 package com.zeroone.star.contractmanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -29,6 +28,7 @@ public class ContractTypeTemplate implements Serializable {
      * 模板ID
      */
     @ApiModelProperty(value = "模板ID", example = "822020092113570001")
+    @TableId(value = "template_id", type = IdType.ASSIGN_ID)
     private String templateId;
 
     /**

@@ -1,8 +1,6 @@
 package com.zeroone.star.contractmanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,6 +25,7 @@ public class SStore implements Serializable {
     /**
      * 商店ID
      */
+    @TableId(value = "store_id",type = IdType.ASSIGN_ID)
     private String storeId;
 
     /**

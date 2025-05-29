@@ -17,7 +17,7 @@ public class ContractTypeSpec implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "规格ID", example = "822025051998170008")
-    @TableId(type = IdType.ASSIGN_UUID)
+    @TableId(value = "spec_cd",type = IdType.ASSIGN_ID)
     private String specCd;
     @ApiModelProperty(value = "合同类型ID", example = "812025051612450095")
     private String contractTypeId;
