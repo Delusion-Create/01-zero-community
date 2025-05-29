@@ -57,13 +57,13 @@ public class InspectionTaskDetailServiceImpl extends ServiceImpl<InspectionTaskD
             // 构建查询条件
             QueryWrapper<InspectionTaskDetail> wrapper = new QueryWrapper<>();
             // 添加计划巡检人可选查询（关联 inspection_task 表）
-            if (!StringUtils.isEmpty(query.getPlan_user_name())) {
-                wrapper.apply("EXISTS (SELECT 1 FROM inspection_task t WHERE t.task_id = inspection_task_detail.task_id AND t.plan_user_name = {0})", query.getPlan_user_name());
+            if (!StringUtils.isEmpty(query.getPlanUserName())) {
+                wrapper.apply("EXISTS (SELECT 1 FROM inspection_task t WHERE t.task_id = inspection_task_detail.task_id AND t.plan_user_name = {0})", query.getPlanUserName());
             }
             //添加实际巡检开始时间可选查询
-            wrapper.eq(!StringUtils.isEmpty(query.getPoint_start_time()),"point_start_time",query.getPoint_start_time());
+            wrapper.eq(!StringUtils.isEmpty(query.getPointStartTime()),"point_start_time",query.getPointStartTime());
             //添加实际巡检结束时间可选查询
-            wrapper.eq(!StringUtils.isEmpty(query.getPoint_end_time()),"point_end_time",query.getPoint_end_time());
+            wrapper.eq(!StringUtils.isEmpty(query.getPointEndTime()),"point_end_time",query.getPointEndTime());
             //查询分页数据，查询出来的数据符合以上条件
             Page<InspectionTaskDetail> pageResult = baseMapper.selectPage(page, wrapper);
             List<DetailDTO> processdList = new ArrayList<>();
