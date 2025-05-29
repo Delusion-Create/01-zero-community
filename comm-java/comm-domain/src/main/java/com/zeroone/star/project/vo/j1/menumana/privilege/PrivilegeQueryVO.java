@@ -31,7 +31,10 @@ public class PrivilegeQueryVO extends JsonVO {
     private String resource;
     @ApiModelProperty(value="权限域",example = "80090000003")
     private String domain;
+    @ApiModelProperty(value="商家名称",example = "运营团队")
+    private String storeTypeName;
     @ApiModelProperty(value="创建时间",example = "2019-04-01 10:24:53")
-    private String createTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createTime;
 
 }

@@ -1,16 +1,19 @@
 package com.zeroone.star.menumana.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.menumana.entity.Privilege;
+import com.zeroone.star.menumana.entity.StoreType;
 import com.zeroone.star.menumana.mapper.MsPrivilegeMapper;
 import com.zeroone.star.menumana.mapper.PrivilegeMapper;
+import com.zeroone.star.menumana.mapper.StoreTypeMapper;
 import com.zeroone.star.menumana.service.IPrivilegeService;
-import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
 import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -19,10 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -32,6 +32,7 @@ import java.util.stream.Collectors;
  * @createDate 2025-05-20 17:05:06
  */
 @Service
+@Slf4j
 public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege> implements IPrivilegeService {
 
     @Resource
@@ -43,18 +44,25 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
     @Autowired
     private RedisTemplate redisTemplate;
 
+    @Autowired
+    private StoreTypeMapper storeTypeMapper ;
+
     /*
-    * 缓存前缀
-    * */
+     * 缓存前缀
+     * */
     private static final String PRIVILEGE_CACHE_KEY = "privilege:cache:";
     /*
-    * 缓存过期时间
-    * */
+     * 将权限域转换为对应的商家名称
+     * */
+    private static final long CACHE_TTL = 24 * 60 * 60; // 缓存过期时间（秒）
+    /*
+     * 缓存过期时间
+     * */
     private static final long CACHE_EXPIRE_TIME = 30;
 
     /*
-    * 实现查询代码（分页+条件）
-    * */
+     * 实现查询代码（分页+条件）
+     * */
     public Page<PrivilegeDTO> listByCondition(PrivilegeQuery query) {
         if (query.getMId() == null) {
             throw new IllegalArgumentException("mId不能为空");
@@ -72,6 +80,7 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         QueryWrapper<Privilege> wrapper = new QueryWrapper<>();
         wrapper.eq("m_id", query.getMId())
                 .eq(query.getPId() != null, "p_id", query.getPId())
+                .eq("status_cd","0")
                 .like(!StringUtils.isEmpty(query.getName()), "name", query.getName())
                 .orderBy(true, true, "p_id");
 
@@ -80,9 +89,13 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         Page<Privilege> entityPage = new Page<>(pageIndex, pageSize);
         Page<Privilege> pageResult = privilegeMapper.selectPage(entityPage, wrapper);
 
-        // 转换为DTO列表
         List<PrivilegeDTO> dtoList = pageResult.getRecords().stream()
-                .map(ms::PrivilegeToDto)
+                .map(privilege -> {
+                    PrivilegeDTO dto = ms.PrivilegeToDto(privilege);
+                    // 实时查询商家名称（每次查询都访问数据库）
+                    dto.setStoreTypeName(getStoreTypeNameByDomain(privilege.getDomain()));
+                    return dto;
+                })
                 .collect(Collectors.toList());
 
         Page<PrivilegeDTO> dtoPage = new Page<>(pageIndex, pageSize);
@@ -93,33 +106,57 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         return dtoPage;
     }
     /*
-    *
-    * 实现添加代码
-    * */
+     *
+     * 实现添加代码
+     * */
     @Override
     @Transactional
     public String addPrivilege(PrivilegeAddDTO privilegeAddDTO) {
+        // 1. 将前端传递的 storeTypeName 转换为 domain
+        String storeTypeName = privilegeAddDTO.getStoreTypeName();
+        String domain = getDomainByStoreTypeName(storeTypeName);
+
+        // 2. 校验 storeTypeName 是否有效
+        if (domain == null) {
+            throw new IllegalArgumentException("无效的商家名称: " + storeTypeName);
+        }
+
+        // 3. 设置转换后的 domain
         Privilege privilege = ms.addDtoToPrivilege(privilegeAddDTO);
+        privilege.setDomain(domain);
 
         if (save(privilege)) {
+            // 清除关联缓存
             PrivilegeQuery query = new PrivilegeQuery();
-            query.setMId(privilegeAddDTO.getMId());
+            query.setMId(privilege.getMId());
             clearCache(query);
             return privilege.getPId();
         }
-        return null; // 失败返回null
+        return null;
     }
     /*
-    * 实现修改方法
-    * */
+     * 实现修改方法
+     * */
     @Override
     @Transactional
     public boolean modifyPrivilege(PrivilegeDTO privilegeDTO) {
-        Privilege privilege = ms.dtoToDo(privilegeDTO);
+        // 1. 如果 storeTypeName 不为空，转换为 domain
+        if (privilegeDTO.getStoreTypeName() != null) {
+            String domain = getDomainByStoreTypeName(privilegeDTO.getStoreTypeName());
 
+            if (domain == null) {
+                throw new IllegalArgumentException("无效的商家名称: " + privilegeDTO.getStoreTypeName());
+            }
+
+            privilegeDTO.setDomain(domain); // 设置转换后的 domain
+        }
+
+        // 2. 转换为实体并更新
+        Privilege privilege = ms.dtoToDo(privilegeDTO);
         boolean result = updateById(privilege);
+
         if (result) {
-            // 清除关联菜单的缓存
+            // 清除关联缓存
             PrivilegeQuery query = new PrivilegeQuery();
             query.setMId(privilege.getMId());
             clearCache(query);
@@ -128,8 +165,8 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
     }
 
     /*
-    * 实现删除方法
-    * */
+     * 实现删除方法
+     * */
     @Override
     @Transactional
     public boolean deletePrivilege(String id) {
@@ -147,8 +184,8 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
     }
 
     /*
-    * 将查询结果存入Redis
-    * */
+     * 将查询结果存入Redis
+     * */
     private void saveResultToRedis(String cacheKey, Page<PrivilegeDTO> dtoPage) { // 参数改为Page<PrivilegeDTO>
         HashOperations<String, Object, Object> hashOps = redisTemplate.opsForHash();
         hashOps.put(cacheKey, "total", dtoPage.getTotal());
@@ -158,8 +195,8 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         redisTemplate.expire(cacheKey, CACHE_EXPIRE_TIME, TimeUnit.MINUTES);
     }
     /*
-    * 生成缓存key
-    * */
+     * 生成缓存key
+     * */
     private String generateCacheKey(PrivilegeQuery query) {
         StringBuilder keyBuilder = new StringBuilder();
         keyBuilder.append("mid:").append(query.getMId());
@@ -175,9 +212,10 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         keyBuilder.append(",page:").append(pageIndex).append(",pageSize:").append(pageSize);
         return keyBuilder.toString();
     }
+
     /*
-    * 从缓存构建PageDTO
-    * */
+     * 从缓存构建PageDTO
+     * */
     private Page<PrivilegeDTO> buildPageDTOFromCache(Map<Object, Object> cacheMap, PrivilegeQuery query) { // 返回Page类型
         long total = Long.valueOf(cacheMap.get("total").toString());
         long current = Long.valueOf(cacheMap.get("current").toString());
@@ -201,6 +239,29 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (keys != null && !keys.isEmpty()) {
             redisTemplate.delete(keys);
         }
+    }
+
+    /**
+     * 根据 domain 查询商家名称（实时查询数据库）
+     */
+    private String getStoreTypeNameByDomain(String domain) {
+        if (domain == null) return null;
+        QueryWrapper<StoreType> wrapper = new QueryWrapper<>();
+        wrapper.eq("store_type_cd", domain);
+        StoreType storeType = storeTypeMapper.selectOne(wrapper);
+        return storeType != null ? storeType.getName() : null;
+    }
+    /**
+     * 根据 store_type.name 查询对应的 domain
+     */
+    private String getDomainByStoreTypeName(String storeTypeName) {
+        if (storeTypeName == null) return null;
+        QueryWrapper<StoreType> wrapper = new QueryWrapper<>();
+        wrapper.eq("name", storeTypeName); // 查询条件：name = 前端传递的名称
+        StoreType storeType = storeTypeMapper.selectOne(wrapper); // 执行查询
+        log.info("getDomainByStoreType:{}", storeType);
+        return storeType != null ? storeType.getStoreTypeCd() : null; // 返回对应的 domain
+
     }
 
 }

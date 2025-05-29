@@ -30,4 +30,6 @@ public class PrivilegeAddDTO {
     private String mId;
     @ApiModelProperty(value="权限域",example = "80090000003")
     private String domain;
+    @ApiModelProperty(value="商家名称",example = "运营团队")
+    private String storeTypeName;
 }
