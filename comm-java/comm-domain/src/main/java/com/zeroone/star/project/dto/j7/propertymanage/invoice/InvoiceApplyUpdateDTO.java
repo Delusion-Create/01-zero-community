@@ -18,6 +18,13 @@ import java.io.Serializable;
 @NoArgsConstructor
 @ApiModel("登记发票模型")
 public class InvoiceApplyUpdateDTO implements Serializable {
+
+    public static final String STATE_WAIT = "W"; // 待审核
+    public static final String STATE_UPLOAD = "U"; // 待上传
+    public static final String STATE_FAIL = "F"; // 审核失败
+    public static final String STATE_GET = "G"; // 带领用
+    public static final String STATE_COMPLETE = "C"; // 已领用
+
     @ApiModelProperty(value = "发票申请ID")
     private String applyId;
 

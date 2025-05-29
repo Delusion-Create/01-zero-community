@@ -7,11 +7,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 
 /**
- * @ClassName InvoiceApplyDTO
- * @Description 发票申请数据层封装
+ * @ClassName RegisterInvoiceQuery
+ * @Description 登记发票数据层封装
  **/
 @Data
 @Builder
@@ -21,15 +22,19 @@ import java.io.Serializable;
 public class RegisterInvoiceQuery implements Serializable {
 
     @ApiModelProperty("发票申请ID")
+    @NotBlank(message = "applyId不能为空")
     private String applyId;
 
     @ApiModelProperty("操作说明")
+    @NotBlank(message = "说明不能为空")
     private String remark;
 
     @ApiModelProperty("事件类型")
+    @NotBlank(message = "类型不能为空")
     private String eventType;
 
     @ApiModelProperty("社区Id")
+    @NotBlank(message = "communityId不能为空")
     private String communityId;
 
 }
