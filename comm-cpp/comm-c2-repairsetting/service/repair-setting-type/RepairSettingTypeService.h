@@ -1,8 +1,8 @@
 #ifndef _REPAIRSETTINGSERVICE_H_
 #define _REPAIRSETTINGSERVICE_H_
-#include "domain/vo/repair-setting-type/RepairSettingVO.h"
-#include "domain/query/repair-setting-type/RepairSettingQuery.h"
-#include "domain/dto/repair-setting-type/RepairSettingDTO.h"
+#include "domain/vo/repair-setting-type/RepairSettingTypeVO.h"
+#include "domain/query/repair-setting-type/RepairSettingTypeQuery.h"
+#include "domain/dto/repair-setting-type/RepairSettingTypeDTO.h"
 
 /**
  * 报修类型设置的查询，添加，修改的实现

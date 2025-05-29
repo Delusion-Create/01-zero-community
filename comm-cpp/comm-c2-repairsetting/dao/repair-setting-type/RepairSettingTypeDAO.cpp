@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "RepairSettingDAO.h"
+#include "RepairSettingTypeDAO.h"
 #include <sstream>
-#include "RepairSettingMapper.h"
+#include "RepairSettingTypeMapper.h"
 
 std::string RepairSettingDAO::RepairSettingTypeQuery_r_repair_setting_Builder(const RepairSettingGetQuery::Wrapper& query, SqlParams& params)
 {

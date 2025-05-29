@@ -2,7 +2,7 @@
 #ifndef _REPAIRSETTINGMAPPER_H_
 #define _REPAIRSETTINGMAPPER_H_
 #include "Mapper.h"
-#include "../../domain/do/repair-setting-type/RepairSettingDO.h"
+#include "../../domain/do/repair-setting-type/RepairSettingTypeDO.h"
 /**
  * 获取报修类型设置字段匹配映射
  */

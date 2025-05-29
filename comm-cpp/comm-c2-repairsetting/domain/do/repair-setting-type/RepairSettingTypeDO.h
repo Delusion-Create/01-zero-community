@@ -5,27 +5,6 @@
 /**
  * 报修类型数据库实体类
  */
-/*
-CREATE TABLE `r_repair_setting` (
-  `setting_id` varchar(30) NOT NULL COMMENT '工单设置ID',
-  `b_id` varchar(30) DEFAULT '-1' COMMENT '业务ID',
-  `repair_type` varchar(30) NOT NULL COMMENT '报修类型',
-  `repair_type_name` varchar(200) NOT NULL COMMENT '报修类型名称',
-  `repair_way` varchar(12) NOT NULL COMMENT '派单方式 t_dict 100 抢单 200 指派 300 轮训',
-  `community_id` varchar(30) NOT NULL COMMENT '小区分片ID',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `status_cd` varchar(30) NOT NULL DEFAULT '0' COMMENT '数据状态',
-  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `public_area` varchar(12) NOT NULL DEFAULT 'F' COMMENT '是否为公共区域',
-  `pay_fee_flag` varchar(12) NOT NULL DEFAULT 'F' COMMENT '是否收费 T为是 F为否',
-  `price_scope` varchar(12) DEFAULT '0元' COMMENT '收费范围，如30元至50元',
-  `return_visit_flag` varchar(12) NOT NULL DEFAULT '001' COMMENT '回访标识 001 都不回访 002 已评价不回访 003 都回访',
-  `repair_setting_type` varchar(30) DEFAULT NULL COMMENT '报修设置类型',
-  `is_show` varchar(12) NOT NULL COMMENT '业主端是否展示  Y 是  N 否',
-  `notify_way` varchar(12) NOT NULL COMMENT '通知方式，SMS 短信 WECHAT 微信',
-  KEY `index_rrs_repair_type` (`repair_type`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-*/
 class RepairSettingDO
 {
 	// 编号

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "RepairSettingTypeController.h"
-#include "../../service/repair-setting-type/RepairSettingService.h"
+#include "../../service/repair-setting-type/RepairSettingTypeService.h"
 #include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
 
 RepairSettingGetPageJsonVO::Wrapper RepairSettingController::RepairSettingTypeQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
