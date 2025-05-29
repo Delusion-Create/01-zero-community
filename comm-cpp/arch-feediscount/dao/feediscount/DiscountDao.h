@@ -20,13 +20,13 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const BaWorkStQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder(const DiscountQuery::Wrapper& query, SqlParams& params);
 public:
 	uint64_t insert(const DiscountDo& iObj);
 	uint64_t update(const DiscountDo& uObj);
 	uint64_t delete_(const DiscountDo& dObj);
 	// 分页查询数据
-	std::list<DiscountDo> selectWithPage(const DiscountQuery::Wrapper& query);
+	std::vector<DiscountDo> selectWithPage(const DiscountQuery::Wrapper& query);
 
 };
 
