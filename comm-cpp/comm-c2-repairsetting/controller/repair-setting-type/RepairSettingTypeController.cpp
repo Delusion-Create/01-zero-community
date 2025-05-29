@@ -57,13 +57,13 @@ StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const Rep
 	// 这里应该是传唯一标识，但RepairSettingModifyDTO中只有repair_type_name是唯一标识，所以传出repair_type_name
 	if (service.updateData(dto))
 	{
-		// dto->repair_type_name
-		jvo->success("1");
+		// 
+		jvo->success(dto->repair_type_name);
 	}
 	else
 	{
 		// dto->repair_type_name
-		jvo->fail("0");
+		jvo->fail(dto->repair_type_name);
 	}
 	// 响应结果
 	return jvo;
