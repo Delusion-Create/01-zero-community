@@ -16,6 +16,8 @@ import com.zeroone.star.project.vo.j1.menumana.menudir.GroupCatalogQueryVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -32,32 +34,36 @@ public class GroupCatalogServiceImpl implements IGroupCatalogService {
                 .eq(GroupCatalog::getCaId,groupCatalogQuery.getCaId())
                 .eq(GroupCatalog::getStoreType,groupCatalogQuery.getStoreType());
         Page<GroupCatalog> groupCatalogPage = groupCatalogMapper.selectPage(page, wrapper);
-        return PageDTO.create(groupCatalogPage,entity -> msGroupCatalogMapper.DO2queryVO(entity));
+        return PageDTO.create(groupCatalogPage, msGroupCatalogMapper::DO2queryVO);
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public GroupCatalogAddVO saveMenuCatalogGroup(GroupCatalogAddDTO groupCatalogAddDTO) {
         GroupCatalog groupCatalog = msGroupCatalogMapper.addDTO2DO(groupCatalogAddDTO);
         // 参数回填
-        Integer affectedRows = groupCatalogMapper.insert(groupCatalog);
+        int affectedRows = groupCatalogMapper.insert(groupCatalog);
         GroupCatalogAddVO groupCatalogAddVO = new GroupCatalogAddVO();
-        groupCatalogAddVO.setGcId(groupCatalog.getGcId());
-        groupCatalogAddVO.setCreateTime(groupCatalog.getCreateTime());
-        if (affectedRows == 1){
+        if (affectedRows >= 1) {
+            groupCatalogAddVO.setGcId(groupCatalog.getGcId());
+            groupCatalogAddVO.setCreateTime(groupCatalog.getCreateTime());
             return groupCatalogAddVO;
+        }else{
+            return null;
         }
-        throw new RuntimeException("插入记录失败，受影响行数: " + affectedRows);
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public GroupCatalogDelVO removeMenuCatalogGroup(GroupCatalogDelDTO groupCatalogDelDTO) {
         String gcId = groupCatalogDelDTO.getGcId();
-        Integer affectedRows = groupCatalogMapper.deleteById(gcId);
+        int affectedRows = groupCatalogMapper.deleteById(gcId);
         GroupCatalogDelVO groupCatalogDelVO = new GroupCatalogDelVO();
-        groupCatalogDelVO.setGcId(gcId);
-        if (affectedRows == 1){
+        if (affectedRows >= 1) {
+            groupCatalogDelVO.setGcId(gcId);
             return groupCatalogDelVO;
+        }else{
+            return null;
         }
-        throw new RuntimeException("删除记录失败，受影响行数: " + affectedRows);
     }
 }

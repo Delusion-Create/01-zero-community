@@ -48,10 +48,10 @@ public class GroupCatalogController implements GroupCatalogApis {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
-        try {
-            GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
+        GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
+        if(groupCatalogAddVO != null) {
             return JsonVO.success(groupCatalogAddVO);
-        }catch(Exception e){
+        }else{
             return JsonVO.fail(null);
         }
     }
@@ -63,10 +63,10 @@ public class GroupCatalogController implements GroupCatalogApis {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
-        try {
-            GroupCatalogDelVO groupCatalogDelVO = groupCatalogService.removeMenuCatalogGroup(groupCatalogDelDTO);
+        GroupCatalogDelVO groupCatalogDelVO = groupCatalogService.removeMenuCatalogGroup(groupCatalogDelDTO);
+        if (groupCatalogDelVO != null){
             return JsonVO.success(groupCatalogDelVO);
-        }catch(Exception e){
+        }else{
             return JsonVO.fail(null);
         }
     }

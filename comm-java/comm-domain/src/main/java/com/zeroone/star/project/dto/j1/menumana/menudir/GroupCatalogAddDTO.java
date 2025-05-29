@@ -34,5 +34,5 @@ public class GroupCatalogAddDTO {
     @ApiModelProperty(value = "菜单组编号",example = "802021031653410070",required = true)
     @NotBlank(message = "菜单组编号不能为空")
     @Pattern(regexp = "^\\d{18}$", message = "菜单组编号必须为18位数字")
-    private String gpId;
+    private String gid;
 }

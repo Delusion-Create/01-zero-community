@@ -37,7 +37,7 @@ public interface MsGroupCatalogMapper {
      */
     @Mappings({
             @Mapping(source = "gcId",target = "gcId"),
-            @Mapping(source = "gpId",target = "gpId")
+            @Mapping(source = "gid",target = "gid")
     })
     GroupCatalogQueryVO DO2queryVO(GroupCatalog groupCatalog);
 }
