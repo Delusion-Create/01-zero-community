@@ -1,7 +1,7 @@
 package com.zeroone.star.contractmanagement.mapper;
 
-import com.zeroone.star.contractmanagement.entity.ContractChangePlan;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeroone.star.contractmanagement.entity.SStore;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -13,6 +13,6 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2025-05-28
  */
 @Mapper
-public interface ContractChangePlanMapper extends BaseMapper<ContractChangePlan> {
+public interface SStoreMapper extends BaseMapper<SStore> {
 
 }

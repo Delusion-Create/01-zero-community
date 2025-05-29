@@ -1,16 +1,12 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.netflix.ribbon.proxy.annotation.Var;
 import com.zeroone.star.contractmanagement.entity.ContractTypeTemplate;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeTemplateMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeTemplateService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeTemplateDTO;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import org.springframework.stereotype.Service;
 

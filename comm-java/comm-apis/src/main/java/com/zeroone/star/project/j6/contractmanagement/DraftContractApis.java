@@ -51,7 +51,7 @@ public interface DraftContractApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<ContractChangePlansVO> listContractChangePlanById(ContractQuery condition);
+    JsonVO<PageDTO<ContractChangePlanVO>> listContractChangePlanById(ContractQuery condition);
 
 
 
