@@ -10,9 +10,10 @@
 /**
  * 获取报修统计列表
  */
-class QueryRepairStatisticsListDTO : public oatpp::DTO
+class RepairStatisticsBaseDTO : public oatpp::DTO
 {
-	DTO_INIT(QueryRepairStatisticsListDTO, DTO);
+	DTO_INIT(RepairStatisticsBaseDTO, DTO);
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("jiusui.community.id"));
 	API_DTO_FIELD_DEFAULT(String, public_count, ZH_WORDS_GETTER("jiusui.repair.public_count"));
 	API_DTO_FIELD_DEFAULT(String, private_count, ZH_WORDS_GETTER("jiusui.repair.private_count"));
 	API_DTO_FIELD_DEFAULT(String, assigned_count, ZH_WORDS_GETTER("jiusui.repair.assigned_count"));
@@ -28,22 +29,13 @@ class QueryRepairStatisticsListDTO : public oatpp::DTO
 
 
 /**
- * 获取报修统计列表,添加小区id标识
+ *	   获取报修统计列表
  */
-class QueryRepairStatisticsDTO : public QueryRepairStatisticsListDTO
+class QueryRepairStatisticsDTO : public RepairStatisticsBaseDTO
 {
-	DTO_INIT(QueryRepairStatisticsDTO, QueryRepairStatisticsListDTO);
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("jiusui.community.id"));
+	DTO_INIT(QueryRepairStatisticsDTO, RepairStatisticsBaseDTO);
 };
 
-
-/**
- * 报修统计传输对象
- */
-class QueryRepairStatisticsAllDTO : public QueryRepairStatisticsListDTO
-{
-	DTO_INIT(QueryRepairStatisticsAllDTO, QueryRepairStatisticsListDTO);
-};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_RepairStatistics_DTO_
