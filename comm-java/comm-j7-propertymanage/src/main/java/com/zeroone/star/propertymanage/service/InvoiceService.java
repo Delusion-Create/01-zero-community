@@ -16,7 +16,7 @@ import com.zeroone.star.propertymanage.entity.Invoice;
 
 import java.util.List;
 
-public interface InvoiceService  {
+public interface InvoiceService extends IService<Invoice>{
    /**
    * 获取发票列表
    * @param query 查询参数

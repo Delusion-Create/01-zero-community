@@ -22,7 +22,7 @@ import java.util.List;
  * @version 1.0
  */
 @Service
-public class InvoiceServiceImpl implements InvoiceService {
+public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> implements InvoiceService {
 
     @Autowired
     private InvoiceMapper invoiceMapper;

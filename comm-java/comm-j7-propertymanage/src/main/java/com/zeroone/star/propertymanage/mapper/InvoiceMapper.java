@@ -1,5 +1,6 @@
 package com.zeroone.star.propertymanage.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
@@ -21,7 +22,7 @@ import java.util.List;
  */
 
 @Mapper
-public interface InvoiceMapper {
+public interface InvoiceMapper extends BaseMapper<Invoice> {
     /**
      * 查询发票列表
      * @param query 查询参数
