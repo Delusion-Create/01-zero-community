@@ -7,6 +7,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 获取物业公司（条件+分页接口）
+     *
      * @param query
      * @return
      */
@@ -36,7 +38,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         //偏移量
         long offset = (query.getPageIndex() - 1) * query.getPageSize();
         // 查询总记录数
-        long  total  = propertyManagementMapper.selectCount(query);
+        long total = propertyManagementMapper.selectCount(query);
         // 查询当前页数据
         List<CompanyVO> companyList = propertyManagementMapper.selectPage(query, offset, query.getPageSize());
         // 计算总页数
@@ -53,6 +55,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 添加物业公司
+     *
      * @param dto
      * @return
      */
@@ -63,6 +66,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 修改物业公司
+     *
      * @param dto
      * @return
      */
@@ -73,13 +77,27 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
             throw new RuntimeException("未找到该公司，修改失败");
         }
     }
+
     /**
      * 分页查询加入小区列表
+     *
      * @param query
      * @return
      */
     @Override
     public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageNum, Long pageSize, JoinCommunityQuery query) {
         return null;
+    }
+
+    @Override
+    public void deleteCompany(String storeId) {
+    }
+
+    @Override
+    public void limitCompanyLogin(String storeId) {
+    }
+
+    @Override
+    public void resetCompanyPassword(String storeId, String newPassword) {
     }
 }

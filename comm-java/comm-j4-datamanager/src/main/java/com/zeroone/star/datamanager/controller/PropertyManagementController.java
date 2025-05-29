@@ -129,22 +129,25 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "删除物业公司")
-    @DeleteMapping("/updateCompany/{companyId}")
-    public JsonVO<String> deleteCompany(@RequestParam String companyId) {
+    @DeleteMapping("/updateCompany/{storeId}")
+    public JsonVO<String> deleteCompany(@RequestParam String storeId) {
+        propertyManagementService.deleteCompany(storeId);
         return null;
     }
 
     @Override
     @ApiOperation(value = "限制物业登录")
-    @PutMapping("/limitCompanyLogin/{companyId}")
-    public JsonVO<String> limitCompanyLogin(@RequestParam String companyId) {
+    @PutMapping("/limitCompanyLogin/{storeId}")
+    public JsonVO<String> limitCompanyLogin(@RequestParam String storeId) {
+        propertyManagementService.limitCompanyLogin(storeId);
         return null;
     }
 
     @Override
     @ApiOperation(value = "重置物业公司密码")
-    @PutMapping("/resetCompanyPassword/{companyId}")
-    public JsonVO<String> resetCompanyPassword(@RequestBody String companyId) {
+    @PutMapping("/resetCompanyPassword/{storeId}")
+    public JsonVO<String> resetCompanyPassword(@RequestParam String storeId) {
+        propertyManagementService.resetCompanyPassword(storeId,  "123456");
         return null;
     }
 }

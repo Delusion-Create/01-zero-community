@@ -24,4 +24,12 @@ public interface PropertyManagementMapper {
     void insert(@Param("dto") CompanyDTO dto);
 
     int updateByStoreId(@Param("dto") CompanyDTO dto);
+
+    void deleteByStoreId(@Param("storeId") String storeId);
+
+    void limitCompanyLogin(@Param("storeId") String storeId);
+
+    void resetCompanyPassword(@Param("storeId") String storeId);
+
+    String getResetCompanyPassword(@Param("storeId") String storeId);
 }
