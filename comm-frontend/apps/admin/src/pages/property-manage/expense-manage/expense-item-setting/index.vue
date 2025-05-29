@@ -266,7 +266,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 6,
+	showNumber: 3,
 });
 
 async function handleReSearch() {
