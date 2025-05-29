@@ -5,65 +5,19 @@
 <script lang="ts" setup>
 import { ref, computed, watch } from "vue";
 
-const _费用类型 = [
-	"物业费",
-	"押金",
-	"停车费",
-	"煤气费",
-	"取暖费",
-	"维修费",
-	"服务费",
-	"其他",
-	"水费",
-	"电费",
-	"租金",
-	"公摊费",
-] as const;
+import { ExpenseItemSettingFormProps, 费用类型, 费用项设置表单_VO, defaultForm } from "./form";
 
-type 费用类型 = (typeof _费用类型)[number];
+const props = defineProps<ExpenseItemSettingFormProps>();
 
-interface 费用项设置表单_VO {
-	费用类型: 费用类型;
-	收费项目: string;
-	费用标识: "周期性费用" | "一次性费用";
-	付费类型: "预付费" | "后付费";
-	/**
-	 * 费用类型为 押金 时，该表单隐藏
-	 */
-	"缴费周期(单位:月)"?: string;
-	/**
-	 * 费用类型为 煤气费 时，该表单隐藏
-	 */
-	"预付期(单位:天)"?: string;
-	单位: string;
-	账户抵扣: "是" | "否";
-	手机缴费: "是" | "否";
-	进位方式: "四舍五入" | "向上取整" | "向下取整";
-	保留小数位: "取整" | "1位" | "2位" | "3位" | "4位";
-	状态: string;
-	计算公式: string;
-	计费单价: string;
-	固定费用: string;
-}
+/**
+ * 本表单组件 实际使用的表单对象
+ * @description
+ * 用强制类型转换 确保表单对象满足表单组件的类型要求
+ */
+const toRefForm = cloneDeep(defaultForm) as FieldValues & 费用项设置表单_VO;
 
 /** 表单对象 */
-const form = ref<FieldValues & 费用项设置表单_VO>({
-	费用类型: "物业费",
-	收费项目: "",
-	费用标识: "周期性费用",
-	付费类型: "预付费",
-	"缴费周期(单位:月)": "1",
-	"预付期(单位:天)": "30",
-	单位: "元/平方米·月",
-	账户抵扣: "是",
-	手机缴费: "是",
-	进位方式: "四舍五入",
-	保留小数位: "2位",
-	状态: "启用",
-	计算公式: "",
-	计费单价: "",
-	固定费用: "",
-});
+const form = ref(toRefForm);
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
