@@ -7,7 +7,7 @@
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/dto/ApplyDiscount/TrackRecordDTO.h"
 #include "domain/query/ApplyDiscount/TrackRecordQuery.h"
-#include "domain/vo/ApplyDiscount/TrackRecordVo.h"
+#include "domain/vo/ApplyDiscount/TrackRecordVO.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
@@ -19,7 +19,7 @@ class TrackRecordController : public oatpp::web::server::api::ApiController {
 	API_ACCESS_DECLARE(TrackRecordController);
 public: // 定义接口
 	// 1.1 查看跟踪记录详情描述
-	ENDPOINT_INFO(queryTrackRecord) {
+	ENDPOINT_INFO(queryTrackRecordDetail) {
 		// 接口描述
 		info->summary = ZH_WORDS_GETTER("trackRecord.get.query");
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
@@ -29,15 +29,10 @@ public: // 定义接口
 		// 接口返回参数
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id"), "", true);
+		//API_DEF_ADD_QUERY_PARAMS(String, "ardr_id", ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id"), "352024022005714746", true);
 	}
 	// 1.2 定义跟踪记录查询接口处理
-	ENDPOINT(API_M_GET, "/applydiscount/track-record-query", queryTrackRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, TrackRecordQuery, queryParams);
-		// 呼叫执行函数响应结果
-		API_HANDLER_RESP_VO(execQueryTrackRecord(query));
-	}
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/applydiscount/track-record-query", queryTrackRecordDetail, QUERY(String, ardr_id), execQueryTrackRecordDetail(ardr_id));
 
 	// 2.1 添加跟踪记录描述
 	ENDPOINT_INFO(addTrackRecord) {
@@ -63,9 +58,9 @@ public: // 定义接口
 
 private: // 定义接口执行函数
 	// 1.查看跟踪记录详情
-	StringJsonVO::Wrapper execQueryTrackRecord(const TrackRecordQuery::Wrapper& query);
+	TrackRecordJsonVO::Wrapper execQueryTrackRecordDetail(const String& ardr_id);
 	// 2.添加跟踪记录
-	StringJsonVO::Wrapper execAddTrackRecord(const TrackRecordADDDTO::Wrapper& addDto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execAddTrackRecord(const TrackRecordADDDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.删除跟踪记录
 	ListJsonVO<String>::Wrapper execDeleteTrackRecord(const List<String>& ardr_id);
 

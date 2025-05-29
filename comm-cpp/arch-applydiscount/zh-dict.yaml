@@ -27,7 +27,7 @@ apply_room_discount_record:
   state: 状态
 trackRecord:
  get:
-  query: 查看跟踪记录
+  query: 查看跟踪记录详情
  post:
   add: 添加跟踪记录   
  delete: 
