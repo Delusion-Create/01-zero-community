@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
+
 @ApiModel("巡检路线巡检点数据传输模型")
 @AllArgsConstructor
 @NoArgsConstructor
