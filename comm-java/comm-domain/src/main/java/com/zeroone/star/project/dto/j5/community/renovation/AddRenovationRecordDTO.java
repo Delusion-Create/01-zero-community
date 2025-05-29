@@ -22,10 +22,9 @@ import javax.validation.constraints.Pattern;
 @ApiModel("添加房屋装修记录模型")
 @Data
 public class AddRenovationRecordDTO {
-    @ApiModelProperty(value = "装修id",example = "172024021592960348",required = true)
+    @ApiModelProperty(value = "装修id",example = "172024021839912170",required = true)
     @NotBlank(message = "装修id不能为空")
-    @JsonProperty("rId")
-    private String rId;
+    private String renovationId;
 
     @ApiModelProperty(value = "房屋id",example = "752024010438310020",required = true)
     @NotBlank(message = "房屋id不能为空")

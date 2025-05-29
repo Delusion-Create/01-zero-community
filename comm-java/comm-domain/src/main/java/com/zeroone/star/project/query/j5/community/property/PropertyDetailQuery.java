@@ -16,17 +16,12 @@ import javax.validation.constraints.Pattern;
  */
 @ApiModel("查询房屋产权详情")
 @Data
-public class PropertyDetailQuery extends PageQuery {
+public class PropertyDetailQuery extends PropertyQuery {
 
-    @ApiModelProperty(value="房屋产权ID", example = "102024022019845984",required = true)
-    @Pattern(regexp = "\\d{18}",message = "房屋产权ID必须是18位纯数字")
+    @ApiModelProperty(value="产权登记ID", example = "102024022019845984",required = true)
     private  String prrId;
-    @ApiModelProperty(value="楼栋", example = "2")
-    private  String floorNum;
 
-    @ApiModelProperty(value="单元", example = "0")
-    private  String unitNum;
+    @ApiModelProperty(value="产权登记详情ID", example = "102024022019845984")
+    private  String prrdId;
 
-    @ApiModelProperty(value="房屋", example = "110")
-    private  String roomNum;
 }

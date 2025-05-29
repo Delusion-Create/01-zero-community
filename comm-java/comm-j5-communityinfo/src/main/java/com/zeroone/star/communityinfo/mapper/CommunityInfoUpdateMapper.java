@@ -18,5 +18,5 @@ import java.util.Map;
 @Mapper
 public interface CommunityInfoUpdateMapper extends BaseMapper<SCommunity> {
     @Select("select lon, lat from city_area where area_code = #{areaCode}")
-    Map<String, String> listLonAndLatByAreaCode(String areaCode);
+    Map<Object, Object> listLonAndLatByAreaCode(String areaCode);
 }

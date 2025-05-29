@@ -8,6 +8,9 @@ import com.zeroone.star.project.query.j5.community.mycommunity.MyCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.AllMyCommunityVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 
 /**
@@ -39,4 +42,11 @@ public interface MyCommunityApis {
      * @return 我的所有小区数据展示模型
      */
     JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
+
+    /**
+     * 上传客服二维码
+     * @param file 上传的客服二维码
+     * @return 文件的url
+     */
+    JsonVO<String> uploadFile(MultipartFile file);
 }
