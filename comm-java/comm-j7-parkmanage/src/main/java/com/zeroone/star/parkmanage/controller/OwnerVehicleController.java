@@ -10,6 +10,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -182,60 +183,73 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation("添加车辆")
     @Override
     public JsonVO<String> addCar(@Validated @RequestBody AddCarDTO addCarDTO) {
-        // 将addCarDTO转为ownerVehicle
-        OwnerCar ownerCar = ms.addCarDTOToDo(addCarDTO);
-
         // 判断车牌类型是否为月租车
-        if ("H".equals(ownerCar.getLeaseType())) {
-            if (ownerCar.getStartTime() == null || ownerCar.getEndTime() == null) {
-                return JsonVO.fail("起租时间或结组时间不能为空");
+        if ("H".equals(addCarDTO.getLeaseType())) {
+            // 时间不能为空
+            if (addCarDTO.getStartTime() == null) {
+                return JsonVO.fail("起租时间不能为空");
+            }
+
+            if (addCarDTO.getEndTime() == null) {
+                return JsonVO.fail("结组时间不能为空");
             }
 
             // 校验起租和结组时间
-            if (ownerCar.getStartTime().isAfter(ownerCar.getEndTime())) {
+            if (addCarDTO.getStartTime().isAfter(addCarDTO.getEndTime())) {
                 return JsonVO.fail("起租时间不能晚于结租时间");
             }
+        }
+
+        // 将addCarDTO转为ownerVehicle
+        OwnerCar ownerCar = ms.addCarDTOToDo(addCarDTO);
+
+        // 判断租赁类型是否为出租车，添加字段值
+        if ("H".equals(ownerCar.getLeaseType())) {
+            // 为起租和结组时间加上零点时间
+            LocalDate startDate = addCarDTO.getStartTime();
+            LocalDate endDate = addCarDTO.getEndTime();
+            LocalTime midnight = LocalTime.MIDNIGHT;
+            ownerCar.setStartTime(startDate.atTime(midnight));
+            ownerCar.setEndTime(endDate.atTime(midnight));
         } else {
             // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
             ownerCar.setStartTime(LocalDate.now().atStartOfDay());
             ownerCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
         }
 
-        // 设置业务id，雪花算法
-        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
-        // 设置车辆初始状态为1001
-        ownerCar.setState("1001");
-
         // 根据业主id，查询用户id
         String userId = ownerVehicleService.selectUserIdByOwnerId(ownerCar.getOwnerId());
         // 设置用户id
         ownerCar.setUserId(userId);
 
-        // 调用service
-        ownerVehicleService.save(ownerCar);
+        // 设置业务id，雪花算法
+        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
+        // 设置车辆初始状态为1001
+        ownerCar.setState("1001");
 
-        return JsonVO.success("添加成功");
+        boolean save = ownerVehicleService.save(ownerCar);
+
+        return save ? JsonVO.success("添加成功") : JsonVO.fail("添加失败");
     }
 
     @PutMapping("/modify-car")
     @ApiOperation("修改车辆")
     @Override
-    public JsonVO<String> modifyCar(@RequestBody CarDTO carDTO) {
-
+    public JsonVO<String> modifyCar(@Validated @RequestBody CarDTO carDTO) {
         // 判断车牌类型是否为月租车
         if ("H".equals(carDTO.getLeaseType())) {
-            if (carDTO.getStartTime() == null || carDTO.getEndTime() == null) {
-                return JsonVO.fail("起租时间或结组时间不能为空");
+            if (carDTO.getStartTime() == null) {
+                return JsonVO.fail("起租时间不能为空");
+            }
+
+            if (carDTO.getEndTime() == null) {
+                return JsonVO.fail("结组时间不能为空");
             }
 
             // 校验起租和结组时间
             if (carDTO.getStartTime().isAfter(carDTO.getEndTime())) {
                 return JsonVO.fail("起租时间不能晚于结租时间");
             }
-        } else {
-            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
-            carDTO.setStartTime(LocalDate.now().atStartOfDay());
-            carDTO.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
         }
 
         LambdaUpdateWrapper<OwnerCar> updateWrapper = new LambdaUpdateWrapper<>();
@@ -258,22 +272,19 @@ public class OwnerVehicleController implements OwnerVehicleApis {
             // 更新起租和结组时间
             updateCar.setStartTime(carDTO.getStartTime());
             updateCar.setEndTime(carDTO.getEndTime());
-        } else {
-            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
-            updateCar.setStartTime(LocalDate.now().atStartOfDay());
-            updateCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
         }
 
         // 调用service
-        ownerVehicleService.update(updateCar, updateWrapper);
+        boolean update = ownerVehicleService.update(updateCar, updateWrapper);
 
-        return JsonVO.success("修改成功");
+        return update ? JsonVO.success("修改成功") : JsonVO.fail("修改失败");
     }
 
     @GetMapping("/query-all")
     @ApiOperation("获取车辆列表（条件+分页）")
     @Override
-    public JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery) {
+    public JsonVO<PageDTO<OwnerVehicleInfo>> queryCarList(CarQuery carQuery) {
+
         return JsonVO.success(null);
     }
     @ApiOperation(value = "删除车辆")

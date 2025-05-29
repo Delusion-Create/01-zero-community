@@ -7,6 +7,7 @@ import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -24,6 +25,7 @@ public class AddCarDTO {
     private String carType;
 
     @ApiModelProperty(value = "车牌类型", example = "H", required = true)
+    @Pattern(regexp = "^(H|S|I|NM)$", message = "租赁类型只能是月租车、出售车、内部车或免费车")
     @NotBlank(message = "车牌类型不能为空")
     private String leaseType;
 
@@ -34,9 +36,6 @@ public class AddCarDTO {
     @ApiModelProperty(value = "业主id", example = "772024022641420195", required = true)
     @NotBlank(message = "业主不能为空")
     private String ownerId;
-
-    @ApiModelProperty(value = "是否业主车辆", example = "1001")
-    private String carTypeCd;
 
     @ApiModelProperty(value = "备注", example = "测试")
     @Size(max = 200, message = "备注长度不能超过200字")
@@ -58,6 +57,6 @@ public class AddCarDTO {
     @NotBlank(message = "车位不能为空")
     private String psId;
 
-    @ApiModelProperty(value = "社区id", example = "2024022643710121")
+    @ApiModelProperty(value = "社区id", example = "2024022643710121", required = true)
     private String communityId;
 }
