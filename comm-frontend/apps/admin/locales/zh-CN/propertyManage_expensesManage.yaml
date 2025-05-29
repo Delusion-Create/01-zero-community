@@ -47,3 +47,12 @@ vehicle-charge:
   batchCreate: 批量创建
   monthlyCardPurchase: 购买月卡
   viewFee: 查看收费
+
+# 水电抄表
+water-and-electricity-meter-reading:
+  tableType: 表类型
+  tableId: 表ID
+  meterReading: 抄表
+  meterReadingType: 抄表类型
+  readingImport1: 抄表导入1
+  readingImport2: 抄表导入2

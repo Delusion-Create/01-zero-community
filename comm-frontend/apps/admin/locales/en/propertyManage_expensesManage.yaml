@@ -47,3 +47,12 @@ vehicle-charge:
   batchCreate: batch create
   monthlyCardPurchase: monthly card purchase
   viewFee: view fee
+
+# 水电抄表
+water-and-electricity-meter-reading:
+  tableType: table type
+  tableId: table ID
+  meterReading: meter reading
+  meterReadingType: reading type
+  readingImport1: reading import 1
+  readingImport2: reading import 2
