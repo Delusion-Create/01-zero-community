@@ -1,5 +1,6 @@
 package com.zeroone.star.renovation.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.components.user.UserHolder;
@@ -53,7 +54,9 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         Page<RoomRenovationRecord> result = baseMapper.selectPage(page, wrapper);
 
         PageDTO<RenovationRecordDTO> pageDTO = PageDTO.create(result, src -> {
-            RenovationRecordDTO renovationRecordDTO = ms.doToDTO(src);
+            RenovationRecordDTO renovationRecordDTO = new RenovationRecordDTO();
+            BeanUtil.copyProperties(src, renovationRecordDTO);
+            renovationRecordDTO.setRenovationId(src.getRId());
             renovationRecordDTO.setIsTure(src.getIsTrue());
             renovationRecordDTO.setStateName(stateName(src.getState()));
             return renovationRecordDTO;
@@ -75,6 +78,9 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
     @Override
     public Boolean removeRenovationRecord(String recordId) {
         RoomRenovationRecord record = getById(recordId);
+        if (record==null){
+            return false;
+        }
         record.setStatusCd("1");
         baseMapper.updateById(record);
         return baseMapper.selectById(recordId).getStatusCd().equals("1");
@@ -98,7 +104,9 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         Page<RoomRenovationRecord> result = baseMapper.selectPage(page, wrapper);
 
         PageDTO<RenovationRecordDTO> pageDTO = PageDTO.create(result, src -> {
-            RenovationRecordDTO renovationRecordDTO = ms.doToDTO(src);
+            RenovationRecordDTO renovationRecordDTO = new RenovationRecordDTO();
+            BeanUtil.copyProperties(src, renovationRecordDTO);
+            renovationRecordDTO.setRenovationId(src.getRId());
             renovationRecordDTO.setIsTure(src.getIsTrue());
             renovationRecordDTO.setStateName(stateName(src.getState()));
             return renovationRecordDTO;
@@ -119,10 +127,12 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
      */
     @Override
     public boolean saveRenovationRecord(AddRenovationRecordDTO dto) {
-        RoomRenovationRecord roomRenovationRecord = ms.addDtoToDo(dto);
+        RoomRenovationRecord roomRenovationRecord = new RoomRenovationRecord();
+        BeanUtil.copyProperties(dto, roomRenovationRecord);
         roomRenovationRecord.setStatusCd("0");
         roomRenovationRecord.setCreateTime(LocalDateTime.now());
         roomRenovationRecord.setIsTrue(dto.getIsTure());
+        roomRenovationRecord.setRId(dto.getRenovationId());
 /*  TODO 伪造jwt令牌      try {
             roomRenovationRecord.setStaffId(String.valueOf(userHolder.getCurrentUser().getId()));
             roomRenovationRecord.setStaffName(userHolder.getCurrentUser().getUsername());
