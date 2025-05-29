@@ -109,22 +109,22 @@ public interface PropertyManagementApis {
      * @param String
      * @return
      */
-    JsonVO<String> deleteCompany(String companyId);
+    JsonVO<String> deleteCompany(String storeId);
 
     /**
      * 限制物业登录
      *
-     * @param String
+     * @param storeId,operate
      * @return
      */
-    JsonVO<String> limitCompanyLogin(String companyId, String opeerate);
+    JsonVO<String> limitCompanyLogin(String storeId, String operate);
 
     /**
      * 重置物业密码
      *
-     * @param String
+     * @param storeId
      * @return
      */
-    JsonVO<String> resetCompanyPassword(String companyId);
+    JsonVO<String> resetCompanyPassword(String storeId);
     //叶落孤城
 }
