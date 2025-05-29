@@ -88,7 +88,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 function handleReSearch() {
 	console.log("重新搜索");
 }
-import { ref, computed, watch } from "vue";
 </script>
 
 <template>
