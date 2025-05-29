@@ -22,7 +22,10 @@ public interface PropertyUpdateMapper  {
     void insertPrr(PropertyRightRegistration prr,String prrId);
 
     @Insert("insert into property_right_registration_detail(prrd_id,prr_id,securities,is_true,create_user,status_cd)"+
-            "values(#{prrdId},#{prrId},#{securities},#{isTrue},#{createUser},#{statusCd})")
+            "values(#{prrdId},#{prrId},'001',-1,#{createUser},#{statusCd})," +
+            "(#{prrdId},#{prrId},'002',-1,#{createUser},#{statusCd})," +
+            "(#{prrdId},#{prrId},'003',#{isTrue},#{createUser},#{statusCd})," +
+            "(#{prrdId},#{prrId},'004',#{isTrue},#{createUser},#{statusCd})")
     @Options(useGeneratedKeys = true, keyProperty = "prrdId")
     void insertPrrd(PropertyRightRegistrationDetail prrd);
 
@@ -30,6 +33,13 @@ public interface PropertyUpdateMapper  {
     @Insert("insert into business_property_right_registration(prr_id,b_id,room_id,name,link,id_card,address,status_cd,community_id,create_user,operate,state)" +
             "values(#{prrId},#{bId},#{roomId},#{name},#{link},#{idCard},#{address},#{statusCd},#{communityId},#{createUser},#{operate},#{state})")
     void insertBPrr(BusinessPropertyRightRegistration bprr);
+
+    @Insert("insert into business_property_right_registration_detail(prrd_id,prr_id,securities,create_user,operate,is_true)" +
+            "values(#{prrdId},#{prrId},'001',#{createUser},#{operate},-1)," +
+            "(#{prrdId},#{prrId},'002',#{createUser},#{operate},-1)," +
+            "(#{prrdId},#{prrId},'003',#{createUser},#{operate},#{isTrue})," +
+            "(#{prrdId},#{prrId},'004',#{createUser},#{operate},#{isTrue})")
+    void insertBPrrd(BusinessPropertyRightRegistrationDetail bprrd);
 
     @Insert("insert into file_rel(file_rel_id,b_id,rel_type_cd,save_way,obj_id,file_real_name,file_save_name,status_cd)" +
             "values(#{fileRelId},#{bId},#{relTypeCd},#{saveWay},#{objId},#{fileRealName},#{fileSaveName},#{statusCd})")
@@ -39,13 +49,6 @@ public interface PropertyUpdateMapper  {
     /**
      * 删除产权登记
      */
-    // 查询是否存在记录（存在返回1，不存在返回null）
-    @Select("SELECT count(*) FROM property_right_registration WHERE prr_id = #{id} LIMIT 1")
-    Integer countById(String id);
-    //获取相关的bId
-    @Select("select b_id from business_property_right_registration" +
-            " where prr_id =#{prrId}")
-    String selectBidById(String prrId);
 
     @Delete(("delete from property_right_registration" +
             " where prr_id=#{prrId}"))
@@ -59,9 +62,9 @@ public interface PropertyUpdateMapper  {
             " where b_id=#{bId}"))
     void deleteFileRelBybId(String bId);
 
-    @Delete("delete from business_property_right_registration" +
+/*    @Delete("delete from business_property_right_registration" +
             " where prr_id=#{prrId}")
-    void deleteBPrrByprrId(String prrId);
+    void deleteBPrrByprrId(String prrId);*/
 
 
     /**
