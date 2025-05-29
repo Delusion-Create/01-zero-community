@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.service.impl;
 
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.zeroone.star.orgmanager.entity.Classes;
 import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.mapper.ShiftSettingMapper;
@@ -7,6 +8,7 @@ import com.zeroone.star.orgmanager.service.ShiftSettingService;
 import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.j4.orgmanager.ClassManagerDTO;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassManagerVO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -69,10 +71,11 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         String[] arr = null;
         for(String timePeriod : timePeriods){
             //生成一个随机的8位数
-            int randomNum = ThreadLocalRandom.current().nextInt(10000000, 100000000);
+            //int randomNum = ThreadLocalRandom.current().nextInt(10000000, 100000000);
             ClassesTime classesTime = new ClassesTime();
             classesTime.setClassesId(classManagerDTO.getClassId());
-            classesTime.setTimeId(time + randomNum);
+            // 使用雪花算法生成主键Id
+            classesTime.setTimeId(IdWorker.getIdStr());
             arr = timePeriod.split("~");
             classesTime.setStartTime(arr[0]);
             classesTime.setEndTime(arr[1]);
