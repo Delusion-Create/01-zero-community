@@ -162,6 +162,8 @@ blue:
   submit: 缴费方式
   submittime: 缴费时间
   beginsubmittime: 缴费起始时间
+
+
 owe:
   b_type: 房屋类型
   owner_name: 业主名称
