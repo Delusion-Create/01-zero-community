@@ -22,7 +22,7 @@ class CancellationFeeDO
 	CC_SYNTHESIZE(string, state, State);
 	//审核说明
 	CC_SYNTHESIZE(string, msg, Msg);
-	//备注
+	//审核意见
 	CC_SYNTHESIZE(string, remark, Remark);
 	public:
 		CancellationFeeDO()

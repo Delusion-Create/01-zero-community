@@ -24,5 +24,7 @@ public:
 	uint64_t count(const CancellationFeeQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<CancellationFeeDO> selectWithPage(const CancellationFeeQuery::Wrapper& query);
+	// 修改数据
+	int update(const CancellationFeeDO& uObj);
 };
 #endif

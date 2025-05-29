@@ -12,5 +12,7 @@ class CancellationFeeService
 	public:
 	//分页查询所有数据
 		CancellationFeePageDTO::Wrapper listAll(const CancellationFeeQuery::Wrapper& query);
+	//申请取消
+		bool applyCancel(const CancellationFeeTransDTO::Wrapper & dto);
 };
 #endif

@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "CancellationFeeService.h"
-#include"../../dao/fee_cancellations/CancellationFeeDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
+
 CancellationFeePageDTO::Wrapper CancellationFeeService::listAll(const CancellationFeeQuery::Wrapper& query)
 {
 	//构建返回对象
@@ -27,4 +27,18 @@ CancellationFeePageDTO::Wrapper CancellationFeeService::listAll(const Cancellati
 		pages->addData(dto);
 	}
 	return pages;
+}
+
+bool CancellationFeeService::applyCancel(const CancellationFeeTransDTO::Wrapper& dto)
+{
+	//组装DO数据
+	CancellationFeeDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto,BatchId,batchId,Msg,msg);
+	//将状态设置为待审核状态
+	data.setState("2007001");
+	//将审核意见设置为待审核
+	data.setRemark(ZH_WORDS_GETTER("cancellationfee.post.apply_state"));
+	//执行数据修改
+	CancellationFeeDAO dao;
+	return dao.update(data) == 1;
 }

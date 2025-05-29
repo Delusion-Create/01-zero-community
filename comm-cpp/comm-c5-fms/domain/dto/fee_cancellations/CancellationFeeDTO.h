@@ -5,7 +5,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 费用批次传输对象
+ * 分页传输对象
  */
 class CancellationFeeDTO :public oatpp::DTO
 {
@@ -45,6 +45,23 @@ class CancellationFeeDTO :public oatpp::DTO
 class CancellationFeePageDTO : public PageDTO<CancellationFeeDTO::Wrapper>
 {
 	DTO_INIT(CancellationFeePageDTO, PageDTO<CancellationFeeDTO::Wrapper>);
+
+};
+
+
+/*
+*	费用批次传输对象
+*/
+class CancellationFeeTransDTO : public oatpp::DTO
+{
+	DTO_INIT(CancellationFeeTransDTO, DTO);
+
+	// 批次id
+	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
+
+	//审核说明
+	API_DTO_FIELD_DEFAULT(String, msg, ZH_WORDS_GETTER("cancellationfee.field.msg"));
+
 };
 
 #include OATPP_CODEGEN_END(DTO)

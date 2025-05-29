@@ -50,3 +50,9 @@ std::list<CancellationFeeDO> CancellationFeeDAO::selectWithPage(const Cancellati
 	CancellationFeeMapper mapper;
 	return sqlSession->executeQuery<CancellationFeeDO>(sql, mapper, params);
 }
+
+int CancellationFeeDAO::update(const CancellationFeeDO& uObj)
+{
+	string sql = "UPDATE `pay_fee_batch` SET `msg`=?, `state`=?, `remark`=? WHERE `batch_id`=?";
+	return sqlSession->executeUpdate(sql,"%s%s%s%s",uObj.getMsg(), uObj.getState(),uObj.getRemark(),uObj.getBatchId());
+}
