@@ -11,6 +11,7 @@ import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQue
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -34,7 +35,7 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
         allUnitList.getRows().removeAll(relatedUnitList.getRows());
         return allUnitList;
     }
-
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public String addRelatedUnit(RelatedUnitAddDTO relatedUnitAddDTO) {
         LocalDateTime now = LocalDateTime.now();
@@ -55,7 +56,7 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
         relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
         return "";
     }
-
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public String removeRelatedUnit(String dpUnitId) {
         relatedUnitMapper.removeRelatedUnit(dpUnitId);
