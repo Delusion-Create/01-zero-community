@@ -19,3 +19,12 @@ contracte-charge:
   contractType: contract type
   payFee: Pay
   viewFee: View
+
+# 优惠申请
+discount-apply:
+  houseInfo: House (building-unit-house)
+  applyType: apply type
+  useStatus: use status
+  discountType: discount type
+  phoneApply: phone apply
+  export: export

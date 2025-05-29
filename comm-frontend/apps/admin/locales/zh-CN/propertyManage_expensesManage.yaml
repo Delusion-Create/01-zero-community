@@ -19,3 +19,12 @@ contracte-charge:
   contractType: 合同类型
   payFee: 欠费缴费
   viewFee: 查看费用
+
+# 优惠申请
+discount-apply:
+  houseInfo: 房屋(楼栋-单元-房屋)
+  applyType: 申请类型
+  useStatus: 使用状态
+  discountType: 优惠类型
+  phoneApply: 电话申请
+  export: 导出
