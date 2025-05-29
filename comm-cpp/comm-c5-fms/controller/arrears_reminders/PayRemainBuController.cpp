@@ -12,3 +12,43 @@ CombinePayRemainBuJsonVO::Wrapper PayRemainBuController::execQueryAll(const PayR
 	jvo->success(result);
 	return jvo;
 }
+// 3.3 演示新增数据
+StringJsonVO::Wrapper PayRemainBuController::execAddReamin(const PayRemainBuDTO::Wrapper& dto, const PayloadDTO& payload)
+{
+	// 定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	// 非空校验 不用传id，使用雪花算法来生成
+	if (!dto->owner_name || !dto->payer_obj_name
+		|| !dto->fee_name || !dto->amountd_owed || !dto->start_time
+		|| !dto->callable_way || !dto->staff_name || !dto->state
+		|| !dto->remark || !dto->create_time)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 有效值校验
+	if (!dto->owner_name->empty() || !dto->payer_obj_name->empty()
+		|| !dto->fee_name->empty() || !dto->amountd_owed<0 || !dto->start_time->empty()
+		|| !dto->callable_way->empty() || !dto->staff_name->empty() || !dto->state->empty()
+		|| !dto->remark->empty() || !dto->create_time->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	PayRemainBuService service;
+	// 执行数据新增
+	dto->setPayload(&payload);
+	std::string id = service.saveData(dto);
+	if (id != "") {
+		jvo->success(id);
+	}
+	else
+	{
+		jvo->fail("");
+	}
+	//响应结果
+	return jvo;
+}

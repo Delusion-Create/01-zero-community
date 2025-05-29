@@ -14,6 +14,7 @@ class PayRemainBuController : public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(PayRemainBuController);
 public:
+	//1.分页/条件查询
 	ENDPOINT_INFO(queryAll) {
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Bupayremind.get.summary"), CombinePayRemainBuJsonVO::Wrapper);
 		// 定义分页查询参数描述
@@ -33,9 +34,25 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
+
+	// 3.1 定义新增接口描述
+	ENDPOINT_INFO(addPayRemain) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("Bupayremind.post2.summary"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+	}
+	// 3.2 定义新增接口处理
+	ENDPOINT(API_M_POST, "/payremind/add-payremind", addPayRemain, BODY_DTO(PayRemainBuDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execAddReamin(dto, authObject->getPayload()));
+	}
 private:
 	CombinePayRemainBuJsonVO::Wrapper execQueryAll(const PayRemainBuQuery::Wrapper& query);
-
+	// 3.3 演示新增数据
+	StringJsonVO::Wrapper execAddReamin(const PayRemainBuDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen

@@ -15,6 +15,8 @@ class PayRemainBuService
 public:
 	// 分页查询所有数据
 	PayRemainBuPageDTO::Wrapper listALL(const PayRemainBuQuery::Wrapper& query);
+	// 增加数据
+	std::string saveData(const PayRemainBuDTO::Wrapper& dto);
 };
 
 

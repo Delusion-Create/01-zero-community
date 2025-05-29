@@ -10,7 +10,7 @@ class PayRemainBuDTO : public oatpp::DTO
 {
 	DTO_INIT(PayRemainBuDTO, DTO);
 	//编号
-	API_DTO_FIELD_DEFAULT(String, ofc_id, ZH_WORDS_GETTER("Bupayremind.field.ofc_id"));
+	API_DTO_FIELD_DEFAULT(UInt64, ofc_id, ZH_WORDS_GETTER("Bupayremind.field.ofc_id"));
 	// 业主名称
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("Bupayremind.field.owner_name"));
 	//付费对象
@@ -18,7 +18,7 @@ class PayRemainBuDTO : public oatpp::DTO
 	// 费用名称
 	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("Bupayremind.field.fee_name"));
 	//催缴金额
-	API_DTO_FIELD_DEFAULT(String, amountd_owed, ZH_WORDS_GETTER("Bupayremind.field.amountd_owed"));
+	API_DTO_FIELD_DEFAULT(UInt64, amountd_owed, ZH_WORDS_GETTER("Bupayremind.field.amountd_owed"));
 	//欠费时间段
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("Bupayremind.field.start_time"));
 	// 催缴方式
@@ -31,6 +31,8 @@ class PayRemainBuDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("Bupayremind.field.remark"));
 	//创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("Bupayremind.field.create_time"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**

@@ -19,6 +19,8 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const PayRemainBuQuery::Wrapper& query, SqlParams& params);
 public:
+	// 插入数据
+	int insert(const PayRemainBuDO& iObj);
 	// 统计数据条数
 	uint64_t count(const PayRemainBuQuery::Wrapper& query);
 	//条件和分页查询

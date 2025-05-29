@@ -75,3 +75,17 @@ std::list<PayRemainBuDO> PayRemainBuDAO::selectWithPage(const PayRemainBuQuery::
     PayRemainBuMapper mapper;
     return sqlSession->executeQuery<PayRemainBuDO>(sql, mapper, params);
 }
+// ²åÈëÊý¾Ý
+int PayRemainBuDAO::insert(const PayRemainBuDO& iObj)
+{
+    string sql = "INSERT INTO `owe_fee_callable` (`ofc_id`, `owner_name`, `payer_obj_name`,\
+                                                 `fee_name`, `amountd_owed`, `start_time`,\
+                                                       `callable_way`, `staff_name`, `state`,\
+                                                 `remark`, `create_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    return sqlSession->executeUpdate(sql, "%s%s%s%s%i%s%s%s%s%s%s", iObj.getOfc_Id(), \
+                                    iObj.getOwner_Name(), iObj.getPayer_Obj_Name(), iObj.getFee_Name(), \
+                                    iObj.getAmountd_Owed(), iObj.getStart_Time(), iObj.getCallable_Way(), \
+                                    iObj.getStaff_Name(), iObj.getState(), iObj.getRemark(), \
+                                    iObj.getCreate_Time());
+
+}

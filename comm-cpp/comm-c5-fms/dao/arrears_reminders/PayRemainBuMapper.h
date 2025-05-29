@@ -9,11 +9,11 @@ public:
 	PayRemainBuDO mapper(ResultSet* res) const override
 	{
 		PayRemainBuDO data;
-		data.setOfc_Id(res->getString(1));
+		data.setOfc_Id(res->getInt64(1));
 		data.setOwner_Name(res->getString(2));
 		data.setPayer_Obj_Name(res->getString(3));
 		data.setFee_Name(res->getString(4));
-		data.setAmountd_Owed(res->getString(5));;
+		data.setAmountd_Owed(res->getInt64(5));;
 		data.setStart_Time(res->getString(6));
 		data.setCallable_Way(res->getString(7));
 		data.setStaff_Name(res->getString(8));
