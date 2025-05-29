@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #ifndef _RepairStatistics_CONTROLLER_
 #define _RepairStatistics_CONTROLLER_
@@ -10,66 +10,68 @@
 #include "domain/dto/repair_report/RepairStatisticsDTO.h"
 //#include <oatpp/core/Types.hpp> 
 
-// 0 ¶¨ÒåAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 å®šä¹‰APIæ§åˆ¶å™¨ä½¿ç”¨å®
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
 
 /**
- * ±¨ĞŞÍ³¼Æ½Ó¿Ú
+ * æŠ¥ä¿®ç»Ÿè®¡æ¥å£
  */
 class RepairStatisticsController : public oatpp::web::server::api::ApiController {
 		API_ACCESS_DECLARE(RepairStatisticsController);
 public:
 
-	//  1.0»ñÈ¡±¨ĞŞÍ³¼Æ±¨±í²éÑ¯½Ó¿ÚÃèÊö
+	//  1.0è·å–æŠ¥ä¿®ç»Ÿè®¡æŠ¥è¡¨æŸ¥è¯¢æ¥å£æè¿°
 	ENDPOINT_INFO(queryRepairStatistic) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// å®šä¹‰æ¥å£æ ‡é¢˜
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("jiusui.repair.statistics"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
 		API_DEF_ADD_RSP_JSON_WRAPPER(QueryRepairStatisticsJsonVO);
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
 
 	}
-	//  1.1»ñÈ¡±¨ĞŞÍ³¼Æ±¨±í²éÑ¯½Ó¿Ú´¦Àí
+	//  1.1è·å–æŠ¥ä¿®ç»Ÿè®¡æŠ¥è¡¨æŸ¥è¯¢æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/comm-c7-repomanage/repair_report/query-repair-statistics", queryRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(RepairStatisticQuery, QueryRepairStatisticsQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryRepairStatistics(RepairStatisticQuery));
 	}
 
 
-	//  µ¼³ö±¨ĞŞÍ³¼Æ±¨±í²éÑ¯½Ó¿ÚÃèÊö
+	//  å¯¼å‡ºæŠ¥ä¿®ç»Ÿè®¡æŠ¥è¡¨æŸ¥è¯¢æ¥å£æè¿°
 	ENDPOINT_INFO(exportRepairStatistic) {
-		// ¶¨ÒåÍ¨ÓÃÃèÊö
+		// å®šä¹‰é€šç”¨æè¿°
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("jiusui.repair.export"), Void);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		//API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
 	}
-	//  µ¼³ö±¨ĞŞÍ³¼Æ±¨±í²éÑ¯½Ó¿Ú´¦Àí
+	//  å¯¼å‡ºæŠ¥ä¿®ç»Ÿè®¡æŠ¥è¡¨æŸ¥è¯¢æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/comm-c7-repomanage/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(exportRepairStatisticQuery, QueryRepairStatisticsQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		return execExportRepairStatistic(exportRepairStatisticQuery);
 	}
 
 
 
 private:
-	// »ñÈ¡±¨ĞŞÍ³¼ÆÊı¾İ
+	// è·å–æŠ¥ä¿®ç»Ÿè®¡æ•°æ®
 	QueryRepairStatisticsJsonVO::Wrapper execQueryRepairStatistics(const QueryRepairStatisticsQuery::Wrapper& query);
-	// µ¼³ö±£ĞŞ±¨±íÊı¾İ
-	std::shared_ptr<OutgoingResponse> execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query);
+	// å¯¼å‡ºä¿ä¿®æŠ¥è¡¨æ•°æ®
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query);
+
+	//std::shared_ptr<OutgoingResponse> execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query);
 };
 
 
 
-// 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 å–æ¶ˆAPIæ§åˆ¶å™¨ä½¿ç”¨å®
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
 #endif // _RepairStatistics_CONTROLLER_

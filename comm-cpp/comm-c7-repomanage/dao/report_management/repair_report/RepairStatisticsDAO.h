@@ -7,7 +7,7 @@
 
 class RepairStatisticsDAO : public BaseDAO {
 public:
-	std::list<RepairStatisticsDO> getRepairStatistics(const std::string& communityId);
+	std::list<RepairStatisticsDO> getRepairStatistics(const QueryRepairStatisticsQuery::Wrapper& query);
 };
 
 #endif // !_REPAIRSTATISTICS_DAO_

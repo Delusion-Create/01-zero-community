@@ -3,9 +3,9 @@
 #include "RepairStatisticsMapper.h"
 #include <sstream>
 
-std::list<RepairStatisticsDO> RepairStatisticsDAO::getRepairStatistics(const std::string& communityId) {
+std::list<RepairStatisticsDO> RepairStatisticsDAO::getRepairStatistics(const QueryRepairStatisticsQuery::Wrapper& query) {
 	std::list<RepairStatisticsDO> statisticsList;
-	try {
+
 		std::string sql = "select "
 			"    a.public_area_total, "
 			"    b.non_public_area_total, "
@@ -87,23 +87,18 @@ std::list<RepairStatisticsDO> RepairStatisticsDAO::getRepairStatistics(const std
 			"    ) i";
 
 		SqlParams params;
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
-		SQLPARAMS_PUSH(params, "s", std::string, communityId);
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 
 		RepairStatisticsMapper mapper;
-		statisticsList = sqlSession->executeQuery<RepairStatisticsDO>(sql, mapper, params);
-	}
-	catch (sql::SQLException& e) {
-		std::cerr << "SQL Error: " << e.what() << std::endl;
-	}
-	return statisticsList;
+		return sqlSession->executeQuery<RepairStatisticsDO>(sql, mapper, params);
 }
 
 

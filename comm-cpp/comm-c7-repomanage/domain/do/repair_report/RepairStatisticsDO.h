@@ -5,6 +5,7 @@
 
 class RepairStatisticsDO {
 	// 定义受保护的变量，并提供get、set方法
+	CC_SYNTHESIZE(string, community_id, CID);             // 公共区总数量
 	CC_SYNTHESIZE(int, publicAreaTotal, PublicAreaTotal);             // 公共区总数量
 	CC_SYNTHESIZE(int, nonPublicAreaTotal, NonPublicAreaTotal);       // 非公共区总数量
 	CC_SYNTHESIZE(int, dispatchedOrders, DispatchedOrders);           // 已派单数
@@ -18,7 +19,7 @@ class RepairStatisticsDO {
 	CC_SYNTHESIZE(double, publicAreaCompletionRate, PublicAreaCompletionRate); // 公区完成平均值
 
 public:
-	RepairStatisticsDO() : publicAreaTotal(0), nonPublicAreaTotal(0), dispatchedOrders(0),
+	RepairStatisticsDO() : community_id(""), publicAreaTotal(0), nonPublicAreaTotal(0), dispatchedOrders(0),
 		returnVisitCount(0), unreturnedVisitCount(0), publicAreaUnfinished(0),
 		nonPublicAreaUnfinished(0), repairReceivable(0.0), repairReceived(0.0),
 		nonPublicAreaCompletionRate(0.0), publicAreaCompletionRate(0.0) {
