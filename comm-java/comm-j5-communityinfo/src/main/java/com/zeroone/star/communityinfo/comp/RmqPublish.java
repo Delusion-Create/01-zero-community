@@ -1,5 +1,6 @@
 package com.zeroone.star.communityinfo.comp;
 
+import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityNotifyDTO;
 import org.springframework.cloud.stream.messaging.Source;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Component;
@@ -21,7 +22,7 @@ public class RmqPublish {
     @Resource
     Source source;
 
-    public boolean publishNotify(Object notify) {
+    public boolean publishNotify(CommunityNotifyDTO notify) {
         return source.output().send(MessageBuilder.withPayload(notify).build());
     }
 }

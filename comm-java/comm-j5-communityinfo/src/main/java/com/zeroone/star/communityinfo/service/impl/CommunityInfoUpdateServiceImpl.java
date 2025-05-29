@@ -7,6 +7,7 @@ import com.zeroone.star.communityinfo.service.CommunityInfoUpdateService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j5.info.communityinfo.AddCommunityDTO;
 import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityDTO;
+import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityNotifyDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -53,7 +55,7 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.insert(community) != 1) {
             throw new RuntimeException("添加小区数据失败");
         }
-        if(!rmqPublish.publishNotify(community)){
+        if(! rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_ADD_SUCCESS"))) {
             log.info("添加小区消息发送失败：{}", community.getCommunityId());
         };
         return community.getCommunityId();
@@ -66,7 +68,7 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("更新小区数据失败");
         }
-        if(!rmqPublish.publishNotify(community)){
+        if(!rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_UPDATE_SUCCESS"))){
             log.info("更新小区消息发送失败：{}", community.getCommunityId());
         };
         return community.getCommunityId();
@@ -80,7 +82,7 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("删除小区失败");
         }
-        if(!rmqPublish.publishNotify(community)){
+        if(!rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_REMOVE_SUCCESS"))){
             log.info("删除小区消息发送失败：{}", communityId);
         };
         return communityId;

@@ -17,6 +17,9 @@ spring:
         output:
           destination: community-topic
           content-type: application/json
+        input:
+          destination: community-topic
+          content-type: application/json
 #开启MQ的日志
 logging:
   level:
