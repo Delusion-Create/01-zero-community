@@ -3,6 +3,7 @@ import com.baomidou.mybatisplus.annotation.*;
 import io.github.classgraph.json.Id;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -54,7 +55,7 @@ public class MMenuGroupCommunity implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(fill = FieldFill.INSERT)// 该注解表示在插入数据时自动填充该字段，默认使用数据库当前时间
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createTime;
 
     /**

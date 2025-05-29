@@ -15,7 +15,7 @@ import java.util.List;
 @Data
 public class CommunityMenuGroupVO {
     @ApiModelProperty(value = "菜单组列表", required = true)
-    private List<CommunityMenuGroupDTO.MenuGroup> menuGroups;
+    private List<MenuGroup> menuGroups;
     @ApiModel(value = "菜单组")
     @Data
     public static class MenuGroup{

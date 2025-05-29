@@ -9,15 +9,18 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
+import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -121,6 +124,47 @@ public class PropertyManagementServiceImpl extends ServiceImpl<PropertyManagemen
         // 加入小区
         propertyManagementMapper.updateJoinCommunity(dto.getCommunityId());
         // 更新小区功能
+        insertMenuGroupCommunity(dto);
+    }
+
+
+    /**
+     * 退出小区
+     * @param dto
+     */
+    @Override
+    @Transactional
+    public void quitJoinCommunity(QuitJoinCommunityDTO dto) {
+        propertyManagementMapper.updateQuitJoinCommunity(dto.getCommunityId());
+    }
+
+    /**
+     * 获取小区功能
+     * @param query
+     * @return
+     */
+    @Override
+    public CommunityMenuGroupVO getCommunityMenuGroup(CommunityMenuGroupQuery query) {
+        return propertyManagementMapper.selectCommunityMenuGroup(query);
+    }
+
+    /**
+     * 修改小区功能
+     * @param dto
+     */
+    @Override
+    @Transactional
+    public void updateCommunityMenuGroup(CommunityMenuGroupDTO dto) {
+        insertMenuGroupCommunity(dto);
+    }
+
+    /**
+     * 批量更新小区功能
+     * @param dto
+     */
+    private void insertMenuGroupCommunity(CommunityMenuGroupDTO dto) {
+        //  统一批量更新的当前时间
+        LocalDateTime  now = LocalDateTime.now();
         //dto转实体
         List<MMenuGroupCommunity> mMenuGroupCommunityList = new ArrayList<>();
         //遍历dto
@@ -130,19 +174,12 @@ public class PropertyManagementServiceImpl extends ServiceImpl<PropertyManagemen
             mMenuGroupCommunity.setGId(menuGroup.getGId());
             mMenuGroupCommunity.setStatusCd(menuGroup.getStatusCd());
             mMenuGroupCommunity.setName(menuGroup.getName());
+            mMenuGroupCommunity.setCreateTime(now);
             mMenuGroupCommunityList.add(mMenuGroupCommunity);
         }
         saveBatch(mMenuGroupCommunityList);
     }
 
-    /**
-     * 退出小区
-     * @param dto
-     */
-    @Override
-    public void quitJoinCommunity(QuitJoinCommunityDTO dto) {
-        propertyManagementMapper.updateQuitJoinCommunity(dto.getCommunityId());
-    }
 
 
 }

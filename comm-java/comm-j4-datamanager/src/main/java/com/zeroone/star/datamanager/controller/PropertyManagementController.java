@@ -73,14 +73,16 @@ public class PropertyManagementController implements PropertyManagementApis {
     @ApiOperation("获取小区功能")
     @GetMapping("/getCommunityMenuGroupList/{communityId}")
     public JsonVO<CommunityMenuGroupVO> getCommunityMenuGroup(CommunityMenuGroupQuery query) {
-        return null;
+        CommunityMenuGroupVO result = propertyManagementService.getCommunityMenuGroup(query);
+        return JsonVO.success(result);
     }
 
     @Override
     @ApiOperation("修改小区功能")
     @PutMapping("/updateCommunityMenuGroup")
     public JsonVO<String> updateCommunityMenuGroup(@RequestBody CommunityMenuGroupDTO dto) {
-        return null;
+        propertyManagementService.updateCommunityMenuGroup(dto);
+        return JsonVO.success("修改成功");
     }
 
     @Override

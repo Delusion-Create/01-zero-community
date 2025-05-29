@@ -4,9 +4,11 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
+import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import org.apache.ibatis.annotations.*;
@@ -46,9 +48,10 @@ public interface PropertyManagementMapper extends BaseMapper<MMenuGroupCommunity
     void updateJoinCommunity(String communityId);
 
 
-    void InsertCommunityMenuGroup(CommunityMenuGroupDTO dto);
 
     @Update("update hc_community.s_community set status_cd = '1' " +
             "where community_id = #{communityId}")
     void updateQuitJoinCommunity(String communityId);
+
+    CommunityMenuGroupVO selectCommunityMenuGroup(@Param("query") CommunityMenuGroupQuery query);
 }

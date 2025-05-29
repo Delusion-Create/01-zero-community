@@ -96,7 +96,17 @@
        </where>
         limit #{pageIndex}, #{pageSize}
     </select>
+    <select id="selectCommunityMenuGroup"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO">
+        select name as communityName,
+                  g_id as gId,
+                  status_cd as statusCd
+        from tt.m_menu_group_community
+        where community_id = #{query.communityId}
+        and create_time =
+            (select max(create_time) from tt.m_menu_group_community where community_id = #{query.communityId})
 
+    </select>
 
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
@@ -118,7 +128,9 @@
                      '48001'
                  )
     </insert>
-    <insert id="InsertCommunityMenuGroup"></insert>
+    <insert id="InsertCommunityMenuGroup">
+
+    </insert>
 
     <update id="updateByStoreId" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
         UPDATE u_user u
