@@ -6,12 +6,10 @@ import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
-import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
@@ -61,17 +59,18 @@ public interface PropertyManagementService extends IService<MMenuGroupCommunity>
 
     /**
      * 退出小区
-     * @param dto
+     *
+     * @param communityId
      */
 
-    void quitJoinCommunity(QuitJoinCommunityDTO dto);
+    void quitJoinCommunity(String communityId);
 
     /**
      * 获取小区功能
      * @param query
      * @return
      */
-    CommunityMenuGroupVO getCommunityMenuGroup(CommunityMenuGroupQuery query);
+    List<CommunityMenuGroup> getCommunityMenuGroup(String query);
 
     /**
      * 修改小区功能

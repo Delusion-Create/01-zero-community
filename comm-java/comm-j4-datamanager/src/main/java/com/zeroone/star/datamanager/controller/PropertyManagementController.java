@@ -4,12 +4,11 @@ import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
-import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
@@ -55,8 +54,8 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation("加入小区")
-    @PutMapping("/addJoinCommunity/{communityId}")
-    public JsonVO<String> addJoinCommunity(CommunityMenuGroupDTO dto) {
+    @PutMapping("/addJoinCommunity")
+    public JsonVO<String> addJoinCommunity(@RequestBody CommunityMenuGroupDTO dto) {
         propertyManagementService.becomeJoinCommunity(dto);
         return JsonVO.success("加入成功");
     }
@@ -64,18 +63,20 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("将小区退出物业公司")
     @PutMapping("/quitJoinCommunity/{communityId}")
-    public JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto) {
-        propertyManagementService.quitJoinCommunity(dto);
+    public JsonVO<String> quitJoinCommunity(@PathVariable("communityId") String communityId) {
+        propertyManagementService.quitJoinCommunity(communityId);
         return JsonVO.success("退出成功");
     }
+
 
     @Override
     @ApiOperation("获取小区功能")
     @GetMapping("/getCommunityMenuGroupList/{communityId}")
-    public JsonVO<CommunityMenuGroupVO> getCommunityMenuGroup(CommunityMenuGroupQuery query) {
-        CommunityMenuGroupVO result = propertyManagementService.getCommunityMenuGroup(query);
-        return JsonVO.success(result);
+    public JsonVO<List<CommunityMenuGroup>> getCommunityMenuGroup(@PathVariable("communityId") String communityId) {
+        List<CommunityMenuGroup> communityMenuGroup = propertyManagementService.getCommunityMenuGroup(communityId);
+        return JsonVO.success(communityMenuGroup);
     }
+
 
     @Override
     @ApiOperation("修改小区功能")

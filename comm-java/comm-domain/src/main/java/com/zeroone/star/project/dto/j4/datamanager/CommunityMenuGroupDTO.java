@@ -14,6 +14,8 @@ import java.util.List;
 public class CommunityMenuGroupDTO {
     @ApiModelProperty(value = "小区id", example = "2022092200930358", required = true)
     private String communityId;
+    @ApiModelProperty(value = "小区名称", example = "YF小区", required = true)
+    private String communityName;
     @ApiModelProperty(value = "菜单组列表", required = true)
     private List<MenuGroup> menuGroups;
 

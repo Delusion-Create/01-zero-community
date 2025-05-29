@@ -2,12 +2,11 @@ package com.zeroone.star.project.j4.datamanager;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.*;
-import com.zeroone.star.project.query.j4.datamanager.CommunityMenuGroupQuery;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
@@ -52,17 +51,17 @@ public interface PropertyManagementApis {
 
     /**
      * 退出小区
-     * @param dto
+     * @param communityId
      * @return ok
      */
-    JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto);
+    JsonVO<String> quitJoinCommunity(String communityId);
 
     /**
      * 获取小区属性
      * @param query
      * @return 小区属性
      */
-    JsonVO<CommunityMenuGroupVO> getCommunityMenuGroup(CommunityMenuGroupQuery query);
+    JsonVO<List<CommunityMenuGroup>> getCommunityMenuGroup(String query);
 
     /**
      * 修改小区属性
