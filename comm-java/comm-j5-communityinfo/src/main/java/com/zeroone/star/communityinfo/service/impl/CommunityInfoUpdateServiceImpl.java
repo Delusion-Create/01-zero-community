@@ -1,11 +1,13 @@
 package com.zeroone.star.communityinfo.service.impl;
 
+import com.zeroone.star.communityinfo.comp.RmqPublish;
 import com.zeroone.star.communityinfo.entity.SCommunity;
 import com.zeroone.star.communityinfo.mapper.CommunityInfoUpdateMapper;
 import com.zeroone.star.communityinfo.service.CommunityInfoUpdateService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j5.info.communityinfo.AddCommunityDTO;
 import com.zeroone.star.project.dto.j5.info.communityinfo.CommunityDTO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,7 @@ import java.util.concurrent.TimeUnit;
  * @since 2025-05-23
  */
 @Service
+@Slf4j
 public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpdateMapper, SCommunity> implements CommunityInfoUpdateService {
     @Resource
     private CommunityInfoUpdateMapper mapper;
@@ -30,6 +33,8 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     private MsCommunityInfoMapper msMapper;
     @Resource
     private StringRedisTemplate stringRedisTemplate;
+    @Resource
+    private RmqPublish  rmqPublish;
 
     @Override
     @Transactional
@@ -48,6 +53,9 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.insert(community) != 1) {
             throw new RuntimeException("添加小区数据失败");
         }
+        if(!rmqPublish.publishNotify(community)){
+            log.info("添加小区消息发送失败：{}", community.getCommunityId());
+        };
         return community.getCommunityId();
     }
 
@@ -58,6 +66,9 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("更新小区数据失败");
         }
+        if(!rmqPublish.publishNotify(community)){
+            log.info("更新小区消息发送失败：{}", community.getCommunityId());
+        };
         return community.getCommunityId();
     }
 
@@ -69,6 +80,9 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("删除小区失败");
         }
+        if(!rmqPublish.publishNotify(community)){
+            log.info("删除小区消息发送失败：{}", communityId);
+        };
         return communityId;
     }
 
