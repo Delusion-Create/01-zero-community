@@ -11,4 +11,7 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface ContractTypeSpecMapper extends BaseMapper<ContractTypeSpec> {
+    void addContractExtInfo(ContractTypeSpec entity);
+
+    void modifyContractExtInfo(ContractTypeSpec entity);
 }

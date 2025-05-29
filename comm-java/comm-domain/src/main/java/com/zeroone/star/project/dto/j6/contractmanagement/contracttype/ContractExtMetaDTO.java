@@ -21,6 +21,9 @@ public class ContractExtMetaDTO {
     @ApiModelProperty(value = "合同类型ID", example = "812025051612450095", required = true)
     @NotBlank(message = "合同类型ID不能为空")
     private String contractTypeId;
+
+    @ApiModelProperty(value = "规格ID", example = "822025051998170008")
+    private String specCd;
     /**
      * 规格名称（必填）
      */

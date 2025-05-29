@@ -32,6 +32,7 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
     @Resource
     private MsContractTypeSpecMapper msContractTypeSpecMapper;
 
+
     @Override
     public boolean deleteSpec(String specCd) {
         if (specCd == null || specCd.isEmpty()) {
@@ -72,5 +73,15 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
             specVOList.add(msContractTypeSpecMapper.toContractTypeSpecVO(record));
         }
         return specVOList;
+    }
+    //TODO 缺少storeid
+    @Override
+    public void addContractExtInfo(ContractTypeSpec contractExtType) {
+        contractTypeSpecMapper.addContractExtInfo(contractExtType);
+    }
+
+    @Override
+    public void modifyContractExtInfo(ContractTypeSpec contractExtType) {
+        contractTypeSpecMapper.modifyContractExtInfo(contractExtType);
     }
 }

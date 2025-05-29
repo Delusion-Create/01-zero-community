@@ -1,9 +1,11 @@
 package com.zeroone.star.contractmanagement.controller;
 
 
+import com.zeroone.star.contractmanagement.entity.ContractTypeSpec;
 import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
 import com.zeroone.star.contractmanagement.service.IContractTypeTemplateService;
 import com.zeroone.star.contractmanagement.service.IContractTypeService;
+import com.zeroone.star.contractmanagement.service.impl.MsContractTypeSpecMapper;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDTO;
@@ -41,6 +43,8 @@ public class ContractTypeController implements ContractTypeApis {
     @Resource
      IContractTypeService contractTypeService;
 
+    @Resource
+    MsContractTypeSpecMapper metaMapper;
     @ApiOperation(value = "获取合同类型列表（条件+分页）")
     @GetMapping("/query-contract-types")
     @Override
@@ -123,14 +127,22 @@ public class ContractTypeController implements ContractTypeApis {
     @PostMapping("/add-extend-info")
     @ApiOperation("添加合同扩展信息")
     @Override
-    public JsonVO<String> addCosntractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
-        return null;
+    public JsonVO<String> addContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
+        ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
+        contractTypeSpecService.addContractExtInfo(entity);
+        return JsonVO.success("保存成功");
     }
     @PutMapping("/modify-extend-info")
     @ApiOperation("修改合同扩展信息")
     @Override
     public JsonVO<String> modifyContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
-        return null;
+        ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
+        contractTypeSpecService.modifyContractExtInfo(entity);
+        if (entity.getSpecCd() == null) {
+            return JsonVO.fail("修改失败：缺少 specCd 参数");
+        }
+        else
+            return JsonVO.success("保存成功");
     }
 
     @ApiOperation(value = "删除合同类型",notes = "需要传入合同类型数据")

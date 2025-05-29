@@ -39,7 +39,6 @@ public class MpConfig {
             public void updateFill(MetaObject metaObject) {
                 // 更新时填充
                 this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
-
             }
         };
     }

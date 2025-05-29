@@ -16,4 +16,6 @@ public interface IContractTypeSpecService extends IService<ContractTypeSpec> {
     public boolean deleteSpec(String specCd);
     List<ContractTypeSpecVO> listContractTypeSpec(ContractTypeSpecQuery condition);
 
+    void addContractExtInfo(ContractTypeSpec contractExtType);
+    void modifyContractExtInfo(ContractTypeSpec contractExtType);
 }

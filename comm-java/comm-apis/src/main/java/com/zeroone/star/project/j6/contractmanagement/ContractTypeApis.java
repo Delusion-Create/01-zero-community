@@ -58,7 +58,7 @@ public interface ContractTypeApis {
      * @param contractExtMetaDTO
      * @return 保存是否成功
      */
-    JsonVO<String> addCosntractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
+    JsonVO<String> addContractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
     /**
      * 修改合同扩展信息
      * @param contractExtMetaDTO
