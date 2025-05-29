@@ -1,6 +1,7 @@
 package com.zeroone.star.orgmanager.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.zeroone.star.orgmanager.config.PositiveSnowflakeGenerator;
 import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.entity.ScheduleClasses;
 import com.zeroone.star.orgmanager.entity.ScheduleClassesDay;
@@ -188,22 +189,13 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     }
 
+
+
+
     public String createUUID()
     {
-        long timestamp = System.currentTimeMillis();
-        String timePart = String.valueOf(timestamp).substring(Math.max(0, String.valueOf(timestamp).length() - 13));
-        timePart = String.format("%013d", Long.parseLong(timePart));
-
-        // 2. 生成5位唯一随机数（同一毫秒内递增，避免重复）
-        int counter = COUNTER.getAndIncrement();
-        if (counter >= 100000) { // 重置计数器（5位最大为99999）
-            COUNTER.set(0);
-            counter = COUNTER.getAndIncrement();
-        }
-        String randomPart = String.format("%05d", counter); // 格式化为5位，前补零
-
-        // 3. 拼接为18位数字
-        return timePart + randomPart;
+       PositiveSnowflakeGenerator snowflakeUUIDGenerator=new PositiveSnowflakeGenerator(1);
+        return snowflakeUUIDGenerator.createUUID();
     }
     public ScheduleClasses createScheduleEntity(AddScheduleDTO addScheduleDTO)
     {
