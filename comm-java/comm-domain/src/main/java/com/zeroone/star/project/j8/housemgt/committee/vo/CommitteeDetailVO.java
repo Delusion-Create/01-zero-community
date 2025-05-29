@@ -5,13 +5,14 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import java.util.Date;
 import java.util.List;
+import com.zeroone.star.project.j8.housemgt.committee.dto.CommitteeContactDTO; // 导入DTO
 
 @Data
 @ApiModel("业委会成员详情显示模型")
 public class CommitteeDetailVO {
+
     @ApiModelProperty(value = "姓名", example = "Mei001")
     private String name;
 
@@ -51,16 +52,7 @@ public class CommitteeDetailVO {
     @ApiModelProperty(value = "成员关系", example = "父子")
     private String rel_name;
 
-    @ApiModelProperty(value = "紧急联系人姓名", example = "12")
-    private String contact_name;
-
-    @ApiModelProperty(value = "紧急联系人电话", example = "1")
-    private String contact_link;
-
-    @ApiModelProperty(value = "紧急联系人住址", example = "1")
-    private String contact_address;
-
-
-
-
+    // 删除原来的单个字段，改为：
+    @ApiModelProperty(value = "紧急联系人列表")
+    private List<CommitteeContactDTO> contacts;
 }

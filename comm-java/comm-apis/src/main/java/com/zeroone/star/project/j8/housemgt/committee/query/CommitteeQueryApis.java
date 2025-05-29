@@ -2,8 +2,8 @@ package com.zeroone.star.project.j8.housemgt.committee.query;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.housemgt.committee.query.CommitteeListQuery;
-import com.zeroone.star.project.j8.housemgt.committee.vo.CommitteeListVO;
-import com.zeroone.star.project.j8.housemgt.committee.vo.CommitteeDetailVO;
+import com.zeroone.star.project.j8.housemgt.committee.dto.CommitteeListDTO;
+import com.zeroone.star.project.j8.housemgt.committee.dto.CommitteeDetailDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 public interface CommitteeQueryApis {
@@ -13,7 +13,7 @@ public interface CommitteeQueryApis {
      * @param query 查询数据对象
      * @return 业委会成员列表
      */
-    JsonVO<PageDTO<CommitteeListVO>> queryCommitteeList(CommitteeListQuery query);
+    JsonVO<PageDTO<CommitteeListDTO>> queryCommitteeList(CommitteeListQuery query);
 
     /**
      * 获取业委会成员详情
@@ -21,5 +21,5 @@ public interface CommitteeQueryApis {
      * @param ocId 成员ID
      * @return 业委会成员详情
      */
-    JsonVO<CommitteeDetailVO> queryCommitteeDetail(String ocId);
+    JsonVO<CommitteeDetailDTO> queryCommitteeDetail(String ocId);
 }

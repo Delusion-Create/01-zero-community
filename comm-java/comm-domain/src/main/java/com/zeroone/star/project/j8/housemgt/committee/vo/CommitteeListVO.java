@@ -35,6 +35,9 @@ public class CommitteeListVO {
     @ApiModelProperty(value = "任期", example = "1")
     private String cur_time;
 
+    @ApiModelProperty(value = "届期", example = "1")
+    private String appoint_time;
+
     @ApiModelProperty(value = "状态", example = "1000")
     private String state;
 }
