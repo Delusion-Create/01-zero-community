@@ -54,11 +54,19 @@ public class DraftContractController  implements DraftContractApis {
         return JsonVO.success(contractDTO);
     }
 
-    //TODO 页面找不到
+    @ApiOperation(value = "获取合同附件")
+    @GetMapping("/query-files")
+    @Override
+    public JsonVO<PageDTO<ContractFileVo>> queryFiles(ContractQuery condition) {
+        return JsonVO.success(draftContractService.getFilesById(condition));
+    }
+
+    //TODO 测试不了，需要页面修改合同，有了记录才能测试
     @ApiOperation(value = "获取合同修改记录（条件+分页）")
     @GetMapping("/query-contract-change-plan-by-id")
-    public JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition) {
-        return null;
+    @Override
+    public JsonVO<PageDTO<ContractChangePlanVO>> listContractChangePlanById(ContractQuery condition) {
+        return JsonVO.success(draftContractService.listContractChangePlanById(condition));
     }
 
     @PostMapping("/add-contract")

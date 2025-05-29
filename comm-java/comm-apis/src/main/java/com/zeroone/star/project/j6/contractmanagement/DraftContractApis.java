@@ -37,6 +37,13 @@ public interface DraftContractApis {
      */
     JsonVO<ContractDTO> queryById(String id);
 
+    /**
+     * 获取合同附件
+     * @param condition 分页参数
+     * @return 合同详情
+     */
+    JsonVO<PageDTO<ContractFileVo>> queryFiles(ContractQuery condition);
+
 
 
     /**
@@ -44,7 +51,7 @@ public interface DraftContractApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<PageDTO<ContractChangePlanPageVO>> listContractChangePlanById(ContractQuery condition);
+    JsonVO<PageDTO<ContractChangePlanVO>> listContractChangePlanById(ContractQuery condition);
 
 
 
