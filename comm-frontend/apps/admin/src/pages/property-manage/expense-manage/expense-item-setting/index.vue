@@ -9,6 +9,9 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
 interface 费用项设置_列表数据 {
 	编号: string;
 	费用类型: string;
@@ -276,6 +279,29 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: "add" | "edit" | "info";
+}
+
+const { mode, modeText, setMode } = useMode();
+
+/** 表单组件需要的props */
+const formProps: ExpenseItemSettingFormProps = {
+	form: defaultForm,
+};
+
+/** 打开弹框 */
+function openDialog({ mode }: OpenDialogParams) {
+	setMode(mode);
+	addDialog({
+		...defaultAddDialogParams,
+		title: `${modeText.value}费用项设置`,
+		props: formProps,
+		contentRenderer: () => h(ExpenseItemSettingForm),
+	});
+}
 </script>
 
 <template>
@@ -286,7 +312,9 @@ async function handleSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
