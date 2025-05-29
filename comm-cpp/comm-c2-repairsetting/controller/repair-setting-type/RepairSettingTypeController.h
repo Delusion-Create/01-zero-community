@@ -65,13 +65,13 @@ private:
 	//定义维修设置类型接口执行函数
 
 	// 查询所有
-	RepairSettingGetPageJsonVO::Wrapper executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery);
+	RepairSettingGetPageJsonVO::Wrapper RepairSettingTypeQueryAll(const RepairSettingGetQuery::Wrapper& userQuery);
 	// 修改用户信息
-	StringJsonVO::Wrapper execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper RepairSettingTypeAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改报修数据
-	StringJsonVO::Wrapper execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper RepairSettingTypeModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 	//声明维修设置类型执行函数
-	ListJsonVO<String>::Wrapper execRemoveRepairSettingType(const List<String>& ids);
+	ListJsonVO<String>::Wrapper RemoveRepairSettingType(const List<String>& ids);
 };	
 
 

@@ -3,7 +3,7 @@
 #include "../../service/repair-setting-type/RepairSettingService.h"
 #include "../../../lib-oatpp/include/domain/vo/BaseJsonVO.h"
 
-RepairSettingGetPageJsonVO::Wrapper RepairSettingController::executeRepairSettingQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
+RepairSettingGetPageJsonVO::Wrapper RepairSettingController::RepairSettingTypeQueryAll(const RepairSettingGetQuery::Wrapper& userQuery)
 {
 	// 定义一个Service
 	RepairSettingService service;
@@ -14,7 +14,7 @@ RepairSettingGetPageJsonVO::Wrapper RepairSettingController::executeRepairSettin
 	jvo->success(result);
 	return jvo;
 }
-StringJsonVO::Wrapper RepairSettingController::execRepairSettingAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper RepairSettingController::RepairSettingTypeAdd(const RepairSettingAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
@@ -41,7 +41,7 @@ StringJsonVO::Wrapper RepairSettingController::execRepairSettingAdd(const Repair
 	return jvo;
 }
 
-StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper RepairSettingController::RepairSettingTypeModify(const RepairSettingModifyDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
@@ -69,7 +69,7 @@ StringJsonVO::Wrapper RepairSettingController::execRepairSettingModify(const Rep
 	return jvo;
 }
 
-ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingController::execRemoveRepairSettingType(const List<String>& ids)
+ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingController::RemoveRepairSettingType(const List<String>& ids)
 {
 	// 定义返回数据对象
 	auto jvo = ListJsonVO<String>::createShared();
