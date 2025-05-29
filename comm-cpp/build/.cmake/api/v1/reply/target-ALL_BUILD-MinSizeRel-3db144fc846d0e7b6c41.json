@@ -29,10 +29,10 @@
 			"id" : "arch-demo::@e06a1664127b6df4d106"
 		},
 		{
-			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
+			"id" : "arch-applydiscount::@be621ed556e43e12b737"
 		},
 		{
-			"id" : "arch-applydiscount::@be621ed556e43e12b737"
+			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",

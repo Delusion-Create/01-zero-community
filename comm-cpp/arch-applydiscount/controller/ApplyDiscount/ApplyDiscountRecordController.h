@@ -39,7 +39,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply-discount.record.ard-id"),"", true);
 	}
 	// 定义跟踪记录查询接口处理
-	ENDPOINT(API_M_GET, "/applydiscount-record-query", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/applydiscount/query-record", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(applyDiscountRecordQuery, ApplyDiscountRecordQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -49,12 +49,12 @@ public:
 	// 定义删除优惠申请接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.remove"), removeApplyDiscount, ListJsonVO<String>::Wrapper);
 	// 定义删除优惠申请接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount-remove", removeApplyDiscount, BODY_DTO(List<String>, id), execRemoveApplyDiscount(id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(List<String>, id), execRemoveApplyDiscount(id));
 
 	// 定义优惠申请状态修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.state"), modifyApplyDiscountState, StringJsonVO::Wrapper);
 	// 定义优惠申请状态修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/applydiscount-state-change", modifyApplyDiscountState, BODY_DTO(ApplyDiscountStateDTO::Wrapper, dto), execModifyState(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/applydiscount/modify-discount-state", modifyApplyDiscountState, BODY_DTO(ApplyDiscountStateDTO::Wrapper, dto), execModifyState(dto, authObject->getPayload()));
 
 private:
 	// 分页查询优惠申请跟踪记录数据

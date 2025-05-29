@@ -9,8 +9,7 @@ apply-discount:
   state: 审核状态
   is-true: 是否违规
   ard-id: 空置房申请id
-  summary: 跟踪记录
-
+  summary: 获取跟踪记录
 
 apply_room_discount:
  field:
