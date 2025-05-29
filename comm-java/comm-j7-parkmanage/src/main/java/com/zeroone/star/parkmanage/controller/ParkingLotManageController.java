@@ -1,13 +1,18 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.IParkingAreaService;
+import com.zeroone.star.parkmanage.service.IParkingLotManageService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingLotManageApis;
-import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingAreaQuery;
+import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ListParkingAreaQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,6 +22,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -32,6 +38,9 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     @Autowired
     private IParkingAreaService parkingAreaService;
 
+    @Resource
+    private IParkingLotManageService parkingLotManageService;
+
     @ApiOperation("获取停车场名称列表")
     @PostMapping("list-parkingArea-name")
     public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {return null;}
@@ -42,8 +51,7 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     @Override
     public JsonVO<String> removeParkingLot(String paId) {
 
-        service.removeById(paId);
-
+        parkingLotManageService.removeById(paId);
         return JsonVO.success("success");
     }
     @ApiOperation(value = "获取停车场列表 (条件+分页)")
