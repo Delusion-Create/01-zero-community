@@ -19,7 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/patrolmgt/route")
-@Api( tags = "巡检路线")
+@Api( tags = "巡检路线目录")
 public class RouteController implements RouteApis {
     @Resource
     QueryRouteService  queryRouteService;

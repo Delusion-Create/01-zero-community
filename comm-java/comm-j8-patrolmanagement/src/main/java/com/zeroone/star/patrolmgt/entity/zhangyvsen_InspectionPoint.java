@@ -14,7 +14,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@TableName("inspection_piont")
+@TableName("inspection_point")
 public class zhangyvsen_InspectionPoint {
     // 巡检点ID
     @TableId(value = "inspection_id")

@@ -5,6 +5,5 @@ import com.zeroone.star.patrolmgt.entity.zhangyvsen_InspectionRoutePointRel;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface QueryInspectionRoutePointRelMapper extends BaseMapper<zhangyvsen_InspectionRoutePointRel> {
-
+public interface RoutePointRelMapper extends BaseMapper<zhangyvsen_InspectionRoutePointRel> {
 }

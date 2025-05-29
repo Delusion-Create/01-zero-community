@@ -8,7 +8,7 @@ import org.apache.xmlbeans.impl.xb.xmlschema.BaseAttribute;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface MsInspectionPointMapper// extends BaseMapper<zhangyvsen_InspectionPoint>
+public interface MsInspectionPointMapper
 {
     RoutePointDTO toDTO(zhangyvsen_InspectionPoint entity);
 
