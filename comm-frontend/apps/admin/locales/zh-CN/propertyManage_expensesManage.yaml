@@ -11,3 +11,11 @@ expenses-setup:
 house-charges:
   houseNumber: 房屋编号
   ownerName: 业主名称
+
+# 合同收费
+contracte-charge:
+  contractNumber: 合同编号
+  contractName: 合同名称
+  contractType: 合同类型
+  payFee: 欠费缴费
+  viewFee: 查看费用
