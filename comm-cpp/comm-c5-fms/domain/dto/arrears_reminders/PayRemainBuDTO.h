@@ -9,7 +9,7 @@
 class PayRemainBuDTO : public oatpp::DTO
 {
 	DTO_INIT(PayRemainBuDTO, DTO);
-	//±àºÅ
+	////±àºÅ
 	API_DTO_FIELD_DEFAULT(UInt64, ofc_id, ZH_WORDS_GETTER("Bupayremind.field.ofc_id"));
 	// ÒµÖ÷Ãû³Æ
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("Bupayremind.field.owner_name"));
