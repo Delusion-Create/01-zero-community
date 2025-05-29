@@ -37,7 +37,7 @@ public class MMenuGroupCommunity implements Serializable {
     private String gId;
 
     /**
-     * 社区id
+     * 菜单组名称
      */
     private String name;
 

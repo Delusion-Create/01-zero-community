@@ -9,7 +9,7 @@ import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import io.swagger.annotations.Api;
@@ -62,16 +62,17 @@ public class PropertyManagementController implements PropertyManagementApis {
     }
 
     @Override
-    @ApiOperation("退出小区")
+    @ApiOperation("将小区退出物业公司")
     @PutMapping("/quitJoinCommunity/{communityId}")
     public JsonVO<String> quitJoinCommunity(QuitJoinCommunityDTO dto) {
-        return null;
+        propertyManagementService.quitJoinCommunity(dto);
+        return JsonVO.success("退出成功");
     }
 
     @Override
     @ApiOperation("获取小区功能")
     @GetMapping("/getCommunityMenuGroupList/{communityId}")
-    public JsonVO<CommunityAttrVO> getCommunityMenuGroup(CommunityMenuGroupQuery query) {
+    public JsonVO<CommunityMenuGroupVO> getCommunityMenuGroup(CommunityMenuGroupQuery query) {
         return null;
     }
 

@@ -1,9 +1,12 @@
 package com.zeroone.star.datamanager.service;
 
 
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
+import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
@@ -12,7 +15,7 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
 import java.util.List;
 
-public interface PropertyManagementService {
+public interface PropertyManagementService extends IService<MMenuGroupCommunity> {
     /**
      * 获取物业公司（条件+分页接口）
      * @param query
@@ -53,4 +56,11 @@ public interface PropertyManagementService {
      * @param dto
      */
     void becomeJoinCommunity(CommunityMenuGroupDTO dto);
+
+    /**
+     * 退出小区
+     * @param dto
+     */
+
+    void quitJoinCommunity(QuitJoinCommunityDTO dto);
 }

@@ -7,7 +7,7 @@ import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.datamanager.CommunityAttrVO;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroupVO;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
@@ -62,7 +62,7 @@ public interface PropertyManagementApis {
      * @param query
      * @return 小区属性
      */
-    JsonVO<CommunityAttrVO> getCommunityMenuGroup(CommunityMenuGroupQuery query);
+    JsonVO<CommunityMenuGroupVO> getCommunityMenuGroup(CommunityMenuGroupQuery query);
 
     /**
      * 修改小区属性

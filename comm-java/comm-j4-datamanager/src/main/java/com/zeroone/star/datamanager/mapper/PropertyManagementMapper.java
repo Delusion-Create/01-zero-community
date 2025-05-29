@@ -1,5 +1,7 @@
 package com.zeroone.star.datamanager.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
@@ -12,7 +14,7 @@ import org.apache.ibatis.annotations.*;
 import java.util.List;
 
 @Mapper
-public interface PropertyManagementMapper {
+public interface PropertyManagementMapper extends BaseMapper<MMenuGroupCommunity> {
 
     List<CompanyVO> queryCompanyList(@Param("query") CompanyQuery query);
 
@@ -44,7 +46,9 @@ public interface PropertyManagementMapper {
     void updateJoinCommunity(String communityId);
 
 
-    void updateCommunityAttr(CommunityMenuGroupDTO dto);
+    void InsertCommunityMenuGroup(CommunityMenuGroupDTO dto);
 
-
+    @Update("update hc_community.s_community set status_cd = '1' " +
+            "where community_id = #{communityId}")
+    void updateQuitJoinCommunity(String communityId);
 }

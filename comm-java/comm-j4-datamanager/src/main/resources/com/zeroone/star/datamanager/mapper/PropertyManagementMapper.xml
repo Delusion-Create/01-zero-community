@@ -118,6 +118,7 @@
                      '48001'
                  )
     </insert>
+    <insert id="InsertCommunityMenuGroup"></insert>
 
     <update id="updateByStoreId" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
         UPDATE u_user u
