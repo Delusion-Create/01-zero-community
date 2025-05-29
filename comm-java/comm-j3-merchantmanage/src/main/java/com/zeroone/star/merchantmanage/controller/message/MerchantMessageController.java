@@ -37,6 +37,9 @@ public class MerchantMessageController implements MerchantMessageApis {
 
         // 调用服务层查询商户信息
         PageDTO<MerchantDTO> merchantList = merchantService.listAllMerchants(query);
+        if(merchantList == null || merchantList.getTotal() == null || merchantList.getTotal() == 0) {
+            return JsonVO.create(null, 9999, "没有查询到商户信息");
+        }
         // 返回结果
         return JsonVO.success(merchantList);
     }
