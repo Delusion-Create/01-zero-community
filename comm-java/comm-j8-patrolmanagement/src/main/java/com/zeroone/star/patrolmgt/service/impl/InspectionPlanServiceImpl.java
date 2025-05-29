@@ -1,8 +1,10 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.patrolmgt.entity.InspectionPlan;
 import com.zeroone.star.patrolmgt.entity.InspectionPlanStaff;
 import com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper;
@@ -65,6 +67,7 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     @Autowired
     private InspectionPlanStaffMapper inspectionPlanStaffMapper;
 
+
     @Override
     public void addInspectionPlan(InspectionPlanDTO inspectionPlanDTO) {
         InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlan.class);
@@ -103,5 +106,50 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
         wrapper.eq(InspectionPlan::getInspectionPlanId, id)
                 .set(InspectionPlan::getState, state);
         inspectionPlanMapper.update(null, wrapper);
+    }
+
+    @Override
+    public boolean saveBatch(Collection<InspectionPlan> entityList, int batchSize) {
+        return false;
+    }
+
+    @Override
+    public boolean saveOrUpdateBatch(Collection<InspectionPlan> entityList, int batchSize) {
+        return false;
+    }
+
+    @Override
+    public boolean updateBatchById(Collection<InspectionPlan> entityList, int batchSize) {
+        return false;
+    }
+
+    @Override
+    public boolean saveOrUpdate(InspectionPlan entity) {
+        return false;
+    }
+
+    @Override
+    public InspectionPlan getOne(Wrapper<InspectionPlan> queryWrapper, boolean throwEx) {
+        return null;
+    }
+
+    @Override
+    public Map<String, Object> getMap(Wrapper<InspectionPlan> queryWrapper) {
+        return null;
+    }
+
+    @Override
+    public <V> V getObj(Wrapper<InspectionPlan> queryWrapper, Function<? super Object, V> mapper) {
+        return null;
+    }
+
+    @Override
+    public BaseMapper<InspectionPlan> getBaseMapper() {
+        return null;
+    }
+
+    @Override
+    public Class<InspectionPlan> getEntityClass() {
+        return null;
     }
 }
