@@ -12,6 +12,7 @@
             #{storeId}
         </foreach>
     </select>
+
     <select id="selectAllMyCommunity" resultType="com.zeroone.star.project.vo.j5.community.mycommunity.AllMyCommunityVO">
         select DISTINCT sc.community_id,sc.name,sc.address
         from s_community sc,s_community_member scm
@@ -24,4 +25,5 @@
             and name like CONCAT("%",#{name},"%")
         </if>
     </select>
+
 </mapper>

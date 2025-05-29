@@ -1,5 +1,3 @@
-
-
 package com.zeroone.star.project.j5.community.property;
 
         import com.zeroone.star.project.dto.PageDTO;
@@ -10,7 +8,6 @@ package com.zeroone.star.project.j5.community.property;
         import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
         import com.zeroone.star.project.vo.JsonVO;
         import io.swagger.annotations.ApiOperation;
-        import javafx.beans.property.Property;
         import org.springframework.web.bind.annotation.GetMapping;
 
         import java.util.List;
