@@ -1,5 +1,6 @@
 package com.zeroone.star.propertymanage.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -8,16 +9,11 @@ import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.impl.InvoiceServiceImpl;
 import io.swagger.models.auth.In;
 import org.springframework.stereotype.Component;
+import com.zeroone.star.propertymanage.entity.Invoice;
 
 import java.util.List;
 
-/**
- * @author ermali
- * @version 1.0
- */
-
-
-public interface InvoiceService  {
+public interface InvoiceService extends IService<Invoice> {
    /**
    * 获取发票列表
    * @param query 查询参数

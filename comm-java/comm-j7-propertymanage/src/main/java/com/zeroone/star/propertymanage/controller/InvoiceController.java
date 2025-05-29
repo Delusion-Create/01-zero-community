@@ -8,7 +8,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
-import org.springframework.beans.BeanUtils;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
@@ -33,11 +33,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/property-manage/invoice")
 @Api(tags = "发票")
+@RequiredArgsConstructor
 public class InvoiceController implements InvoiceApis {
 
     @Autowired
     private InvoiceService invoiceService;
-
 
     /**
      * 获取发票列表

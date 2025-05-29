@@ -11,7 +11,6 @@ import java.math.BigDecimal;
 @Data
 public class ParkingSpaceDTO {
     @ApiModelProperty(value = "车位ID", example = "PS001", required = true)
-    @TableId
     private String psId;
 
     @ApiModelProperty(value = "车位编号", example = "001", required = true)
