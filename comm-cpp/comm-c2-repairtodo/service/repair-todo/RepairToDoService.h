@@ -13,19 +13,17 @@ class RepairToDoService
 public:
 	// 分页查询所有数据
 	RepairToDoPageDTO::Wrapper listAll(const RepairToDoQuery::Wrapper& query);
-
 	// 分页查询维修类型所有数据
 	RepairToDoQueryAllRepairTypePageDTO::Wrapper listAllRepairType(const RepairToDoQuery::Wrapper& query);
-
 	// 分页查询报修师傅所有数据
 	RepairToDoQueryAllStaffPageDTO::Wrapper listAllStaffByStaffType(const RepairToDoQuery::Wrapper& query);
-
-	// 修改数据
+	// 改单：修改数据
 	bool ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrapper& dto);
+	// 暂停：也是修改并新增数据
+	bool ModifyDataToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto);
 
-	// 暂停
-	bool ModifyDataToSuspend(const RepairToDoUpdateDTO::Wrapper& dto);
-
+	//退单：修改数据并新增退单数据
+	bool ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto);
 };
 
 #endif // !_REPAIRTODO_SERVICE_

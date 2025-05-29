@@ -66,9 +66,19 @@ public:
 	}
 };
 
-
+// 查询r_repair_type_user字段匹配映射
+class PtrRepairToDoSelectStaffIdMapper : public Mapper<PtrRepairToDoDO>
+{
+public:
+	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<RepairToDoDO>();
+		data->setRuStaffId(resultSet->getString(1));
+		return data;
+	}
+};
 /**
- * 查询表字段匹配映射-创建智能指针对象
+ * 查询表r_repair_user字段匹配映射-创建智能指针对象
  */
 class PtrRepairToDoSelectMapper : public Mapper<PtrRepairToDoDO>
 {

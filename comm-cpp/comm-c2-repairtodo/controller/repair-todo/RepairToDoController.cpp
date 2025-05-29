@@ -59,7 +59,7 @@ StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO
 	 /*定义返回数据对象*/
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (!dto->staff_name && !dto->context)
+	if (!dto->repair_id &&!dto->staff_name && !dto->context)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -79,21 +79,45 @@ StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO
 	return jvo;
 }
 
+
+// 修改报修状态——》暂停
+StringJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto)
+{
+	/*定义返回数据对象*/
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	if (!dto->context && !dto->repair_id)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	RepairToDoService service;
+	// 执行数据修改
+	if (service.ModifyDataToSuspend(dto)) {
+		jvo->success(dto->repair_id);
+	}
+	else
+	{
+		jvo->fail(dto->repair_id);
+	}
+	// 响应结果
+	return jvo;
+
+}
+
+// 修改报修状态——》退单
+StringJsonVO::Wrapper RepairToDoController::execRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto)
+{
+
+	return {};
+
+}
+
+
 // 修改报修状态——》办结
 RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
 {
 	return {};
 
-}
-// 修改报修状态——》暂停
-StringJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
-{
-	return {};
-
-}
-
-RepairToDoPageJsonVO::Wrapper RepairToDoController::execRemove(const List<String>& ids)
-{
-
-	return {};
 }

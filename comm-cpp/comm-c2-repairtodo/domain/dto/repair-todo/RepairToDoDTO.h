@@ -94,6 +94,8 @@ class RepairToDoDTO :public RepairToDoAddDTO
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairtodo.field.state"));
 };
 
+
+//改单操作：负载信息
 class RepairToDoUpdateDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateDTO, DTO);
@@ -107,8 +109,26 @@ class RepairToDoUpdateDTO : public oatpp::DTO
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
+//暂停操作：负载信息
+class RepairToDoUpdateToSuspendDTO : public oatpp::DTO
+{
+	DTO_INIT(RepairToDoUpdateToSuspendDTO, DTO);
+	// 报修单ID
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
+	// 暂停意见
+	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
+};
 
 
+//退单操作：负载信息
+class RepairToDoUpdateToRemoveDTO : public oatpp::DTO
+{
+	DTO_INIT(RepairToDoUpdateToRemoveDTO, DTO);
+	// 报修单ID
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
+	// 暂停意见
+	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
+};
 /**
  * 定义一个报修代办信息分页传输对象
  */
