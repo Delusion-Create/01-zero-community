@@ -11,13 +11,13 @@ class RepairSettingService
 {
 public:
 	// 分页查询所有数据
-	RepairSettingGetPageDTO::Wrapper listAll(const RepairSettingGetQuery::Wrapper& query);
-	// 保存数据
-	std::string saveData(const RepairSettingAddDTO::Wrapper& dto);
+	RepairSettingGetPageDTO::Wrapper RepairSettingTypeListAll(const RepairSettingGetQuery::Wrapper& query);
+	// 添加数据
+	std::string RepairSettingTypeAddData(const RepairSettingAddDTO::Wrapper& dto);
 	// 修改数据
-	bool updateData(const RepairSettingModifyDTO::Wrapper& dto);
+	bool RepairSettingTypeModifyData(const RepairSettingModifyDTO::Wrapper& dto);
 	// 通过ID删除数据
-	bool removeData(const oatpp::List<oatpp::String>& ids);
+	bool RepairSettingTypeDeleteData(const oatpp::List<oatpp::String>& ids);
 };
 
 #endif // !_REPAIRSETTINGSERVICE_H_

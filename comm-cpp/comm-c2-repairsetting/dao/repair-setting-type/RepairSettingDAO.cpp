@@ -3,7 +3,7 @@
 #include <sstream>
 #include "RepairSettingMapper.h"
 
-std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQuery::Wrapper& query, SqlParams& params)
+std::string RepairSettingDAO::RepairSettingTypeQuery_r_repair_setting_Builder(const RepairSettingGetQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
@@ -44,17 +44,17 @@ std::string RepairSettingDAO::RepairSettingQueryBuilder(const RepairSettingGetQu
 	return sqlCondition.str();
 }
 
-uint64_t RepairSettingDAO::count(const RepairSettingGetQuery::Wrapper& query)
+uint64_t RepairSettingDAO::RepairSettingTypecount(const RepairSettingGetQuery::Wrapper& query)
 {
 	SqlParams params;
 	string sql = "SELECT COUNT(*) FROM r_repair_setting ";
 	// 构建查询条件
-	sql += RepairSettingQueryBuilder(query, params);
+	sql += RepairSettingTypeQuery_r_repair_setting_Builder(query, params);
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
 
-std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingGetQuery::Wrapper& query)
+std::list<RepairSettingDO> RepairSettingDAO::RepairSettingTypeSelect_r_repair_setting_WithPage(const RepairSettingGetQuery::Wrapper& query)
 {
 	SqlParams params;
 	// 创建查询语句
@@ -81,7 +81,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 		INNER JOIN t_dict t_d_rvf \
 		ON r_s.return_visit_flag = t_d_rvf.status_cd AND 'return_visit_flag' = t_d_rvf.table_columns AND 'r_repair_setting' = t_d_rvf.table_name";
 	// 构建查询条件
-	sql += RepairSettingQueryBuilder(query, params);
+	sql += RepairSettingTypeQuery_r_repair_setting_Builder(query, params);
 	// 构建排序语句（以创建时间排序）
 	sql += " ORDER BY `create_time` DESC, community_id DESC";
 	// 构建分页条件
@@ -91,7 +91,7 @@ std::list<RepairSettingDO> RepairSettingDAO::selectWithPage(const RepairSettingG
 	return sqlSession->executeQuery<RepairSettingDO>(sql, mapper, params);
 }
 
-int RepairSettingDAO::add_r_repair_setting(const RepairSettingDO& iObj)
+int RepairSettingDAO::RepairSettingTypeAdd_r_repair_setting(const RepairSettingDO& iObj)
 {
 	string sql = "INSERT INTO `r_repair_setting` (`repair_type_name`,`repair_setting_type`,`repair_way`,`public_area`,`is_show`,`notify_way`,`return_visit_flag`,`community_id`,`remark`,`setting_id`,`repair_type`,`create_time`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s", \
@@ -101,7 +101,7 @@ int RepairSettingDAO::add_r_repair_setting(const RepairSettingDO& iObj)
 		iObj.getCommunityId(), \
 		iObj.getRemark(), iObj.getSettingId(), iObj.getRepairType(), iObj.getCreateTime());
 }
-int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
+int RepairSettingDAO::RepairSettingTypeModify_r_repair_setting(const RepairSettingDO& uObj)
 {
 	string sql = "UPDATE `r_repair_setting` SET `repair_type_name`=?, `repair_setting_type`=?, `repair_way`=?, `public_area`=?, `is_show`=?, `notify_way`=?, `return_visit_flag`=?, `remark`=? WHERE `repair_type_name`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s", \
@@ -110,7 +110,7 @@ int RepairSettingDAO::modify_r_repair_setting(const RepairSettingDO& uObj)
 		uObj.getNotifyWay(), uObj.getReturnVisitFlag(), uObj.getRemark(), uObj.getRepairTypeName());
 }
 
-int RepairSettingDAO::deleteById(std::string id)
+int RepairSettingDAO::RepairSettingTypeDelete_r_repair_setting_ById(std::string id)
 {
 	string sql = "UPDATE `r_repair_setting` SET `status_cd`=1 WHERE `setting_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);

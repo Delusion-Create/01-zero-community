@@ -5,7 +5,7 @@
 #include "SimpleDateTimeFormat.h"
 #include "../../../lib-common/include/id/SnowFlake.h"
 
-RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSettingGetQuery::Wrapper& query)
+RepairSettingGetPageDTO::Wrapper RepairSettingService::RepairSettingTypeListAll(const RepairSettingGetQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = RepairSettingGetPageDTO::createShared();
@@ -14,7 +14,7 @@ RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSetti
 
 	// 查询数据总条数
 	RepairSettingDAO dao;
-	uint64_t count = dao.count(query);
+	uint64_t count = dao.RepairSettingTypecount(query);
 	if (count <= 0)
 	{
 		return pages;
@@ -22,7 +22,7 @@ RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSetti
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<RepairSettingDO> result = dao.selectWithPage(query);
+	list<RepairSettingDO> result = dao.RepairSettingTypeSelect_r_repair_setting_WithPage(query);
 	for (RepairSettingDO sub : result)
 	{
 		auto dto = RepairSettingGetDTO::createShared();
@@ -32,7 +32,7 @@ RepairSettingGetPageDTO::Wrapper RepairSettingService::listAll(const RepairSetti
 	return pages;
 }
 
-std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& dto)
+std::string RepairSettingService::RepairSettingTypeAddData(const RepairSettingAddDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	RepairSettingDO data;
@@ -46,20 +46,20 @@ std::string RepairSettingService::saveData(const RepairSettingAddDTO::Wrapper& d
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	RepairSettingDAO dao;
 
-	return dao.add_r_repair_setting(data) == 1 ? data.getSettingId() : "";
+	return dao.RepairSettingTypeAdd_r_repair_setting(data) == 1 ? data.getSettingId() : "";
 }
 
-bool RepairSettingService::updateData(const RepairSettingModifyDTO::Wrapper& dto)
+bool RepairSettingService::RepairSettingTypeModifyData(const RepairSettingModifyDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	RepairSettingDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Remark, remark);
 	// 执行数据修改
 	RepairSettingDAO dao;
-	return dao.modify_r_repair_setting(data) == 1;
+	return dao.RepairSettingTypeModify_r_repair_setting(data) == 1;
 }
 
-bool RepairSettingService::removeData(const oatpp::List<oatpp::String>& ids)
+bool RepairSettingService::RepairSettingTypeDeleteData(const oatpp::List<oatpp::String>& ids)
 {
 	RepairSettingDAO dao;
 	// 开启事务
@@ -68,7 +68,7 @@ bool RepairSettingService::removeData(const oatpp::List<oatpp::String>& ids)
 	int rows = 0;
 	for (auto one : *ids.get())
 	{
-		rows += dao.deleteById(one.getValue({}));
+		rows += dao.RepairSettingTypeDelete_r_repair_setting_ById(one.getValue({}));
 	}
 	// 判断是否全部删除成功
 	if (rows == ids->size()) {

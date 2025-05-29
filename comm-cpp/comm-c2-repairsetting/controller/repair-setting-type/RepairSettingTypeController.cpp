@@ -8,7 +8,7 @@ RepairSettingGetPageJsonVO::Wrapper RepairSettingController::RepairSettingTypeQu
 	// 定义一个Service
 	RepairSettingService service;
 	// 查询数据
-	auto result = service.listAll(userQuery);
+	auto result = service.RepairSettingTypeListAll(userQuery);
 	// 响应结果
 	auto jvo = RepairSettingGetPageJsonVO::createShared();
 	jvo->success(result);
@@ -29,7 +29,7 @@ StringJsonVO::Wrapper RepairSettingController::RepairSettingTypeAdd(const Repair
 	RepairSettingService service;
 	// 执行数据新增
 	dto->setPayload(&payload);
-	std::string id = service.saveData(dto);
+	std::string id = service.RepairSettingTypeAddData(dto);
 	if (id != "") {
 		jvo->success(id);
 	}
@@ -55,21 +55,19 @@ StringJsonVO::Wrapper RepairSettingController::RepairSettingTypeModify(const Rep
 	// 执行数据修改
 	dto->setPayload(&payload);
 	// 这里应该是传唯一标识，但RepairSettingModifyDTO中只有repair_type_name是唯一标识，所以传出repair_type_name
-	if (service.updateData(dto))
+	if (service.RepairSettingTypeModifyData(dto))
 	{
-		// 
 		jvo->success(dto->repair_type_name);
 	}
 	else
 	{
-		// dto->repair_type_name
 		jvo->fail(dto->repair_type_name);
 	}
 	// 响应结果
 	return jvo;
 }
 
-ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingController::RemoveRepairSettingType(const List<String>& ids)
+ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettingController::RepairSettingTypeDelete(const List<String>& ids)
 {
 	// 定义返回数据对象
 	auto jvo = ListJsonVO<String>::createShared();
@@ -82,7 +80,7 @@ ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper RepairSettin
 	// 定义一个Service
 	RepairSettingService service;
 	// 执行数据删除
-	if (service.removeData(ids)) {
+	if (service.RepairSettingTypeDeleteData(ids)) {
 		jvo->success(ids);
 	}
 	else
