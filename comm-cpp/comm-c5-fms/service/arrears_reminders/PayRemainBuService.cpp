@@ -1,24 +1,24 @@
-#include "PayRemainBuService.h"
-// ·ÖÒ³²éÑ¯ËùÓĞÊı¾İ
+ï»¿#include "PayRemainBuService.h"
+// åˆ†é¡µæŸ¥è¯¢æ‰€æœ‰æ•°æ®
 PayRemainBuDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::Wrapper& query)
 {
-	// ¹¹½¨·µ»Ø¶ÔÏó
+	// æ„å»ºè¿”å›å¯¹è±¡
 	auto pages = PayRemainBuPageDTO::createShared();
 	pages->pageIndex = query->pageIndex;
 	pages->pageSize = query->pageSize;
 
-	// ²éÑ¯Êı¾İ×ÜÌõÊı
+	// æŸ¥è¯¢æ•°æ®æ€»æ¡æ•°
 	PayRemainBuDAO dao;
-	uint64_t count = dao.count (query);
+	uint64_t count = dao.count(query);
 	if (count <= 0)
 	{
 		return pages;
 	}
-	// ·ÖÒ³²éÑ¯Êı¾İ
+	// åˆ†é¡µæŸ¥è¯¢æ•°æ®
 	pages->total = count;
 	pages->calcPages();
 	list<PayRemainBuDO> result = dao.selectWithPage(query);
-	// ½«DO×ª»»³ÉDTO
+	// å°†DOè½¬æ¢æˆDTO
 	for (PayRemainBuDO sub : result)
 	{
 		auto dto = PayRemainBuDTO::createShared();

@@ -3,7 +3,7 @@
 #define _PAYREMAINBUQUERY_H_
 
 #include "../../GlobalInclude.h"
-#include "domain/query/PageQuery.h"
+#include "../../../../lib-oatpp/include/domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
