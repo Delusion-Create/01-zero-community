@@ -42,7 +42,7 @@ public class InspectionPlanController implements InspectionPlanApis{
     }
 
     @ApiOperation("获取巡检计划详情")
-    @GetMapping("/plan-plan-detail")
+    @GetMapping("/query-plan-detail")
     @Override
     public JsonVO<PlanHeadDetailDTO> queryPlanDetail(String planId) {
         PlanHeadDetailDTO detail = planService.getPlanDetail(planId);
