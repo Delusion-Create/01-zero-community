@@ -1,12 +1,11 @@
 package com.zeroone.star.datamanager.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
-import java.time.LocalDateTime;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.io.Serializable;
+import java.util.Date;
 
 /**
  * <p>
@@ -26,6 +25,7 @@ public class SStore implements Serializable {
     /**
      * 商店ID
      */
+    @TableId(type = IdType.ASSIGN_ID)
     private String storeId;
 
     /**
@@ -74,7 +74,7 @@ public class SStore implements Serializable {
      * 创建时间
      */
     @TableField(fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
+    private Date createTime;
 
     /**
      * 数据状态，详细参考c_status表，S 保存，0, 在用 1失效

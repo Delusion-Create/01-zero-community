@@ -1,6 +1,8 @@
 package com.zeroone.star.datamanager.service.impl;
 
 
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
+import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -13,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * @author Henry
@@ -58,7 +61,24 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      */
     @Override
     public void addCompany(CompanyDTO dto) {
-        propertyManagementMapper.insert(dto);
+        // 生成雪花ID
+        String id = IdWorker.getIdStr();
+        // 生成UUID作为userId
+        String userId = UUID.randomUUID().toString().replace("-", "");
+        SStore sStore = new SStore();
+        sStore.setUserId(userId);
+        sStore.setStoreId(id);
+        sStore.setName(dto.getStoreName());
+        sStore.setAddress(dto.getAddress());
+        sStore.setTel(dto.getTel());
+        sStore.setNearbyLandmarks(dto.getNearbyLandmarks());
+        // 转换createDate为createTime
+        if (dto.getCreateDate() != null) {
+            sStore.setCreateTime(dto.getCreateDate());
+        }
+
+
+        propertyManagementMapper.insert(sStore);
     }
 
     /**
