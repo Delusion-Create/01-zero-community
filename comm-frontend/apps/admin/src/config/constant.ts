@@ -1,3 +1,5 @@
+import type { DialogOptions } from "@/components/ReDialog/type";
+
 /**
  * 默认的 表格组件 配置
  * @description
@@ -20,4 +22,12 @@ export const defaultPagination: Prettify<Pick<PaginationProps, "pageSizes" | "al
 	align: "right",
 	background: true,
 	// size: "default",
+};
+
+/** 默认的 打开弹框函数配置 */
+export const defaultAddDialogParams: DialogOptions = {
+	draggable: true,
+	fullscreenIcon: true,
+	closeOnClickModal: false,
+	fullscreen: deviceDetection(),
 };
