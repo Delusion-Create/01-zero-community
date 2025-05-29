@@ -5,6 +5,7 @@ import com.zeroone.star.dashboard.mapper.*;
 import com.zeroone.star.dashboard.service.IConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -12,47 +13,47 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import static com.zeroone.star.project.constant.DashBoardConstant.*;
+
 /**
  * 控制台数据统计服务实现类(默认登录之后已知小区id)
  */
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class IConsoleServiceImpl implements IConsoleService {
 
 
-    @Autowired
-    private RRepairPoolMapper rRepairPoolMapper;
 
-    @Autowired
-    private ComplaintMapper complaintMapper;
-
-    @Autowired
-    private BuildingOwnerMapper buildingOwnerMapper;
+    private final RRepairPoolMapper rRepairPoolMapper;
 
 
-    @Autowired
-    private TDictMapper dictMapper;
+    private final ComplaintMapper complaintMapper;
 
 
+    private final BuildingOwnerMapper buildingOwnerMapper;
 
 
-    @Autowired
-    private NotepadMapper notepadMapper;
+    private final TDictMapper dictMapper;
 
 
-    @Autowired
-    private RedisTemplate<String, Object> redisTemplate;
+    private final NotepadMapper notepadMapper;
 
-    @Autowired
-    private BusinessCommunityMapper businessCommunityMapper;
+
+    private final RedisTemplate<String, Object> redisTemplate;
+
+
+    private final BusinessCommunityMapper businessCommunityMapper;
+
 
 
     @Override
-    public List<RepairStatisticsVO> getAllRepairStats(String communityId) {
+    public RepairStatisticsVO getAllRepairStats(String communityId) {
 
 
-        // 尝试从缓存中获取数据
-        String cacheKey = "repairStats";
-        List<RepairStatisticsVO> cachedResult = (List<RepairStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+        // 尝试从缓存中获取数据,相关常量定义请看DashBoardConstant
+        String cacheKey = CACHE_KEY_REPAIR_STATS;
+        RepairStatisticsVO cachedResult = (RepairStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
             return cachedResult;
@@ -82,7 +83,7 @@ public class IConsoleServiceImpl implements IConsoleService {
                 for (TDict status : allRepairStatuses) {
                     String statusCd = status.getStatusCd();
                     String statusName = status.getName();
-                    if (statusCd.equals(state) && statusName.equals("未派单")){
+                    if (statusCd.equals(state) && statusName.equals(REPAIR_STATUS_UNASSIGNED)){
                         pendingAssignments++;
                     } else if (statusCd.equals(state) && (Integer.parseInt(statusCd) > 1000) && (Integer.parseInt(statusCd) < 1900)){
                         processing++;
@@ -99,21 +100,17 @@ public class IConsoleServiceImpl implements IConsoleService {
                 .processingRepairs(processing)
                 .processedRepairs(processed)
                 .build();
-        List<RepairStatisticsVO> result = Collections.singletonList(vo);
-
-        redisTemplate.opsForValue().set(cacheKey, result, 5 , TimeUnit.MINUTES);
 
 
-        return result;
+        redisTemplate.opsForValue().set(cacheKey, vo, 5 , TimeUnit.MINUTES);
+        return vo;
     }
 
 
     @Override
-    public List<ComplaintStatisticsVO> getAllComplaintStats(String communityId) {
-
-
-        String cacheKey = "complaintStats";
-        List<ComplaintStatisticsVO> cachedResult = (List<ComplaintStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+    public ComplaintStatisticsVO getAllComplaintStats(String communityId) {
+        String cacheKey = CACHE_KEY_COMPLAINT_STATS;
+        ComplaintStatisticsVO cachedResult = (ComplaintStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
             return cachedResult;
@@ -139,30 +136,29 @@ public class IConsoleServiceImpl implements IConsoleService {
                 for (TDict status : allComplaintStatuses) {
                     String statusName = status.getName();
                     String statusCd = status.getStatusCd();
-                    if (statusCd.equals(state) && statusName.equals("处理中")) {
+                    if (statusCd.equals(state) && statusName.equals(COMPLAINT_STATUS_PROCESSING)) {
                         processingComplaints++;
-                    } else if (statusName.equals("处理完成")) {
+                    } else if (statusName.equals(COMPLAINT_STATUS_COMPLETED)) {
                         processedComplaints++;
                     }
                 }
             }
         }
-            // 构建 ComplaintStatisticsVO
-            ComplaintStatisticsVO vo = ComplaintStatisticsVO.builder()
-                    .totalComplaints(totalComplaints)
-                    .processingComplaints(processingComplaints)
-                    .processedComplaints(processedComplaints)
-                    .build();
-            List<ComplaintStatisticsVO> result = Collections.singletonList(vo);
-            redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
-            return result;
+        // 构建 ComplaintStatisticsVO
+        ComplaintStatisticsVO vo = ComplaintStatisticsVO.builder()
+                .totalComplaints(totalComplaints)
+                .processingComplaints(processingComplaints)
+                .processedComplaints(processedComplaints)
+                .build();
+        redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+        return vo;
     }
 
 
     @Override
-    public List<ResidentRegistrationStatisticsVO> getAllRegistrationStats(String communityId) {
-        String cacheKey = "registrationStats";
-        List<ResidentRegistrationStatisticsVO> cachedResult = (List<ResidentRegistrationStatisticsVO>) redisTemplate.opsForValue().get(cacheKey);
+    public ResidentRegistrationStatisticsVO getAllRegistrationStats(String communityId) {
+        String cacheKey = CACHE_KEY_REGISTER_STATS;
+        ResidentRegistrationStatisticsVO cachedResult = (ResidentRegistrationStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
         if (cachedResult != null) {
             return cachedResult;
         }
@@ -178,26 +174,24 @@ public class IConsoleServiceImpl implements IConsoleService {
                 .boundHouseCount(boundCount)
                 .build();
 
-        List<ResidentRegistrationStatisticsVO> result = Collections.singletonList(vo);
-        redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
-        return result;
+        redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+        return vo;
     }
 
 
     @Override
-    public List<BusinessCommunityVO> getAllBusinessCommunitys(String communityId) {
+    public BusinessCommunityVO getAllBusinessCommunitys(String communityId) {
         //  缓存
-        String cacheKey = "businessCommunity";
-        List<BusinessCommunityVO> cachedResult = (List<BusinessCommunityVO>) redisTemplate.opsForValue().get(cacheKey);
+        String cacheKey = CACHE_KEY_BUSINESS_COMMUNITY;
+        BusinessCommunityVO cachedResult = (BusinessCommunityVO) redisTemplate.opsForValue().get(cacheKey);
         if (cachedResult != null) {
             return cachedResult;
         }
 
         List<BuildingOwner> userIds = businessCommunityMapper.selectAllUserIdByCommunityId(communityId);
-
-        System.out.println("查询到的 userIds: " + userIds); // 查看输出
+        log.info("查询到的 userIds: {}", userIds);
         for (BuildingOwner bo : userIds) {
-            System.out.println("User ID: " + bo.getUserId());
+            log.debug("User ID: {}", bo.getUserId());
         }
 
         int totalStoreCount = 0;
@@ -216,16 +210,15 @@ public class IConsoleServiceImpl implements IConsoleService {
                     .shopCount(totalStoreCount)
                     .parkingCount(businessCommunityMapper.getParkingSpaceCount(communityId))
                     .build();
-            List<BusinessCommunityVO> result = Collections.singletonList(vo);
             // 将结果存储到缓存中
-            redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
-        return result;
+            redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+        return vo;
     }
 
     @Override
     public List<OwnerFeedbackVO> getAllOwnerFeedback(String communityId) {
         // 尝试从缓存中获取数据
-        String cacheKey = "OwnerFeedback";
+        String cacheKey = CACHE_KEY_OWNER_FEEDBACK;
         List<OwnerFeedbackVO> cachedResult = (List<OwnerFeedbackVO>) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
@@ -233,9 +226,9 @@ public class IConsoleServiceImpl implements IConsoleService {
         }
         List<OwnerFeedbackVO> result = new ArrayList<OwnerFeedbackVO>();
         List<BuildingOwner> userIds = businessCommunityMapper.selectAllUserIdByCommunityId(communityId);
-        System.out.println("查询到的 userIds: " + userIds); // 查看输出
+        log.info("查询到的 userIds: {}", userIds);
         for (BuildingOwner bo : userIds) {
-            System.out.println("User ID: " + bo.getUserId());
+            log.debug("User ID: {}", bo.getUserId());
         }
         for (BuildingOwner userId : userIds) {
             List<Notepad> notepadList = notepadMapper.selectList(userId.getUserId());
@@ -246,7 +239,7 @@ public class IConsoleServiceImpl implements IConsoleService {
                             .objName(notepad.getObjName())// 用户名称
                             .roomName(notepad.getRoomName())//  房屋名称
                             .title(notepad.getTitle())       // 反馈内容
-                            .state(statusName.equals("W")? "跟进中" : "完成")              // 状态名称
+                            .state(statusName.equals(FEEDBACK_STATUS)? FEEDBACK_STATUS_FOLLOWING : FEEDBACK_STATUS_COMPLETED)              // 状态名称
                             .createTime(String.valueOf(notepad.getCreateTime())) // 创建时间
                             .build();
                     result.add(vo);
