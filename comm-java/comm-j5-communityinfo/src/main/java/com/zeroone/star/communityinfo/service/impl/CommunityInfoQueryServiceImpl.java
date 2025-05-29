@@ -14,11 +14,16 @@ import com.zeroone.star.project.query.j5.info.communityinfo.CommunityInfoQuery;
 import com.zeroone.star.project.vo.j5.info.communityinfo.CityAreaVO;
 import com.zeroone.star.project.vo.j5.info.communityinfo.CommunityInfoVO;
 import com.zeroone.star.project.vo.j5.info.communityinfo.CommunityNameVO;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -30,6 +35,7 @@ import java.util.stream.Collectors;
  * @version 1.0.0
  */
 @Service
+@Slf4j
 public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService {
 
     @Resource
@@ -62,9 +68,51 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
         return PageDTO.create(pageResult, src -> msCommunityInfoMapper.sCommunityToVO(src));
     }
 
+    @Resource(name = "nameListRedisTemplate")
+    private RedisTemplate<String, List<CommunityNameVO>> nameListRedisTemplate;
+
+    @Resource(name = "nameListLockRedisTemplate")
+    private RedisTemplate<String, String> nameListLockRedisTemplate;
+
+    private static final String COMMUNITY_NAME_LIST_KEY = "info:community.info:name.list";
+    private static final String COMMUNITY_NAME_LIST_LOCK_KEY = "info:community.info:name.list.lock";
+
     @Override
     public List<CommunityNameVO> listNotEnteredCommunityName() {
-        return communityInfoMapper.selectNotEnteredCommunityName();
+        List<CommunityNameVO> communityNameList = nameListRedisTemplate.opsForValue().get(COMMUNITY_NAME_LIST_KEY);
+        if (communityNameList == null) {
+
+            // 查询数据库前设置互斥锁，防止缓存击穿
+            // TODO 将分布式锁封装为工具类，便于其他成员使用
+            String uuid = UUID.randomUUID().toString();
+            Boolean lockAcquired = nameListLockRedisTemplate.opsForValue().setIfAbsent(COMMUNITY_NAME_LIST_LOCK_KEY, uuid, 30, TimeUnit.SECONDS);
+            while (Boolean.FALSE.equals(lockAcquired)) {
+                // TODO 自旋锁效率低，可能在其他线程更新缓存期间一直等待，影响客户体验，应设置最大重试次数或超时时间，超时则放弃获取锁
+                try {
+                    Thread.sleep(100);
+                    log.info("{} Waiting for COMMUNITY_NAME_LIST_LOCK to be released...", uuid);
+                } catch (InterruptedException e) {
+                    log.error("{}", e.toString());
+                    return Collections.emptyList();
+                }
+                lockAcquired = nameListLockRedisTemplate.opsForValue().setIfAbsent(COMMUNITY_NAME_LIST_LOCK_KEY, uuid, 30, TimeUnit.SECONDS);
+            }
+            try {
+                // TODO 增加主动更新机制，后续考虑基于RocketMQ订阅的方式，当数据库数据有更新时主动更新缓存
+                communityNameList = Optional.ofNullable(nameListRedisTemplate.opsForValue().get(COMMUNITY_NAME_LIST_KEY))
+                        .orElseGet(() -> {
+                            List<CommunityNameVO> list = communityInfoMapper.selectNotEnteredCommunityName();
+                            nameListRedisTemplate.opsForValue().set(COMMUNITY_NAME_LIST_KEY, list, new Random().nextInt(1) + 1, TimeUnit.MINUTES);
+                            return list;
+                        });
+            } finally {
+                String script = "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
+                nameListLockRedisTemplate.execute(new DefaultRedisScript<>(script, Long.class), Collections.singletonList(COMMUNITY_NAME_LIST_LOCK_KEY), uuid);
+            }
+            log.info("Cache miss. {} Retrieved not entered community name list from database.", uuid);
+        }
+
+        return communityNameList;
     }
 
     @Override
