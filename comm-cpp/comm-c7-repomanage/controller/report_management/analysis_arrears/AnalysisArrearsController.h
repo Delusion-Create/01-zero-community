@@ -19,6 +19,38 @@ class AnalysisArrearsController : public oatpp::web::server::api::ApiController
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(AnalysisArrearsController);
 public:
+	// 获取收费类型列表
+	ENDPOINT_INFO(queryAnalysisArrearsFeeType) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("analysis-arrears.summary.query-fee-type"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsFeeTypeListJsonVO);
+	}
+	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-fee-type", queryAnalysisArrearsFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryAnalysisArrearsFeeType());
+	}
+
+	// 获取楼栋编号列表
+	ENDPOINT_INFO(queryAnalysisArrearsBuildingNum) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("analysis-arrears.summary.query-building-num"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsBuildingNumListJsonVO);
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
+	}
+	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-building-num", queryAnalysisArrearsBuildingNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuerySimple, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryAnalysisArrearsBuildingNum(userQuery));
+	}
+
 	// 获取未收情况列表
 	ENDPOINT_INFO(queryAnalysisArrearsBasic) {
 		// 定义接口标题
@@ -93,6 +125,8 @@ private:
 	AnalysisArrearsBasicPageJsonVO::Wrapper execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query);
 	AnalysisArrearsDetailPageJsonVO::Wrapper execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query);
 	AnalysisArrearsMonthPageJsonVO::Wrapper execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsFeeTypeListJsonVO::Wrapper execQueryAnalysisArrearsFeeType(void);
+	AnalysisArrearsBuildingNumListJsonVO::Wrapper execQueryAnalysisArrearsBuildingNum(const AnalysisArrearsQuerySimple::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)

@@ -41,3 +41,27 @@ AnalysisArrearsMonthPageJsonVO::Wrapper AnalysisArrearsController::execQueryAnal
 	jvo->success(result);
 	return jvo;
 }
+
+AnalysisArrearsFeeTypeListJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsFeeType(void)
+{
+	// 定义一个Service
+	AnalysisArrearsService service;
+	// 查询数据
+	auto result = service.listFeeType();
+	// 响应结果
+	auto jvo = AnalysisArrearsFeeTypeListJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}
+
+AnalysisArrearsBuildingNumListJsonVO::Wrapper AnalysisArrearsController::execQueryAnalysisArrearsBuildingNum(const AnalysisArrearsQuery::Wrapper& query)
+{
+	// 定义一个Service
+	AnalysisArrearsService service;
+	// 查询数据
+	auto result = service.listBuildingNum(query);
+	// 响应结果
+	auto jvo = AnalysisArrearsBuildingNumListJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}

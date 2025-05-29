@@ -20,12 +20,36 @@ std::string AnalysisArrearsDAO::queryConditionBuilder(const AnalysisArrearsQuery
 {
 	stringstream sqlCondition;
 	if (query->communityId) {
-		sqlCondition << " AND f.community_id=?";
+		sqlCondition << " AND f.community_id = ? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
 	}
 	if (query->buildingNum) {
-		sqlCondition << " AND f.floor_num=?";
+		sqlCondition << " AND f.floor_num = ? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->buildingNum.getValue(""));
 	}
 	return sqlCondition.str();
+}
+
+std::list<AnalysisArrearsDO> AnalysisArrearsDAO::selectFeeType(void)
+{
+	SqlParams params;
+	string sql = "SELECT name, fee_type_cd FROM store_fee_type";
+	// 执行查询
+	AnalysisArrearsFeeTypeMapper mapper;
+	cout << sql << endl;
+	return sqlSession->executeQuery<AnalysisArrearsDO>(sql, mapper, params);
+}
+
+std::list<AnalysisArrearsDO> AnalysisArrearsDAO::selectBuildingNum(const AnalysisArrearsQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT floor_num, floor_id FROM f_floor WHERE 1 = 1 ";
+	if (query->communityId) {
+		sql += "AND community_id = ? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	}
+	// 执行查询
+	AnalysisArrearsBuildingNumMapper mapper;
+	cout << sql << endl;
+	return sqlSession->executeQuery<AnalysisArrearsDO>(sql, mapper, params);
 }

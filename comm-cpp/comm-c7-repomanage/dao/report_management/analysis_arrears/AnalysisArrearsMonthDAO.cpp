@@ -19,11 +19,11 @@ std::string AnalysisArrearsMonthDAO::virtualMonthBuilder(const AnalysisArrearsQu
 		<< "and t.detail_id = '-1' ";
 	// 构建查询条件
 	if (query->feeType) {
-		sqlWith << " AND pf.fee_type_cd=? ";
+		sqlWith << " AND pf.fee_type_cd = ? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeType.getValue(""));
 	}
 	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params);
-	sqlWith << ")";
+	sqlWith << ") ";
 	return sqlWith.str();
 }
 
@@ -107,7 +107,7 @@ std::string AnalysisArrearsMonthDAO::selectMonthBuilder(const AnalysisArrearsQue
 	SQLPARAMS_PUSH(params, "s", std::string, currentTime.substr(0, 4) + "-01-01 00:00:00");
 
 	sqlCondition << "FROM f_floor f ";
-	sqlCondition << "WHERE 1=1";
+	sqlCondition << "WHERE 1 = 1 ";
 	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	return sqlCondition.str();
 }

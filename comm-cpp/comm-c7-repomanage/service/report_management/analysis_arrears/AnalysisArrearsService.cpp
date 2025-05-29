@@ -6,6 +6,42 @@
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
+AnalysisArrearsFeeTypeListDTO::Wrapper AnalysisArrearsService::listFeeType(void)
+{
+	// 构建返回对象
+	auto page = AnalysisArrearsFeeTypeListDTO::createShared();
+	// 查询数据总条数
+	AnalysisArrearsDAO dao;
+	
+	list<AnalysisArrearsDO> result = dao.selectFeeType();
+	// 将DO转换成DTO
+	for (AnalysisArrearsDO sub : result)
+	{
+		auto dto = AnalysisArrearsFeeTypeDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, feeType, FeeType, feeTypeName, FeeTypeName);
+		page->addData(dto);
+	}
+	return page;
+}
+
+AnalysisArrearsBuildingNumListDTO::Wrapper AnalysisArrearsService::listBuildingNum(const AnalysisArrearsQuerySimple::Wrapper& query)
+{
+	// 构建返回对象
+	auto page = AnalysisArrearsBuildingNumListDTO::createShared();
+	// 查询数据总条数
+	AnalysisArrearsDAO dao;
+
+	list<AnalysisArrearsDO> result = dao.selectBuildingNum(query);
+	// 将DO转换成DTO
+	for (AnalysisArrearsDO sub : result)
+	{
+		auto dto = AnalysisArrearsBuildingNumDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, buildingNum, BuildingNum, buildingId, BuildingId);
+		page->addData(dto);
+	}
+	return page;
+}
+
 AnalysisArrearsBasicListPageDTO::Wrapper AnalysisArrearsService::listAllBasic(const AnalysisArrearsQuery::Wrapper& query)
 {
 	// 构建返回对象

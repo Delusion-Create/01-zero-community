@@ -24,5 +24,9 @@ public:
 	std::string queryConditionBuilder(const AnalysisArrearsQuery::Wrapper& query, SqlParams& params);
 	// 获取服务器当前日期
 	std::string getCurrentTime(void);
+	// 获取收费类型列表
+	std::list<AnalysisArrearsDO> selectFeeType(void);
+
+	std::list<AnalysisArrearsDO> selectBuildingNum(const AnalysisArrearsQuerySimple::Wrapper& query);
 };
 #endif // !_ANALYSISARREARS_DAO_

@@ -30,5 +30,20 @@ class AnalysisArrearsQuery : public PageQuery
 		info->description = ZH_WORDS_GETTER("analysis-arrears.field.community-id");
 	}
 };
+
+/**
+ * 简单查询对象
+ * 用于查询收费类型和楼栋编号列表
+ */
+class AnalysisArrearsQuerySimple : public PageQuery
+{
+	DTO_INIT(AnalysisArrearsQuery, PageQuery);
+	// 小区id communityId
+	DTO_FIELD(String, communityId);
+	DTO_FIELD_INFO(communityId) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.community-id");
+	}
+};
+
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_ANALYSISARREARS_QUERY_H_

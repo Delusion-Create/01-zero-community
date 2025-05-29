@@ -30,11 +30,11 @@ std::string AnalysisArrearsDetailDAO::virtualDetailBuilder(const AnalysisArrears
 		<< "and t.detail_id = '-1' ";
 	// 构建查询条件
 	if (query->feeType) {
-		sqlWith << " AND pf.fee_type_cd=? ";
+		sqlWith << " AND pf.fee_type_cd = ? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeType.getValue(""));
 	}
 	sqlWith << AnalysisArrearsDAO::queryConditionBuilder(query, params);
-	sqlWith << ")";
+	sqlWith << ") ";
 	return sqlWith.str();
 }
 
@@ -75,7 +75,7 @@ std::string AnalysisArrearsDetailDAO::selectDetailBuilder(const AnalysisArrearsQ
 	sqlCondition << "FROM detail d "
 				 << "INNER JOIN f_floor f "
 				 << "ON d.fn = f.floor_num ";
-	sqlCondition << "WHERE 1=1 ";
+	sqlCondition << "WHERE 1 = 1 ";
 	sqlCondition << AnalysisArrearsDAO::queryConditionBuilder(query, params);
 	return sqlCondition.str();
 }

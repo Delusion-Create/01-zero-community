@@ -16,6 +16,10 @@ public:
 	AnalysisArrearsBasicListPageDTO::Wrapper listAllBasic(const AnalysisArrearsQuery::Wrapper& query);
 	AnalysisArrearsDetailListPageDTO::Wrapper listAllDetail(const AnalysisArrearsQuery::Wrapper& query);
 	AnalysisArrearsMonthListPageDTO::Wrapper listAllMonth(const AnalysisArrearsQuery::Wrapper& query);
+	// 查询收费类型列表
+	AnalysisArrearsFeeTypeListDTO::Wrapper listFeeType(void);
+	// 查询楼栋编号列表
+	AnalysisArrearsBuildingNumListDTO::Wrapper listBuildingNum(const AnalysisArrearsQuerySimple::Wrapper& query);
 };
 
 #endif // !_ANALYSIS_ARREARS_SERVICE_H_

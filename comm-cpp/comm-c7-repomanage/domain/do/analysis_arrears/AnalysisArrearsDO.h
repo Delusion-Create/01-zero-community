@@ -12,6 +12,15 @@ class AnalysisArrearsDO
 	* 只有字段注释表示该字段为查询所需要的字段
 	*/
 
+	// 费用类型 fee_type_cd
+	CC_SYNTHESIZE(std::string, feeType, FeeType);
+	
+	// 费用类型 fee_type_name
+	CC_SYNTHESIZE(std::string, feeTypeName, FeeTypeName);
+	
+	// 楼栋id floor_id
+	CC_SYNTHESIZE(std::string, buildingId, BuildingId);
+
 	/**
 	 *	building_room表
 	 */

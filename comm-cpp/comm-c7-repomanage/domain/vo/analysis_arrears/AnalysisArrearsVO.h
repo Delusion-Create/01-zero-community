@@ -8,6 +8,24 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+// 楼栋编号列表显示JsonVO，用于响应给客户端的Json对象
+class AnalysisArrearsBuildingNumListJsonVO : public JsonVO<AnalysisArrearsBuildingNumListDTO::Wrapper> {
+	DTO_INIT(AnalysisArrearsBuildingNumListJsonVO, JsonVO<AnalysisArrearsBuildingNumListDTO::Wrapper>);
+};
+
+class AnalysisArrearsBuildingNumJsonVO : public JsonVO<AnalysisArrearsBuildingNumDTO::Wrapper> {
+	DTO_INIT(AnalysisArrearsBuildingNumJsonVO, JsonVO<AnalysisArrearsBuildingNumDTO::Wrapper>);
+};
+
+// 收费类型列表显示JsonVO，用于响应给客户端的Json对象
+class AnalysisArrearsFeeTypeListJsonVO : public JsonVO<AnalysisArrearsFeeTypeListDTO::Wrapper> {
+	DTO_INIT(AnalysisArrearsFeeTypeListJsonVO, JsonVO<AnalysisArrearsFeeTypeListDTO::Wrapper>);
+};
+
+class AnalysisArrearsFeeTypeJsonVO : public JsonVO<AnalysisArrearsFeeTypeDTO::Wrapper> {
+	DTO_INIT(AnalysisArrearsFeeTypeJsonVO, JsonVO<AnalysisArrearsFeeTypeDTO::Wrapper>);
+};
+
 /**
  * 欠费分析未收情况表
  */

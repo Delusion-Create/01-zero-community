@@ -6,6 +6,39 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+// 楼栋号查询DTO
+class AnalysisArrearsBuildingNumDTO : public oatpp::DTO
+{
+	DTO_INIT(AnalysisArrearsBuildingNumDTO, DTO);
+	// 楼栋id
+	DTO_FIELD(String, buildingId);
+	DTO_FIELD_INFO(buildingId) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-id");
+	}
+
+	// 楼栋号
+	DTO_FIELD(String, buildingNum);
+	DTO_FIELD_INFO(buildingNum) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num");
+	}
+};
+
+// 收费类型列表DTO
+class AnalysisArrearsFeeTypeDTO : public oatpp::DTO
+{
+	DTO_INIT(AnalysisArrearsFeeTypeDTO, DTO);
+	// 收费类型编号
+	DTO_FIELD(String, feeType);
+	DTO_FIELD_INFO(feeType) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-type");
+	}
+	// 收费类型名称
+	DTO_FIELD(String, feeTypeName);
+	DTO_FIELD_INFO(feeTypeName) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-type-name");
+	}
+};
+
 // 未收情况表DTO
 class AnalysisArrearsBasicDTO : public oatpp::DTO
 {
@@ -117,6 +150,34 @@ class AnalysisArrearsDetailListPageDTO : public PageDTO<AnalysisArrearsDetailDTO
 class AnalysisArrearsMonthListPageDTO : public PageDTO<AnalysisArrearsMonthDTO::Wrapper>
 {
 	DTO_INIT(AnalysisArrearsMonthListPageDTO, PageDTO<AnalysisArrearsMonthDTO::Wrapper>);
+};
+
+class AnalysisArrearsBuildingNumListDTO : public oatpp::DTO
+{
+	DTO_INIT(AnalysisArrearsBuildingNumListDTO, DTO);
+	// 楼栋号列表
+	DTO_FIELD(List<AnalysisArrearsBuildingNumDTO::Wrapper>, rows) = {};
+	DTO_FIELD_INFO(rows) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.building-num-list");
+	}
+public:
+	void addData(AnalysisArrearsBuildingNumDTO::Wrapper data) {
+		this->rows->push_back(data);
+	}
+};
+
+class AnalysisArrearsFeeTypeListDTO : public oatpp::DTO
+{
+	DTO_INIT(AnalysisArrearsFeeTypeListDTO, DTO);
+	// 收费类型列表
+	DTO_FIELD(List<AnalysisArrearsFeeTypeDTO::Wrapper>, rows) = {};
+	DTO_FIELD_INFO(rows) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.fee-type-list");
+	}
+public:
+	void addData(AnalysisArrearsFeeTypeDTO::Wrapper data) {
+		this->rows->push_back(data);
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)
