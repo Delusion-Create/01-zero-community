@@ -30,11 +30,11 @@ class OwnerDetailService
 {
 public:
 	// 分页查询所有数据
-	OwnerDetailPageDTO::Wrapper listAll(const OwnerDetailQuery::Wrapper& query);
+	OwnerDetailPageDTO::Wrapper OwnerDetail_listAll(const OwnerDetailQuery::Wrapper& query);
 	// 保存数据
-	std::string add_saveData(const OwnerDetailAddDTO::Wrapper& dto);
+	std::string OwnerDetail_add_saveData(const OwnerDetailAddDTO::Wrapper& dto);
 	// 撤销
-	std::string undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto);
+	std::string OwnerDetail_undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto);
 };
 
 #endif // !_OWNERDETAILSERVICE_H_

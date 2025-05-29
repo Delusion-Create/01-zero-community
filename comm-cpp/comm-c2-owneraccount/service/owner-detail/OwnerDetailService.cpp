@@ -24,7 +24,7 @@
 #include "SimpleDateTimeFormat.h"
 #include "id/SnowFlake.h"
 
-OwnerDetailPageDTO::Wrapper OwnerDetailService::listAll(const OwnerDetailQuery::Wrapper& query)
+OwnerDetailPageDTO::Wrapper OwnerDetailService::OwnerDetail_listAll(const OwnerDetailQuery::Wrapper& query)
 {
 	
 	// 构建返回对象
@@ -34,7 +34,7 @@ OwnerDetailPageDTO::Wrapper OwnerDetailService::listAll(const OwnerDetailQuery::
 
 	// 查询数据总条数
 	OwnerDetailDAO dao;
-	uint64_t count = dao.count(query);
+	uint64_t count = dao.OwnerDetail_count(query);
 	if (count <= 0)
 	{
 		return pages;
@@ -43,7 +43,7 @@ OwnerDetailPageDTO::Wrapper OwnerDetailService::listAll(const OwnerDetailQuery::
 	// 分页查询数据
 	pages->total = count;
 	pages->calcPages();
-	list<OwnerDetailDO> result = dao.selectWithPage(query);
+	list<OwnerDetailDO> result = dao.OwnerDetail_selectWithPage(query);
 	
 	// 将DO转换成DTO
 	for (OwnerDetailDO sub : result)
@@ -62,7 +62,7 @@ OwnerDetailPageDTO::Wrapper OwnerDetailService::listAll(const OwnerDetailQuery::
 }
 
 
-std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& dto)
+std::string OwnerDetailService::OwnerDetail_add_saveData(const OwnerDetailAddDTO::Wrapper& dto)
 {
 	// 雪花算法生成ID
 	SnowFlake sf(1, 1);
@@ -74,7 +74,7 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	data_a.setAmount(dto->receivable_amount.getValue({}));
 	// 执行数据修改
 	OwnerDetailDAO dao_a;
-	dao_a.add_update_account(data_a);
+	dao_a.OwnerDetail_add_update_account(data_a);
 
 	// 对account_detail和account_receipt的新增数据
 	// 组装DO数据
@@ -150,14 +150,17 @@ std::string OwnerDetailService::add_saveData(const OwnerDetailAddDTO::Wrapper& d
 	// 执行数据添加
 	//account_detail表
 	OwnerDetailDAO dao_ad;
-	dao_ad.add_insert_account_detail(data_ad);
+	dao_ad.OwnerDetail_add_insert_account_detail(data_ad);
 	//account_receipt表
 	OwnerDetailDAO dao_ar;
-	return dao_ar.add_insert_account_receipt(data_ar) == 1 ? data_ar.getArId() : "";
+	return dao_ar.OwnerDetail_add_insert_account_receipt(data_ar) == 1 ? data_ar.getArId() : "";
 }
 
-std::string OwnerDetailService::undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto)
+std::string OwnerDetailService::OwnerDetail_undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto)
 {
+	//运行结果
+	std::string new_detail_id;
+
 	// 雪花算法生成ID
 	SnowFlake sf(1, 1);
 
@@ -204,10 +207,25 @@ std::string OwnerDetailService::undo_saveData(const OwnerDetailUndoDTO::Wrapper&
 	data_ad.setCreateTime(SimpleDateTimeFormat::format());
 
 	// 执行
+
+	// account_detail表添加
+	OwnerDetailDAO dao_ad;
+	//dao_ad.OwnerDetail_undo_insert_account_detail(data_ad) == 1 ? data_ad.getDetailId() : "";
+	if (dao_ad.OwnerDetail_undo_insert_account_detail(data_ad) == 1) {
+		new_detail_id = data_ad.getDetailId();
+	}
+	else {
+		new_detail_id = "";
+		return new_detail_id;
+	}
+	//account_detail表修改
+	OwnerDetailDAO dao_ad_u;
+	dao_ad_u.OwnerDetail_undo_update_account_detail(data_ad);
+
 	// account表
 	OwnerDetailDAO dao_a;
-	dao_a.undo_update_account(data_ad);
-	// account_detail表
-	OwnerDetailDAO dao_ad;
-	return dao_ad.undo_insert_account_detail(data_ad) == 1 ? data_ad.getDetailId() : "";
+	dao_a.OwnerDetail_undo_update_account(data_ad);
+
+	//返回运行结果（新id）
+	return new_detail_id;
 }

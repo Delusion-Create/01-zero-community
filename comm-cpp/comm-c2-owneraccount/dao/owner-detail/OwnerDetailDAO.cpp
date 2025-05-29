@@ -22,7 +22,7 @@
 #include "OwnerDetailMapper.h"
 #include <sstream>
 
-std::string OwnerDetailDAO::queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params)
+std::string OwnerDetailDAO::OwnerDetail_queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
@@ -39,17 +39,17 @@ std::string OwnerDetailDAO::queryConditionBuilder_count(const OwnerDetailQuery::
 	return sqlCondition.str();
 }
 
-uint64_t OwnerDetailDAO::count(const OwnerDetailQuery::Wrapper& query)
+uint64_t OwnerDetailDAO::OwnerDetail_count(const OwnerDetailQuery::Wrapper& query)
 {
 	SqlParams params;
 	string sql = "SELECT COUNT(*) FROM account_detail, account, t_dict";	
 	// 构建查询条件
-	sql += queryConditionBuilder_count(query, params);
+	sql += OwnerDetail_queryConditionBuilder_count(query, params);
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
 
-std::string OwnerDetailDAO::queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params)
+std::string OwnerDetailDAO::OwnerDetail_queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
@@ -67,7 +67,7 @@ std::string OwnerDetailDAO::queryConditionBuilder_select(const OwnerDetailQuery:
 	return sqlCondition.str();
 }
 
-std::list<OwnerDetailDO> OwnerDetailDAO::selectWithPage(const OwnerDetailQuery::Wrapper& query)
+std::list<OwnerDetailDO> OwnerDetailDAO::OwnerDetail_selectWithPage(const OwnerDetailQuery::Wrapper& query)
 {
 	//detail_type_text:626014-626015
 	SqlParams params;
@@ -75,7 +75,7 @@ std::list<OwnerDetailDO> OwnerDetailDAO::selectWithPage(const OwnerDetailQuery::
 		"SELECT account_detail.detail_id, account_detail.order_id, account.acct_name, account_detail.detail_type, account_detail.amount, account_detail.create_time,account_detail.remark,t_dict.name FROM account_detail, account, t_dict"
 	;
 	// 构建查询条件
-	sql += queryConditionBuilder_select(query, params);
+	sql += OwnerDetail_queryConditionBuilder_select(query, params);
 	// 构建排序语句
 	sql += " ORDER BY account_detail.create_time DESC, account_detail.detail_id DESC ";
 	// 构建分页条件
@@ -86,7 +86,7 @@ std::list<OwnerDetailDO> OwnerDetailDAO::selectWithPage(const OwnerDetailQuery::
 	return sqlSession->executeQuery<OwnerDetailDO>(sql, mapper, params);
 }
 
-int OwnerDetailDAO::add_insert_account_detail(const OwnerDetailDO& iObj)
+int OwnerDetailDAO::OwnerDetail_add_insert_account_detail(const OwnerDetailDO& iObj)
 {
 	//account_detail表
 	string sql_account_detail = 
@@ -99,7 +99,7 @@ int OwnerDetailDAO::add_insert_account_detail(const OwnerDetailDO& iObj)
 	);
 }
 
-int OwnerDetailDAO::add_insert_account_receipt(const OwnerDetailDO& iObj)
+int OwnerDetailDAO::OwnerDetail_add_insert_account_receipt(const OwnerDetailDO& iObj)
 {
 	//account_receipt表
 	string sql_account_receipt =
@@ -112,7 +112,7 @@ int OwnerDetailDAO::add_insert_account_receipt(const OwnerDetailDO& iObj)
 	);
 }
 
-int OwnerDetailDAO::add_update_account(const OwnerDetailDO& uObj)
+int OwnerDetailDAO::OwnerDetail_add_update_account(const OwnerDetailDO& uObj)
 {
 	string sql = "UPDATE `account` a1 JOIN (SELECT acct_id FROM `account` WHERE link=? AND acct_name=?) a2 ON a1.acct_id=a2.acct_id SET a1.amount=a1.amount+?";
 	return sqlSession->executeUpdate(sql,
@@ -120,7 +120,7 @@ int OwnerDetailDAO::add_update_account(const OwnerDetailDO& uObj)
 	);
 }
 
-int OwnerDetailDAO::undo_update_account(const OwnerDetailDO& uObj)
+int OwnerDetailDAO::OwnerDetail_undo_update_account(const OwnerDetailDO& uObj)
 {
 	string sql = 
 		"UPDATE account a JOIN (SELECT acct_id,amount FROM account_detail WHERE detail_id=?) d ON a.acct_id=d.acct_id SET a.amount=a.amount-d.amount WHERE a.acct_id=d.acct_id"
@@ -130,11 +130,21 @@ int OwnerDetailDAO::undo_update_account(const OwnerDetailDO& uObj)
 	);
 }
 
-int OwnerDetailDAO::undo_insert_account_detail(const OwnerDetailDO& iObj)
+int OwnerDetailDAO::OwnerDetail_undo_update_account_detail(const OwnerDetailDO& uObj)
+{
+	string sql =
+		"UPDATE account_detail SET detail_type='3003' WHERE detail_id=?"
+		;
+	return sqlSession->executeUpdate(sql,
+		"%s", uObj.getPreDetailId()
+	);
+}
+
+int OwnerDetailDAO::OwnerDetail_undo_insert_account_detail(const OwnerDetailDO& iObj)
 {
 	//account_detail表
 	string sql_account_detail =
-		"INSERT INTO `account_detail` (`acct_id`, `amount`, `obj_id`, `detail_id`,  `detail_type`, `rel_acct_id`, `obj_type`, `order_id`, `b_id`, `remark`, `create_time`, `status_cd`) SELECT acct_id, amount, obj_id, ? AS detail_id, ? AS detail_type, ? AS rel_acct_id, obj_type, ? AS order_id, ? AS b_id, ? AS remark, ? AS create_time, ? AS status_cd FROM account_detail WHERE detail_id = ?"
+		"INSERT INTO `account_detail` (`acct_id`, `amount`, `obj_id`, `obj_type`, `detail_id`,  `detail_type`, `rel_acct_id`, `order_id`, `b_id`, `remark`, `create_time`, `status_cd`) SELECT a.acct_id, a.amount, a.obj_id, a.obj_type, ? AS detail_id, ? AS detail_type, ? AS rel_acct_id, ? AS order_id, ? AS b_id, ? AS remark, ? AS create_time, ? AS status_cd FROM account_detail a WHERE (a.detail_id=? AND (SELECT amount FROM account WHERE acct_id=a.acct_id)>=a.amount)"
 	;
 	return sqlSession->executeUpdate(
 		sql_account_detail,

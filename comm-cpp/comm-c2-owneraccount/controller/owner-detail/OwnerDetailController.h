@@ -32,7 +32,7 @@ public:
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, OwnerDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
-		API_HANDLER_RESP_VO(execQueryAll(query));
+		API_HANDLER_RESP_VO(OwnerDetail_execQueryAll(query));
 	}
 	
 	// 预存（新增）接口描述
@@ -47,7 +47,7 @@ public:
 
 private:
 	// 账户明细分页查询数据
-	OwnerDetailPageJsonVO::Wrapper execQueryAll(const OwnerDetailQuery::Wrapper& query);
+	OwnerDetailPageJsonVO::Wrapper OwnerDetail_execQueryAll(const OwnerDetailQuery::Wrapper& query);
 
 	// 预存（新增）数据
 	StringJsonVO::Wrapper execAddOwnerDetail(const OwnerDetailAddDTO::Wrapper& dto, const PayloadDTO& payload);

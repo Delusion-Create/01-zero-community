@@ -38,23 +38,25 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
-	inline std::string queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string OwnerDetail_queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string OwnerDetail_queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
 
 public:
 	// 统计数据条数
-	uint64_t count(const OwnerDetailQuery::Wrapper& query);
+	uint64_t OwnerDetail_count(const OwnerDetailQuery::Wrapper& query);
 	// 分页查询数据
-	std::list<OwnerDetailDO> selectWithPage(const OwnerDetailQuery::Wrapper& query);
+	std::list<OwnerDetailDO> OwnerDetail_selectWithPage(const OwnerDetailQuery::Wrapper& query);
 	// 预存操作-向account_detail表中插入数据
-	int add_insert_account_detail(const OwnerDetailDO& iObj);
+	int OwnerDetail_add_insert_account_detail(const OwnerDetailDO& iObj);
 	// 预存操作-向account_receipt插入数据
-	int add_insert_account_receipt(const OwnerDetailDO& iObj);
+	int OwnerDetail_add_insert_account_receipt(const OwnerDetailDO& iObj);
 	// 预存操作-在account表中修改数据
-	int add_update_account(const OwnerDetailDO& uObj);
+	int OwnerDetail_add_update_account(const OwnerDetailDO& uObj);
 	// 撤销操作-在account表中修改数据
-	int undo_update_account(const OwnerDetailDO& uObj);
+	int OwnerDetail_undo_update_account(const OwnerDetailDO& uObj);
+	// 撤销操作-在account_detail表中修改原预存的数据（3003）
+	int OwnerDetail_undo_update_account_detail(const OwnerDetailDO& uObj);
 	// 撤销操作-向account_detail表中插入数据
-	int undo_insert_account_detail(const OwnerDetailDO& iObj);
+	int OwnerDetail_undo_insert_account_detail(const OwnerDetailDO& iObj);
 };
 #endif // !_OWNERDETAILDAO_H_

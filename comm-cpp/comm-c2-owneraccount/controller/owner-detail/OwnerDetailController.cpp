@@ -5,7 +5,7 @@
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-OwnerDetailPageJsonVO::Wrapper OwnerDetailController::execQueryAll(const OwnerDetailQuery::Wrapper& query)
+OwnerDetailPageJsonVO::Wrapper OwnerDetailController::OwnerDetail_execQueryAll(const OwnerDetailQuery::Wrapper& query)
 {
 	
 	// 定义返回数据对象
@@ -22,7 +22,7 @@ OwnerDetailPageJsonVO::Wrapper OwnerDetailController::execQueryAll(const OwnerDe
 	// 定义一个Service
 	OwnerDetailService service;
 	// 查询数据
-	auto result = service.listAll(query);
+	auto result = service.OwnerDetail_listAll(query);
 	// 响应结果
 	jvo->success(result);
 	
@@ -64,7 +64,7 @@ StringJsonVO::Wrapper OwnerDetailController::execAddOwnerDetail(const OwnerDetai
 	OwnerDetailService service;
 
 	dto->setPayload(&payload);
-	std::string id = service.add_saveData(dto);
+	std::string id = service.OwnerDetail_add_saveData(dto);
 	if (id != "") {
 		jvo->success(id);
 	}
@@ -86,7 +86,7 @@ StringJsonVO::Wrapper OwnerDetailController::execUndoOwnerDetail(const OwnerDeta
 	OwnerDetailService service;
 
 	dto->setPayload(&payload);
-	std::string id = service.undo_saveData(dto);
+	std::string id = service.OwnerDetail_undo_saveData(dto);
 	if (id != "") {
 		jvo->success(id);
 	}
