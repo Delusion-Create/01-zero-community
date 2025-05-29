@@ -2,8 +2,8 @@
 #ifndef _WATERMETERVO_H_
 #define _WATERMETERVO_H_
 
-#include "../GlobalInclude.h"
-#include "../dto/WaterMeterDTO.h"
+#include "../../GlobalInclude.h"
+#include "../../dto/meterwater/WaterMeterDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 

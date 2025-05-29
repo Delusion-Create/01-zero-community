@@ -21,9 +21,9 @@
 #define _WATERMETERCONTROLLER_H_
 
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/query/WaterMeterQuery.h"
-#include "domain/dto/WaterMeterDTO.h"
-#include "domain/vo/WaterMeterVO.h"
+#include "domain/query/meterwater/WaterMeterQuery.h"
+#include "domain/dto/meterwater/WaterMeterDTO.h"
+#include "domain/vo/meterwater/WaterMeterVO.h"
 
 
 
@@ -54,7 +54,14 @@ public:
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));
 
 	// 定义删除水电抄表接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("remove.summary"), removeMeter, ListJsonVO<String>::Wrapper);
+	ENDPOINT_INFO(removeMeter) {
+		// 定义接口通用信息
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("remove.summary"), WaterMeterPageJsonVO::Wrapper);
+		
+		API_DEF_ADD_AUTH();
+		// 定义其他查询参数描述
+		API_DEF_ADD_RSP_JSON(ListJsonVO<String>::Wrapper, true);
+	}
 	// 定义删除水电抄表接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/watermeter/remove-meter", removeMeter, BODY_DTO(List<String>, remove), executeRemoveMeter(remove));
 

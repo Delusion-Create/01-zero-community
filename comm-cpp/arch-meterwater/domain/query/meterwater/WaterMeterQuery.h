@@ -2,7 +2,7 @@
 #ifndef _WATERMETERQUERY_H_
 #define _WATERMETERQUERY_H_
 
-#include "../GlobalInclude.h"
+#include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)

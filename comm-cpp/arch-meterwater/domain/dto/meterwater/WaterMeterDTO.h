@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _WATERMETERDTO_H_
 #define _WATERMETERDTO_H_
-#include "../GlobalInclude.h"
+#include "../../GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
