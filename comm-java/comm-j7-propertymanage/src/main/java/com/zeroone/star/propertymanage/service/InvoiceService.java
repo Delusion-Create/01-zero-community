@@ -2,7 +2,9 @@ package com.zeroone.star.propertymanage.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
@@ -13,7 +15,7 @@ import com.zeroone.star.propertymanage.entity.Invoice;
 
 import java.util.List;
 
-public interface InvoiceService extends IService<Invoice> {
+public interface InvoiceService  {
    /**
    * 获取发票列表
    * @param query 查询参数
@@ -29,4 +31,11 @@ public interface InvoiceService extends IService<Invoice> {
    */
    Invoice getInvoiceDetail(String applyId, String communityId);
 
+
+   /**
+   * 获取发票详情----开票明细
+   * @param
+   * @return 发票详情
+   */
+   List<InvoiceDetailsDTO> listInvoiceDetails(InvoiceDetailsQuery details);
 }

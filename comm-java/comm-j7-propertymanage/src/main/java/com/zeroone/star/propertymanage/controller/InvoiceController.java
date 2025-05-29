@@ -2,13 +2,16 @@ package com.zeroone.star.propertymanage.controller;
 
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
@@ -50,6 +53,7 @@ public class InvoiceController implements InvoiceApis {
     @Override
     public JsonVO<PageDTO<QueryInvoiceDTO>> queryInvoice(InvoiceQuery query) {
         List<QueryInvoiceDTO> dataList = invoiceService.listInvoice(query);
+        System.out.println(dataList);
         PageDTO<QueryInvoiceDTO> pageData = new PageDTO<>();
         pageData.setPageIndex(query.getPageIndex());
         pageData.setPageSize(query.getPageSize());
@@ -75,11 +79,26 @@ public class InvoiceController implements InvoiceApis {
     @Override
     public JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId, String communityId) {
         Invoice invoice = invoiceService.getInvoiceDetail(applyId, communityId);
-
         QueryInvoiceDTO invoiceDetail =new QueryInvoiceDTO();
         BeanUtils.copyProperties(invoice, invoiceDetail);
         return JsonVO.success(invoiceDetail);
     }
+
+    @ApiOperation(value = "发票详情----开票明细")
+    @GetMapping("/query-invoice-details")
+    @Override
+    public JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery details) {
+        List<InvoiceDetailsDTO> dataList = invoiceService.listInvoiceDetails(details);
+        System.out.println("查询参数details：" + dataList);
+        PageDTO<InvoiceDetailsDTO> pageData = new PageDTO<>();
+        pageData.setPageIndex(details.getPageIndex());
+        pageData.setPageSize(details.getPageSize());
+        pageData.setTotal((long) dataList.size());
+        pageData.setPages(dataList.size() / details.getPageSize() + 1);
+        pageData.setRows(dataList);
+        return JsonVO.success(pageData);
+    }
+
 
     /**
      * 申请发票

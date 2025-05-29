@@ -51,4 +51,14 @@
         and oi.community_id = #{communityId}
     </select>
 
+
+        <select id="selectInvoiceDetails"
+            resultType="com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO">
+        select item_id,apply_id,community_id,item_amount,item_name,item_obj_id,item_type,pay_time,remark,status_cd
+        from invoice_apply_item
+        where
+            apply_id = #{applyId}
+          and community_id = #{communityId}
+    </select>
+
 </mapper>
