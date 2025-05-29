@@ -76,15 +76,58 @@ std::list<PayRemainBuDO> PayRemainBuDAO::selectWithPage(const PayRemainBuQuery::
     return sqlSession->executeQuery<PayRemainBuDO>(sql, mapper, params);
 }
 // 插入数据
+// 插入方法
 int PayRemainBuDAO::insert(const PayRemainBuDO& iObj)
 {
-    // 确保SQL语法正确
-    string sql = "INSERT INTO `owe_fee_callable` (`ofc_id`, `owner_name`, `payer_obj_name`, "
-        "`fee_name`, `amountd_owed`, `start_time`, `callable_way`, `staff_name`, `state`, "
-        "`remark`, `create_time`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    return sqlSession->executeUpdate(sql, "%d%s%s%s%d%s%s%s%s%s%s", iObj.getOfc_Id(),
-                                    iObj.getOwner_Name(), iObj.getPayer_Obj_Name(), iObj.getFee_Name(),
-                                    iObj.getAmountd_Owed(), iObj.getStart_Time(), iObj.getCallable_Way(),
-                                    iObj.getStaff_Name(), iObj.getState(), iObj.getRemark(),iObj.getCreate_Time());
+    // 更新SQL插入语句，添加所有新字段
+    string sql = R"(
+        INSERT INTO `owe_fee_callable` (
+            `ofc_id`, 
+            `community_id`,    -- 新增字段
+            `owner_name`, 
+            `owner_id`,        -- 新增字段
+            `payer_obj_name`,
+            `payer_obj_id`,    -- 新增字段
+            `config_id`,       -- 新增字段
+            `fee_id`,          -- 新增字段
+            `fee_name`,
+            `payer_obj_type`,  -- 新增字段
+            `amountd_owed`, 
+            `start_time`, 
+            `callable_way`, 
+            `staff_id`,        -- 新增字段
+            `staff_name`, 
+            `state`, 
+            `end_time`,        -- 新增字段
+            `remark`, 
+            `create_time`,
+            `status_cd`        -- 新增字段
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    )";
 
+    // 执行更新，添加所有新字段
+    return sqlSession->executeUpdate(
+        sql,
+        "%d%s%s%s%s%s%s%s%s%s%d%s%s%s%s%s%s%s%s%s",
+        iObj.getOfc_Id(),
+        iObj.getCommunity_Id(),    // 新增
+        iObj.getOwner_Name(),
+        iObj.getOwner_Id(),        // 新增
+        iObj.getPayer_Obj_Name(),
+        iObj.getPayer_Obj_Id(),    // 新增
+        iObj.getConfig_Id(),       // 新增
+        iObj.getFee_Id(),          // 新增
+        iObj.getFee_Name(),
+        iObj.getPayer_Obj_Type(),  // 新增
+        iObj.getAmountd_Owed(),
+        iObj.getStart_Time(),
+        iObj.getCallable_Way(),
+        iObj.getStaff_Id(),        // 新增
+        iObj.getStaff_Name(),
+        iObj.getState(),
+        iObj.getEnd_Time(),        // 新增
+        iObj.getRemark(),
+        iObj.getCreate_Time(),
+        iObj.getStatus_Cd()        // 新增
+    );
 }

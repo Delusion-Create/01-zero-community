@@ -31,6 +31,16 @@ class PayRemainBuDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("Bupayremind.field.remark"));
 	//创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("Bupayremind.field.create_time"));
+	// 新增字段
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("common.field.community_id"));
+	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("bupayremind.field.owner_id"));
+	API_DTO_FIELD_DEFAULT(String, payer_obj_id, ZH_WORDS_GETTER("bupayremind.field.payer_obj_id"));
+	API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("bupayremind.field.config_id"));
+	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("bupayremind.field.fee_id"));
+	API_DTO_FIELD_DEFAULT(String, payer_obj_type, ZH_WORDS_GETTER("bupayremind.field.payer_obj_type"));
+	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("bupayremind.field.staff_id"));
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("bupayremind.field.end_time"));
+	API_DTO_FIELD_DEFAULT(String, status_cd, ZH_WORDS_GETTER("bupayremind.field.status_cd"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
