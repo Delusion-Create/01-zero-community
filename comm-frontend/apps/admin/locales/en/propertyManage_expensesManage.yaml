@@ -35,3 +35,15 @@ discount-setting:
   discountName: discount name
   discountType: discount type
   ruleName: rule name
+
+# 车辆收费
+vehicle-charge:
+  vehicleSpaceNumber: vehicle space number
+  vehicleLicensePlate: vehicle license plate
+  ownerName: owner name
+  vehicleSpaceStatus: vehicle space status
+  customTemplate: custom template
+  customCreate: custom create
+  batchCreate: batch create
+  monthlyCardPurchase: monthly card purchase
+  viewFee: view fee

@@ -31,62 +31,179 @@ const tableData = ref<车辆收费_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "车牌号",
+		label: "车牌号",
+		width: 200,
+		fixed: true,
+	},
+	{
+		prop: "停车场(单位:号)",
+		label: "停车场(单位:号)",
+		width: 200,
+	},
+	{
+		prop: "车位(单位:号)",
+		label: "车位(单位:号)",
+		width: 200,
+	},
+	{
+		prop: "业主名称",
+		label: "业主名称",
+		width: 200,
+	},
+	{
+		prop: "联系方式",
+		label: "联系方式",
+		width: 200,
+	},
+	{
+		prop: "车位状态",
+		label: "车位状态",
+		width: 200,
+	},
+	{
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
 	data: tableData.value,
-	columns: [
-		{
-			prop: "车牌号",
-			label: "车牌号",
-			width: 200,
-		},
-		{
-			prop: "停车场(单位:号)",
-			label: "停车场(单位:号)",
-			width: 200,
-		},
-		{
-			prop: "车位(单位:号)",
-			label: "车位(单位:号)",
-			width: 200,
-		},
-		{
-			prop: "业主名称",
-			label: "业主名称",
-			width: 200,
-		},
-		{
-			prop: "联系方式",
-			label: "联系方式",
-			width: 200,
-		},
-		{
-			prop: "车位状态",
-			label: "车位状态",
-			width: 200,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+	columns: [],
 });
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "车辆收费",
+	columns: columns.value,
+});
+/** 表格搜索栏组件 配置  */
+interface 车辆收费_列表查询_VO {
+	"停车场-车位"?: string;
+	车牌号?: string;
+	业主名称?: string;
+	车位状态?: string;
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 车辆收费_列表查询_VO = {
+	"停车场-车位": "",
+	车牌号: "",
+	业主名称: "",
+	车位状态: "",
+};
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//停车场-车位
+	{
+		prop: "停车场-车位",
+		label: transformI18n($t("propertyManage_expensesManage.vehicle-charge.vehicleSpaceNumber")),
+		valueType: "input",
+		// placeholder: "请填写停车场-车位，如 1-101",
+		// 框内固定显示
+	},
+	//车牌号
+	{
+		prop: "车牌号",
+		label: transformI18n($t("propertyManage_expensesManage.vehicle-charge.vehicleLicensePlate")),
+		valueType: "input",
+	},
+	//业主名称
+	{
+		prop: "业主名称",
+		label: transformI18n($t("propertyManage_expensesManage.vehicle-charge.ownerName")),
+		valueType: "input",
+	},
+	//车位状态
+	{
+		prop: "车位状态",
+		label: transformI18n($t("propertyManage_expensesManage.vehicle-charge.vehicleSpaceStatus")),
+		valueType: "select",
+		options: [
+			{ label: "正常", value: "正常" },
+			{ label: "欠费", value: "欠费" },
+			{ label: "车费释放", value: "车费释放" },
+		],
+	},
+]);
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	// columns: plusSearchColumns.value,
+	labelWidth: 180,
+	labelPosition: "right",
+	showNumber: 4,
+	autoPlaceholder: false,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>车辆收费</h2>
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="default">{{ transformI18n($t("查看收费")) }}</ElButton>
+		<!-- 表格搜索栏组件 -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- 只传递 plusSearchProps，不再单独传 columns -->
+		<!-- <PlusSearch v-model="plusSearchModel" v-bind="plusSearchProps" @search="handleSearch" /> -->
+
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<!-- 表格操作栏组件 -->
+			<template #buttons>
+				<ElButton type="primary">
+					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.customTemplate")) }}
+				</ElButton>
+				<ElButton type="primary">
+					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.customCreate")) }}
+				</ElButton>
+				<ElButton type="success">
+					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.batchCreate")) }}
+				</ElButton>
+				<ElButton type="success">
+					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.monthlyCardPurchase")) }}
+				</ElButton>
 			</template>
-		</PureTable>
+			<!-- 表格组件 -->
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+					<template #operation="{ row }">
+						<ElButton type="warning">
+							{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.viewFee")) }}
+						</ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
