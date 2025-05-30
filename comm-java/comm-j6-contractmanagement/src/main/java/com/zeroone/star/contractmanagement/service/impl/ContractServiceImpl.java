@@ -27,9 +27,11 @@ public class ContractServiceImpl extends ServiceImpl<ContractListMapper, Contrac
     public JsonVO<PageDTO<ContractListVO>> listContract(ContractQuery cquery) {
         LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
 
+        wrapper.eq(Contract::getStoreId,cquery.getStoreId());
+
         // 模糊查询名称
-        if (StringUtils.isNotBlank(cquery.getContractName())) {
-            wrapper.like(Contract::getContractName, cquery.getContractName());
+        if (StringUtils.isNotBlank(cquery.getContractNameLike())) {
+            wrapper.like(Contract::getContractName, cquery.getContractNameLike());
         }
 
         // 模糊查询编码
@@ -41,9 +43,6 @@ public class ContractServiceImpl extends ServiceImpl<ContractListMapper, Contrac
         if (StringUtils.isNotBlank(cquery.getContractType())) {
             wrapper.eq(Contract::getContractType, cquery.getContractType());
         }
-
-        // 过滤逻辑删除的数据
-        wrapper.eq(Contract::getStatusCd, 0);
 
         // 设置分页条件
         Page<Contract> contractPage = new Page<>(cquery.getPageIndex(), cquery.getPageSize());
@@ -60,10 +59,6 @@ public class ContractServiceImpl extends ServiceImpl<ContractListMapper, Contrac
 
         // 封装 PageDTO
         PageDTO<ContractListVO> pageDTO = new PageDTO<>();
-//        pageDTO.setTotal(resultPage.getTotal());
-//        pageDTO.setPages(resultPage.getPages());
-//        pageDTO.setPageIndex(resultPage.getCurrent());
-//        pageDTO.setPageSize(resultPage.getSize());
         pageDTO.setRows(contractlistVOS);
 
         return JsonVO.success(pageDTO);

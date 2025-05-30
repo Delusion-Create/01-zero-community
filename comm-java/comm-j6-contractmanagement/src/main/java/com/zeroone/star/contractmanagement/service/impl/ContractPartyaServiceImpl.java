@@ -28,36 +28,27 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
     @Override
     public boolean modifyContractPartya(ContractPartyaAddDTO contractpartyaaddDTO){
         UpdateWrapper<ContractPartya> updateWrapper = new UpdateWrapper<>();
-        updateWrapper.eq("partya_id", contractpartyaaddDTO.getPartyAid())
+        updateWrapper.eq("partya_id", contractpartyaaddDTO.getPartyaId())
                 .set("party_a", contractpartyaaddDTO.getPartyA())
                 .set("a_contacts", contractpartyaaddDTO.getAContacts())
                 .set("a_link", contractpartyaaddDTO.getALink());
-
         // 执行更新
         int update = contractPartyaMapper.update(null, updateWrapper);
-
         // 返回是否更新成功
         return update != 0;
     }
     @Override
-    public ContractPartya deleteContractPartya(ContractPartyaAddDTO contractpartyaaddDTO){
-        if (contractpartyaaddDTO.getPartyAid() == null) {
+    public String deleteContractPartya(ContractPartyaAddDTO contractpartyaaddDTO){
+        if (contractpartyaaddDTO.getPartyaId() == null) {
             throw new IllegalArgumentException("partya_id不能为空");
         }
         //获取逻辑删除前的数据
-        ContractPartya contractPartya = contractPartyaMapper.selectOne(
-                new QueryWrapper<ContractPartya>().eq("partya_id", contractpartyaaddDTO.getPartyAid())
-        );
+        ContractPartya contractPartya = contractPartyaMapper.selectById(contractpartyaaddDTO.getPartyaId());
         if(contractPartya == null){
             throw new IllegalArgumentException("合同甲方数据不存在");
         }
-        // 使用 UpdateWrapper 实现逻辑删除
-        UpdateWrapper<ContractPartya> updateWrapper = new UpdateWrapper<>();
-        updateWrapper.eq("partya_id", contractpartyaaddDTO.getPartyAid())
-                .set("status_cd", 1); // 逻辑删除标记为“失效”
-
-        int rows = contractPartyaMapper.update(null, updateWrapper);
-        return rows > 0 ? contractPartya : null;
-
+        //删除
+        int rows = contractPartyaMapper.deleteById(contractpartyaaddDTO.getPartyaId());
+        return rows > 0 ? contractpartyaaddDTO.getPartyaId() : null;
     }
 }

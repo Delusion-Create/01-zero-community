@@ -30,7 +30,7 @@ public class DraftContractController  implements DraftContractApis {
     IContractService contractService;
 
     @GetMapping("/query-contract")
-    @ApiOperation(value = "分页获取查询合同列表")
+    @ApiOperation(value = "获取合同列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<ContractListVO>> queryContractList(ContractQuery condition) {
         return contractService.listContract(condition);

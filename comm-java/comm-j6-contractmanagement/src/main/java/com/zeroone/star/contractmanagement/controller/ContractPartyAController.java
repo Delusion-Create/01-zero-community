@@ -5,8 +5,6 @@ import com.zeroone.star.contractmanagement.service.IContractPartyaService;
 import com.zeroone.star.contractmanagement.service.impl.ContractPartyaServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
-import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyDeleteVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyUpdateVo;
 import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
 import com.zeroone.star.project.j6.contractmanagement.ContractPartyAApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
@@ -50,41 +48,24 @@ public class ContractPartyAController implements ContractPartyAApis {
     @PostMapping("/update-contract-partya")
     @ApiOperation(value = "修改合同甲方")
     @Override
-    public JsonVO<ContractPartyUpdateVo> updateContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
+    public JsonVO<String> updateContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
         boolean result = contractPartyaService.modifyContractPartya(contractPartyDTO);
        if(!result){
-           return JsonVO.create(null,1,"保存失败");
+           return JsonVO.fail("保存失败");
        }
-        ContractPartyUpdateVo vo=new ContractPartyUpdateVo();
-       vo.setMessage("修改成功");
-       vo.setAContacts(contractPartyDTO.getAContacts());
-       vo.setALink(contractPartyDTO.getALink());
-       vo.setCommunityId(contractPartyDTO.getCommunityId());
-       vo.setPartyA(contractPartyDTO.getPartyA());
-       vo.setPartyaId(contractPartyDTO.getPartyAid());
-       return JsonVO.create(vo,0,"保存成功");
+       return JsonVO.success("保存成功");
     }
 
     @DeleteMapping("/delete-contract-partya")
     @ApiOperation(value = "删除合同甲方")
     @Override
-    public JsonVO<ContractPartyDeleteVO> deleteContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
+    public JsonVO<String> deleteContractPartyDTO (@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
         // 调用 service 删除方法，返回被删除的数据（逻辑删除前的数据）
-        ContractPartya deletedData = contractPartyaService.deleteContractPartya(contractPartyDTO);
-        // 构造返回 VO
-        ContractPartyDeleteVO vo = new ContractPartyDeleteVO();
-        vo.setPartyaId(deletedData.getPartyaId());
-        vo.setPartyA(deletedData.getPartyA());
-        vo.setAContacts(deletedData.getAContacts());
-        vo.setALink(deletedData.getALink());
-        vo.setStoreId(deletedData.getStoreId());
-        vo.setStatusCd(deletedData.getStatusCd());
-        vo.setPage(-1);
-        vo.setRow(0);
-        vo.setRecords(0);
-        vo.setTotal(0);
-
-        return JsonVO.success(vo);
+        String result = contractPartyaService.deleteContractPartya(contractPartyDTO);
+        if(result==null){
+            return JsonVO.fail("删除失败");
+        }
+        return JsonVO.success("删除成功");
     }
 
 

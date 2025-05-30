@@ -14,5 +14,5 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.Contrac
  */
 public interface IContractPartyaService extends IService<ContractPartya> {
     public boolean modifyContractPartya(ContractPartyaAddDTO contractpartyaaddDTO);
-    public ContractPartya deleteContractPartya(ContractPartyaAddDTO contractpartyaaddDTO);
+    public String deleteContractPartya(ContractPartyaAddDTO contractpartyaaddDTO);
 }

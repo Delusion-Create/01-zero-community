@@ -1,8 +1,7 @@
 package com.zeroone.star.contractmanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -26,6 +25,7 @@ public class ContractPartya implements Serializable {
     /**
      * 甲方主键
      */
+    @TableId(value = "partya_id",type = IdType.ASSIGN_ID)
     private String partyaId;
 
     /**
@@ -52,6 +52,7 @@ public class ContractPartya implements Serializable {
     /**
      * 数据状态，详细参考c_status表，S 保存，0, 在用 1失效
      */
+    @TableLogic(value = "0", delval = "1")
     private String statusCd;
 
     /**

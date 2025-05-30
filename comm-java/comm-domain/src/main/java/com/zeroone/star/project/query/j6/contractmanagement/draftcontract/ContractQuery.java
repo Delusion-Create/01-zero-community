@@ -18,7 +18,7 @@ public class ContractQuery extends PageQuery {
     private Long contractId;
 
     @ApiModelProperty(value = "合同名称", example = "测试合同")
-    private String contractName;
+    private String contractNameLike;
 
     @ApiModelProperty(value = "合同编号", example = "23")
     private String contractCode;
@@ -26,6 +26,7 @@ public class ContractQuery extends PageQuery {
     @ApiModelProperty(value = "合同类型", example = "812025051689920006")
     private String contractType;
 
-    @ApiModelProperty(value = "状态",example = "22")
-    private String state;
+    @ApiModelProperty(value = "商户id",example = "402019032924930007")
+    private String storeId;
+
 }
