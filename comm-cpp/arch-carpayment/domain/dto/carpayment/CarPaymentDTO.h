@@ -23,6 +23,7 @@ class CarPaymentAddDTO: public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("carpayment.field.start_time"));
 	//计费结束时间
 	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("carpayment.field.end_time"));
+
 	//费用标识
 	API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("carpayment.field.fee_flag"));
 	//建账时间
@@ -65,7 +66,10 @@ class CarPaymentDTO : public::CarPaymentAddDTO
 	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("carpayment.field.fee_id"));
 	//备注
 	API_DTO_FIELD_DEFAULT(String, text, ZH_WORDS_GETTER("carpayment.field.text"));
-	
+	//说明
+	API_DTO_FIELD_DEFAULT(String, description, ZH_WORDS_GETTER("carpayment.field.description"));
+	//状态
+	API_DTO_FIELD_DEFAULT(String, status, ZH_WORDS_GETTER("carpayment.field.status"));
 	//支付方式
 	API_DTO_FIELD_DEFAULT(String, pay_way, ZH_WORDS_GETTER("carpayment.field.pay_way"));
 	//实收款

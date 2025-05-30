@@ -7,8 +7,7 @@
 
 CarPaymentPageJsonVO::Wrapper CarPaymentController::execQueryCarPayment(const CarPaymentQuery::Wrapper& query)
 {
-	return {};
-	/*/ 定义一个Service
+	// 定义一个Service
 	CarPaymentService service;
 	// 查询数据
 	auto result = service.listAll(query);
@@ -16,13 +15,12 @@ CarPaymentPageJsonVO::Wrapper CarPaymentController::execQueryCarPayment(const Ca
 	auto jvo = CarPaymentPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
-	*/
 }
 
 StringJsonVO::Wrapper CarPaymentController::execAddCarPayment(const CarPaymentAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-	return {};
-	/*/ 定义返回数据对象
+	
+	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
@@ -51,13 +49,13 @@ StringJsonVO::Wrapper CarPaymentController::execAddCarPayment(const CarPaymentAd
 		jvo->fail("");
 	}
 	//响应结果
-	return jvo;*/
+	return jvo;
 }
 
 StringJsonVO::Wrapper CarPaymentController::execModifyCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-	return {};
-	/*/ 定义返回数据对象
+	
+	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	if (!dto->create_time||!dto->start_time||!dto->end_time)
@@ -77,13 +75,13 @@ StringJsonVO::Wrapper CarPaymentController::execModifyCarPayment(const CarPaymen
 		jvo->fail(dto->fee_id);
 	}
 	// 响应结果
-	return jvo;*/
+	return jvo;
 }
 
 ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const List<String>& ids)
 {
-	return {};
-	/*/ 定义返回数据对象
+	
+	// 定义返回数据对象
 	auto jvo = ListJsonVO<String>::createShared();
 	// 参数校验
 	if (ids->empty())
@@ -102,13 +100,13 @@ ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const Lis
 		jvo->fail(nullptr);
 	}
 	// 响应结果
-	return jvo;*/
+	return jvo;
 }
 
 StringJsonVO::Wrapper CarPaymentController::execPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-	return {};
-	/*/ 定义返回数据对象
+	
+	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	if (!dto->pay_cycle|| !dto->amount)
@@ -128,5 +126,5 @@ StringJsonVO::Wrapper CarPaymentController::execPayment(const CarPaymentDTO::Wra
 		jvo->fail(dto->fee_id);
 	}
 	// 响应结果
-	return jvo;*/
+	return jvo;
 }

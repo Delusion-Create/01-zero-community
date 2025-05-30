@@ -21,6 +21,8 @@ carpayment:
   owner_name: 业主名称
   text: 可填，请填写备注
   pay_way: 必填，请选择支付
+  description: 说明
+  status: 状态
 
  create:
   create_time: 必填,请填写建帐时间
