@@ -1,12 +1,13 @@
 spring:
   datasource:
+<<<<<<< c1
     url: jdbc:mysql://192.168.182.130:3306/test?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
     password: 123456
     druid:
      max-active: 5
   redis:
-    host: 192.168.220.128
+    host: 192.168.133.132
     port: 6379
     password: 01star
   data:
