@@ -84,21 +84,17 @@ public:
 private:
 
 	// 修改报修状态——》办结
-	RepairToDoJsonVO::Wrapper executeModifyStateToFinish(const const RepairToDoUpdateToFinishDTO::Wrapper& dto);
+	StringJsonVO::Wrapper executeModifyStateToFinish(const const RepairToDoUpdateToFinishDTO::Wrapper& dto);
 	// 修改报修状态——》暂停
 	StringJsonVO::Wrapper executeModifyStateToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto);
 	// 报修待办分页查询执行
 	RepairToDoPageJsonVO::Wrapper execQueryAll(const RepairToDoQuery::Wrapper& Query);
-
 	// 报修类型查询执行
 	RepairToDoQueryAllRepairTypePageJsonVO::Wrapper execQueryAllRepairType(const RepairToDoQuery::Wrapper& Query);
-
 	// 报修师傅查询执行
 	RepairToDoQueryAllStaffPageJsonVO::Wrapper execQueryAllStaffByRepairType(const RepairToDoQuery::Wrapper& Query);
-
 	// 报修待办转单处理执行
 	StringJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
-
 	//报修待办退单处理执行
 	StringJsonVO::Wrapper execRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto);
 
