@@ -26,7 +26,7 @@ public class CarQuery extends PageQuery {
     @ApiModelProperty(value = "成员车牌号", example = "青A88567")
     private String memberCarNum;
 
-    @ApiModelProperty(value = "车牌类型", example = "H")
+    @ApiModelProperty(value = "租赁类型", example = "H")
     private String leaseType;
 
     @ApiModelProperty(value = "主车辆", example = "1001", required = true)
