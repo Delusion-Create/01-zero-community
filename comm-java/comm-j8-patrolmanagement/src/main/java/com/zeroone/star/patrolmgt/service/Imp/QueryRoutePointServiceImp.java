@@ -5,14 +5,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.patrolmgt.entity.zhangyvsen_InspectionPoint;
 import com.zeroone.star.patrolmgt.entity.zhangyvsen_InspectionRoutePointRel;
-import com.zeroone.star.patrolmgt.mapper.RoutePointRelMapper;
+import com.zeroone.star.patrolmgt.mapper.zhangyvsen_RoutePointRelMapper;
 import com.zeroone.star.patrolmgt.mapper.RoutePointMapper;
 import com.zeroone.star.patrolmgt.service.QueryRoutePointService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.point.query.RoutePointQuery;
 import com.zeroone.star.project.j8.patrolmgt.point.dto.RoutePointDTO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.openfeign.ribbon.CachingSpringLoadBalancerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,7 +23,7 @@ public class QueryRoutePointServiceImp extends
          implements QueryRoutePointService {
 
     @Autowired
-    RoutePointRelMapper RoutePointRelMapper;
+    zhangyvsen_RoutePointRelMapper zhangyvsen_RoutePointRelMapper;
     @Autowired
     MsInspectionPointMapper  msInspectionPointMapper;
 
@@ -37,7 +36,7 @@ public class QueryRoutePointServiceImp extends
         wrapper .eq("community_id",query.getCommunityId() )
                 .select("inspection_id")
                 .eq("inspection_route_id",query.getInspectionRouteId());
-        List<zhangyvsen_InspectionRoutePointRel> list = RoutePointRelMapper.selectList(wrapper);
+        List<zhangyvsen_InspectionRoutePointRel> list = zhangyvsen_RoutePointRelMapper.selectList(wrapper);
 
         //当该小区没有巡检路线时，或者路线与小区不匹配返回空分页
         if(list.isEmpty()){
