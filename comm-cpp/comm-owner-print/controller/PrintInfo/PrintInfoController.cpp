@@ -50,9 +50,6 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		
 		auto dto = static_cast<PrintInfoPageDTO::Wrapper*>(realData);
 		for (auto item : *(*dto)->rows) {
-			auto x = item->ar_id;
-			auto y = item->create_time;
-			auto q = item->prime_rate;
 			pdf->drawText(content[0], 0, starty, page);
 			starty -= 15;
 			pdf->drawText(content[1] + item->ar_id, 5, starty, page);		// 单号
@@ -84,14 +81,10 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 			pdf->drawText(content[14], 0, starty, page);
 			starty -= 15;
 		}
-
-		//std::string ctx = static_cast<std::string*>(realData)->c_str();
-		//pdf->drawTextCenterH(ctx, starty);
 		});
 
 	// 测试绘制
 	PdfComponent pdf;
-	//auto content = ZH_WORDS_GETTER("pdf.content");
 	pdf.drawWithTemplate("tpl/test.yaml", "prestore_fee", &result);
 	// 保存到文件
 	pdf.saveDocToFile("pdf-tpl.pdf");
