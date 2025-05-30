@@ -3,12 +3,6 @@
 <mapper namespace="com.zeroone.star.contractmanagement.mapper.ContractPartyaMapper">
 
 
-    <select id="getStoreIdByUserId" resultType="java.lang.String">
-        SELECT store_id
-        FROM s_store
-        WHERE user_id = #{userId}
-    </select>
-
     <select id="getStoreIdByUsername" resultType="java.lang.String">
         SELECT store_id
         FROM s_store

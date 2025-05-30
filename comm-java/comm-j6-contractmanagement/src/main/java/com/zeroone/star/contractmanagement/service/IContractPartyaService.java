@@ -11,16 +11,14 @@ public interface IContractPartyaService extends IService<ContractPartya> {
 
     /**
      * @param conditions
-     * @param userId 当前用户的用户id
      * @return
      */
-    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions, String userId);
+    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions);
 
     /**
      *
      * @param addDTO
-     * @param userId 当前用户的用户id
      * @return
      */
-    String addContractPartya(ContractPartyaAddDTO addDTO, String userId);
+    String addContractPartya(ContractPartyaAddDTO addDTO);
 }

@@ -14,10 +14,6 @@ public interface MsContractPartyaMapper {
     MsContractPartyaMapper INSTANCE = Mappers.getMapper(MsContractPartyaMapper.class);
 
     // 从 ContractPartyaAddDTO 转换为 ContractPartya 实体
-    @Mappings({
-            // 在服务层设置，此处不映射 partyaId
-            @Mapping(target = "partyaId", ignore = true)
-    })
     ContractPartya addDtoToEntity(ContractPartyaAddDTO dto);
 
     // 从 ContractPartya 实体转换为 ContractPartyaVO

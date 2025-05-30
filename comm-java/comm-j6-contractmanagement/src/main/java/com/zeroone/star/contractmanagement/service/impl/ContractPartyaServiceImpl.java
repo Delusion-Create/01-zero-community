@@ -5,7 +5,9 @@ import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.contractmanagement.entity.ContractPartya;
+import com.zeroone.star.contractmanagement.entity.SStore;
 import com.zeroone.star.contractmanagement.mapper.ContractPartyaMapper;
+import com.zeroone.star.contractmanagement.mapper.SStoreMapper;
 import com.zeroone.star.contractmanagement.service.IContractPartyaService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
@@ -16,6 +18,7 @@ import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper, ContractPartya> implements IContractPartyaService {
@@ -27,50 +30,32 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
     ContractPartyaMapper contractPartyaMapper;
 
     @Override
-    public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions, String userId) {
-        // 1. 获取当前用户的 storeId
-        String storeId = contractPartyaMapper.getStoreIdByUserId(userId);
-
-        // 2. 构建查询条件
+    public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) {
+        // 1 构建查询条件
         LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(ContractPartya::getStoreId, storeId)  // 当前商户
+        List<ContractPartya> contractPartyas = baseMapper.selectList(wrapper);
+        wrapper.eq(ContractPartya::getStoreId,conditions.getStoreId())
                 .eq(ContractPartya::getStatusCd, "0")     // 在用状态
                 .like(StringUtils.hasText(conditions.getPartyA()), ContractPartya::getPartyA, conditions.getPartyA())
                 .like(StringUtils.hasText(conditions.getAContacts()), ContractPartya::getAContacts, conditions.getAContacts())
                 .eq(StringUtils.hasText(conditions.getALink()), ContractPartya::getALink, conditions.getALink());
 
-        // 3. 执行分页查询
+        // 2 执行分页查询
         Page<ContractPartya> page = new Page<>(conditions.getPageIndex(), conditions.getPageSize());
         Page<ContractPartya> resultPage = page(page, wrapper);
 
-        // 4. 转换为 VO 分页对象
+        // 3 转换为 VO 分页对象
         return PageDTO.create(resultPage, this::convertToVo);
 
     }
 
     @Override
-    public String addContractPartya(ContractPartyaAddDTO addDTO, String userId) {
-        // 获取当前用户的 storeId
-        String storeId = contractPartyaMapper.getStoreIdByUserId(userId);
+    public String addContractPartya(ContractPartyaAddDTO addDTO) {
         // DTO → 实体转换（忽略主键）
         ContractPartya entity = msContractPartyaMapper.addDtoToEntity(addDTO);
-        // 设置主键（使用MyBatis-Plus的ID生成策略）
-        entity.setPartyaId(IdWorker.getIdStr());  // 雪花算法生成ID
-
-        // 设置创建时间
-        entity.setCreateTime(LocalDateTime.now());
-
-        // 设置状态码（默认值）
-        entity.setStatusCd("0");  // 0-在用
-
-        // 设置Store_id
-        entity.setStoreId(storeId);
-
-        // 保存到数据库
-        boolean success = save(entity);
-
+        int result = contractPartyaMapper.insert(entity);
         // 返回结果
-        if (success) {
+        if (result==1) {
             return "合同甲方添加成功";
         } else {
             return "合同甲方添加失败";

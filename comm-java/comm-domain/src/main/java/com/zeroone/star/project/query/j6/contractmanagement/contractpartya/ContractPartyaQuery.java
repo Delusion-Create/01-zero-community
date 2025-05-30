@@ -28,10 +28,11 @@ public class ContractPartyaQuery extends PageQuery {
     private String aContacts;
 
     @ApiModelProperty(value = "物业账号id",example = "1234567775")
-    private  String userId;
+    private  String storeId;
 
     @ApiModelProperty(value = "联系人联系电话", example = "16732291923")
-    @Pattern(regexp = "^1[3-9]\\d{9}$", message = "联系电话格式不正确")
+//    @Pattern(regexp = "^1[3-9]\\d{9}$", message = "联系电话格式不正确")
     private String aLink;
+
 
 }
