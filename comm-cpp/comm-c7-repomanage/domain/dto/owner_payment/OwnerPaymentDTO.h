@@ -17,11 +17,11 @@ class OwnerPaymentDetailDTO : public oatpp::DTO
 	// 业主
 	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("owner-payment-detail.field.ownerName"));
 	// 房屋编号
-	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("owner-payment-detail.field.roomNum"));
+	API_DTO_FIELD_DEFAULT(String, roomName, ZH_WORDS_GETTER("owner-payment-detail.field.roomName"));
 	// 费用项目
-	API_DTO_FIELD_DEFAULT(String, configName, ZH_WORDS_GETTER("owner-payment-detail.field.configName"));
+	API_DTO_FIELD_DEFAULT(Int32, configId, ZH_WORDS_GETTER("owner-payment-detail.field.configId"));
 	// 不同月份费用
-	API_DTO_FIELD_DEFAULT(Vector<Float32>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
+	API_DTO_FIELD_DEFAULT(Vector<Float64>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
 	// 合计费用
 	API_DTO_FIELD_DEFAULT(Float32, totalAmount, ZH_WORDS_GETTER("owner-payment-detail.field.totalAmount"));
 	// 应收费用
@@ -30,6 +30,15 @@ class OwnerPaymentDetailDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Float32, receivedAmount, ZH_WORDS_GETTER("owner-payment-detail.field.receivedAmount"));
 };
 
+
+/**
+ * 获取报修明细列表,添加小区id标识
+ */
+class OwnerPaymentDTO : public OwnerPaymentDetailDTO
+{
+	DTO_INIT(OwnerPaymentDTO, OwnerPaymentDetailDTO);
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("owner-payment-detail.field.communityId"));
+};
 
 /**
  * 业主缴费明细列表分页传输对象
