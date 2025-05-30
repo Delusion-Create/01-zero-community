@@ -13,7 +13,7 @@ class OwnerPaymentService
 {
 public:
 	// 分页查询所有数据
-	OwnerPaymentDetailDTO::Wrapper listOwnerPayment(const OwnerPaymentQuery::Wrapper& query);
+	OwnerPaymentPageDTO::Wrapper listOwnerPayment(const OwnerPaymentQuery::Wrapper& query);
 	//// 通过ID查询单个数据
 	//SampleDTO::Wrapper getById(std::string id);
 	//// 保存数据
