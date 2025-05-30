@@ -24,7 +24,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 示例新增数据传输对象
+ * 电话报修新增数据传输对象
  */
 class TellRepairAddDTO : public oatpp::DTO
 {
@@ -100,7 +100,7 @@ class TellRepairDTO : public TellRepairAddDTO
 	// 报修人 √
 	// 联系方式 √
 	// 预约时间 √
-	// 超时时间 根据报修设置对应表(暂时未找到)计算获知
+	// 超时时间
 	DTO_FIELD(String, timeout_time);
 	DTO_FIELD_INFO(timeout_time)
 	{
@@ -112,7 +112,6 @@ class TellRepairDTO : public TellRepairAddDTO
 	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.create_time");
 	}
-	// 状态 根据state表(暂时没找到)获知最终状态显示什么汉字
 	DTO_FIELD(String, state);
 	DTO_FIELD_INFO(state)
 	{
@@ -121,7 +120,60 @@ class TellRepairDTO : public TellRepairAddDTO
 };
 
 /**
- * 示例分页传输对象
+ * 电话报修修改数据传输对象
+ */
+class TellRepairUpdateDTO : public oatpp::DTO
+{
+	DTO_INIT(TellRepairUpdateDTO, DTO);
+
+	// 报修类型
+	DTO_FIELD(String, repair_type);
+	DTO_FIELD_INFO(repair_type)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
+	}
+
+	// 报修人
+	DTO_FIELD(String, repair_name);
+	DTO_FIELD_INFO(repair_name)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_name");
+	}
+
+	// 联系方式
+	DTO_FIELD(String, tel);
+	DTO_FIELD_INFO(tel)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.tel");
+	}
+
+	// 预约时间
+	DTO_FIELD(String, appointment_time);
+	DTO_FIELD_INFO(appointment_time)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.appointment_time");
+	}
+
+	// 报修内容
+	DTO_FIELD(String, context);
+	DTO_FIELD_INFO(context)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.context");
+	}
+
+	// 编号
+	DTO_FIELD(String, repair_id);
+	DTO_FIELD_INFO(repair_id)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_id");
+	}
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+
+};
+
+/**
+ * 分页传输对象
  */
 class TellRepairPageDTO : public PageDTO<TellRepairDTO::Wrapper>
 {

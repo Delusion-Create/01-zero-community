@@ -47,12 +47,33 @@ TellRepairPageDTO::Wrapper TellRepairService::listAll(const TellRepairQuery::Wra
 		auto dto = TellRepairDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,
 														 repair_id, RepairId,
+														 repair_obj_name, RepairObjName,
 														 repair_name, RepairName,
 														 tel, Tel,
 														 repair_type, RepairType,
 														 appointment_time, AppointmentTime,
 														 create_time, CreateTime,
 														 state, State);
+		//stat转中文
+		//组装超时时间
+		{
+			std::tm tm = {};
+			std::istringstream ss(dto->appointment_time ? dto->appointment_time->c_str() : "");
+			ss >> std::get_time(&tm, "%Y-%m-%d %H:%M:%S");
+			if (!ss.fail())
+			{
+				std::time_t t = std::mktime(&tm);
+				t += 24 * 60 * 60;
+				std::tm* timeout_tm = std::localtime(&t);
+				char buf[20];
+				std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", timeout_tm);
+				dto->timeout_time = buf;
+			}
+			else
+			{
+				dto->timeout_time = "";
+			}
+		}
 		pages->addData(dto);
 	}
 	return pages;
@@ -83,7 +104,7 @@ std::string TellRepairService::saveData(const TellRepairAddDTO::Wrapper &dto)
 	return dao.insert(data) == 1 ? data.getRepairId() : "";
 }
 
-bool TellRepairService::updateData(const TellRepairDTO::Wrapper &dto)
+bool TellRepairService::updateData(const TellRepairUpdateDTO::Wrapper &dto)
 {
 	// 组装DO数据，只映射需要更新的字段
 	TellRepairDO data;

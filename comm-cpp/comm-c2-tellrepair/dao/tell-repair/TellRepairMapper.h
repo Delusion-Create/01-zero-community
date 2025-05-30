@@ -24,12 +24,12 @@
 #include "../../domain/do/tell-repair/TellRepairDO.h"
 
 /**
- * ʾ�����ֶ�ƥ��ӳ��
+ * 字段匹配映射
  */
 class TellRepairMapper : public Mapper<TellRepairDO>
 {
 public:
-	TellRepairDO mapper(ResultSet* resultSet) const override
+	TellRepairDO mapper(ResultSet *resultSet) const override
 	{
 		TellRepairDO data;
 		data.setRepairId(resultSet->getString(1));
@@ -50,12 +50,12 @@ public:
 };
 
 /**
- * ʾ�����ֶ�ƥ��ӳ��-��������ָ�����
+ * 字段匹配映射-智能指针版本
  */
 class PtrTellRepairMapper : public Mapper<PtrTellRepairDO>
 {
 public:
-	PtrTellRepairDO mapper(ResultSet* resultSet) const override
+	PtrTellRepairDO mapper(ResultSet *resultSet) const override
 	{
 		auto data = std::make_shared<TellRepairDO>();
 		data->setRepairId(resultSet->getString(1));

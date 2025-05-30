@@ -65,7 +65,7 @@ public:
 
 	// 修改电话报修信息
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.modify"), modify, StringJsonVO::Wrapper);
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/tell-repair/modify", modify, BODY_DTO(TellRepairDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/tell-repair/modify", modify, BODY_DTO(TellRepairUpdateDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
 
 	// 删除电话报修
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.remove"), remove, ListJsonVO<String>::Wrapper);
@@ -74,11 +74,9 @@ public:
 private:
 	TellRepairPageJsonVO::Wrapper execQuery(const TellRepairQuery::Wrapper &query);
 
-	TellRepairJsonVO::Wrapper execQueryById(const String &id);
-
 	StringJsonVO::Wrapper execAdd(const TellRepairAddDTO::Wrapper &dto, const PayloadDTO &payload);
 
-	StringJsonVO::Wrapper execModify(const TellRepairDTO::Wrapper &dto, const PayloadDTO &payload);
+	StringJsonVO::Wrapper execModify(const TellRepairUpdateDTO::Wrapper &dto, const PayloadDTO &payload);
 
 	ListJsonVO<String>::Wrapper execRemove(const List<String> &ids);
 };

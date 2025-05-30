@@ -72,7 +72,7 @@ StringJsonVO::Wrapper TellRepairController::execAdd(const TellRepairAddDTO::Wrap
 	return jvo;
 }
 
-StringJsonVO::Wrapper TellRepairController::execModify(const TellRepairDTO::Wrapper &dto, const PayloadDTO &payload)
+StringJsonVO::Wrapper TellRepairController::execModify(const TellRepairUpdateDTO::Wrapper &dto, const PayloadDTO &payload)
 {
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验

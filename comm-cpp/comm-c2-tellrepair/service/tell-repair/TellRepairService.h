@@ -24,7 +24,7 @@
 #include "domain/dto/tell-repair/TellRepairDTO.h"
 
 /**
- * 示例服务实现，演示基础的示例服务实现
+ * 电话报修服务实现
  */
 class TellRepairService
 {
@@ -34,7 +34,7 @@ public:
 	// 保存数据
 	std::string saveData(const TellRepairAddDTO::Wrapper &dto);
 	// 修改数据
-	bool updateData(const TellRepairDTO::Wrapper &dto);
+	bool updateData(const TellRepairUpdateDTO::Wrapper &dto);
 	// 通过ID删除数据
 	bool removeData(const oatpp::List<oatpp::String> &ids);
 };
