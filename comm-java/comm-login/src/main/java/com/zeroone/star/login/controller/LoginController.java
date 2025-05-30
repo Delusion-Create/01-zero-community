@@ -21,6 +21,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -61,6 +62,7 @@ public class LoginController implements LoginApis {
     
     @Value("${zo.cloud.starter.oauth2.mgr-id}")
     String clientId;
+
     @Value("${zo.cloud.starter.oauth2.mgr-password}")
     String clientPassword;
     
