@@ -87,45 +87,45 @@ public class InvoiceController implements InvoiceApis {
         return JsonVO.success(invoiceDetail);
     }
 
-    /**
-     * 获取发票列表
-     * @author ermali
-     * @param details 查询条件
-     * @return  开票明细
-     */
-    @ApiOperation(value = "发票详情----开票明细")
-    @GetMapping("/query-invoice-details")
-    @Override
-    public JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery details) {
-        List<InvoiceDetailsDTO> dataList = invoiceService.listInvoiceDetails(details);
-        PageDTO<InvoiceDetailsDTO> pageData = new PageDTO<>();
-        pageData.setPageIndex(details.getPageIndex());
-        pageData.setPageSize(details.getPageSize());
-        pageData.setTotal((long) dataList.size());
-        pageData.setPages(dataList.size() / details.getPageSize() + 1);
-        pageData.setRows(dataList);
-        return JsonVO.success(pageData);
-    }
-
-    /**
-     * 获取发票列表
-     * @author ermali
-     * @param auditRecords 查询条件
-     * @return  审核记录
-     */
-    @ApiOperation(value = "发票详情----审核记录")
-    @GetMapping("/query-invoice-details-audit-records")
-    @Override
-    public JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords){
-        List<AuditRecordsDTO> dataList = invoiceService.listAuditRecords(auditRecords);
-        PageDTO<AuditRecordsDTO> pageData = new PageDTO<>();
-        pageData.setPageIndex(auditRecords.getPageIndex());
-        pageData.setPageSize(auditRecords.getPageSize());
-        pageData.setTotal((long) dataList.size());
-        pageData.setPages(dataList.size() / auditRecords.getPageSize() + 1);
-        pageData.setRows(dataList);
-        return JsonVO.success(pageData);
-    }
+//    /**
+//     * 获取发票列表
+//     * @author ermali
+//     * @param details 查询条件
+//     * @return  开票明细
+//     */
+//    @ApiOperation(value = "发票详情----开票明细")
+//    @GetMapping("/query-invoice-details")
+//    @Override
+//    public JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery details) {
+//        List<InvoiceDetailsDTO> dataList = invoiceService.listInvoiceDetails(details);
+//        PageDTO<InvoiceDetailsDTO> pageData = new PageDTO<>();
+//        pageData.setPageIndex(details.getPageIndex());
+//        pageData.setPageSize(details.getPageSize());
+//        pageData.setTotal((long) dataList.size());
+//        pageData.setPages(dataList.size() / details.getPageSize() + 1);
+//        pageData.setRows(dataList);
+//        return JsonVO.success(pageData);
+//    }
+//
+//    /**
+//     * 获取发票列表
+//     * @author ermali
+//     * @param auditRecords 查询条件
+//     * @return  审核记录
+//     */
+//    @ApiOperation(value = "发票详情----审核记录")
+//    @GetMapping("/query-invoice-details-audit-records")
+//    @Override
+//    public JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords){
+//        List<AuditRecordsDTO> dataList = invoiceService.listAuditRecords(auditRecords);
+//        PageDTO<AuditRecordsDTO> pageData = new PageDTO<>();
+//        pageData.setPageIndex(auditRecords.getPageIndex());
+//        pageData.setPageSize(auditRecords.getPageSize());
+//        pageData.setTotal((long) dataList.size());
+//        pageData.setPages(dataList.size() / auditRecords.getPageSize() + 1);
+//        pageData.setRows(dataList);
+//        return JsonVO.success(pageData);
+//    }
 
 
     /**

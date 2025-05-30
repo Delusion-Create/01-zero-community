@@ -58,21 +58,21 @@ public interface InvoiceApis {
      */
     JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId,String communityId);
 
-    /**
-     * 发票详细---------获取开票详情
-     *
-     * @param invoiceDetails  发票详细
-     * @return 详细发票信息
-     */
-    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
-
-    /**
-     * 发票详细---------获取审核记录
-     *
-     * @param auditRecords  审核记录
-     * @return 详细发票信息
-     */
-    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+//    /**
+//     * 发票详细---------获取开票详情
+//     *
+//     * @param invoiceDetails  发票详细
+//     * @return 详细发票信息
+//     */
+//    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
+//
+//    /**
+//     * 发票详细---------获取审核记录
+//     *
+//     * @param auditRecords  审核记录
+//     * @return 详细发票信息
+//     */
+//    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
 
 
     /**
