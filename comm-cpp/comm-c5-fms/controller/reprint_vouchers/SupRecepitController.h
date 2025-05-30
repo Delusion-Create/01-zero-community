@@ -43,9 +43,7 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		API_DEF_ADD_QUERY_PARAMS(String, "recepitId", ZH_WORDS_GETTER("supplementrecepit.filed.recepitid"), "832025051582830021", true);
 	}
 	// 定义补打收据处理
-
-		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
+	ENDPOINT(API_M_GET, "/reprint/get-recv", exportSupRecepit, QUERY(String, recepitId), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		return execExportSupRecepit(recepitId);
 	}
@@ -58,9 +56,6 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 	}
 	// 定义补打小票处理
 	ENDPOINT(API_M_GET, "/reprint/get-reprint", exportSupRecepit2, QUERY(String, recepitId), API_HANDLER_AUTH_PARAME) {
-	ENDPOINT(API_M_GET, "/reprint/get-reprint", exportSupRecepit2, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(userQuery, SupRecepitQuery, queryParams);
 		// 呼叫执行函数响应结果
 		return execExportSupRecepit2(recepitId);
 	}
