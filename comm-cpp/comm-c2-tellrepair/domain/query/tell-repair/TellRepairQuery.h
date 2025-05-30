@@ -67,10 +67,10 @@ class TellRepairQuery : public PageQuery
         info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
     }
     //报修状态
-    DTO_FIELD(UInt64, status);
-    DTO_FIELD_INFO(status)
+    DTO_FIELD(UInt64, state);
+    DTO_FIELD_INFO(state)
     {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.status");
+        info->description = ZH_WORDS_GETTER("tell-repair.field.state");
     }
 };
 

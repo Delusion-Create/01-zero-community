@@ -47,11 +47,12 @@ std::string TellRepairDAO::queryConditionBuilder(const TellRepairQuery::Wrapper 
 		sqlCondition << " AND `repair_type`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
 	}
-	if (query->status)
+	if (query->state)
 	{
-		sqlCondition << " AND `status`=?";
-		SQLPARAMS_PUSH(params, "i", uint64_t, query->status.getValue(0));
+		sqlCondition << " AND `state`=?";
+		SQLPARAMS_PUSH(params, "i", uint64_t, query->state.getValue(0));
 	}
+	sqlCondition << " AND `status_cd`=?";
 	return sqlCondition.str();
 }
 
