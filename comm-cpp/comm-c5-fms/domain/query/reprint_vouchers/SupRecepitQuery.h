@@ -14,45 +14,15 @@ class SupRecepitQuery : public PageQuery {
 	DTO_FIELD_INFO(recepitId) {
 		info->description = ZH_WORDS_GETTER("supplementrecepit.field.recepitid");
 	}
-	//收据编号
-	DTO_FIELD(String, recepitCode);
-	DTO_FIELD_INFO(recepitCode) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.recepitcode");
+	//车位或房屋信息
+	DTO_FIELD(String, message);
+	DTO_FIELD_INFO(message) {
+		info->description = ZH_WORDS_GETTER("supplementrecepit.field.message");
 	}
-	//费用类型
-	DTO_FIELD(String, objType);
-	DTO_FIELD_INFO(objType) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.objType");
-	}
-	//费用项
-	DTO_FIELD(String, feeName);
-	DTO_FIELD_INFO(feeName) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.feename");
-	}
-	//房屋
-	DTO_FIELD(String, roomName);
-	DTO_FIELD_INFO(roomName) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.roomName");
-	}
-	//业主
-	DTO_FIELD(String, ownerName);
-	DTO_FIELD_INFO(ownerName) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.ownername");
-	}
-	//车位
-	DTO_FIELD(String, carPark);
-	DTO_FIELD_INFO(carPark) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.carpark");
-	}
-	//总金额
-	DTO_FIELD(Float32, receviableAmount);
-	DTO_FIELD_INFO(receviableAmount) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.receviableamount");
-	}
-	//创建时间
-	DTO_FIELD(String, createTime);
-	DTO_FIELD_INFO(createTime) {
-		info->description = ZH_WORDS_GETTER("supplementrecepit.field.createtime");
+	// 房屋费/车位费
+	DTO_FIELD(String, feeTypeDetail);
+	DTO_FIELD_INFO(feeTypeDetail) {
+		info->description = ZH_WORDS_GETTER("supplementrecepit.field.feetypedetail");
 	}
 };
 

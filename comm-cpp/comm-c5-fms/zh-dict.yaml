@@ -1,4 +1,4 @@
-﻿axing:
+axing:
   delete: 删除催缴
   summary: 获取费用汇总列表(条件+分页)
   payremind: 导出催缴
@@ -71,19 +71,96 @@ type:
 
 supplementrecepit:
  filed:
-  select: 获取补打凭据列表(条件+分页)
+  select: 查询补打凭据列表(条件+分页)
   recepitid: 收据id
-  recepitcode: 收据编号
+  feetype: 收费类型
+  feetypedetail: 3333 房屋费/6666 车位费
+  message: 车位或房屋信息
   objtype: 费用类型
   feename: 费用项
   roomname: 房屋
   ownername: 业主
   carpark: 车位
   receviableamount: 总金额
+  starttime: 开始时间
   createtime: 创建时间
+  endtimr: 截止时间
+  needpay: 应收金额
+  pay: 实收金额
+  recepitPayId: 支付订单id
+  objname: 对象名称
+  recepitcode: 收据编号
+  squareprice: 单价/固定费
+  area: 面积
+  primerate: 支付方式
+  payableamount: 应缴金额
+  discountamount: 优惠金额
+  remark: 备注
  export:
   reprint: 打印收据  
   reprint2: 打印小票
+ objtype:
+  room: 房屋费
+  car: 车位费
+ roommessage:
+  unit: 单元
+  room: 室
+ reprint:
+  objname: 收费项目
+  message: 摘要
+  latefee: 滞纳金
+  amount: 金额
+  zhi: 至
+  odd: 单号
+ number:
+  zero: 零
+  one: 壹
+  two: 贰
+  three: 叁
+  four: 肆
+  five: 伍
+  six: 陆
+  seven: 柒
+  eight: 捌
+  nine: 玖
+  yuan: 元
+  shi: 拾
+  bai: 佰
+  qian: 仟
+  wan: 万
+  yi: 亿
+  fen: 分
+  jiao: 角
+ regex:
+  zeroqian: 零仟
+  zerobai: 零佰
+  zeroshi: 零拾
+  zeroyi: 零亿
+  zerowan: 零万
+  zeroyuan: 零元
+  zerojiao: 零角
+  zerofen: 零分
+  doublezero: 零零
+  threezero: 零零零
+  yiwan: 亿万
+ reprint2: 
+  title: 缴费收据单
+  line1: 收据号：
+  line2: 订单号：
+  line3: 房号：
+  line4: 业主：
+  line5: 时间：
+  line6: 收费项目：
+  line7: 收费范围：
+  line8: 单价/固定费：
+  line9: 面积/用量：
+  line10: 支付方式：
+  line11: 金额： 
+  line12: 优惠金额：
+  line13: 备注：
+  line14: 总计：
+  line15: 开票人：
+
 
 paymentaudit:
  list: 
@@ -144,8 +221,6 @@ blue:
   submit: 缴费方式
   submittime: 缴费时间
   beginsubmittime: 缴费起始时间
-
-
 owe:
   b_type: 房屋类型
   owner_name: 业主名称
