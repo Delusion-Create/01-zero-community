@@ -64,10 +64,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
      */
     @Override
     public String saveRCC(RCCDTO rcc) {
-        // 参数校验
-        if (rcc == null || StringUtils.isBlank(rcc.getComponentId())) {
-            throw new IllegalArgumentException("组件ID不能为空");
-        }
+
 
         // 转换为DO并插入
         RCCDO rccDO = msRCCMapper.DTO_DO(rcc);
