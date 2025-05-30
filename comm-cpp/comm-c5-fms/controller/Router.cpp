@@ -18,10 +18,10 @@
 */
 #include "stdafx.h"
 #include "Router.h"
-#include "ApiHelper.h"
+#include "ApiHelper.h" 
 #include "../controller/arrears_information/OweInformationController.h"
 #include "../controller/arrears_reminders/PayRemainBuController.h"
-//#include "../controller/refund_reviews/RefundReview.h"
+#include "../controller/refund_reviews/RefundReview.h"
 #include "payment_reviews/RefundAndAuditController.h"
 #include "controller/fee_summary_report/SummfeeController.h"
 #include "controller/arrears_reminders/ExRmremindersController.h"
@@ -63,17 +63,22 @@ void Router::initRouter()
 #endif
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(RefundAndAuditController);
-	ROUTER_SIMPLE_BIND(SummfeeController);
+	
+	ROUTER_SIMPLE_BIND(OweInformationController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
-	ROUTER_SIMPLE_BIND(RmremindersController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
+	ROUTER_SIMPLE_BIND(PayRemainBuController);
+	ROUTER_SIMPLE_BIND(RefundReviewController);
+
+	/*ROUTER_SIMPLE_BIND(SummfeeController);
+	ROUTER_SIMPLE_BIND(RefundAndAuditController);
+	ROUTER_SIMPLE_BIND(RmremindersController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
 	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	ROUTER_SIMPLE_BIND(CancellationFeeController);
-	ROUTER_SIMPLE_BIND(RainDisTypesController);
-	ROUTER_SIMPLE_BIND(PayRemainBuController);
+	ROUTER_SIMPLE_BIND(RainDisTypesController);*/
+	
 }
 
 #ifdef HTTP_SERVER_DEMO
