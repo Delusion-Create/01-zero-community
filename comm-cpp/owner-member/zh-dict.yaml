@@ -4,9 +4,9 @@
  post:
   summary: 新增一条业主成员
  put:
-  summary: 修改一条业主成员
+  summary: 根据member_id修改业主成员信息
  delete:
-  summary: 删除数据支持批量
+  summary: 根据member_id删除数据，且支持批量
  field:
   member_id: 业主成员id
   owner_id: 业主id
