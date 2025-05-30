@@ -32,7 +32,8 @@ public interface CommunityInfoQueryService {
      * 获取未入驻物业的小区名称列表
      * @return 小区名称列表(含id信息)
      */
-    public List<CommunityNameVO> listNotEnteredCommunityName();
+    public List<CommunityNameVO> ListNotEnteredCommunityNameWithNoCache();
+    public List<CommunityNameVO> listNotEnteredCommunityNameWithCache();
 
     /**
      * 获取城市地名列表

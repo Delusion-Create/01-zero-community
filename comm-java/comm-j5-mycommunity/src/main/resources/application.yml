@@ -14,3 +14,6 @@ mybatis-plus:
     db-config:
       id-type: assign_id #id为雪花算法生成
       update-strategy: not_null #更细策略，只更新非空字段
+logging:
+  level:
+    com.zeroone.star.mycommunity.mapper: DEBUG

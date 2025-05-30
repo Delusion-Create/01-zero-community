@@ -31,6 +31,6 @@ public class MyCommunityDTO {
     private String tel;
     @ApiModelProperty(value = "小区面积",example = "0.00")
     private BigDecimal communityArea;
-    @ApiModelProperty(value = "客服二维码")
+    @ApiModelProperty(value = "客服二维码",example = "http://192.168.88.135:8888/group1/M00/00/00/oYYBAGg3uneAF2b1ABlDoPCCwso590.jpg?token=01028c66161ea1f19bb87cfc25bb4d23&ts=1748482679")
     private String qrCode;
 }

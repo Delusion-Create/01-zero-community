@@ -74,13 +74,13 @@ public class RenovationRecordController implements RenovationRecordApis {
     }
     @ApiOperation(value = "删除跟进记录")
     @DeleteMapping("/delete")
-    @ApiImplicitParam(name = "recordId", value = "跟进记录id", required = true)
+    @ApiImplicitParam(name = "recordId", value = "跟进记录id", required = true,example = "172025051967580002")
     @Override
     public JsonVO<String> deleteRenovationRecord(String recordId) {
         if (renovationRecordService.removeRenovationRecord(recordId)){
             return JsonVO.success("删除成功");
         }
-        return JsonVO.fail("删除失败");
+        return JsonVO.fail("删除失败，记录不存在");
     }
 
     @ApiOperation(value = "查看跟进记录详情")
