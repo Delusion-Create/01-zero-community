@@ -2,6 +2,7 @@ package com.zeroone.star.parkmanage.controller;
 
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
@@ -340,7 +341,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         }
 
         LambdaUpdateWrapper<OwnerCar> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.eq(OwnerCar::getCarId, carDTO.getCarId());
+        updateWrapper.eq(OwnerCar::getMemberId, carDTO.getMemberId());
 
         OwnerCar updateCar = new OwnerCar();
         // 更新字段值
@@ -372,6 +373,12 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Override
     public JsonVO<PageDTO<OwnerCarInfoVO>> queryCarList(CarQuery carQuery) {
         PageDTO<OwnerCarInfoVO> ownerCarInfoVOPageDTO = ownerVehicleService.selectOwnerCarInfoByPage(carQuery);
+        // 1. 开启分页（假设使用 MyBatis-PageHelper）
+//        Page<OwnerCarInfoVO> page = PageHelper.startPage(query.getPageIndex(), query.getPageSize());
+//
+//        // 2. 执行查询（Mapper 返回的 Page 对象会被分页插件自动填充）
+//        mapper.selectOwnerCarInfoByPage(query);
+
         return JsonVO.success(ownerCarInfoVOPageDTO);
     }
 

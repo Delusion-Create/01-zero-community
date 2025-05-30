@@ -48,4 +48,10 @@ public class CarDTO {
     @ApiModelProperty(value = "备注", example = "测试")
     @Size(max = 200, message = "备注长度不能超过200字")
     private String remark;
+
+    @ApiModelProperty(value = "成员id", example = "802025052792160007", required = true)
+    private String memberId;
+
+    @ApiModelProperty(value = "社区id", example = "2024022643710121", required = true)
+    private String communityId;
 }
