@@ -17,7 +17,9 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface RoutePointRelMapper extends BaseMapper<yuxixia_DO> {
 
-    void modifyRoutePoint(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
+    boolean modifyRoutePoint(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
 
     String selectRoutePoint(AddRoutePointRelListDTO addRoutePointRel);
+
+    void insertByRoutePointId(yuxixia_DO yuxixiaDO);
 }

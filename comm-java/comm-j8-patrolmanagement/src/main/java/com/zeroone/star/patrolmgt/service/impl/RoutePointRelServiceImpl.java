@@ -1,5 +1,6 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
+import cn.hutool.log.AbstractLog;
 import com.zeroone.star.patrolmgt.entity.yuxixia_DO;
 import com.zeroone.star.patrolmgt.mapper.RoutePointRelMapper;
 import com.zeroone.star.patrolmgt.service.RoutePointRelService;
@@ -55,7 +56,7 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, y
                 int randomNum = ThreadLocalRandom.current().nextInt(10000);
                 // 格式化随机数
                 String randomPart = String.format("%04d", randomNum);
-
+                String result = prefix + dateTimePart + randomPart;
                 // 创建yuxixia_DO对象
                 yuxixia_DO yuxixiaDO = new yuxixia_DO();
                 // 设置inspectionId
@@ -67,19 +68,18 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, y
                 // 设置BId
                 yuxixiaDO.setBId("-1");
                 // 设置irpRelId
-                yuxixiaDO.setIrpRelId(randomPart);
+                yuxixiaDO.setIrpRelId(result);
                 // 设置状态码
-                yuxixiaDO.setStatusCd("0");
-
-                // 插入数据
-                routePointRelMapper.insert(yuxixiaDO);
-                // 将irpRelId添加到resultList中
+                yuxixiaDO.setStatusCd(addRoutePointRel.getStatusCd());
+                // 插入
+                routePointRelMapper.insertByRoutePointId(yuxixiaDO);
                 resultList.add(yuxixiaDO.getIrpRelId());
               }else {
-                    yuxixia_DO yuxixiaDo=new yuxixia_DO();
-                    yuxixiaDo=routePointRelMapper.selectById(markRoint);
-                    yuxixiaDo.setStatusCd("1");
-                    routePointRelMapper.updateById(yuxixiaDo);
+                    yuxixia_DO yuxixiaDoRel=new yuxixia_DO();
+                    yuxixiaDoRel=routePointRelMapper.selectById(markRoint);
+                    yuxixiaDoRel.setStatusCd("1");
+                    routePointRelMapper.updateById(yuxixiaDoRel);
+                    resultList.add(yuxixiaDoRel.getIrpRelId());
                 }
 
            }
@@ -92,15 +92,27 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, y
     }
     @Override
     public JsonVO<String> modifyRoutePointRelService(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO) {
-        routePointRelMapper.modifyRoutePoint(routePointRelModifyImagesDTO);
-        return JsonVO.success("成功");
+        // 调用routePointRelMapper的modifyRoutePoint方法，传入routePointRelModifyImagesDTO参数，
+        //修改数据库中对应的数据
+        if(routePointRelMapper.modifyRoutePoint(routePointRelModifyImagesDTO))
+        // 返回一个JsonVO对象，状态为成功，并返回一个字符串"成功"
+        {
+            return JsonVO.success("成功");
+        }else {
+            return JsonVO.success("数据库当中没能查到对应的数据，传入的主键id有问题");
+        }
     }
 
     @Override
     public JsonVO<String> removeRoutePointRelService(String irpRelId) {
+        // 根据irpRelId查询yuxixia_DO对象
         yuxixia_DO yuxixiaDo=routePointRelMapper.selectById(irpRelId);
+        if(yuxixiaDo==null)return JsonVO.success("数据库当中没能查到对应的数据，传入的主键id有问题");
+        // 将yuxixiaDo的状态码设置为"1"
         yuxixiaDo.setStatusCd("1");
+        // 更新yuxixiaDo对象
         routePointRelMapper.updateById(yuxixiaDo);
+        // 返回成功信息
         return JsonVO.success("成功");
     }
 }
