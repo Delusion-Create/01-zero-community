@@ -20,19 +20,14 @@ public class InspectionPointServiceImpl implements IInspectionPointService
     private InspectionPointMapper inspectionPointMapper;
     /**
      * 删除巡检点信息
-     * 
+     *
      * @param inspectionId 巡检点主键
      * @return 结果
      */
     @Override
     @Transactional
-    public String deleteInspectionPointByInspectionId(String inspectionId)
+    public int deleteInspectionPointByInspectionId(String inspectionId)
     {
-        int success = inspectionPointMapper.deleteInspectionPointByInspectionId(inspectionId);
-        if(success == 1){
-            return "删除巡检点成功";
-        }else{
-            return "删除的巡检点不存在";
-        }
+        return inspectionPointMapper.deleteInspectionPointByInspectionId(inspectionId);
     }
 }
