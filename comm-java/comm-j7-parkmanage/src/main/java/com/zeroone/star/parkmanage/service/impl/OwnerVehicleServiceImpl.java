@@ -124,7 +124,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
     @Override
     public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
-        log.debug("CarQuery state value: {}, type: {}", query.getState(), query.getState() != null ? query.getState().getClass().getName() : "null");
+//        log.debug("CarQuery state value: {}, type: {}", query.getState(), query.getState() != null ? query.getState().getClass().getName() : "null");
 
         List<VehicleDO> poList = ownerVehicleExportMapper.selectVehiclesForExport(query);
         if (poList == null || poList.isEmpty()) {
