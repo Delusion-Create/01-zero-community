@@ -17,6 +17,7 @@ import lombok.Setter;
  * @author 阿伟
  * @since 2025-05-20
  */
+
 @Getter
 @Setter
 @TableName("inspection_route_point_rel")
