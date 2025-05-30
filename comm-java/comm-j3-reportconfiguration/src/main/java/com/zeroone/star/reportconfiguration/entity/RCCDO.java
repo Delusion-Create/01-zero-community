@@ -24,7 +24,7 @@ public class RCCDO implements Serializable {
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      */
-    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
+    @TableId(value = "component_id", type = IdType.ASSIGN_ID)
     private String componentId;
 
     /**

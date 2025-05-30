@@ -13,8 +13,6 @@ import com.zeroone.star.reportconfiguration.service.IReportCustomComponentServic
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-
 @Service
 public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RCCDO> implements IReportCustomComponentService {
 
@@ -34,9 +32,8 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
         Page<RCCDO> page= new Page<>(query.getPageIndex(),query.getPageSize());
         QueryWrapper<RCCDO> wrapper = new QueryWrapper<>();
         //条件查新组件id，组件名称，组件类型
-        wrapper.eq("component_id", query.getComponentId())
-                .like("name", query.getName())
-                .eq("component_type",query.getComponentType());
+        wrapper.like("component_id", query.getComponentId())
+                .like("name", query.getName());
         Page<RCCDO> resultPage = rccMapper.selectPage(page, wrapper);
         return PageDTO.create(resultPage,src -> msRCCMapper.DO_VO(src));
     }
@@ -51,7 +48,9 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     public String saveRCC(RCCDTO rcc) {
         //将数据转化为DO再进行添加
         RCCDO rccDO = msRCCMapper.DTO_DO(rcc);
-        LocalDateTime now = LocalDateTime.now();
+        if(rccDO == null) {
+            return null;
+        }
         return String.valueOf(rccMapper.insert(rccDO));
     }
 
@@ -79,6 +78,6 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     public String deleteRCC(String id) {
         QueryWrapper<RCCDO> wrapper = new QueryWrapper<>();
         wrapper.eq("component_id", id);
-       return String.valueOf(rccMapper.delete(wrapper));
+        return String.valueOf(rccMapper.delete(wrapper));
     }
 }
