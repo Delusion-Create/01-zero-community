@@ -67,10 +67,11 @@ public:
 		meter_type = "";
 		obj_type = "3333";
 		obj_id = "";
+		pre_degrees = 0;
+		cur_degrees = 0;
 		pre_reading_time = "";
 		cur_reading_time = "";
 		community_id = "";
-		create_time = "";
 		remark = "";
 		fee_id = "";
 		status_cd = "0";

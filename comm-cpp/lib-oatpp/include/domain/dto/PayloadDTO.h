@@ -87,6 +87,39 @@ private:
 	// 数据状态系信息
 	PayloadCode code;
 	// TIP：新增属性字段在后面添加即可
+	// 
+	// 编号
+	std::string water_id;
+	// 业务ID (默认-1)
+	std::string b_id;
+	// 抄表类型
+	std::string meter_type;
+	// 类型 1001 房屋 2002 车位
+	std::string obj_type;
+	// 对象ID，1001 是房屋 2002 是车位
+	std::string obj_id;
+	// 上期度数
+	float pre_degrees;
+	// 本期度数
+	float cur_degrees;
+	// 上期读表时间
+	std::string pre_reading_time;
+	// 本期读表时间
+	std::string cur_reading_time;
+	// 小区ID
+	std::string community_id;
+	// 创建时间
+	std::string create_time;
+	// 数据状态，详细参考c_status表，0, 在用 1失效
+	std::string status_cd;
+	// 度表署名
+	std::string remark;
+	// 费用ID
+	std::string fee_id;
+	// 对象名称
+	std::string obj_name;
+	// 抄表单价
+	float price;
 public:
 	PayloadDTO()
 	{
@@ -95,6 +128,20 @@ public:
 		this->sub = "";
 		this->setCode(PayloadCode::SUCCESS);
 		// 注意：新增属性字段赋值默认值在后面补充即可
+		this->water_id = "";
+		this->b_id = "-1";
+		this->meter_type = "";
+		this->obj_type = "3333";
+		this->obj_id = "";
+		this->pre_degrees = 0;
+		this->cur_degrees = 0;
+		this->pre_reading_time = "";
+		this->cur_reading_time = "";
+		this->community_id = "";
+		this->remark = "";
+		this->fee_id = "";
+		this->status_cd = "0";
+		this->obj_name = "";
 	}
 	PayloadDTO(std::string _sub, int64_t _exp, std::string _username, std::list<std::string> _authorities) :
 		sub(_sub), exp(_exp), username(_username), authorities(_authorities)
@@ -118,6 +165,34 @@ public:
 	std::string getToken() const { return token; }
 	void setToken(std::string val) { token = val; }
 	// 注意：新增属性字段后需要补充getter/setter
+	std::string getWater_id() const { return water_id; }
+	void setWater_id(std::string val) { water_id = val; }
+	std::string getB_id() const { return b_id; }
+	void setB_id(std::string val) { b_id = val; }
+	std::string getMeter_type() const { return meter_type; }
+	void setMeter_type(std::string val) { meter_type = val; }
+	std::string getObj_type() const { return obj_type; }
+	void setObj_type(std::string val) { obj_type = val; }
+	std::string getObj_id() const { return obj_id; }
+	void setObj_id(std::string val) { obj_id = val; }
+	float getPre_degrees() const { return pre_degrees; }
+	void setPre_degrees(float val) { pre_degrees = val; }
+	float getCur_degrees() const { return cur_degrees; }
+	void setCur_degrees(float val) { cur_degrees = val; }
+	std::string getPre_reading_time() const { return pre_reading_time; }
+	void setPre_reading_time(std::string val) { pre_reading_time = val; }
+	std::string getCur_reading_time() const { return cur_reading_time; }
+	void setCur_reading_time(std::string val) { cur_reading_time = val; }
+	std::string getCommunity_id() const { return community_id; }
+	void setCommunity_id(std::string val) { community_id = val; }
+	std::string getRemark() const { return remark; }
+	void setRemark(std::string val) { remark = val; }
+	std::string getFee_id() const { return fee_id; }
+	void setFee_id(std::string val) { fee_id = val; }
+	std::string getStatus_cd() const { return status_cd; }
+	void setStatus_cd(std::string val) { status_cd = val; }
+	std::string getObj_name() const { return obj_name; }
+	void setObj_name(std::string val) { obj_name = val; }
 
 	// 添加权限
 	void putAuthority(std::string authstr) { authorities.push_back(authstr); }
