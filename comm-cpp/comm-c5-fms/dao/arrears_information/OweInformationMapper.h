@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _OWEINFORMATIONMAPPER_H_
 #define _OWEINFORMATIONMAPPER_H_
-#include "../../domain/do/arrears_information/OweInformationDo.h"
+#include "../../domain/do/arrears_information/OweInformationDO.h"
 #include "Mapper.h"
 class OweInformationMapper : public Mapper<OweInformationDo>
 {

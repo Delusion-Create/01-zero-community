@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _OWEINFORMATIONDAO_H_
 #define _OWEINFORMATIONDAO_H_
-#include "../../domain/do/arrears_information/OweInformationDo.h"
+#include "../../domain/do/arrears_information/OweInformationDO.h"
 #include "../../domain/query/arrears_information/OweInformationQuery.h"
 #include "BaseDAO.h"
 #include <list>

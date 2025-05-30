@@ -21,7 +21,6 @@
 #include "ApiHelper.h"
 #include "payment_reviews/RefundAndAuditController.h"
 #include "controller/fee_summary_report/SummfeeController.h"
-#include "controller/arrears_reminders/Arrears_RemindersController.h"
 #include "controller/arrears_reminders/ExRmremindersController.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
 #include "../controller/refund_reviews/YyycReviewsController.h"
@@ -67,7 +66,6 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
 	ROUTER_SIMPLE_BIND(RmremindersController);
-	ROUTER_SIMPLE_BIND(Arrears_RemindersController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
 	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
