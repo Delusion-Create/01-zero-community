@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _OWEINFORMATIONDAO_H_
 #define _OWEINFORMATIONDAO_H_
-#include "../../domain/do/arrears_information/OweInformationDO.h"
+#include "../../domain/do/arrears_information/OweInformationDo.h"
 #include "../../domain/query/arrears_information/OweInformationQuery.h"
 #include "BaseDAO.h"
 #include <list>
@@ -22,8 +22,8 @@ public:
 	// 统计数据条数
 	uint64_t count(const OweInformationQuery::Wrapper& query);
 	//条件和分页查询
-	std::list<OweInformationDO> selectWithPage(const OweInformationQuery::Wrapper& query);
+	std::list<OweInformationDo> selectWithPage(const OweInformationQuery::Wrapper& query);
 	//查询excle要导出的数据
-	std::list<OweInformationDO> getAll();
+	std::list<OweInformationDo> getAll();
 };
 #endif // !_OWEINFORMATIONDAO_H_

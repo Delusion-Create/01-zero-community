@@ -7,7 +7,7 @@
 #include "../../dao/arrears_information/OweInformationDAO.h"
 #include "../../domain/query/arrears_information/OweInformationQuery.h"
 #include "../../domain/dto/arrears_information/OweInformationDTO.h"
-#include "../../domain/do/arrears_information/OweInformationDO.h"
+#include "../../domain/do/arrears_information/OweInformationDo.h"
 #include <iostream>
 
 

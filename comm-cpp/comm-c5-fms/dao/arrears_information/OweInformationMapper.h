@@ -1,14 +1,14 @@
 #pragma once
 #ifndef _OWEINFORMATIONMAPPER_H_
 #define _OWEINFORMATIONMAPPER_H_
-#include "../../domain/do/arrears_information/OweInformationDO.h"
+#include "../../domain/do/arrears_information/OweInformationDo.h"
 #include "Mapper.h"
-class OweInformationMapper : public Mapper<OweInformationDO>
+class OweInformationMapper : public Mapper<OweInformationDo>
 {
 public:
-	OweInformationDO mapper(ResultSet* res) const override
+	OweInformationDo mapper(ResultSet* res) const override
 	{
-		OweInformationDO data;
+		OweInformationDo data;
 		data.setOwe_Id(res->getInt(1));
 		data.setPayer_Obj_Name(res->getString(2));
 		data.setOwner_Id(res->getInt(3));
