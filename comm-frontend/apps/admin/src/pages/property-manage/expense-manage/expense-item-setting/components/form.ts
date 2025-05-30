@@ -38,7 +38,7 @@ export interface 费用项设置表单_VO {
 	状态: string;
 	计算公式: string;
 	计费单价: string;
-	固定费用: string;
+	固定费用: string | `${number}` | number;
 }
 
 /** 默认表单 @description 对外导出用于其他场景使用 */

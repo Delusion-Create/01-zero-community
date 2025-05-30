@@ -37,7 +37,7 @@ const tableDataItem: 费用项设置_列表数据 = {
 	付费类型: "预付费",
 	缴费周期: "1",
 	公式: "建筑面积*单价+附加费",
-	计费单价: "0.5	",
+	计费单价: "250",
 	附加固定费用: "0.0",
 	账户抵扣: "是",
 	状态: "启用",
@@ -285,10 +285,11 @@ async function handleSearch() {
 
 /** 打开弹框 参数 */
 interface OpenDialogParams {
-	mode: "add" | "edit" | "info";
+	mode: Mode;
+	row?: 费用项设置_列表数据;
 }
 
-const { mode, modeText, setMode, isAdd } = useMode();
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
 /** 表单组件需要的props */
 const formProps: ExpenseItemSettingFormProps = {
@@ -296,7 +297,7 @@ const formProps: ExpenseItemSettingFormProps = {
 };
 
 /** 打开弹框 */
-function openDialog({ mode }: OpenDialogParams) {
+function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
 
 	const testEditProps: ExpenseItemSettingFormProps = {
@@ -318,7 +319,11 @@ function openDialog({ mode }: OpenDialogParams) {
 	addDialog({
 		...defaultAddDialogParams,
 		title: `${modeText.value}费用项设置`,
-		props: isAdd.value ? formProps : testEditProps,
+		props: isAdd.value
+			? formProps
+			: {
+					form: isEdit.value ? cloneDeep(row) : testEditProps.form,
+				},
 
 		contentRenderer: () =>
 			h(ExpenseItemSettingForm, {
@@ -348,16 +353,10 @@ function openDialog({ mode }: OpenDialogParams) {
 				label: "确定",
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
-					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
-						if (res) {
-							// 提交成功
-							console.log("提交成功", res);
-							closeDialog(options, index);
-						} else {
-							// 提交失败
-							console.log("提交失败");
-						}
-					});
+					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						closeDialog(options, index);
+					}
 				},
 			},
 		],
@@ -388,7 +387,7 @@ function openDialog({ mode }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning" @click="openDialog({ mode: 'edit' })">
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
