@@ -7,6 +7,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.Setter;
+import com.baomidou.mybatisplus.annotation.TableId;
 
 /**
  * <p>
@@ -26,6 +27,7 @@ public class ParkingArea implements Serializable {
     /**
      * 停车场ID
      */
+    @TableId
     private String paId;
 
     /**
@@ -64,5 +66,9 @@ public class ParkingArea implements Serializable {
      */
     private String statusCd;
 
+    /**
+     * 更新时间
+     */
+    private String updateTime;
 
 }

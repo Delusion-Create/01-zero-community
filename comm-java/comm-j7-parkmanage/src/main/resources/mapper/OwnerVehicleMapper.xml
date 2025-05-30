@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper">
+    <!-- 已有的映射... -->
+
+    <!-- 插入停车区域 -->
+    <insert id="insertParkingArea" parameterType="com.zeroone.star.parkmanage.entity.ParkingArea">
+        INSERT INTO parking_area (
+            pa_id, num, community_id, status_cd, create_time,
+            b_id, type_cd, remark
+        ) VALUES (
+            #{paId}, #{num}, #{communityId}, #{statusCd},
+            DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'),
+            #{bId}, #{typeCd}, #{remark}
+        )
+    </insert>
+
+    <!-- 插入车位信息 -->
+    <insert id="insertParkingSpace" parameterType="com.zeroone.star.parkmanage.entity.ParkingSpace">
+        INSERT INTO parking_space (
+            ps_id, num, pa_id, status_cd, create_time, b_id, community_id, state, area, remark, parking_type
+        ) VALUES (
+            #{psId}, #{num}, #{paId}, #{statusCd}, DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'), #{bId}, #{communityId}, #{state}, #{area}, #{remark}, #{parkingType}
+        )
+    </insert>
+
+    <!-- 插入业务订单 -->
+    <insert id="insertOrder" parameterType="com.zeroone.star.parkmanage.entity.COrders">
+        INSERT INTO c_orders (
+            o_id, app_id, order_type_cd, status_cd,
+            create_time, ext_transaction_id, user_id, request_time, finish_time, remark
+        ) VALUES (
+            #{orderId}, #{appId}, #{orderTypeCd}, #{statusCd},
+            DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'), #{extTransactionId}, #{userId}, #{requestTime}, #{finishTime}, #{remark}
+        )
+    </insert>
+
+    <!-- 插入操作日志 -->
+    <insert id="insertLog" parameterType="com.zeroone.star.parkmanage.entity.UnitemLog">
+        INSERT INTO unitem_log (
+            b_id, log_text, status_cd, create_time, o_id, service_name
+        ) VALUES (
+            #{bId}, #{operateContent}, #{statusCd}, DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'), #{oId}, #{serviceName}
+        )
+    </insert>
+
+    <!-- 根据停车场编号和小区ID查询停车场信息 -->
+    <select id="getParkingAreaByNumAndCommunityId" resultType="com.zeroone.star.parkmanage.entity.ParkingArea">
+        SELECT
+            pa_id, b_id, community_id, num, type_cd, remark, create_time, status_cd
+        FROM
+            parking_area
+        WHERE
+            num = #{num}
+            AND community_id = #{communityId}
+            AND status_cd = '0'
+    </select>
+
+    <!-- 根据车位编号和停车场ID查询车位信息 -->
+    <select id="getParkingSpaceByNumAndPaId" resultType="com.zeroone.star.parkmanage.entity.ParkingSpace">
+        SELECT
+            ps_id, b_id, community_id, num, pa_id, state, area, remark, create_time, status_cd, parking_type
+        FROM
+            parking_space
+        WHERE
+            num = #{num}
+            AND pa_id = #{paId}
+            AND status_cd = '0'
+    </select>
+</mapper> 

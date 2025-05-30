@@ -65,7 +65,7 @@ public interface OwnerVehicleApis {
      * @param query
      * @return
      */
-    ResponseEntity<byte[]> exportVehicle(CarQuery query);
+    JsonVO<ResponseEntity<byte[]>> exportVehicle(CarQuery query);
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象

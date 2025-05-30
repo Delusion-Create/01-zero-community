@@ -14,6 +14,7 @@ import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,6 +30,9 @@ import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import java.lang.reflect.Member;
 import java.util.List;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
+
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -55,6 +59,7 @@ import javax.annotation.Resource;
 @RestController
 @RequestMapping("/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
+@Slf4j
 public class OwnerVehicleController implements OwnerVehicleApis {
 
     @Autowired
@@ -100,15 +105,14 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/query-vehicle-info")
     @Override
     public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
-        // TODO: 实现查询单辆车辆基础信息逻辑
         // 1. 参数校验 (车牌号)
         if (query == null || query.getCarId() == null || query.getCarId().trim().isEmpty()) {
             return JsonVO.fail(null);
         }
-        
+
         // 2. 调用服务层根据车牌号查询车辆信息
         OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(query.getCarId());
-        
+
         // 3. 返回结果
          if (vehicleInfo == null) {
              return JsonVO.fail( null);
@@ -126,8 +130,6 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("/import-vehicle")
     @Override
     public JsonVO<String> importVehicle(MultipartFile file) {
-        // TODO: 实现导入逻辑
-        // 1. 参数校验 (文件是否存在、文件类型)
         if (file == null || file.isEmpty()) {
             return JsonVO.fail("请选择要导入的文件");
         }
@@ -135,12 +137,61 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         if (fileName == null || (!fileName.endsWith(".xlsx") && !fileName.endsWith(".xls"))) {
             return JsonVO.fail("请上传Excel文件");
         }
-        
-        // 2. 调用服务层处理导入，传入文件流。服务层需要解析Excel，并根据导入字段（车牌号、业主名称、手机号、车辆品牌、车辆类型、颜色、停车场、车位、起租时间、截止时间、停车场类型、车位状态）进行业务处理和数据插入/更新。
-        // ImportVehicleResultVO result = ownerVehicleService.importVehicle(file.getInputStream());
-        
-        // 3. 返回导入结果
-        return JsonVO.success("导入成功"); // 占位符返回
+
+        // 保存文件到临时目录
+        String tempFilePath = null;
+        try {
+            tempFilePath = saveTempFile(file);
+            String result = ownerVehicleService.importVehicleData(tempFilePath);
+
+            switch (result) {
+                case "全部导入成功":
+                    return JsonVO.success("全部导入成功");
+                case "业主不存在":
+                    return JsonVO.fail("业主不存在");
+                case "数据为空":
+                     return JsonVO.fail("导入数据为空"); // 返回提示数据为空
+                case "数据存在异常请检查文件":
+                default:
+                    return JsonVO.fail("数据存在异常请检查文件");
+            }
+
+        } catch (Exception e) {
+            log.error("导入车辆数据失败", e);
+            // 对于文件保存或其他未知异常，返回通用错误信息
+            return JsonVO.fail("导入过程中发生错误，请稍后重试或联系管理员。");
+        } finally {
+            // 删除临时文件
+            if (tempFilePath != null) {
+                deleteTempFile(tempFilePath);
+            }
+        }
+    }
+
+    /**
+     * 保存上传的文件到临时目录
+     */
+    private String saveTempFile(MultipartFile file) throws IOException {
+        String tempDir = System.getProperty("java.io.tmpdir");
+        String fileName = file.getOriginalFilename();
+        String tempFilePath = tempDir + File.separator + fileName;
+        File dest = new File(tempFilePath);
+        file.transferTo(dest);
+        return tempFilePath;
+    }
+
+    /**
+     * 删除临时文件
+     */
+    private void deleteTempFile(String filePath) {
+        try {
+            File file = new File(filePath);
+            if (file.exists()) {
+                file.delete();
+            }
+        } catch (Exception e) {
+            log.error("删除临时文件失败: {}", filePath, e);
+        }
     }
 
 
@@ -154,38 +205,68 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "导出车辆数据", notes = "根据查询条件导出车辆数据，返回Excel文件的字节流")
     @GetMapping("/export-vehicle")
     @Override
-    public ResponseEntity<byte[]> exportVehicle(CarQuery query) {
-        
-        // 参数校验
+    public JsonVO<ResponseEntity<byte[]>> exportVehicle(CarQuery query) {
+        log.info("Controller 接收到导出车辆请求，查询条件：{}", query);
+
+        // 参数校验 (可根据需要添加更详细的校验)
         if (query == null) {
-            return ResponseEntity.badRequest().body("查询参数不能为空".getBytes(StandardCharsets.UTF_8));
+            log.warn("导出请求参数为空");
+            // 返回一个包含错误信息的 ResponseEntity
+            return JsonVO.fail(ResponseEntity.badRequest().body("查询参数不能为空".getBytes(StandardCharsets.UTF_8)));
         }
 
         try {
-            // 调用Service层获取Excel文件字节数组
+            // 1. 调用Service层获取Excel文件字节数组或错误信息
             byte[] excelBytes = ownerVehicleService.triggerExport(query);
+            log.debug("Service 层导出方法返回 {} 字节数据", excelBytes != null ? excelBytes.length : 0);
 
-            if (excelBytes == null || excelBytes.length == 0) {
+            // 2. 判断返回的是否是错误信息
+            // 这是一个简化的判断方式，假设错误信息是UTF-8编码的字符串
+            // 更严谨的方式是在Service层定义不同的返回类型或抛出异常
+             if (excelBytes != null && excelBytes.length > 0) {
+                 String possibleError = new String(excelBytes, StandardCharsets.UTF_8);
+                 // 假设 Service 返回的错误信息以 "导出失败：" 开头
+                 if (possibleError.startsWith("导出失败：")) {
+                     log.error("Service 层导出失败：{}", possibleError);
+                     // 返回一个表示导出失败的 JsonVO，内容是错误信息字节数组
+                     // 注意：这里仍然将错误信息放在 ResponseEntity body 中返回
+                     return JsonVO.fail(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                                                         .body(excelBytes)); // 将错误信息字节数组放入响应体
+                 }
+             } else {
+                 // Service 返回 null 或空字节数组，也认为是失败或无数据
+                 log.warn("Service 层导出方法返回空数据");
+                 return JsonVO.fail(ResponseEntity.ok("未查询到可导出的车辆数据".getBytes(StandardCharsets.UTF_8)));
+             }
 
-                return ResponseEntity.ok("未查询到可导出的车辆数据".getBytes(StandardCharsets.UTF_8));
-            }
 
-            // 构建响应Headers
+            // 3. 构建响应Headers
             HttpHeaders headers = new HttpHeaders();
             // 设置Content-Disposition，指定文件名
+            // 使用UUID或时间戳生成唯一文件名，确保下载时文件名不重复，或使用固定文件名
             String filename = "业主车辆导出-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")) + ".xlsx";
             // 文件名进行URL编码，防止中文乱码
             String encodedFilename = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
             headers.setContentDispositionFormData("attachment", encodedFilename);
             // 设置Content-Type为Excel文件类型
             headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+            // 设置Content-Length
+             headers.setContentLength(excelBytes.length);
 
-            // 构建并返回ResponseEntity
-            return new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+
+            // 4. 构建并返回ResponseEntity
+            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+            log.info("成功构建导出响应，文件大小：{} 字节", excelBytes.length);
+
+            // 5. 封装到 JsonVO 并返回
+            return JsonVO.success(responseEntity);
 
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(("导出失败：" + e.getMessage()).getBytes(StandardCharsets.UTF_8));
+            // 捕获 Service 或其他环节发生的意外异常
+            log.error("导出车辆数据过程中发生异常", e);
+            // 返回一个包含错误信息的 ResponseEntity
+            return JsonVO.fail(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(("导出失败：服务器内部错误：" + e.getMessage()).getBytes(StandardCharsets.UTF_8)));
         }
     }
 
