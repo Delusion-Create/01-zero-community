@@ -41,15 +41,27 @@ public interface PropertyUpdateMapper  {
             "(#{prrdId},#{prrId},'004',#{createUser},#{operate},#{isTrue})")
     void insertBPrrd(BusinessPropertyRightRegistrationDetail bprrd);
 
+
     @Insert("insert into file_rel(file_rel_id,b_id,rel_type_cd,save_way,obj_id,file_real_name,file_save_name,status_cd)" +
             "values(#{fileRelId},#{bId},#{relTypeCd},#{saveWay},#{objId},#{fileRealName},#{fileSaveName},#{statusCd})")
     void insertFileRel(FileRel fileRel);
+
+    @Insert("insert into building_unit(unit_id,b_id,unit_num,floor_id,status_cd,remark,layer_count,user_id,unit_area,lift)" +
+            "values(#{unitId},#{bId},#{unitNum},#{floorId},#{statusCd},'房产导入','0','','1.00','0')")
+    void insertUnit(BuildingUnit buildingUnit);
+
+    @Insert("insert into building_room(room_id,b_id,room_num,unit_id,status_cd,state,community_id)" +
+            "values(#{roomId},#{bId},#{roomNum},#{unitId},#{statusCd},#{state},#{communityId})")
+    void insertRoom(BuildingRoom buildingRoom);
+
+    @Insert("insert into f_floor(floor_id,b_id,floor_num,name,status_cd,remark,community_id,user_id,floor_area,seq)" +
+            "values(#{floorId},#{bId},#{floorNum},#{floorName},#{statusCd},'房产导入',#{communityId},' ','1.00','0')")
+    void insertFloor(FFloor fFloor);
 
 
     /**
      * 删除产权登记
      */
-
     @Delete(("delete from property_right_registration" +
             " where prr_id=#{prrId}"))
     void deletePrrByprrId(String prrId);

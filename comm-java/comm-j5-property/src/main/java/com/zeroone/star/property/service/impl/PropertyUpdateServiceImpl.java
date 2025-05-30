@@ -51,14 +51,13 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
               使用对象转换
              */
             PropertyRightRegistration prr =ms.addPropertyDtoToPrr(addDto);
-
             PropertyRightRegistrationDetail prrd=ms.addPropertyDtoToPrrd(addDto);
-
             BusinessPropertyRightRegistration bprr=ms.addPropertyDtoToBprr(addDto);
-
             BusinessPropertyRightRegistrationDetail bprrd=ms.addPropertyDtoToBprrd(addDto);
-
             FileRel fileRel=ms.addPropertyDtoToFileRel(addDto);
+            BuildingUnit buildingUnit=ms.addPropertyDtoToUnit(addDto);
+            BuildingRoom buildingRoom=ms.addPropertyDtoToRoom(addDto);
+            FFloor fFloor= ms.addPropertyDtoToFloor(addDto);
 
             // TODO 创建人参数设为默认值,之后需要修改
             prr.setCreateUser("111");
@@ -69,6 +68,9 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
             bprr.setBId(String.valueOf(snowflake.nextId()));
             bprrd.setPrrdId(String.valueOf(snowflake.nextId()));
             fileRel.setFileRelId(String.valueOf(snowflake.nextId()));
+            buildingUnit.setUnitId(String.valueOf(snowflake.nextId()));
+            buildingRoom.setRoomId(String.valueOf(snowflake.nextId()));
+            fFloor.setFloorId(String.valueOf(snowflake.nextId()));
 
             //对象转换中丢失,这里手动添加
             fileRel.setRelTypeCd(addDto.getRelTypeCd());
@@ -93,6 +95,17 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
             //再插入关联文件表
             fileRel.setBId(bprr.getBId());
             propertyUpdateMapper.insertFileRel(fileRel);
+            //插入楼栋
+            fFloor.setBId(bprr.getBId());
+            propertyUpdateMapper.insertFloor(fFloor);
+            //插入单元
+            buildingUnit.setFloorId(fFloor.getFloorId());
+            buildingUnit.setBId(bprr.getBId());
+            propertyUpdateMapper.insertUnit(buildingUnit);
+            //插入房屋
+           /* buildingRoom.setBId(bprr.getBId());
+            buildingRoom.setUnitId(buildingUnit.getUnitId());
+            propertyUpdateMapper.insertRoom(buildingRoom);*/
             return Id;
         }
         catch (Exception e)

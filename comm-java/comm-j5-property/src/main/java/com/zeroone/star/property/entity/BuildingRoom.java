@@ -14,8 +14,8 @@ import lombok.Setter;
  * 
  * </p>
  *
- * @author supoman
- * @since 2025-05-25
+ * @author jungle
+ * @since 2025-05-29
  */
 @Getter
 @Setter
