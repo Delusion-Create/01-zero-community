@@ -3,11 +3,18 @@
   用于新增 修改费用项设置
 -->
 <script lang="ts" setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, useTemplateRef } from "vue";
 
 import { ExpenseItemSettingFormProps, 费用类型, 费用项设置表单_VO, defaultForm } from "./form";
 
 const props = defineProps<ExpenseItemSettingFormProps>();
+
+/** 表单组件实例 要求对外直接导出本表单实例 */
+const plusFormInstance = useTemplateRef("plusFormRef");
+
+defineExpose({
+	plusFormInstance,
+});
 
 /**
  * 本表单组件 实际使用的表单对象
@@ -17,7 +24,8 @@ const props = defineProps<ExpenseItemSettingFormProps>();
 const toRefForm = cloneDeep(defaultForm) as FieldValues & 费用项设置表单_VO;
 
 /** 表单对象 */
-const form = ref(toRefForm);
+// const form = ref(toRefForm);
+const form = ref(props.form || toRefForm);
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
@@ -169,32 +177,34 @@ const plusFormColumnsComputed = computed(() => plusFormColumns.value);
 /** 表单校验 */
 const plusFormRules = {};
 
-const handleChange = (values: FieldValues, prop: PlusColumn) => {
-	console.log(values, prop, "change");
-};
-const handleSubmit = (values: FieldValues) => {
-	console.log(values, "Submit");
-};
-const handleSubmitError = (err: any) => {
-	console.log(err, "err");
-};
-const handleReset = () => {
-	console.log("handleReset");
-};
+// const handleChange = (values: FieldValues, prop: PlusColumn) => {
+// 	console.log(values, prop, "change");
+// };
+// const handleSubmit = (values: FieldValues) => {
+// 	console.log(values, "Submit");
+// };
+// const handleSubmitError = (err: any) => {
+// 	console.log(err, "err");
+// };
+// const handleReset = () => {
+// 	console.log("handleReset");
+// };
 </script>
 
 <template>
-	<section class="form-root">
-		<PlusForm
-			v-model="form"
-			:columns="plusFormColumnsComputed"
-			:rules="plusFormRules"
-			@change="handleChange"
-			@submit="handleSubmit"
-			@submit-error="handleSubmitError"
-			@reset="handleReset"
-		/>
-	</section>
+	<!-- @change="handleChange"
+		@submit="handleSubmit"
+		@submit-error="handleSubmitError"
+		@reset="handleReset" -->
+
+	<PlusForm
+		ref="plusFormRef"
+		class="form-root"
+		:has-footer="false"
+		v-model="form"
+		:columns="plusFormColumnsComputed"
+		:rules="plusFormRules"
+	/>
 </template>
 
 <style lang="scss" scoped>
