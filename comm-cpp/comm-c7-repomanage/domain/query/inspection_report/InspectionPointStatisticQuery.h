@@ -15,6 +15,8 @@ class InspectionPointStatisticQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("inspection-report.field.startdate"));
 	//截止日期
 	API_DTO_FIELD_DEFAULT(String, deadline, ZH_WORDS_GETTER("inspection-report.field.deadline"));
+	//小区Id
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("inspection-report.field.deadline"));
 };
 ///**
 // * 今日巡检列表分页查询对象

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "InspectionPointStatisticService.h"
-#include "../../dao/report_management/inspection_report/InspectionPointStatisticDAO.h"
+#include "dao/report_management/inspection_report/InspectionPointStatisticDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
@@ -25,10 +25,19 @@ InspectionPointStatisticPageDTO::Wrapper InspectionPointStatisticService::listAl
 	pages->calcPages();
 	list<InspectionPointStatisticDO> result = dao.selectWithPage(query);
 	// ½«DO×ª»»³ÉDTO
+	auto staff_dto = MaintenanceMasterDTO::createShared();
+	for (InspectionPointStatisticDO sub : result) 
+	{
+		staff_dto->staffName = sub.getStaffName();
+		staff_dto->inspectEd = sub.getInspectEd();
+		staff_dto->unInspection = sub.getUnInspection();
+
+	}
 	for (InspectionPointStatisticDO sub : result)
 	{
 		auto dto = InspectionPointStatisticDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, id, Id, name, Name, sex, Sex, age, Age);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, inspectionPointName,InspectionPointName);
+
 		pages->addData(dto);
 	}
 	return pages;
