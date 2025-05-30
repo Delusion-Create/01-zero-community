@@ -5,6 +5,11 @@ import com.zeroone.star.orgmanager.entity.UOrg;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
+/**
+ * @Author: Altolia
+ * @Description : 组织树修改的mapper接口
+ */
+
 public interface OrganizationMapper extends BaseMapper<UOrg> {
 
     /**
@@ -12,10 +17,9 @@ public interface OrganizationMapper extends BaseMapper<UOrg> {
      * @param orgId
      * @return
      */
-    @Select("select count(1) from u_org where parent_org_id = #{ordId} and status_cd = '0'")
+    @Select("select count(*) from u_org where parent_org_id = #{orgId} and status_cd = '0'")
     int countChildren(@Param("orgId") String orgId);
 
 
-
-
+    UOrg selectById(@Param("orgId") String orgId);
 }

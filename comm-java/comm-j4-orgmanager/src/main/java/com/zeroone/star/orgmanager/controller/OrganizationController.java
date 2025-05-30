@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.constant.OrganizationDeleteStatus;
 import com.zeroone.star.orgmanager.service.*;
 import com.zeroone.star.orgmanager.service.OrganizationModifyService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -32,7 +33,7 @@ import javax.annotation.Resource;
 public class OrganizationController implements OrganizationApis {
 
     @Resource
-    OrganizationService organizationService;
+    private OrganizationService organizationService;
 
     @Resource
     private OrganizationInfoService organizationInfoService;
@@ -42,6 +43,8 @@ public class OrganizationController implements OrganizationApis {
 
     @Resource
     private OrganizationModifyService organizationModifyService;
+
+
 
     @GetMapping("/get")
     @ApiOperation(value = "获取组织名称树")
@@ -98,47 +101,61 @@ public class OrganizationController implements OrganizationApis {
 
     @DeleteMapping("/delete")
     @ApiOperation(value = "删除组织")
-    @ApiImplicitParam(name = "orgId",value = "组织id",required = true)
+    @ApiImplicitParam(name = "orgId",value = "组织id",example = "84202305221014333415000178",required = true)
     @Override
     public JsonVO<String> removeOrganization(String orgId) {
-        //todo 后续这边逻辑要改
+
+        OrganizationDeleteStatus status = organizationService.removeOrganization(orgId);
+
         try {
-            if(organizationService.removeOrganization(orgId)) {
-                return JsonVO.success("删除组织成功");
+            switch (status) {
+                case SUCCESS:
+                    return JsonVO.success(status.getMsg());
+                case NOT_FOUND:
+                    return JsonVO.fail(status.getMsg());
+                case HAS_CHILDREN:
+                    return JsonVO.fail(status.getMsg());
+                case FAILED:
+                default:
+                    return JsonVO.fail(status.getMsg());
             }
         } catch (Exception e) {
             return JsonVO.fail("删除组织异常" + e.getMessage());
         }
-        return null;
+
     }
 
     @GetMapping("/querystaff")
     @ApiOperation(value = "获取组织员工列表（分页+条件）")
     @Override
     public JsonVO<PageDTO<OrgStaffDTO>> queryOrgStaff(OrgStaffQuery orgStaffQuery) {
-        return null;
+
+        PageDTO<OrgStaffDTO> orgStaffDTOPageDTO = organizationService.listOrganizationStaff(orgStaffQuery);
+        return JsonVO.success(orgStaffDTOPageDTO);
     }
 
     @GetMapping("/queryassociated")
     @ApiOperation("关联员工之前要查询 （分页+条件）")
     @Override
     public JsonVO<PageDTO<AssociatedStaffDTO>> queryAllStaffs(AssociatedStaffQuery associatedStaffQuery) {
-        return null;
+        PageDTO<AssociatedStaffDTO> associatedStaffDTOPageDTO = organizationService.listAssociatedStaff(associatedStaffQuery);
+
+        return JsonVO.success(associatedStaffDTOPageDTO);
     }
 
     @PostMapping("/associatedstaffs")
     @ApiOperation("关联员工")
-    //Altolia负责的 修改了@ApiImplicitParam和添加@RequestBody注解
-    @ApiImplicitParam(
-            name = "userIds",
-            value = "用户Id列表,传入string[]",
-            required = true,
-            paramType = "body",
-            dataType = "array",
-            dataTypeClass = String.class
-    )
+
     @Override
-    public JsonVO<String> addStaffs(@RequestBody List<String> userId) {
-        return null;
+    public JsonVO<String> addStaffs(@RequestParam("orgId") String orgId,
+                                    @RequestBody List<String> userIds) {
+
+        try {
+            String msg = organizationService.addAssociatedStaff(orgId, userIds);
+            return JsonVO.success(msg);
+        } catch (Exception e) {
+            return JsonVO.fail("添加员工异常"+e.getMessage());
+        }
+
     }
 }
