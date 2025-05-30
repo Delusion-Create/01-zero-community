@@ -36,6 +36,7 @@ interface TaskDTOMapper {
  * 巡检任务业务层接口实现类
  * @author JIAN
  */
+
 @Service
 public class TaskServiceImpl extends ServiceImpl<TaskMapper, InspectionTask> implements TaskService {
     @Resource
