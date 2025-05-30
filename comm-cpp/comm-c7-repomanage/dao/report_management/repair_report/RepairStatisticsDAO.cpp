@@ -87,6 +87,12 @@ std::list<RepairStatisticsDO> RepairStatisticsDAO::getRepairStatistics(const Que
 			"    ) i";
 
 		SqlParams params;
+		for (int i = 0; i < 9; i++)
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+			SQLPARAMS_PUSH(params, "s", std::string, query->start_time.getValue(""));
+			SQLPARAMS_PUSH(params, "s", std::string, query->end_time.getValue(""));
+		}
 		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));

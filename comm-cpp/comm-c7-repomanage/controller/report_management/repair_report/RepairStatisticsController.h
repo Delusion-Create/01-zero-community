@@ -31,6 +31,8 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(QueryRepairStatisticsJsonVO);
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("jiusui.repair.start_time"), "2000-01-01", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("jiusui.repair.end_time"), "2099-12-31", false);
 
 	}
 	//  1.1获取报修统计报表查询接口处理
@@ -52,7 +54,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
 	}
 	//  导出报修统计报表查询接口处理
-	ENDPOINT(API_M_GET, "/comm-c7-repomanage/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-manage/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(exportRepairStatisticQuery, QueryRepairStatisticsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -67,7 +69,6 @@ private:
 	// 导出保修报表数据
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query);
 
-	//std::shared_ptr<OutgoingResponse> execExportRepairStatistic(const QueryRepairStatisticsQuery::Wrapper& query);
 };
 
 

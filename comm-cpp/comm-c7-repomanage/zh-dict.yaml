@@ -176,6 +176,8 @@ jiusui:
   private_incomplete_average: 非公区完成平均值
   public_incomplete_average: 公区完成平均值
   export: 导出保修统计报表
+  start_time: 开始时间
+  end_time: 结束时间
 
 # johan
 depositReport:
