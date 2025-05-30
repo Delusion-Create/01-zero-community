@@ -17,26 +17,26 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _PRINTSLIP_VO_
-#define _PRINTSLIP_VO_
+#ifndef _PRINTRPT_VO_
+#define _PRINTRPT_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/PrintInfo/PrintSlipDTO.h"
+#include "../../dto/PrintInfo/PrintInfoDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
  * 示例显示JsonVO，用于响应给客户端的Json对象
  */
-class PrintSlipJsonVO : public JsonVO<PrintSlipDTO::Wrapper> {
-	DTO_INIT(PrintSlipJsonVO, JsonVO<PrintSlipDTO::Wrapper>);
+class PrintInfoJsonVO : public JsonVO<PrintInfoDTO::Wrapper> {
+	DTO_INIT(PrintInfoJsonVO, JsonVO<PrintInfoDTO::Wrapper>);
 };
 
 /**
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
-class PrintSlipPageJsonVO : public JsonVO<PrintSlipPageDTO::Wrapper> {
-	DTO_INIT(PrintSlipPageJsonVO, JsonVO<PrintSlipPageDTO::Wrapper>);
+class PrintInfoPageJsonVO : public JsonVO<PrintInfoPageDTO::Wrapper> {
+	DTO_INIT(PrintInfoPageJsonVO, JsonVO<PrintInfoPageDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

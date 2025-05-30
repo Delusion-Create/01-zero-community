@@ -23,9 +23,9 @@
 
 class PreStoreFeeDO
 {
-	// 预存费用id
+	// 预存费用id (主键)
 	CC_SYNTHESIZE(string, prestore_fee_id, Prestore_fee_id);
-	// 预存费用类型
+	// 预存费用类型 水费8003 电费8004
 	CC_SYNTHESIZE(string, prestore_fee_type, Prestore_fee_type);
 	// 预存对象id,预存至房屋
 	CC_SYNTHESIZE(string, room_id, Room_id);
@@ -34,9 +34,9 @@ class PreStoreFeeDO
 	// 预存金额
 	CC_SYNTHESIZE(string, prestore_fee_amount, Prestore_fee_amount);
 	// 创建时间
-	CC_SYNTHESIZE(string, create_time, Create_time);
+	CC_SYNTHESIZE(string, create_time, Create_time);	
 	// 备注
-	CC_SYNTHESIZE(string, remark, Remark);
+	CC_SYNTHESIZE(string, remark, Remark); // 
 	// 小区id
 	CC_SYNTHESIZE(string, community_id, Community_id);
 	// 原因

@@ -23,7 +23,7 @@
 
 class BuildingOwnerDO
 {
-	// 业主成员id
+	// 业主成员id (主键)
 	CC_SYNTHESIZE(string, member_id, Member_id);
 	// 业主id
 	CC_SYNTHESIZE(string, owner_id, Owner_id);
@@ -58,7 +58,7 @@ class BuildingOwnerDO
 	// 家庭地址
 	CC_SYNTHESIZE(string, address, Address);
 public:
-	BuildingOwner() {
+	BuildingOwnerDO() {
 		member_id = "";
 		owner_id = "";
 		b_id = "";
@@ -70,7 +70,7 @@ public:
 		remark = "";
 		create_time = "";
 		status_cd = "";
-		owner_type_cd = "";
+		owner_type_id= "";
 		community_id = "";
 		id_card = "";
 		state = "";

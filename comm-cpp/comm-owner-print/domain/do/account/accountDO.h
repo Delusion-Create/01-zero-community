@@ -28,7 +28,7 @@ class AccountDO
 	// 账户名称
 	CC_SYNTHESIZE(string, acct_name, Acct_name);
 	// 账户类型
-	CC_SYNTHESIZE(string, acct_type, Acct_type);
+	CC_SYNTHESIZE(string, acct_type, Acct_type);		// 账户名称、账户类型
 	// 金额
 	CC_SYNTHESIZE(string, amount, Amount);
 	// 对象类型
@@ -50,7 +50,7 @@ public:
 		acct_id = "";
 		acct_name = "";
 		acct_type = "";
-		acct_amount = "";
+		amount = "";
 		obj_type = "";
 		obj_id = "";
 		b_id = "";
@@ -61,6 +61,6 @@ public:
 	}
 };
 
-// 给AccountDO只能指针设定一个别名方便使用
+// 给AccountDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<AccountDO> PtrAccountDO;
 #endif

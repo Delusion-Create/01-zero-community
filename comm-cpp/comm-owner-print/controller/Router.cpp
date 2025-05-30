@@ -22,8 +22,7 @@
 
 #include "test/TestContorller.h"
 #include "OwnerInfo/OwnerInfoController.h"		// 入住房屋
-#include "PrintInfo/PrintRptController.h"		// 打印预存收据
-#include "PrintInfo/PrintSlipController.h"		// 打印预存小票
+#include "PrintInfo/PrintInfoController.h"		// 打印预存收据
 
 
 // 如果定义了关闭Swagger文档宏
@@ -57,9 +56,7 @@ void Router::createSampleRouter()
 {
 	// 绑定入住/退出房屋控制器
 	ROUTER_SIMPLE_BIND(OwnerInfoController);
-	// 绑定打印预存收据控制器
-	ROUTER_SIMPLE_BIND(PrintRptController);
-	// 绑定打印预存小票控制器
-	ROUTER_SIMPLE_BIND(PrintSlipController);
+	// 绑定打印预存收据/小票控制器
+	ROUTER_SIMPLE_BIND(PrintInfoController);
 }
 //#endif
