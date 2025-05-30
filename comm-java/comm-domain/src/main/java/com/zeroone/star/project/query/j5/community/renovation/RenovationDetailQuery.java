@@ -32,11 +32,6 @@ public class RenovationDetailQuery extends PageQuery {
     @NotBlank(message = "房屋id不能为空")
     private String roomId;
 
-    @ApiModelProperty(value = "状态",example = "3000",required = true,notes = "1000-待审核<br>2000-审核不通过<br>3000-装修中<br>4000-待验收<br>5000-验收成功<br>6000-验收失败")
-    @NotBlank(message = "状态不能为空")
-    @Pattern(regexp = "^(1000|2000|3000|4000|5000|6000)$",message = "状态只能是1000、2000...6000")
-    private String state;
-
     @ApiModelProperty(value = "房屋名称",example = "1-1-1002",required = true)
     @NotBlank(message = "房屋名称不能为空")
     private String roomName;

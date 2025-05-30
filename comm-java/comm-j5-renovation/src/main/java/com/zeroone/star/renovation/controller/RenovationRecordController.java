@@ -5,6 +5,7 @@ import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.AddRenovationRecordDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.RenovationDetailDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationRecordDTO;
 import com.zeroone.star.project.j5.community.renovation.RenovationApis;
 import com.zeroone.star.project.j5.community.renovation.RenovationRecordApis;
@@ -86,39 +87,8 @@ public class RenovationRecordController implements RenovationRecordApis {
     @ApiOperation(value = "查看跟进记录详情")
     @GetMapping("/queryDetail")
     @Override
-    public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecordDetail(@Validated RenovationDetailQuery query) {
+    public JsonVO<PageDTO<RenovationDetailDTO>> queryRenovationRecordDetail(@Validated RenovationDetailQuery query) {
         return JsonVO.success(renovationRecordService.listRenovationRecordDetail(query));
     }
 
-
-    @SneakyThrows
-    @ApiOperation(value = "上传文件")
-    @PostMapping("/file/upload")
-    @ResponseBody
-    public JsonVO<String> uploadFile(MultipartFile file) {
-        // 获取文件的后缀名
-        String filename = file.getOriginalFilename();
-        assert filename != null;
-        String extName = filename.substring(filename.lastIndexOf(".") + 1);
-        // 上传文件
-        FastDfsFileInfo fastDfsFileInfo = dfs.uploadFile(file.getBytes(), extName);
-        if (fastDfsFileInfo == null) {
-            return JsonVO.fail("上传失败");
-        }
-        // 获取文件地址
-        String url = dfs.fetchUrl(fastDfsFileInfo, serverUrl, true);
-        return JsonVO.success(url);
-    }
-
-    @SneakyThrows
-    @ApiOperation(value = "删除文件")
-    @DeleteMapping("/file/delete")
-    @ResponseBody
-    public JsonVO<Integer> deleteFile(String group, String storageId) {
-        int i = dfs.deleteFile(FastDfsFileInfo.builder().group(group).storageId(storageId).build());
-        if (i == 0) {
-            return JsonVO.success(i);
-        }
-        return JsonVO.fail(i);
-    }
 }

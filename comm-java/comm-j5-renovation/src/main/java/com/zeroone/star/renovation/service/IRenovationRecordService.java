@@ -2,6 +2,7 @@ package com.zeroone.star.renovation.service;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.AddRenovationRecordDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.RenovationDetailDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationRecordDTO;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationDetailQuery;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationRecordQuery;
@@ -37,7 +38,7 @@ public interface IRenovationRecordService extends IService<RoomRenovationRecord>
      * @param query 查询参数
      * @return 房屋装修记录详情列表
      */
-    PageDTO<RenovationRecordDTO> listRenovationRecordDetail(RenovationDetailQuery query);
+    PageDTO<RenovationDetailDTO> listRenovationRecordDetail(RenovationDetailQuery query);
 
     /**
      * 添加房屋装修记录

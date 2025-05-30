@@ -3,6 +3,7 @@ package com.zeroone.star.project.j5.community.renovation;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.AddRenovationRecordDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.RenovationDetailDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationRecordDTO;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationDetailQuery;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationRecordQuery;
@@ -41,5 +42,5 @@ public interface RenovationRecordApis {
      * @param query 查询数据对象id
      * @return 查询结果
      */
-    JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecordDetail(RenovationDetailQuery query);
+    JsonVO<PageDTO<RenovationDetailDTO>> queryRenovationRecordDetail(RenovationDetailQuery query);
 }
