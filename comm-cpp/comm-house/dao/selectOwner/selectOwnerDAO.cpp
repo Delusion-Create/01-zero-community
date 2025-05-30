@@ -17,7 +17,7 @@ std::string selectOwnerDAO::queryConditionBuilder(const OwnerQuery::Wrapper& que
 	}
 	if (query->room_num)
 	{
-		sqlCondition << " AND business_building_room.room_num=?";	//·¿ÎÝ±àºÅ
+		sqlCondition << " AND building_room.room_num=?";	//·¿ÎÝ±àºÅ
 		SQLPARAMS_PUSH(params, "s", std::string, query->room_num.getValue(""));
 	}
 	if (query->link) {
@@ -37,7 +37,7 @@ uint64_t selectOwnerDAO::count(const OwnerQuery::Wrapper& query)
 	string sql = " SELECT COUNT(DISTINCT building_owner.owner_id)  ";
 	sql += " FROM building_owner ";
 	sql += " LEFT JOIN building_owner_room_rel ON building_owner_room_rel.owner_id = building_owner.owner_id ";
-	sql += " LEFT JOIN business_building_room ON business_building_room.room_id=building_owner_room_rel.room_id ";
+	sql += " LEFT JOIN building_room ON building_room.room_id=building_owner_room_rel.room_id ";
 	sql += " LEFT JOIN file_rel file ON file.obj_id = building_owner.owner_id ";
 	sql += " LEFT JOIN (SELECT repair_name, COUNT(*) AS repair_num FROM r_repair_pool GROUP BY repair_name) rep ON rep.repair_name=building_owner.name ";
 	sql += " LEFT JOIN bill_owe_fee  fee ON fee.owner_id=building_owner.owner_id ";
@@ -62,7 +62,7 @@ std::list<OwnerDO> selectOwnerDAO::selectWithPage(const OwnerQuery::Wrapper& que
 	sql += " fee.amount_owed, COALESCE(rc.contract_num, 0) AS contract_num, acw.access_control_key ,building_owner.create_time";
 	sql += " FROM building_owner ";
 	sql += " LEFT JOIN building_owner_room_rel ON building_owner_room_rel.owner_id=building_owner.owner_id ";
-	sql += " LEFT JOIN business_building_room ON business_building_room.room_id=building_owner_room_rel.room_id ";
+	sql += " LEFT JOIN building_room ON building_room.room_id=building_owner_room_rel.room_id ";
 	sql += " LEFT JOIN file_rel file ON file.obj_id = building_owner.owner_id ";
 	sql += " LEFT JOIN bill_owe_fee  fee ON fee.owner_id=building_owner.owner_id ";
 	sql += " LEFT JOIN access_control_white acw ON acw.id_card = building_owner.id_card ";
