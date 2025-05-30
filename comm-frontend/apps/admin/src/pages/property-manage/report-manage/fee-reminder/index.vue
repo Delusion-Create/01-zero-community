@@ -7,11 +7,240 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
+import { transformI18n } from "@/plugins/i18n";
+import { title } from "process";
+
+interface 报表管理_费用提醒 {
+	费用编号: string;
+	房号车辆合同: string;
+	费用项: string;
+	费用开始时间: string;
+	距离费用开始时间: string;
+}
+
+const tableDataItem: 报表管理_费用提醒 = {
+	费用编号: "1",
+	房号车辆合同: "1-0-1",
+	费用项: "物业费",
+	费用开始时间: "2025-05-25 00：00：00",
+	距离费用开始时间: "4",
+};
+
+/** 表格数据 */
+const tableData = ref<报表管理_费用提醒[]>(
+	Array(35)
+		.fill(null)
+		.map(() => ({ ...tableDataItem })),
+);
+// 表格列配置
+const columns = ref<TableColumnList>([
+	{
+		label: "费用编号",
+		prop: "费用编号",
+		width: 160,
+		fixed: true,
+	},
+	{
+		label: "房号/车辆/合同",
+		prop: "房号车辆合同",
+		width: 300,
+	},
+	{
+		label: "费用项",
+		prop: "费用项",
+		width: 300,
+	},
+	{
+		label: "费用开始时间",
+		prop: "费用开始时间",
+		width: 300,
+	},
+	{
+		label: "距离费用开始时间(天)",
+		prop: "距离费用开始时间",
+		width: 180,
+	},
+	// {
+	// 	label: transformI18n($t("table.operation")),
+	// 	minWidth: 160,
+	// 	fixed: "right",
+	// 	slot: "operation",
+	// },
+]);
+
+/** 表格配置 */
+const pureTableProps = ref<PureTableProps>({
+	border: true,
+	stripe: true,
+	adaptive: true,
+	highlightCurrentRow: true,
+	data: tableData.value,
+	columns: [],
+});
+
+// 表格操作栏组件配置
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "费用提醒",
+	columns: columns.value,
+});
+
+interface 报表管理_费用提醒_VO {
+	房屋编号合同名称?: string;
+	业主名称?: string;
+	业主手机号?: string;
+	费用项?: string;
+	小区?: string;
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报表管理_费用提醒_VO = {
+	房屋编号合同名称: "",
+	业主名称: "",
+	业主手机号: "",
+	费用项: "",
+	小区: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//房屋编号/合同名称
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
+		prop: "房屋编号合同名称",
+		valueType: "input",
+	},
+	//业主名称
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
+		prop: "业主名称",
+		valueType: "input",
+	},
+	//房屋手机号
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.employerPhone")),
+		prop: "业主手机号",
+		valueType: "input",
+	},
+	//费用项
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.paymentItem")),
+		prop: "费用项",
+		valueType: "select",
+		options: [
+			{
+				label: "物业费",
+				value: "物业费",
+			},
+			{
+				label: "押金",
+				value: "押金",
+			},
+			{
+				label: "停车费",
+				value: "停车费",
+			},
+			{
+				label: "煤气费",
+				value: "煤气费",
+			},
+			{
+				label: "服务费",
+				value: "服务费",
+			},
+			{
+				label: "其他",
+				value: "其他",
+			},
+			{
+				label: "水费",
+				value: "水费",
+			},
+			{
+				label: "电费",
+				value: "电费",
+			},
+			{
+				label: "公摊费",
+				value: "公摊费",
+			},
+			{
+				label: "系统费用",
+				value: "系统费用",
+			},
+			{
+				label: "租金",
+				value: "租金",
+			},
+		],
+	},
+	//小区
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.cell")),
+		prop: "小区",
+		valueType: "select",
+		options: [
+			{
+				label: "小区1",
+				value: "小区1",
+			},
+			{
+				label: "小区2",
+				value: "小区2",
+			},
+			{
+				label: "小区3",
+				value: "小区3",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>费用提醒</h2>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+			</template>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size" />
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 

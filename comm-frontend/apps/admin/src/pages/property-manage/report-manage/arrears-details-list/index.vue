@@ -270,11 +270,14 @@ const plusSearchProps = ref<PlusSearchProps>({
 async function handleReSearch() {
 	console.log("重新搜索");
 }
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleReSearch" />
 
 		<!-- {{ plusSearchModel }} -->
 
