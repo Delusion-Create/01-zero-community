@@ -14,11 +14,11 @@ import javax.validation.constraints.NotBlank;
  * @author 人间理想
  * @since 2023-07-04
  */
-@ApiModel("添加业主反馈模型")
+@ApiModel("修改业主反馈模型")
 @Data
 public class ModifyNotepadDTO {
 
-    @ApiModelProperty(value = "反馈id", example = "102022082133420005")
+    @ApiModelProperty(value = "反馈id", example = "102022082133420005",required = true)
     private String noteId;
 
     @ApiModelProperty(value="房间id",example = "752022082030880010",required = true)
@@ -27,7 +27,7 @@ public class ModifyNotepadDTO {
     @ApiModelProperty(value="房间名称",example = "D-1-1001",required = true)
     private String roomName;
 
-    @ApiModelProperty(value="业主id",example = "102022082133420005")
+    @ApiModelProperty(value="业主id",example = "102022082133420005",required = true)
     private String objId;
 
     @ApiModelProperty(value="业主名称",example = "张三",required = true)
@@ -37,7 +37,7 @@ public class ModifyNotepadDTO {
     private String link;
 
     @NotBlank(message = "类型不能为空")
-    @ApiModelProperty(value="反馈类型",example = "1",required = true)
+    @ApiModelProperty(value="反馈类型(1,其他)",example = "1",required = true)
     private String noteType;
 
     @NotBlank(message ="内容信息不能为空不能为空")

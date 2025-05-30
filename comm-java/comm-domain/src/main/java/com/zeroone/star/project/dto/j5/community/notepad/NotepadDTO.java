@@ -18,22 +18,26 @@ import java.time.LocalDateTime;
 @Data
 public class NotepadDTO extends AddNotepadDTO{
 
-    @ApiModelProperty(value = "反馈id", example = "102022082133420005")
+    @ApiModelProperty(value = "反馈id", example = "102022082133420005",required = true)
     private String noteId;
 
-    @ApiModelProperty(value="创建的时间",example = "2023-05-23 14:05:05")
+    @ApiModelProperty(value="创建的时间",example = "2023-05-23 14:05:05",required = true)
     private LocalDateTime createTime;
 
-    @ApiModelProperty(value="登记人",example = "张三")
+    @ApiModelProperty(value="登记人",example = "张三",required = true)
     private String createUserName;
 
     @ApiModelProperty(value="其他关联ID（例如报修ID）",example = "822022082293540003")
     private String thirdId;
 
-    @ApiModelProperty(value="创建人id",example = "302022081574590429")
+    @ApiModelProperty(value="创建人id",example = "302022081574590429",required = true)
     private String createUserId;
 
     @ApiModelProperty(value="反馈类型的值",example = "其他")
     private String noteTypeValue;
+
+    @ApiModelProperty(value="反馈状态(W,跟进中),(F,完成),(如果有第三方id,(跟进中 (已转报修单))",example = "W",required = true)
+    private String state;
+
 
 }

@@ -2,6 +2,7 @@ package com.zeroone.star.project.j5.community.notepad;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.DelNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
@@ -41,8 +42,8 @@ public interface NotepadOwnerApis {
 
     /**
      * 删除业主反馈
-     * @param noteId 反馈id
+     * @param delNotepadDTO 反馈id和业主id
      * @return  删除结果
      */
-    JsonVO<String> removeNotePad(String noteId);
+    JsonVO<String> removeNotePad(DelNotepadDTO delNotepadDTO);
 }

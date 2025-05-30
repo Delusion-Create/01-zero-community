@@ -11,6 +11,7 @@ import com.zeroone.star.notepad.mapper.NotepadMapper;
 import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.AddNotepadDTO;
+import com.zeroone.star.project.dto.j5.community.notepad.DelNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.ModifyNotepadDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDTO;
 import com.zeroone.star.project.query.j5.community.notepad.NotepadQuery;
@@ -47,11 +48,12 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         Page<NotePad> result = this.lambdaQuery()
                 .select(NotePad::getNoteId, NotePad::getRoomId, NotePad::getRoomName, NotePad::getObjName, NotePad::getLink, NotePad::getNoteType,
                         NotePad::getTitle, NotePad::getCreateUserName, NotePad::getState, NotePad::getCreateTime,NotePad::getThridId)
-                .like(StringUtils.isNotBlank(query.getRoomName()), NotePad::getRoomName, query.getRoomName())
+                .like(StringUtils.isNotBlank(query.getObjName()), NotePad::getObjName, query.getObjName())
+                .like(StringUtils.isNotBlank(query.getObjId()), NotePad::getObjId, query.getObjId())
                 .eq(StringUtils.isNotBlank(query.getState()), NotePad::getState, query.getState())
                 .eq(StringUtils.isNotBlank(query.getNoteType()), NotePad::getNoteType, query.getNoteType())
                 .eq(StringUtils.isNotBlank(query.getCreateUserName()), NotePad::getCreateUserName, query.getCreateUserName())
-                .eq(StringUtils.isNotBlank(query.getObjName()), NotePad::getObjName, query.getObjName())
+                .eq(NotePad::getObjId, query.getObjId())
                 .eq(NotePad::getStatusCd, "0")
                 .orderByDesc(NotePad::getCreateTime)
                 .page(page);
@@ -74,10 +76,9 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
     /**
      * 增加业主反馈
      * @param addNotepadDTO 添加业主反馈参数
-     * @return 将业主反馈的信息返回
      */
     @Override
-    public NotePad saveNotePad(AddNotepadDTO addNotepadDTO) {
+    public void saveNotePad(AddNotepadDTO addNotepadDTO) {
         log.info("开始新增业主反馈：{}",addNotepadDTO);
         //属性复制
         NotePad notepad = BeanUtil.copyProperties(addNotepadDTO, NotePad.class);
@@ -87,7 +88,6 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         if(!flag){
             throw new RuntimeException("保存失败");
         }
-        return notepad;
     }
 
     /**
@@ -115,17 +115,22 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
 
     /**
      * 根据id删除业主反馈
-     * @param notepadId 反馈id
+     * @param delNotepadDTO 反馈id和业主id
      */
     @Transactional
     @Override
     @SneakyThrows
-    public void removeNotePad(String notepadId)     {
-        if(StringUtils.isBlank(notepadId)){
-            throw new RuntimeException("删除的id不能为空");
+    public void removeNotePad(DelNotepadDTO delNotepadDTO)     {
+        String notepadId = delNotepadDTO.getNoteId();
+        String objId=  delNotepadDTO.getObjId();
+        if(StringUtils.isBlank(notepadId) || StringUtils.isBlank(objId)){
+            throw new RuntimeException("业主id和反馈id不能为空");
         }
         log.info("删除业主反馈,删除的id是:{}",notepadId);
-        NotePad notePad = lambdaQuery().eq(NotePad::getNoteId, notepadId).one();
+        NotePad notePad = lambdaQuery()
+                .eq(NotePad::getNoteId, notepadId)
+                .eq(NotePad::getObjId, objId)
+                .one();
         if(notePad  == null){
             throw new RuntimeException("不存在该业主反馈");
         }
