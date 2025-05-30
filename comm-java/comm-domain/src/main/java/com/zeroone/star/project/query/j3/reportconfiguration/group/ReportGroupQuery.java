@@ -9,7 +9,7 @@ import lombok.Data;
 public class ReportGroupQuery extends PageQuery {
 
     @ApiModelProperty(value = "组ID",example ="102021111007300001" )
-    private String group_id;
+    private String groupId;
     @ApiModelProperty(value = "组名称",example = "报修报表")
     private String name;
     @ApiModelProperty(value = "组url",example = "/#/pages/property/custom.html")
