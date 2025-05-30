@@ -15,7 +15,7 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
 import java.util.List;
 
-public interface PropertyManagementService extends IService<MMenuGroupCommunity> {
+public interface PropertyManagementService {
     /**
      * 获取物业公司（条件+分页接口）
      * @param query

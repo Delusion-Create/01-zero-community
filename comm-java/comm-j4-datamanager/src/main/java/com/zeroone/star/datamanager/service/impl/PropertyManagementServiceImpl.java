@@ -33,7 +33,7 @@ import cn.hutool.core.util.IdUtil; // 导入Hutool的IdUtil
  * @create: 2025/5/23 下午2:40
  */
 @Service
-public class PropertyManagementServiceImpl extends ServiceImpl<PropertyManagementMapper,MMenuGroupCommunity> implements PropertyManagementService {
+public class PropertyManagementServiceImpl implements PropertyManagementService {
 
     @Resource
     private PropertyManagementMapper propertyManagementMapper;
@@ -168,6 +168,7 @@ public class PropertyManagementServiceImpl extends ServiceImpl<PropertyManagemen
      * @param dto
      */
     @DS("d2")
+    @Transactional
     public void insertMenuGroupCommunity(CommunityMenuGroupDTO dto) {
         // 打印当前的数据员
         System.out.println("当前数据源:"+DynamicDataSourceContextHolder.peek());
