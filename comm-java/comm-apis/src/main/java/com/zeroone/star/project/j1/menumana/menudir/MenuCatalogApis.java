@@ -24,7 +24,7 @@ public interface MenuCatalogApis {
      * @param addMenuCatalogDTO 菜单目录数据
      * @return 操作结果
      */
-    JsonVO<String> addMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO);
+    JsonVO<String> addMenuCatalog(AddMenuCatalogDTO addMenuCatalogDTO) throws Exception;
     
     /**
      * 修改菜单目录
@@ -38,5 +38,5 @@ public interface MenuCatalogApis {
      * @param id 菜单目录ID
      * @return 操作结果
      */
-    JsonVO<String> removeMenuCatalog(String id);
+    JsonVO<String> removeMenuCatalog(String id) throws Exception;
 }
