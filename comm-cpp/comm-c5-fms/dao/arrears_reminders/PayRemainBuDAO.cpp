@@ -1,4 +1,5 @@
 #include "PayRemainBuDAO.h"
+#include "PayRemainQuBUMapper.h"
 #include "PayRemainBuMapper.h"
 #include "stdafx.h"
 #include <iostream>
@@ -72,10 +73,9 @@ std::list<PayRemainBuDO> PayRemainBuDAO::selectWithPage(const PayRemainBuQuery::
     //分页逻辑
     sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
     //执行查询
-    PayRemainBuMapper mapper;
+    PayRemainQuBUMapper mapper;
     return sqlSession->executeQuery<PayRemainBuDO>(sql, mapper, params);
 }
-// 插入数据
 // 插入方法
 int PayRemainBuDAO::insert(const PayRemainBuDO& iObj)
 {
