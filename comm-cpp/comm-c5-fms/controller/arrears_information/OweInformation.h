@@ -1,6 +1,6 @@
 #pragma once
-#ifndef _OWEINFORMATIONCONTROLLER_H_
-#define _OWEINFORMATIONCONTROLLER_H_
+#ifndef _OWEINFORMATION_H_
+#define _OWEINFORMATION_H_
 #include "domain/vo/BaseJsonVO.h"
 #include "ApiHelper.h"
 #include "ServerInfo.h"
@@ -60,4 +60,4 @@ private:
 
 #include OATPP_CODEGEN_END(ApiController)
 
-#endif // !_OWEINFORMATIONCONTROLLER_H_
+#endif // !_OWEINFORMATION_H_

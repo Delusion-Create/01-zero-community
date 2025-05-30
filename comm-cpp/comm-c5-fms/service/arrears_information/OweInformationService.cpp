@@ -35,7 +35,7 @@ OweInformationPageDTO::Wrapper OweInformationService::listAll(const OweInformati
 	}
 	return pages;
 }
-//导出数据
+//导出数据 
 std::list<OweInformationDTO::Wrapper> OweInformationService::getTtoData()
 {
 	OweInformationDAO dao;
