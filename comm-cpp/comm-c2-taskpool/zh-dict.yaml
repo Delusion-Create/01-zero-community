@@ -66,11 +66,12 @@ task-detail:
       tel: "联系方式"
       repair-obj-name: "报修位置名称"
       appointment-time: "预约开始时间"
-      timeout-time: "预约完成时间"
+      timeout-time: "预约超时时间"
       time: "提单时长"
       complete-time: "完成时间"
       state: "状态"
-      context: "保修内容"
+      context: "报修内容"
+      create-time: "创建时间"
 taskpool: 
   task-detail:
     summary-query-by-id: 获取工单池工单详情

@@ -9,82 +9,85 @@
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
-class TaskListController : public oatpp::web::server::api::ApiController {
+class TaskListController : public oatpp::web::server::api::ApiController
+{
     API_ACCESS_DECLARE(TaskListController);
+
 public:
     /**
-     * ¹¤µ¥³Ø->¹¤µ¥ÁĞ±í·ÖÒ³²éÑ¯½Ó¿Ú
+     * å·¥å•æ± ->å·¥å•åˆ—è¡¨åˆ†é¡µæŸ¥è¯¢æ¥å£
      */
-    ENDPOINT_INFO(queryTaskList) {
+    ENDPOINT_INFO(queryTaskList)
+    {
         API_DEF_ADD_TITLE(ZH_WORDS_GETTER("task-list.query.summary"));
         API_DEF_ADD_AUTH();
         API_DEF_ADD_RSP_JSON_WRAPPER(TaskListPageJsonVO);
         API_DEF_ADD_PAGE_PARAMS();
 
         API_DEF_ADD_QUERY_PARAMS(String, "repairId",
-            ZH_WORDS_GETTER("task-list.query.param.repair-id"),
-            ZH_WORDS_GETTER("task-list.query.example.repair-id"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.repair-id"),
+                                 ZH_WORDS_GETTER("task-list.query.example.repair-id"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "repairName",
-            ZH_WORDS_GETTER("task-list.query.param.repair-name"),
-            ZH_WORDS_GETTER("task-list.query.example.repair-name"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.repair-name"),
+                                 ZH_WORDS_GETTER("task-list.query.example.repair-name"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "tel",
-            ZH_WORDS_GETTER("task-list.query.param.tel"),
-            ZH_WORDS_GETTER("task-list.query.example.tel"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.tel"),
+                                 ZH_WORDS_GETTER("task-list.query.example.tel"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "repairType",
-            ZH_WORDS_GETTER("task-list.query.param.repair-type"),
-            ZH_WORDS_GETTER("task-list.query.example.repair-type"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.repair-type"),
+                                 ZH_WORDS_GETTER("task-list.query.example.repair-type"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "repairSettingType",
-            ZH_WORDS_GETTER("task-list.query.param.repair-setting-type"),
-            ZH_WORDS_GETTER("task-list.query.example.repair-setting-type"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.repair-setting-type"),
+                                 ZH_WORDS_GETTER("task-list.query.example.repair-setting-type"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "repairObjType",
-            ZH_WORDS_GETTER("task-list.query.param.repair-obj-type"),
-            ZH_WORDS_GETTER("task-list.query.example.repair-obj-type"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.repair-obj-type"),
+                                 ZH_WORDS_GETTER("task-list.query.example.repair-obj-type"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "maintenanceType",
-            ZH_WORDS_GETTER("task-list.query.param.maintenance-type"),
-            ZH_WORDS_GETTER("task-list.query.example.maintenance-type"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.maintenance-type"),
+                                 ZH_WORDS_GETTER("task-list.query.example.maintenance-type"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "startTime",
-            ZH_WORDS_GETTER("task-list.query.param.start-time"),
-            ZH_WORDS_GETTER("task-list.query.example.start-time"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.start-time"),
+                                 ZH_WORDS_GETTER("task-list.query.example.start-time"), false);
         API_DEF_ADD_QUERY_PARAMS(String, "endTime",
-            ZH_WORDS_GETTER("task-list.query.param.end-time"),
-            ZH_WORDS_GETTER("task-list.query.example.end-time"), false);
+                                 ZH_WORDS_GETTER("task-list.query.param.end-time"),
+                                 ZH_WORDS_GETTER("task-list.query.example.end-time"), false);
     }
 
     ENDPOINT(API_M_GET, "/task-list/query-all", queryTaskList,
-        QUERIES(QueryParams, queryParams),
-        API_HANDLER_AUTH_PARAME)
+             QUERIES(QueryParams, queryParams),
+             API_HANDLER_AUTH_PARAME)
     {
         API_HANDLER_QUERY_PARAM(query, TaskListQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAll(query));
     }
 
     /**
-    * ¹¤µ¥³Ø->¹¤µ¥ÁĞ±íĞŞ¸Ä½Ó¿Ú
-    */
-    ENDPOINT_INFO(updateTask) {
+     * å·¥å•æ± ->å·¥å•åˆ—è¡¨ä¿®æ”¹æ¥å£
+     */
+    ENDPOINT_INFO(updateTask)
+    {
         API_DEF_ADD_TITLE(ZH_WORDS_GETTER("task-list.update.summary"));
         API_DEF_ADD_AUTH();
         API_DEF_ADD_RSP_JSON_WRAPPER(TaskListModifyJsonVO);
     }
 
     ENDPOINT(API_M_PUT, "/task-list/modify", updateTask,
-        BODY_DTO(TaskListModifyDTO::Wrapper, dto),
-        API_HANDLER_AUTH_PARAME)
+             BODY_DTO(TaskListModifyDTO::Wrapper, dto),
+             API_HANDLER_AUTH_PARAME)
     {
         API_HANDLER_RESP_VO(execModify(dto));
     }
 
-	// ¶¨ÒåÉ¾³ı¹¤µ¥½Ó¿ÚÃèÊö
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("taskpool.task-list.summary-delete"), deleteTask, ListJsonVO<String>::Wrapper);
-	// ¶¨ÒåÉ¾³ı¹¤µ¥½Ó¿Ú´¦Àí
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/task-list/delete", deleteTask, BODY_DTO(List<String>, repair_id), execDeleteTask(repair_id));
+    // å®šä¹‰åˆ é™¤å·¥å•æ¥å£æè¿°
+    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("taskpool.task-list.summary-delete"), deleteTask, ListJsonVO<String>::Wrapper);
+    // å®šä¹‰åˆ é™¤å·¥å•æ¥å£å¤„ç†
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/task-list/delete", deleteTask, BODY_DTO(List<String>, repair_id), execDeleteTask(repair_id));
 
 private:
-
-    TaskListPageJsonVO::Wrapper execQueryAll(const TaskListQuery::Wrapper& query);
-    TaskListModifyJsonVO::Wrapper execModify(const TaskListModifyDTO::Wrapper& dto);
-	// ÉùÃ÷É¾³ı¹¤µ¥Êı¾İº¯Êı
-	ListJsonVO<String>::Wrapper execDeleteTask(const List<String>& repair_id);
+    TaskListPageJsonVO::Wrapper execQueryAll(const TaskListQuery::Wrapper &query);
+    TaskListModifyJsonVO::Wrapper execModify(const TaskListModifyDTO::Wrapper &dto);
+    // å£°æ˜åˆ é™¤å·¥å•æ•°æ®å‡½æ•°
+    ListJsonVO<String>::Wrapper execDeleteTask(const List<String> &repair_id);
 };
 
 #include OATPP_CODEGEN_END(ApiController)

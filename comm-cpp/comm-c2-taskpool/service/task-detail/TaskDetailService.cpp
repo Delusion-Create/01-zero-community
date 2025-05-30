@@ -24,21 +24,55 @@
 
 TaskDetailGetDTO::Wrapper TaskDetailService::getById(std::string id)
 {
-	// ²éÑ¯Êý¾Ý
+	// æŸ¥è¯¢æ•°æ®
 	TaskDetailDAO dao;
 	auto res = dao.selectById(id);
 
-	// Ã»ÓÐ²éÑ¯µ½Êý¾Ý
+	// æ²¡æœ‰æŸ¥è¯¢åˆ°æ•°æ®
 	if (!res)
 		return nullptr;
 
-	// ²éÑ¯µ½Êý¾Ý×ª»»³ÉDTO
+	// æŸ¥è¯¢åˆ°æ•°æ®è½¬æ¢æˆDTO
 	auto dto = TaskDetailGetDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, repairId, RepairId, repairType, RepairType, repairName, RepairName, tel, Tel, repairObjName, RepairObjName, appointmentTime, AppointmentTime, state, State, context, Context);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, repairId, RepairId, repairType, RepairType, repairName, RepairName, tel, Tel, repairObjName, RepairObjName, appointmentTime, AppointmentTime, state, State, context, Context ,createTime ,CreateTime);
 
+	//ç»„è£…è¶…æ—¶æ—¶é—´
+	{
+		std::tm tm = {};
+		std::istringstream ss(dto->appointmentTime ? dto->appointmentTime->c_str() : "");
+		ss >> std::get_time(&tm, "%Y-%m-%d %H:%M:%S");
+		if (!ss.fail())
+		{
+			std::time_t t = std::mktime(&tm);
+			t += 24 * 60 * 60; 
+			std::tm *timeout_tm = std::localtime(&t);
+			char buf[20];
+			std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", timeout_tm);
+			dto->timeoutTime = buf;
+		}
+		else
+		{
+			dto->timeoutTime = "";
+		}
+	}
 
+	// ç»„è£…æå•æ—¶é•¿
+	{
+		std::tm tm = {};
+		std::istringstream ss(dto->createTime ? dto->createTime->c_str() : "");
+		ss >> std::get_time(&tm, "%Y-%m-%d %H:%M:%S");
+		if (!ss.fail())
+		{
+			std::time_t create = std::mktime(&tm);
+			std::time_t now = std::time(nullptr);
+			long diff = static_cast<long>(difftime(now, create));
+			dto->time = std::to_string(diff);
+		}
+		else
+		{
+			dto->time = "";
+		}
+	}
 
 	return dto;
 }
-
-

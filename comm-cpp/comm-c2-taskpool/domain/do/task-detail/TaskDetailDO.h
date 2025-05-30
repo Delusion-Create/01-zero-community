@@ -42,6 +42,8 @@ class TaskDetailGetDO
     CC_SYNTHESIZE(string, state, State);
     // 保修内容
     CC_SYNTHESIZE(string, context, Context);
+    // 创建时间
+    CC_SYNTHESIZE(string, createTime, CreateTime);
 
 public:
     TaskDetailGetDO()
@@ -54,6 +56,7 @@ public:
         appointmentTime = "";
         state = "";
         context = "";
+        createTime = "";
     }
 };
 

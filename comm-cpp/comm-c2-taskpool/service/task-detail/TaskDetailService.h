@@ -25,15 +25,13 @@
 #include "domain/dto/task-detail/TaskDetailDTO.h"
 
 /**
- * Ê¾Àı·şÎñÊµÏÖ£¬ÑİÊ¾»ù´¡µÄÊ¾Àı·şÎñÊµÏÖ
+ * ç¤ºä¾‹æœåŠ¡å®ç°ï¼Œæ¼”ç¤ºåŸºç¡€çš„ç¤ºä¾‹æœåŠ¡å®ç°
  */
 class TaskDetailService
 {
 public:
-
-	// Í¨¹ıID²éÑ¯µ¥¸ö¹¤µ¥ÏêÇé
+	// é€šè¿‡IDæŸ¥è¯¢å•ä¸ªå·¥å•è¯¦æƒ…
 	TaskDetailGetDTO::Wrapper getById(std::string id);
-
 };
 
 #endif // !_TASKDETAIL_SERVICE_

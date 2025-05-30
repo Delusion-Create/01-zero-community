@@ -24,7 +24,7 @@
 #include "../../domain/query/task-detail/TaskDetailQuery.h"
 
 /**
- * 示例表数据库操作实现
+ * 工单表数据库操作实现
  */
 class TaskDetailDAO : public BaseDAO
 {

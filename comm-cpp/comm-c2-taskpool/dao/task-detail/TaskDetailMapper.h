@@ -40,6 +40,7 @@ public:
 		data.setAppointmentTime(resultSet->getString(6));
 		data.setState(resultSet->getString(7));
 		data.setContext(resultSet->getString(8));
+		data.setCreateTime(resultSet->getString(9));
 		return data;
 	}
 };
@@ -61,6 +62,7 @@ public:
 		data->setAppointmentTime(resultSet->getString(6));
 		data->setState(resultSet->getString(7));
 		data->setContext(resultSet->getString(8));
+		data->setCreateTime(resultSet->getString(9));
 		return data;
 	}
 };

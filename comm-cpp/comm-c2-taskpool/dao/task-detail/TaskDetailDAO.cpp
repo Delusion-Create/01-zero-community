@@ -23,7 +23,7 @@
 
 PtrTaskDetailGetDO TaskDetailDAO::selectById(std::string id)
 {
-	string sql = "SELECT repair_id,repair_type,repair_name,tel,repair_obj_name,appointment_time,state,context FROM r_repair_pool WHERE `repair_id`=?";
+	string sql = "SELECT repair_id,repair_type,repair_name,tel,repair_obj_name,appointment_time,state,context,create_time FROM r_repair_pool WHERE `repair_id`=?";
 	PtrTaskDetailGetMapper mapper;
 	return sqlSession->executeQueryOne<PtrTaskDetailGetDO>(sql, mapper, "%s", id);
 }

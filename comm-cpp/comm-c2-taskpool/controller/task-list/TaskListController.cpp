@@ -1,19 +1,19 @@
 #include "stdafx.h"
 #include "TaskListController.h"
 
-// ¹¤µ¥³Ø->¹¤µ¥ÁĞ±í·ÖÒ³²éÑ¯Ö´ĞĞ·½·¨ÊµÏÖ
-TaskListPageJsonVO::Wrapper TaskListController::execQueryAll(const TaskListQuery::Wrapper& query)
+// å·¥å•æ± ->å·¥å•åˆ—è¡¨åˆ†é¡µæŸ¥è¯¢æ‰§è¡Œæ–¹æ³•å®ç°
+TaskListPageJsonVO::Wrapper TaskListController::execQueryAll(const TaskListQuery::Wrapper &query)
 {
     return {};
 }
 
-// ¹¤µ¥³Ø->¹¤µ¥ÁĞ±íĞŞ¸Ä¹¤µ¥Ö´ĞĞ·½·¨ÊµÏÖ
-TaskListModifyJsonVO::Wrapper TaskListController::execModify(const TaskListModifyDTO::Wrapper& dto)
+// å·¥å•æ± ->å·¥å•åˆ—è¡¨ä¿®æ”¹å·¥å•æ‰§è¡Œæ–¹æ³•å®ç°
+TaskListModifyJsonVO::Wrapper TaskListController::execModify(const TaskListModifyDTO::Wrapper &dto)
 {
     return {};
 }
-// ¶¨ÒåÉ¾³ı¹¤µ¥Êı¾İº¯Êı
-ListJsonVO<String>::Wrapper  TaskListController::execDeleteTask(const List<String>& repair_id)
+// å®šä¹‰åˆ é™¤å·¥å•æ•°æ®å‡½æ•°
+ListJsonVO<String>::Wrapper TaskListController::execDeleteTask(const List<String> &repair_id)
 {
-	return {};
+    return {};
 }
