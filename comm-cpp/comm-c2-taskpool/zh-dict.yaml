@@ -74,7 +74,7 @@ task-detail:
       create-time: "创建时间"
 taskpool: 
   task-detail:
-    summary-query-by-id: 获取工单池工单详情
+    summary-query-by-id: 请输入工单编号(如:822023080257540003)
     summary-add: 工单池工单派单
     default-repair-id: 请输入工单编号
     staff-name: 处理人
