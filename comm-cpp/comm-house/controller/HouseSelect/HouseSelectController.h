@@ -1,47 +1,41 @@
 #pragma once
+#ifndef _HOUSESELECT_CONTROLLER_
+#define _HOUSESELECT_CONTROLLER_
 
-#include "oatpp/web/server/api/ApiController.hpp"
-#include "oatpp/core/macro/codegen.hpp"
-#include "oatpp/core/macro/component.hpp"
-
+#include "domain/vo/BaseJsonVO.h"
+#include "domain/query/HouseSelect/HouseSelectQuery.h"
 #include "domain/dto/HouseSelect/HouseSelectDTO.h"
+#include "domain/vo/HouseSelect/HouseSelectVO.h"
+#include "ApiHelper.h"
+#include "Macros.h"
+#include "ServerInfo.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
-class HouseSelectController : public oatpp::web::server::api::ApiController {
+class HouseSelectController : public oatpp::web::server::api::ApiController
+{
+    API_ACCESS_DECLARE(HouseSelectController);
 public:
-    HouseSelectController(OATPP_COMPONENT(std::shared_ptr<ObjectMapper>, objectMapper))
-        : oatpp::web::server::api::ApiController(objectMapper) {}
-
-public:
-    static std::shared_ptr<HouseSelectController> createShared(
-        OATPP_COMPONENT(std::shared_ptr<ObjectMapper>, objectMapper)
-    ) {
-        return std::make_shared<HouseSelectController>(objectMapper);
+    ENDPOINT_INFO(queryHouseSelect)
+    {
+        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("houseselect.get.summary"));
+        API_DEF_ADD_AUTH();
+        API_DEF_ADD_RSP_JSON_WRAPPER(HouseSelectPageJsonVO);
+        API_DEF_ADD_PAGE_PARAMS();
+        API_DEF_ADD_QUERY_PARAMS(String, "floor_num", ZH_WORDS_GETTER("houseselect.field.floor_num"), "", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "unit_num", ZH_WORDS_GETTER("houseselect.field.unit_num"), "", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("houseselect.field.room_num"), "", false);
     }
-
-    // 获取可选择房屋列表接口
-    ENDPOINT_INFO(getHouseSelectList) {
-        //info->summary = "获取可选择房屋列表";
-        info->summary = "get house list";
-        info->description = "house list data:buildingNo(楼栋编号), unitNo(单元编号), roomNo(房屋编号)";
-        //info->description = "用于弹窗选择的房屋列表数据\n可选查询参数: buildingNo(楼栋编号), unitNo(单元编号), roomNo(房屋编号)";
-        info->addResponse<oatpp::Object<dto::HouseSelectListDTO>>(Status::CODE_200, "application/json");
-    }
-    ENDPOINT("GET", "/house/select/list", getHouseSelectList,
-        QUERY(String, buildingNo, "buildingNo", "楼栋编号筛选"),
-        QUERY(String, unitNo, "unitNo", "单元编号筛选"),
-        QUERY(String, roomNo, "roomNo", "房屋编号筛选")) {
-        return createDtoResponse(Status::CODE_200,
-            execGetHouseSelectList(buildingNo, unitNo, roomNo));
+    ENDPOINT(API_M_GET, "/house/select", queryHouseSelect, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+    {
+        API_HANDLER_QUERY_PARAM(query, HouseSelectQuery, queryParams);
+        API_HANDLER_RESP_VO(execQueryHouseSelect(query));
     }
 
 private:
-    // 实际业务逻辑：获取房屋选择列表
-    oatpp::Object<dto::HouseSelectListDTO> execGetHouseSelectList(
-        const String& buildingNo,
-        const String& unitNo,
-        const String& roomNo);
+    HouseSelectPageJsonVO::Wrapper execQueryHouseSelect(const HouseSelectQuery::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
+
+#endif

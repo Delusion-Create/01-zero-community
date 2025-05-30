@@ -1,24 +1,38 @@
 #pragma once
-#include "oatpp/core/Types.hpp"
-#include "oatpp/core/macro/codegen.hpp"
+#ifndef _HOUSELIST_QUERY_
+#define _HOUSELIST_QUERY_
 
-namespace query {
+#include "../../GlobalInclude.h"
+#include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-    // 房屋列表查询参数
-    class HouseListQuery : public oatpp::DTO {
-        DTO_INIT(HouseListQuery, DTO);
+class HouseListQuery : public PageQuery
+{
+    DTO_INIT(HouseListQuery, PageQuery);
 
-        DTO_FIELD(String, houseCode);       // 房屋编号筛选
-        DTO_FIELD(Int32, status);           // 房屋状态筛选
-        DTO_FIELD(String, buildingUnit);    // 楼栋单元筛选
-        DTO_FIELD(UInt32, page) = 1;        // 页码(默认1)
-        DTO_FIELD(UInt32, pageSize) = 10;   // 每页数量(默认10)
-
-        
-    };
+    //楼栋号(必填)
+    DTO_FIELD(String, floor_num);
+    DTO_FIELD_INFO(floor_num) {
+        info->description = ZH_WORDS_GETTER("houselist.field.floor_num");
+        info->required = true;
+    }
+    //单元号
+    DTO_FIELD(String, unit_num);
+    DTO_FIELD_INFO(unit_num) {
+        info->description = ZH_WORDS_GETTER("houselist.field.unit_num");
+    }
+    //房屋ID
+    DTO_FIELD(String, house_id);
+    DTO_FIELD_INFO(house_id) {
+        info->description = ZH_WORDS_GETTER("houselist.field.house_id");
+    }
+    //房屋状态
+    DTO_FIELD(String, status_cd);
+    DTO_FIELD_INFO(status_cd) {
+        info->description = ZH_WORDS_GETTER("houselist.field.status_cd");
+    }
+};
 
 #include OATPP_CODEGEN_END(DTO)
-
-} // namespace query
+#endif

@@ -1,70 +1,43 @@
-﻿#pragma once
+#pragma once
+#ifndef _HOUSELIST_CONTROLLER_
+#define _HOUSELIST_CONTROLLER_
 
-#include "oatpp/web/server/api/ApiController.hpp"
-#include "oatpp/core/macro/codegen.hpp"
-#include "oatpp/core/macro/component.hpp"
-#include "domain/vo/HouseList/HouseListVO.h"
+#include "domain/vo/BaseJsonVO.h"
 #include "domain/query/HouseList/HouseListQuery.h"
 #include "domain/dto/HouseList/HouseListDTO.h"
-#include <Macros.h>
+#include "domain/vo/HouseList/HouseListVO.h"
+#include "ApiHelper.h"
+#include "Macros.h"
+#include "ServerInfo.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
-class HouseListController : public oatpp::web::server::api::ApiController {
+class HouseListController : public oatpp::web::server::api::ApiController
+{
+    API_ACCESS_DECLARE(HouseListController);
 public:
-    HouseListController(OATPP_COMPONENT(std::shared_ptr<ObjectMapper>, objectMapper))
-        : oatpp::web::server::api::ApiController(objectMapper) {}
-
-public:
-    static std::shared_ptr<HouseListController> createShared(
-        OATPP_COMPONENT(std::shared_ptr<ObjectMapper>, objectMapper)
-    ) {
-        return std::make_shared<HouseListController>(objectMapper);
-    }
-
-    // 获取房屋列表接口
-    ENDPOINT_INFO(getHouseList) {
-        //API_DEF_ADD_TITLE(ZH_WORDS_GETTER("sample.get.summary"));
-        //info->summary = ZH_WORDS_GETTER("HouseList.get.summary");
-        info->summary = "获取房屋列表";
+    ENDPOINT_INFO(queryHouseList)
+    {
+        API_DEF_ADD_TITLE(ZH_WORDS_GETTER("houselist.get.summary"));
+        API_DEF_ADD_AUTH();
+        API_DEF_ADD_RSP_JSON_WRAPPER(HouseListPageJsonVO);
+        API_DEF_ADD_PAGE_PARAMS();
+        API_DEF_ADD_QUERY_PARAMS(String, "house_id", ZH_WORDS_GETTER("houselist.field.house_id"), "", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "status_cd", ZH_WORDS_GETTER("houselist.field.status_cd"), "0", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "floor_num", ZH_WORDS_GETTER("houselist.field.floor_num"), "1", true);
+        API_DEF_ADD_QUERY_PARAMS(String, "unit_num", ZH_WORDS_GETTER("houselits.field.unit_num"), "1", false);
         
-        /*
-        info->description = "获取房屋列表及关联统计数据\n"
-            "查询参数:\n"
-            "- houseCode: 房屋编号筛选\n"
-            "- status: 房屋状态筛选(0:未销售,1:未入住,2:已交房,3:已装修,4:已入住)\n"
-            "- buildingUnit: 楼栋单元筛选\n"
-            "- page: 页码(默认1)\n"
-            "- pageSize: 每页数量(默认10)";
-        
-        */
-        info->description = "get house list and related statistics data\n"
-            "query parameters:\n"
-            "- houseCode: house code filter\n"
-            "- status: house status filter(0:not sold,1:not stayed,2:paid,3:renovated,4:stayed)\n"
-            "- buildingUnit: building unit filter\n"
-            "- page: page number(default 1)\n"
-            "- pageSize: number of items per page(default 10)";
-
-        info->addResponse<oatpp::Object<dto::HouseListResponseDTO>>(Status::CODE_200, "application/json");
     }
-    ENDPOINT("GET", "/house/list", getHouseList,
-        QUERY(String, houseCode, "houseCode"),
-        QUERY(Int32, status, "status"),
-        QUERY(String, buildingUnit, "buildingUnit"),
-        QUERY(UInt32, page, "page", 1),    // 修改为整数字面值
-        QUERY(UInt32, pageSize, "pageSize", 10)) {  // 修改为整数字面值
-        return createDtoResponse(Status::CODE_200,
-            execGetHouseList(houseCode, status, buildingUnit, page, pageSize));
+    ENDPOINT(API_M_GET, "/house/list", queryHouseList, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+    {
+        API_HANDLER_QUERY_PARAM(query, HouseListQuery, queryParams);
+        API_HANDLER_RESP_VO(execQueryHouseList(query));
     }
 
 private:
-    oatpp::Object<dto::HouseListResponseDTO> execGetHouseList(
-        const String& houseCode,
-        const Int32& status,
-        const String& buildingUnit,
-        const UInt32& page,
-        const UInt32& pageSize);
+    HouseListPageJsonVO::Wrapper execQueryHouseList(const HouseListQuery::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
+
+#endif

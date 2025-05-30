@@ -78,4 +78,27 @@ house:
   inner_area: 室内面积
   rent_amount: 租金
   check_in_date: 入住时间
-  
+
+houselist:
+ get:
+  summary: 获取房屋列表
+ field:
+  house_id: 房屋id
+  house_num: 房屋号
+  owner_members: 业主成员
+  owner_vehicles: 业主车辆
+  owner_houses: 业主房屋
+  complaints: 投诉
+  status_cd: 房屋状态
+  floor_num: 楼栋号
+  unit_num: 单元号
+
+houseselect:
+ get:
+  summary: 选择房屋列表
+ field:
+  room_num: 房屋号
+  house_id: 房屋id
+  floor_num: 楼栋号
+  unit_num: 单元号
+  layer_num: 楼层

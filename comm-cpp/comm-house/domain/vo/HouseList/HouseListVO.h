@@ -1,40 +1,22 @@
 #pragma once
-#include "oatpp/core/Types.hpp"
-#include "oatpp/core/macro/codegen.hpp"
+#ifndef _HOUSELIST_VO_
+#define _HOUSELIST_VO_
 
-namespace vo {
+#include "../../GlobalInclude.h"
+#include "../../dto/HouseList/HouseListDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-    // 房屋状态枚举
-    ENUM(HouseStatus, v_int32,
-        VALUE(UNSOLD, 0, "未销售"),
-        VALUE(UNOCCUPIED, 1, "未入住"),
-        VALUE(DELIVERED, 2, "已交房"),
-        VALUE(DECORATED, 3, "已装修"),
-        VALUE(OCCUPIED, 4, "已入住")
-    )
+class HouseListJsonVO : public JsonVO<HouseListDTO::Wrapper>
+{
+    DTO_INIT(HouseListJsonVO, JsonVO<HouseListDTO::Wrapper>)
+};
 
-        // 房屋列表项VO
-        class HouseListItemVO : public oatpp::DTO {
-        DTO_INIT(HouseListItemVO, DTO);
-        DTO_FIELD(String, houseCode);       // 房屋编号，如"2-1-1"
-        DTO_FIELD(Enum<HouseStatus>::AsNumber, status); // 房屋状态
-        DTO_FIELD(Int32, memberCount);      // 家庭成员数
-        DTO_FIELD(Int32, vehicleCount);     // 车辆数
-        DTO_FIELD(Int32, houseCount);       // 房屋数
-        DTO_FIELD(Int32, complaintCount);   // 投诉数
-    };
-
-    // 房屋列表响应VO
-    class HouseListResponseVO : public oatpp::DTO {
-        DTO_INIT(HouseListResponseVO, DTO);
-        DTO_FIELD(List<Object<HouseListItemVO>>, data); // 房屋列表
-        DTO_FIELD(UInt32, total);           // 总数
-        DTO_FIELD(UInt32, page);            // 当前页
-        DTO_FIELD(UInt32, pageSize);        // 每页数量
-    };
+class HouseListPageJsonVO : public JsonVO<HouseListPageDTO::Wrapper>
+{
+    DTO_INIT(HouseListPageJsonVO, JsonVO<HouseListPageDTO::Wrapper>)
+};
 
 #include OATPP_CODEGEN_END(DTO)
 
-} // namespace vo
+#endif

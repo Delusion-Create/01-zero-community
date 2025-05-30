@@ -1,28 +1,46 @@
 #pragma once
-#include "oatpp/core/Types.hpp"
-#include "oatpp/core/macro/codegen.hpp"
+#ifndef _HOUSESELECT_DTO_
+#define _HOUSESELECT_DTO_
 
-namespace dto {
+#include "../../GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-    // 单个房屋选择项DTO
-    class HouseSelectItemDTO : public oatpp::DTO {
-        DTO_INIT(HouseSelectItemDTO, DTO);
-        DTO_FIELD(String, houseId);        // 房屋ID，如"752025042809950003"
-        DTO_FIELD(String, buildingNo);     // 楼栋编号，如"2号楼"
-        DTO_FIELD(String, unitNo);         // 单元编号，如"1单元"
-        DTO_FIELD(String, roomNo);         // 房屋编号，如"1室"
-        DTO_FIELD(Int32, floor);           // 楼层，如1
-    };
+class HouseSelectDTO : public oatpp::DTO
+{
+    DTO_INIT(HouseSelectDTO, DTO);
 
-    // 房屋选择列表DTO
-    class HouseSelectListDTO : public oatpp::DTO {
-        DTO_INIT(HouseSelectListDTO, DTO);
-        DTO_FIELD(List<Object<HouseSelectItemDTO>>, items); // 房屋列表
-        DTO_FIELD(UInt32, total);          // 总数
-    };
+    //房屋ID
+    DTO_FIELD(String, house_id);
+    DTO_FIELD_INFO(house_id) {
+        info->description = ZH_WORDS_GETTER("houseselect.field.house_id");
+    }
+    //房屋号
+    DTO_FIELD(String, room_num);
+    DTO_FIELD_INFO(room_num) {
+        info->description = ZH_WORDS_GETTER("houseselect.field.room_num");
+    }
+    //楼栋号
+    DTO_FIELD(String, floor_num);
+    DTO_FIELD_INFO(floor_num) {
+        info->description = ZH_WORDS_GETTER("houseselect.field.floor_num");
+    }
+    //单元号
+    DTO_FIELD(String, unit_num);
+    DTO_FIELD_INFO(unit_num) {
+        info->description = ZH_WORDS_GETTER("houseselect.field.unit_num");
+    }
+    //楼层
+    DTO_FIELD(String, layer_num);
+    DTO_FIELD_INFO(layer_num) {
+        info->description = ZH_WORDS_GETTER("houseselect.field.layer_num");
+    }
+};
+
+class HouseSelectPageDTO : public PageDTO<HouseSelectDTO::Wrapper>
+{
+    DTO_INIT(HouseSelectPageDTO, PageDTO<HouseSelectDTO::Wrapper>);
+};
 
 #include OATPP_CODEGEN_END(DTO)
-
-} // namespace dto
+#endif
