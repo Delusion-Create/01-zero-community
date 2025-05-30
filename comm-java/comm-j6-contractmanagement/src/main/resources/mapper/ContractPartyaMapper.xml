@@ -3,9 +3,5 @@
 <mapper namespace="com.zeroone.star.contractmanagement.mapper.ContractPartyaMapper">
 
 
-    <select id="getStoreIdByUsername" resultType="java.lang.String">
-        SELECT store_id
-        FROM s_store
-        WHERE name = #{username}
-    </select>
+
 </mapper>

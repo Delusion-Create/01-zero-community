@@ -1,37 +1,63 @@
 package com.zeroone.star.contractmanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
-
+/**
+ * <p>
+ *
+ * </p>
+ *
+ * @author denghuo
+ * @since 2025-05-25
+ */
 @Getter
 @Setter
 @TableName("contract_partya")
-public class ContractPartya {
+public class ContractPartya implements Serializable {
 
-    @TableId(value = "partya_id", type = IdType.ASSIGN_ID)  // 使用分布式ID生成策略（如雪花算法）
-    private String partyaId;  // 主键
+    private static final long serialVersionUID = 1L;
 
-    @TableField("party_a")  // 数据库字段名映射
-    private String partyA;  // 合同甲方名称
+    /**
+     * 甲方主键
+     */
+    @TableId(value = "partya_id",type = IdType.ASSIGN_ID)
+    private String partyaId;
 
-    @TableField("a_contacts")
-    private String aContacts;  // 甲方联系人
+    /**
+     * 甲方
+     */
+    private String partyA;
 
-    @TableField("a_link")
-    private String aLink;  // 甲方联系电话
+    /**
+     * 甲方联系人
+     */
+    private String aContacts;
 
-    @TableField("create_time")
-    private LocalDateTime createTime;  // 创建时间
+    /**
+     * 甲方联系电话
+     */
+    private String aLink;
 
-    @TableField("status_cd")
-    private String statusCd;  // 状态码 (0-在用，1-失效)
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
 
-    @TableField("store_id")
-    private String storeId;  // 商户ID
+    /**
+     * 数据状态，详细参考c_status表，S 保存，0, 在用 1失效
+     */
+    @TableLogic(value = "0", delval = "1")
+    private String statusCd;
+
+    /**
+     * 商户ID
+     */
+    private String storeId;
+
 }

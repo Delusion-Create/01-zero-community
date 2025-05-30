@@ -36,6 +36,7 @@ public interface ContractPartyAApis {
     JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
     /**
      * 删除合同甲方
+     *
      * @param contractPartyDTO
      * @return 删除结果
      */

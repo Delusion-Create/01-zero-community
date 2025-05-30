@@ -41,6 +41,5 @@ public class ContractPartyaAddDTO {
     private String storeId;
     @ApiModelProperty(value = "甲方ID", example = "3339711443")
     private String partyaId;
-    @ApiModelProperty(value = "社区ID", example = "23222323")
-    private String communityId;
+
 }

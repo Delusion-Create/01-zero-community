@@ -1,5 +1,6 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -13,6 +14,7 @@ import com.zeroone.star.contractmanagement.service.IDraftContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -33,6 +35,48 @@ public class DraftContractServiceImpl extends ServiceImpl<ContractMapper, Contra
 
     @Resource
     private SStoreMapper sStoreMapper;
+    @Resource
+    MsDraftContractMapper msContractMapper;
+    @Override
+    public JsonVO<PageDTO<ContractListVO>> listContract(ContractQuery cquery) {
+        LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
+
+        wrapper.eq(Contract::getStoreId,cquery.getStoreId());
+
+        // 模糊查询名称
+        if (StringUtils.isNotBlank(cquery.getContractNameLike())) {
+            wrapper.like(Contract::getContractName, cquery.getContractNameLike());
+        }
+
+        // 模糊查询编码
+        if (StringUtils.isNotBlank(cquery.getContractCode())) {
+            wrapper.like(Contract::getContractCode, cquery.getContractCode());
+        }
+
+        // 精准匹配类型
+        if (StringUtils.isNotBlank(cquery.getContractType())) {
+            wrapper.eq(Contract::getContractType, cquery.getContractType());
+        }
+
+        // 设置分页条件
+        Page<Contract> contractPage = new Page<>(cquery.getPageIndex(), cquery.getPageSize());
+
+        // 执行分页查询
+        Page<Contract> resultPage = baseMapper.selectPage(contractPage, wrapper);
+        List<Contract> records = resultPage.getRecords();
+
+        // 转换为 VO 列表
+        List<ContractListVO> contractlistVOS = new ArrayList<>();
+        for (Contract record : records) {
+            contractlistVOS.add(msContractMapper.toContractVO(record));
+        }
+
+        // 封装 PageDTO
+        PageDTO<ContractListVO> pageDTO = new PageDTO<>();
+        pageDTO.setRows(contractlistVOS);
+
+        return JsonVO.success(pageDTO);
+    }
     @Override
     public ContractDTO getContractById(String id) {
         ContractDTO contractDTO = new ContractDTO();

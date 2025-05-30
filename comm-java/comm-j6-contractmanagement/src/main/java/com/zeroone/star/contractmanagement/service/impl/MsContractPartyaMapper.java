@@ -26,4 +26,5 @@ public interface MsContractPartyaMapper {
             @Mapping(source = "storeId", target = "storeId")
     })
     ContractPartyaVO entityToVo(ContractPartya entity);
+    ContractPartya toEntity(ContractPartyaAddDTO DTO);
 }

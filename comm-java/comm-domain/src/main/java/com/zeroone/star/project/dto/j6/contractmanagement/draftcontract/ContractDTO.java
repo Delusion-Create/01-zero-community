@@ -39,6 +39,9 @@ public class ContractDTO {
     @NotBlank(message = "合同类型不能为空")
     private String contractType;
 
+    @ApiModelProperty(value = "审核状态",  example = "22")
+    private String state;
+
     // 甲方信息组
     @ApiModelProperty(value = "甲方名称", required = true, example = "甲方1")
     @NotBlank(message = "甲方名称不能为空")

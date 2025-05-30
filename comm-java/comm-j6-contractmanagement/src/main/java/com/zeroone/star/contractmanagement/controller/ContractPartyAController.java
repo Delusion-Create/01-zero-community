@@ -1,8 +1,7 @@
 package com.zeroone.star.contractmanagement.controller;
 
+import com.zeroone.star.contractmanagement.service.IContractPartyaService;
 import com.zeroone.star.contractmanagement.service.impl.ContractPartyaServiceImpl;
-import com.zeroone.star.project.components.user.UserDTO;
-import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
@@ -13,6 +12,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -27,8 +27,8 @@ import javax.validation.Valid;
 @Api(tags = "合同甲方")
 public class ContractPartyAController implements ContractPartyAApis {
     @Resource
-    ContractPartyaServiceImpl contractPartyaService;
-    //TODO 用户id需要添加
+    IContractPartyaService contractPartyaService;
+
     @PostMapping("/save-contract-partya")
     @ApiOperation(value = "添加合同甲方", notes = "添加新的合同甲方信息")
     @Override
@@ -39,17 +39,26 @@ public class ContractPartyAController implements ContractPartyAApis {
     @PostMapping("/update-contract-partya")
     @ApiOperation(value = "修改合同甲方")
     @Override
-    public JsonVO<String> updateContractPartyDTO(@RequestBody @Valid  ContractPartyaAddDTO contractPartyDTO) {
-        return null;
+    public JsonVO<String> updateContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
+        boolean result = contractPartyaService.modifyContractPartya(contractPartyDTO);
+       if(!result){
+           return JsonVO.fail("保存失败");
+       }
+       return JsonVO.success("保存成功");
     }
 
     @DeleteMapping("/delete-contract-partya")
     @ApiOperation(value = "删除合同甲方")
     @Override
-    public JsonVO<String> deleteContractPartyDTO(@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
-        return null;
+    public JsonVO<String> deleteContractPartyDTO (@RequestBody @Valid ContractPartyaAddDTO contractPartyDTO) {
+        // 调用 service 删除方法，返回被删除的数据（逻辑删除前的数据）
+        String result = contractPartyaService.deleteContractPartya(contractPartyDTO);
+        if(result==null){
+            return JsonVO.fail("删除失败");
+        }
+        return JsonVO.success("删除成功");
     }
-    //TODO 用户id需要添加
+
     @GetMapping("/query-contract-partya")
     @ApiOperation(value = "查询合同甲方信息", notes = "根据分页参数和查询条件查询合同甲方信息")
     @Override
