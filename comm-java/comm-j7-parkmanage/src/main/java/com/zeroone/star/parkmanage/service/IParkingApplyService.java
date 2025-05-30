@@ -26,4 +26,5 @@ public interface IParkingApplyService extends IService<ParkingApply> {
      * @return 申请列表
      */
     PageDTO<ApplyDTO> queryParkingApplyQuery(GetParkingApplyQuery query,String id, String apply_person_name, String car_Brand);
+
 }

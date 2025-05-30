@@ -30,7 +30,6 @@ public class MpConfig {
                 // 设置memberId等于carId
                 setFieldValByName("memberId", getFieldValByName("carId", metaObject), metaObject);
             }
-
             @Override
             public void updateFill(MetaObject metaObject) {
                 // 更新时填充

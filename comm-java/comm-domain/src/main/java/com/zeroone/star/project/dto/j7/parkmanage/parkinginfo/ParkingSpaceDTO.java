@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 @ApiModel("车位保存DTO")
 @Data
-public class ParkingSpaceDTO {
+public class  ParkingSpaceDTO {
     @ApiModelProperty(value = "车位ID", example = "PS001", required = true)
     private String psId;
 
