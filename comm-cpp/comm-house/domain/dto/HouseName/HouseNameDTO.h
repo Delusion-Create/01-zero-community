@@ -1,26 +1,47 @@
 #pragma once
-#include "oatpp/core/Types.hpp"
-#include "oatpp/core/macro/codegen.hpp"
-
-namespace dto {
+#include "../../GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-    class HouseNameDTO : public oatpp::DTO {
-        DTO_INIT(HouseNameDTO, DTO);
-        DTO_FIELD(String, houseId);    // 改为更明确的houseId
-        DTO_FIELD(String, houseName);  // 改为更明确的houseName 
-        DTO_FIELD(String, address);
-    };
+/**
+ * 房屋传输对象
+ */
+class HouseNameDTO : public oatpp::DTO
+{
+    DTO_INIT(HouseNameDTO, DTO);
+    // 房屋ID
+    DTO_FIELD(String, id);
+    DTO_FIELD_INFO(id) {
+        info->description = ZH_WORDS_GETTER("housename.field.id");
+    }
+    // 楼栋号
+    DTO_FIELD(String, buildingNo);
+    DTO_FIELD_INFO(buildingNo) {
+        info->description = ZH_WORDS_GETTER("housename.field.buildingNo");
+    }
+    // 单元号
+    DTO_FIELD(String, unitNo);
+    DTO_FIELD_INFO(unitNo) {
+        info->description = ZH_WORDS_GETTER("housename.field.unitNo");
+    }
+    // 房屋名称
+    DTO_FIELD(String, houseName);
+    DTO_FIELD_INFO(houseName) {
+        info->description = ZH_WORDS_GETTER("housename.field.houseName");
+    }
+    // 业主名称
+    DTO_FIELD(String, ownerName);
+    DTO_FIELD_INFO(ownerName) {
+        info->description = ZH_WORDS_GETTER("housename.field.ownerName");
+    }
+};
 
-    class HouseNameListDTO : public oatpp::DTO {
-        DTO_INIT(HouseNameListDTO, DTO);
-        DTO_FIELD(List<Object<HouseNameDTO>>, items); // 统一使用items
-        DTO_FIELD(UInt32, page);      // 添加分页字段
-        DTO_FIELD(UInt32, size);
-        DTO_FIELD(UInt32, total);
-    };
+/**
+ * 房屋分页传输对象
+ */
+class HouseNamePageDTO : public PageDTO<HouseNameDTO::Wrapper>
+{
+    DTO_INIT(HouseNamePageDTO, PageDTO<HouseNameDTO::Wrapper>);
+};
 
 #include OATPP_CODEGEN_END(DTO)
-
-} // namespace dto

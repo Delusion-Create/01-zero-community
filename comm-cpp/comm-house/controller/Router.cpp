@@ -57,10 +57,11 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	//ROUTER_SIMPLE_BIND(HouseListController);
-	ROUTER_SIMPLE_BIND(HouseNameController); // 添加这行注册新控制器
+	//ROUTER_SIMPLE_BIND(HouseNameController); // 添加这行注册新控制器
 	ROUTER_SIMPLE_BIND(HouseDetailController);
 	ROUTER_SIMPLE_BIND(HouseSelectController);
 	ROUTER_SIMPLE_BIND(HouseListController);
+	ROUTER_SIMPLE_BIND(HouseNameController);
 }
 
 

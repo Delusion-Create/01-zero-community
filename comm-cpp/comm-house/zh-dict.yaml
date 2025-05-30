@@ -51,3 +51,31 @@ file:
   img-url: 图片src
   img-alt: 图片文字描述
   img-href: 图片链接地址
+
+housename:
+ get:
+  summary: 获取房屋名称列表
+ field:
+  id: 房屋ID
+  buidingNo: 楼栋号 
+  unitNo: 单元号
+  houseName: 房屋名称
+  ownerName: 业主名称
+
+house:
+ get:
+  summary: 获取房屋详细信息
+ field:
+  house_id: 房屋id
+  unit_id: 单元号
+  floor_num: 楼栋号 
+  hosue_num: 房间号
+  owner_name: 业主名称
+  house_status: 房屋状态
+  house_type: 房屋类型
+  owner_phone: 业主电话
+  built_up_area: 建筑面积
+  inner_area: 室内面积
+  rent_amount: 租金
+  check_in_date: 入住时间
+  
