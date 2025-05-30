@@ -25,15 +25,6 @@ import java.util.Date;
 public class InspectionPlanDTO implements Serializable {
 
     /**
-     * 巡检计划ID
-     */
-    @NotBlank(message="[巡检计划ID]不能为空")
-    @Size(max= 30,message="编码长度不能超过30")
-    @ApiModelProperty(value = "巡检计划ID", required = true)
-    @Length(max= 30,message="编码长度不能超过30")
-    private String inspectionPlanId;
-
-    /**
     * 业务ID
     */
     @Size(max= 30,message="编码长度不能超过30")
@@ -69,11 +60,11 @@ public class InspectionPlanDTO implements Serializable {
     private String communityId;
 
     /**
-     * 巡检人
+     * 巡检人ID
      */
     @NotBlank(message="[巡检人]不能为空")
     @Size(max= 30,message="编码长度不能超过30")
-    @ApiModelProperty(value = "巡检人", required = true)
+    @ApiModelProperty(value = "巡检人ID", required = true)
     @Length(max= 30,message="编码长度不能超过30")
     private String staffId;
 
