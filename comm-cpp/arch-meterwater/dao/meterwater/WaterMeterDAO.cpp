@@ -50,7 +50,7 @@ std::list<WaterMeterDO> WaterMeterDAO::selectWithPage(const WaterMeterQuery::Wra
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
-	sql += " ORDER BY IFNULL(`create_time`) DESC, `id` DESC ";
+	sql += " ORDER BY IFNULL(`create_time`) DESC, `water_id` DESC ";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
