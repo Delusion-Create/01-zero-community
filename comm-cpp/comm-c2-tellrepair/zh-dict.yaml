@@ -22,6 +22,7 @@
   building: 归属楼栋
   unit: 归属单元
   house: 归属房屋
+  timeout_time: 超时时间
  api:
   queryAll: 分页查询报修列表
   queryById: 通过ID查询报修详情

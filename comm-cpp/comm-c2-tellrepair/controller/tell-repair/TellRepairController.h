@@ -9,7 +9,7 @@
  you may not use this file except in compliance with the License.
  You may obtain a copy of the License at
 
-	  https://www.apache.org/licenses/LICENSE-2.0
+		https://www.apache.org/licenses/LICENSE-2.0
 
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
@@ -26,58 +26,63 @@
 
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
-class TellRepairController : public oatpp::web::server::api::ApiController 
+class TellRepairController : public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(TellRepairController);
+
 public:
-	//	分页查询电话报修列表
-	ENDPOINT_INFO(queryAll) {
+	//	鍒嗛〉鏌ヨ鐢佃瘽鎶ヤ慨鍒楄〃
+	ENDPOINT_INFO(queryAll)
+	{
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("tell-repair.api.queryAll"));
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(TellRepairPageJsonVO);
 		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("tell-repair.field.community_id"), ZH_WORDS_GETTER("tell-repair.default.community_id"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("tell-repair.field.repair_id"), ZH_WORDS_GETTER("tell-repair.default.repair_id"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("tell-repair.field.repair_name"), ZH_WORDS_GETTER("tell-repair.default.repair_name"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("tell-repair.field.repair_type"), ZH_WORDS_GETTER("tell-repair.default.repair_type"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("tell-repair.field.tel"), ZH_WORDS_GETTER("tell-repair.default.tel"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "status_cd", ZH_WORDS_GETTER("tell-repair.field.status_cd"), ZH_WORDS_GETTER("tell-repair.default.status_cd"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "status", ZH_WORDS_GETTER("tell-repair.field.status"), ZH_WORDS_GETTER("tell-repair.default.status"), false);
 	}
-	ENDPOINT(API_M_GET, "/tell-repair/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/tell-repair/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	{
 		API_HANDLER_QUERY_PARAM(tellRepairQuery, TellRepairQuery, queryParams);
 		API_HANDLER_RESP_VO(execQuery(tellRepairQuery));
 	}
 
-	// 添加电话报修
-	ENDPOINT_INFO(add) {
+	// 娣诲姞鐢佃瘽鎶ヤ慨
+	ENDPOINT_INFO(add)
+	{
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("tell-repair.api.add"));
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT(API_M_POST, "/tell-repair/add", add, BODY_DTO(TellRepairAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/tell-repair/add", add, BODY_DTO(TellRepairAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
+	{
 		API_HANDLER_RESP_VO(execAdd(dto, authObject->getPayload()));
 	}
 
-	// 修改电话报修信息
+	// 淇敼鐢佃瘽鎶ヤ慨淇℃伅
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.modify"), modify, StringJsonVO::Wrapper);
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/tell-repair/modify", modify, BODY_DTO(TellRepairDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
 
-	// 删除电话报修
+	// 鍒犻櫎鐢佃瘽鎶ヤ慨
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.remove"), remove, ListJsonVO<String>::Wrapper);
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/tell-repair/delete", remove, BODY_DTO(List<String>, ids), execRemove(ids));
 
 private:
+	TellRepairPageJsonVO::Wrapper execQuery(const TellRepairQuery::Wrapper &query);
 
-	TellRepairPageJsonVO::Wrapper execQuery(const TellRepairQuery::Wrapper& query);
+	TellRepairJsonVO::Wrapper execQueryById(const String &id);
 
-	TellRepairJsonVO::Wrapper execQueryById(const String& id);
+	StringJsonVO::Wrapper execAdd(const TellRepairAddDTO::Wrapper &dto, const PayloadDTO &payload);
 
-	StringJsonVO::Wrapper execAdd(const TellRepairAddDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execModify(const TellRepairDTO::Wrapper &dto, const PayloadDTO &payload);
 
-	StringJsonVO::Wrapper execModify(const TellRepairDTO::Wrapper& dto, const PayloadDTO& payload);
-
-	ListJsonVO<String>::Wrapper execRemove(const List<String>& ids);
+	ListJsonVO<String>::Wrapper execRemove(const List<String> &ids);
 };
 
-// 取消API控制器使用宏
+// 鍙栨秷API鎺у埗鍣ㄤ娇鐢ㄥ畯
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
-#endif // _TELL_REPAIR_CONTROLLER_
+#endif																		// _TELL_REPAIR_CONTROLLER_

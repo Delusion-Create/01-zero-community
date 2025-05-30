@@ -9,7 +9,7 @@
  you may not use this file except in compliance with the License.
  You may obtain a copy of the License at
 
-	  https://www.apache.org/licenses/LICENSE-2.0
+		https://www.apache.org/licenses/LICENSE-2.0
 
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,84 +24,104 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * Ê¾ÀýÐÂÔöÊý¾Ý´«Êä¶ÔÏó
+ * ç¤ºä¾‹æ–°å¢žæ•°æ®ä¼ è¾“å¯¹è±¡
  */
 class TellRepairAddDTO : public oatpp::DTO
 {
 	DTO_INIT(TellRepairAddDTO, DTO);
-	// ±£ÐÞ·¶Î§
+	// å°åŒºid
+	DTO_FIELD(String, community_id);
+	DTO_FIELD_INFO(community_id)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.community_id");
+	}
+	// æŠ¥ä¿®èŒƒå›´
 	DTO_FIELD(String, repair_obj_type);
-	DTO_FIELD_INFO(repair_obj_type) {
+	DTO_FIELD_INFO(repair_obj_type)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_obj_type");
 	}
 
-	// ¹éÊôÂ¥¶°
-	DTO_FIELD(String, building);
-	DTO_FIELD_INFO(building) {
-		info->description = ZH_WORDS_GETTER("tell-repair.field.building");
+	// æŠ¥ä¿®å¯¹è±¡åç§°
+	DTO_FIELD(String, repair_obj_name);
+	DTO_FIELD_INFO(repair_obj_name)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_obj_name");
 	}
-
-	// ¹éÊôµ¥Ôª
-	DTO_FIELD(String, unit);
-	DTO_FIELD_INFO(unit) {
-		info->description = ZH_WORDS_GETTER("tell-repair.field.unit");
-	}
-
-	// ¹éÊô·¿ÎÝ
-	DTO_FIELD(String, house);
-	DTO_FIELD_INFO(house) {
-		info->description = ZH_WORDS_GETTER("tell-repair.field.house");
-	}
-
-	// ±¨ÐÞÀàÐÍ
+	// æŠ¥ä¿®ç±»åž‹
 	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type) {
+	DTO_FIELD_INFO(repair_type)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
 	}
-
-	// ±¨ÐÞÈË
+	// æŠ¥ä¿®äºº
 	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name) {
+	DTO_FIELD_INFO(repair_name)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_name");
 	}
-
-	// ÁªÏµ·½Ê½
+	// è”ç³»æ–¹å¼
 	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel) {
+	DTO_FIELD_INFO(tel)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.tel");
 	}
-
-	// Ô¤Ô¼Ê±¼ä
+	// é¢„çº¦æ—¶é—´
 	DTO_FIELD(String, appointment_time);
-	DTO_FIELD_INFO(appointment_time) {
+	DTO_FIELD_INFO(appointment_time)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.appointment_time");
 	}
-
-	// ±£ÐÞÄÚÈÝ
+	// æŠ¥ä¿®å†…å®¹
 	DTO_FIELD(String, context);
-	DTO_FIELD_INFO(context) {
+	DTO_FIELD_INFO(context)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.context");
 	}
-
-	// ¹ØÁªÒ»¸öPayloadDTO¸ºÔØÊý¾Ý¶ÔÏó
-	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+	// å…³è”ä¸€ä¸ªPayloadDTOè´Ÿè½½æ•°æ®å¯¹è±¡
+	CC_SYNTHESIZE(const PayloadDTO *, _payload, Payload);
 };
 
 /**
- * Ê¾Àý¶ÔÏó
+ * ç”µè¯æŠ¥ä¿®æŸ¥è¯¢ä¼ è¾“å¯¹è±¡
  */
 class TellRepairDTO : public TellRepairAddDTO
 {
 	DTO_INIT(TellRepairDTO, TellRepairAddDTO);
-	// ±àºÅ
+	// ç¼–å·
 	DTO_FIELD(String, repair_id);
-	DTO_FIELD_INFO(repair_id) {
+	DTO_FIELD_INFO(repair_id)
+	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_id");
+	}
+	// å°åŒºid âˆš
+	// æŠ¥ä¿®å¯¹è±¡åç§° âˆš
+	// æŠ¥ä¿®ç±»åž‹ âˆš
+	// æŠ¥ä¿®äºº âˆš
+	// è”ç³»æ–¹å¼ âˆš
+	// é¢„çº¦æ—¶é—´ âˆš
+	// è¶…æ—¶æ—¶é—´ æ ¹æ®æŠ¥ä¿®è®¾ç½®å¯¹åº”è¡¨(æš‚æ—¶æœªæ‰¾åˆ°)è®¡ç®—èŽ·çŸ¥
+	DTO_FIELD(String, timeout_time);
+	DTO_FIELD_INFO(timeout_time)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.timeout_time");
+	}
+	// æäº¤æ—¶é—´.æ•°æ®åº“æ–°å¢žæ•°æ®æ—¶è‡ªåŠ¨è®¾ç½®é»˜è®¤å€¼
+	DTO_FIELD(String, create_time);
+	DTO_FIELD_INFO(create_time)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.create_time");
+	}
+	// çŠ¶æ€ æ ¹æ®stateè¡¨(æš‚æ—¶æ²¡æ‰¾åˆ°)èŽ·çŸ¥æœ€ç»ˆçŠ¶æ€æ˜¾ç¤ºä»€ä¹ˆæ±‰å­—
+	DTO_FIELD(String, state);
+	DTO_FIELD_INFO(state)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.state");
 	}
 };
 
 /**
- * Ê¾Àý·ÖÒ³´«Êä¶ÔÏó
+ * ç¤ºä¾‹åˆ†é¡µä¼ è¾“å¯¹è±¡
  */
 class TellRepairPageDTO : public PageDTO<TellRepairDTO::Wrapper>
 {

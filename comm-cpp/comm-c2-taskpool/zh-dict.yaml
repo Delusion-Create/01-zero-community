@@ -59,6 +59,18 @@ task-detail:
         repair-id: "工单编号"
       example:
         repair-id: "请填写工单编号（点击打印后应自动填写）"
+   field2:
+      repair-id: "工单编号"
+      repair-type: "工单类型"
+      repair-name: "报修人"
+      tel: "联系方式"
+      repair-obj-name: "报修位置名称"
+      appointment-time: "预约开始时间"
+      timeout-time: "预约完成时间"
+      time: "提单时长"
+      complete-time: "完成时间"
+      state: "状态"
+      context: "保修内容"
 taskpool: 
   task-detail:
     summary-query-by-id: 获取工单池工单详情
