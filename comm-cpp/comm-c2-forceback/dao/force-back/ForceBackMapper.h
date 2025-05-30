@@ -15,14 +15,15 @@ public:
 	{
 		ForceBackDO data;
 		//与sql查询顺序一致
-		data.setSettingId(resultSet->getString(1));
-		data.setRepairObjName(resultSet->getString(2));
-		data.setRepairType(resultSet->getString(3));
-		data.setRepairName(resultSet->getString(4));
-		data.setTel(resultSet->getString(5));
-		data.setAppointmentTime(resultSet->getString(6));
-		data.setCreateTime(resultSet->getString(7));
-		data.setState(resultSet->getString(8));
+		data.setRepairId(resultSet->getString(1));
+		data.setSettingId(resultSet->getString(2));
+		data.setRepairObjName(resultSet->getString(3));
+		data.setRepairType(resultSet->getString(4));
+		data.setRepairName(resultSet->getString(5));
+		data.setTel(resultSet->getString(6));
+		data.setAppointmentTime(resultSet->getString(7));
+		data.setCreateTime(resultSet->getString(8));
+		data.setState(resultSet->getString(9));
 		return data;
 	}
 };
@@ -37,14 +38,15 @@ public:
 	{
 		auto data = std::make_shared<ForceBackDO>();
 		//与sql查询顺序一致
-		data->setSettingId(resultSet->getString(1));
-		data->setRepairObjName(resultSet->getString(2));
-		data->setRepairType(resultSet->getString(3));
-		data->setRepairName(resultSet->getString(4));
-		data->setTel(resultSet->getString(5));
-		data->setAppointmentTime(resultSet->getString(6));
-		data->setCreateTime(resultSet->getString(7));
-		data->setState(resultSet->getString(8));
+		data->setRepairId(resultSet->getString(1));
+		data->setSettingId(resultSet->getString(2));
+		data->setRepairObjName(resultSet->getString(3));
+		data->setRepairType(resultSet->getString(4));
+		data->setRepairName(resultSet->getString(5));
+		data->setTel(resultSet->getString(6));
+		data->setAppointmentTime(resultSet->getString(7));
+		data->setCreateTime(resultSet->getString(8));
+		data->setState(resultSet->getString(9));
 		return data;
 	}
 };

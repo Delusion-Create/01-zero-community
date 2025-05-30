@@ -1,30 +1,40 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _FORCEBACKDO_H_
 #define _FORCEBACKDO_H_
 #include "../DoInclude.h"
 /**
- * Ê¾ÀıÊı¾İ¿âÊµÌåÀà
- * Ç°¶Ë¿ÉÒÔ²Ù×÷µÄ×Ö¶Î£ºrepair_type_name¡¢repair_name¡¢tel
- * ºó¶Ë×Ô¶¯Éú³ÉÆäËû×Ö¶Î
+ * ç¤ºä¾‹æ•°æ®åº“å®ä½“ç±»
+ * å‰ç«¯å¯ä»¥æ“ä½œçš„å­—æ®µï¼šrepair_type_nameã€repair_nameã€tel
+ * åç«¯è‡ªåŠ¨ç”Ÿæˆå…¶ä»–å­—æ®µ
  */
 class ForceBackDO
 {
-	// ¹¤µ¥±àÂë  £¨C++Êı¾İÀàĞÍ£¬mysqlÖĞ±íÃû£¬´óÍÕ·åÃüÃû·¨£©
+	// å·¥å•ç¼–ç   ï¼ˆC++æ•°æ®ç±»å‹ï¼Œmysqlä¸­è¡¨åï¼Œå¤§é©¼å³°å‘½åæ³•ï¼‰
 	CC_SYNTHESIZE(string, setting_id, SettingId);
-	//Î»ÖÃ
+	//ä½ç½®
 	CC_SYNTHESIZE(string, repair_obj_name, RepairObjName);
-	// ±¨ĞŞÀàĞÍ 
+	// æŠ¥ä¿®ç±»å‹ 
 	CC_SYNTHESIZE(string, repair_type, RepairType);
-	// ±¨ĞŞÈË
+	// æŠ¥ä¿®äºº
 	CC_SYNTHESIZE(string, repair_name, RepairName);
-	//ÁªÏµ·½Ê½
+	//è”ç³»æ–¹å¼
 	CC_SYNTHESIZE(string, tel, Tel);
-	//Ô¤Ô¼Ê±¼ä
+	//é¢„çº¦æ—¶é—´
 	CC_SYNTHESIZE(string, appointment_time, AppointmentTime);
-	//Ìá½»Ê±¼ä
+	//æäº¤æ—¶é—´
 	CC_SYNTHESIZE(string, create_time, CreateTime);
-	//×´Ì¬
+	//çŠ¶æ€
 	CC_SYNTHESIZE(string, state, State);
+	//æŠ¥ä¿®id
+	CC_SYNTHESIZE(string, repair_id, RepairId);
+	// ç»´ä¿®ç±»å‹
+	CC_SYNTHESIZE(string, maintenance_type, MaintenanceType);
+	//ç»´ä¿®ç‰©æ–™
+	CC_SYNTHESIZE(string, repair_materials, RepairMaterials);
+	//æ€»ä»·
+	CC_SYNTHESIZE(string, repair_fee, RepairFee);
+	//æ”¯ä»˜æ–¹å¼
+	CC_SYNTHESIZE(string, pay_type, PayType);
 public:
 	ForceBackDO() {
 		repair_type = "";
@@ -33,6 +43,6 @@ public:
 	}
 };
 
-// ¸øSampleDOÖÇÄÜÖ¸ÕëÉè¶¨Ò»¸ö±ğÃû·½±ãÊ¹ÓÃ
+// ç»™SampleDOæ™ºèƒ½æŒ‡é’ˆè®¾å®šä¸€ä¸ªåˆ«åæ–¹ä¾¿ä½¿ç”¨
 typedef std::shared_ptr<ForceBackDO> PtrForceBackDO;
 #endif // !_FORCEBACKDO_H_

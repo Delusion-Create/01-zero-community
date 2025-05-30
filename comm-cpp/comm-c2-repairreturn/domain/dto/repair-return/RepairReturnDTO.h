@@ -9,14 +9,15 @@ class RepairReturnAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReturnAddDTO, DTO);
 	// 小区id
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"));
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"),true,"2022120695590004");
+
 	// 回访人
-	API_DTO_FIELD_DEFAULT(String, visit_person_name, ZH_WORDS_GETTER("repairreturn.repair-return.visit_person_name"));
+	API_DTO_FIELD(String, visit_person_name, ZH_WORDS_GETTER("repairreturn.repair-return.visit_person_name"), true, "c2");
 
 	// 满意度
-	API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
+	API_DTO_FIELD(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"),true,"1001");
 	// 回访内容
-	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"),true,"good");
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -41,9 +42,9 @@ class RepairReturnDTO : public oatpp::DTO
 	// 回访状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
 	// 满意度
-	API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
+	//API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
 	// 回访内容
-	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"));
+	//API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"));
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);

@@ -9,28 +9,28 @@ std::string RepairDoneDAO::queryConditionBuilder(const RepairDoneQuery::Wrapper&
 	sqlCondition << " WHERE 1=1";
 	if (query->maintenance_type) {
 
-		sqlCondition << " AND maintenance_type=?";
+		sqlCondition << " AND rp.maintenance_type=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->maintenance_type.getValue(""));
 	}
 	if (query->repair_name) {
 
-		sqlCondition << " AND `repair_name`=?";
+		sqlCondition << " AND rp.repair_name=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_name.getValue(""));
 	}
 	if (query->tel) {
 
-		sqlCondition << " AND tel=?";
+		sqlCondition << " AND rp.tel=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->tel.getValue(""));
 	}
 	if (query->repair_type) {
 
-		sqlCondition << " AND repair_type=?";
+		sqlCondition << " AND rp.repair_type=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
 	}
 	
 	if (query->state) {
 
-		sqlCondition << " AND state=?";
+		sqlCondition << " AND rp.state=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
 	}
 	return sqlCondition.str();
@@ -39,7 +39,7 @@ std::string RepairDoneDAO::queryConditionBuilder(const RepairDoneQuery::Wrapper&
 uint64_t RepairDoneDAO::count(const RepairDoneQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM r_repair_pool ";
+	string sql = "SELECT COUNT(*) FROM r_repair_pool rp INNER JOIN r_repair_setting rs ON rp.repair_type = rs.repair_type ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询

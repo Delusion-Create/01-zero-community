@@ -14,4 +14,9 @@
     default-repair_type: 102024021885971825(下水道堵塞)/102024022016205365(换灯)/102024022738800012（水电）/102023053136440010（测试打印类型）
     default-repair_name: 张三
     setting_id: 工单编码
+    repair_id: 报修id
+    maintenance_type: 维修类型
+    repair_materials: 维修物料
+    repair_fee: 总价
+    pay_type: 支付方式
     

@@ -1,63 +1,73 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _FORCEBACKDTO_H_
 #define _FORCEBACKDTO_H_
 #include "../../GlobalInclude.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-// ¶¨ÒåÒ»¸öÌí¼ÓÇ¿ÖÆ»Øµ¥½á¹ûµÄÊı¾İÄ£ĞÍ
+// å®šä¹‰ä¸€ä¸ªæ·»åŠ å¼ºåˆ¶å›å•ç»“æœçš„æ•°æ®æ¨¡å‹
 class ForceBackAddDTO : public oatpp::DTO
 {
 	DTO_INIT(ForceBackAddDTO, DTO);
-	//Ìá½»Ê±¼ä
+	//æäº¤æ—¶é—´
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
-	//×´Ì¬
+	//çŠ¶æ€
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
 
 
-	// ¹ØÁªÒ»¸öPayloadDTO¸ºÔØÊı¾İ¶ÔÏó
+	// å…³è”ä¸€ä¸ªPayloadDTOè´Ÿè½½æ•°æ®å¯¹è±¡
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
-//¶¨ÒåÒ»¸öÇ¿ÖÆ»Øµ¥µÄÊı¾İ´«ÊäÄ£ĞÍ
+//å®šä¹‰ä¸€ä¸ªå¼ºåˆ¶å›å•çš„æ•°æ®ä¼ è¾“æ¨¡å‹
 class ForceBackDTO : public oatpp::DTO
 {
 	DTO_INIT(ForceBackDTO, DTO);
-	// ¹¤µ¥±àÂë
+	//æŠ¥ä¿®id
+	 API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("forceback.force-back.repair_id"));
+	// å·¥å•ç¼–ç 
 	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("forceback.force-back.setting_id"));
-	//Î»ÖÃ
+	//ä½ç½®
 	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.force-back.repair_obj_name"));
-	// ±¨ĞŞÀàĞÍ 
+	// æŠ¥ä¿®ç±»å‹ 
 	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.force-back.repair_type"));
-	// ±¨ĞŞÈË
+	// æŠ¥ä¿®äºº
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.force-back.repair_name"));
-	//ÁªÏµ·½Ê½
+	//è”ç³»æ–¹å¼
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.force-back.tel"));
-	//Ô¤Ô¼Ê±¼ä
+	//é¢„çº¦æ—¶é—´
 	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("forceback.force-back.appointment_time"));
-	//Ìá½»Ê±¼ä
+	//æäº¤æ—¶é—´
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
-	//×´Ì¬
+	//çŠ¶æ€
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
 
-	// ¹ØÁªÒ»¸öPayloadDTO¸ºÔØÊı¾İ¶ÔÏó
+	// å…³è”ä¸€ä¸ªPayloadDTOè´Ÿè½½æ•°æ®å¯¹è±¡
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 
- // ¶¨ÒåÒ»¸öĞŞ¸ÄÇ¿ÖÆ»Øµ¥×´Ì¬µÄÊı¾İ´«ÊäÄ£ĞÍ
+ // å®šä¹‰ä¸€ä¸ªä¿®æ”¹å¼ºåˆ¶å›å•çŠ¶æ€çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  
 class ForceBackModifyDTO : public oatpp::DTO
 {
 	DTO_INIT(ForceBackModifyDTO, DTO);
-	//×´Ì¬
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
-	//ÁªÏµ·½Ê½
-	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.force-back.tel"));
-	// ¹ØÁªÒ»¸öPayloadDTO¸ºÔØÊı¾İ¶ÔÏó
+	//çŠ¶æ€
+	//API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
+	//æŠ¥ä¿®id
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("forceback.force-back.repair_id"), false, "822024022794890018");
+	//ç»´ä¿®ç±»å‹
+	API_DTO_FIELD(String, maintenance_type, ZH_WORDS_GETTER("forceback.force-back.maintenance_type"), false, "1001"); 
+	//ç»´ä¿®ç±»å‹
+	API_DTO_FIELD_DEFAULT(String, repair_materials, ZH_WORDS_GETTER("forceback.force-back.repair_materials"));
+	//æ€»ä»·
+	API_DTO_FIELD(String, repair_fee, ZH_WORDS_GETTER("forceback.force-back.repair_fee"), false, "100");
+	//æ”¯ä»˜æ–¹å¼
+	API_DTO_FIELD(String, pay_type, ZH_WORDS_GETTER("forceback.force-back.pay_type"), false, "1");
+	// å…³è”ä¸€ä¸ªPayloadDTOè´Ÿè½½æ•°æ®å¯¹è±¡
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 /**
- * ¶¨ÒåÒ»¸öÇ¿ÖÆ»Øµ¥·ÖÒ³´«Êä¶ÔÏó
+ * å®šä¹‰ä¸€ä¸ªå¼ºåˆ¶å›å•åˆ†é¡µä¼ è¾“å¯¹è±¡
  */
 class ForceBackPageDTO : public PageDTO<ForceBackDTO::Wrapper>
 {

@@ -35,15 +35,9 @@ public:
 	// 修改强制回单状态接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/force-back/forec-back/modify", modifyForceBack, BODY_DTO(ForceBackModifyDTO::Wrapper, dto), execModifyForceBack(dto, authObject->getPayload()));
 
-	// 添加强制回单结果接口描述
-	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("forceback.force-back.summary-add"), addForceBack, StringJsonVO::Wrapper);
-	// 添加强制回单结果接口处理
-	//API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/force-back/force-back/add", addForceBack, BODY_DTO(ForceBackAddDTO::Wrapper, dto), execAddForceBackDetail(dto, authObject->getPayload()));
 private:
 	//  分页查询强制回单数据
 	ForceBackPageJsonVO::Wrapper execQueryForceBack(const ForceBackQuery::Wrapper& query);
-	//  新增强制回单结果数据
-	//StringJsonVO::Wrapper execAddForceBackDetail(const ForceBackAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	//  修改强制回单状态
 	StringJsonVO::Wrapper execModifyForceBack(const ForceBackModifyDTO::Wrapper& dto, const PayloadDTO& payload);
 };

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "RepairReturnDAO.h"
 #include "RepairReturnMapper.h" 
 #include <sstream>
@@ -9,27 +9,27 @@ std::string RepairReturnDAO::queryConditionBuilder(const RepairReturnQuery::Wrap
 	sqlCondition << " WHERE 1=1";
 	if (query->setting_id) {
 
-		sqlCondition << " AND setting_id=?";
+		sqlCondition << " AND rs.setting_id=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->setting_id.getValue(""));
 	}
 	if (query->repair_type) {
 
-		sqlCondition << " AND repair_type=?";
+		sqlCondition << " AND rp.repair_type=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
 	}
 	if (query->repair_name) {
 
-		sqlCondition << " AND `repair_name`=?";
+		sqlCondition << " AND rp.repair_name=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_name.getValue(""));
 	}
 	if (query->tel) {
 
-		sqlCondition << " AND tel=?";
+		sqlCondition << " AND rp.tel=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->tel.getValue(""));
 	}
 	if (query->state) {
 
-		sqlCondition << " AND state=?";
+		sqlCondition << " AND rp.state=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
 	}
 	return sqlCondition.str();
@@ -38,10 +38,10 @@ std::string RepairReturnDAO::queryConditionBuilder(const RepairReturnQuery::Wrap
 uint64_t RepairReturnDAO::count(const RepairReturnQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM r_repair_pool ";
-	// ¹¹½¨²éÑ¯Ìõ¼þ
+	string sql = "SELECT COUNT(*) FROM r_repair_pool rp INNER JOIN r_repair_setting rs ON rp.repair_type = rs.repair_type ";
+	// æž„å»ºæŸ¥è¯¢æ¡ä»¶
 	sql += queryConditionBuilder(query, params);
-	// Ö´ÐÐ²éÑ¯
+	// æ‰§è¡ŒæŸ¥è¯¢
 	return sqlSession->executeQueryNumerical(sql, params);
 }
 
@@ -50,14 +50,14 @@ std::list<RepairReturnDO> RepairReturnDAO::selectWithPage(const RepairReturnQuer
 	SqlParams params;
 	string sql = "SELECT rs.setting_id, rp.repair_obj_type, rp.repair_type, rp.repair_name, rp.tel, rp.appointment_time, rp.state \
                   FROM r_repair_pool rp INNER JOIN r_repair_setting rs ON rp.repair_type = rs.repair_type";
-	// ¹¹½¨²éÑ¯Ìõ¼þ
+	// æž„å»ºæŸ¥è¯¢æ¡ä»¶
 	sql += queryConditionBuilder(query, params);
-	// ¹¹½¨ÅÅÐòÓï¾ä
-	sql += " ORDER BY `setting_id` ASC, `tel` ASC "; 
-	// ¹¹½¨·ÖÒ³Ìõ¼þ
+	// æž„å»ºæŽ’åºè¯­å¥
+	sql += " ORDER BY rs.`setting_id` ASC, rp.`tel` ASC "; 
+	// æž„å»ºåˆ†é¡µæ¡ä»¶
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
-	// Ö´ÐÐ²éÑ¯
+	// æ‰§è¡ŒæŸ¥è¯¢
 	RepairReturnMapper mapper;
 	return sqlSession->executeQuery<RepairReturnDO>(sql, mapper, params);
 }
