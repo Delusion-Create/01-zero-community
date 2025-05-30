@@ -20,20 +20,20 @@ class RepairSettingGetDTO : public oatpp::DTO
 	// 派单方式 100 抢单 200 指派 300 轮训
 	API_DTO_FIELD_DEFAULT(String, repair_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.rway"));
 
-	// 区域（小区分片ID）(新)
+	// 区域
 	API_DTO_FIELD_DEFAULT(String, public_area, ZH_WORDS_GETTER("repairsetting.repair-mysql.cid"));
 
 	// 业主段展示（新）
-	API_DTO_FIELD_DEFAULT(String, is_show, "is_show");
+	API_DTO_FIELD_DEFAULT(String, is_show, ZH_WORDS_GETTER("repairsetting.repair-mysql.ishow"));
 
 	// 通知方式（新）
-	API_DTO_FIELD_DEFAULT(String, notify_way, "notify_way");
+	API_DTO_FIELD_DEFAULT(String, notify_way, ZH_WORDS_GETTER("repairsetting.repair-mysql.nway"));
 
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-mysql.rvisitflag"));
 
 	// 创建时间（新）
-	API_DTO_FIELD_DEFAULT(String, create_time, "create_time");
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("repairsetting.repair-mysql.ctime"));
 
 };
 

@@ -7,12 +7,8 @@
  */
 class RepairSettingDO
 {
-	// 编号
-	// CC_SYNTHESIZE(string, id, Id);
 	// 工单设置ID
 	CC_SYNTHESIZE(string, setting_id, SettingId);
-	// 业务ID
-	// CC_SYNTHESIZE(string, b_id, B_Id);
 	// 报修类型(KEY值)
 	CC_SYNTHESIZE(string, repair_type, RepairType);
 	// 报修类型名称
