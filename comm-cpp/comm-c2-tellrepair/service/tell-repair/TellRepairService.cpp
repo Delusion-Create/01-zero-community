@@ -98,7 +98,7 @@ std::string TellRepairService::saveData(const TellRepairAddDTO::Wrapper &dto)
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	// 设置默认状态
-	data.setState("1100");
+	data.setState("");
 	// 执行数据添加
 	TellRepairDAO dao;
 	return dao.insert(data) == 1 ? data.getRepairId() : "";
