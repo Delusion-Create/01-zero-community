@@ -36,8 +36,8 @@ public class ConsoleController {
      */
     @GetMapping("/repair-stats")
     @ApiOperation(value = "报修统计")
-    public JsonVO<List<RepairStatisticsVO>> getAllRepairStats(@RequestParam("communityId") String communityId){
-        List<RepairStatisticsVO> allRepairStats = consoleService.getAllRepairStats(communityId);
+    public JsonVO<RepairStatisticsVO> getAllRepairStats(@RequestParam("communityId") String communityId){
+        RepairStatisticsVO allRepairStats = consoleService.getAllRepairStats(communityId);
         return JsonVO.success(allRepairStats);
     }
 
@@ -52,8 +52,8 @@ public class ConsoleController {
      */
     @GetMapping("/complaint-stats")
     @ApiOperation(value = "投诉统计")
-    public JsonVO<List<ComplaintStatisticsVO>> getAllComplaintStats(@RequestParam("communityId") String communityId){
-        List<ComplaintStatisticsVO> allComplaintStats = consoleService.getAllComplaintStats(communityId);
+    public JsonVO<ComplaintStatisticsVO> getAllComplaintStats(@RequestParam("communityId") String communityId){
+        ComplaintStatisticsVO allComplaintStats = consoleService.getAllComplaintStats(communityId);
         return JsonVO.success(allComplaintStats);
     }
 
@@ -67,9 +67,9 @@ public class ConsoleController {
      */
     @GetMapping("/register-stats")
     @ApiOperation(value = "住户注册统计")
-    public JsonVO<List<ResidentRegistrationStatisticsVO>> getAllRegistrationStats(@RequestParam("communityId") String communityId){
+    public JsonVO<ResidentRegistrationStatisticsVO> getAllRegistrationStats(@RequestParam("communityId") String communityId){
         //TODO: 调用service 获取所有住户注册统计数据
-        List<ResidentRegistrationStatisticsVO> allRegistrationStats = consoleService.getAllRegistrationStats(communityId);
+        ResidentRegistrationStatisticsVO allRegistrationStats = consoleService.getAllRegistrationStats(communityId);
         return JsonVO.success(allRegistrationStats);
     }
 
@@ -83,8 +83,8 @@ public class ConsoleController {
      */
     @GetMapping("/business-community")
     @ApiOperation(value ="小区信息")
-    public JsonVO<List<BusinessCommunityVO>> getAllBusinessCommunitys(@RequestParam("communityId") String communityId){
-        List<BusinessCommunityVO> allBusinessCommunitys = consoleService.getAllBusinessCommunitys(communityId);
+    public JsonVO<BusinessCommunityVO> getAllBusinessCommunitys(@RequestParam("communityId") String communityId){
+        BusinessCommunityVO allBusinessCommunitys = consoleService.getAllBusinessCommunitys(communityId);
         return JsonVO.success(allBusinessCommunitys);
     }
 
