@@ -27,6 +27,7 @@
     query-all: 报修待办--分页查询获取待办列表
     delete: 报修待办--退单处理
     modify: 报修待办--改单处理
+    finish: 报修待办--办结处理
     community_id: 小区ID
     staff_id: 维修师傅ID
     repair_id: 报修id
