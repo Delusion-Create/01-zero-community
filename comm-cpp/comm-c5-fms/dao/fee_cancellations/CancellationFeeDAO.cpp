@@ -53,6 +53,16 @@ std::list<CancellationFeeDO> CancellationFeeDAO::selectWithPage(const Cancellati
 
 int CancellationFeeDAO::update(const CancellationFeeDO& uObj)
 {
-	string sql = "UPDATE `pay_fee_batch` SET `msg`=?, `state`=?, `remark`=? WHERE `batch_id`=?";
-	return sqlSession->executeUpdate(sql,"%s%s%s%s",uObj.getMsg(), uObj.getState(),uObj.getRemark(),uObj.getBatchId());
+	//如果取消原因是空 说明是审核取消
+	if ((uObj.getMsg()).empty())
+	{
+		string sql = "UPDATE `pay_fee_batch` SET  `state`=?, `remark`=? ,`status_cd`=? WHERE `batch_id`=?";
+		return sqlSession->executeUpdate(sql, "%s%s%s%s", uObj.getState(), uObj.getRemark(),  uObj.getStatusCd(),uObj.getBatchId());
+	}
+	//申请取消
+	else
+	{
+		string sql = "UPDATE `pay_fee_batch` SET `msg`=?, `state`=?, `remark`=? WHERE `batch_id`=?";
+		return sqlSession->executeUpdate(sql, "%s%s%s%s", uObj.getMsg(), uObj.getState(), uObj.getRemark(), uObj.getBatchId());
+	}
 }

@@ -50,11 +50,11 @@ class CancellationFeePageDTO : public PageDTO<CancellationFeeDTO::Wrapper>
 
 
 /*
-*	费用批次传输对象
+*	申请取消传输对象
 */
-class CancellationFeeTransDTO : public oatpp::DTO
+class CancellationFeeApplyDTO : public oatpp::DTO
 {
-	DTO_INIT(CancellationFeeTransDTO, DTO);
+	DTO_INIT(CancellationFeeApplyDTO, DTO);
 
 	// 批次id
 	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
@@ -64,5 +64,22 @@ class CancellationFeeTransDTO : public oatpp::DTO
 
 };
 
+/*
+*	审核取消传输对象
+*/
+class CancellationFeeAuditDTO : public oatpp::DTO
+{
+	DTO_INIT(CancellationFeeAuditDTO, DTO);
+	
+	// 批次id
+	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
+
+	//审核状态:2008001 审核通过 2009001 审核失败
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
+
+	//审核意见
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("cancellationfee.field.remark"));
+
+};
 #include OATPP_CODEGEN_END(DTO)
 #endif 

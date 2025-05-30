@@ -36,7 +36,7 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.apply"), StringJsonVO::Wrapper);
 	}
 	//  定义申请取消接口处理
-	ENDPOINT(API_M_POST, "/cancellationfee/apply-cancel", addApplyCancel, BODY_DTO(CancellationFeeTransDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/cancellationfee/apply-cancel", addApplyCancel, BODY_DTO(CancellationFeeApplyDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execApplyCancel(dto, authObject->getPayload()));
 	}
@@ -46,7 +46,7 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.audit"), StringJsonVO::Wrapper);
 	}
 	//  定义审核取消接口处理
-	ENDPOINT(API_M_POST, "/cancellationfee/audit-cancel", addAuditCancel, BODY_DTO(CancellationFeeTransDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/cancellationfee/audit-cancel", addAuditCancel, BODY_DTO(CancellationFeeAuditDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAuditCancel(dto, authObject->getPayload()));
 	}
@@ -54,8 +54,8 @@ public://定义接口
 
 private://定义接口执行函数
 	CancellationFeePageJsonVO::Wrapper execQueryAll(const CancellationFeeQuery::Wrapper& query);
-	StringJsonVO::Wrapper execApplyCancel(const CancellationFeeTransDTO::Wrapper& dto, const PayloadDTO& payload);
-	StringJsonVO::Wrapper execAuditCancel(const CancellationFeeTransDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execApplyCancel(const CancellationFeeApplyDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execAuditCancel(const CancellationFeeAuditDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 #include OATPP_CODEGEN_END(ApiController)
 #endif // !_ROUTER_

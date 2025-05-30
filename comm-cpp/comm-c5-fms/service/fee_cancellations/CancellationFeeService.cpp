@@ -29,7 +29,7 @@ CancellationFeePageDTO::Wrapper CancellationFeeService::listAll(const Cancellati
 	return pages;
 }
 
-bool CancellationFeeService::applyCancel(const CancellationFeeTransDTO::Wrapper& dto)
+bool CancellationFeeService::applyCancel(const CancellationFeeApplyDTO::Wrapper& dto)
 {
 	//组装DO数据
 	CancellationFeeDO data;
@@ -38,6 +38,30 @@ bool CancellationFeeService::applyCancel(const CancellationFeeTransDTO::Wrapper&
 	data.setState("2007001");
 	//将审核意见设置为待审核
 	data.setRemark(ZH_WORDS_GETTER("cancellationfee.post.apply_state"));
+	//执行数据修改
+	CancellationFeeDAO dao;
+	return dao.update(data) == 1;
+}
+
+bool CancellationFeeService::auditCancel(const CancellationFeeAuditDTO::Wrapper& dto)
+{
+	//组装DO数据
+	CancellationFeeDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data,dto,BatchId,batchId,Remark,remark,State,state);
+	//审核失败,要在审核意见前加上“拒绝：”
+	if (data.getState() == "2009001")
+	{
+		string temp = data.getRemark();
+		temp.insert(0, ZH_WORDS_GETTER("cancellationfee.post.audit_refuse")+":");
+		data.setRemark(temp);
+		//数据状态设置为在用(0)
+		data.setStatusCd("0");
+	}
+	//审核成功，则将数据状态置为失效(1)
+	else if (data.getState() == "2008001")
+	{
+		data.setStatusCd("1");
+	}
 	//执行数据修改
 	CancellationFeeDAO dao;
 	return dao.update(data) == 1;

@@ -15,12 +15,12 @@ CancellationFeePageJsonVO::Wrapper CancellationFeeController::execQueryAll(const
 	return jvo;
 }
 
-StringJsonVO::Wrapper CancellationFeeController::execApplyCancel(const CancellationFeeTransDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper CancellationFeeController::execApplyCancel(const CancellationFeeApplyDTO::Wrapper& dto, const PayloadDTO& payload)
 {	
 	//定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	//参数检验
-	if (dto->msg.getValue("").empty())
+	if (dto->msg.getValue("").empty()|| dto->batchId.getValue("").empty())
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -37,7 +37,24 @@ StringJsonVO::Wrapper CancellationFeeController::execApplyCancel(const Cancellat
 	return jvo;
 }
 
-StringJsonVO::Wrapper CancellationFeeController::execAuditCancel(const CancellationFeeTransDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper CancellationFeeController::execAuditCancel(const CancellationFeeAuditDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-	return {};
+	//定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	//参数检验
+	if (dto->remark.getValue("").empty()|| dto->batchId.getValue("").empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	CancellationFeeService service;
+	if (service.auditCancel(dto))
+	{
+		jvo->success(dto->remark);
+	}
+	else
+	{
+		jvo->fail(dto->remark);
+	}
+	return jvo;
 }

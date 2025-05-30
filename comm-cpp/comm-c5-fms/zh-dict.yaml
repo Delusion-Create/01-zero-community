@@ -231,6 +231,7 @@ cancellationfee:
   apply: 申请取消
   apply_state: 待审核
   audit: 审核取消
+  audit_refuse: 拒绝
  put:
   summary: 修改一条示例数据
  field:
