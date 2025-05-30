@@ -12,6 +12,7 @@
   remark: 填写说明
  # DTO等跟数据库相关需要的默认值（这里是add维修单的）
  repair-default:
+  rtname: 修水管(任意名称)
   remark: 说明
 
  # controller接口需要的中文
