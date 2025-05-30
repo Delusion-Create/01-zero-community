@@ -7,7 +7,7 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface MsParkingSpaceMapper {
     /**
-     * 将ParkingSpace转换为ParkingSpaceDTO
+     * 将ParkingSpace转换为GetParkingSpaceDTO
      * @param parkingSpace
      * @return
      */

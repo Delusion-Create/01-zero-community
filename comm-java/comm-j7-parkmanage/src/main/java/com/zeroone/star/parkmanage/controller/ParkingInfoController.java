@@ -60,7 +60,7 @@ public class ParkingInfoController implements ParkingInfoApis {
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<GetParkingSpaceDTO>> queryParkingInfo(ParkingInfoQuery query) {
-        return JsonVO.success(parkingInfoService.listAll(query));
+        return JsonVO.success(parkingInfoService.listParkingSpace(query));
     }
 
     @ApiOperation("批量添加车位")

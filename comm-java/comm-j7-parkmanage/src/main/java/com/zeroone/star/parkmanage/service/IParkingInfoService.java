@@ -32,5 +32,5 @@ public interface IParkingInfoService {
      * @param query
      * @return
      */
-    PageDTO<GetParkingSpaceDTO> listAll(ParkingInfoQuery query);
+    PageDTO<GetParkingSpaceDTO> listParkingSpace(ParkingInfoQuery query);
 }

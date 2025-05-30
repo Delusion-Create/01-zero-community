@@ -14,6 +14,7 @@ import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingInfoQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,6 +22,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 车位服务层实现
@@ -34,11 +37,9 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
 
     private final ParkingSpaceMapper parkingSpaceMapper;
 
-    @Resource
-    private MsParkingSpaceMapper msParkingSpaceMapper;
+    private final MsParkingSpaceMapper msParkingSpaceMapper;
 
-    @Resource
-    private ParkingLotManageMapper parkingLotManageMapper;
+    private final ParkingLotManageMapper parkingLotManageMapper;
 
     /**
      * 保存车位信息
@@ -119,7 +120,7 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
      * @return 车位信息
      */
     @Override
-    public PageDTO<GetParkingSpaceDTO> listAll(ParkingInfoQuery query) {
+    public PageDTO<GetParkingSpaceDTO> listParkingSpace(ParkingInfoQuery query) {
 
         // 构建分页查询对象
         Page<ParkingSpace> page = new Page<>(query.getPageIndex(), query.getPageSize());
@@ -136,8 +137,26 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
         // 查询数据
 
         Page<ParkingSpace> pageResult = parkingSpaceMapper.selectPage(page, wrapper);
+        List<ParkingSpace> records = pageResult.getRecords();
+        List<GetParkingSpaceDTO> getParkingSpaceDTOList = new ArrayList<>();
+
+        for (ParkingSpace parkingSpace : records) {
+            // 获取停车场名称
+            String name = parkingLotManageMapper.selectById(parkingSpace.getPaId()).getNum();
+
+            GetParkingSpaceDTO getParkingSpaceDTO = msParkingSpaceMapper.GetParkingSpaceToDTO(parkingSpace);
+            getParkingSpaceDTO.setPaNum(name);
+
+            getParkingSpaceDTOList.add(getParkingSpaceDTO);
+        }
 
 
-        return PageDTO.create(pageResult, src -> msParkingSpaceMapper.GetParkingSpaceToDTO(src));
+        PageDTO<GetParkingSpaceDTO> pageDTO=new PageDTO<>();
+        pageDTO.setPageIndex(page.getCurrent());
+        pageDTO.setPageSize(page.getSize());
+        pageDTO.setPages(page.getPages());
+        pageDTO.setTotal(page.getTotal());
+        pageDTO.setRows(getParkingSpaceDTOList);
+        return pageDTO;
     }
 }
