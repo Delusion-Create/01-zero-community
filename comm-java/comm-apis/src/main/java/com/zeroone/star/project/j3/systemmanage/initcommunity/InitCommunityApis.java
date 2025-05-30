@@ -14,7 +14,7 @@ public interface InitCommunityApis {
      * @param query
      * @return
      */
-    public JsonVO<PageDTO<InitializedCommunityDTO>> listInitializedCommunities(InitializedCommunityPageQuery query);
+    public JsonVO<PageDTO<InitializedCommunityDTO>> queryCommunities(InitializedCommunityPageQuery query);
 
     /**
      * 格式化小区及其相关数据
@@ -23,5 +23,5 @@ public interface InitCommunityApis {
      * @param password
      * @return
      */
-    public JsonVO<String> deleteCommunityData(String communityId, String userId, String password);
+    public JsonVO<String> removeData(String communityId, String userId, String password);
 }

@@ -1,24 +1,27 @@
 package com.zeroone.star.project.j3.reportconfiguration.group;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportConfigurationDTO;
-import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportConfigurationQuery;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.group.ReportGroupDTO;
+import com.zeroone.star.project.query.j3.reportconfiguration.group.ReportGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.AddGroupDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.group.GroupDTO;
-import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.group.ReportGroupVO;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.List;
 
 public interface ReportGroupApis {
     /**
-     * 分页查询报表组
+     * 获取报表组列表（条件+分页）
      */
-    JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfiguration(ReportConfigurationQuery query);
+    JsonVO<PageDTO<ReportGroupVO>> queryAll(ReportGroupQuery query);
 
     /**
-     * 报表名分页查询
+     * 获取报表组名称列表
      */
-    JsonVO<PageDTO<ReportConfigurationDTO>> queryReportConfigurationName();
+    JsonVO<List<ReportGroupVO>> queryReportConfigurationName();
     /**
      * 添加报表组
      * @param addGroupDTO

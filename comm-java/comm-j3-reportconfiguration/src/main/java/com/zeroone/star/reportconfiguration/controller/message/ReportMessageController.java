@@ -1,20 +1,25 @@
 package com.zeroone.star.reportconfiguration.controller.message;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.j3.reportconfiguration.message.ReportMessageApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.MessageQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
+import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.MessageVo;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
+import com.zeroone.star.reportconfiguration.entity.Message;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelService;
+import com.zeroone.star.reportconfiguration.service.ReportMessageService;
+import com.zeroone.star.reportconfiguration.service.impl.MsMessageMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import javax.annotation.Resource;
 import java.util.List;
 
@@ -22,28 +27,32 @@ import java.util.List;
 @RequestMapping("/reportmessage")
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
-
-
+    @Resource
+    private MsMessageMapper ms;
+    @Resource
+    private ReportMessageService reportMessageService;
     @Resource
     private IReportCustomComponentRelService reportCustomComponentRel;
 
     @GetMapping("/query-all")
     @ApiOperation(value = "分页查询报表信息")
     @Override
-    public JsonVO<PageDTO<MessageDTO>> listReportMessage(@Validated MessageQuery query) {
-        PageDTO<MessageDTO> objectPageDTO = new PageDTO<MessageDTO>();
-        return JsonVO.success(objectPageDTO);
+    public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
+        PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        return JsonVO.success(voPageDTO);
     }
 
     @PostMapping("/add-reportmessage")
     @ApiOperation(value = "新增报表信息")
     @Override
-    public JsonVO<String> addReportMessage(@RequestBody MessageAddDTO addDto) {
-
-        // 成功返回
-        return JsonVO.success("新增报表信息成功");
+    public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
+        Message message = ms.addDtoToDo(addDto);
+        message.setStatusCd("1");
+        if(reportMessageService.save(message)){
+            return JsonVO.success(message.getCustomId());
+        }
+        return JsonVO.fail(null);
     }
-
 
 
     @GetMapping("/component-rel/pageList")
@@ -73,16 +82,22 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "修改报表信息")
-    @PutMapping("/modify-reportmessage")
+    @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
-        return JsonVO.success("修改报表信息成功");
+        if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
+            return JsonVO.success("修改报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("/delete-reportmessage")
+    @DeleteMapping("/delete-report-message")
     @Override
-    public JsonVO<String> removeReportMessage(String customId) {
-        return JsonVO.success("删除报表信息成功");
+    public JsonVO<String> removeReportMessage(@RequestParam String customId) {
+        if (reportMessageService.removeById(customId)){
+            return JsonVO.success("删除报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 }

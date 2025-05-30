@@ -8,12 +8,12 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/systemconfig")
+@RequestMapping("/system-config")
 @Api(tags = "系统配置")
 public class SystemConfigController implements SystemConfigApis {
 
     @Override
-    @PutMapping("/updateSystemInfo")
+    @PutMapping("/update-system-info")
     @ApiOperation("修改系统配置")
     public JsonVO<String> updateSystemInfo(@RequestBody SystemInfoDto systemInfoDto){
         return new JsonVO<String>();

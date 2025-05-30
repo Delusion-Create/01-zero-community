@@ -7,13 +7,14 @@ import java.time.LocalDateTime;
 
 import com.baomidou.mybatisplus.annotation.*;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 /**
  * RCCC数据传输对象（DTO）
  *
- * 该类用于映射数据库表 `report_custom_component_condition` 的字段，表示“报表自定义组件条件”相关信息。
- * 包含条件ID、组件ID、名称、提示信息、参数、类型、描述、创建时间、状态和排序等字段。
+ * 该类用于前后端数据传输。
+ * 名称、提示信息、参数、类型、描述、状态和排序等字段。
  * 使用 Lombok 注解生成 Getter 和 Setter 方法，提升开发效率。
  * 实现 Serializable 接口以支持序列化操作。
  *
@@ -26,70 +27,51 @@ import lombok.Setter;
 @TableName("report_custom_component_condition")
 public class RCCCDTO implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-
-    /**
-     * 条件唯一标识符
-     * 使用 ASSIGN_UUID 策略赋值，自动填充UUID作为主键
-     */
-    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
-    private String conditionId;
-
-    /**
-     * 组件ID
-     * 数据库中对应字段名为 componentId，使用自增策略赋值
-     */
-    @TableId(value = "componentId", type = IdType.AUTO)
-    private String componentId;
-
-    /**
-     * 条件名称
-     * 显示在前端的条件字段名或标签
-     */
+    @ApiModelProperty(value = "条件名称", example = "开始时间", required = true)
     private String name;
 
     /**
      * 提示文本
      * 用于在输入框中显示占位提示信息
      */
+    @ApiModelProperty(value = "提示文本", example = "请填写开始时间YYYY-MM-DD格式", required = true)
     private String holdpace;
 
     /**
      * 参数值
      * 保存条件对应的参数表达式或配置值
      */
+    @ApiModelProperty(value = "参数", example = "startTime", required = true)
     private String param;
 
     /**
      * 条件类型
      * 如 input 输入框、select 下拉选择等，用于控制前端渲染方式
      */
+    @ApiModelProperty(value = "类型", example = "日期", required = true)
     private String type;
 
     /**
      * 描述信息
      * 对当前条件的详细说明
      */
+    @ApiModelProperty(value = "描述信息", example = "阿巴啊吧啊吧", required = false)
     private String remark;
 
     /**
-     * 创建时间
-     * 记录该条数据的创建时间，默认插入时自动填充
-     */
-    @TableField(fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
-
-    /**
-     * 数据状态
-     * S 表示已保存，0 表示在用，1 表示失效
-     */
-    private String statusCd;
-
-    /**
      * 排序字段
-     * 控制前端展示顺序，1为倒序，2为正序
+     * 控制前端展示顺序
      */
+    @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
+
+    /**
+     * 组件ID
+     * 关联的组件唯一标识，用于区分不同组件的条件配置
+     * 默认1
+     */
+    @ApiModelProperty(value = "组件ID", example = "1", required = true)
+    private String componentId;
 }
 
 

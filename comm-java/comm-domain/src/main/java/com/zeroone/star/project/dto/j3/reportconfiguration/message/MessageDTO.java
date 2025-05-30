@@ -4,42 +4,24 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
- * @author yu
- * @date 2025/5/19
+ * <p>
+ * 描述：添加报表信息数据传输对象
+ * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 阿伟学长
+ * @version 1.0.0
  */
-//@ApiModel("报表信息DTO")
-//@Data
-//public class MessageDTO {
-//    @ApiModelProperty(value = "报表编号",example = "102021111204870302")
-//    private String customId;
-//
-//    @ApiModelProperty(value = "组编号",example = "102021111007300001")
-//    private String groupId;
-//
-//    @ApiModelProperty(value = "选项标题",example = "投诉咨询")
-//    private String title;
-//
-//    @ApiModelProperty(value = "排序",example = "1")
-//    private int seq;
-//
-//    @ApiModelProperty(value = "描述",example = "报修明细")
-//    private String remark;
-//
-//    @ApiModelProperty(value = "创建时间",example = "2021-11-12 14:22:20")
-//    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-//    private String createTime;
-//
-//    @ApiModelProperty(value = "数据状态",example = "0")
-//    private String statusCd;
-//}
-
-
 @Data
+@Getter
+@Setter
 @ApiModel("报表信息DTO")
 public class MessageDTO extends MessageAddDTO {
-    @ApiModelProperty(value = "报表编号", example = "102021111204870302")
+    @ApiModelProperty(value = "报表编号", example = "102021111204870302",required = true)
     private String customId;
 
 }

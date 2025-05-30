@@ -3,6 +3,7 @@ package com.zeroone.star.reportconfiguration.controller.component.condition;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.j3.reportconfiguration.component.condition.ReportComponentConditionApis;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
@@ -11,9 +12,8 @@ import com.zeroone.star.reportconfiguration.service.IReportCustomComponentCondit
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 /**
  * <p>
@@ -23,51 +23,62 @@ import java.util.List;
  * @author 丁香与醋栗
  * @since 2025-05-19
  */
-//TODO 未在api端口添加相关接口
+@Validated
 @RestController
-@RequestMapping("/reportcomponent/Condition")
-@Api(tags = "报表组件条件设置")
+@RequestMapping("/reportcomponent/condition")
+@Api(tags ="报表组件")
 public class ReportComponentConditionController implements ReportComponentConditionApis {
 
     @Autowired
     private IReportCustomComponentConditionService reportCustomComponentConditionService;
     //获取条件列表（条件+分页）
     @ApiOperation(value = "获取条件列表（条件+分页）" )
-    @GetMapping
+    @GetMapping("query")
 
-    public JsonVO<PageDTO<RCCCVO>> queryAll(@RequestBody RCCCQuery query)
+    public JsonVO<PageDTO<RCCCVO>> queryAll(@Validated RCCCQuery query)
     {
+
         return JsonVO.success(reportCustomComponentConditionService.getConditionList(query));
     }
     //添加条件
-    @ApiOperation(value = "添加条件")
-    @PostMapping
-    public JsonVO<String> addCondition(@RequestBody RCCCDTO condition)
+    @ApiOperation(value = "添加条件", notes = "返回条件id")
+    @PostMapping("add")
+    public JsonVO<String> addCondition(@Validated @RequestBody RCCCDTO rcccdto)
     {
-        if(reportCustomComponentConditionService.saveCondition(condition))
+        String result = reportCustomComponentConditionService.saveCondition(rcccdto);
+        if(result!=null)
         {
-            return JsonVO.success(condition.getConditionId());
+            return JsonVO.success(result);
         }
         return JsonVO.fail(null);
     }
-    @PutMapping
-    @ApiOperation(value = "修改条件")
+    @PutMapping("modify")
+    @ApiOperation(value = "修改条件",notes = "返回条件id")
 
-    public JsonVO<String> updateCondition(@RequestBody RCCCDTO condition)
+    public JsonVO<String> modifyCondition(@Validated @RequestBody RCCCUpdateDTO rcccdto)
     {
-        if(reportCustomComponentConditionService.updateCondition(condition))
+        String result = reportCustomComponentConditionService.updateCondition(rcccdto);
+        if(result != null)
         {
-            return JsonVO.success(condition.getConditionId());
+            return JsonVO.success(result);
         }
         return JsonVO.fail(null);
     }
+/*    @ApiOperation(value = "查询Id")
+    @GetMapping("/{id}")
+    //查询Id
+    public JsonVO<RCCCVO> queryId(@PathVariable(value="id",required = true)String id)
+    {
+        return JsonVO.success(reportCustomComponentConditionService.getId(id));
+    }*/
 
     @ApiOperation(value = "删除条件")
-    @DeleteMapping
+    @DeleteMapping("remove")
     //删除条件
-    public JsonVO<String> deleteCondition(@RequestBody List<String> ids)
+
+    public JsonVO<String> removeCondition(String id)
     {
-        reportCustomComponentConditionService.deleteCondition(ids);
+        reportCustomComponentConditionService.removeCondition(id);
         return JsonVO.success(null);
     }
 

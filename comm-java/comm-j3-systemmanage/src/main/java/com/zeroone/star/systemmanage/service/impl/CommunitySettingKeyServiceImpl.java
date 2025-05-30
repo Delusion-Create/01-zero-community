@@ -19,31 +19,23 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
-* @author 归零
-* @description 针对表【community_setting_key】的数据库操作Service实现
-* @createDate 2025-05-20 08:44:23
-*/
+ * 获取配置项列表
+ */
 @Service
 public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyService{
 
-    private static final Logger log = LoggerFactory.getLogger(CommunitySettingKeyServiceImpl.class);
-
-    private CommunitySettingKeyDTO communitySettingKeyDTO;
 
     @Resource
     private CommunitySettingKeyMapper communitySettingKeyMapper;
     
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
-    /**
-     * 小区配置键前缀
-     */
-    private String COMMUNITY_SETTING_KEY_PREFIX = "COMMUNITY:SETTING_KEY:";
 
-    /**
-     * 小区配置键缓存过期时间（秒）
-     */
-    private long COMMUNITY_SETTING_KEY_EXPIRE = 5;
+    // 小区配置键前缀
+    String COMMUNITY_SETTING_KEY_PREFIX = "COMMUNITY:SETTING_KEY:";
+
+    // 小区配置键缓存过期时间（秒）
+    long COMMUNITY_SETTING_KEY_EXPIRE = 5;
 
     @Override
     public List<CommunitySettingKeyVo> queryCommunitySettingKeyList(String communityId, String settingKey) {
@@ -85,9 +77,7 @@ public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyServic
         // 转换为DTO，增加settingType字段
         List<CommunitySettingKeyVo> dtoList = communitySettings.stream().map(settings -> {
             CommunitySettingKeyVo dto = new CommunitySettingKeyVo();
-            // 设置字典表中的name
             dto.setName(settings.getName());
-            // 设置字典表中的status_cd作为statusCd
             dto.setStatusCd(settings.getStatusCd());
             return dto;
         }).collect(Collectors.toList());
