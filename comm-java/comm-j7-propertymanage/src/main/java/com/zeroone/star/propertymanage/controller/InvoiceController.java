@@ -3,6 +3,7 @@ package com.zeroone.star.propertymanage.controller;
 import cn.hutool.core.bean.BeanUtil;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.vo.JsonVO;
@@ -18,12 +19,14 @@ import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.GetMapping;
-import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 /**
  * @author neko
@@ -119,8 +122,16 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "上传发票")
     @PostMapping("upload-invoice")
     @Override
-    public JsonVO uploadInvoicePhoto(@RequestBody InvoicePhotoUploadQuery requestParam) {
-        return null;
+    public JsonVO<List<String>> uploadInvoicePhoto(@RequestParam("applyId") String applyId,
+                                                   @RequestParam("communityId") String communityId,
+                                                   @RequestPart("uploadFiles") List<MultipartFile> uploadFiles) {
+        InvoicePhotoUploadDTO invoicePhotoUploadDTO = InvoicePhotoUploadDTO.builder()
+                .applyId(applyId)
+                .communityId(communityId)
+                .files(uploadFiles)
+                .build();
+
+        return JsonVO.create(invoiceService.uploadInvoicePhoto(invoicePhotoUploadDTO), 200, "文件上传成功");
     }
 
     @ApiOperation(value = "登记发票")

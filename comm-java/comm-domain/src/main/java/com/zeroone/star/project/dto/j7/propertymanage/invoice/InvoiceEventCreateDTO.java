@@ -15,9 +15,12 @@ import java.io.Serializable;
 @NoArgsConstructor
 @ApiModel("发票事件新增模型")
 public class InvoiceEventCreateDTO implements Serializable {
-    //由 GenerateCodeFactory.getGeneratorId() 生成
-    @ApiModelProperty(value = "事件ID")
-    private String eventId;
+
+    public static final String STATE_COMPLETE = "1001";         //审核成功
+    public static final String STATE_UPLOAD = "2002";           //上传
+    public static final String STATE_FAIL = "3003";             //审核失败
+    public static final String EVENT_TYPE_GET = "4004";         //领用
+    public static final String EVENT_TYPE_REGISTER = "5005";    // 登记
 
     @ApiModelProperty(value = "发票申请ID")
     private String applyId;
