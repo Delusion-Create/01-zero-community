@@ -2,6 +2,7 @@ package com.zeroone.star.patrolmgt.service;
 
 import com.zeroone.star.patrolmgt.entity.yuxixia_DO;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RemoveRoutePointDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO;
 import com.zeroone.star.project.vo.JsonVO;
@@ -25,6 +26,6 @@ public interface RoutePointRelService extends IService<yuxixia_DO> {
 // 修改巡检点的信息
     public JsonVO<String> modifyRoutePointRelService(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
 
-    public JsonVO<String> removeRoutePointRelService(String inspectionId);
+    public JsonVO<String> removeRoutePointRelService(RemoveRoutePointDTO removeInspectionId);
 
 }

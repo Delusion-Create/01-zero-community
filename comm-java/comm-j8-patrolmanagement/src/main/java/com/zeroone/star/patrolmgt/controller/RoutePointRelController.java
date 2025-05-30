@@ -1,6 +1,7 @@
 package com.zeroone.star.patrolmgt.controller;
 
 import com.zeroone.star.patrolmgt.service.RoutePointRelService;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RemoveRoutePointDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.RoutePointRelModifyImagesDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.routepointrel.AddRoutePointRelListDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.routepointrel.RoutePointRelApis;
@@ -36,9 +37,8 @@ public class RoutePointRelController implements RoutePointRelApis {
 
     @ApiOperation(value = "删除巡检路线巡检点")
     @DeleteMapping("/remove-routepointrel")
-    @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
-    public JsonVO<String> removeRoutePointRelImages( String inspectionId) {
-        return routePointRelService.removeRoutePointRelService(inspectionId);
+    public JsonVO<String> removeRoutePointRelImages( RemoveRoutePointDTO removeInspectionId) {
+        return routePointRelService.removeRoutePointRelService(removeInspectionId);
     }
 }
