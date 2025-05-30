@@ -6,6 +6,7 @@
 #include "../../dao/arrears_reminders/PayRemainBuDAO.h"
 #include "../../domain/query/arrears_reminders/PayRemainBuQuery.h"
 #include "../../domain/dto/arrears_reminders/PayRemainBuDTO.h"
+#include "../../domain/dto/arrears_reminders/PayRemainQuBuDTO.h"
 #include "../../domain/do/arrears_reminders/PayRemainBuDO.h"
 #include <iostream>
 
@@ -14,7 +15,7 @@ class PayRemainBuService
 {
 public:
 	// 分页查询所有数据
-	PayRemainBuPageDTO::Wrapper listALL(const PayRemainBuQuery::Wrapper& query);
+	PayRemainQuBuPageDTO::Wrapper listALL(const PayRemainBuQuery::Wrapper& query);
 	// 增加数据
 	std::string saveData(const PayRemainBuDTO::Wrapper& dto);
 };

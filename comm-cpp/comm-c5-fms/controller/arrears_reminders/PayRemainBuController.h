@@ -4,7 +4,9 @@
 
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/query/arrears_reminders/PayRemainBuQuery.h"
+#include "domain/dto/arrears_reminders/PayRemainQuBuDTO.h"
 #include "domain/dto/arrears_reminders/PayRemainBuDTO.h"
+#include "domain/vo/arrears_reminders/PayRemainQuBuVO.h"
 #include "domain/vo/arrears_reminders/PayRemainBuVO.h"
 
 //  定义API控制器使用宏
@@ -16,7 +18,7 @@ class PayRemainBuController : public oatpp::web::server::api::ApiController
 public:
 	//1.分页/条件查询
 	ENDPOINT_INFO(queryAll) {
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Bupayremind.get.summary"), CombinePayRemainBuJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Bupayremind.get.summary"), CombinePayRemainQuBuJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义分页查询参数描述
@@ -50,7 +52,7 @@ public:
 		API_HANDLER_RESP_VO(execAddReamin(dto, authObject->getPayload()));
 	}
 private:
-	CombinePayRemainBuJsonVO::Wrapper execQueryAll(const PayRemainBuQuery::Wrapper& query);
+	CombinePayRemainQuBuJsonVO::Wrapper execQueryAll(const PayRemainBuQuery::Wrapper& query);
 	// 3.3 演示新增数据
 	StringJsonVO::Wrapper execAddReamin(const PayRemainBuDTO::Wrapper& dto, const PayloadDTO& payload);
 };

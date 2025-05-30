@@ -4,7 +4,6 @@
 #include "../../GlobalInclude.h"
 #include "../../dto/arrears_reminders/PayRemainQuBuDTO.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
-
 class PayRemainQuBuJsonVO : public JsonVO<PayRemainQuBuDTO::Wrapper> {
 	DTO_INIT(PayRemainQuBuJsonVO, JsonVO<PayRemainQuBuDTO::Wrapper>);
 };

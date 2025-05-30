@@ -4,10 +4,10 @@
 #include "SimpleDateTimeFormat.h"
 #include "../../dao/arrears_reminders/PayRemainBuDAO.h"
 // 分页查询所有数据
-PayRemainBuPageDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::Wrapper& query)
+PayRemainQuBuPageDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::Wrapper& query)
 {
 	// 构建返回对象
-	auto pages = PayRemainBuPageDTO::createShared();
+	auto pages = PayRemainQuBuPageDTO::createShared();
 	pages->pageIndex = query->pageIndex;
 	pages->pageSize = query->pageSize;
 
@@ -25,7 +25,7 @@ PayRemainBuPageDTO::Wrapper PayRemainBuService::listALL(const PayRemainBuQuery::
 	// 将DO转换成DTO
 	for (PayRemainBuDO sub : result)
 	{
-		auto dto = PayRemainBuDTO::createShared();
+		auto dto = PayRemainQuBuDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, ofc_id, Ofc_Id);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_name, Owner_Name);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, payer_obj_name, Payer_Obj_Name);
