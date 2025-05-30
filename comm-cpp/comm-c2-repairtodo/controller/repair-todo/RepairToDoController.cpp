@@ -135,8 +135,10 @@ StringJsonVO::Wrapper RepairToDoController::execRemove(const RepairToDoUpdateToR
 
 
 // 修改报修状态——》办结
-RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const String& repair_id, const RepairToDoDTO::Wrapper& dto)
+RepairToDoJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const RepairToDoUpdateToFinishDTO::Wrapper& dto)
 {
+
+
 	return {};
 
 }

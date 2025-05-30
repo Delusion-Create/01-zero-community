@@ -72,6 +72,11 @@ class RepairToDoDTO :public RepairToDoAddDTO
 {
 	DTO_INIT(RepairToDoDTO, RepairToDoAddDTO);
 
+	// 维修前照片路径
+	API_DTO_FIELD_DEFAULT(String, before_photo_path, ZH_WORDS_GETTER("repairtodo.field.before_photo_path"));
+	// 维修后照片路径
+	API_DTO_FIELD_DEFAULT(String, after_photo_path, ZH_WORDS_GETTER("repairtodo.field.after_photo_path"));
+
 	// 维修人员名称
 	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
 	// 报修对象类型 001 小区 002 楼栋 003 单元 004 房屋
@@ -100,11 +105,11 @@ class RepairToDoUpdateDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateDTO, DTO);
 	// 报修单ID
-	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 处理意见
-	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_update_example"));
 	// 报修师傅
-	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
+	API_DTO_FIELD(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"),true,ZH_WORDS_GETTER("repairtodo.field.staff_name_example"));
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
@@ -114,9 +119,9 @@ class RepairToDoUpdateToSuspendDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateToSuspendDTO, DTO);
 	// 报修单ID
-	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 暂停意见
-	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_suspend_example"));
 };
 
 
@@ -125,10 +130,30 @@ class RepairToDoUpdateToRemoveDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateToRemoveDTO, DTO);
 	// 报修单ID
-	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 暂停意见
-	API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("repairtodo.field.context"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_remove_example"));
 };
+
+
+
+
+
+//办结操作：负载信息
+class RepairToDoUpdateToFinishDTO : public oatpp::DTO
+{
+	DTO_INIT(RepairToDoUpdateToFinishDTO, DTO);
+	// 报修单ID
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"), true, "822024021727861281");
+	// 处理意见
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));
+	// 维修照片路径
+	API_DTO_FIELD(List<String>, repair_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_photo_path"), true, List<String>());
+	// 维修后照片路径
+	API_DTO_FIELD(List<String>, repair_after_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_after_photo_path"), true, List<String>());
+	
+};
+
 /**
  * 定义一个报修代办信息分页传输对象
  */
