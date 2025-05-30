@@ -1,5 +1,7 @@
 package com.zeroone.star.menumana.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -9,6 +11,7 @@ import java.time.LocalDateTime;
 
 @ApiModel(value = "菜单组目录实体")
 @Data
+@TableName("m_menu_group_catalog")
 public class GroupCatalog {
     /**
      * 菜单组目录编号
@@ -23,8 +26,9 @@ public class GroupCatalog {
     /**
      * 菜单组编号
      */
+    @TableField("g_id")
     @ApiModelProperty(value = "菜单组编号",example = "802021031653410070")
-    private String gpId;
+    private String gid;
     /**
      * 商户类型
      */

@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.validation.Valid;
 import java.util.List;
 
@@ -26,8 +27,8 @@ import java.util.List;
 @Api(tags = "菜单目录")
 @Slf4j
 public class GroupCatalogController implements GroupCatalogApis {
-    @Autowired
-    IGroupCatalogService groupCatalogService;
+    @Resource
+    private IGroupCatalogService groupCatalogService;
 
     @Override
     @GetMapping("/query")
@@ -47,10 +48,10 @@ public class GroupCatalogController implements GroupCatalogApis {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
-        try {
-            GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
+        GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
+        if(groupCatalogAddVO != null) {
             return JsonVO.success(groupCatalogAddVO);
-        }catch(Exception e){
+        }else{
             return JsonVO.fail(null);
         }
     }
@@ -62,10 +63,10 @@ public class GroupCatalogController implements GroupCatalogApis {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
-        try {
-            GroupCatalogDelVO groupCatalogDelVO = groupCatalogService.removeMenuCatalogGroup(groupCatalogDelDTO);
+        GroupCatalogDelVO groupCatalogDelVO = groupCatalogService.removeMenuCatalogGroup(groupCatalogDelDTO);
+        if (groupCatalogDelVO != null){
             return JsonVO.success(groupCatalogDelVO);
-        }catch(Exception e){
+        }else{
             return JsonVO.fail(null);
         }
     }

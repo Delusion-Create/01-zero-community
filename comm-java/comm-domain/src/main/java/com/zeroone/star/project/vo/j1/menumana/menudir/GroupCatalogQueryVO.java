@@ -16,5 +16,5 @@ public class GroupCatalogQueryVO {
      * 商户类型编号
      */
     @ApiModelProperty(value = "菜单组编号",example = "802021031653410070")
-    private String gpId;
+    private String gid;
 }
