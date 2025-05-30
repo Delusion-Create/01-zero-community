@@ -39,5 +39,5 @@ public:
     Access_control_whiteDO() {}
 
 };
-
+typedef std::shared_ptr<Access_control_whiteDO> PtrAccessDO;
 #endif

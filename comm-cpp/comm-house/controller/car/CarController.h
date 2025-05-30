@@ -22,7 +22,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "car_num", ZH_WORDS_GETTER("car.field.car_num"), "34322", true);
 	}
 	// 定义查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/sample/query-by-car_num", queryByCar_num, QUERY(String, car_num), execQueryByCar_num(car_num));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/house/owner/query-by-car_num", queryByCar_num, QUERY(String, car_num), execQueryByCar_num(car_num));
 private:
 	CarJsonVO::Wrapper execQueryByCar_num(const String& car_num);
 };

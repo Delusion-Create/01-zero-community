@@ -58,5 +58,5 @@ class Pay_fee_configDO
 public:
     Pay_fee_configDO() {}
 };
-
+typedef std::shared_ptr<Pay_fee_configDO> PtrPay_fee_configDO;
 #endif

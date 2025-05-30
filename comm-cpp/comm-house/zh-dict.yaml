@@ -29,6 +29,7 @@ owner:
   repair_num: 报修数
   key: 门禁钥匙
   room_num: 房屋编号
+  amount_owed: 欠费
  get:
   summary: 获取业主列表
 

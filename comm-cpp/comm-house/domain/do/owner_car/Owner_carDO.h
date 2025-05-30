@@ -1,10 +1,10 @@
 #pragma once
 
-#ifndef _CAR_DO_
-#define _CAR_DO_
+#ifndef _OWNER_CAR_DO_
+#define _OWNER_CAR_DO_
 #include "../DoInclude.h"
 
-class CarDO
+class Owner_carDO
 {
 	//汽车id
 	CC_SYNTHESIZE(string, car_id, Car_id);
@@ -37,7 +37,7 @@ class CarDO
 	//结租时间
 	CC_SYNTHESIZE(string, end_time, End_time);
 	//状态
-	CC_SYNTHESIZE(string, state State);
+	CC_SYNTHESIZE(string, state,State);
 	//1001
 	CC_SYNTHESIZE(string, car_type_id, Car_type_id);
 	//成员id
@@ -46,7 +46,7 @@ class CarDO
 	CC_SYNTHESIZE(string, lease_type, Lease_type);
 	
 public:
-	CarDO() {}
+	Owner_carDO() {}
 };
-
+typedef std::shared_ptr<Owner_carDO> PtrCarDO;
 #endif

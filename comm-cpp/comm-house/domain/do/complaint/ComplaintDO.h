@@ -40,4 +40,5 @@ class ComplaintDO
 public:
     ComplaintDO() {}
 };
+typedef std::shared_ptr<ComplaintDO> PtrComplaintDO;
 #endif

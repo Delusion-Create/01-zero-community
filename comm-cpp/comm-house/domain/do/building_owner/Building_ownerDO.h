@@ -42,8 +42,8 @@ class Building_ownerDO
 	CC_SYNTHESIZE(string, address, Address);
 
 public:
-	OwnerDO() {}
+	Building_ownerDO() {}
 };
-
+typedef std::shared_ptr<Building_ownerDO> PtrBuilding_ownerDO;
 #endif
 

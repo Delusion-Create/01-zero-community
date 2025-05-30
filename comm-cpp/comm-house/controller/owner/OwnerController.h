@@ -25,12 +25,12 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("owner.field.id"), "772024021988183022", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("owner.field.name"), "li ming", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("owner.field_room_num"), "1001", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owner.field.link"), "11111111111", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("owner.field.name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("owner.field.room_num"), "1001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owner.field.link"), "11111111111", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "id_card", ZH_WORDS_GETTER("owner.field.id_card"), "632126199109162056", false);
 	}
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/owner/query-owner", queryOwner, OwnerQuery, execQueryOwner(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "house/owner/query-owner", queryOwner, OwnerQuery, execQueryOwner(query));
 private:
 	OwnerPageJsonVO::Wrapper execQueryOwner(const OwnerQuery::Wrapper& Query);
 };
