@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
 @Service
 public class QueryRoutePointServiceImp extends
         ServiceImpl<RoutePointMapper, zhangyvsen_InspectionPoint>
