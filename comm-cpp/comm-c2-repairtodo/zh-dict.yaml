@@ -45,12 +45,17 @@
     suspend_time: 暂停时间
     repair_obj_type: 报修对象类型
     context: 报修内容
+    remove_context: 退单原因
+    suspend_context: 暂停原因
+    finish_context: 办结处理意见
     state_detail: 状态详情
     ru_id: 报修派单ID
     staff_name: 维修师傅姓名
     repair_type: 报修类型ID
 
-    
+    is_use_material: 是否使用材料
+    repair_after_photo_path: 维修后照片路径
+    repair_before_photo_path: 维修前照片路径
 
     community_id_default: 需要传入账户id作为查询的参数，如：2025052665960005
     staff_id_default: 需要传入员工id作为查询的参数，如：302025052626190081
@@ -62,8 +67,8 @@
     state_default: 请输入报修状态（如：接单）
 
     context_remove_example: 我要退单
-    context_finish_example: 我要办结
+    context_finish_example: 处理意见：我要办结
     context_suspend_example: 我要暂停
     context_update_example: 我就要改单
     staff_name_example: 张三
-    
+

@@ -121,7 +121,7 @@ class RepairToDoUpdateToSuspendDTO : public oatpp::DTO
 	// 报修单ID
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 暂停意见
-	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_suspend_example"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.suspend_context"),true,ZH_WORDS_GETTER("repairtodo.field.context_suspend_example"));
 };
 
 
@@ -132,7 +132,7 @@ class RepairToDoUpdateToRemoveDTO : public oatpp::DTO
 	// 报修单ID
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 暂停意见
-	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_remove_example"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.remove_context"),true,ZH_WORDS_GETTER("repairtodo.field.context_remove_example"));
 };
 
 
@@ -145,12 +145,26 @@ class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 	DTO_INIT(RepairToDoUpdateToFinishDTO, DTO);
 	// 报修单ID
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"), true, "822024021727861281");
+
 	// 处理意见
-	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.finish_context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));
 	// 维修照片路径
-	API_DTO_FIELD(List<String>, repair_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_photo_path"), true, List<String>());
+	API_DTO_FIELD(List<String>, repair_before_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_before_photo_path"), true, []() {
+		auto list = List<String>::createShared();
+		list->push_back("D:\\computer practice\\imgs\\repair_before_1.jpg");
+		list->push_back("D:\\computer practice\\imgs\\repair_before_2.jpg");
+		list->push_back("D:\\computer practice\\imgs\\repair_before_3.jpg");
+		return list;
+		}());
+
 	// 维修后照片路径
-	API_DTO_FIELD(List<String>, repair_after_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_after_photo_path"), true, List<String>());
+	API_DTO_FIELD(List<String>, repair_after_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_after_photo_path"), true, []() {
+		auto list = List<String>::createShared();
+		list->push_back("D:\\computer practice\\imgs\\repair_after_1.jpg");
+		list->push_back("D:\\computer practice\\imgs\\repair_after_2.jpg");
+		list->push_back("D:\\computer practice\\imgs\\repair_after_3.jpg");
+		return list;
+		}());
 	
 };
 
