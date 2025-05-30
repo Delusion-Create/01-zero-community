@@ -14,19 +14,19 @@ class OwnerDetailAddDTO : public oatpp::DTO
 	DTO_INIT(OwnerDetailAddDTO, DTO);
 	
 	// 业主手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"));
+	API_DTO_FIELD(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"), true, "13111011002");
 	// 业主名称
-	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
+	API_DTO_FIELD(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"), true, "abc");
 	// 预存金额
-	API_DTO_FIELD_DEFAULT(Float32, receivable_amount, ZH_WORDS_GETTER("owneraccount.owner-detail.receivable-amount"));
+	API_DTO_FIELD(Float32, receivable_amount, ZH_WORDS_GETTER("owneraccount.owner-detail.receivable-amount"), true, 114514.00);
 	// 支付方式
-	API_DTO_FIELD_DEFAULT(String, prime_rate, ZH_WORDS_GETTER("owneraccount.owner-detail.prime-rate"));
+	API_DTO_FIELD(String, prime_rate, ZH_WORDS_GETTER("owneraccount.owner-detail.prime-rate"), true, "1");
 	// 账户类型（对象类型）
-	API_DTO_FIELD_DEFAULT(String, obj_type, ZH_WORDS_GETTER("owneraccount.owner-detail.obj-type"));
+	API_DTO_FIELD(String, obj_type, ZH_WORDS_GETTER("owneraccount.owner-detail.obj-type"), true, "6006");
 	// 备注（说明）
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"), false, "defaultdetail");
 	// 小区ID
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("owneraccount.owner-detail.community-id"));
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("owneraccount.owner-detail.community-id"), true, "2024022647620054");
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -41,9 +41,9 @@ class OwnerDetailUndoDTO : public oatpp::DTO
 	DTO_INIT(OwnerDetailUndoDTO, DTO);
 
 	// 账户编号
-	API_DTO_FIELD_DEFAULT(String, pre_detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"));
+	API_DTO_FIELD_DEFAULT(String, pre_detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"), true, "12240897944722739200");
 	// 撤销原因
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"));
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"), true, "defaultreason");
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);

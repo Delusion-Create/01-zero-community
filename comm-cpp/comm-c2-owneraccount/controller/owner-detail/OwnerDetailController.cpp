@@ -59,6 +59,12 @@ StringJsonVO::Wrapper OwnerDetailController::execAddOwnerDetail(const OwnerDetai
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
+	// 备注长度限制
+	if (dto->remark && ((string)(dto->remark)).length()>512)
+	{
+		jvo->init(nullptr, ResultStatus(u8"字数超出限制", 9993));
+		return jvo;
+	}
 	
 	// 定义一个Service
 	OwnerDetailService service;
@@ -82,6 +88,13 @@ StringJsonVO::Wrapper OwnerDetailController::execUndoOwnerDetail(const OwnerDeta
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 
+	// 备注长度限制
+	if (dto->remark && ((string)(dto->remark)).length() > 512)
+	{
+		jvo->init(nullptr, ResultStatus(u8"字数超出限制", 9993));
+		return jvo;
+	}
+
 	// 定义一个Service
 	OwnerDetailService service;
 
@@ -97,3 +110,25 @@ StringJsonVO::Wrapper OwnerDetailController::execUndoOwnerDetail(const OwnerDeta
 	//响应结果
 	return jvo;
 }
+
+/*
+需要上传的接口文档：
+c2-shepi
+获取报修设置类型列表（条件+分页）
+添加报修设置类型
+修改报修设置类型
+删除报修设置类型
+
+c2-luoluoluoluoluoluoluoluoluoluo
+获取抄表类型列表（条件+分页）
+添加抄表类型
+修改抄表类型
+删除抄表类型
+
+c2-A
+获取已办单列表（条件+分页）
+获取回访单列表（条件+分页）
+回访
+获取回单列表（条件+分页）
+强制回单
+*/

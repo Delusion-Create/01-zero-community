@@ -207,7 +207,6 @@ std::string OwnerDetailService::OwnerDetail_undo_saveData(const OwnerDetailUndoD
 	data_ad.setCreateTime(SimpleDateTimeFormat::format());
 
 	// Ö´ĞĞ
-
 	// account_detail±íÌí¼Ó
 	OwnerDetailDAO dao_ad;
 	//dao_ad.OwnerDetail_undo_insert_account_detail(data_ad) == 1 ? data_ad.getDetailId() : "";
