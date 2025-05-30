@@ -199,5 +199,7 @@ const handleReset = () => {
 
 <style lang="scss" scoped>
 .form-root {
+	height: 100%;
+	width: 100%;
 }
 </style>
