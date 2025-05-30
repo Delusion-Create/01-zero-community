@@ -206,7 +206,7 @@ refund:
   apply_person_name: 申请人
   states: 审核状态
   audit_person_name: 审核人
-
+  status_cd: 退款情况
 
 
 cancellationfee:
@@ -253,6 +253,7 @@ payremind:
  state: 状态
  payer_obj_name: 付费对象名称
  remark:   说明
+
 Bupayremind:
   get:
     summary: 获取催缴列表(条件+分页)
