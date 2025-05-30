@@ -121,9 +121,11 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
             throw new RuntimeException("删除的id不能为空");
         }
         log.info("删除业主反馈,删除的id是:{}",notepadId);
+        NotePad notePad = lambdaQuery().eq(NotePad::getNoteId, notepadId).one();
+        if(notePad  == null){
+            throw new RuntimeException("不存在该业主反馈");
+        }
         //首先删除业主反馈表的相关信息
-        NotePad notePad = new NotePad();
-        notePad.setNoteId(notepadId);
         notePad.setStatusCd("1");
         //逻辑删除
         boolean flag = this.updateById(notePad);
