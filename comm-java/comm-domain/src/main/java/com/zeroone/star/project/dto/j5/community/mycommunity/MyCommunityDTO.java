@@ -3,7 +3,9 @@ package com.zeroone.star.project.dto.j5.community.mycommunity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import org.springframework.validation.annotation.Validated;
 
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.math.BigDecimal;
@@ -12,6 +14,7 @@ import java.math.BigDecimal;
 @ApiModel("修改我的小区数据模型")
 public class MyCommunityDTO {
     @ApiModelProperty(value = "小区id",example = "2023052267100146",required = true)
+    @NotNull(message = "小区ID不能为空")
     private String communityId;
     @ApiModelProperty(value = "小区名称",example = "HC演示小区3")
     private String name;

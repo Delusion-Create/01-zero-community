@@ -16,6 +16,7 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -53,7 +54,7 @@ public class MyCommunityController implements MyCommunityApis {
     @ApiOperation("根据小区id查看入驻小区")
     @Override
     @Cacheable(cacheNames = "mycommunityCache",key = "#query.communityId")
-    public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(MyCommunityQuery query) {
+    public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(@Validated MyCommunityQuery query) {
         PageDTO<MyCommunityVO> myCommunity = myCommunityService.getMyCommunity(query);
         return JsonVO.success(myCommunity);
     }
@@ -80,7 +81,7 @@ public class MyCommunityController implements MyCommunityApis {
     @Override
     @ApiOperation("查看所有入驻小区")
     @GetMapping("query-all-my-community")
-    public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query) {
+    public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(@Validated AllMyCommunityQuery query) {
         PageDTO<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
         return JsonVO.success(allMyCommunity);
     }
