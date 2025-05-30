@@ -10,12 +10,6 @@ spring:
         dashboard: ${sentinel.dashboard}
         port: 8720
       eager: true
-  # Redis配置
-  redis:
-    host: ${redis.host}
-    port: ${redis.port}
-    database: 0
-    timeout: 5000ms
 
 # 开启sentinel声明式服务熔断
 feign:
