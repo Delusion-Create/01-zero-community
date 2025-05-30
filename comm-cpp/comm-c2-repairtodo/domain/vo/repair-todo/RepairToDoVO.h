@@ -38,6 +38,13 @@ class RepairToDoQueryAllStaffPageJsonVO : public JsonVO<RepairToDoQueryAllStaffP
 	DTO_INIT(RepairToDoQueryAllStaffPageJsonVO, JsonVO<RepairToDoQueryAllStaffPageDTO::Wrapper>);
 };
 
+/**
+ * 定义报修师傅分页显示JsonVO对象，用于响应给客户端
+ */
+class RepairToDoQueryAllStaffJsonVO : public JsonVO<RepairToDoQueryAllStaffDTO::Wrapper>
+{
+	DTO_INIT(RepairToDoQueryAllStaffJsonVO, JsonVO<RepairToDoQueryAllStaffDTO::Wrapper>);
+};
 
 
 #include OATPP_CODEGEN_END(DTO)

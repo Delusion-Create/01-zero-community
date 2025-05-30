@@ -95,6 +95,11 @@ public:
 		ru_staff_name = "";
 		pre_staff_id = "";
 		pre_staff_name = "";
+		start_time = "";
+		end_time = "";
+		repair_event = "";
+		pre_ru_id = "";
+
 
 
 	}

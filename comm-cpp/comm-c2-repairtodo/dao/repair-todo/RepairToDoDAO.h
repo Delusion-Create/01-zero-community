@@ -42,7 +42,9 @@ public:
 	int insert_repair_user_suspend(const RepairToDoDO& iObj);
 	//ÍËµ¥²Ù×÷
 	PtrRepairToDoDO selectRemoveData(std::string RepairId);
-	
+	int update_repair_pool_remove(const RepairToDoDO& uObj);
+	int update_repair_user_remove(const RepairToDoDO& uObj);
+	int insert_repair_user_remove(const RepairToDoDO& iObj);
 	
 
 

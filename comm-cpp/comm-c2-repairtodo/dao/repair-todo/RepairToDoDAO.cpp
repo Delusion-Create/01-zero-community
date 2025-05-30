@@ -156,7 +156,36 @@ int RepairToDoDAO::insert_repair_user_suspend(const RepairToDoDO& iObj)
 //退单操作：根据repair_id查询repair_user表
 PtrRepairToDoDO RepairToDoDAO::selectRemoveData(std::string RepairId)
 {
-	string sql = "SELECT ru_id,community_id,staff_id,staff_name, FROM r_repair_user WHERE repair_id=? AND state='10001'";
-	PtrRepairToDoSelectMapper mapper;
+	string sql = "SELECT `ru_id`,`b_id`,`community_id`,`create_time`,`state`,`context`,`status_cd`,`staff_id`,`staff_name`,`pre_staff_id`,`pre_staff_name`, "
+		"`start_time`,`end_time`,`repair_event`,`pre_ru_id` "
+		"FROM r_repair_user WHERE repair_id= ? AND state='10001'";
+	PtrRepairToDoSelectToRemoveMapper mapper;
 	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
+}
+
+int RepairToDoDAO::update_repair_pool_remove(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE `r_repair_pool` SET `state`='1200' WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
+}
+
+int RepairToDoDAO::update_repair_user_remove(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE r_repair_user SET state = '10003', `end_time` = ?, `context` = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getEndTime(), uObj.getContext(), uObj.getRepairId());
+}
+
+// 退单操作：插入
+int RepairToDoDAO::insert_repair_user_remove(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `r_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, status_cd, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getRuState(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
+		iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(),
+		iObj.getStartTime(), iObj.getRepairEvent(), iObj.getPreRuId());
 }
