@@ -58,7 +58,10 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         List<NotePad> records = result.getRecords();
         //将数据集合转换为dto
         List<NotepadDTO> list = BeanUtil.copyToList(records, NotepadDTO.class);
-        list.forEach(i -> log.info("{}",  i));
+        list = list.stream().map(dto->{
+            dto.setNoteTypeValue(dto.getNoteType().equals("1")? "其他" : "报修");
+            return dto;
+        }).collect(Collectors.toList());
         //封装返回
         PageDTO<NotepadDTO> pageDTO = new PageDTO<>();
         pageDTO.setPageIndex(result.getCurrent());
@@ -94,7 +97,8 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
     @Override
     public void updateNotePad(ModifyNotepadDTO modifyNotepadDTO) {
         //查询在数据库的状态
-        NotePad one = lambdaQuery().select(NotePad::getStatusCd).eq(NotePad::getNoteId, modifyNotepadDTO.getNoteId()).one();
+        NotePad one = lambdaQuery().select(NotePad::getStatusCd)
+                .eq(NotePad::getNoteId, modifyNotepadDTO.getNoteId()).one();
         if(!one.getStatusCd().equals("0")){
             throw  new RuntimeException("该数据已删除");
         }
@@ -142,16 +146,6 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         }
         //删除细节表的相关信息
         notepadDetailMapper.updateByNoteId(notepadId);
-        /*List<String> detailIds = list.stream().map(NotePadDetail::getDetailId).collect(Collectors.toList());
-        detailIds.forEach(id ->{
-            NotePadDetail notePadDetail = new NotePadDetail();
-            notePadDetail.setDetailId(id);
-            notePadDetail.setStatusCd("1");
-            int count = notepadDetailMapper.updateById(notePadDetail);
-            if(count == 0){
-                throw new RuntimeException("删除失败");
-            }
-        });*/
         log.info("删除业主反馈成功");
     }
 }
