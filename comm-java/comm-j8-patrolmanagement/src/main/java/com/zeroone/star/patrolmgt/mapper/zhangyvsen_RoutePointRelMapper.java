@@ -20,4 +20,5 @@ public interface RoutePointRelMapper extends BaseMapper<yuxixia_DO> {
     void modifyRoutePoint(RoutePointRelModifyImagesDTO routePointRelModifyImagesDTO);
 
     String selectRoutePoint(AddRoutePointRelListDTO addRoutePointRel);
+public interface zhangyvsen_RoutePointRelMapper extends BaseMapper<zhangyvsen_InspectionRoutePointRel> {
 }
