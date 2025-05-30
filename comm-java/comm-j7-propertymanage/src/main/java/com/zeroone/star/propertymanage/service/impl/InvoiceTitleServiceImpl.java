@@ -23,7 +23,7 @@ import java.util.UUID;
  */
 @Slf4j
 @Service
-public class InvoiceServiceTitleService implements InvoiceTitleService {
+public class InvoiceTitleServiceImpl implements InvoiceTitleService {
 
     @Autowired
     private InvoiceTitleMapper invoiceTitleMapper;
@@ -34,12 +34,8 @@ public class InvoiceServiceTitleService implements InvoiceTitleService {
      * @return
      */
     @Override
-    public JsonVO<String> removeInvoiceTitle(String oiId) {
-        int oiID = invoiceTitleMapper.deleteInvoiceTitle(oiId);
-        if (oiID == 0) {
-            return JsonVO.fail("删除失败");
-        }
-        return JsonVO.success("删除成功");
+    public int removeInvoiceTitle(String oiId) {
+        return invoiceTitleMapper.deleteInvoiceTitle(oiId);
     }
 
     @Override

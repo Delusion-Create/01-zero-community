@@ -12,11 +12,17 @@ import com.zeroone.star.project.vo.JsonVO;
  */
 public interface InvoiceTitleService {
 
-    JsonVO<String> removeInvoiceTitle(String oiId);
 
     JsonVO<PageDTO<InvoicetitleDTO>> listIncoiceTitle(InvoicetitleQuery query);
 
     JsonVO<String> saveInvoiceTitle(AddInvoicetitleDTO addInvoicetitleDTO);
 
     JsonVO<String> updateInvoiceTitle(InvoicetitleDTO invoicetitleDTO);
+    /**
+     * 删除发票抬头
+     *
+     * @param oiId 发票抬头编号
+     * @return 删除结果
+     */
+    int  removeInvoiceTitle(String oiId);
 }
