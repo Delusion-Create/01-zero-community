@@ -32,7 +32,6 @@ interface TaskDTOMapper {
     })
     TaskDTO InspectionTaskToTaskDTO(InspectionTask inspectionTask);
 }
-
 /**
  * 巡检任务业务层接口实现类
  * @author JIAN
