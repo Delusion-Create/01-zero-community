@@ -42,6 +42,6 @@ public class ContractListVO {
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
 
-    @ApiModelProperty(value = "状态",example = "待审核")
-    private String status;
+    @ApiModelProperty(value = "状态",example = "22")
+    private int state;
 }
