@@ -15,9 +15,9 @@ class OwnerPaymentQuery : public PageQuery
 	// 收费大类
 	API_DTO_FIELD_DEFAULT(String, feeTypeCd, ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"));
 	// 收费项
-	API_DTO_FIELD_DEFAULT(String, configName, ZH_WORDS_GETTER("owner-payment-detail.field.configName"));
+	API_DTO_FIELD_DEFAULT(Int32, configId, ZH_WORDS_GETTER("owner-payment-detail.field.configId"));
 	// 房屋编号
-	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("owner-payment-detail.field.roomNum"));
+	API_DTO_FIELD_DEFAULT(String, roomName, ZH_WORDS_GETTER("owner-payment-detail.field.roomName"));
 	// 业主名称
 	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("owner-payment-detail.field.ownerName"));
 	// 年份
