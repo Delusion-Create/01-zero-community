@@ -14,17 +14,22 @@ class CarController :public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(CarController);
 public:
-	// 定义查询接口描述
-	ENDPOINT_INFO(queryByCar_num) {
-		// 定义通用描述
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("car.query-by-cat_num.summary"), CarJsonVO::Wrapper);
-		// 定义参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "car_num", ZH_WORDS_GETTER("car.field.car_num"), "34322", true);
+	ENDPOINT_INFO(queryCar) {
+		// 定义接口通用信息
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("car.get.summary"), CarPageJsonVO::Wrapper);
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(CarPageJsonVO);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "car_num", ZH_WORDS_GETTER("car.field.car_num"), "7720240", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "num", ZH_WORDS_GETTER("car.field.num"), "A10", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("car.field.state"), ZH_WORDS_GETTER("car.get.mstate"), true);
+
 	}
-	// 定义查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/house/owner/query-by-car_num", queryByCar_num, QUERY(String, car_num), execQueryByCar_num(car_num));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "house/car/query-car", queryCar, CarQuery, execQueryCar(query));
 private:
-	CarJsonVO::Wrapper execQueryByCar_num(const String& car_num);
+	CarPageJsonVO::Wrapper execQueryCar(const CarQuery::Wrapper& Query);
 };
 
 

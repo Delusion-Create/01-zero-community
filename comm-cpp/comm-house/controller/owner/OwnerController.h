@@ -15,7 +15,6 @@ class OwnerController :public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(OwnerController);
 public:
-	
 	ENDPOINT_INFO(queryOwner) {
 		// 定义接口通用信息
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("owner.get.summary"), OwnerPageJsonVO::Wrapper);

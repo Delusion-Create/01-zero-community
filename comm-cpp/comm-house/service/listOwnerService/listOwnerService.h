@@ -7,7 +7,7 @@
 #include "domain/query/owner/OwnerQuery.h"
 #include "domain/dto/owner/OwnerDTO.h"
 
-class selectOwnerService
+class listOwnerService
 {
 public:
 	// 分页查询所有数据

@@ -49,6 +49,7 @@ uint64_t selectOwnerDAO::count(const OwnerQuery::Wrapper& query)
 
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
+	
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }

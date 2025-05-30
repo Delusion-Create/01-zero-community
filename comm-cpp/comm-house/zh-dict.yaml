@@ -3,13 +3,19 @@
   summary: 查询车辆信息
  get:
   summary: 查询所有车位
+  mstate: 正常状态
  field:
   car_num: 车牌号
   car_type: 车牌类型
   lease_type: 车辆类型
   car_color: 颜色
   name: 业主姓名
-  ps_id: 车位id
+  num: 车位编号
+  room_num: 房屋号
+  member_num: 成员车辆数
+  valid_time: 有效时间
+  state: 状态
+  remark: 备注
 owner:
  field:
   id: 业主id

@@ -1,9 +1,17 @@
 #include "stdafx.h"
 #include "CarController.h"
+#include "../../service/listCarService/listCarService.h"
+#include "../ApiDeclarativeServicesHelper.h"
+#include "ServerInfo.h"
+#include "NacosClient.h"
+#include "FastDfsClient.h"
 
-CarJsonVO::Wrapper CarController::execQueryByCar_num(const String& car_num)
+CarPageJsonVO::Wrapper CarController::execQueryCar(const CarQuery::Wrapper& query)
 {
-	// 定义返回数据对象
-	auto jvo = CarJsonVO::createShared();
+	listCarService service;
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = CarPageJsonVO::createShared();
+	jvo->success(result);
 	return jvo;
 }

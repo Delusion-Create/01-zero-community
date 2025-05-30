@@ -1,10 +1,9 @@
 #include "stdafx.h"
-#include "selectOwnerService.h"
+#include "listOwnerService.h"
 #include "../../dao/selectOwner/selectOwnerDAO.h"
-//#include "id/UuidFacade.h"
-//#include "SimpleDateTimeFormat.h"
 
-OwnerPageDTO::Wrapper selectOwnerService::listAll(const OwnerQuery::Wrapper& query)
+
+OwnerPageDTO::Wrapper listOwnerService::listAll(const OwnerQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = OwnerPageDTO::createShared();
