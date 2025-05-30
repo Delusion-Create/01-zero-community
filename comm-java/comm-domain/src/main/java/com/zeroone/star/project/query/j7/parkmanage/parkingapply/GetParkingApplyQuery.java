@@ -8,13 +8,15 @@ import lombok.Data;
 @ApiModel("获取申请列表查询模型")
 @Data
 public class GetParkingApplyQuery extends PageQuery {
-    @ApiModelProperty(value = "车牌号", example = "粤BR8888")
-    private String apply_Id;
+    @ApiModelProperty(value = "申请id", example = "102024022231540412")
+    private String id;
 
     @ApiModelProperty(value = "车辆品牌", example = "宝马")
-    private String car_brand;
+    private String carBrand;
 
 
-    @ApiModelProperty(value = "申请人名称", example = "蓝色")
-    private String apply_name_name;
+    @ApiModelProperty(value = "申请人名称", example = "成龙")
+    private String applyPersonName;
+
+
 }
