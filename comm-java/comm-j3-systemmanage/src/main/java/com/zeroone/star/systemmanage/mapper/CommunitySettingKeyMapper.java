@@ -1,10 +1,10 @@
 package com.zeroone.star.systemmanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeroone.star.project.vo.j3.systemmanage.communitysetting.CommunitySettingKeyVo;
 import com.zeroone.star.systemmanage.entity.CommunitySettingKey;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
-import com.zeroone.star.project.dto.j3.systemmanage.communitysetting.CommunitySettingKeyDTO;
 
 import java.util.List;
 
@@ -24,5 +24,6 @@ public interface CommunitySettingKeyMapper extends BaseMapper<CommunitySettingKe
             "INNER JOIN community_setting_key csk " +
             "ON t_dict.status_cd = csk.setting_type " +
             "WHERE t_dict.table_name = 'community_setting_key' and csk.status_cd = '0'")
-    List<CommunitySettingKeyDTO> queryDictSettings();
+    List<CommunitySettingKeyVo> queryDictSettings();
+
 }
