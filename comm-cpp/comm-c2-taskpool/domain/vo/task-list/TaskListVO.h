@@ -5,14 +5,22 @@
 #include "../../dto/task-list/TaskListDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
+
 /**
- * 工单池->工单列表修改成功响应VO
+ *工单池->删除工单响应VO
  */
-class TaskListModifyJsonVO : public JsonVO<TaskListModifyDTO::Wrapper>
+class TaskListDeleteJsonVO : public JsonVO<TaskListGetIdDTO::Wrapper>
 {
-	DTO_INIT(TaskListModifyJsonVO, JsonVO<TaskListModifyDTO::Wrapper>);
+	DTO_INIT(TaskListDeleteJsonVO, JsonVO<TaskListGetIdDTO::Wrapper>);
 };
 
+/**
+ *工单池->修改工单响应VO
+ */
+class TaskListUpdateJsonVO : public JsonVO<TaskListGetIdDTO::Wrapper>
+{
+	DTO_INIT(TaskListUpdateJsonVO, JsonVO<TaskListGetIdDTO::Wrapper>);
+};
 /**
  *工单池->工单列表分页查询响应VO
  */

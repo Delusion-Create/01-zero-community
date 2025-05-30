@@ -14,7 +14,7 @@ class TaskDetailQuery : public PageQuery {
     // ¹¤µ¥±àºÅ
     DTO_FIELD(String, repairId);
     DTO_FIELD_INFO(repairId) {
-        info->description = ZH_WORDS_GETTER("task-list.field.repair-id");
+        info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-id");
     }
 };
 

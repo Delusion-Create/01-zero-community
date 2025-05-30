@@ -1,83 +1,51 @@
-﻿task-list:
-   field:
-      repair-id: "工单编号"
-      repair-type: "报修类型"
-      repair-setting-type: "报修设置类型"
-      repair-obj-type: "报修位置详情"
-      maintenance-type: "维修类型"
-      start-time: "报修开始时间"
-      end-time: "报修开始时间"
-      repair-name: "报修人姓名"
-      tel: "报修联系电话"
-      appointment-time: "预约时间"
-      context: "报修内容"
-      create-time: "提交时间"
-      state: "工单状态"
-      duration-time: "提单时长"
-   query:
-      summary: "工单分页查询"
-      param:
-        page-index: "当前页码"
-        page-size: "每页条数"
-        repair-id: "工单编号"
-        repair-name: "报修人姓名"
-        tel: "报修联系电话"
-        repair-type: "报修问题类型"
-        repair-setting-type: "报修设置类型"
-        repair-obj-type: "报修位置详情"
-        maintenance-type: "维修类型"
-        start-time: "报修开始时间"
-        end-time: "报修结束时间"
-      example:
-        repair-id: "请填写工单编号"
-        repair-name: "请填写报修人姓名"
-        tel: "请填写报修联系电话"
-        repair-type: "请填写报修类型"
-        repair-setting-type: "请填写保修设置类型"
-        repair-obj-type: "请填写报修位置详情"
-        maintenance-type: "请填写维修类型"
-        start-time: "请填写报修开始时间"
-        end-time: "请填写报修结束时间"
-   update:
-      summary: "修改工单信息"
-task-detail:
-   field:
-      repair-id: "工单编号"
-      repair-name: "报修人"
-      tel: "联系方式"
-      repair-obj-type: "报修位置"
-      context: "报修内容"
-      staff-name: "处理人"
-      state: "工单状态"
-      remark: "处理意见"
-      start-time: "处理时间"
-      end-time: "结束时间"
-      duration: "处理耗时"
-   print:
-      summary: "工单详情打印"
-      param: 
-        repair-id: "工单编号"
-      example:
-        repair-id: "请填写工单编号（点击打印后应自动填写）"
-taskpool: 
+﻿taskpool: 
   task-detail:
     summary-query-by-id: 获取工单池工单详情
-    summary-add: 工单池工单派单
+    summary-add: 派单
+    summary-print: 打印工单
     default-repair-id: 请输入工单编号
+    default-staff-name: 阿姨
+    default-user-context: 好的
     staff-name: 处理人
     circulation-state: 工单流转状态
     start-time: 处理开始时间
     end-time: 处理结束时间
     cost: 耗时
-    user-context: 工单流转意见
+    user-context: 处理意见
   task-list:
+    community-id: 小区编号（前端传入）
     repair-id: 工单编号
     repair-type: 报修类型
     repair-name: 报修人
-    tel: 联系方式
-    repair-obj-name: 位置
+    tel: 报修电话
+    repair-setting-type: 报修设置类型
+    repair-setting-type-100: 保洁单
+    repair-setting-type-200: 维修单
+    repair-obj-name: 报修位置
     appointment-time: 预约时间
+    create-time: 提交时间
+    state: 状态
     task-state: 工单详情状态
     task-context: 报修内容
     maintenance-type: 维修类型
-    summary-delete: 删除工单池工单
+    maintenance-type-1001: 有偿服务
+    maintenance-type-1002: 无偿服务
+    maintenance-type-1003: 需要用料
+    maintenance-type-1004: 无需用料
+    start-time: 开始时间
+    end-time: 结束时间
+    default-repair-name: 赵子龙
+    default-repair-type: 如：测试打印类型
+    default-repair-setting-type: 保洁单/维修单
+    default-repair-obj-name: HC演示小区3
+    default-maintenance-type: 有偿服务/无偿服务/需要用料/无需用料
+    default-task-context: 快处理
+    default-state: 未派单/接单/退单/转单/申请支付/支付失败/待评价/电话回访/办理完成/未办理结单
+    summary-delete: 删除工单
+    summary-modify: 修改工单
+    summary-query-all: 获取工单列表
+    front-community-id: 小区编号（前端传入）
+    front-repair-id: 工单编号（前端传入）
+    
+
+
