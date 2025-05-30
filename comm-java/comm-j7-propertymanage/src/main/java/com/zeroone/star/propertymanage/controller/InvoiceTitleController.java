@@ -32,14 +32,15 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<InvoicetitleDTO>> queryInvoiceTitle(InvoicetitleQuery query) {
-        return null;
+        return invoiceTitleService.listIncoiceTitle(query);
     }
 
     @ApiOperation("添加发票抬头数据")
     @PostMapping("/add")
     @Override
     public JsonVO<String> addInvoiceTitle(@RequestBody AddInvoicetitleDTO addInvoicetitleDTO) {
-        return null;
+
+        return invoiceTitleService.saveInvoiceTitle(addInvoicetitleDTO);
     }
 
 
@@ -47,7 +48,7 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyInvoiceTitle(@RequestBody InvoicetitleDTO invoicetitleDTO) {
-        return null;
+        return invoiceTitleService.updateInvoiceTitle(invoicetitleDTO);
     }
 
     /**
@@ -60,6 +61,10 @@ public class InvoiceTitleController implements InvoiceTitleApis {
     @DeleteMapping("/remove-invoice-title")
     @Override
     public JsonVO<String> removeInvoiceTitle(String oiId) {
-        return invoiceTitleService.removeInvoiceTitle(oiId);
+        int oiID = invoiceTitleService.removeInvoiceTitle(oiId);
+        if (oiID == 0) {
+            return JsonVO.fail("删除失败");
+        }
+        return JsonVO.success("删除成功");
     }
 }

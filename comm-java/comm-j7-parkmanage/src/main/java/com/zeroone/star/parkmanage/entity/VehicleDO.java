@@ -38,11 +38,14 @@ public class VehicleDO {
     private String carTypeCd; // 车辆主副类型编码
     private String carTypeCdName; // 车辆主副类型名称
     private String state; // 车辆状态编码
+    private String statusCd;/// 状态编码
     private String memberId; // 车辆所属成员ID
     private String leaseType; // 租赁类型编码
     private String leaseTypeName; // 租赁类型名称
     private String parkingType; // 车位类型编码
     private String parkingTypeName; // 车位类型名称
+    private String userId;//  用户ID
+    private String createTime;//创建时间
 
     // TODO: 核对并添加其他数据库中导出所需但未在此列出的字段
 } 

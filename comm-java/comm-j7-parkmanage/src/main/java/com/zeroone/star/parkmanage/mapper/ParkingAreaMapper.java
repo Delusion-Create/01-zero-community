@@ -1,5 +1,6 @@
 package com.zeroone.star.parkmanage.mapper;
 
+
 import com.zeroone.star.parkmanage.entity.ParkingArea;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;

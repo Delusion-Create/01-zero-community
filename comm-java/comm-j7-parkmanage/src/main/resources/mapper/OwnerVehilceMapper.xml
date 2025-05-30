@@ -69,4 +69,19 @@
             AND oc.status_cd = '0'
     </select>
 
+    <!-- 根据业主姓名和手机号查询业主信息 -->
+    <select id="getOwnerByNameAndTel" resultType="com.zeroone.star.parkmanage.entity.BuildingOwner">
+        SELECT member_id, name, link, user_id, community_id
+        FROM building_owner
+        WHERE name = #{name} AND link = #{tel} AND status_cd = '0'
+    </select>
+
+    <!-- 根据停车场区域和车位编号查询车位信息 -->
+    <select id="getParkingSpaceByNums" resultType="com.zeroone.star.parkmanage.entity.ParkingSpace">
+        SELECT ps.ps_id, ps.num, ps.state, ps.parking_type, ps.pa_id
+        FROM parking_space ps
+        JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        WHERE pa.num = #{areaNum} AND ps.num = #{spaceNum} AND ps.status_cd = '0' AND pa.status_cd = '0'
+    </select>
+
 </mapper>

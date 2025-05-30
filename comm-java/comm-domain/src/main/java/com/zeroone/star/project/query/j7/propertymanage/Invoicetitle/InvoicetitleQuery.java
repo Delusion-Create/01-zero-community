@@ -9,7 +9,7 @@ import lombok.Data;
 @Data
 public class InvoicetitleQuery extends PageQuery {
     @ApiModelProperty(value="业主名称",example = "xx24",required = false)
-    private String owenrName;
+    private String ownerName;
     @ApiModelProperty(value="发票类型",example = "1001",required = false)
     private String invoiceType;
     @ApiModelProperty(value="发票名头",example = "学问大套袋公司1",required = false)

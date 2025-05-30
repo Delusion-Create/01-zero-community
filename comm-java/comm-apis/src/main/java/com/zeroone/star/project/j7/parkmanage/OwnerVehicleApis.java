@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -65,7 +66,7 @@ public interface OwnerVehicleApis {
      * @param query
      * @return
      */
-    ResponseEntity<byte[]> exportVehicle(CarQuery query);
+    JsonVO<ResponseEntity<byte[]>> exportVehicle(CarQuery query);
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象
@@ -85,7 +86,7 @@ public interface OwnerVehicleApis {
      * @param carQuery 查询数据对象
      * @return 查询结果
      */
-    JsonVO<PageDTO<CarDTO>> queryCarList(CarQuery carQuery);
+    JsonVO<PageDTO<OwnerVehicleInfo>> queryCarList(CarQuery carQuery);
     /**
      * 删除车辆
      * @param carId 业主车辆id

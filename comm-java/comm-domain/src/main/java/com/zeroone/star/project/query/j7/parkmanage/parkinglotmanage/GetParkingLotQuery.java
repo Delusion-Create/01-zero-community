@@ -16,7 +16,7 @@ public class GetParkingLotQuery extends PageQuery {
     @ApiModelProperty(value = "停车场编号",example = "1")
     private String num;
 
-    @ApiModelProperty(value = "停车场类型",example = "地上停车场 地下停车场")
+    @ApiModelProperty(value = "停车场类型",example = "1001")
     private String type_cd;
 
 

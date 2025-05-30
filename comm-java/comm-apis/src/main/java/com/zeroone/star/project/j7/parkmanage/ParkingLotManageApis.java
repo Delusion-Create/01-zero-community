@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j7.parkmanage;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ListParkingAreaQuery;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -36,7 +37,7 @@ public interface ParkingLotManageApis {
      * 获得停车场信息
      * @return 停车场信息列表
      */
-    JsonVO<List<GetParkingLotDTO>> listParkingLots(GetParkingLotQuery query);
+    JsonVO<PageDTO<GetParkingLotDTO>> listParkingLots(GetParkingLotQuery query);
 
     /**
      * 添加停车场

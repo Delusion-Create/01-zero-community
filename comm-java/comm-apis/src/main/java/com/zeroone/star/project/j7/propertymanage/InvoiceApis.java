@@ -1,13 +1,12 @@
 package com.zeroone.star.project.j7.propertymanage;
 
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
-import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoicePhotoUploadQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -57,7 +56,24 @@ public interface InvoiceApis {
      * @param communityId 小区Id
      * @return 详细发票信息
      */
-    JsonVO<String> queryInvoiceDetail(String applyId,String communityId);
+    JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId,String communityId);
+
+//    /**
+//     * 发票详细---------获取开票详情
+//     *
+//     * @param invoiceDetails  发票详细
+//     * @return 详细发票信息
+//     */
+//    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
+//
+//    /**
+//     * 发票详细---------获取审核记录
+//     *
+//     * @param auditRecords  审核记录
+//     * @return 详细发票信息
+//     */
+//    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+
 
     /**
      * 登记发票
@@ -68,10 +84,13 @@ public interface InvoiceApis {
     public JsonVO registerInvoiceApply(RegisterInvoiceQuery requestParam);
 
     /**
-     *上传发票
-     *
-     * @param requestParam 请求参数
-     * @return 上传状态
+     * 上传发票
+     * @param applyId 发票申请ID
+     * @param communityId 社区ID
+     * @param uploadFiles 上传的文件列表
+     * @return 操作结果
      */
-    public JsonVO uploadInvoicePhoto(InvoicePhotoUploadQuery requestParam);
+    public JsonVO uploadInvoicePhoto(String applyId,
+                                     String communityId,
+                                     List<MultipartFile> uploadFiles);
 }

@@ -1,7 +1,9 @@
 package com.zeroone.star.parkmanage.controller;
 
+import com.zeroone.star.parkmanage.service.ParkingLotManagerService;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingAreaDTO;
 import com.zeroone.star.parkmanage.service.IParkingAreaService;
-import com.zeroone.star.parkmanage.service.IParkingLotManageService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.InsertParkingLotDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.UpdateParkingLotDTO;
@@ -12,17 +14,16 @@ import com.zeroone.star.project.vo.j7.parkmanage.parkinginfo.ParkingAreaVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
+import com.zeroone.star.project.vo.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -33,33 +34,35 @@ import java.util.List;
 @RestController
 @RequestMapping("/park-manage/parking-lot-manage")
 @Api(tags = "停车场管理")
+@RequiredArgsConstructor
 public class ParkingLotManageController implements ParkingLotManageApis {
+    private final ParkingLotManagerService parkingLotManagerService;
 
     @Autowired
     private IParkingAreaService parkingAreaService;
 
-    @Resource
-    private IParkingLotManageService parkingLotManageService;
-
     @ApiOperation("获取停车场名称列表")
     @PostMapping("list-parkingArea-name")
-    public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {return null;}
+    public JsonVO<ParkingAreaVO> listParkingAreaName(@RequestBody ListParkingAreaQuery requestParam) {
+        ParkingAreaDTO parkingAreaDTO = new ParkingAreaDTO();
+        BeanUtils.copyProperties(requestParam, parkingAreaDTO);
+        return JsonVO.success(parkingLotManagerService.listParkingAreaName(parkingAreaDTO));
+    }
 
     @ApiOperation(value = "删除停车场")
     @DeleteMapping
     @ApiImplicitParam(name = "paId", value = "停车场ID", required = true, example = "102023031146610004")
     @Override
     public JsonVO<String> removeParkingLot(String paId) {
-
-        parkingLotManageService.removeById(paId);
-        return JsonVO.success("success");
+        System.out.println("删除停车场");
+        return null;
     }
     @ApiOperation(value = "获取停车场列表 (条件+分页)")
     @GetMapping("/list-parking-lots")
     @Override
-    public JsonVO<List<GetParkingLotDTO>> listParkingLots( GetParkingLotQuery query) {
-        List<GetParkingLotDTO> getParkingLotDTOList = parkingAreaService.listParkingLots(query);
-        return JsonVO.success(getParkingLotDTOList);
+    public JsonVO<PageDTO<GetParkingLotDTO>> listParkingLots(GetParkingLotQuery query) {
+        PageDTO<GetParkingLotDTO> getParkingLotDTOPageDTO = parkingAreaService.listParkingLots(query);
+        return JsonVO.success(getParkingLotDTOPageDTO);
     }
 
     @ApiOperation(value = "添加停车场")
