@@ -70,7 +70,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     IMemberVehicleService memberVehicleService;
 
     @Resource
-    MsMemberVehicleMapper ms;
+    MsMemberVehicleMapper ms1;
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
@@ -290,7 +290,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Override
     public JsonVO<String> modifyOwnerVehicle(@RequestBody ModifyOwnerVehicleDTO dto){
 
-        if (memberVehicleService.updateById(ms.toMemberVehicle(dto))){
+        if (memberVehicleService.updateById(ms1.toMemberVehicle(dto))){
            return JsonVO.success(dto.getId());
        }
         return JsonVO.fail(null);
