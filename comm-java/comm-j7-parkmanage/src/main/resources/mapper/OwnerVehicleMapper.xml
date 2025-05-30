@@ -67,4 +67,62 @@
             AND pa_id = #{paId}
             AND status_cd = '0'
     </select>
+
+    <!-- 获取车辆列表（条件+分页）-->
+    <resultMap id="selectOwnerCarInfoByPage" type="com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO">
+        <id property="areaNum" column="area_num"/>
+        <id property="spaceNum" column="space_num"/>
+    </resultMap>
+    <select id="selectOwnerCarInfoByPage" resultType="com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO">
+        SELECT
+        DISTINCT
+        oc.car_num, br.section, br.layer, br.room_num, oc.lease_type, oc.car_type, oc.car_color,
+        bo.name, bo.link, pa.num AS area_num, ps.num AS space_num, oc.start_time,
+        oc.end_time, oc.state, oc.remark, oc.member_id, oc.community_id, oc.car_id, oc.owner_id,
+        (SELECT COUNT(member_car.car_id)
+        FROM owner_car member_car
+        WHERE member_car.car_id = oc.member_id
+        AND member_car.car_type_cd = '1002'
+        member_car.status_cd = '0' ) AS member_car_num
+        FROM owner_car oc
+        JOIN building_room br ON oc.user_id = br.user_id
+        JOIN building_owner bo ON oc.owner_id = bo.owner_id
+        JOIN parking_space ps ON oc.ps_id = ps.ps_id
+        JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        <where>
+            oc.car_type_cd = #{CarQuery.carTypeCd} -- 1001，只查询主车辆
+            oc.status_cd = '0' -- 只查询在用状态
+            <if test="CarQuery.carNum != null and CarQuery.carNum != ''">
+                AND oc.car_num LIKE CONCAT('%', #{CarQuery.carNum}, '%')
+            </if>
+            <if test="CarQuery.num != null and CarQuery.num != ''">
+                AND ps.space_num = #{CarQuery.num}
+            </if>
+            <if test="CarQuery.state != null and CarQuery.state != ''">
+                AND oc.state = #{CarQuery.state}
+            </if>
+            <if test="CarQuery.name != null and CarQuery.name != ''">
+                AND bo.name LIKE CONCAT('%', #{CarQuery.name}, '%')
+            </if>
+            <if test="CarQuery.link != null and CarQuery.link != ''">
+                AND bo.link = #{CarQuery.link}
+            </if>
+            <if test="CarQuery.memberCarNum != null and CarQuery.memberCarNum != ''">
+                AND oc.car_id = (
+                SELECT DISTINCT mc.car_id
+                FROM owner_car mc
+                WHERE mc.ca LIKE CONCAT('%', #{CarQuery.memberCarNum}, '%')
+                )
+            </if>
+        </where>
+        AND oc.car_id = (
+
+        <where>
+            <if test="CarQuery.memberCarNum != null and CarQuery.memberCarNum != ''">
+                AND main_car.car_num like #{CarQuery.memberCarNum}
+            </if>
+        </where>
+        )
+        ORDER BY oc.create_time DESC
+    </select>
 </mapper> 

@@ -1,11 +1,14 @@
 package com.zeroone.star.project.vo.j7.parkmanage.ownervehicle;
 
+import io.swagger.annotations.ApiModel;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
+@ApiModel("获取车辆列表视图模型")
 @Data
-public class OwnerVehicleInfo implements Serializable {
+public class OwnerCarInfoVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -33,11 +36,19 @@ public class OwnerVehicleInfo implements Serializable {
 
     private String spaceNum;//车位编号
 
-    private String startTime;//起租时间
+    private LocalDateTime startTime;//起租时间
 
-    private String endTime;//结组时间
+    private LocalDateTime endTime;//结组时间
 
     private String state;//状态
 
     private String remark;//备注
+
+    private String memberId;//成员id
+
+    private String communityId;//社区id
+
+    private String CarId;//车辆id
+
+    private String OwnerId;//业主id
 }

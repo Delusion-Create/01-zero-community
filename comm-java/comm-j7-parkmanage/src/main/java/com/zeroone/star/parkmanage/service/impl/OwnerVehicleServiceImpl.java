@@ -7,6 +7,7 @@ import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
 import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
 import lombok.extern.slf4j.Slf4j;
@@ -47,12 +48,30 @@ import com.zeroone.star.parkmanage.entity.UnitemLog;
 public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, OwnerCar> implements OwnerVehicleService {
 
     private static final Integer HEAD_ROWS = 2;
-    @Autowired
+    @Resource
     private OwnerVehicleMapper ownerVehicleMapper;
 
     @Override
     public String selectUserIdByOwnerId(String ownerId) {
         return ownerVehicleMapper.selectUserIdByOwnerId(ownerId);
+    }
+
+    @Override
+    public PageDTO<OwnerCarInfoVO> selectOwnerCarInfoByPage(CarQuery carQuery) {
+        // 处理车位状态
+        if (carQuery.getState() != null) {
+            // 不为空，转为数据表真正的信息
+            String state = carQuery.getState();
+            if ("1".equals(state)) {
+                carQuery.setState("1001");
+            } else if ("2".equals(state)) {
+                carQuery.setState("3003");
+            } else if ("3".equals(state)){
+                carQuery.setState("2002");
+            }
+        }
+
+        return ownerVehicleMapper.selectOwnerCarInfoByPage(carQuery);
     }
 
     @Value("${spring.application.name}")

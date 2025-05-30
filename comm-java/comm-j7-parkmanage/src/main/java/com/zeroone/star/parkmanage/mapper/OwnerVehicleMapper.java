@@ -3,6 +3,9 @@ package com.zeroone.star.parkmanage.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.entity.VehicleDO;
+import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import com.zeroone.star.parkmanage.entity.BuildingOwner;
 import com.zeroone.star.parkmanage.entity.ParkingSpace;
@@ -12,6 +15,8 @@ import com.zeroone.star.parkmanage.entity.UnitemLog;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 @Mapper
 public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
@@ -24,6 +29,12 @@ public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
     @Select("select user_id from building_owner where owner_id = #{ownerId}")
     String selectUserIdByOwnerId(String ownerId);
 
+    /**
+     * 获取车辆列表（条件+分页）
+     * @param carQuery
+     * @return 车辆信息
+     */
+    PageDTO<OwnerCarInfoVO> selectOwnerCarInfoByPage(CarQuery carQuery);
 
     /**
      * 根据车辆id查询车辆信息

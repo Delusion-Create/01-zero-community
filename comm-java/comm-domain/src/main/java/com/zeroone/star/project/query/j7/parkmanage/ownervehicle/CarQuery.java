@@ -6,7 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 @Data
-@ApiModel("获取车辆列表模型")
+@ApiModel("获取车辆列表查询模型")
 public class CarQuery extends PageQuery {
     @ApiModelProperty(value = "车牌号", example = "渝A12112")
     private String carNum;
@@ -15,7 +15,7 @@ public class CarQuery extends PageQuery {
     private String num;
 
     @ApiModelProperty(value = "车位状态", example = "2")
-    private int state;
+    private String state;
 
     @ApiModelProperty(value = "业主名称", example = "一刀")
     private String name;
@@ -28,4 +28,6 @@ public class CarQuery extends PageQuery {
 
     @ApiModelProperty(value = "租赁类型", example = "H")
     private String leaseType;
+
+    private String carTypeCd;
 }

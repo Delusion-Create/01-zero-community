@@ -2,19 +2,16 @@ package com.zeroone.star.parkmanage.controller;
 
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
-import com.netflix.ribbon.proxy.annotation.ResourceGroup;
 import com.zeroone.star.parkmanage.service.IMemberVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
-import com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
 import lombok.extern.slf4j.Slf4j;
@@ -30,8 +27,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 
-import java.lang.reflect.Member;
-import java.util.List;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 
 import java.io.File;
@@ -50,9 +45,6 @@ import javax.annotation.Resource;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
-
-
-import javax.annotation.Resource;
 
 /**
  * @author neko
@@ -378,10 +370,11 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @GetMapping("/query-all")
     @ApiOperation("获取车辆列表（条件+分页）")
     @Override
-    public JsonVO<PageDTO<OwnerVehicleInfo>> queryCarList(CarQuery carQuery) {
-
-        return JsonVO.success(null);
+    public JsonVO<PageDTO<OwnerCarInfoVO>> queryCarList(CarQuery carQuery) {
+        PageDTO<OwnerCarInfoVO> ownerCarInfoVOPageDTO = ownerVehicleService.selectOwnerCarInfoByPage(carQuery);
+        return JsonVO.success(ownerCarInfoVOPageDTO);
     }
+
     @ApiOperation(value = "删除车辆")
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @DeleteMapping("/remove-owner-vehicle")
