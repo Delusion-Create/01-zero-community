@@ -1,4 +1,4 @@
-ï»¿/*
+/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -19,6 +19,9 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "../controller/arrears_information/OweInformationController.h"
+#include "../controller/arrears_reminders/PayRemainBuController.h"
+#include "../controller/refund_reviews/RefundReview.h"
 #include "payment_reviews/RefundAndAuditController.h"
 #include "controller/fee_summary_report/SummfeeController.h"
 #include "controller/arrears_reminders/ExRmremindersController.h"
@@ -36,13 +39,13 @@
 #include "ws/WSController.h"
 #endif
 
-// å¦‚æžœå®šä¹‰äº†å…³é—­Swaggeræ–‡æ¡£å®
+// Èç¹û¶¨ÒåÁË¹Ø±ÕSwaggerÎÄµµºê
 #ifdef CLOSE_SWAGGER_DOC
-// ç®€åŒ–ç»‘å®šæŽ§åˆ¶å™¨å®å®šä¹‰
+// ¼ò»¯°ó¶¨¿ØÖÆÆ÷ºê¶¨Òå
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 router->addController(__CLASS__::createShared())
 #else
-// ç®€åŒ–ç»‘å®šæŽ§åˆ¶å™¨å®å®šä¹‰
+// ¼ò»¯°ó¶¨¿ØÖÆÆ÷ºê¶¨Òå
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 BIND_CONTROLLER(docEndpoints, router, __CLASS__)
 #endif
@@ -59,7 +62,7 @@ void Router::initRouter()
 	createSampleRouter();
 #endif
 
-	//#TIP :ç³»ç»Ÿæ‰©å±•è·¯ç”±å®šä¹‰ï¼Œå†™åœ¨è¿™ä¸ªåŽé¢
+	//#TIP :ÏµÍ³À©Õ¹Â·ÓÉ¶¨Òå£¬Ð´ÔÚÕâ¸öºóÃæ
 	ROUTER_SIMPLE_BIND(RefundAndAuditController);
 	ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
@@ -70,19 +73,20 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	ROUTER_SIMPLE_BIND(CancellationFeeController);
 	ROUTER_SIMPLE_BIND(RainDisTypesController);
+	ROUTER_SIMPLE_BIND(PayRemainBuController);
 }
 
 #ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
-	// ç»‘å®šç¤ºä¾‹æŽ§åˆ¶å™¨
+	// °ó¶¨Ê¾Àý¿ØÖÆÆ÷
 	ROUTER_SIMPLE_BIND(SampleController);
-	// ç»‘å®šç”¨æˆ·æŽ§åˆ¶å™¨
+	// °ó¶¨ÓÃ»§¿ØÖÆÆ÷
 	ROUTER_SIMPLE_BIND(UserController);
-	// ç»‘å®šæ–‡ä»¶æŽ§åˆ¶å™¨
+	// °ó¶¨ÎÄ¼þ¿ØÖÆÆ÷
 	ROUTER_SIMPLE_BIND(FileController);
 	
-	// ç»‘å®šWebSocketæŽ§åˆ¶å™¨
+	// °ó¶¨WebSocket¿ØÖÆÆ÷
 	router->addController(WSContorller::createShared());
 }
 #endif
