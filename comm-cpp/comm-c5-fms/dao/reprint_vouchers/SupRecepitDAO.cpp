@@ -17,12 +17,8 @@ inline std::string SupRecepitDAO::queryConditionBuilder(const SupRecepitQuery::W
 		SQLPARAMS_PUSH(params, "s", std::string, query->message.getValue(""));
 	}
 	if (query->feeTypeDetail) {
-		std::string val("");
-		std::string getstr = query->feeTypeDetail.getValue({});
-		if (getstr == "·¿ÎÝ·Ñ")val = "3333";
-		else val = "6666";
-		sqlCondition << " AND `fr.obj_type`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, val);
+		sqlCondition << " AND fr.obj_type =?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeDetail.getValue({}));
 	}
 	return sqlCondition.str();
 }
@@ -62,4 +58,17 @@ PtrReprintSupRecepitDO SupRecepitDAO::selectForReprint1(std::string id) {
 	sql = sql + " AND fr.receipt_id = " + id;
 	PtrReprintSupRecepitMapper mapper;
 	return sqlSession->executeQueryOne<PtrReprintSupRecepitDO>(sql, mapper);
+}
+
+PtrReprintSupRecepit2DO SupRecepitDAO::selectForReprint2(std::string id) {
+	string sql = "select fr.receipt_code,pfd.pay_order_id,fr.obj_name,fr.pay_obj_name,fr.create_time,frd.fee_name, ";
+	sql += "pfd.start_time,pfd.end_time,frd.square_price,frd.area,pfd.prime_rate,pfd.payable_amount,pfd.discount_amount, ";
+	sql += "pfd.remark,pfd.received_amount,pfd.cashier_name ";
+	sql += "from fee_receipt fr,fee_receipt_detail frd,pay_fee_detail pfd ";
+	sql += "where DATE_SUB(curdate(),interval 30 DAY ) <= DATE(pfd.create_time) ";
+	sql += "AND fr.receipt_id = frd.receipt_id ";
+	sql += "AND frd.detail_id = pfd.detail_id ";
+	sql = sql + "AND fr.receipt_id = " + id + ";";
+	PtrReprintSupRecepit2Mapper mapper;
+	return sqlSession->executeQueryOne<PtrReprintSupRecepit2DO>(sql, mapper);
 }

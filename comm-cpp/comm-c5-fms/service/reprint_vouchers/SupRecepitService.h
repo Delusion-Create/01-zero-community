@@ -13,6 +13,7 @@ class SupRecepitService {
 public:
 	SupRecepitPageDTO::Wrapper SupRecepitListAll(const SupRecepitQuery::Wrapper& query);
 	ReprintSupRecepitDTO::Wrapper ReprintRecepit(std::string id);
+	ReprintSupRecepit2DTO::Wrapper ReprintRecepit2(std::string id);
 private:
 	std::string roomName(list<SupRecepitForRoomDO> roomlist);
 };

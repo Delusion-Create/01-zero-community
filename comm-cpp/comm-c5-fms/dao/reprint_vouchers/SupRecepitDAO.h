@@ -15,6 +15,7 @@ public:
 	std::list<SupRecepitDO> selectWithPage(const SupRecepitQuery::Wrapper& query);
 	std::list<SupRecepitForRoomDO> selectForRoom(std::string pay_id);
 	PtrReprintSupRecepitDO selectForReprint1(std::string id);//补打收据
+	PtrReprintSupRecepit2DO selectForReprint2(std::string id);//补打小票
 };
 
 #endif // !SUP_RECEPIT_DAO

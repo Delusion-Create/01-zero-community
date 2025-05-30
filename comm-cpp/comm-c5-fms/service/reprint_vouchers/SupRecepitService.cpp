@@ -64,3 +64,16 @@ ReprintSupRecepitDTO::Wrapper SupRecepitService::ReprintRecepit(std::string id) 
 		endTime, EndTime, needPay, NeedPay, pay, Pay, recepitId, RecepitId, recepitPayId, RecepitPayId, cashierName, CashierName);
 	return dto;
 }
+
+ReprintSupRecepit2DTO::Wrapper SupRecepitService::ReprintRecepit2(std::string id) {
+	SupRecepitDAO dao;
+	auto res = dao.selectForReprint2(id);
+	if (!res) {
+		return nullptr;
+	}
+	auto dto = ReprintSupRecepit2DTO::createShared();
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, recepitCode, RecepitCode, payOrderId, PayOrderId, objName, ObjName, payObjName, PayObjName, createTime, CreateTime,
+		feeName, FeeName, startTime, StartTime, endTime,EndTime, squarePrice, SquarePrice, area,Area, primeRate,PrimeRate, payableAmount, PayableAmount,
+		discountAmount, DiscountAmount, remark, Remark, receivedAmount, ReceivedAmount, cashierName, CashierName);
+	return dto;
+}
