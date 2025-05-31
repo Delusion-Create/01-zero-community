@@ -1,5 +1,7 @@
 package com.zeroone.star.property.controller;
 
+import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
+import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
@@ -8,9 +10,12 @@ import com.zeroone.star.property.service.impl.MsPropertyMapper;
 import com.zeroone.star.property.service.impl.PropertyUpdateServiceImpl;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
@@ -34,6 +39,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @Resource
     PropertyUpdateServiceImpl propertyUpdateService;
 
+    //fastdfs
+    private FastDfsClientComponent dfs;
+    @Value("${fastdfs.nginx-servers}")
+    private String serverUrl;
 
     @PostMapping("/add-property")
     @ApiOperation(value = "添加房屋产权")
@@ -44,7 +53,7 @@ public class PropertyUpdateController implements PropertyUpdateApis {
         //参数校验 使用validate在传入参数时已经校验过了
 
         //调用service
-        String result=propertyUpdateService.save(addDto);
+        String result=propertyUpdateService.saveProperty(addDto);
         if (result!=null) return JsonVO.success("操作成功,产权登记id为"+result);
         else return JsonVO.fail("失败");
     }
@@ -90,5 +99,31 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     }
 
 
+    /**
+     * 上传图片
+     * @param frontIdCardImage 上传的图片
+     * @return 图片的url
+     */
+    @ApiOperation("上传图片")
+    @PostMapping("upload")
+    @Override
+    public JsonVO<String> uploadFile(@ApiParam(value = "上传图片", required = true) MultipartFile file) {
+        //获取文件的后缀名
+        String fileName = file.getOriginalFilename();
+        String extName = fileName.substring(fileName.lastIndexOf(".") + 1);
+        FastDfsFileInfo fastDfsFileInfo = null;
+        //上传文件
+        try {
+            fastDfsFileInfo = dfs.uploadFile(file.getBytes(), extName);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        if(fastDfsFileInfo == null){
+            JsonVO.fail("上传失败");
+        }
+        propertyUpdateService.saveImage(file);
+        String url = dfs.fetchUrl(fastDfsFileInfo, serverUrl, true);
+        return JsonVO.success(url);
+    }
 
 }

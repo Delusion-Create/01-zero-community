@@ -10,6 +10,7 @@ import com.zeroone.star.property.service.IPropertyUpdateService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
@@ -43,7 +44,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     // 添加事务注解，指定回滚条件
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String save(AddPropertyDTO addDto)
+    public String saveProperty(AddPropertyDTO addDto)
     {
         try {
 
@@ -54,65 +55,92 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
             PropertyRightRegistrationDetail prrd=ms.addPropertyDtoToPrrd(addDto);
             BusinessPropertyRightRegistration bprr=ms.addPropertyDtoToBprr(addDto);
             BusinessPropertyRightRegistrationDetail bprrd=ms.addPropertyDtoToBprrd(addDto);
-            FileRel fileRel=ms.addPropertyDtoToFileRel(addDto);
-            BuildingUnit buildingUnit=ms.addPropertyDtoToUnit(addDto);
-            BuildingRoom buildingRoom=ms.addPropertyDtoToRoom(addDto);
-            FFloor fFloor= ms.addPropertyDtoToFloor(addDto);
+/*            FileRel frontIdCard=new FileRel();
+            FileRel backIdCard=new FileRel();
+            FileRel contractImages[]=new FileRel[10];*/
+
+
+            String floorId=propertyUpdateMapper.selectFloorId(addDto.getFloorName(),addDto.getCommunityId());
+            String unitId=propertyUpdateMapper.selectUnitId(floorId,addDto.getUnitNum());
+            prr.setRoomId(propertyUpdateMapper.selectRoomId(addDto.getRoomNum(),unitId));
+
 
             // TODO 创建人参数设为默认值,之后需要修改
             prr.setCreateUser("111");
+            prrd.setCreateUser("111");
+            bprr.setCreateUser("111");
+            bprrd.setCreateUser("111");
             //TODO 数据库表没有自增策略,实体类添加自增策略无效,控制层手动添加了自增策略
             String Id=String.valueOf(snowflake.nextId());
             prr.setPrrId(Id);
-            prrd.setPrrdId(String.valueOf(snowflake.nextId()));
-            bprr.setBId(String.valueOf(snowflake.nextId()));
-            bprrd.setPrrdId(String.valueOf(snowflake.nextId()));
-            fileRel.setFileRelId(String.valueOf(snowflake.nextId()));
-            buildingUnit.setUnitId(String.valueOf(snowflake.nextId()));
-            buildingRoom.setRoomId(String.valueOf(snowflake.nextId()));
-            fFloor.setFloorId(String.valueOf(snowflake.nextId()));
+            prr.setState("0");
+            prr.setStatusCd("0");
 
-            //对象转换中丢失,这里手动添加
-            fileRel.setRelTypeCd(addDto.getRelTypeCd());
-            fileRel.setFileSaveName(addDto.getFileSaveName());
-            fileRel.setObjId(addDto.getObjId());
-            fileRel.setSaveWay(addDto.getSaveWay());
-            fileRel.setFileRealName(addDto.getFileRealName());
-            bprr.setOperate(addDto.getOperate());
-
-
-            //首先插入产权登记表并获取生成的prrId
-            propertyUpdateMapper.insertPrr(prr,prr.getPrrId());
-            //再插入登记详情表
+            String bId=String.valueOf(snowflake.nextId());
+            prrd.setPrrdId(bId);
             prrd.setPrrId(prr.getPrrId());
+            prrd.setStatusCd("0");
+
+            bprr.setBId(bId);
+            bprr.setCreateUser("111");
+            bprr.setPrrId(prr.getPrrId());
+            bprr.setStatusCd("0");
+            bprr.setOperate("ADD");
+            bprr.setState("0");
+            bprr.setRoomId(propertyUpdateMapper.selectRoomId(addDto.getRoomNum(),unitId));
+
+            bprrd.setPrrdId(prrd.getPrrdId());
+            bprrd.setPrrId(prr.getPrrId());
+            bprrd.setOperate("ADD");
+            bprrd.setFundIsPaid(addDto.getFundIsPaid());
+            bprrd.setTaxIsPaid(addDto.getTaxIsPaid());
+
+/*            String saveWay="ftp";
+
+            frontIdCard.setBId(bId);
+            frontIdCard.setFileRelId(String.valueOf(snowflake.nextId()));
+            frontIdCard.setSaveWay(saveWay);
+            frontIdCard.setFileRealName(addDto.getFrontIdCardImage().getOriginalFilename());
+            frontIdCard.setFileSaveName(addDto.getFrontIdCardImage().getName());
+            frontIdCard.setRelTypeCd("10000");
+            frontIdCard.setObjId(addDto.getObjId());
+            propertyUpdateMapper.insertFileRel(frontIdCard);*/
+
+/*            backIdCard.setBId(bId);
+            backIdCard.setFileRelId(String.valueOf(snowflake.nextId()));
+            backIdCard.setFileRealName(addDto.getBackIdCardImage().getOriginalFilename());
+            backIdCard.setFileSaveName(addDto.getBackIdCardImage().getName());
+            backIdCard.setSaveWay(saveWay);
+            backIdCard.setRelTypeCd("10000");
+            backIdCard.setObjId(addDto.getObjId());
+            propertyUpdateMapper.insertFileRel(backIdCard);*/
+
+
+
+
+            //首先插入产权登记表
+            propertyUpdateMapper.insertPrr(prr);
+            //再插入登记详情表
             propertyUpdateMapper.insertPrrd(prrd);
             //再插入业务表
-            bprr.setPrrId(prr.getPrrId());
             propertyUpdateMapper.insertBPrr(bprr);
             //再插入业务详情表
-            bprrd.setPrrId(prr.getPrrId());
             propertyUpdateMapper.insertBPrrd(bprrd);
             //再插入关联文件表
-            fileRel.setBId(bprr.getBId());
-            propertyUpdateMapper.insertFileRel(fileRel);
-            //插入楼栋
-            fFloor.setBId(bprr.getBId());
-            propertyUpdateMapper.insertFloor(fFloor);
-            //插入单元
-            buildingUnit.setFloorId(fFloor.getFloorId());
-            buildingUnit.setBId(bprr.getBId());
-            propertyUpdateMapper.insertUnit(buildingUnit);
-            //插入房屋
-           /* buildingRoom.setBId(bprr.getBId());
-            buildingRoom.setUnitId(buildingUnit.getUnitId());
-            propertyUpdateMapper.insertRoom(buildingRoom);*/
+
+            //propertyUpdateMapper.insertFileRel(frontIdCard);
             return Id;
         }
         catch (Exception e)
         {
             log.info(String.valueOf(e));
-            throw new RuntimeException("保存产权登记信息失败", e);
+            throw new RuntimeException("保存产权登记信息失败,传递的数据与数据库不匹配", e);
         }
+
+    }
+
+    @Override
+    public void saveImage(MultipartFile file) {
 
     }
 
@@ -126,13 +154,29 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         //如果不存在则返回false
         if (propertyDetailQueryMapper.countById(prrId)==0) return "该Id不存在";
         //否则执行删除操作
+        //获取业务产权和详情数据
+        BusinessPropertyRightRegistration bprr=propertyUpdateMapper.selectBprr(prrId);
+        BusinessPropertyRightRegistrationDetail bprrd= propertyUpdateMapper.selectBprrd(prrId);
+
+        String bId=String.valueOf(snowflake.nextId());
+        bprr.setBId(bId);
+        bprr.setOperate("DEL");
+        bprr.setStatusCd("1");
+
+        bprrd.setOperate("DEL");
+
+
+
+
+
         //首先获得bId
         try {
-            String bId= propertyDetailQueryMapper.selectBidById(prrId);
+
             propertyUpdateMapper.deletePrrByprrId(prrId);
             propertyUpdateMapper.deletePrrdByprrId(prrId);
-            //propertyUpdateMapper.deleteBPrrByprrId(prrId);
-            propertyUpdateMapper.deleteFileRelBybId(bId);
+            propertyUpdateMapper.insertBPrr(bprr);
+            propertyUpdateMapper.insertBPrrd(bprrd);
+            //propertyUpdateMapper.insertFileRel();
             return null;
         }
         catch (Exception e)

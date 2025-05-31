@@ -41,10 +41,9 @@ public class PropertyRightRegistrationDetail implements Serializable {
      */
     private String securities;
 
-    /**
-     * 是否缴费  ture 是   false 否
-     */
-    private String isTrue;
+    private String fundIsPaid;
+
+    private String taxIsPaid;
 
     /**
      * 创建时间
