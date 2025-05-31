@@ -1,10 +1,13 @@
 package com.zeroone.star.datamanager.service;
 
 
+import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
+import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
+import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 
 public interface PropertyManagementService {
 
@@ -29,7 +32,8 @@ public interface PropertyManagementService {
      * @param dto
      * @return
      */
-    void modifyCompany(CompanyDTO dto) throws Exception;
+    SStore modifyCompany(CompanyDTO dto, String storeId) throws Exception;
 
 
+    PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageNum, Long pageSize, JoinCommunityQuery query);
 }
