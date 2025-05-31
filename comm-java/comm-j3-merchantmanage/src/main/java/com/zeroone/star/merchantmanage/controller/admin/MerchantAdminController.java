@@ -7,9 +7,11 @@ import com.zeroone.star.project.dto.j3.merchantmanage.admin.UpdateStatusDTO;
 import com.zeroone.star.project.j3.merchantmanage.admin.MerchantAdminApis;
 import com.zeroone.star.project.query.j3.merchantmanage.admin.MerchantAdminQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -28,10 +30,13 @@ public class MerchantAdminController implements MerchantAdminApis {
     @Override
     @ApiOperation("获取商户管理员列表（条件+分页）")
     @GetMapping("/query")
-    public JsonVO<PageDTO<MerchantAdminDTO>> queryMerchantAdmin(MerchantAdminQuery query) {
+    public JsonVO<PageDTO<MerchantAdminDTO>> queryMerchantAdmin(@Validated MerchantAdminQuery query) {
 
         // 调用服务层查询商户管理员信息
         PageDTO<MerchantAdminDTO> merchantAdminList = merchantAdminService.listAllMerchantAdmins(query);
+        if(merchantAdminList == null || merchantAdminList.getTotal() == null || merchantAdminList.getTotal() == 0) {
+            return JsonVO.create(null, 9999, "没有查询到商户管理员信息");
+        }
         // 返回结果
         return JsonVO.success(merchantAdminList);
 

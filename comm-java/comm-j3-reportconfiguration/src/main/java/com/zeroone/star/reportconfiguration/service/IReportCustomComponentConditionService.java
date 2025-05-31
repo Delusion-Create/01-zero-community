@@ -2,13 +2,10 @@ package com.zeroone.star.reportconfiguration.service;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
 
-
-import java.util.List;
 /**
  * 报表组件条件服务接口
  *
@@ -63,10 +60,10 @@ public interface IReportCustomComponentConditionService {
 
     /**
      * 批量删除条件记录
-     *
+     * <p>
      * 根据传入的条件ID列表批量删除对应的记录。
      *
-     * @param ids 需要删除的条件ID列表
+     * @param id 需要删除的条件ID列表
      */
-    void removeCondition(RCCCDeleteDTO ids);
+    void removeCondition(String id);
 }

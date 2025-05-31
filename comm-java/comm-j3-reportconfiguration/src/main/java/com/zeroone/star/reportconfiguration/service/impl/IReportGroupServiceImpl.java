@@ -34,7 +34,7 @@ public class IReportGroupServiceImpl implements IReportGroupService {
         Page<ReportGroupDO> page = new Page<ReportGroupDO>(query.getPageIndex(), query.getPageSize());
         //构建查询条件
         QueryWrapper<ReportGroupDO> wrapper=new QueryWrapper<>();
-        wrapper.eq(query.getGroup_id()!=null&&!query.getGroup_id().isEmpty(),"group_id",query.getGroup_id());
+        wrapper.eq(query.getGroupId()!=null&&!query.getGroupId().isEmpty(),"group_id",query.getGroupId());
         wrapper.eq(query.getUrl()!=null&&!query.getUrl().isEmpty(),"url",query.getUrl());
         wrapper.eq(query.getName()!=null&&!query.getName().isEmpty(),"name",query.getName());
         Page<ReportGroupDO> resultPage=reportGroupMapper.selectPage(page,wrapper);
