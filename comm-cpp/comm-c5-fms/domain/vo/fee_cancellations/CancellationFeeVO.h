@@ -2,7 +2,7 @@
 #define _CANCELLATIONFEE_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/fee_cancellations/CancellationFeeDto.h"
+#include "../../dto/fee_cancellations/CancellationFeeDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 

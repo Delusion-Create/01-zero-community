@@ -70,13 +70,13 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(PayRemainBuController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
+	ROUTER_SIMPLE_BIND(CancellationFeeController);
 	/*ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(RefundAndAuditController);
 	ROUTER_SIMPLE_BIND(RmremindersController);
-	
 	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
-	ROUTER_SIMPLE_BIND(CancellationFeeController);
+	
 	ROUTER_SIMPLE_BIND(RainDisTypesController);*/
 	
 }
