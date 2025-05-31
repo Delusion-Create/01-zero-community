@@ -89,6 +89,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
      * @param recordId 装修记录id
      * @return 是否删除成功
      */
+    @Transactional
     @Override
     public Boolean removeRenovationRecord(String recordId) {
         RoomRenovationRecord record = getById(recordId);
@@ -97,6 +98,13 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         }
         record.setStatusCd("1");
         baseMapper.updateById(record);
+        List<FileRel> fileRels = fileRelMapper.selectList(new QueryWrapper<FileRel>().eq("obj_id", recordId));
+        if (fileRels.size()!=0){
+            fileRels.forEach(item->{
+                item.setStatusCd( "1");
+                fileRelMapper.updateById(item);
+            });
+        }
         return baseMapper.selectById(recordId).getStatusCd().equals("1");
     }
 
