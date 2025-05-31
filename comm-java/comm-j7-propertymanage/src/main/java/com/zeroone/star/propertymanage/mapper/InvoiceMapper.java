@@ -54,6 +54,6 @@ public interface InvoiceMapper extends BaseMapper<Invoice> {
      * @param
      * @return 发票图片
      */
-    List<QueryInvoiceImageDTO> selectInvoiceImage(@Param("applyId") String applyId, @Param("communityId") String communityId);
+    List<QueryInvoiceImageDTO> selectInvoiceImage(InvoiceDetailsQuery invoiceDetails);
 
 }

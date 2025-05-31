@@ -218,15 +218,14 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     }
 
      /**
-     * 获取发票详情------查看发票
-     * @param applyId 申请ID
-     * @param communityId 小区ID
+     * 获取发票详情------查看发票下载地址
+     * @param  invoiceDetails
      * @return fileSaveName
      */
     @Override
-    public List<QueryInvoiceImageDTO> listInvoiceImage(String applyId, String communityId) {
-        System.out.println(invoiceMapper.selectInvoiceImage(applyId, communityId));
-        return invoiceMapper.selectInvoiceImage(applyId, communityId);
+    public List<QueryInvoiceImageDTO> listInvoiceImage(InvoiceDetailsQuery invoiceDetails) {
+        System.out.println(invoiceMapper.selectInvoiceImage(invoiceDetails));
+        return invoiceMapper.selectInvoiceImage(invoiceDetails);
     }
 
 

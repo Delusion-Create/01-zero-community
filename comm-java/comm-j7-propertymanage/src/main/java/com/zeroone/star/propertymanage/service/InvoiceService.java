@@ -57,6 +57,6 @@ public interface InvoiceService extends IService<Invoice>{
      * @param
      * @return 查看发票
      */
-    List<QueryInvoiceImageDTO> listInvoiceImage(String applyId, String communityId);
+    List<QueryInvoiceImageDTO> listInvoiceImage(InvoiceDetailsQuery invoiceDetails);
 
 }

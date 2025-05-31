@@ -60,29 +60,27 @@ public interface InvoiceApis {
      */
     JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId,String communityId);
 
-//    /**
-//     * 发票详细---------获取开票详情
-//     *
-//     * @param invoiceDetails  发票详细
-//     * @return 详细发票信息
-//     */
-//    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
-//
-//    /**
-//     * 发票详细---------获取审核记录
-//     *
-//     * @param auditRecords  审核记录
-//     * @return 详细发票信息
-//     */
-//    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+    /**
+     * 发票详细---------获取开票详情
+     *
+     * @param invoiceDetails  发票详细
+     * @return 详细发票信息
+     */
+    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
 
     /**
-     * 发票详情-------查看发票
-     * @param applyId 发票申请ID
-     * @param communityId 社区ID
-     * @return 操作结果
+     * 发票详细---------获取审核记录
+     *
+     * @param auditRecords  审核记录
+     * @return 详细发票信息
      */
-    ResponseEntity<byte[]> queryImage(String applyId, String communityId);
+    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+
+    /**
+     * 发票详情-------查看发票下载地址
+     * @param downloadLink 发票下载地址
+     */
+    List<String> queryImage(InvoiceDetailsQuery downloadLink);
 
     /**
      * 登记发票
