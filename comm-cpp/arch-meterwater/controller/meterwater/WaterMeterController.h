@@ -53,6 +53,7 @@ public:
 	// 定义分页查询水电抄表接口处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));
 
+
 	// 定义删除水电抄表接口描述
 	ENDPOINT_INFO(removeMeter) {
 		// 定义接口通用信息
@@ -60,7 +61,7 @@ public:
 		
 		API_DEF_ADD_AUTH();
 		// 定义其他查询参数描述
-		API_DEF_ADD_RSP_JSON(ListJsonVO<String>::Wrapper, true);
+		API_DEF_ADD_RSP_JSON(ListJsonVO<String>::Wrapper);
 	}
 	// 定义删除水电抄表接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/watermeter/remove-meter", removeMeter, BODY_DTO(List<String>, remove), executeRemoveMeter(remove));
@@ -85,10 +86,10 @@ public:
 	
 
 private:
-	// 分页查询数据
+	// 查询数据
 	WaterMeterPageJsonVO::Wrapper executeQueryMeter(const WaterMeterQuery::Wrapper& query);
 	// 删除抄表
-	ListJsonVO<String>::Wrapper executeRemoveMeter(const List<String>& remove);
+	ListJsonVO<String>::Wrapper executeRemoveMeter(const List<String>& ids);
 	// 修改抄表
 	StringJsonVO::Wrapper executeModifyMeter(const WaterMeterDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 添加抄表

@@ -25,20 +25,20 @@ std::string WaterMeterDAO::queryConditionBuilder(const WaterMeterQuery::Wrapper&
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
-	if (query->meterid) {
+	if (query->water_id) {
 
 		sqlCondition << " AND `water_id`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->meterid.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->water_id.getValue(""));
 	}
-	if (query->metertype) {
+	if (query->meter_type) {
 
 		sqlCondition << " AND meter_type=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->metertype.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->meter_type.getValue(""));
 	}
-	if (query->buildingid) {
+	if (query->obj_name) {
 
 		sqlCondition << " AND obj_name=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->buildingid.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, query->obj_name.getValue(""));
 	}
 	return sqlCondition.str();
 }
