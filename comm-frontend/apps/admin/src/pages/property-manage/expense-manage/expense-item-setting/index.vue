@@ -9,10 +9,6 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
-import { isEqual } from "lodash-es";
-import { ElMessage, ElMessageBox } from "element-plus";
-import type { Action } from "element-plus";
-
 import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
 import ExpenseItemSettingForm from "./components/form.vue";
 
@@ -337,6 +333,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				defaultValues: cloneDeep(row),
 			};
 
+	const defaultValues = props.defaultValues;
+
 	addDialog({
 		...defaultAddDialogParams,
 		title,
@@ -350,27 +348,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		async doBeforeClose({ options, index }) {
 			const formComputed = expenseItemSettingFormInstance.value.formComputed;
-			const defaultValues = props.defaultValues;
-			const res = isEqual(formComputed, defaultValues);
-			if (!res) {
-				await ElMessageBox.confirm("你有未提交的更改，确定要关闭么？", "未提交更改", {
-					distinguishCancelAndClose: true,
-					confirmButtonText: "确认关闭弹框",
-					cancelButtonText: "点错了",
-					draggable: true,
-					type: "warning",
-				})
-					.then(() => {
-						closeDialog(options, index);
-					})
-					.catch((action: Action) => {
-						if (action === "confirm") {
-							closeDialog(options, index);
-						}
-					});
-			} else {
-				closeDialog(options, index);
-			}
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
 		},
 
 		footerButtons: [
@@ -380,27 +358,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
 					const formComputed = expenseItemSettingFormInstance.value.formComputed;
-					const defaultValues = props.defaultValues;
-					const res = isEqual(formComputed, defaultValues);
-					if (!res) {
-						await ElMessageBox.confirm("你有未提交的更改，确定要关闭么？", "未提交更改", {
-							distinguishCancelAndClose: true,
-							confirmButtonText: "确认关闭弹框",
-							cancelButtonText: "点错了",
-							draggable: true,
-							type: "warning",
-						})
-							.then(() => {
-								closeDialog(options, index);
-							})
-							.catch((action: Action) => {
-								if (action === "confirm") {
-									closeDialog(options, index);
-								}
-							});
-					} else {
-						closeDialog(options, index);
-					}
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
 				},
 			},
 
