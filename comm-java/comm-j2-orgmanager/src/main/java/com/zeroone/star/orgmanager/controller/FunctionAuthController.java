@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.zeroone.star.orgmanager.service.MenuService;
 import com.zeroone.star.project.j2.orgmanager.role_priviledge.function.FunctionAuthApis;
 import com.zeroone.star.project.query.j2.orgmanager.functionAuth.GetMenuTreeQuery;
@@ -9,7 +10,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.login.MenuTreeVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

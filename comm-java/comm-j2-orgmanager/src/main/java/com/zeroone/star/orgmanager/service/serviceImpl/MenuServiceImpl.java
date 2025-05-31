@@ -1,5 +1,6 @@
 package com.zeroone.star.orgmanager.service.serviceImpl;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.orgmanager.entity.MMenuOrg;
@@ -14,7 +15,6 @@ import com.zeroone.star.project.query.j2.orgmanager.functionAuth.UpdateRolePermi
 import com.zeroone.star.project.vo.j2.orgmanager.functionAuth.GetRolePermissionVO;
 import com.zeroone.star.project.vo.login.MenuTreeVO;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
