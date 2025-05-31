@@ -2512,3 +2512,265 @@ uint64_t DataStatDao::countShiShouDetail(const oatpp::Object<DataStatDetailSearc
 
     return sqlSession->executeQueryNumerical(sqlStr, params);
 }
+
+
+/*33333333333333333333333*/
+//欠费明细实现--------------------
+std::string DatastatFeeDetailDAO::queryConditionBuilder(const DatastatFeeDetailQuery::Wrapper& query, SqlParams& params)
+{
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    if (query->room_name) {
+
+        sqlCondition << " AND t.room_num like concat('%',?,'%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->room_name.getValue(""));
+    }
+    if (query->name) {
+
+        sqlCondition << " AND bo.`name` like concat('%',?,'%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->name.getValue(""));
+    }
+    if (query->link) {
+
+        sqlCondition << " AND bo.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+uint64_t DatastatFeeDetailDAO::count(const DatastatFeeDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "select count(1) count "
+        " from "
+        " (select t.room_id "
+        " from building_room t "
+        " inner join building_unit bu on t.unit_id = bu.unit_id and bu.status_cd = '0' "
+        " inner join f_floor f on bu.floor_id = f.floor_id and f.status_cd = '0' "
+        " left join building_owner_room_rel borr on t.room_id = borr.room_id and borr.status_cd = '0' "
+        " left join building_owner bo on borr.owner_id = bo.member_id and bo.status_cd = '0' "
+        " inner join report_owe_fee rof on t.room_id = rof.payer_obj_id and rof.payer_obj_type = '3333' ";
+
+
+
+
+
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+    // 补全sql
+    sql += " group by t.room_id ) a ";
+
+    return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<DatastatFeeDetailDO> DatastatFeeDetailDAO::selectWithPage(const DatastatFeeDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = " SELECT "
+        " t.room_num, "
+        " bo.name, "
+        " rof.amount_owed "
+        " FROM building_room t "
+        " LEFT JOIN building_owner_room_rel borr "
+        " ON t.room_id = borr.room_id AND borr.status_cd = '0' "
+        " LEFT JOIN building_owner bo "
+        " ON borr.owner_id = bo.member_id AND bo.status_cd = '0' "
+        " INNER JOIN report_owe_fee rof "
+        " ON t.room_id = rof.payer_obj_id "
+        " AND rof.payer_obj_type = '3333' "
+        " AND rof.amount_owed > 0 ";
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    // 构建分页条件
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 执行查询
+    DatastatFeeDetailMapper mapper;
+    return sqlSession->executeQuery<DatastatFeeDetailDO>(sql, mapper, params);
+}
+
+
+
+//收缴情况实现--------------------
+std::string DatastatChargeDetailDAO::queryConditionBuilder(const DatastatChargeDetailQuery::Wrapper& query, SqlParams& params)
+{
+    stringstream sqlCondition;
+    if (query->fee_name) {
+
+        sqlCondition << " AND pfdm.fee_type_cd = ? ";
+        sqlCondition << " AND pfdm.status_cd = '0'";
+
+        string fee_type_cd = "888800010001";
+        if (query->fee_name.getValue("") == "物业费") fee_type_cd = "888800010001";
+        SQLPARAMS_PUSH(params, "s", std::string, fee_type_cd);
+    }
+
+    return sqlCondition.str();
+}
+
+uint64_t DatastatChargeDetailDAO::count(const DatastatChargeDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "SELECT\
+		COUNT(DISTINCT bu.floor_id) AS total_count\
+		FROM building_room br\
+		INNER JOIN building_unit bu\
+		ON br.unit_id = bu.unit_id\
+		AND br.status_cd = '0' \
+		AND bu.status_cd = '0' \
+		LEFT JOIN pay_fee_detail_month pfdm\
+		ON br.room_id = pfdm.obj_id\
+";
+
+
+
+
+
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<DatastatChargeDetailDO> DatastatChargeDetailDAO::selectWithPage(const DatastatChargeDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "SELECT\
+		bf.name ,\
+		COUNT(DISTINCT br.room_id) as num_for_house,\
+		COUNT(DISTINCT CASE WHEN pfdm.state = 'C' THEN br.room_id END) as num_for_chargeable_house \
+		FROM building_room br\
+		INNER JOIN building_unit bu\
+		ON br.unit_id = bu.unit_id\
+		AND br.status_cd = '0'  \
+		AND bu.status_cd = '0'  \
+		INNER JOIN business_floor bf  \
+		ON bu.floor_id = bf.floor_id  \
+		LEFT JOIN pay_fee_detail_month pfdm\
+		ON br.room_id = pfdm.obj_id\
+";
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    //构建分组
+    sql += " GROUP BY bf.name, bu.floor_id ";
+
+    // 构建分页条件
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 执行查询
+    DatastatChargeDetailMapper mapper;
+    return sqlSession->executeQuery<DatastatChargeDetailDO>(sql, mapper, params);
+}
+
+
+//月实收明细实现--------------------
+std::string DatastatMonthDetailDAO::queryConditionBuilder(const DatastatMonthDetailQuery::Wrapper& query, SqlParams& params)
+{
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1 ";
+    return sqlCondition.str();
+}
+
+uint64_t DatastatMonthDetailDAO::count(const DatastatMonthDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "select count(1) count \
+		from \
+		(select t.room_id \
+			from building_room t \
+			inner join building_unit bu on t.unit_id = bu.unit_id and bu.status_cd = '0' \
+			inner join f_floor f on bu.floor_id = f.floor_id and f.status_cd = '0' \
+			left join building_owner_room_rel borr on t.room_id = borr.room_id and borr.status_cd = '0' \
+			left join building_owner bo on borr.owner_id = bo.member_id and bo.status_cd = '0' \
+			where 1 = 1 \
+			AND t.status_cd = '0' \
+			group by t.room_id \
+		) a";
+
+
+
+
+
+
+    return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<DatastatMonthDetailDO> DatastatMonthDetailDAO::selectWithPage(const DatastatMonthDetailQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "SELECT\
+		t.room_num,\
+		bo.name\
+		FROM building_room t\
+		LEFT JOIN building_owner_room_rel borr\
+		ON t.room_id = borr.room_id AND borr.status_cd = '0'\
+		LEFT JOIN building_owner bo\
+		ON borr.owner_id = bo.member_id AND bo.status_cd = '0'\
+";
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    // 构建分页条件
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 执行查询
+    DatastatMonthDetailMapper mapper;
+    return sqlSession->executeQuery<DatastatMonthDetailDO>(sql, mapper, params);
+}
+
+//月欠费明细实现--------------------
+std::string DatastatMonthFeeDAO::queryConditionBuilder(const DatastatMonthFeeQuery::Wrapper& query, SqlParams& params)
+{
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1 ";
+    return sqlCondition.str();
+}
+
+uint64_t DatastatMonthFeeDAO::count(const DatastatMonthFeeQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "select count(1) count \
+		from \
+		(select t.room_id \
+			from building_room t \
+			inner join building_unit bu on t.unit_id = bu.unit_id and bu.status_cd = '0' \
+			inner join f_floor f on bu.floor_id = f.floor_id and f.status_cd = '0' \
+			left join building_owner_room_rel borr on t.room_id = borr.room_id and borr.status_cd = '0' \
+			left join building_owner bo on borr.owner_id = bo.member_id and bo.status_cd = '0' \
+			where 1 = 1 \
+			AND t.status_cd = '0' \
+			group by t.room_id \
+		) a";
+
+
+
+
+
+
+    return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<DatastatMonthFeeDO> DatastatMonthFeeDAO::selectWithPage(const DatastatMonthFeeQuery::Wrapper& query)
+{
+    SqlParams params;
+    string sql = "SELECT\
+		t.room_num,\
+		bo.name\
+		FROM building_room t\
+		LEFT JOIN building_owner_room_rel borr\
+		ON t.room_id = borr.room_id AND borr.status_cd = '0'\
+		LEFT JOIN building_owner bo\
+		ON borr.owner_id = bo.member_id AND bo.status_cd = '0'\
+";
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    // 构建分页条件
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 执行查询
+    DatastatMonthFeeMapper mapper;
+    return sqlSession->executeQuery<DatastatMonthFeeDO>(sql, mapper, params);
+}

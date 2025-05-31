@@ -186,4 +186,148 @@ public:
 		return data;
 	}
 };
+
+
+
+
+/*3333333333333333*/
+/**
+ * 欠费明细字段匹配映射
+ */
+class DatastatFeeDetailMapper : public Mapper<DatastatFeeDetailDO>
+{
+public:
+	DatastatFeeDetailDO mapper(ResultSet* resultSet) const override
+	{
+		DatastatFeeDetailDO data;
+		// 核心字段映射
+		data.setRoom_name(resultSet->getString("room_num"));
+		data.setName(resultSet->getString("name"));
+		data.setQianfei(resultSet->getInt("amount_owed"));
+
+		return data;
+	}
+};
+
+/**
+ * 欠费明细字段匹配映射-创建智能指针对象
+ */
+class PtrDatastatFeeDetailMapper : public Mapper<PtrDatastatFeeDetailDO>
+{
+public:
+	PtrDatastatFeeDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<DatastatFeeDetailDO>();
+		// 核心字段映射
+		data->setRoom_name(resultSet->getString("room_num"));
+		data->setName(resultSet->getString("name"));
+		data->setQianfei(resultSet->getInt("amount_owed"));
+		return data;
+	}
+};
+
+/**
+ * 收缴情况字段匹配映射
+ */
+class DatastatChargeDetailMapper : public Mapper<DatastatChargeDetailDO>
+{
+public:
+	DatastatChargeDetailDO mapper(ResultSet* resultSet) const override
+	{
+		DatastatChargeDetailDO data;
+		// 核心字段映射
+		data.setBuilding(resultSet->getString("name"));
+		data.setNum_for_house(resultSet->getInt("num_for_house"));
+		data.setNum_for_chargeable_house(resultSet->getInt("num_for_chargeable_house"));
+
+		return data;
+	}
+};
+
+/**
+ * 收缴情况字段匹配映射-创建智能指针对象
+ */
+class PtrDatastatChargeDetailMapper : public Mapper<PtrDatastatChargeDetailDO>
+{
+public:
+	PtrDatastatChargeDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<DatastatChargeDetailDO>();
+		// 核心字段映射
+		data->setBuilding(resultSet->getString("name"));
+		data->setNum_for_house(resultSet->getInt("num_for_house"));
+		data->setNum_for_chargeable_house(resultSet->getInt("num_for_chargeable_house"));
+
+		return data;
+	}
+};
+
+
+/**
+ * 月实收明细字段匹配映射
+ */
+class DatastatMonthDetailMapper : public Mapper<DatastatMonthDetailDO>
+{
+public:
+	DatastatMonthDetailDO mapper(ResultSet* resultSet) const override
+	{
+		DatastatMonthDetailDO data;
+		// 核心字段映射
+		data.setHouse(resultSet->getString("room_num"));
+		data.setOw(resultSet->getString("name"));
+
+		return data;
+	}
+};
+
+/**
+ * 月实收明细字段匹配映射-创建智能指针对象
+ */
+class PtrDatastatMonthDetailMapper : public Mapper<PtrDatastatMonthDetailDO>
+{
+public:
+	PtrDatastatMonthDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<DatastatMonthDetailDO>();
+		// 核心字段映射
+		data->setHouse(resultSet->getString("room_num"));
+		data->setOw(resultSet->getString("name"));
+		return data;
+	}
+};
+
+
+/**
+ * 月欠费明细字段匹配映射
+ */
+class DatastatMonthFeeMapper : public Mapper<DatastatMonthFeeDO>
+{
+public:
+	DatastatMonthFeeDO mapper(ResultSet* resultSet) const override
+	{
+		DatastatMonthFeeDO data;
+		// 核心字段映射
+		data.setHouse(resultSet->getString("room_num"));
+		data.setOw(resultSet->getString("name"));
+
+		return data;
+	}
+};
+
+/**
+ * 月欠费明细字段匹配映射-创建智能指针对象
+ */
+class PtrDatastatMonthFeeMapper : public Mapper<PtrDatastatMonthFeeDO>
+{
+public:
+	PtrDatastatMonthFeeDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<DatastatMonthFeeDO>();
+		// 核心字段映射
+		data->setHouse(resultSet->getString("room_num"));
+		data->setOw(resultSet->getString("name"));
+		return data;
+	}
+};
+
 #endif // !DATASTATMAPPER_H

@@ -21,6 +21,9 @@
 #include <dao/datastat/DataStatDAO.h>
 
 #include "DataStatService.h"
+#include "id/UuidFacade.h"
+#include "SimpleDateTimeFormat.h"
+
 
 ExpenseStatPageDTO::Wrapper DataStatService::getExpenseData(const ExpenseStatQuery::Wrapper& query) {
 	auto pages = ExpenseStatPageDTO::createShared();
@@ -333,5 +336,136 @@ DataStatQianfeiPageDTO::Wrapper DataStatService::listQianfeiWithPage(const oatpp
 	pages->pageSize = query->pageSize.getValue(10);
 	pages->rows = rows;
 
+	return pages;
+}
+
+/*3333333333333333333333333333333333*/
+DatastatFeeDetailPageDTO::Wrapper DatastatFeeDetailService::listAll(const DatastatFeeDetailQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = DatastatFeeDetailPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	DatastatFeeDetailDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0)
+	{
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<DatastatFeeDetailDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (DatastatFeeDetailDO sub : result)
+	{
+		auto dto = DatastatFeeDetailDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, house, Room_name, ow, Name, qianfei, Qianfei, wuye, Wuye, yajin, Yajin, tingche, Tingche, meiqi, Meiqi);
+
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, qunuan, Qunuan, weixiu, Weixiu, fuwu, Fuwu, qita, Qita, shuifei, Shuifei, dianfei, Dianfei, zujin, Zujin, gongtan, Gongtan);
+
+		pages->addData(dto);
+	}
+	return pages;
+}
+
+
+DatastatChargeDetailPageDTO::Wrapper DatastatChargeDetailService::listAll(const DatastatChargeDetailQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = DatastatChargeDetailPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	DatastatChargeDetailDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0)
+	{
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<DatastatChargeDetailDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (DatastatChargeDetailDO sub : result)
+	{
+		auto dto = DatastatChargeDetailDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, building, Building, num_for_house, Num_for_house, num_for_chargeable_house, Num_for_chargeable_house, arrears_history, Arrears_history, all_arrears, All_arrears, num_for_paid_house_today, Num_for_paid_house_today, cost_for_paid_today, Cost_for_paid_today);
+
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, num_for_notpaid_house_history, Num_for_notpaid_house_history, cost_for_arrears_history, Cost_for_arrears_history, num_for_paid_house_month, Num_for_paid_house_month, num_for_last_house, Num_for_last_house, percentage_for_paid_house, Percentage_for_paid_house, fees_for_received_month, Fees_for_received_month, fees_for_notreceived_month, Fees_for_notreceived_month, charge_rate, Charge_rate);
+
+		pages->addData(dto);
+	}
+	return pages;
+}
+
+DatastatMonthDetailPageDTO::Wrapper DatastatMonthDetailService::listAll(const DatastatMonthDetailQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = DatastatMonthDetailPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	DatastatMonthDetailDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0)
+	{
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<DatastatMonthDetailDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (DatastatMonthDetailDO sub : result)
+	{
+		auto dto = DatastatMonthDetailDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, house, House, ow, Ow, final, Final, name_fee, Name_fee, time_income, Time_income, cashier, Cashier, time_pay, Time_pay);
+
+
+
+		pages->addData(dto);
+	}
+	return pages;
+}
+
+
+DatastatMonthFeePageDTO::Wrapper DatastatMonthFeeService::listAll(const DatastatMonthFeeQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto pages = DatastatMonthFeePageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	DatastatMonthFeeDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0)
+	{
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<DatastatMonthFeeDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (DatastatMonthFeeDO sub : result)
+	{
+		auto dto = DatastatMonthFeeDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, house, House, ow, Ow, arrears_name, Arrears_name, arrears_time, Arrears_time, arrears_num, Arrears_num);
+
+
+
+		pages->addData(dto);
+	}
 	return pages;
 }

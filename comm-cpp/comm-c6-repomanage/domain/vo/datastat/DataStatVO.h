@@ -133,6 +133,7 @@ class DataStatALLSearchVO : public JsonVO<DataStatALLSearchQuery::Wrapper> {
 class DataStatDetailSearchVO : public JsonVO<DataStatDetailSearchQuery::Wrapper> {
 	DTO_INIT(DataStatDetailSearchVO, JsonVO<DataStatDetailSearchQuery::Wrapper>)
 };
+
 /**
  * 欠费明细VO对象
  */
@@ -185,17 +186,17 @@ class DatastatMonthDetailPageJsonVO : public JsonVO<DatastatMonthDetailPageDTO::
 /**
  * 月欠费明细VO对象
  */
-class DatastatMonthFeelJsonVO : public JsonVO<DatastatMonthFeelDTO::Wrapper>
+class DatastatMonthFeeJsonVO : public JsonVO<DatastatMonthFeeDTO::Wrapper>
 {
-	DTO_INIT(DatastatMonthFeelJsonVO, JsonVO<DatastatMonthFeelDTO::Wrapper>);
+	DTO_INIT(DatastatMonthFeeJsonVO, JsonVO<DatastatMonthFeeDTO::Wrapper>);
 };
 
 /**
  * 月欠费明细分页显示JsonVO对象，用于响应给客户端
  */
-class DatastatMonthFeePageJsonVO : public JsonVO<DatastatMonthFeelPageDTO::Wrapper>
+class DatastatMonthFeePageJsonVO : public JsonVO<DatastatMonthFeePageDTO::Wrapper>
 {
-	DTO_INIT(DatastatMonthFeePageJsonVO, JsonVO<DatastatMonthFeelPageDTO::Wrapper>);
+	DTO_INIT(DatastatMonthFeePageJsonVO, JsonVO<DatastatMonthFeePageDTO::Wrapper>);
 };
 
 

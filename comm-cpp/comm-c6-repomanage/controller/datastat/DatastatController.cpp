@@ -508,7 +508,14 @@ DataStatShishouPageVO::Wrapper DatastatController::executeQueryShishou(const oat
 /*			数据统计-3		*/
 DataStatFeeDetailPageJsonVO::Wrapper DatastatController::executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatFeeDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 响应结果
+    auto jvo = DataStatFeeDetailPageJsonVO::createShared();
+    jvo->success(result);
+    return jvo;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportFeeDetaile(const DatastatFeeDetailQuery::Wrapper& query)
@@ -518,7 +525,14 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
 
 DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatChargeDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 响应结果
+    auto jvo = DatastatChargeDetailPageJsonVO::createShared();
+    jvo->success(result);
+    return jvo;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportChargeDetaile(const DatastatChargeDetailQuery::Wrapper& query)
@@ -528,7 +542,15 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
 
 DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatMonthDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 响应结果
+    auto jvo = DatastatMonthDetailPageJsonVO::createShared();
+
+    jvo->success(result);
+    return jvo;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthDetaile(const DatastatMonthDetailQuery::Wrapper& query)
@@ -538,7 +560,14 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
 
 DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatMonthFeeService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 响应结果
+    auto jvo = DatastatMonthFeePageJsonVO::createShared();
+    jvo->success(result);
+    return jvo;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthFee(const DatastatMonthFeeQuery::Wrapper& query)

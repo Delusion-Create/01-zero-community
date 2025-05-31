@@ -57,4 +57,45 @@ public:
 	DataStatQianfeiPageDTO::Wrapper listQianfeiWithPage(const oatpp::Object<DataStatALLSearchQuery>& query);
 };
 
+/**
+ * 欠费明细服务实现
+ */
+class DatastatFeeDetailService
+{
+public:
+	// 分页查询所有数据
+	DatastatFeeDetailPageDTO::Wrapper listAll(const DatastatFeeDetailQuery::Wrapper& query);
+};
+
+/**
+ * 收缴情况服务实现
+ */
+class DatastatChargeDetailService
+{
+public:
+	// 分页查询所有数据
+	DatastatChargeDetailPageDTO::Wrapper listAll(const DatastatChargeDetailQuery::Wrapper& query);
+};
+
+
+/**
+ * 月实收明细服务实现
+ */
+class DatastatMonthDetailService
+{
+public:
+	// 分页查询所有数据
+	DatastatMonthDetailPageDTO::Wrapper listAll(const DatastatMonthDetailQuery::Wrapper& query);
+};
+
+/**
+ * 月欠费明细服务实现
+ */
+class DatastatMonthFeeService
+{
+public:
+	// 分页查询所有数据
+	DatastatMonthFeePageDTO::Wrapper listAll(const DatastatMonthFeeQuery::Wrapper& query);
+};
+
 #endif // !DATASTATSERVICE_H

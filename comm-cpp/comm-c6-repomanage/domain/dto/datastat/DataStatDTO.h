@@ -657,9 +657,9 @@ class DatastatMonthDetailPageDTO : public PageDTO<DatastatMonthDetailDTO::Wrappe
 /**
  * 月欠费明细数据传输对象
  */
-class DatastatMonthFeelDTO : public oatpp::DTO
+class DatastatMonthFeeDTO : public oatpp::DTO
 {
-    DTO_INIT(DatastatMonthFeelDTO, DTO);
+    DTO_INIT(DatastatMonthFeeDTO, DTO);
 
 
     //房屋
@@ -667,7 +667,7 @@ class DatastatMonthFeelDTO : public oatpp::DTO
     //业主
     API_DTO_FIELD_DEFAULT(String, ow, ZH_WORDS_GETTER("datastat.field.module3.builowding"));
     //费用名称
-    API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("datastat.field.module3.arrears_name"));
+    API_DTO_FIELD_DEFAULT(String, arrears_name, ZH_WORDS_GETTER("datastat.field.module3.arrears_name"));
     //欠费时间段
     API_DTO_FIELD_DEFAULT(String, arrears_time, ZH_WORDS_GETTER("datastat.field.module3.arrears_time"));
     //欠费金额
@@ -678,9 +678,9 @@ class DatastatMonthFeelDTO : public oatpp::DTO
 /**
  * 月欠费明细分页数据传输对象
  */
-class DatastatMonthFeelPageDTO : public PageDTO<DatastatMonthFeelDTO::Wrapper>
+class DatastatMonthFeePageDTO : public PageDTO<DatastatMonthFeeDTO::Wrapper>
 {
-    DTO_INIT(DatastatMonthFeelPageDTO, PageDTO<DatastatMonthFeelDTO::Wrapper>);
+    DTO_INIT(DatastatMonthFeePageDTO, PageDTO<DatastatMonthFeeDTO::Wrapper>);
 };
 
 

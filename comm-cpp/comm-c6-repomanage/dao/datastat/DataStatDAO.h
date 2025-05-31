@@ -268,4 +268,99 @@ private:
 	double queryrefund(const oatpp::Object<DataStatALLSearchQuery>& query);
 };
 
+/**
+ * 欠费明细数据库操作实现
+ */
+class DatastatFeeDetailDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const SampleQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const DatastatFeeDetailQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const DatastatFeeDetailQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<DatastatFeeDetailDO> selectWithPage(const DatastatFeeDetailQuery::Wrapper& query);
+};
+
+/**
+ * 欠费明细数据库操作实现
+ */
+class DatastatChargeDetailDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const SampleQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const DatastatChargeDetailQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const DatastatChargeDetailQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<DatastatChargeDetailDO> selectWithPage(const DatastatChargeDetailQuery::Wrapper& query);
+};
+
+
+/**
+ * 月实收明细数据库操作实现
+ */
+class DatastatMonthDetailDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const SampleQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const DatastatMonthDetailQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const DatastatMonthDetailQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<DatastatMonthDetailDO> selectWithPage(const DatastatMonthDetailQuery::Wrapper& query);
+};
+
+
+/**
+ * 月欠费明细数据库操作实现
+ */
+class DatastatMonthFeeDAO : public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const SampleQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const DatastatMonthFeeQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const DatastatMonthFeeQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<DatastatMonthFeeDO> selectWithPage(const DatastatMonthFeeQuery::Wrapper& query);
+};
+
+
 #endif // !DATASTATDAO_H
