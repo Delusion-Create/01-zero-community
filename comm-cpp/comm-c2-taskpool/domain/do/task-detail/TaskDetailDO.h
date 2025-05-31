@@ -30,6 +30,8 @@ class TaskDetailGetDO
     CC_SYNTHESIZE(string, repairId, RepairId);
     // 工单类型
     CC_SYNTHESIZE(string, repairType, RepairType);
+    // 工单类型文本
+    CC_SYNTHESIZE(string, repairTypeTxt, RepairTypeTxt);
     // 报修人
     CC_SYNTHESIZE(string, repairName, RepairName);
     // 联系方式
@@ -40,6 +42,8 @@ class TaskDetailGetDO
     CC_SYNTHESIZE(string, appointmentTime, AppointmentTime);
     // 状态
     CC_SYNTHESIZE(string, state, State);
+    // 状态文本
+    CC_SYNTHESIZE(string, stateTxt, StateTxt);
     // 保修内容
     CC_SYNTHESIZE(string, context, Context);
     // 创建时间
@@ -50,15 +54,19 @@ public:
     {
         repairId = "";
         repairType = "";
+        repairTypeTxt = ""; // 初始化 repairTypeTxt
         repairName = "";
         tel = "";
         repairObjName = "";
         appointmentTime = "";
         state = "";
+        stateTxt = ""; // 初始化 stateTxt
         context = "";
         createTime = "";
     }
 };
+
+
 
 // 给 TaskDetailGETDO 智能指针设定一个别名方便使用
 typedef std::shared_ptr<TaskDetailGetDO> PtrTaskDetailGetDO;

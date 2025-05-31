@@ -38,12 +38,12 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(TellRepairPageJsonVO);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("tell-repair.field.community_id"), ZH_WORDS_GETTER("tell-repair.default.community_id"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("tell-repair.field.community_id"), ZH_WORDS_GETTER("tell-repair.default.community_id"), true);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("tell-repair.field.repair_id"), ZH_WORDS_GETTER("tell-repair.default.repair_id"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("tell-repair.field.repair_name"), ZH_WORDS_GETTER("tell-repair.default.repair_name"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("tell-repair.field.repair_type"), ZH_WORDS_GETTER("tell-repair.default.repair_type"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("tell-repair.field.tel"), ZH_WORDS_GETTER("tell-repair.default.tel"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "status", ZH_WORDS_GETTER("tell-repair.field.status"), ZH_WORDS_GETTER("tell-repair.default.status"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("tell-repair.field.state"), ZH_WORDS_GETTER("tell-repair.default.state"), false);
 	}
 	ENDPOINT(API_M_GET, "/tell-repair/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{

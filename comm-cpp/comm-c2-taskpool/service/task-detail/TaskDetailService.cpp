@@ -34,7 +34,7 @@ TaskDetailGetDTO::Wrapper TaskDetailService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = TaskDetailGetDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, repairId, RepairId, repairType, RepairType, repairName, RepairName, tel, Tel, repairObjName, RepairObjName, appointmentTime, AppointmentTime, state, State, context, Context ,createTime ,CreateTime);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, repairId, RepairId, repairType, RepairType, repairTypeTxt, RepairTypeTxt, repairName, RepairName, tel, Tel, repairObjName, RepairObjName, appointmentTime, AppointmentTime, state, State, stateTxt, StateTxt, context, Context, createTime, CreateTime);
 
 	//组装超时时间
 	{

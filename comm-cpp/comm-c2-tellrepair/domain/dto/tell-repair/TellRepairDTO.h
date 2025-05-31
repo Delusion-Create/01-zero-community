@@ -97,6 +97,12 @@ class TellRepairDTO : public TellRepairAddDTO
 	// 小区id √
 	// 报修对象名称 √
 	// 报修类型 √
+	// 报修类型文本
+	DTO_FIELD(String, repair_type_txt);
+	DTO_FIELD_INFO(repair_type_txt)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type_txt");
+	}
 	// 报修人 √
 	// 联系方式 √
 	// 预约时间 √
@@ -112,10 +118,17 @@ class TellRepairDTO : public TellRepairAddDTO
 	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.create_time");
 	}
+	// 工单状态
 	DTO_FIELD(String, state);
 	DTO_FIELD_INFO(state)
 	{
 		info->description = ZH_WORDS_GETTER("tell-repair.field.state");
+	}
+	//工单状态文本
+	DTO_FIELD(String, state_txt);
+	DTO_FIELD_INFO(state_txt)
+	{
+		info->description = ZH_WORDS_GETTER("tell-repair.field.state_txt");
 	}
 };
 

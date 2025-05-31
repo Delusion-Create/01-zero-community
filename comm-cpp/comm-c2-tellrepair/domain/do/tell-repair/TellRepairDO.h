@@ -38,6 +38,8 @@ class TellRepairDO
 	CC_SYNTHESIZE(string, repairObjName, RepairObjName);
 	// 报修类型
 	CC_SYNTHESIZE(string, repairType, RepairType);
+	// 报修类型文本
+	CC_SYNTHESIZE(string, repairTypeTxt, RepairTypeTxt);
 	// 报修人
 	CC_SYNTHESIZE(string, repairName, RepairName);
 	// 联系方式
@@ -46,12 +48,12 @@ class TellRepairDO
 	CC_SYNTHESIZE(string, appointmentTime, AppointmentTime);
 	// 报修内容
 	CC_SYNTHESIZE(string, context, Context);
-	//// 超时时间
-	//CC_SYNTHESIZE(string, timeoutTime, TimeoutTime);
 	// 提交时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
 	// 状态
 	CC_SYNTHESIZE(string, state, State);
+	// 状态文本
+	CC_SYNTHESIZE(string, stateTxt, StateTxt);
 
 public:
 	TellRepairDO()
@@ -62,13 +64,14 @@ public:
 		repairObjType = "";
 		repairObjName = "";
 		repairType = "";
+		repairTypeTxt = "";
 		repairName = "";
 		tel = "";
 		appointmentTime = "";
 		context = "";
-		//timeoutTime = "";
 		createTime = "";
 		state = "";
+		stateTxt = "";
 	}
 };
 

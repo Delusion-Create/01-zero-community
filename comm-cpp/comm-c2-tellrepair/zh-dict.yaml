@@ -4,11 +4,13 @@
   b_id: 业务ID
   community_id: 小区ID
   repair_type: 电话报修类型
+  repair_type_txt: 电话报修类型文本
   repair_name: 电话报修人姓名
   tel: 电话报修人电话
   context: 电话报修内容
   create_time: 创建时间
   state: 电话报修状态，请查看state表
+  state_txt: 电话报修状态文本
   status_cd: 数据状态
   repair_obj_type: 电话报修对象类型,001小区,002楼栋,003单元,004 房屋
   repair_obj_id: 电话报修对象ID
@@ -24,31 +26,27 @@
   house: 归属房屋
   timeout_time: 超时时间
  api:
-  queryAll: 分页查询报修列表
-  queryById: 通过ID查询报修详情
-  add: 新增电话报修
+  queryAll: 获取电话报修列表
+  add: 添加电话报修
   modify: 修改电话报修
   remove: 删除电话报修
  default:
-  repair_id: 请输入电话报修ID(如:1234567890123456789)
-  b_id: 请输入业务ID(如:1234567890123456789)
-  community_id: 请输入小区ID(如:1234567890123456789)
-  repair_type: 请输入电话报修类型
-  repair_name: 请输入电话报修人姓名(如:张三)
-  tel: 请输入电话报修人电话(如:13800000000)
-  context: 请输入电话报修内容(如:厨房水管漏水)
-  create_time: 请输入创建时间(如:2023-01-01 12:00:00)
-  state: 请输入电话报修状态，请查看state表
+  repair_id: 如:1234567890123456789
+  b_id: 如:1234567890123456789
+  community_id: 如:1234567890123456789
+  repair_type: 如:1100 详情请查看报修设置
+  repair_name: 如:张三
+  tel: 如:13800000000
+  context: 如:厨房水管漏水
+  create_time: 如:2023-01-01 12:00:00
+  state: 如:1100 详情请查看报修设置
   status_cd: 请输入数据状态
-  repair_obj_type: 请输入电话报修对象类型,001小区,002楼栋,003单元,004 房屋
-  repair_obj_id: 请输入电话报修对象ID(如:1234567890123456789)
-  repair_obj_name: 请输入电话报修对象名称(如:1号楼2单元301室)
-  appointment_time: 请输入预约时间(如:2023-01-02 09:00:00)
-  maintenance_type: 请输入维修类型,1001有偿服务,1002无偿服务
-  repair_channel: 请输入电话报修渠道,D员工代客报修,T电话报修,Z业主自主保修
-  repair_materials: 请输入维修材料(如:水管、阀门)
-  repair_fee: 请输入费用明细:单价*数量=总价(如:50*2=100)
-  pay_type: 请输入支付方式1、现金2、微信转账3、微信公众号4支付宝(如:1)
-  building: 请输入归属楼栋(如:1号楼)
-  unit: 请输入归属单元(如:2单元)
-  house: 请输入归属房屋(如:301室)
+  repair_obj_type: 001小区,002楼栋,003单元,004 房屋
+  repair_obj_id: 如:1234567890123456789
+  repair_obj_name: 如:1号楼2单元301室
+  appointment_time: 如:2023-01-02 09:00:00
+  maintenance_type: 1001有偿服务,1002无偿服务
+  repair_channel: D员工代客报修,T电话报修,Z业主自主保修
+  repair_materials: 如:水管、阀门
+  repair_fee: 如:50*2=100
+  pay_type: 1、现金2、微信转账3、微信公众号4支付宝

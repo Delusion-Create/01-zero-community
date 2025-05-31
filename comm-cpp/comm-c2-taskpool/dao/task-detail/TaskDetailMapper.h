@@ -29,18 +29,20 @@
 class TaskDetailGetMapper : public Mapper<TaskDetailGetDO>
 {
 public:
-	TaskDetailGetDO mapper(ResultSet *resultSet) const override
+	TaskDetailGetDO mapper(ResultSet* resultSet) const override
 	{
 		TaskDetailGetDO data;
 		data.setRepairId(resultSet->getString(1));
 		data.setRepairType(resultSet->getString(2));
-		data.setRepairName(resultSet->getString(3));
-		data.setTel(resultSet->getString(4));
-		data.setRepairObjName(resultSet->getString(5));
-		data.setAppointmentTime(resultSet->getString(6));
-		data.setState(resultSet->getString(7));
-		data.setContext(resultSet->getString(8));
-		data.setCreateTime(resultSet->getString(9));
+		data.setRepairTypeTxt(resultSet->getString(3));
+		data.setRepairName(resultSet->getString(4));
+		data.setTel(resultSet->getString(5));
+		data.setRepairObjName(resultSet->getString(6));
+		data.setAppointmentTime(resultSet->getString(7));
+		data.setState(resultSet->getString(8));
+		data.setStateTxt(resultSet->getString(9));
+		data.setContext(resultSet->getString(10));
+		data.setCreateTime(resultSet->getString(11));
 		return data;
 	}
 };
@@ -51,20 +53,24 @@ public:
 class PtrTaskDetailGetMapper : public Mapper<PtrTaskDetailGetDO>
 {
 public:
-	PtrTaskDetailGetDO mapper(ResultSet *resultSet) const override
+	PtrTaskDetailGetDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<TaskDetailGetDO>();
 		data->setRepairId(resultSet->getString(1));
 		data->setRepairType(resultSet->getString(2));
-		data->setRepairName(resultSet->getString(3));
-		data->setTel(resultSet->getString(4));
-		data->setRepairObjName(resultSet->getString(5));
-		data->setAppointmentTime(resultSet->getString(6));
-		data->setState(resultSet->getString(7));
-		data->setContext(resultSet->getString(8));
-		data->setCreateTime(resultSet->getString(9));
+		data->setRepairTypeTxt(resultSet->getString(3)); // 添加 repairTypeTxt 字段映射
+		data->setRepairName(resultSet->getString(4));
+		data->setTel(resultSet->getString(5));
+		data->setRepairObjName(resultSet->getString(6));
+		data->setAppointmentTime(resultSet->getString(7));
+		data->setState(resultSet->getString(8));
+		data->setStateTxt(resultSet->getString(9)); // 添加 stateTxt 字段映射
+		data->setContext(resultSet->getString(10));
+		data->setCreateTime(resultSet->getString(11));
 		return data;
 	}
 };
+
+
 
 #endif // !_TASKDETAIL_MAPPER_

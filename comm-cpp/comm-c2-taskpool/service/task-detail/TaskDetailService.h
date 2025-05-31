@@ -25,7 +25,7 @@
 #include "domain/dto/task-detail/TaskDetailDTO.h"
 
 /**
- * 示例服务实现，演示基础的示例服务实现
+ * 工单详情服务接口
  */
 class TaskDetailService
 {

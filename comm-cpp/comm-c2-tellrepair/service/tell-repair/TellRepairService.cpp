@@ -46,15 +46,17 @@ TellRepairPageDTO::Wrapper TellRepairService::listAll(const TellRepairQuery::Wra
 	{
 		auto dto = TellRepairDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,
-														 repair_id, RepairId,
-														 repair_obj_name, RepairObjName,
-														 repair_name, RepairName,
-														 tel, Tel,
-														 repair_type, RepairType,
-														 appointment_time, AppointmentTime,
-														 create_time, CreateTime,
-														 state, State);
-		//stat转中文
+			repair_id, RepairId,
+			repair_obj_name, RepairObjName,
+			repair_name, RepairName,
+			tel, Tel,
+			repair_type, RepairType,
+			repair_type_txt, RepairTypeTxt, 
+			appointment_time, AppointmentTime,
+			create_time, CreateTime,
+			state, State,
+			state_txt, StateTxt);
+
 		//组装超时时间
 		{
 			std::tm tm = {};
@@ -91,14 +93,13 @@ std::string TellRepairService::saveData(const TellRepairAddDTO::Wrapper &dto)
 	data.setTel(dto->tel.getValue(""));
 	data.setAppointmentTime(dto->appointment_time.getValue(""));
 	data.setContext(dto->context.getValue(""));
-	// 生成编号
 	// 雪花算法生成ID
 	SnowFlake sf(1, 1);
 	data.setRepairId(std::to_string(sf.nextId()));
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	// 设置默认状态
-	data.setState("");
+	data.setState("1100");
 	// 执行数据添加
 	TellRepairDAO dao;
 	return dao.insert(data) == 1 ? data.getRepairId() : "";

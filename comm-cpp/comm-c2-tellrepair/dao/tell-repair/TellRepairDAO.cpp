@@ -21,66 +21,96 @@
 #include "TellRepairMapper.h"
 #include <sstream>
 
-std::string TellRepairDAO::queryConditionBuilder(const TellRepairQuery::Wrapper &query, SqlParams &params)
+std::string TellRepairDAO::queryConditionBuilder(const TellRepairQuery::Wrapper& query, SqlParams& params)
 {
-	stringstream sqlCondition;
-	sqlCondition << " WHERE 1=1";
-	sqlCondition << " AND `community_id`=?";
-	SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
-	if (query->repair_id)
-	{
-		sqlCondition << " AND `repair_id`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->repair_id.getValue(""));
-	}
-	if (query->repair_name)
-	{
-		sqlCondition << " AND `repair_name`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->repair_name.getValue(""));
-	}
-	if (query->tel)
-	{
-		sqlCondition << " AND `tel`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->tel.getValue(""));
-	}
-	if (query->repair_type)
-	{
-		sqlCondition << " AND `repair_type`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
-	}
-	if (query->state)
-	{
-		sqlCondition << " AND `state`=?";
-		SQLPARAMS_PUSH(params, "i", uint64_t, query->state.getValue(0));
-	}
-	sqlCondition << " AND `status_cd`=?";
-	return sqlCondition.str();
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    sqlCondition << " AND rp.community_id=?";  
+    sqlCondition << " AND rp.repair_channel= 'T'";  
+    SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+
+    if (query->repair_id)
+    {
+        sqlCondition << " AND rp.repair_id=?";  
+        SQLPARAMS_PUSH(params, "s", std::string, query->repair_id.getValue(""));
+    }
+    if (query->repair_name)
+    {
+        sqlCondition << " AND rp.repair_name=?";  
+        SQLPARAMS_PUSH(params, "s", std::string, query->repair_name.getValue(""));
+    }
+    if (query->tel)
+    {
+        sqlCondition << " AND rp.tel=?"; 
+        SQLPARAMS_PUSH(params, "s", std::string, query->tel.getValue(""));
+    }
+    if (query->repair_type)
+    {
+        sqlCondition << " AND rp.repair_type=?";  
+        SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
+    }
+    if (query->state)
+    {
+        sqlCondition << " AND rp.state=?";  
+        SQLPARAMS_PUSH(params, "i", uint64_t, query->state.getValue(0));
+    }
+    sqlCondition << " AND rp.status_cd=0";  
+    return sqlCondition.str();
 }
 
-uint64_t TellRepairDAO::count(const TellRepairQuery::Wrapper &query)
+uint64_t TellRepairDAO::count(const TellRepairQuery::Wrapper& query)
 {
-	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM r_repair_pool ";
-	sql += queryConditionBuilder(query, params);
-	return sqlSession->executeQueryNumerical(sql, params);
+    SqlParams params;
+    string sql = "SELECT COUNT(*) FROM r_repair_pool rp ";  
+    sql += queryConditionBuilder(query, params);
+    return sqlSession->executeQueryNumerical(sql, params);
 }
 
-std::list<TellRepairDO> TellRepairDAO::selectWithPage(const TellRepairQuery::Wrapper &query)
+std::list<TellRepairDO> TellRepairDAO::selectWithPage(const TellRepairQuery::Wrapper& query)
 {
-	SqlParams params;
-	string sql = "SELECT repair_id,.repair_type,repair_name,tel,appointment_time,create_time,status FROM r_repair_pool ";
-	sql += queryConditionBuilder(query, params);
-	sql += " ORDER BY IFNULL(`create_time`) DESC, `repair_id` DESC ";
-	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+    SqlParams params;
+    string sql = R"(
+    SELECT 
+        rp.repair_id,
+        rp.repair_type,
+        rs.repair_type_name AS repair_type_txt,  -- 修改：从r_repair_setting取repair_type_name
+        rp.repair_name,
+        rp.tel,
+        rp.appointment_time,
+        rp.create_time,
+        rp.state,
+        dict_state.name AS state_txt
+    FROM 
+        r_repair_pool rp
+    LEFT JOIN 
+        r_repair_setting rs
+    ON 
+        rs.repair_type = rp.repair_type  -- 修改：关联r_repair_setting表
+    LEFT JOIN 
+        t_dict dict_state 
+    ON 
+        dict_state.table_name = 'r_repair_pool' 
+        AND dict_state.table_columns = 'state' 
+        AND dict_state.status_cd = CAST(rp.state AS CHAR)
+)";
 
-	TellRepairMapper mapper;
-	return sqlSession->executeQuery<TellRepairDO>(sql, mapper, params);
+    // 添加动态查询条件
+    sql += queryConditionBuilder(query, params);
+    sql += " ORDER BY rp.repair_id DESC ";
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 使用 Mapper 映射字段
+    TellRepairMapper mapper;
+    return sqlSession->executeQuery<TellRepairDO>(sql, mapper, params);
 }
+
+
 
 int TellRepairDAO::insert(const TellRepairDO& iObj)
 {
     string sql = "INSERT INTO `r_repair_pool` "
-        "(`repair_id`, `repair_obj_id`, `community_id`, `repair_obj_type`, `repair_obj_name`, `repair_type`, `repair_name`, `tel`, `appointment_time`, `context` ,`state`) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?)";
+        "(`repair_id`, `repair_obj_id`, `community_id`, `repair_obj_type`, `repair_obj_name`, `repair_type`, `repair_name`, `tel`, `appointment_time`, `context` ,`state`, `repair_channel`) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,? ,'T')";
     return sqlSession->executeUpdate(
         sql,
         "%s%s%s%s%s%s%s%s%s%s%s",
@@ -120,6 +150,6 @@ int TellRepairDAO::update(const TellRepairDO &uObj)
 
 int TellRepairDAO::deleteById(std::string id)
 {
-	string sql = "UPDATE `r_repair_pool` SET `status_cd`=1 WHERE `repair_id`=?";
+	string sql = "UPDATE `r_repair_pool` SET `status_cd`= '1' WHERE `repair_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }

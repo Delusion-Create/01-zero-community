@@ -29,22 +29,18 @@
 class TellRepairMapper : public Mapper<TellRepairDO>
 {
 public:
-	TellRepairDO mapper(ResultSet *resultSet) const override
+	TellRepairDO mapper(ResultSet* resultSet) const override
 	{
 		TellRepairDO data;
 		data.setRepairId(resultSet->getString(1));
-		data.setRepairObjType(resultSet->getString(2));
-		data.setRepairObjName(resultSet->getString(3));
-		data.setRepairType(resultSet->getString(4));
-		data.setRepairName(resultSet->getString(5));
-		data.setTel(resultSet->getString(6));
-		data.setAppointmentTime(resultSet->getString(7));
-		data.setContext(resultSet->getString(8));
-		// data.setTimeoutTime(resultSet->getString(9)); // 如有timeout_time字段可放开
-		data.setCreateTime(resultSet->getString(9));
-		data.setState(resultSet->getString(10));
-		data.setCommunityId(resultSet->getString(12));
-		data.setRepairObjId(resultSet->getString(13));
+		data.setRepairType(resultSet->getString(2));
+		data.setRepairTypeTxt(resultSet->getString(3)); // 报修类型文本，紧跟在报修类型后
+		data.setRepairName(resultSet->getString(4));
+		data.setTel(resultSet->getString(5));
+		data.setAppointmentTime(resultSet->getString(6));
+		data.setCreateTime(resultSet->getString(7));
+		data.setState(resultSet->getString(8));
+		data.setStateTxt(resultSet->getString(9));     // 状态文本，紧跟在状态后
 		return data;
 	}
 };
@@ -55,24 +51,22 @@ public:
 class PtrTellRepairMapper : public Mapper<PtrTellRepairDO>
 {
 public:
-	PtrTellRepairDO mapper(ResultSet *resultSet) const override
+	PtrTellRepairDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<TellRepairDO>();
 		data->setRepairId(resultSet->getString(1));
-		data->setRepairObjType(resultSet->getString(2));
-		data->setRepairObjName(resultSet->getString(3));
-		data->setRepairType(resultSet->getString(4));
-		data->setRepairName(resultSet->getString(5));
-		data->setTel(resultSet->getString(6));
-		data->setAppointmentTime(resultSet->getString(7));
-		data->setContext(resultSet->getString(8));
-		// data->setTimeoutTime(resultSet->getString(9)); // 如有timeout_time字段可放开
-		data->setCreateTime(resultSet->getString(9));
-		data->setState(resultSet->getString(10));
-		data->setCommunityId(resultSet->getString(12));
-		data->setRepairObjId(resultSet->getString(13));
+		data->setRepairType(resultSet->getString(2));
+		data->setRepairTypeTxt(resultSet->getString(3)); // 报修类型文本，紧跟在报修类型后
+		data->setRepairName(resultSet->getString(4));
+		data->setTel(resultSet->getString(5));
+		data->setAppointmentTime(resultSet->getString(6));
+		data->setCreateTime(resultSet->getString(7));
+		data->setState(resultSet->getString(8));
+		data->setStateTxt(resultSet->getString(9));     // 状态文本，紧跟在状态后
 		return data;
 	}
 };
+
+
 
 #endif // !_TELLREPAIR_MAPPER_
