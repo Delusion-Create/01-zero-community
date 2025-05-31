@@ -78,66 +78,72 @@ std::list<RepairWorkerQueryDO> RepairWorkerDAO::selectWithPage(const RepairWorke
 	RepairWorkerQueryMapper mapper;
 	return sqlSession->executeQuery<RepairWorkerQueryDO>(sql, mapper, params);
 }
-
+//用于更新状态
 int RepairWorkerDAO::update(const RepairWorkerModifyDO& uObj)
 {
-	string sql = "UPDATE `r_repair_type_user` SET `state`=?, `remark`=?  WHERE `staff_id`=? AND `status_cd`='0'";
-	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getState(), uObj.getRemark(), uObj.getStaffId());
+	string sql = R"(
+        UPDATE r_repair_type_user rt
+        JOIN r_repair_setting rs ON rs.repair_type = rt.repair_type
+           AND rs.community_id = ?  -- 添加此关联
+        SET 
+            rt.state = ?,
+            rt.remark = ?
+        WHERE 
+            rt.staff_id = ? 
+            AND rt.community_id = ? 
+            AND rs.repair_type_name = ?
+            AND rt.status_cd = '0'
+    )";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s",
+		uObj.getCommunityId(),  // rs.community_id
+		uObj.getState(),
+		uObj.getRemark(),
+		uObj.getStaffId(),
+		uObj.getCommunityId(),  // rt.community_id
+		uObj.getRepairTypeName()
+	);
 }
 
-int RepairWorkerDAO::deleteById(std::string staff_id)
+
+int RepairWorkerDAO::deleteById(std::string type_user_id)
 {
-	string sql = "UPDATE `r_repair_type_user` SET `status_cd`='1' WHERE `staff_id`=? AND `status_cd` = '0' ";
-	return sqlSession->executeUpdate(sql, "%s", staff_id);
+	string sql = "UPDATE `r_repair_type_user` SET `status_cd`='1' WHERE `type_user_id`=? AND `status_cd` = '0' ";
+	return sqlSession->executeUpdate(sql, "%s", type_user_id);
 }
 
-bool RepairWorkerDAO::isDuplicate(const std::string& repairTypeName, const std::string& staffName, const std::string& communityId, const std::string& orgName)
+bool RepairWorkerDAO::isDuplicate(const std::string& repairTypeName,
+	const std::string& staffName,
+	const std::string& communityId,
+	const std::string& orgName)
 {
-	const std::string sql = R"(
+		SqlParams params;
+		// 核心：保持与分页查询相同的表连接和过滤条件
+		string sql = 
+         R"(
             SELECT COUNT(*)
             FROM r_repair_type_user
-            WHERE repair_type = (SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1)
-              AND staff_id = (SELECT u.user_id FROM u_user u INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id INNER JOIN u_org o ON rel.org_id = o.org_id WHERE u.name = ? AND o.org_name = ? LIMIT 1)
-              AND community_id = ?
-              AND status_cd = '0'
-        )";
-	/*return sqlSession->executeQuery(
-		sql,
-		"%s%s%s%s",
-		repairTypeName, staffName, orgName, communityId
-	);*/
-    return true;
+            WHERE repair_type = (
+                    SELECT repair_type 
+                    FROM r_repair_setting 
+                    WHERE repair_type_name = ')" + repairTypeName + R"(' 
+                      AND community_id = ')" + communityId + R"(' 
+                    LIMIT 1
+                )
+                AND staff_id = (
+                    SELECT u.user_id 
+                    FROM u_user u 
+                    INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id 
+                    INNER JOIN u_org o ON rel.org_id = o.org_id 
+                    WHERE u.name = ')" + staffName + R"(' 
+                      AND o.org_name = ')" + orgName + R"(' 
+                    LIMIT 1
+                )
+                AND community_id = ')" + communityId + R"('
+                AND status_cd = '0'
+            )";
+		return (sqlSession->executeQueryNumerical(sql, params) > 0);
 }
-
-//int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
-//{
-//
-//	// ===== 构建动态SQL =====
-//	const std::string sql = R"(INSERT INTO r_repair_type_user (type_user_id,b_id,repair_type,staff_id,staff_name,community_id,
-//	state,remark,status_cd,create_time
-//        ) VALUES (
-//		?, ?, 
-//		(SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1),(SELECT u.user_idFROM u_user u
-//		INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id
-//		INNER JOIN u_org o ON rel.org_id = o.org_id
-//		WHERE u.name = ? AND o.org_name = ? 
-//		LIMIT 1),
-//		?,  
-//		?, 
-//		?, 
-//		?,
-//		'0',
-//		? 
-//        )
-//    )";
-//	return sqlSession->executeUpdate(
-//		sql,
-//		"%s%s%s%s%s%s%s%s%s%s",
-//		iObj.getTypeUserId(),iObj.getBId(),iObj.getRepairTypeName(),iObj.getStaffName(),
-//      iObj.getOrgName(),iObj.getStaffName(),iObj.getCommunityId(),iObj.getState(),
-//      iObj.getRemark(),iObj.getCreateTime()
-//	);
-//}
 int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
 {
 		// ***** 步骤 1: 确保 SQL 语句是干净的 *****
@@ -159,7 +165,7 @@ int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
             create_time
         ) VALUES (
             ?, ?,
-            (SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? LIMIT 1),
+            (SELECT repair_type FROM r_repair_setting WHERE repair_type_name = ? AND community_id = ? LIMIT 1),
             (SELECT u.user_id
              FROM u_user u
              INNER JOIN u_org_staff_rel rel ON u.user_id = rel.staff_id
@@ -176,8 +182,9 @@ int RepairWorkerDAO::insert(const RepairWorkerAddDO& iObj)
     )";
 		return sqlSession->executeUpdate(
 			sql,
-			"%s%s%s%s%s%s%s%s%s%s",
-			iObj.getTypeUserId(), iObj.getBId(), iObj.getRepairTypeName(), iObj.getStaffName(),
+			"%s%s%s%s%s%s%s%s%s%s%s",
+			iObj.getTypeUserId(), iObj.getBId(), iObj.getRepairTypeName(), 
+			iObj.getCommunityId(),iObj.getStaffName(),
 			iObj.getOrgName(), iObj.getStaffName(), iObj.getCommunityId(), iObj.getState(),
 			iObj.getRemark(), iObj.getCreateTime()
 		);

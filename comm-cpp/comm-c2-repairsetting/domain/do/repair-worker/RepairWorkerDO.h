@@ -59,11 +59,17 @@ class RepairWorkerModifyDO
 	CC_SYNTHESIZE(string, state, State);
 	// 描述，一般为状态变更描述
 	CC_SYNTHESIZE(string, remark, Remark);
+	// 小区分片ID
+	CC_SYNTHESIZE(string, community_id, CommunityId);
+	// 报修类型(实则是维修类型名称)
+	CC_SYNTHESIZE(string, repair_type_name, RepairTypeName);
 public:
 	RepairWorkerModifyDO() {
 		state = "9999";
 		remark = "";
 		staff_id = "";
+		community_id = "";
+		repair_type_name = "";
 	}
 };
 

@@ -41,7 +41,9 @@ bool RepairWorkerService::updateData(const RepairWorkerModifyDTO::Wrapper& dto)
 	RepairWorkerModifyDO data;
 	data.setStaffId(dto->staff_id.getValue({})); 
 	data.setRemark(dto->remark.getValue({})); 
-	data.setState(dto->state.getValue({}));;
+	data.setState(dto->state.getValue({}));
+	data.setCommunityId(dto->community_id.getValue({}));
+	data.setRepairTypeName(dto->repair_type_name.getValue({}));
 	// 执行数据修改
 	RepairWorkerDAO dao;
 	return dao.update(data) == 1;
@@ -86,8 +88,8 @@ std::string RepairWorkerService::saveData(const RepairWorkerAddDTO::Wrapper& dto
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	// 执行数据添加
 	RepairWorkerDAO dao;
-	//if (dao.isDuplicate(data.getRepairTypeName(), data.getStaffName(), data.getCommunityId(), data.getOrgName())) { // 需要将 orgName 传递给 isDuplicate
-	//	return ""; // 如果重复，直接返回空字符串，表示添加失败或已存在
-	//}
+	if (dao.isDuplicate(data.getRepairTypeName(), data.getStaffName(), data.getCommunityId(), data.getOrgName())) { // 需要将 orgName 传递给 isDuplicate
+		return ""; // 如果重复，直接返回空字符串，表示添加失败或已存在
+	}
 	return dao.insert(data) == 1 ? data.getTypeUserId() : "";
 }

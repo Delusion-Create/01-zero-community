@@ -17,7 +17,7 @@ class RepairWorkerQuery : public PageQuery
 	DTO_INIT(RepairWorkerQuery, PageQuery);
 	// 小区id
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"));
-	// 传入单号
+	// 传入修改类型
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-type-name"));
 };
 
@@ -30,6 +30,5 @@ class RepairWorkerModifyQuery : public oatpp::DTO
 	//维修师傅id
 	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairsetting.repair-worker.staff_id"));
 };
-
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRWORKERQUERY_H_

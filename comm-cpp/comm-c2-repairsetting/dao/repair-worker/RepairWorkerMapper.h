@@ -74,20 +74,9 @@ public:
 		data->setStaffId(resultSet->getString("staff_id"));
 		data->setState(resultSet->getString("state"));
 		data->setRemark(resultSet->getString("remark"));
+		data->setCommunityId(resultSet->getString("community_id"));
 		return data;
 	}
 };
 
-class RepairWorkerMapper : public Mapper<RepairWorkerModifyDO>
-{
-public:
-	RepairWorkerModifyDO mapper(ResultSet* resultSet) const override
-	{
-		RepairWorkerModifyDO data;
-		data.setStaffId(resultSet->getString("staff_id"));
-		data.setState(resultSet->getString("state"));
-		data.setRemark(resultSet->getString("remark"));
-		return data;
-	}
-};
 #endif // !_REPAIRWORKERMAPPER_H_
