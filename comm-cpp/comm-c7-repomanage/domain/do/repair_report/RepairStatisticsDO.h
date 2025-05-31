@@ -5,7 +5,7 @@
 
 class RepairStatisticsDO {
 	// 定义受保护的变量，并提供get、set方法
-	CC_SYNTHESIZE(string, community_id, CID);             // 公共区总数量
+	CC_SYNTHESIZE(string, community_id, CID);             // 小区id
 	CC_SYNTHESIZE(int, publicAreaTotal, PublicAreaTotal);             // 公共区总数量
 	CC_SYNTHESIZE(int, nonPublicAreaTotal, NonPublicAreaTotal);       // 非公共区总数量
 	CC_SYNTHESIZE(int, dispatchedOrders, DispatchedOrders);           // 已派单数

@@ -27,4 +27,3 @@ QueryRepairStatisticsDTO::Wrapper RepairStatisticsService::countRepairStatistics
 
 }
 
-

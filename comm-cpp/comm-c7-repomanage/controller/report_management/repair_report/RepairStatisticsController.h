@@ -52,6 +52,9 @@ public:
 		//API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("jiusui.community.id"), "1", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("jiusui.repair.start_time"), "2000-01-01", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("jiusui.repair.end_time"), "2099-12-31", false);
+
 	}
 	//  导出报修统计报表查询接口处理
 	ENDPOINT(API_M_GET, "/report-manage/repair_report/export-repair-statistics", exportRepairStatistic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
