@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotNull;
+
 @ApiModel(value = "分页查询组件目录查询模型")
 @Data
 public class RCCQuery extends PageQuery {
@@ -14,5 +16,6 @@ public class RCCQuery extends PageQuery {
     private String name;
     @ApiModelProperty(value = "组件类型",example = "表格")
     private String componentType;
+
 
 }
