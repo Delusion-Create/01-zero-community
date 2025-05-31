@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
 import java.time.LocalDateTime;
 
 /**
@@ -19,6 +21,8 @@ import java.time.LocalDateTime;
 public class NotepadDTO extends AddNotepadDTO{
 
     @ApiModelProperty(value = "反馈id", example = "102022082133420005",required = true)
+    @NotBlank( message = "反馈id不能为空")
+    @Pattern(regexp= "^[0-9]+$",message = "反馈id必需是数字")
     private String noteId;
 
     @ApiModelProperty(value="创建的时间",example = "2023-05-23 14:05:05",required = true)
@@ -28,6 +32,7 @@ public class NotepadDTO extends AddNotepadDTO{
     private String createUserName;
 
     @ApiModelProperty(value="其他关联ID（例如报修ID）",example = "822022082293540003")
+    @Pattern(regexp= "^[0-9]+$",message = "反馈id必需是数字")
     private String thirdId;
 
     @ApiModelProperty(value="创建人id",example = "302022081574590429",required = true)
@@ -36,7 +41,7 @@ public class NotepadDTO extends AddNotepadDTO{
     @ApiModelProperty(value="反馈类型的值",example = "其他")
     private String noteTypeValue;
 
-    @ApiModelProperty(value="反馈状态(W,跟进中),(F,完成),(如果有第三方id,(跟进中 (已转报修单))",example = "W",required = true)
+    @ApiModelProperty(value="反馈状态(W,跟进中),(F,完成),(如果有第三方id,(跟进中 (已转报修单)))",example = "W",required = true)
     private String state;
 
 
