@@ -293,7 +293,8 @@ const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
 /** 表单组件需要的props */
 const formProps: ExpenseItemSettingFormProps = {
-	form: defaultForm,
+	form: cloneDeep(defaultForm),
+	defaultValues: cloneDeep(defaultForm),
 };
 
 /** 打开弹框 */
@@ -307,13 +308,12 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			收费项目: "水费历史欠费",
 			费用标识: "周期性费用",
 			付费类型: "预付费",
-			// 缴费周期: "1",
-			// 公式: "建筑面积*单价+附加费",
 			计费单价: "230.1",
-			// 附加固定费用: "0.0",
 			账户抵扣: "是",
 			状态: "启用",
 		},
+		// @ts-ignore
+		defaultValues: cloneDeep(row),
 	};
 
 	addDialog({
@@ -322,7 +322,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		props: isAdd.value
 			? formProps
 			: {
-					form: isEdit.value ? cloneDeep(row) : testEditProps.form,
+					form: isEdit.value ? testEditProps.form : cloneDeep(row),
+					defaultValues: cloneDeep(row),
 				},
 
 		contentRenderer: () =>
@@ -345,6 +346,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				label: "重置",
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
 					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
 				},
 			},
@@ -353,6 +355,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				label: "确定",
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
 					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
 					if (res) {
 						closeDialog(options, index);

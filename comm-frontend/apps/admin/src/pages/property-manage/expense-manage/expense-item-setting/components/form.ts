@@ -68,4 +68,6 @@ export const defaultForm: 费用项设置表单_VO = {
 export interface ExpenseItemSettingFormProps {
 	/** 表单数据 */
 	form: 费用项设置表单_VO;
+	/** 表单组件重置时默认使用的对象 */
+	defaultValues: 费用项设置表单_VO;
 }
