@@ -26,21 +26,16 @@ public class InspectionRouteServiceImpl  extends ServiceImpl<InspectionRouteMapp
 
     /**
      * 修改巡检路线
-     * 
+     *
      * @param inspectionRoute 巡检路线
-     * @return  提示信息
+     * @return 提示信息
      */
     @Override
     @Transactional
-    public String updateInspectionRoute(NiuJiaXu_InspectionRoute inspectionRoute)
+    public int updateInspectionRoute(NiuJiaXu_InspectionRoute inspectionRoute)
     {
-        int success = inspectionRouteMapper.updateInspectionRoute(inspectionRoute);
+        return inspectionRouteMapper.updateInspectionRoute(inspectionRoute);
 
-        if(success == 1){
-            return "修改巡检路线成功";
-        }else{
-            return "修改巡检路线失败";
-        }
     }
 
 

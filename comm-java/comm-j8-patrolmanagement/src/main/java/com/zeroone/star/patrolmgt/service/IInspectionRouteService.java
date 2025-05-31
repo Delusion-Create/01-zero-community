@@ -15,11 +15,11 @@ public interface IInspectionRouteService extends IService<NiuJiaXu_InspectionRou
 
     /**
      * 修改巡检路线
-     * 
+     *
      * @param inspectionRoute 巡检路线
      * @return 结果
      */
-    public String updateInspectionRoute(NiuJiaXu_InspectionRoute inspectionRoute);
+    public int updateInspectionRoute(NiuJiaXu_InspectionRoute inspectionRoute);
 
 
     /**
