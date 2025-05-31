@@ -3,7 +3,7 @@
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
- @Date: 2022/10/25 11:34:14
+ @Date: 2022/10/25 11:08:56
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -17,22 +17,24 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _OWNER_VO_
-#define _OWNER_VO_
+#ifndef _ROOM_SERVICE_
+#define _ROOM_SERVICE_
+#include "domain/vo/room/RoomVO.h"
+#include "domain/query/room/RoomQuery.h"
+#include "domain/dto/room/RoomDTO.h"
 
-#include "domain/GlobalInclude.h"
-#include "domain/dto/owner/OwnerDTO.h"
-#include "JsonVO.h"
-
-#include OATPP_CODEGEN_BEGIN(DTO)
-using namespace dto;
 /**
- * 示例显示JsonVO，用于响应给客户端的Json对象
+ * 示例服务实现，演示基础的示例服务实现
  */
-class OwnerJsonVO : public JsonVO<OwnerDTO::Wrapper> {
-	DTO_INIT(OwnerJsonVO, JsonVO<OwnerDTO::Wrapper>);
+class RoomService
+{
+public:
+	// 分页查询所有数据
+	RoomPageDTO::Wrapper listAll(const RoomQuery::Wrapper& query);
+	// 通过ID查询单个数据
+	RoomDTO::Wrapper getById(std::string id);
+
 };
 
-#include OATPP_CODEGEN_END(DTO)
+#endif // !_ROOM_SERVICE_
 
-#endif // !_SAMPLE_VO_#pragma once

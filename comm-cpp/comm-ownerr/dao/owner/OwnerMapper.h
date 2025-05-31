@@ -14,12 +14,12 @@ public:
 	OwnerDO mapper(ResultSet* resultSet) const override
 	{
 		OwnerDO data;
-		data.setOwnerId(resultSet->getString(1));
+		data.setOwner_id(resultSet->getString(1));
 		data.setName(resultSet->getString(2));
 		data.setSex(resultSet->getString(3));
-		data.setAge(resultSet->getInt(4));
-		data.setIdCard(resultSet->getString(5));
-		data.setPhone(resultSet->getInt(6));
+		data.setAge(resultSet->getString(4));
+		data.setId_card(resultSet->getString(5));
+		data.setLink(resultSet->getString(6));
 		return data;
 	}
 };
@@ -33,12 +33,12 @@ public:
 	PtrOwnerDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<OwnerDO>();
-		data->setOwnerId(resultSet->getString(1));
+		data->setOwner_id(resultSet->getString(1));
 		data->setName(resultSet->getString(2));
 		data->setSex(resultSet->getString(3));
-		data->setAge(resultSet->getInt(4));
-		data->setIdCard(resultSet->getString(5));
-		data->setPhone(resultSet->getInt(6));
+		data->setAge(resultSet->getString(4));
+		data->setId_card(resultSet->getString(5));
+		data->setLink(resultSet->getString(6));
 		return data;
 	}
 };

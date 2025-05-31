@@ -9,8 +9,6 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-namespace dto
-{
     /**
  * 业主数据传输对象，用于在不同层之间传输业主信息
  */
@@ -19,19 +17,19 @@ namespace dto
         DTO_INIT(OwnerDTO, DTO)
 
         // 业主ID
-        DTO_FIELD(String, ownerId, "owner_id");
+        DTO_FIELD(String, owner_id, "owner_id");
         // 业主姓名
         DTO_FIELD(String, name, "name");
         // 业主性别
         DTO_FIELD(String, sex, "sex");
         // 业主年龄
-        DTO_FIELD(Int32, age, "age");
+        DTO_FIELD(String, age, "age");
         // 业主身份证号
-        DTO_FIELD(String, idCard, "id_card");
+        DTO_FIELD(String, id_card, "id_card");
         // 业主联系方式
-        DTO_FIELD(Int32, phone, "phone");
+        DTO_FIELD(String, link, "link");
     };
-}
+
 
 
 

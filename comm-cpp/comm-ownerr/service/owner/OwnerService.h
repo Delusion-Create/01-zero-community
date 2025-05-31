@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _OWNER_SERVICE_
 #define _OWNER_SERVICE_
-#include "domain/vo/OwnerVO.h"
+#include "domain/vo/owner/OwnerVO.h"
 //#include "domain/query/owner/OwnerQuery.h"
 #include "domain/dto/owner/OwnerDTO.h"
 
@@ -12,7 +12,7 @@ class OwnerService
 {
 public:
 	// 通过ID查询单个数据
-	OwnerDTO::Wrapper getById(std::string ownerId);
+	OwnerDTO::Wrapper getById(std::string id);
 };
 
 #endif

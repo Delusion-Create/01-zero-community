@@ -10,26 +10,26 @@
 class OwnerDO
 {
 	// 业主ID
-	CC_SYNTHESIZE(std::string, ownerId, OwnerId);
+	CC_SYNTHESIZE(std::string, owner_id, Owner_id);
 	// 业主姓名
 	CC_SYNTHESIZE(std::string, name, Name);
 	// 性别
 	CC_SYNTHESIZE(std::string, sex, Sex);
 	// 年龄
-	CC_SYNTHESIZE(int, age, Age);
+	CC_SYNTHESIZE(std::string, age, Age);
 	// 身份证号
-	CC_SYNTHESIZE(std::string, idCard, IdCard);
+	CC_SYNTHESIZE(std::string, id_card, Id_card);
 	// 联系方式
-	CC_SYNTHESIZE(int, phone, Phone);
+	CC_SYNTHESIZE(std::string, link, Link);
 
 public:
 	OwnerDO() {
-		ownerId = "";
+		owner_id = "";
 		name = "";
 		sex = "";
-		age = -1;
-		idCard = "";
-		phone = -1;
+		age = "";
+		id_card = "";
+		link = "";
 	}
 };
 

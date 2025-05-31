@@ -1,28 +1,37 @@
+#include "stdafx.h"//之前没加
 #include "OwnerController.h"
 #include "domain/dto/owner/OwnerDTO.h"
 #include "service/owner/OwnerService.h"
 
-using namespace dto;
+using namespace oatpp::web::server::api;
 
 OwnerJsonVO::Wrapper OwnerController::execQueryById(const String& id)
 {
-	// 定义返回数据对象
-	auto jvo = OwnerJsonVO::createShared();
+    // 响应对象
+    auto jvo = OwnerJsonVO::createShared();
 
-	// 参数校验
-	// 非空校验
-	if (!id)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
+    if (id == nullptr || id->empty()) {
+        jvo->init(nullptr, RS_PARAMS_INVALID); //RS_PARAMS_INVALID->错误码
+        return jvo;
+    }
 
-	// 定义一个Service
-	OwnerService service;
-	// 执行数据新增
-	auto res = service.getById(id.getValue({}));
-	jvo->success(res);
+    try {
+        OwnerService service;
 
-	//响应结果
-	return jvo;
+        // 执行查询
+        auto res = service.getById(id);
+
+        if (res) {
+            jvo->success(res); // 成功返回数据
+        }
+        else {
+            jvo->init(nullptr, RS_NOT_FOUND); //数据不存在
+        }
+    }
+    catch (const std::exception& e) {
+        OATPP_LOGE("OwnerController", "Error: %s", e.what());
+        jvo->init(nullptr, RS_INTERNAL_ERROR); //服务器内部错误
+    }
+
+    return jvo;
 }
