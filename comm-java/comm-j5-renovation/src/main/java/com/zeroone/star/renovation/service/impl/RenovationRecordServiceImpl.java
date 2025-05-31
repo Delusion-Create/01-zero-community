@@ -116,6 +116,17 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
                 detail.setCreateTime(item.getCreateTime());
                 result.getRecords().add(detail);
             });
+        }else {
+            RenovationDetailDTO renovationDetailDTO = new RenovationDetailDTO();
+            renovationDetailDTO.setRoomName( query.getRoomName());
+            renovationDetailDTO.setRoomId(query.getRoomId());
+            renovationDetailDTO.setCreateTime(renovationRecordMapper.selectById(query.getRecordId()).getCreateTime());
+            result.setRecords(new ArrayList<>());
+            result.getRecords().add(renovationDetailDTO);
+            PageDTO<RenovationDetailDTO> pageDTO = PageDTO.create(result, src -> {
+                return renovationDetailDTO;
+            });
+            return pageDTO;
         }
         PageDTO<RenovationDetailDTO> pageDTO = PageDTO.create(result, src -> {
             RenovationDetailDTO renovationDetailDTO = new RenovationDetailDTO();
@@ -125,13 +136,6 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
             renovationDetailDTO.setUrl(src.getUrl());
             return renovationDetailDTO;
         });
-/* TODO bug        if (pageDTO.getRows().size()<=0){
-            RenovationDetailDTO  detail = new RenovationDetailDTO();
-            detail.setRoomId(query.getRoomId());
-            detail.setRoomName(query.getRoomName());
-            detail.setCreateTime(renovationRecordMapper.selectById(query.getRecordId()).getCreateTime());
-            pageDTO.getRows().add(detail);
-        }*/
         return pageDTO;
     }
     /**
@@ -148,7 +152,6 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         roomRenovationRecord.setCreateTime(LocalDateTime.now());
         roomRenovationRecord.setIsTrue(dto.getIsViolation());
         roomRenovationRecord.setRId(dto.getRenovationId());
-
 /*  TODO 伪造jwt令牌      try {
             roomRenovationRecord.setStaffId(String.valueOf(userHolder.getCurrentUser().getId()));
             roomRenovationRecord.setStaffName(userHolder.getCurrentUser().getUsername());
@@ -171,19 +174,22 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
             fileRel.setObjId("30202305221014327189000174");
             fileRel.setStatusCd("0");
             fileRel.setCreateTime(LocalDateTime.now());
-        for (String imgUrl : dto.getImgUrls()) {
-            fileRel.setFileRealName(imgUrl);
-            fileRel.setFileSaveName(imgUrl);
-            fileRel.setRelTypeCd("19000");
-            fileRelMapper.insert(fileRel);
+        if (dto.getImgUrls()!=null){
+            for (String imgUrl : dto.getImgUrls()) {
+                fileRel.setFileRealName(imgUrl);
+                fileRel.setFileSaveName(imgUrl);
+                fileRel.setRelTypeCd("19000");
+                fileRelMapper.insert(fileRel);
+            }
         }
-        for (String videoUrl : dto.getVideoUrls()) {
-            fileRel.setFileRealName(videoUrl);
-            fileRel.setFileSaveName(videoUrl);
-            fileRel.setRelTypeCd("21000");
-            fileRelMapper.insert(fileRel);
+        if ( dto.getVideoUrls()!=null){
+            for (String videoUrl : dto.getVideoUrls()) {
+                fileRel.setFileRealName(videoUrl);
+                fileRel.setFileSaveName(videoUrl);
+                fileRel.setRelTypeCd("21000");
+                fileRelMapper.insert(fileRel);
+            }
         }
-
         return  renovationRecordMapper.insert(roomRenovationRecord)>0;
     }
 
