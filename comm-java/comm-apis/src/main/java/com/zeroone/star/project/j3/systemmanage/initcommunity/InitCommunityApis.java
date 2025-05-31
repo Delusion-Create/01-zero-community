@@ -19,9 +19,8 @@ public interface InitCommunityApis {
     /**
      * 格式化小区及其相关数据
      * @param communityId
-     * @param userId
      * @param password
      * @return
      */
-    public JsonVO<String> removeData(String communityId, String userId, String password);
+    public JsonVO<String> removeData(String communityId, String password);
 }

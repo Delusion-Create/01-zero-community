@@ -3,6 +3,7 @@ package com.zeroone.star.systemmanage.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.systemmanage.initcommunity.InitializedCommunityDTO;
 import com.zeroone.star.project.query.j3.systemmanage.initcommunity.InitializedCommunityPageQuery;
@@ -59,6 +60,10 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
     OwnerCarMapper ownerCarMapper;
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
+
+    //用于获取用户id
+    @Autowired
+    UserHolder userHolder;
 
     //md5加盐秘钥
     public final static String PASSWD_SALT = "hc@java110";
@@ -119,14 +124,17 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
      * 格式化小区数据
      *
      * @param communityId
-     * @param userId
      * @param password
      * @return
      */
     //@SneakyThrows
     @SneakyThrows
     @Transactional(rollbackFor = Exception.class)
-    public JsonVO<String> removeData(String communityId, String userId, String password) {
+    public JsonVO<String> removeData(String communityId, String password) {
+        //通过userHolder获取当前用户id
+        //String userId = userHolder.getCurrentUser().getId();
+        String userId = String.valueOf(userHolder.getCurrentUser().getId());
+
         //判断缓存中是否有userId
         String pwd = stringRedisTemplate.opsForValue().get(userId);
         if (StringUtils.isEmpty(pwd) || !pwd.equals(password)) {

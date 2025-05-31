@@ -20,9 +20,8 @@ public interface IInitCommunityService extends IService<SCommunity> {
     /**
      * 格式化小区数据
      * @param communityId
-     * @param userId
      * @param password
      * @return
      */
-    JsonVO<String> removeData(String communityId, String userId, String password);
+    JsonVO<String> removeData(String communityId, String password);
 }
