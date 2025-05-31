@@ -18,18 +18,52 @@
 */
 #include "BlueRefundAudit.h"
 #include "stdafx.h"
+#include "../../service/refund_reviews/BlueRefundAduitService.h"
+
 //获取退费审核列表
 ReviewPageJsonVO::Wrapper BlueRefundAduitController::execQueryFeeReview(const FeeReviewQuery::Wrapper& query)
 {
-	return ReviewPageJsonVO::Wrapper();
+	// 定义一个Service
+	ReviewPageService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = ReviewPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 //获取退费审核详情
 FeeDetailJsonVO::Wrapper BlueRefundAduitController::execQueryFeeDetail(const String& id)
 {
-	return FeeDetailJsonVO::Wrapper();
+	// 定义返回数据对象
+	auto jvo = FeeDetailJsonVO::createShared();
+
+	// 参数校验
+	// 非空校验
+	if (!id)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	ReviewPageService service;
+	// 执行数据新增
+	auto res = service.getById(id.getValue({}));
+	jvo->success(res);
+
+	//响应结果
+	return jvo;
 }
 //获取缴费历史列表
 FeeHistoryJsonVO::Wrapper BlueRefundAduitController::execQueryFeeHistory(const FeeHistoryQuery::Wrapper& query)
 {
-	return FeeHistoryJsonVO::Wrapper();
+	// 定义一个Service
+	FeeHistoryService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = FeeHistoryJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }

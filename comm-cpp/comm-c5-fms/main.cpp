@@ -40,7 +40,7 @@ void parseServerArgs(int argc, char* argv[]) {
 	// 数据库连接信息
 	std::string dbUsername = "";
 	std::string dbPassword = "";
-	std::string dbName = "";
+	std::string dbName = "TT";
 	std::string dbHost = "";
 	int dbPort = -1;
 	int dbMax = -1;

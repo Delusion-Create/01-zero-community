@@ -65,6 +65,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	
 	ROUTER_SIMPLE_BIND(OweInformationController);
+	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
 	ROUTER_SIMPLE_BIND(PayRemainBuController);
@@ -74,7 +75,7 @@ void Router::initRouter()
 	/*ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(RefundAndAuditController);
 	ROUTER_SIMPLE_BIND(RmremindersController);
-	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
+	
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	
 	ROUTER_SIMPLE_BIND(RainDisTypesController);*/
