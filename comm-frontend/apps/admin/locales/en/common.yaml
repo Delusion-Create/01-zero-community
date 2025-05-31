@@ -24,6 +24,8 @@ buttons:
   info: Info
   del: Delete
   cancel: Cancel
+  reset: Reset
+  submit: Submit
   save: Save
 search:
   pureTotal: Total
