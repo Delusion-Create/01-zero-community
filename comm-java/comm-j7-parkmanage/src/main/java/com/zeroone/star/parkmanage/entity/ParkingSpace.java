@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -51,7 +52,7 @@ public class ParkingSpace {
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)  // 自动填充创建时间
     @ApiModelProperty(value = "创建时间", example = "2023-05-01 10:00:00")
-    private Date createTime;
+    private LocalDateTime createTime;
 
     @TableField(value = "status_cd")
     @ApiModelProperty(

@@ -12,6 +12,7 @@ import com.zeroone.star.parkmanage.mapper.ParkingSpaceMapper;
 import com.zeroone.star.parkmanage.service.IParkingInfoService;
 import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.BatchAddParkingSpacesDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinglotmanage.GetParkingLotDTO;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -158,5 +160,38 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
         pageDTO.setTotal(page.getTotal());
         pageDTO.setRows(getParkingSpaceDTOList);
         return pageDTO;
+    }
+
+    /**
+     * 批量添加车位信息
+     * @param batchAddParkingSpacesDTO
+     */
+    @Override
+    public void saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
+        Integer begin = batchAddParkingSpacesDTO.getStartNumber();
+        Integer end = batchAddParkingSpacesDTO.getEndNumber();
+        String str = "";
+        if(batchAddParkingSpacesDTO.getNumberPrefix() != null){
+            str=batchAddParkingSpacesDTO.getNumberPrefix();
+        }
+
+        List <ParkingSpace> list = new ArrayList<>();
+        for (int i = begin; i <=end ; i++) {
+            ParkingSpace parkingSpace = new ParkingSpace();
+
+            parkingSpace.setNum(str+i);
+            parkingSpace.setPaId(batchAddParkingSpacesDTO.getPaId());
+            parkingSpace.setParkingType(batchAddParkingSpacesDTO.getParkingType());
+            // TODO 默认设置小区ID
+            parkingSpace.setCommunityId("2024022692080516");
+            parkingSpace.setState("F");
+            parkingSpace.setRemark("");
+            parkingSpace.setArea(BigDecimal.valueOf(1.00));
+            list.add(0,parkingSpace);
+
+        }
+        // 批量保存
+        saveBatch(list);
+
     }
 }

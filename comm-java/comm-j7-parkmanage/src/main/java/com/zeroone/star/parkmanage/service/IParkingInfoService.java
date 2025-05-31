@@ -1,6 +1,7 @@
 package com.zeroone.star.parkmanage.service;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.BatchAddParkingSpacesDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.query.j7.parkmanage.parkinginfo.ParkingInfoQuery;
@@ -33,4 +34,6 @@ public interface IParkingInfoService {
      * @return
      */
     PageDTO<GetParkingSpaceDTO> listParkingSpace(ParkingInfoQuery query);
+
+    void saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO);
 }
