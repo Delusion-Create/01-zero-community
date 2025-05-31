@@ -55,7 +55,4 @@ public interface PropertyUpdateApis {
      */
     JsonVO<String> checkProperty(PropertyDTO propertyDto);
 
-    @ApiOperation("上传图片")
-    @PostMapping("upload")
-    JsonVO<String> uploadFile(@ApiParam(value = "上传的图片", required = true) MultipartFile file);
 }

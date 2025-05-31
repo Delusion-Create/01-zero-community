@@ -98,32 +98,4 @@ public class PropertyUpdateController implements PropertyUpdateApis {
         return JsonVO.fail("审核失败");
     }
 
-
-    /**
-     * 上传图片
-     * @param frontIdCardImage 上传的图片
-     * @return 图片的url
-     */
-    @ApiOperation("上传图片")
-    @PostMapping("upload")
-    @Override
-    public JsonVO<String> uploadFile(@ApiParam(value = "上传图片", required = true) MultipartFile file) {
-        //获取文件的后缀名
-        String fileName = file.getOriginalFilename();
-        String extName = fileName.substring(fileName.lastIndexOf(".") + 1);
-        FastDfsFileInfo fastDfsFileInfo = null;
-        //上传文件
-        try {
-            fastDfsFileInfo = dfs.uploadFile(file.getBytes(), extName);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-        if(fastDfsFileInfo == null){
-            JsonVO.fail("上传失败");
-        }
-        propertyUpdateService.saveImage(file);
-        String url = dfs.fetchUrl(fastDfsFileInfo, serverUrl, true);
-        return JsonVO.success(url);
-    }
-
 }
