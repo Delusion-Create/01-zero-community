@@ -29,57 +29,26 @@
 class TellRepairAddDTO : public oatpp::DTO
 {
 	DTO_INIT(TellRepairAddDTO, DTO);
-	// 小区id
-	DTO_FIELD(String, community_id);
-	DTO_FIELD_INFO(community_id)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.community_id");
-	}
-	// 报修范围
-	DTO_FIELD(String, repair_obj_type);
-	DTO_FIELD_INFO(repair_obj_type)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_obj_type");
-	}
 
+	// 小区id
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("tell-repair.field.community_id"), true, "2024022647620054");
+	// 报修范围
+	API_DTO_FIELD(String, repair_obj_type, ZH_WORDS_GETTER("tell-repair.field.repair_obj_type"), true, "001");
 	// 报修对象名称
-	DTO_FIELD(String, repair_obj_name);
-	DTO_FIELD_INFO(repair_obj_name)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_obj_name");
-	}
+	API_DTO_FIELD(String, repair_obj_name, ZH_WORDS_GETTER("tell-repair.field.repair_obj_name"), true, "对象名称示例");
 	// 报修类型
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
-	}
+	API_DTO_FIELD(String, repair_type, ZH_WORDS_GETTER("tell-repair.field.repair_type"), true, "102023053136440010");
 	// 报修人
-	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_name");
-	}
+	API_DTO_FIELD(String, repair_name, ZH_WORDS_GETTER("tell-repair.field.repair_name"), true ,"张三");
 	// 联系方式
-	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.tel");
-	}
+	API_DTO_FIELD(String, tel, ZH_WORDS_GETTER("tell-repair.field.tel"), true, "13111011002");
 	// 预约时间
-	DTO_FIELD(String, appointment_time);
-	DTO_FIELD_INFO(appointment_time)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.appointment_time");
-	}
+	API_DTO_FIELD(String, appointment_time, ZH_WORDS_GETTER("tell-repair.field.appointment_time"), true, "2023-10-01 10:00:00");
 	// 报修内容
-	DTO_FIELD(String, context);
-	DTO_FIELD_INFO(context)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.context");
-	}
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("tell-repair.field.context"), true, "报修内容示例");
+
 	// 关联一个PayloadDTO负载数据对象
-	CC_SYNTHESIZE(const PayloadDTO *, _payload, Payload);
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**
@@ -140,50 +109,22 @@ class TellRepairUpdateDTO : public oatpp::DTO
 	DTO_INIT(TellRepairUpdateDTO, DTO);
 
 	// 报修类型
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
-	}
-
+	API_DTO_FIELD(String, repair_type, ZH_WORDS_GETTER("tell-repair.field.repair_type"), true, "102023053136440010");
 	// 报修人
-	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_name");
-	}
-
+	API_DTO_FIELD(String, repair_name, ZH_WORDS_GETTER("tell-repair.field.repair_name"), true, "张三");
 	// 联系方式
-	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.tel");
-	}
-
+	API_DTO_FIELD(String, tel, ZH_WORDS_GETTER("tell-repair.field.tel"), true, "13111011002");
 	// 预约时间
-	DTO_FIELD(String, appointment_time);
-	DTO_FIELD_INFO(appointment_time)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.appointment_time");
-	}
-
+	API_DTO_FIELD(String, appointment_time, ZH_WORDS_GETTER("tell-repair.field.appointment_time"), true, "2023-10-01 10:00:00");
 	// 报修内容
-	DTO_FIELD(String, context);
-	DTO_FIELD_INFO(context)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.context");
-	}
-
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("tell-repair.field.context"), true, "报修内容示例");
 	// 编号
-	DTO_FIELD(String, repair_id);
-	DTO_FIELD_INFO(repair_id)
-	{
-		info->description = ZH_WORDS_GETTER("tell-repair.field.repair_id");
-	}
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("tell-repair.field.repair_id"), true, "822023080257540003");
+
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
-
 };
+
 
 /**
  * 分页传输对象
