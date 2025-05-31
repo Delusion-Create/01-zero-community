@@ -1,11 +1,13 @@
 package com.zeroone.star.contractmanagement.controller;
 
 
+
 import com.zeroone.star.contractmanagement.entity.ContractTypeSpec;
+import com.zeroone.star.contractmanagement.service.IContractTypeService;
 import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
 import com.zeroone.star.contractmanagement.service.IContractTypeTemplateService;
-import com.zeroone.star.contractmanagement.service.IContractTypeService;
 import com.zeroone.star.contractmanagement.service.impl.MsContractTypeSpecMapper;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDTO;
@@ -41,16 +43,16 @@ public class ContractTypeController implements ContractTypeApis {
     IContractTypeSpecService contractTypeSpecService;
 
     @Resource
-     IContractTypeService contractTypeService;
+    IContractTypeService contractTypeService;
 
     @Resource
     MsContractTypeSpecMapper metaMapper;
     @ApiOperation(value = "获取合同类型列表（条件+分页）")
     @GetMapping("/query-contract-types")
     @Override
-    public JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query) {
-        List<ContractTypeVO> contractTypes= contractTypeService.listContractTypes(query);
-        return JsonVO.success(contractTypes);
+    public JsonVO<PageDTO<ContractTypeVO>> listContractTypes(ContractTypeQuery query) {
+        PageDTO<ContractTypeVO> contractTypeVOPageDTO = contractTypeService.listContractTypes(query);
+        return JsonVO.success(contractTypeVOPageDTO);
     }
 
     @ApiOperation(value = "获取合同类型名称列表")
@@ -119,8 +121,8 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation(value = "获取合同类型扩展信息列表（条件+分页）",notes = "需要分页查询的条件")
     @GetMapping("/queryAll-contract-type-info")
     @Override
-    public JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition) {
-        List<ContractTypeSpecVO> contractTypeSpecVOS = contractTypeSpecService.listContractTypeSpec(condition);
+    public JsonVO<PageDTO<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition) {
+        PageDTO<ContractTypeSpecVO> contractTypeSpecVOS = contractTypeSpecService.listContractTypeSpec(condition);
        return JsonVO.success(contractTypeSpecVOS);
     }
 

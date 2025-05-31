@@ -60,7 +60,7 @@ public class ContractPartyAController implements ContractPartyAApis {
     }
 
     @GetMapping("/query-contract-partya")
-    @ApiOperation(value = "查询合同甲方信息", notes = "根据分页参数和查询条件查询合同甲方信息")
+    @ApiOperation(value = "获取合同甲方列表（条件+分页）", notes = "根据分页参数和查询条件查询合同甲方信息")
     @Override
     public JsonVO<PageDTO<ContractPartyaVO>> queryAll(@Valid ContractPartyaQuery condition) {
         PageDTO<ContractPartyaVO> contractPartyaVOPageDTO = contractPartyaService.getContractPartyaPageByConditions(condition);

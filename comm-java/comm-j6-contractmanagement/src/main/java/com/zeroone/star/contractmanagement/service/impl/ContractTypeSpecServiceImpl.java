@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.contractmanagement.entity.ContractTypeSpec;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeSpecMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         return deletedRows > 0;
     }
     @Override
-    public List<ContractTypeSpecVO> listContractTypeSpec(ContractTypeSpecQuery condition) {
+    public PageDTO<ContractTypeSpecVO> listContractTypeSpec(ContractTypeSpecQuery condition) {
         LambdaQueryWrapper<ContractTypeSpec> wrapper = new LambdaQueryWrapper<>();
 
         // 动态构建查询条件
@@ -60,14 +61,16 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         // 执行分页查询
         Page<ContractTypeSpec> resultPage = contractTypeSpecMapper.selectPage(ContractTypeSpecPage, wrapper);
 
-        List<ContractTypeSpec> records = resultPage.getRecords();
+//        List<ContractTypeSpec> records = resultPage.getRecords();
+//
+//        // 转换为 VO 列表
+//        List<ContractTypeSpecVO> specVOList = new ArrayList<>();
+//        for (ContractTypeSpec record : records) {
+//            specVOList.add(msContractTypeSpecMapper.toContractTypeSpecVO(record));
+//        }
+        return  PageDTO.create(resultPage, ContractTypeSpecVO.class);
 
-        // 转换为 VO 列表
-        List<ContractTypeSpecVO> specVOList = new ArrayList<>();
-        for (ContractTypeSpec record : records) {
-            specVOList.add(msContractTypeSpecMapper.toContractTypeSpecVO(record));
-        }
-        return specVOList;
+//        return specVOList;
     }
     @Override
     public void addContractExtInfo(ContractTypeSpec contractExtType) {

@@ -91,7 +91,7 @@ public class DraftContractServiceImpl extends ServiceImpl<ContractMapper, Contra
     }
 
     @Override
-    public SelectContractsVO listSelectContract(ContractQuery contractQuery) {
+    public PageDTO<ContractSelectVO> listSelectContract(ContractQuery contractQuery) {
         //构建wrapper
         LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
          wrapper.like(Contract::getContractName, contractQuery.getContractNameLike());
@@ -99,20 +99,8 @@ public class DraftContractServiceImpl extends ServiceImpl<ContractMapper, Contra
         //查询
         Page<Contract> page = new Page<>(contractQuery.getPageIndex(), contractQuery.getPageSize());
         Page<Contract> pageResult = baseMapper.selectPage(page, wrapper);
-        //转换成VO
-        List<Contract> records = pageResult.getRecords();
-        List<ContractSelectVO> contractSelectVOS = new ArrayList<>();
-        for (Contract record : records){
-            //查找合同类型名
-            ContractType contractType = contractTypeMapper.selectById(record.getContractType());
-            record.setContractType(contractType.getTypeName());
-            contractSelectVOS.add(msDraftContractMapper.contractDoTOcontractSelectVO(record));
-        }
-        SelectContractsVO selectContractsVO = new SelectContractsVO();
-        selectContractsVO.setContractSelect(contractSelectVOS);
-        selectContractsVO.setPageIndex(contractQuery.getPageIndex());
-        selectContractsVO.setPageSize(contractQuery.getPageSize());
-        return selectContractsVO;
+        PageDTO<ContractSelectVO> contractSelectVOPageDTO = PageDTO.create(pageResult, ContractSelectVO.class);
+        return contractSelectVOPageDTO;
     }
 
     @Override

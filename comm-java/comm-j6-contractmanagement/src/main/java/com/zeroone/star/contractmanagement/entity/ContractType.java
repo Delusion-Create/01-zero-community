@@ -57,6 +57,7 @@ public class ContractType implements Serializable {
     /**
      * 数据状态，详细参考c_status表，S 保存，0, 在用 1失效
      */
+    @TableLogic(value = "0", delval = "1")
     private String statusCd;
 
     /**

@@ -60,6 +60,7 @@ public class ContractTypeTemplate implements Serializable {
      * 状态值
      */
     @ApiModelProperty(value = "状态值", example = "0")
+    @TableLogic(value = "0", delval = "1")
     private String statusCd;
 
 

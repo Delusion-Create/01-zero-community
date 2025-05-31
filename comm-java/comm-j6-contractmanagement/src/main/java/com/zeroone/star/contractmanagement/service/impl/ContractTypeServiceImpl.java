@@ -6,15 +6,14 @@ import com.zeroone.star.contractmanagement.entity.ContractType;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeNameVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeVO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,7 +35,7 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
     private ContractTypeMapper contractTypeMapper;
 
     @Override
-    public List<ContractTypeVO> listContractTypes(ContractTypeQuery query) {
+    public PageDTO<ContractTypeVO> listContractTypes(ContractTypeQuery query) {
         LambdaQueryWrapper<ContractType> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getTypeName()!=null&&query.getTypeName()!="",ContractType::getTypeName,query.getTypeName())
                 .eq(query.getAudit()!=null&&query.getAudit()!="",ContractType::getAudit,query.getAudit());
@@ -44,13 +43,14 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
         Page<ContractType> contractTypePage = new Page<>(query.getPageIndex(),query.getPageSize());
         //根据分页条件和条件查询出数据
         Page<ContractType> resultPage = baseMapper.selectPage(contractTypePage, wrapper);
-        List<ContractType> records = resultPage.getRecords();
-        //把contractType转换成contractTypeVO
-        List<ContractTypeVO> contractTypeVOS =new ArrayList<>();
-        for(int i=0;i<records.size();i++){
-            contractTypeVOS.add(msContractTypeMapper.toContractTypeVO(records.get(i)));
-        }
-        return contractTypeVOS;
+//        List<ContractType> records = resultPage.getRecords();
+//        //把contractType转换成contractTypeVO
+//        List<ContractTypeVO> contractTypeVOS =new ArrayList<>();
+//        for(int i=0;i<records.size();i++){
+//            contractTypeVOS.add(msContractTypeMapper.toContractTypeVO(records.get(i)));
+//        }
+        PageDTO<ContractTypeVO> pageDTO = PageDTO.create(resultPage, ContractTypeVO.class);
+        return pageDTO;
     }
 
     @Override

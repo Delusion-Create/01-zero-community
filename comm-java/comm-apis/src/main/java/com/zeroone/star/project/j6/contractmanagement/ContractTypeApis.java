@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractExtMetaDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contracttype.ContractTypeSpecDTO;
@@ -25,7 +26,7 @@ public interface ContractTypeApis {
      * @param query
      * @return 返回合同类型列表
      */
-        JsonVO<List<ContractTypeVO>> listContractTypes(ContractTypeQuery query);
+        JsonVO<PageDTO<ContractTypeVO>> listContractTypes(ContractTypeQuery query);
 
     /**
      * 获取合同类型名称列表
@@ -51,7 +52,7 @@ public interface ContractTypeApis {
      * @param condition
      * @return
      */
-    JsonVO<List<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition);
+    JsonVO<PageDTO<ContractTypeSpecVO>> queryAll(ContractTypeSpecQuery condition);
 
     /**
      * 添加合同扩展信息

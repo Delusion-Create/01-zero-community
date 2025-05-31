@@ -50,6 +50,7 @@ public class ContractTypeSpec implements Serializable {
             allowableValues = "S: 保存, 0: 在用, 1: 失效",
             example = "0"
     )
+    @TableLogic(value = "0", delval = "1")
     private String statusCd;
     @ApiModelProperty("是否展示")
     private String listShow;

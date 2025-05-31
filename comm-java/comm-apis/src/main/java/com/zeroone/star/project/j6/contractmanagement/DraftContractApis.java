@@ -28,7 +28,7 @@ public interface DraftContractApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<SelectContractsVO> selectContractList(ContractQuery condition);
+    JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition);
 
     /**
      * 获取合同详情
@@ -85,10 +85,4 @@ public interface DraftContractApis {
      */
     public ContractPrintVO createPrintTask(ContractDTO contractDTO);
 
-    /**
-     * 查询打印任务
-     * @param query
-     * @return
-     */
-    public List<ContractPrintVO> listPrintTasks(ContractPrintQuery query);
 }

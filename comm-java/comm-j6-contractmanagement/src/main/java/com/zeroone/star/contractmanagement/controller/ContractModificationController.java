@@ -1,6 +1,5 @@
 package com.zeroone.star.contractmanagement.controller;
 
-import cn.hutool.db.PageResult;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractModificationApis;
@@ -13,7 +12,6 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.Collections;
 import java.util.List;
 
 /*
@@ -27,7 +25,7 @@ public class ContractModificationController implements ContractModificationApis 
     @ApiOperation("获取合同变更列表（条件+分页）")
     @GetMapping("/get-contract-change")
     @Override
-    public JsonVO<PageResult<ContractPrintVO>> listContractChanges(ContractPrintQuery query) {
+    public JsonVO<PageDTO<ContractPrintVO>> listContractChanges(ContractPrintQuery query) {
         return null;
     }
 

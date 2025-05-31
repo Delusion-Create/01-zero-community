@@ -42,7 +42,7 @@ public class DraftContractController  implements DraftContractApis {
     @ApiOperation(value = "选择合同列表（条件+分页）")
     @GetMapping("/query-contract-select")
     @Override
-    public JsonVO<SelectContractsVO> selectContractList(ContractQuery condition) {
+    public JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition) {
         return JsonVO.success(draftContractService.listSelectContract(condition));
     }
 
@@ -91,15 +91,10 @@ public class DraftContractController  implements DraftContractApis {
     }
 
     @GetMapping("/get-print-task")
-    @ApiOperation("打印合同1")
+    @ApiOperation("打印合同")
     @Override
     public ContractPrintVO createPrintTask(ContractDTO contractDTO) {
         return null;
     }
-    @GetMapping("/list-print-task")
-    @ApiOperation("打印合同2")
-    @Override
-    public List<ContractPrintVO> listPrintTasks(ContractPrintQuery query) {
-        return Collections.emptyList();
-    }
+
 }

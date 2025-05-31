@@ -1,6 +1,5 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
-import cn.hutool.db.PageResult;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeQuery;
@@ -20,7 +19,7 @@ public interface ContractModificationApis {
     /**
      * 获取合同变更列表（条件+分页）
      */
-    public JsonVO<PageResult<ContractPrintVO>> listContractChanges(ContractPrintQuery query);
+    public JsonVO<PageDTO<ContractPrintVO>> listContractChanges(ContractPrintQuery query);
 
     /**
      * 查看变更明细
