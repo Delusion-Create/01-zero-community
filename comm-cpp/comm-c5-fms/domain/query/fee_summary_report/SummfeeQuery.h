@@ -10,7 +10,7 @@
 
 class SummfeeQuery : public PageQuery {
 
-	DTO_INIT(SummfeeQuery, DTO);
+	DTO_INIT(SummfeeQuery, PageQuery);
 	// Ê±¼ä
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("axing.summ.create_time"))
 

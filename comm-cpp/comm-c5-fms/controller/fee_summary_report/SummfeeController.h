@@ -23,7 +23,7 @@ public:  // 定义接口
 
 		// 定义接口描述和响应格式
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("axing.summary"), FeeSummaryPageJsonVO::Wrapper);
-
+		API_DEF_ADD_AUTH();
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述

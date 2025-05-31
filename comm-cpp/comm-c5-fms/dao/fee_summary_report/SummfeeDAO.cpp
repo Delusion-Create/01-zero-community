@@ -6,10 +6,8 @@ inline std::string SummfeeDAO::queryConditionBuilder(const SummfeeQuery::Wrapper
 {
     stringstream sqlCondition;
     sqlCondition << " WHERE 1=1";
-
     if (query->create_time) {
         std::string dateStr = query->create_time.getValue("");
-
         // 检查输入格式并构建条件
         if (dateStr.length() == 4) { // 年份格式 YYYY
             sqlCondition << " AND YEAR(create_time) = ?";
@@ -32,9 +30,9 @@ inline std::string SummfeeDAO::queryConditionBuilder(const SummfeeQuery::Wrapper
     return sqlCondition.str();
 }
 uint64_t SummfeeDAO::count(const SummfeeQuery::Wrapper& query)
-{
+{ 
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM fee_receipt ";
+	string sql = "SELECT COUNT(*) FROM fee_receipt";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -44,7 +42,17 @@ uint64_t SummfeeDAO::count(const SummfeeQuery::Wrapper& query)
 std::list<SummfeeDO> SummfeeDAO::selectWithPage(const SummfeeQuery::Wrapper& query)
 {
     SqlParams params;
-    string sql = "SELECT create_time, obj_id, obj_name, receivable_amount, amount FROM fee_receipt ";
+    string sql = R"(
+        SELECT 
+            fee_receipt.receipt_id,
+            fee_receipt.create_time,
+            fee_receipt.obj_id,
+            fee_receipt.obj_name,
+            fee_receipt.receivable_amount,
+            fee_receipt.amount
+        FROM 
+            fee_receipt
+    )";
 
     // 构建查询条件
     sql += queryConditionBuilder(query, params);

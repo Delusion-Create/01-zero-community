@@ -15,38 +15,16 @@ public:
 	{
 		SummfeeDO data;
 		// 时间
-		data.setCreate_time(resultSet->getString(1));
+		data.setReceipt_id(resultSet->getString(1));
+		data.setCreate_time(resultSet->getString(2));
 		// 费用项id
-		data.setObj_id(resultSet->getString(2));
+		data.setObj_id(resultSet->getString(3));
 		// 费用项名称
-		data.setObj_name(resultSet->getString(3));
+		data.setObj_name(resultSet->getString(4));
 		// 应收金额
-		data.setReceivable_amount(resultSet->getString(4));
+		data.setReceivable_amount(resultSet->getInt(5));
 		// 实收金额
-		data.setAmount(resultSet->getString(5));
-		return data;
-	}
-};
-
-/**
- * 示例表字段匹配映射-创建智能指针对象
- */
-class PtrSummfeeMapper : public Mapper<PtrSummfeeDO>
-{
-public:
-	PtrSummfeeDO mapper(ResultSet* resultSet) const override
-	{
-		auto data = std::make_shared<SummfeeDO>();
-		// 时间
-		data->setCreate_time(resultSet->getString(1));
-		// 费用项id
-		data->setObj_id(resultSet->getString(2));
-		// 费用项名称
-		data->setObj_name(resultSet->getString(3));
-		// 应收金额
-		data->setReceivable_amount(resultSet->getString(4));
-		// 实收金额
-		data->setAmount(resultSet->getString(5));
+		data.setAmount(resultSet->getInt(6));
 		return data;
 	}
 };

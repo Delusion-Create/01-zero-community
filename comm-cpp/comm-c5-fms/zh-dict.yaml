@@ -23,4 +23,5 @@
      amount: 实收金额(单位:元)
      DTOList: 费用汇总列表
      total: 总数
+     receipt_id: 收据ID
     

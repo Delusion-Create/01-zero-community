@@ -19,14 +19,15 @@ class FeeSummaryDTO : public oatpp::DTO
 
 	// 时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("axing.summ.create_time"));
+	API_DTO_FIELD_DEFAULT(String, receipt_id, ZH_WORDS_GETTER("axing.summ.receipt_id"));
 	// 费用项id
 	API_DTO_FIELD_DEFAULT(String, obj_id, ZH_WORDS_GETTER("axing.summ.obj_id"));
 	// 费用项名称
 	API_DTO_FIELD_DEFAULT(String, obj_name, ZH_WORDS_GETTER("axing.summ.obj_name"));
 	// 应收金额（单位：元）
-	API_DTO_FIELD_DEFAULT(String, receivable_amount, ZH_WORDS_GETTER("axing.summ.receivable_amount"));
+	API_DTO_FIELD_DEFAULT(Int64, receivable_amount, ZH_WORDS_GETTER("axing.summ.receivable_amount"));
 	// 实收金额（单位：元）
-	API_DTO_FIELD_DEFAULT(String, amount, ZH_WORDS_GETTER("axing.summ.amount"));
+	API_DTO_FIELD_DEFAULT(Int64, amount, ZH_WORDS_GETTER("axing.summ.amount"));
 
 
 };

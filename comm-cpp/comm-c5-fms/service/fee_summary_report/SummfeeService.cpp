@@ -24,10 +24,10 @@ FeeSummaryPageDTO::Wrapper SummfeeService::listAll(const SummfeeQuery::Wrapper& 
 	pages->calcPages();
 	list<SummfeeDO> result = dao.selectWithPage(query);
 	// ½«DO×ª»»³ÉDTO
-	for (SummfeeDO sub : result)
+	for (const auto& sub : result)
 	{
 		auto dto = FeeSummaryDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, create_time, Create_time, obj_id, Obj_id, obj_name, Obj_name, receivable_amount, Receivable_amount, amount, Amount);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,create_time, Create_time, obj_id, Obj_id, obj_name, Obj_name, receivable_amount, Receivable_amount, amount, Amount);
 		pages->addData(dto);
 	}
 	return pages;
