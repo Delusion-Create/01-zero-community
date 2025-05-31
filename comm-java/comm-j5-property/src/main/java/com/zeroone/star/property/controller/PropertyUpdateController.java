@@ -40,9 +40,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     PropertyUpdateServiceImpl propertyUpdateService;
 
     //fastdfs
-    private FastDfsClientComponent dfs;
+    FastDfsClientComponent dfs;
+
     @Value("${fastdfs.nginx-servers}")
-    private String serverUrl;
+    String serverUrl;
 
     @PostMapping("/add-property")
     @ApiOperation(value = "添加房屋产权")
@@ -81,28 +82,25 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
-    public JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDTO propertyDto) {
-        if (propertyUpdateService.updateFileRel(propertyDto))
-            return JsonVO.success("修改成功,附件项prrId为:"+propertyDto.getPrrId());
-        return JsonVO.fail("修改失败");
+    public JsonVO<String> modifyFileRel(String prrdId,MultipartFile file) {
+        return JsonVO.success("ok");
     }
 
     @ApiOperation(value = "审核房屋产权")
     @PostMapping("/check-property")
-    public JsonVO<String> checkProperty(@Validated @RequestBody PropertyDTO propertyDto) {
-
-        String prrId=propertyDto.getPrrId();
-
-        if (propertyUpdateService.checkPrr(propertyDto))
+    public JsonVO<String> checkProperty(@ApiParam(value = "产权登记Id", required = true)String prrId
+            ,@ApiParam(value = "审核状态", required = true)String state
+            ,String remark)
+    {
+        String msg=propertyUpdateService.checkPrr(prrId,state,remark);
+        if (msg==null)
             return JsonVO.success("审核成功,prrId为:"+prrId);
-        return JsonVO.fail("审核失败");
+        return JsonVO.fail(msg);
     }
 
 
     /**
      * 上传图片
-     * @param frontIdCardImage 上传的图片
-     * @return 图片的url
      */
     @ApiOperation("上传图片")
     @PostMapping("upload")

@@ -74,8 +74,10 @@ public interface PropertyUpdateMapper  {
      * 审核产权
      */
     @Update("update property_right_registration" +
-            " set state=1 where prr_id=#{prrId}")
-    void checkPrr(String prrId);
+            " set state=#{state}," +
+            " set remark=#{remark}" +
+            " where prr_id=#{prrId}")
+    void checkPrr(String prrId,String state,String remark);
 
     @Update("update business_property_right_registration" +
             " set state=1 where prr_id=#{prrId}")
@@ -113,6 +115,9 @@ public interface PropertyUpdateMapper  {
             " where prr_id=#{prrId}")
     void updatePrr(PropertyRightRegistration prr);
 
+    //修改产权登记
+    @Update("Insert  ")
+    void insertBPrr(String prrId, String state);
 
     /**
      * 修改附件项
@@ -152,5 +157,6 @@ public interface PropertyUpdateMapper  {
     @Select("select * from business_property_right_registration_detail" +
             " where prr_id =#{prrId}")
     BusinessPropertyRightRegistrationDetail selectBprrd(String prrId);
+
 
 }

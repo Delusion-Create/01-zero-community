@@ -7,6 +7,7 @@ import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
+import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -165,10 +166,6 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
         bprrd.setOperate("DEL");
 
-
-
-
-
         //首先获得bId
         try {
 
@@ -213,22 +210,22 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         }
     }
 
-
-
     /**
      * 审核产
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean checkPrr(PropertyDTO propertyDTO) {
+    public String checkPrr(String prrId,String state,String remark) {
 
-        String prrId= propertyDTO.getPrrId();
         //如果id不存在,则返回错误
-        if (propertyDetailQueryMapper.countById(prrId)==0) return false;
+        if (propertyDetailQueryMapper.countById(prrId)==0) return "id不存在";
         //存在,则进行审核,把prr和bprr表审核状态设置为1
-        propertyUpdateMapper.checkPrr(prrId);
-        propertyUpdateMapper.checkBPrr(prrId);
-        return true;
+        remark=remark+" ";
+        propertyUpdateMapper.checkPrr(prrId,state,remark);
+        BusinessPropertyRightRegistration bprr=propertyUpdateMapper.selectBprr(prrId);
+        bprr.setOperate(state);
+        bprr.setRemark(remark);
+        return null;
     }
 
     /**
