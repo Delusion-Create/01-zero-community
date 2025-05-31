@@ -29,12 +29,12 @@
 class PaymentAuditListQuery : public PageQuery
 {
 	DTO_INIT(PaymentAuditListQuery, PageQuery);
-	// 缴费单号
+	// 付费对象
 	API_DTO_FIELD_DEFAULT(String, payer_obj_type, ZH_WORDS_GETTER("paymentaudit.field.payer_obj_type"));
-	// 费用类型
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("paymentaudit.field.state"));
 	// 审核状态
-	API_DTO_FIELD_DEFAULT(String, object_id, ZH_WORDS_GETTER("paymentaudit.field.object_id"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("paymentaudit.field.state"));
+	// 房屋
+	API_DTO_FIELD_DEFAULT(String, value, ZH_WORDS_GETTER("paymentaudit.field.value"));
 };
 
 
@@ -42,6 +42,8 @@ class PaymentAuditListQuery : public PageQuery
 class PaymentAuditHistoryQuery : public PageQuery
 {
 	DTO_INIT(PaymentAuditHistoryQuery, PageQuery);
+	//费用id
+	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("paymentaudit.field.fee_id"));
 	// 开始时间
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("paymentaudit.field.start_time"));
 	// 结束时间

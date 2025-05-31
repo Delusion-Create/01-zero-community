@@ -171,7 +171,7 @@ paymentaudit:
   summary: 获取缴费历史列表
  field:
   payer_obj_type: 付费对象类型
-  obj_name: 房屋
+  value: 房屋
   fee_name: 费用项目
   cycles: 付费周期
   start_time: 开始时间 
@@ -196,6 +196,7 @@ paymentaudit:
   fee_detail_id: 缴费id
   prime_rate: 缴费方式
   status_cd: 状态
+  fee_id_a: 费用ID(非用户输入，系统自动输入)
 
 blue:
  refundauditlist:
