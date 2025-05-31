@@ -24,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -62,10 +63,14 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
                 .orderByDesc(NotePad::getCreateTime)
                 .page(page);
         List<NotePad> records = result.getRecords();
+        //map<id,title>
+        Map<String, String> notepadMap = records.stream().collect(Collectors.toMap(NotePad::getNoteId, NotePad::getTitle));
         //将数据集合转换为dto
         List<NotepadDTO> list = BeanUtil.copyToList(records, NotepadDTO.class);
         list = list.stream().map(dto->{
+            String content = notepadMap.get(dto.getNoteId());
             dto.setNoteTypeValue(dto.getNoteType().equals("1")? "其他" : "报修");
+            dto.setContent(content);
             return dto;
         }).collect(Collectors.toList());
         //封装返回
@@ -86,6 +91,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         log.info("开始新增业主反馈：{}",addNotepadDTO);
         //属性复制
         NotePad notepad = BeanUtil.copyProperties(addNotepadDTO, NotePad.class);
+        notepad.setTitle(addNotepadDTO.getContent());
         notepad.setState("W");
         //保存
         boolean flag = save(notepad);
@@ -108,6 +114,7 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
         }
         //属性复制
         NotePad notePad = BeanUtil.copyProperties(modifyNotepadDTO, NotePad.class);
+        notePad.setTitle(modifyNotepadDTO.getContent());
         //将状态设为进行中
         notePad.setState("W");
         //更新
