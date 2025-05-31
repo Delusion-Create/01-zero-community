@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
  * @author huicheng
  * @version 1.0.0
  */
+
 @RestController
 @RequestMapping("/reportcomponent")
 @Api(tags = "报表组件")
@@ -40,6 +41,7 @@ public class ReportComponentController implements ReportComponentApis {
         if(result!=null){
             return JsonVO.success(result);
         }
+
         return JsonVO.fail(null);
     }
 

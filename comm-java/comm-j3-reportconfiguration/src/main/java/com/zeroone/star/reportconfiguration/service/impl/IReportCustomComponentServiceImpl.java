@@ -48,6 +48,11 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
         if (StringUtils.isNotBlank(query.getName())) {
             wrapper.like("name", query.getName());
         }
+        if(StringUtils.isNotBlank(query.getComponentType()) && (query.getComponentType().equals("1001") ||
+                query.getComponentType().equals("2002")||query.getComponentType().equals("3003")||query.getComponentType().equals("4004"))
+                ||query.getComponentType().equals("5005")){
+            wrapper.eq("component_type", query.getComponentType());
+        }
 
         // 4. 执行查询并转换
 
@@ -70,10 +75,31 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     @Transactional
     @Override
     public String saveRCC(RCCAddDTO rcc) {
+        if(StringUtils.isBlank(rcc.getComponentType()) ||
+                !(rcc.getComponentType().equals("1001") ||
+                  rcc.getComponentType().equals("2002") ||
+                        rcc.getComponentType().equals("3003")||
+                        rcc.getComponentType().equals("4004"))||
+                rcc.getComponentType().equals("5005") ){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getComponentGroup()) || !
+                (rcc.getComponentGroup().equals("C") || rcc.getComponentGroup().equals("Q"))){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getQueryModel()) || !(rcc.getQueryModel().equals("1") || rcc.getQueryModel().equals("2"))){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getStatusCd()) || !(rcc.getStatusCd().equals("S") ||
+                rcc.getStatusCd().equals("1")|| rcc.getStatusCd().equals("0"))){
+            return "";
+        }
 
-        System.out.println(rcc);
         // 转换为DO并插入
         RCCDO rccDO = msRCCMapper.AddDTO_DO(rcc);
+
+
+
         if (rccMapper.insert(rccDO) <= 0) {
             return "";
         }
@@ -88,6 +114,25 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
      */
     @Override
     public String updateRCC(RCCDTO rcc) {
+        if(StringUtils.isBlank(rcc.getComponentType()) ||
+                !(rcc.getComponentType().equals("1001") ||
+                        rcc.getComponentType().equals("2002") ||
+                        rcc.getComponentType().equals("3003")||
+                        rcc.getComponentType().equals("4004"))||
+                rcc.getComponentType().equals("5005") ){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getComponentGroup()) || !
+                (rcc.getComponentGroup().equals("C") || rcc.getComponentGroup().equals("Q"))){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getQueryModel()) || !(rcc.getQueryModel().equals("1") || rcc.getQueryModel().equals("2"))){
+            return "";
+        }
+        if(StringUtils.isBlank(rcc.getStatusCd()) || !(rcc.getStatusCd().equals("S") ||
+                rcc.getStatusCd().equals("1")|| rcc.getStatusCd().equals("0"))){
+            return "";
+        }
         if (rcc == null || StringUtils.isBlank(rcc.getComponentId())) {
             return "";
         }
