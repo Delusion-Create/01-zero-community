@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
 /**
@@ -21,7 +22,8 @@ import java.time.LocalDateTime;
 @Data
 @ApiModel(value = "装修查询对象")
 public class RenovationQuery extends PageQuery {
-    @ApiModelProperty(value = "小区id", example = "2023052267100146")
+    @ApiModelProperty(value = "小区id", example = "2023052267100146", required = true)
+    @NotBlank(message = "小区id不能为空")
     private String communityId;
     @ApiModelProperty(value = "房屋名称", example = "1-1-1021")
     private String roomName;
@@ -42,4 +44,10 @@ public class RenovationQuery extends PageQuery {
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "装修结束时间", example = "2021-12-19 23:59:59")
     private LocalDateTime endTime;
+    @ApiModelProperty(value = "延期时间", example = "2021-12-19")
+    private String postponeTime;
+    @ApiModelProperty(value = "申请时间(创建时间)", example = "2021-12-19 23:59:59")
+    private LocalDateTime createTime;
+    @ApiModelProperty(value = "违规说明", example = "这是违规说明")
+    private String violationDesc;
 }
