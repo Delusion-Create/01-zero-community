@@ -8,6 +8,8 @@ import com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * <p>
@@ -26,5 +28,10 @@ public class BusinessFloorServiceImpl extends ServiceImpl<BusinessFloorMapper, B
     @Override
     public BusinessFloorDTO getFloorNumByCommunityIdAndFloorId(String communityId, String floorId) {
         return businessFloorMapper.getFloorNumByCommunityIdAndFloorId(communityId, floorId);
+    }
+
+    @Override
+    public List<BusinessFloorDTO> getFloorDTOByCommunityId(String communityId) {
+        return businessFloorMapper.getFloorDTOByCommunityId(communityId);
     }
 }

@@ -1,5 +1,7 @@
 package com.zeroone.star.project.j5.community.building;
 
+import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
+import com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO;
 import com.zeroone.star.project.query.j5.community.building.BuildingRoomQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
@@ -23,4 +25,8 @@ public interface BuildingApis {
      */
 
     public JsonVO<List<BuildingRoomVO>> queryRoomStructure(BuildingRoomQuery query);
+
+    public JsonVO<List<BusinessFloorDTO>> queryFloorStructure(String communityId);
+
+    public JsonVO<List<BuildingUnitDTO>> queryRoomStructureByFloorId(String floorId);
 }

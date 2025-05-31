@@ -15,9 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 /**
  * <p>
@@ -65,38 +63,61 @@ public class BuildingController implements BuildingApis {
         //floorNum
         BusinessFloorDTO  businessFloorDTO = businessFloor.getFloorNumByCommunityIdAndFloorId(query.getCommunityId(), buildingUnitDTO.getFloorId());
         //获取各个房间的信息
-        List<BuildingRoomDTO> buildingRoomDTO = buildingRoom.getRoomsByCommunityIdAndUnitId(query.getCommunityId(), query.getUnitId());
+        List<BuildingRoomDTO> buildingRoomDTOList = buildingRoom.getRoomsByCommunityIdAndUnitId(query.getCommunityId(), query.getUnitId());
         //面对情况1 当小区id和单元id查询时候，但是获取的为空，则返回空
         List<BuildingRoomVO> buildingRoomVOList = new ArrayList<>();
-        if(buildingRoomDTO.isEmpty()){
+        if(buildingRoomDTOList.isEmpty()){
             return JsonVO.success(buildingRoomVOList);
         }
-        for(BuildingRoomDTO info: buildingRoomDTO){
+        Map<String, TDictDTO> tDictMap = new HashMap<>();
+        //都不能批量处理 否则会 未销售 已入住 已交房 装修中 只给4个状态数据 但有9个查询
+        //只能对用map进行简单的优化
+        //[发现这个obj_id存在的数据可能会没有数据 不能批量处理 比如有房子id 但是该表可能没有对应obj_id]
+//        //其次批量获取roomId
+//        List<String> roomIdList = buildingRoomDTO.stream()
+//                        .map(BuildingRoomDTO::getRoomId)
+//                        .collect(Collectors.toList());
+//        //获取当前每个房子的欠费状况
+
+
+        //批量获取
+        for(int i = 0; i < buildingRoomDTOList.size(); i++){
             BuildingRoomVO  buildingRoomVO = new BuildingRoomVO();
+            //赋值unitDTO FloorDTO RoomDTO_common 以及当前状态
             toSet.setInfo_BuildingUnitDTO(buildingRoomVO, buildingUnitDTO);
             toSet.setInfo_BusinessFloorDTO(buildingRoomVO, businessFloorDTO);
-            toSet.setInfo_BuildingRoomDTO_common(buildingRoomVO, info);
-            //获取当前状态信息
-            TDictDTO tDictDTO = tDict.getNameByState(info.getState());
-            toSet.setInfo_TDictDTO(buildingRoomVO, tDictDTO);
-            //获取账单信息
-            FeeReceiptDTO feeReceiptDTO = feeReceipt.getFeeReceiptByRoomId(info.getRoomId());
+            toSet.setInfo_BuildingRoomDTO_common(buildingRoomVO, buildingRoomDTOList.get(i));
+           //先查询是否有无 无则map加入一个 有则那现成的
+            String state = buildingRoomVO.getState();
+            TDictDTO tDictDTO = tDictMap.get(state);
+            if(tDictDTO == null){
+                tDictDTO = tDict.getNameByState(state);
+                tDictMap.put(state, tDictDTO);
+                toSet.setInfo_TDictDTO(buildingRoomVO, tDictDTO);
+            }
+            else{
+                toSet.setInfo_TDictDTO(buildingRoomVO, tDictDTO);
+            }
+
+            //获取feeReceiptDTO
+            FeeReceiptDTO feeReceiptDTO = feeReceipt.getFeeReceiptByRoomId(buildingRoomVO.getRoomId());
             if(feeReceiptDTO == null){
                 buildingRoomVO.setOweAmount(BigDecimal.valueOf(0.0));
             }else{
                 toSet.setInfo_FeeReceiptDTO(buildingRoomVO, feeReceiptDTO);
             }
-
+            //是否继续
             if(tDictDTO.getStateName() == "未出售"){
-                continue;
-            }
-            //获取当前用户信息 并赋值给BuildingRoomVO
-            //可能存在一个房间 多个业主id
-            BuildingOwnerRoomRelDTO buildingOwnerRoomRelDTO = buildingOwnerRoomRel.getByRoomId(info.getRoomId());
-            if(buildingOwnerRoomRelDTO == null){
                 buildingRoomVOList.add(buildingRoomVO);
                 continue;
             }
+            //获取当前用户信息 并赋值给BuildingRoomVO 因为存在多个业主id 只截取一个id
+            BuildingOwnerRoomRelDTO buildingOwnerRoomRelDTO = buildingOwnerRoomRel.getByRoomId(buildingRoomVO.getRoomId());
+            if(buildingOwnerRoomRelDTO == null) {
+                buildingRoomVOList.add(buildingRoomVO);
+                continue;
+            }
+            //是否存在这个业主id
             BuildingOwnerDTO buildingOwnerDTO = buildingOwnerService.getOwnerInfoByOwnerId(buildingOwnerRoomRelDTO.getOwnerId());
             if(buildingOwnerDTO == null){
                 buildingRoomVOList.add(buildingRoomVO);
@@ -111,13 +132,31 @@ public class BuildingController implements BuildingApis {
                 .thenComparingInt(info -> Integer.parseInt(info.getRoomNum()))
         );
         //赋值分页字段 后期可能要修改
-        for(BuildingRoomVO info: buildingRoomVOList){
-            info.setRecords(0);
-            info.setPage(-1);
-            info.setTotal(0);
-            info.setRow(0);
-        }
+
+
         return JsonVO.success(buildingRoomVOList);
+    }
+
+    @ApiOperation("获取指定小区结构")
+    @GetMapping("query-business-floor")
+    @Override
+    public JsonVO<List<BusinessFloorDTO>> queryFloorStructure(String communityId) {
+        if(communityId == null){
+            return JsonVO.fail(null);
+        }
+        List<BusinessFloorDTO> businessFloorDTOList = businessFloor.getFloorDTOByCommunityId(communityId);
+        return JsonVO.success(businessFloorDTOList);
+    }
+
+    @ApiOperation("获取指定社区楼栋结构")
+    @GetMapping("query-building-unit")
+    @Override
+    public JsonVO<List<BuildingUnitDTO>> queryRoomStructureByFloorId(String floorId) {
+        if(floorId == null){
+             return JsonVO.fail(null);
+        }
+        List<BuildingUnitDTO > buildingUnitDTOList = buildingUnit.getUnitInfoByFloorId(floorId);
+        return JsonVO.success(buildingUnitDTOList);
     }
 }
 

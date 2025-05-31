@@ -6,6 +6,8 @@ import com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * <p>
  *  Mapper 接口
@@ -24,4 +26,10 @@ public interface BusinessFloorMapper extends BaseMapper<BusinessFloor> {
      */
     BusinessFloorDTO getFloorNumByCommunityIdAndFloorId(String communityId, String floorId);
 
+     /**
+     * 根据 communityId 获取楼层信息
+     * @param communityId 社区ID
+     * @return 列表包含 floorNum 的 BusinessFloorDTO 列表
+     */
+    List<BusinessFloorDTO> getFloorDTOByCommunityId(String communityId);
 }

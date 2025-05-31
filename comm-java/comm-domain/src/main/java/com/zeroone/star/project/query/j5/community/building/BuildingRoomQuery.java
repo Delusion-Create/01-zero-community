@@ -11,7 +11,6 @@ import javax.validation.constraints.NotBlank;
 @Data
 @ApiModel("楼栋结构图传输对象")
 public class BuildingRoomQuery extends PageQuery {
-
     @ApiModelProperty(value = "单元id", example = "742023120517690335")
     @NotBlank(message = "单元不能为空")
     private String unitId;

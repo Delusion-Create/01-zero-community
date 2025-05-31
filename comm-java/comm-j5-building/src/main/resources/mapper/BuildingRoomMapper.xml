@@ -6,17 +6,7 @@
         SELECT
             room_id AS roomId,
             room_num AS roomNum,
-            room_area AS roomArea,
-            room_rent AS roomRent,
-            room_type AS roomType,
-            room_sub_type AS roomSubType,
             layer,
-            built_up_area AS builtUpArea,
-            fee_coefficient AS feeCoefficient,
-            section,
-            status_cd AS statusCd,
-            apartment,
-            create_time AS createTime,
             state,
             community_id AS communityId,
             unit_id AS unitId
