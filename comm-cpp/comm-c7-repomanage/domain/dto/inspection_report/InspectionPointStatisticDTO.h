@@ -29,6 +29,10 @@ class InspectionPointStatisticDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, inspectionPointName, ZH_WORDS_GETTER("inspection-report.field.point-id"));
 	//小区巡检职工及状态
 	API_DTO_FIELD_DEFAULT(List<MaintenanceMasterDTO::Wrapper>, staffs, ZH_WORDS_GETTER("inspection-report.field.masters"));
+	// 添加构造函数确保列表初始化
+	InspectionPointStatisticDTO() {
+		staffs = List<MaintenanceMasterDTO::Wrapper>::createShared();
+	}
 };
 
 

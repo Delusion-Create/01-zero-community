@@ -11,7 +11,7 @@ InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController:
 	// 查询数据
 	auto result = service.listAll(query);
 	// 响应结果
-	auto jvo = InspectionPointStatisticJsonVO::createShared();
+	auto jvo = InspectionPointStatisticPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
 }

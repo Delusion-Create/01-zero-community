@@ -7,6 +7,7 @@
 
 std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionPointStatisticQuery::Wrapper& query, SqlParams& params)
 {
+    cout << "正在构建WHERE语句" << endl;
 	cout << query->startDate.getValue("") << " " << query->deadline.getValue("") << endl;
 	std::stringstream sqlCondition;
 	sqlCondition << " AND 1=1 ";
@@ -24,11 +25,13 @@ std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionP
 		SQLPARAMS_PUSH(params, "s", std::string, query->deadline.getValue(""));
 	}
 	return sqlCondition.str();
+    cout << "构建完成" << endl;
 }
 
 std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPage(
     const InspectionPointStatisticQuery::Wrapper& query)
 {
+    cout << "正在执行sql语句" << endl;
     SqlParams params;
     // 预生成条件字符串避免重复调用
     std::string condition = queryConditionBuilder(query, params);
@@ -75,7 +78,7 @@ std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPag
         << "WHERE ips.staff_name IS NOT NULL "
         << "AND t.status_cd = '0' ";
 
-    // 安全添加community_id参数[4](@ref)
+    // 安全添加community_id参数
     if (query->community_id) {
         sql << "AND t.community_id = ? ";
         SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
@@ -105,7 +108,7 @@ uint64_t InspectionPointStatisticDAO::count(const InspectionPointStatisticQuery:
     SqlParams params;
     std::stringstream sql;
 
-    sql << "SELECT COUNT(DISTINCT t.inspection_id) "  // 修正统计逻辑
+    sql << "SELECT COUNT(DISTINCT t.inspection_id) "  
         << "FROM inspection_point t "
         << "LEFT JOIN inspection_route_point_rel irpr ON t.inspection_id = irpr.inspection_id "
         << "LEFT JOIN inspection_plan ip ON ip.inspection_route_id = irpr.inspection_route_id "
