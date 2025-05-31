@@ -13,10 +13,11 @@ import javax.validation.constraints.NotBlank;
 public class RepairTypeQuery extends PageQuery {
 
 
-    @ApiModelProperty(value = "社区id" , example = "2023052267100146")
+    @ApiModelProperty(value = "社区id" , example = "2023052267100146" ,required = true)
     @NotBlank(message = "社区id不能为空")
     private String communityId;
-    @ApiModelProperty(value = "是否公共区" , example = "F")
+    @ApiModelProperty(value = "是否公共区 T为是 F为否" , example = "F" ,required = true)
+    @NotBlank( message = "区域类型不能为空")
     private String publicArea;
 
 }

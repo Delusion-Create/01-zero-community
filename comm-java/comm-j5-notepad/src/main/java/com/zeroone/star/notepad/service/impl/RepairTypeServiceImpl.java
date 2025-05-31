@@ -10,7 +10,6 @@ import com.zeroone.star.notepad.service.RepairTypeService;
 import com.zeroone.star.project.dto.j5.community.notepad.RepairTypeDTO;
 import com.zeroone.star.project.query.j5.community.notepad.RepairTypeQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.util.List;
