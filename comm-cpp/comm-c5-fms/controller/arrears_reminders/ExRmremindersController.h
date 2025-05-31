@@ -6,7 +6,6 @@
 
 #include "domain/vo/arrears_reminders/ExRmremindersVO.h"
 #include "domain/dto/arrears_reminders/ExRmremindersDTO.h"
-#include "domain/query/arrears_reminders/ExRmremindersQuery.h"
 
 #include "domain/vo/BaseJsonVO.h"
 
@@ -29,7 +28,7 @@ public:  // 定义接口
 		//ui的显示
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("axing.payremind"), Void);
 		//参数的描述
-		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("axing.download.summary"), "payremind.xlsx", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("axing.download.summary"), "payremind.xlsx", false);
 		//加凭证
 		API_DEF_ADD_AUTH();
 	}

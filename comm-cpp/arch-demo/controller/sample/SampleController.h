@@ -110,7 +110,7 @@ public:
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("sample.delete.summary"), removeSample, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/sample", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
+	 API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/sample", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
 
 	// 3.1 定义测试声明式服务调用的接口1描述
 	ENDPOINT_INFO(queryOne) {

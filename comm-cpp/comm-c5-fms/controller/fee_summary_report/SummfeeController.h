@@ -20,23 +20,15 @@ class SummfeeController : public oatpp::web::server::api::ApiController // 1 ¼Ì³
 public:  // ¶¨Òå½Ó¿Ú
 	// 3.1 ¶¨Òå·ÖÒ³²éÑ¯½Ó¿ÚÃèÊö
 	ENDPOINT_INFO(queryAll) {
-	
+
 		// ¶¨Òå½Ó¿ÚÃèÊöºÍÏìÓ¦¸ñÊ½
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("axing.summary"), FeeSummaryPageJsonVO::Wrapper);
-
+		API_DEF_ADD_AUTH();
 		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
 		API_DEF_ADD_PAGE_PARAMS();
 		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
 		// Ê±¼ä
-		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("fee.summary.create_time"),"0-0-0 0:0:0",false);
-		// ·ÑÓÃÏîid
-		API_DEF_ADD_QUERY_PARAMS(String, "obj_id", ZH_WORDS_GETTER("fee.summary.obj_id"), "0000000000000000000", false);
-		// ·ÑÓÃÏîÃû³Æ
-		API_DEF_ADD_QUERY_PARAMS(String, "obj_name", ZH_WORDS_GETTER("fee.summary.obj_name"),"NULL",false);
-		// Ó¦ÊÕ½ğ¶î£¨µ¥Î»£ºÔª£©
-		API_DEF_ADD_QUERY_PARAMS(String, "receivable_amount", ZH_WORDS_GETTER("fee.summary.receivable_amount"),"000.00",false);
-		// ÊµÊÕ½ğ¶î£¨µ¥Î»£ºÔª£©
-		API_DEF_ADD_QUERY_PARAMS(String, "amount", ZH_WORDS_GETTER("fee.summary.amount"),"000.00",false);
+		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("axing.summ.create_time"), "2025-3-20", false);
 
 	}
 	// 3.2 ¶¨Òå²éÑ¯½Ó¿Ú´¦Àí
@@ -50,7 +42,7 @@ private:  // ¶¨Òå½Ó¿ÚÖ´ĞĞº¯Êı
 
 	// 3.3 ÑİÊ¾·ÖÒ³²éÑ¯Êı¾İ
 	FeeSummaryPageJsonVO::Wrapper execQueryAll(const SummfeeQuery::Wrapper& query);
-	
+
 };
 
 // 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
