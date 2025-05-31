@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.menumana.entity.EasyMenu;
 import com.zeroone.star.menumana.entity.UserMenu;
 import com.zeroone.star.menumana.mapper.ICommonMenuMapper;
+import com.zeroone.star.menumana.mapper.MsCommonMenuMapper;
 import com.zeroone.star.menumana.service.ICommonMenuService;
 import com.zeroone.star.project.components.user.UserDTO;
 import com.zeroone.star.project.components.user.UserHolder;
@@ -17,6 +18,7 @@ import com.zeroone.star.project.dto.j1.menumana.commonmenu.CommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.MixMenuDTO;
 import com.zeroone.star.project.query.j1.menumana.commonmenu.CommonMenuQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -43,12 +45,12 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
     UserHolder userHolder;
 
 
-
+    @SneakyThrows
     @Override
-    public PageDTO<CommonMenuDTO> listAllCommonMenu(CommonMenuQuery query)  throws Exception{
+    public PageDTO<CommonMenuDTO> listAllCommonMenu(CommonMenuQuery query)  {
         Page<UserMenu> page = new Page<>(query.getPageIndex(),query.getPageSize());
         UserDTO currentUser = userHolder.getCurrentUser();
-        String staffId = currentUser.getId().toString();
+        String staffId = currentUser.getId();
         QueryWrapper<UserMenu> wrapper = new QueryWrapper<>();
         wrapper.eq("staff_id",staffId);
         wrapper.orderBy(true,true,"seq");
@@ -57,15 +59,18 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
         return PageDTO.create(pageResult,src -> ms.commonMenuToDto(src));
     }
 
+    @SneakyThrows
     @Override
-    public List<MixMenuDTO> listMixMenu() throws Exception {
+    public List<MixMenuDTO> listMixMenu() {
         UserDTO currentUser = userHolder.getCurrentUser();
-        String userId = currentUser.getId().toString();
-        String pId = iCommonMenuMapper.selectPId(userId);
-        System.out.println(pId);
-        List<EasyMenu> menuList = iCommonMenuMapper.listMenuName(pId);
+        String userId = currentUser.getId();
+        List<String> urls = iCommonMenuMapper.pIdSelectUrl(userId);
+        String url1 = urls.get(0);
+        String[] split = url1.split("/");
+        String url = split[2];
+        List<EasyMenu> newEasy = iCommonMenuMapper.selectByUrl(url);
         List<MixMenuDTO> mixNameList = new ArrayList<>();
-        for (EasyMenu easyMenu:menuList){
+        for (EasyMenu easyMenu:newEasy){
             String gId = easyMenu.getGId();
             String groupName = iCommonMenuMapper.selectGroupName(gId);
             String mixName = groupName+"-"+easyMenu.getName();
@@ -76,10 +81,11 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
         return mixNameList;
     }
 
+    @SneakyThrows
     @Override
-    public String addMenu(@RequestBody AddCommonMenuDTO addCommonMenuDTO) throws Exception {
+    public String addMenu(@RequestBody AddCommonMenuDTO addCommonMenuDTO) {
         UserDTO currentUser = userHolder.getCurrentUser();
-        String userId = currentUser.getId().toString();
+        String userId = currentUser.getId();
         String mixName = addCommonMenuDTO.getMixName();
         String[] splitName = mixName.split("-");
         String name = splitName[1];
