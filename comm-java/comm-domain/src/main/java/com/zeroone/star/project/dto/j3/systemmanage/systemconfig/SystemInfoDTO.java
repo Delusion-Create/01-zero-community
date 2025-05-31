@@ -2,7 +2,6 @@ package com.zeroone.star.project.dto.j3.systemmanage.systemconfig;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -14,7 +13,7 @@ import java.io.Serializable;
 @Setter
 @ToString
 @ApiModel("系统配置修改数据对象")
-public class SystemInfoDto implements Serializable {
+public class SystemInfoDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
