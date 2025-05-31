@@ -15,4 +15,19 @@ public interface RedisConstant {
      * 角色资源映射Map的key
      */
     String RESOURCE_ROLES_MAP = "AUTH:RESOURCE_ROLES";
+    
+    /**
+     * 平台统计数据缓存键前缀
+     */
+    String CACHE_PLATFORM_STATISTICS = "db:platform:statistics";
+    
+    /**
+     * 小区缴费统计数据缓存键前缀
+     */
+    String CACHE_COMMUNITY_PAYMENT = "db:community:payment";
+    
+    /**
+     * 小区报修统计数据缓存键前缀
+     */
+    String CACHE_COMMUNITY_REPAIR = "db:community:repair";
 }

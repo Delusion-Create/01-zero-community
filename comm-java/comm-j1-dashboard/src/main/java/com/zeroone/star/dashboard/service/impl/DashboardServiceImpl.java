@@ -1,16 +1,14 @@
 package com.zeroone.star.dashboard.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import com.zeroone.star.dashboard.entity.*;
 import com.zeroone.star.dashboard.mapper.*;
 import com.zeroone.star.dashboard.service.DashboardService;
+import com.zeroone.star.project.constant.RedisConstant;
 import com.zeroone.star.project.vo.j1.dashboard.data.CommunityPaymentStatisticsVO;
 import com.zeroone.star.project.vo.j1.dashboard.data.CommunityRepairStatisticsVO;
 import com.zeroone.star.project.vo.j1.dashboard.data.PlatformStatisticsVO;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
@@ -18,11 +16,10 @@ import org.springframework.util.DigestUtils;
 import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -36,31 +33,10 @@ public class DashboardServiceImpl implements DashboardService {
     private SCommunityMapper communityMapper;
 
     @Resource
-    private BuildingOwnerMapper ownerMapper;
-
-    @Resource
-    private BuildingRoomMapper roomMapper;
-
-    @Resource
-    private OwnerCarMapper carMapper;
-
-    @Resource
-    private SStoreMapper storeMapper;
-
-    @Resource
     private PayFeeMapper payFeeMapper;
 
     @Resource
-    private PayFeeDetailMapper payFeeDetailMapper;
-
-    @Resource
     private RRepairPoolMapper repairMapper;
-
-    @Resource
-    private InspectionTaskMapper inspectionMapper;
-
-    @Resource
-    private ComplaintMapper complaintMapper;
 
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
@@ -72,18 +48,58 @@ public class DashboardServiceImpl implements DashboardService {
                     .expireAfterWrite(5L, TimeUnit.MINUTES)
                     .build();
 
-    // 缓存键前缀
-    private static final String CACHE_PLATFORM_STATISTICS = "db:platform:statistics";
-    private static final String CACHE_COMMUNITY_PAYMENT = "db:community:payment";
-    private static final String CACHE_COMMUNITY_REPAIR = "db:community:repair";
-
-    // 设置随机过期时间
+    // 缓存相关常量
     private static final Random RANDOM = new Random();
+    // 基础缓存时间（秒）
+    private static final int BASE_CACHE_EXPIRE_TIME = 1500;
+    // 随机时间范围（秒）
+    private static final int CACHE_EXPIRE_RANGE = 600;
 
+    /**
+     * 生成每日缓存键
+     *
+     * @param prefix
+     * @return
+     */
     private String generateDailyCacheKey(String prefix) {
         String dateStr = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
         String hashKey = DigestUtils.md5DigestAsHex(dateStr.getBytes());
         return String.format("%s:%s", prefix, hashKey);
+    }
+
+    /**
+     * 安全地将Object转换为int值
+     *
+     * @param value
+     * @return
+     */
+    private int safeToInt(Object value) {
+        if (value == null) {
+            return 0;
+        }
+        if (value instanceof Number) {
+            return ((Number) value).intValue();
+        }
+        return 0;
+    }
+
+    /**
+     * 安全地将Object转换为double值
+     *
+     * @param value
+     * @return
+     */
+    private double safeToDouble(Object value) {
+        if (value == null) {
+            return 0.0;
+        }
+        if (value instanceof BigDecimal) {
+            return ((BigDecimal) value).doubleValue();
+        }
+        if (value instanceof Number) {
+            return ((Number) value).doubleValue();
+        }
+        return 0.0;
     }
 
     /**
@@ -111,7 +127,7 @@ public class DashboardServiceImpl implements DashboardService {
                     // 重新获取数据
                     cacheValue = dataSupplier.get();
                     // 更新缓存
-                    int cacheExpireTime = 1500 + RANDOM.nextInt(600);
+                    int cacheExpireTime = BASE_CACHE_EXPIRE_TIME + RANDOM.nextInt(CACHE_EXPIRE_RANGE);
                     redisTemplate.opsForValue().set(cacheKey, cacheValue, cacheExpireTime, TimeUnit.SECONDS);
                 } else {
                     // 正常类型转换
@@ -130,7 +146,7 @@ public class DashboardServiceImpl implements DashboardService {
         cacheValue = dataSupplier.get();
 
         // 将结果存入Redis和本地缓存
-        int cacheExpireTime = 1500 + RANDOM.nextInt(600);
+        int cacheExpireTime = BASE_CACHE_EXPIRE_TIME + RANDOM.nextInt(CACHE_EXPIRE_RANGE);
         redisTemplate.opsForValue().set(cacheKey, cacheValue, cacheExpireTime, TimeUnit.SECONDS);
         LOCAL_CACHE.put(cacheKey, cacheValue);
 
@@ -140,85 +156,38 @@ public class DashboardServiceImpl implements DashboardService {
 
     /**
      * 获取平台统计数据
+     * 已优化：使用分离的高效查询，避免子查询性能问题
      *
      * @return 平台统计数据VO
      */
     @Override
     public PlatformStatisticsVO getPlatformStatistics() {
-        String cacheKey = generateDailyCacheKey(CACHE_PLATFORM_STATISTICS);
+        String cacheKey = generateDailyCacheKey(RedisConstant.CACHE_PLATFORM_STATISTICS);
 
         return getFromMultilevelCache(cacheKey, () -> {
-            // 缓存未命中时，执行此方法体查询数据库
             PlatformStatisticsVO vo = new PlatformStatisticsVO();
 
-            // 小区数量（状态为正常的小区）
-            QueryWrapper<SCommunity> communityQueryWrapper = new QueryWrapper<>();
-            communityQueryWrapper.eq("status_cd", "0");
-            vo.setCommunityCount(Math.toIntExact(communityMapper.selectCount(communityQueryWrapper)));
+            // 1. 基础统计数据（简单高效的单表查询）
+            vo.setCommunityCount(safeToInt(communityMapper.getCommunityCount()));
+            vo.setOwnerCount(safeToInt(communityMapper.getOwnerCount()));
+            vo.setCarCount(safeToInt(communityMapper.getCarCount()));
 
-            // 业主数（只统计类型为"业主本人"的记录）
-            QueryWrapper<BuildingOwner> ownerQueryWrapper = new QueryWrapper<>();
-            ownerQueryWrapper.eq("status_cd", "0")
-                    .eq("owner_type_cd", "1001");
-            vo.setOwnerCount(Math.toIntExact(ownerMapper.selectCount(ownerQueryWrapper)));
+            // 2. 房屋统计数据（合并同表查询）
+            Map<String, Object> houseStats = communityMapper.getHouseStatistics();
+            vo.setHouseCount(safeToInt(houseStats.get("house_count")));
+            vo.setCommercialHouseCount(safeToInt(houseStats.get("commercial_house_count")));
 
-            // 物业数（从商户表中筛选类型为物业的记录）
-            QueryWrapper<SStore> propertyQueryWrapper = new QueryWrapper<>();
-            propertyQueryWrapper.eq("status_cd", "0")
-                    .eq("store_type_cd", "800900000001"); // 物业公司类型编码
-            vo.setPropertyCount(Math.toIntExact(storeMapper.selectCount(propertyQueryWrapper)));
+            // 3. 商户统计数据（合并同表查询）
+            Map<String, Object> storeStats = communityMapper.getStoreStatistics();
+            vo.setPropertyCount(safeToInt(storeStats.get("property_count")));
+            vo.setBusinessCount(safeToInt(storeStats.get("business_count")));
+            vo.setShopCount(safeToInt(storeStats.get("shop_count")));
 
-            // 车辆数（状态为正常的车辆）
-            QueryWrapper<OwnerCar> carQueryWrapper = new QueryWrapper<>();
-            carQueryWrapper.eq("status_cd", "0");
-            vo.setCarCount(Math.toIntExact(carMapper.selectCount(carQueryWrapper)));
-
-            // 商家数（从商户表中统计所有非物业公司的商户）
-            QueryWrapper<SStore> businessQueryWrapper = new QueryWrapper<>();
-            businessQueryWrapper.eq("status_cd", "0")
-                    .ne("store_type_cd", "800900000001"); // 非物业公司
-            vo.setBusinessCount(Math.toIntExact(storeMapper.selectCount(businessQueryWrapper)));
-
-            // 店铺数（商户表中的店铺类型）
-            QueryWrapper<SStore> shopQueryWrapper = new QueryWrapper<>();
-            shopQueryWrapper.eq("status_cd", "0")
-                    .eq("store_type_cd", "800900000003"); // 店铺类型编码
-            vo.setShopCount(Math.toIntExact(storeMapper.selectCount(shopQueryWrapper)));
-
-            // 房屋数（状态为正常的房屋）
-            QueryWrapper<BuildingRoom> roomQueryWrapper = new QueryWrapper<>();
-            roomQueryWrapper.eq("status_cd", "0");
-            vo.setHouseCount(Math.toIntExact(roomMapper.selectCount(roomQueryWrapper)));
-
-            // 商铺数（房屋表中的商铺类型）
-            QueryWrapper<BuildingRoom> commercialQueryWrapper = new QueryWrapper<>();
-            commercialQueryWrapper.eq("status_cd", "0")
-                    .eq("room_type", "2020602"); // 商铺类型编码
-            vo.setCommercialHouseCount(Math.toIntExact(roomMapper.selectCount(commercialQueryWrapper)));
-
-            // 获取今天的开始时间和结束时间
-            LocalDateTime todayStart = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
-            LocalDateTime todayEnd = LocalDateTime.of(LocalDate.now(), LocalTime.MAX);
-
-            // 今日缴费数
-            QueryWrapper<PayFee> payFeeQueryWrapper = new QueryWrapper<>();
-            payFeeQueryWrapper.between("create_time", todayStart, todayEnd);
-            vo.setTodayPaymentCount(Math.toIntExact(payFeeMapper.selectCount(payFeeQueryWrapper)));
-
-            // 今日报修数
-            QueryWrapper<RRepairPool> repairQueryWrapper = new QueryWrapper<>();
-            repairQueryWrapper.between("create_time", todayStart, todayEnd);
-            vo.setTodayRepairCount(Math.toIntExact(repairMapper.selectCount(repairQueryWrapper)));
-
-            // 今日巡检数
-            QueryWrapper<InspectionTask> inspectionQueryWrapper = new QueryWrapper<>();
-            inspectionQueryWrapper.between("create_time", todayStart, todayEnd);
-            vo.setTodayInspectionCount(Math.toIntExact(inspectionMapper.selectCount(inspectionQueryWrapper)));
-
-            // 今日投诉数
-            QueryWrapper<Complaint> complaintQueryWrapper = new QueryWrapper<>();
-            complaintQueryWrapper.between("create_time", todayStart, todayEnd);
-            vo.setTodayComplaintCount(Math.toIntExact(complaintMapper.selectCount(complaintQueryWrapper)));
+            // 4. 今日统计数据（简单高效的单表查询）
+            vo.setTodayPaymentCount(safeToInt(communityMapper.getTodayPaymentCount()));
+            vo.setTodayRepairCount(safeToInt(communityMapper.getTodayRepairCount()));
+            vo.setTodayInspectionCount(safeToInt(communityMapper.getTodayInspectionCount()));
+            vo.setTodayComplaintCount(safeToInt(communityMapper.getTodayComplaintCount()));
 
             return vo;
         });
@@ -226,51 +195,25 @@ public class DashboardServiceImpl implements DashboardService {
 
     /**
      * 获取小区缴费统计数据
+     * 已优化：使用JOIN查询避免N+1问题
      *
      * @return 小区缴费统计数据VO列表
      */
     @Override
     public List<CommunityPaymentStatisticsVO> getCommunityPaymentStatistics() {
-        String cacheKey = generateDailyCacheKey(CACHE_COMMUNITY_PAYMENT);
+        String cacheKey = generateDailyCacheKey(RedisConstant.CACHE_COMMUNITY_PAYMENT);
 
         return getFromMultilevelCache(cacheKey, () -> {
-            // 缓存未命中时，执行此方法体查询数据库
-            // 获取所有状态为正常的小区信息
-            QueryWrapper<SCommunity> communityQueryWrapper = new QueryWrapper<>();
-            communityQueryWrapper.eq("status_cd", "0");
-            List<SCommunity> communities = communityMapper.selectList(communityQueryWrapper);
-            List<CommunityPaymentStatisticsVO> voList = new ArrayList<>();
+            // 使用优化的JOIN查询，一次性获取所有小区的缴费统计数据
+            List<Map<String, Object>> statisticsData = payFeeMapper.getCommunityPaymentStatistics();
+            List<CommunityPaymentStatisticsVO> voList = new ArrayList<>(statisticsData.size());
 
-            for (SCommunity community : communities) {
+            for (Map<String, Object> data : statisticsData) {
                 CommunityPaymentStatisticsVO vo = new CommunityPaymentStatisticsVO();
-                vo.setCommunityName(community.getName());
-                vo.setCommunityId(community.getCommunityId());
-
-                // 查询该小区的缴费记录
-                QueryWrapper<PayFee> queryWrapper = new QueryWrapper<>();
-                queryWrapper.eq("community_id", community.getCommunityId())
-                        .eq("status_cd", "0");
-                List<PayFee> payFees = payFeeMapper.selectList(queryWrapper);
-
-                // 统计缴费次数
-                vo.setPaymentCount(payFees.size());
-
-                // 计算缴费总金额
-                double totalAmount = 0.0;
-                for (PayFee payFee : payFees) {
-                    QueryWrapper<PayFeeDetail> detailQueryWrapper = new QueryWrapper<>();
-                    detailQueryWrapper.eq("fee_id", payFee.getFeeId())
-                            .eq("status_cd", "0");
-                    List<PayFeeDetail> details = payFeeDetailMapper.selectList(detailQueryWrapper);
-                    for (PayFeeDetail detail : details) {
-                        BigDecimal amount = detail.getReceivableAmount();
-                        if (amount != null) {
-                            totalAmount += amount.doubleValue();
-                        }
-                    }
-                }
-                vo.setPaymentAmount(totalAmount);
-
+                vo.setCommunityId((String) data.get("community_id"));
+                vo.setCommunityName((String) data.get("community_name"));
+                vo.setPaymentCount(safeToInt(data.get("payment_count")));
+                vo.setPaymentAmount(safeToDouble(data.get("payment_amount")));
                 voList.add(vo);
             }
 
@@ -280,33 +223,24 @@ public class DashboardServiceImpl implements DashboardService {
 
     /**
      * 获取小区报修统计数据
+     * 已优化：使用JOIN查询避免N+1问题
      *
      * @return 小区报修统计数据VO列表
      */
     @Override
     public List<CommunityRepairStatisticsVO> getCommunityRepairStatistics() {
-        String cacheKey = generateDailyCacheKey(CACHE_COMMUNITY_REPAIR);
+        String cacheKey = generateDailyCacheKey(RedisConstant.CACHE_COMMUNITY_REPAIR);
 
         return getFromMultilevelCache(cacheKey, () -> {
-            // 缓存未命中时，执行此方法体查询数据库
-            // 获取所有状态为正常的小区
-            QueryWrapper<SCommunity> communityQueryWrapper = new QueryWrapper<>();
-            communityQueryWrapper.eq("status_cd", "0");
-            List<SCommunity> communities = communityMapper.selectList(communityQueryWrapper);
-            List<CommunityRepairStatisticsVO> voList = new ArrayList<>();
+            // 使用优化的JOIN查询，一次性获取所有小区的报修统计数据
+            List<Map<String, Object>> statisticsData = repairMapper.getCommunityRepairStatistics();
+            List<CommunityRepairStatisticsVO> voList = new ArrayList<>(statisticsData.size());
 
-            for (SCommunity community : communities) {
+            for (Map<String, Object> data : statisticsData) {
                 CommunityRepairStatisticsVO vo = new CommunityRepairStatisticsVO();
-                vo.setCommunityName(community.getName());
-                vo.setCommunityId(community.getCommunityId());
-
-                // 查询该小区的报修记录数量
-                QueryWrapper<RRepairPool> queryWrapper = new QueryWrapper<>();
-                queryWrapper.eq("community_id", community.getCommunityId())
-                        .eq("status_cd", "0");
-                int repairCount = Math.toIntExact(repairMapper.selectCount(queryWrapper));
-
-                vo.setRepairCount(repairCount);
+                vo.setCommunityId((String) data.get("community_id"));
+                vo.setCommunityName((String) data.get("community_name"));
+                vo.setRepairCount(safeToInt(data.get("repair_count")));
                 voList.add(vo);
             }
 
