@@ -6,13 +6,12 @@ definePage({
 	},
 });
 
-import { ref, computed, watch, useTemplateRef } from "vue";
+import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
 import ExpenseItemSettingForm from "./components/form.vue";
 
-// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
 const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
 
 interface 费用项设置_列表数据 {
@@ -370,8 +369,6 @@ function openDialog({ mode, row }: OpenDialogParams) {
 <template>
 	<section class="index-root">
 		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
-
-		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
