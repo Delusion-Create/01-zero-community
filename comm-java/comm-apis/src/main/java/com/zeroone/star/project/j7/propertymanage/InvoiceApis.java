@@ -6,7 +6,9 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.spring.web.json.Json;
 
 import java.util.List;
 
@@ -74,6 +76,13 @@ public interface InvoiceApis {
 //     */
 //    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
 
+    /**
+     * 发票详情-------查看发票
+     * @param applyId 发票申请ID
+     * @param communityId 社区ID
+     * @return 操作结果
+     */
+    ResponseEntity<byte[]> queryImage(String applyId, String communityId);
 
     /**
      * 登记发票

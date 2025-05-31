@@ -1,6 +1,10 @@
 package com.zeroone.star.propertymanage.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateTime;
+import cn.hutool.db.Page;
+import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
+import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
@@ -13,8 +17,14 @@ import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -28,9 +38,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 import java.util.List;
+
+import static com.alibaba.nacos.shaded.com.google.common.io.Files.asByteSink;
+import static com.alibaba.nacos.shaded.com.google.common.io.Files.getFileExtension;
 
 /**
  * @author neko
@@ -45,6 +60,9 @@ public class InvoiceController implements InvoiceApis {
 
     @Autowired
     private InvoiceService invoiceService;
+
+    @Resource
+    private FastDfsClientComponent fastDfsClientComponent;
 
     /**
      * 获取发票列表
@@ -192,4 +210,56 @@ public class InvoiceController implements InvoiceApis {
         return null;
     }
 
+    @SneakyThrows
+    @ApiOperation(value = "查看发票")
+    @GetMapping(value = "/download",produces = "image/png")
+    public ResponseEntity<byte[]> queryImage(String applyId, String communityId){
+        List<QueryInvoiceImageDTO> invoiceImages = invoiceService.listInvoiceImage(applyId, communityId);
+        List<byte[]> allImages = new ArrayList<>();
+        if (!invoiceImages.isEmpty()) {
+            for (QueryInvoiceImageDTO image : invoiceImages) {
+                String fullPath = image.getFileSaveName();
+                // 提取group部分
+                String[] partsgroup = fullPath.split("/");
+                String group = partsgroup.length > 0 ? partsgroup[0] : "";
+                // 提取storageId部分
+                String[] partstorageId = fullPath.split("/", 2);
+                String storageId = partstorageId.length > 1 ? partstorageId[1] : "";
+                // 打印结果或进行其他处理
+                System.out.println("Group: " + group);
+                System.out.println("StorageId: " + storageId);
+                byte[] bytes = fastDfsClientComponent.downloadFile(FastDfsFileInfo.builder().group(group).storageId(storageId).build());
+                if (bytes == null) {
+                    return ResponseEntity.notFound().build();
+                }
+                allImages.add( bytes);
+            }
+        }
+
+//            String fileExtension = getFileExtension(storageId); // 获取文件扩展名
+//
+//            MediaType mediaType;
+//            if ("jpg".equalsIgnoreCase(fileExtension) || "jpeg".equalsIgnoreCase(fileExtension)) {
+//                mediaType = MediaType.IMAGE_JPEG;
+//            } else if ("png".equalsIgnoreCase(fileExtension)) {
+//                mediaType = MediaType.IMAGE_PNG;
+//            } else {
+//                mediaType = MediaType.APPLICATION_OCTET_STREAM; // 其他格式作为默认
+//            }
+        String group = "group1";
+        String storageId = "M00/00/00/oYYBAGg5eKOAIMNnAAALrB8QMRI822.png";
+        byte[] bytes = fastDfsClientComponent.downloadFile(FastDfsFileInfo.builder().group(group).storageId(storageId).build());
+        if (bytes == null) {
+            return ResponseEntity.notFound().build();
+        }
+        //构建响应数据
+        HttpHeaders headers = new HttpHeaders();
+        String filename = "img-" + DateTime.now().toString("yyyyMMddHHmmssS") + ".png";
+        headers.setContentDispositionFormData("attachment", filename);
+        headers.setContentType(MediaType.IMAGE_PNG);
+
+        // 响应数据
+        return new ResponseEntity<>(bytes, headers,HttpStatus.CREATED);
+        //return null;
+    }
 }

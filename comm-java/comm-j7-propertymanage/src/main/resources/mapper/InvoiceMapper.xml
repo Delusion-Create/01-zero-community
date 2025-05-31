@@ -70,4 +70,14 @@
           and community_id = #{communityId}
     </select>
 
+    <select id="selectInvoiceImage"
+            resultType="com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceImageDTO">
+        SELECT DISTINCT fr.file_save_name
+        FROM invoice_apply ia
+                 JOIN file_rel fr ON ia.apply_id = fr.obj_id
+                 JOIN hc_file hf ON ia.community_id = hf.community_id
+        WHERE ia.apply_id = #{applyId}
+          AND ia.community_id = #{communityId};
+    </select>
+
 </mapper>

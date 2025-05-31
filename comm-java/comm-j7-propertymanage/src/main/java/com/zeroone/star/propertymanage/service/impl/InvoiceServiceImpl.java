@@ -5,10 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -25,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -218,6 +216,19 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     public List<AuditRecordsDTO> listAuditRecords(InvoiceDetailsQuery auditRecords) {
         return invoiceMapper.selectAuditRecords(auditRecords);
     }
+
+     /**
+     * 获取发票详情------查看发票
+     * @param applyId 申请ID
+     * @param communityId 小区ID
+     * @return fileSaveName
+     */
+    @Override
+    public List<QueryInvoiceImageDTO> listInvoiceImage(String applyId, String communityId) {
+        System.out.println(invoiceMapper.selectInvoiceImage(applyId, communityId));
+        return invoiceMapper.selectInvoiceImage(applyId, communityId);
+    }
+
 
 
 }

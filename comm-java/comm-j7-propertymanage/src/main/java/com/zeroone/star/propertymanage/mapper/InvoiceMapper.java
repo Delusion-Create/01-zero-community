@@ -2,10 +2,7 @@ package com.zeroone.star.propertymanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -51,5 +48,12 @@ public interface InvoiceMapper extends BaseMapper<Invoice> {
      * @return 审核记录
      */
     List<AuditRecordsDTO> selectAuditRecords(InvoiceDetailsQuery auditRecords);
+
+     /**
+     * 获取发票详情----发票图片
+     * @param
+     * @return 发票图片
+     */
+    List<QueryInvoiceImageDTO> selectInvoiceImage(@Param("applyId") String applyId, @Param("communityId") String communityId);
 
 }
