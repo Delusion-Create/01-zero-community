@@ -2,7 +2,6 @@ package com.zeroone.star.reportconfiguration.controller.component;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
 import com.zeroone.star.project.j3.reportconfiguration.component.ReportComponentApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.JsonVO;

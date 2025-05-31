@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCDO;
@@ -74,9 +73,6 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
         System.out.println(rcc);
         // 转换为DO并插入
         RCCDO rccDO = msRCCMapper.AddDTO_DO(rcc);
-        System.out.println("-----------------");
-        System.out.println(rccDO);
-        System.out.println("-----------------");
         if (rccMapper.insert(rccDO) <= 0) {
             return "";
         }
