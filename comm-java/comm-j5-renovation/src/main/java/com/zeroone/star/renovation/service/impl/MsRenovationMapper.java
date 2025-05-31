@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.j5.community.renovation.RenovationAddDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationDTO;
 import com.zeroone.star.renovation.entity.RoomRenovation;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * <p>

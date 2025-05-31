@@ -60,7 +60,8 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
         wrapper.orderBy(true, false, "r_id");
         // 查询数据
         Page<RoomRenovation> pageResult = baseMapper.selectPage(page, wrapper);
-        return PageDTO.create(pageResult, src -> ms.renovationToDTO(src));
+        return PageDTO.create(pageResult, this::convertToDTO);
+//        return PageDTO.create(pageResult, src -> ms.renovationToDTO(src));
     }
 
     @Override
@@ -71,5 +72,92 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
     @Override
     public boolean updateStatus(String rId, String state, String examineRemark) {
         return rm.updateStatus(rId, state, examineRemark);
+    }
+
+    /**
+     * 将实体转换为DTO并处理状态转换
+     * @param entity 实体类
+     * @return 返回DTO
+     */
+    private RenovationDTO convertToDTO(RoomRenovation entity) {
+        // 1. 使用MapStruct进行基本字段映射
+        RenovationDTO dto = ms.renovationToDTO(entity);
+
+        // 2. 处理状态转换（替换状态码为中文状态名）
+        String stateCode = entity.getState();
+        String stateName = convertStateCodeToName(stateCode);
+        String isViolationCode = entity.getIsViolation();
+        String isViolationName = convertIsViolationCodeToName(isViolationCode);
+        String isPostponeCode = entity.getIsPostpone();
+        String isPostponeName = convertIsPostponeCodeToName(isPostponeCode);
+
+        // 3. 设置状态名到DTO
+        dto.setState(stateName);
+        dto.setIsViolation(isViolationName);
+        dto.setIsPostpone(isPostponeName);
+
+        return dto;
+    }
+
+    /**
+     * state状态码转中文描述
+     * @param stateCode state
+     * @return 中文描述
+     */
+    private String convertStateCodeToName(String stateCode) {
+        if (StringUtils.isEmpty(stateCode)) return "";
+
+        switch (stateCode) {
+            case "1000":
+                return "待审核";
+            case "2000":
+                return "审核不通过";
+            case "3000":
+                return "装修中";
+            case "4000":
+                return "待验收";
+            case "5000":
+                return "验收成功";
+            case "6000":
+                return "验收失败";
+            default:
+                return "未知状态";
+        }
+    }
+
+    /**
+     * 是否违规状态码转中文描述
+     * @param isViolationCode Y或者N
+     * @return 中文描述
+     */
+    private String convertIsViolationCodeToName(String isViolationCode) {
+        if (StringUtils.isEmpty(isViolationCode)) return "";
+
+        switch (isViolationCode) {
+            case "Y":
+                return "违规";
+            case "N":
+                return "正常";
+            default:
+                return "未知状态";
+        }
+    }
+
+    /**
+     * 是否延期状态码转中文描述
+     * @param isPostponeCode Y或者N
+     * @return 中文描述
+     */
+    private String convertIsPostponeCodeToName(String isPostponeCode) {
+        if (StringUtils.isEmpty(isPostponeCode)) return "";
+
+        switch (isPostponeCode) {
+            case "Y":
+                return "延期";
+            case "N":
+                return "正常";
+            default:
+                return "未知状态";
+        }
     }
 }
