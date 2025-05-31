@@ -1,12 +1,13 @@
 package com.zeroone.star.project.vo.j5.info.communityinfo;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * <p>
@@ -22,15 +23,16 @@ public class CommunityInfoVO {
     @ApiModelProperty(value = "小区ID", example = "2023052267100146")
     private String communityId;
     @ApiModelProperty(value = "小区名称", example = "HC演示小区3")
-    private String name;
-    @ApiModelProperty(value = "物业公司", example = "HC演示物业2")
+    private String communityName;
+    @ApiModelProperty(value = "物业公司名称", example = "HC演示物业2")
     private String propertyName;
     @ApiModelProperty(value = "附近地标，如王府井北60米", example = "无")
     private String nearbyLandmarks;
     @ApiModelProperty(value = "城市编码", example = "630103")
     private String cityCode;
     @ApiModelProperty(value = "创建时间", example = "2024-01-22 15:06:00")
-    private Date createTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8") // 添加 Jackson 格式化注解
+    private LocalDateTime createTime;
     @ApiModelProperty(value = "社区编码", example = "123456")
     private String value;
 
