@@ -24,9 +24,9 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 //退费审核传输对象
-class ReviewPageDTO : public oatpp::DTO
+class ReviewDTO : public oatpp::DTO
 {
-	DTO_INIT(ReviewPageDTO, DTO);
+	DTO_INIT(ReviewDTO, DTO);
 	// 退款单号
 	API_DTO_FIELD_DEFAULT(String, return_fee_id, ZH_WORDS_GETTER("blue.refundauditlist.return_fee_id"));
 	// 缴费单号
@@ -42,6 +42,14 @@ class ReviewPageDTO : public oatpp::DTO
 	//审核状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("blue.refundauditlist.state"));
 };
+class ReviewPageDTO : public PageDTO<ReviewDTO::Wrapper>
+{
+	DTO_INIT(ReviewPageDTO, PageDTO<ReviewDTO::Wrapper>);
+};
+
+
+
+
 //退费审核传输详情对象
 class FeeDetailDTO : public oatpp::DTO
 {
@@ -60,17 +68,22 @@ class FeeDetailDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, fee_state, ZH_WORDS_GETTER("blue.refundauditlist.fee_state"));
 };
 //退费缴费历史列表对象
-class FeeHistoryDTO : public oatpp::DTO
+class HistoryDTO : public oatpp::DTO
 {
-	DTO_INIT(FeeHistoryDTO, DTO);
+	DTO_INIT(HistoryDTO, DTO);
 	// 缴费单号
 	API_DTO_FIELD_DEFAULT(String, detail_id, ZH_WORDS_GETTER("blue.refundauditlist.detail_id"));
 	// 缴费方式
-	API_DTO_FIELD_DEFAULT(String, fee_submit, ZH_WORDS_GETTER("blue.refundauditlist.submit"));
+	API_DTO_FIELD_DEFAULT(String, prime_rate, ZH_WORDS_GETTER("blue.refundauditlist.submit"));
 	//缴费时间
-	API_DTO_FIELD_DEFAULT(String, fee_submittime, ZH_WORDS_GETTER("blue.refundauditlist.submittime"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("blue.refundauditlist.submittime"));
 	//缴费起始时间
-	API_DTO_FIELD_DEFAULT(String, fee_beginsubmittime, ZH_WORDS_GETTER("blue.refundauditlist.beginsubmittime"));
+	API_DTO_FIELD_DEFAULT(String, pay_time, ZH_WORDS_GETTER("blue.refundauditlist.beginsubmittime"));
+};
+
+class FeeHistoryDTO : public PageDTO<HistoryDTO::Wrapper>
+{
+	DTO_INIT(FeeHistoryDTO, PageDTO<HistoryDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
