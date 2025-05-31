@@ -6,11 +6,14 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
 import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
 import ExpenseItemSettingForm from "./components/form.vue";
+
+// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
 
 interface 费用项设置_列表数据 {
 	编号: string;
@@ -285,7 +288,7 @@ interface OpenDialogParams {
 	mode: "add" | "edit" | "info";
 }
 
-const { mode, modeText, setMode } = useMode();
+const { mode, modeText, setMode, isAdd } = useMode();
 
 /** 表单组件需要的props */
 const formProps: ExpenseItemSettingFormProps = {
@@ -295,11 +298,69 @@ const formProps: ExpenseItemSettingFormProps = {
 /** 打开弹框 */
 function openDialog({ mode }: OpenDialogParams) {
 	setMode(mode);
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			费用类型: "水费",
+			收费项目: "水费历史欠费",
+			费用标识: "周期性费用",
+			付费类型: "预付费",
+			// 缴费周期: "1",
+			// 公式: "建筑面积*单价+附加费",
+			计费单价: "230.1",
+			// 附加固定费用: "0.0",
+			账户抵扣: "是",
+			状态: "启用",
+		},
+	};
+
 	addDialog({
 		...defaultAddDialogParams,
 		title: `${modeText.value}费用项设置`,
-		props: formProps,
-		contentRenderer: () => h(ExpenseItemSettingForm),
+		props: isAdd.value ? formProps : testEditProps,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		footerButtons: [
+			{
+				label: "取消",
+				type: "info",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					console.log(options, index, button);
+					closeDialog(options, index);
+				},
+			},
+
+			{
+				label: "重置",
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: "确定",
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
+						if (res) {
+							// 提交成功
+							console.log("提交成功", res);
+							closeDialog(options, index);
+						} else {
+							// 提交失败
+							console.log("提交失败");
+						}
+					});
+				},
+			},
+		],
 	});
 }
 </script>
@@ -327,7 +388,9 @@ function openDialog({ mode }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit' })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
