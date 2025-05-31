@@ -32,8 +32,7 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "数据状态",example = "MOD")
     private String operate;
 
-    @Pattern(regexp = "^\\d{18}$", message = "房屋Id必须是18位纯数字")
-    @ApiModelProperty(value = "房屋Id",example = "111222333444556566")
+     @ApiModelProperty(value = "房屋Id",example = "111222333444556566")
     private String roomId;
 
     @NotBlank(message = "联系方式不能为空")
@@ -49,7 +48,6 @@ public class AddPropertyDTO {
     private String address;
 
     //@NotBlank(message = "小区Id不能为空")
-    @Pattern(regexp = "^\\d{18}$", message = "身份证号必须是18位纯数字")
     @ApiModelProperty(value = "小区Id",example = "111222333444556566")
     private String communityId;
 
@@ -83,8 +81,8 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "是否缴费",example = "否")
     private String isTrue;
 
-    @Pattern(regexp = "0|1|s", message = "状态只能是0(有效的，在用的)|1(无效的，不在用的)|s(保存成功),")
-    @ApiModelProperty(value = "数据状态",example = "1")
+    @Pattern(regexp = "0|1", message = "状态只能是0(有效的，在用的)|1(无效的，不在用的)")
+    @ApiModelProperty(value = "数据状态",example = "0")
     private String statusCd;
 
     @ApiModelProperty(value = "创建人",example = "111")
@@ -93,6 +91,7 @@ public class AddPropertyDTO {
 
 
     //file_rel相关参数
+
     /**
      * 文件类型,用来做分区,业主照片，商户照片，具体查看t_dict表
      */

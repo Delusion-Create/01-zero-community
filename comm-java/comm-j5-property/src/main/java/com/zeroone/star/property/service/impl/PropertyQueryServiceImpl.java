@@ -1,22 +1,20 @@
 package com.zeroone.star.property.service.impl;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
-import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
 import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
 import com.zeroone.star.property.entity.PropertyRightRegistration;
-import com.zeroone.star.property.mapper.PropertyRightRegistrationDetailMapper;
+import com.zeroone.star.property.mapper.PropertyQueryMapper;
 import com.zeroone.star.property.mapper.PropertyRightRegistrationMapper;
-import com.zeroone.star.property.mapper.QueryConditionMapper;
-import com.zeroone.star.property.service.PropertyQueryService;
+import com.zeroone.star.property.service.IPropertyQueryService;
+
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 /**
  *<p>
@@ -27,31 +25,30 @@ import java.util.List;
  * @version 1.0.0
  */
 @Service
-public class PropertyQueryServiceImpl implements PropertyQueryService {
+public class PropertyQueryServiceImpl
+        extends ServiceImpl<PropertyRightRegistrationMapper,PropertyRightRegistration>
+        implements IPropertyQueryService {
     @Resource
-    PropertyRightRegistrationMapper propertyRightRegistrationMapper;
+    PropertyQueryMapper propertyQueryMapper;
 
     @Resource
-    PropertyRightRegistrationDetailMapper propertyRightRegistrationDetailMapper;
-    @Resource
-    QueryConditionMapper queryConditionMapper;
+    MsPropertyMapper ms;
 
-    @Resource
-    MsPropertyMapper msPropertyMapper;
-    @Override
-    public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query)
-    {
-        // 构建分页查询对象
-        Page<PropertyPageDTO> page = new Page<>(query.getPageIndex(), query.getPageSize());
-        // 查询数据
-        return queryConditionMapper.selectPropertyList();
-
-    }
 
     @Override
-    public List<PropertyDetailDTO> listPropertyDetail(PropertyDetailQuery query)
-    {
-        return propertyRightRegistrationDetailMapper.selectPropertyDetail();
-    }
+    public PageDTO<PropertyPageDTO> listPropertyPage(PropertyQuery query) {
 
+        //构建分页查询对象
+        Page<PropertyRightRegistration> page=new Page<>(query.getPageIndex(),query.getPageSize());
+
+        //构建查询条件
+        QueryWrapper<PropertyRightRegistration> wrapper=new QueryWrapper<>();
+        wrapper.like(StringUtils.isNotBlank(query.getName()),"name",query.getName())
+                .eq(query.getRoomId() != null,"roomId",query.getRoomId())
+                .eq(StringUtils.isNotBlank(query.getRoomNum()),"roomNum",query.getRoomNum());
+        //获得查询结果
+        Page<PropertyRightRegistration> result=propertyQueryMapper.selectWithRoomNum(page,wrapper);
+        return  PageDTO.create(result, src -> ms.propertyRightRegistrationToDTO(src));
+
+    }
 }

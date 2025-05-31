@@ -4,11 +4,12 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 @Data
 @ApiModel("单个我的小区数据展示模型")
-public class MyCommunityVO {
+public class MyCommunityVO implements Serializable {
     @ApiModelProperty(value = "小区名称",example = "HC演示小区3")
     private String name;
     @ApiModelProperty(value = "小区编码",example = "2023052267100146")

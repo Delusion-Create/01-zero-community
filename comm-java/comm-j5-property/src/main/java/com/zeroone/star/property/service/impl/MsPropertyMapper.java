@@ -4,10 +4,8 @@ import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
-import com.zeroone.star.project.vo.j5.info.communityinfo.CommunityInfoVO;
 import com.zeroone.star.property.entity.*;
 import org.mapstruct.Mapper;
-import org.springframework.cloud.netflix.ribbon.RibbonLoadBalancedRetryFactory;
 
 /**
  * <p>
@@ -27,13 +25,18 @@ public interface MsPropertyMapper {
      */
     PropertyPageDTO propertyRightRegistrationToDTO(PropertyRightRegistration propertyRightRegistration);
 
+
+
     /**
      * 将实体类转换为PropertyDetailDTO
      * @param propertyRightRegistrationDetail 房屋产权详情实体类
      * @return 转换结果
      */
-    PropertyDetailDTO propertyRightRegistrationToDTO(PropertyRightRegistrationDetail propertyRightRegistrationDetail);
+    PropertyDetailDTO propertyRightRegistrationDetailToDTO(PropertyRightRegistrationDetail propertyRightRegistrationDetail);
 
+
+
+    //addDtoToDo
     PropertyRightRegistration addPropertyDtoToPrr(AddPropertyDTO addPropertyDTO);
 
     PropertyRightRegistrationDetail addPropertyDtoToPrrd(AddPropertyDTO addPropertyDTO);
@@ -42,10 +45,10 @@ public interface MsPropertyMapper {
 
     FileRel addPropertyDtoToFileRel(AddPropertyDTO addPropertyDTO);
 
+    BusinessPropertyRightRegistrationDetail addPropertyDtoToBprrd(AddPropertyDTO dto);
 
 
     //dtoToDo
-
     FileRel dtoToFileRel(PropertyDTO dto);
     FFloor dtoToFFloor(PropertyDTO dto);
     BuildingUnit dtoToBuildingUnit(PropertyDTO dto);

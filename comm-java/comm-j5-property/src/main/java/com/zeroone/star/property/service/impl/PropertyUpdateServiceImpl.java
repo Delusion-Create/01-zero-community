@@ -1,6 +1,10 @@
 package com.zeroone.star.property.service.impl;
+import cn.hutool.core.lang.Snowflake;
+import cn.hutool.core.util.IdUtil;
+import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.property.entity.*;
+import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
 import lombok.extern.slf4j.Slf4j;
@@ -22,10 +26,16 @@ import javax.annotation.Resource;
 public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
     @Resource
-    private PropertyUpdateMapper propertyUpdateMapper;
+    PropertyDetailQueryMapper propertyDetailQueryMapper;
 
     @Resource
-    private MsPropertyMapper ms;
+    PropertyUpdateMapper propertyUpdateMapper;
+
+    @Resource
+    MsPropertyMapper ms;
+
+    // 创建雪花算法生成器（指定机器ID和数据中心ID）
+    private final Snowflake snowflake = IdUtil.createSnowflake(1, 1);
 
     /**
      * 添加产权登记
@@ -33,9 +43,42 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     // 添加事务注解，指定回滚条件
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean save(PropertyRightRegistration prr, PropertyRightRegistrationDetail prrd, BusinessPropertyRightRegistration bprr, FileRel fileRel)
+    public String save(AddPropertyDTO addDto)
     {
         try {
+
+            /*
+              使用对象转换
+             */
+            PropertyRightRegistration prr =ms.addPropertyDtoToPrr(addDto);
+
+            PropertyRightRegistrationDetail prrd=ms.addPropertyDtoToPrrd(addDto);
+
+            BusinessPropertyRightRegistration bprr=ms.addPropertyDtoToBprr(addDto);
+
+            BusinessPropertyRightRegistrationDetail bprrd=ms.addPropertyDtoToBprrd(addDto);
+
+            FileRel fileRel=ms.addPropertyDtoToFileRel(addDto);
+
+            // TODO 创建人参数设为默认值,之后需要修改
+            prr.setCreateUser("111");
+            //TODO 数据库表没有自增策略,实体类添加自增策略无效,控制层手动添加了自增策略
+            String Id=String.valueOf(snowflake.nextId());
+            prr.setPrrId(Id);
+            prrd.setPrrdId(String.valueOf(snowflake.nextId()));
+            bprr.setBId(String.valueOf(snowflake.nextId()));
+            bprrd.setPrrdId(String.valueOf(snowflake.nextId()));
+            fileRel.setFileRelId(String.valueOf(snowflake.nextId()));
+
+            //对象转换中丢失,这里手动添加
+            fileRel.setRelTypeCd(addDto.getRelTypeCd());
+            fileRel.setFileSaveName(addDto.getFileSaveName());
+            fileRel.setObjId(addDto.getObjId());
+            fileRel.setSaveWay(addDto.getSaveWay());
+            fileRel.setFileRealName(addDto.getFileRealName());
+            bprr.setOperate(addDto.getOperate());
+
+
             //首先插入产权登记表并获取生成的prrId
             propertyUpdateMapper.insertPrr(prr,prr.getPrrId());
             //再插入登记详情表
@@ -44,10 +87,13 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
             //再插入业务表
             bprr.setPrrId(prr.getPrrId());
             propertyUpdateMapper.insertBPrr(bprr);
+            //再插入业务详情表
+            bprrd.setPrrId(prr.getPrrId());
+            propertyUpdateMapper.insertBPrrd(bprrd);
             //再插入关联文件表
             fileRel.setBId(bprr.getBId());
             propertyUpdateMapper.insertFileRel(fileRel);
-            return true;
+            return Id;
         }
         catch (Exception e)
         {
@@ -65,14 +111,14 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     @Override
     public String remove(String prrId) {
         //如果不存在则返回false
-        if (propertyUpdateMapper.countById(prrId)==0) return "该Id不存在";
+        if (propertyDetailQueryMapper.countById(prrId)==0) return "该Id不存在";
         //否则执行删除操作
         //首先获得bId
         try {
-            String bId= propertyUpdateMapper.selectBidById(prrId);
+            String bId= propertyDetailQueryMapper.selectBidById(prrId);
             propertyUpdateMapper.deletePrrByprrId(prrId);
             propertyUpdateMapper.deletePrrdByprrId(prrId);
-            propertyUpdateMapper.deleteBPrrByprrId(prrId);
+            //propertyUpdateMapper.deleteBPrrByprrId(prrId);
             propertyUpdateMapper.deleteFileRelBybId(bId);
             return null;
         }
@@ -121,7 +167,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
         String prrId= propertyDTO.getPrrId();
         //如果id不存在,则返回错误
-        if (propertyUpdateMapper.countById(prrId)==0) return false;
+        if (propertyDetailQueryMapper.countById(prrId)==0) return false;
         //存在,则进行审核,把prr和bprr表审核状态设置为1
         propertyUpdateMapper.checkPrr(prrId);
         propertyUpdateMapper.checkBPrr(prrId);
@@ -135,7 +181,7 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     @Override
     public boolean updateFileRel(PropertyDTO propertyDTO)
     {
-        String  bId= propertyUpdateMapper.selectBidById(propertyDTO.getPrrId());
+        String  bId= propertyDetailQueryMapper.selectBidById(propertyDTO.getPrrId());
         if (bId!=null)
         {
             //转换为fileRel对象

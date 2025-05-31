@@ -1,7 +1,7 @@
 package com.zeroone.star.property.service;
 
+import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
-import com.zeroone.star.property.entity.*;
 
 /**
  * <p>
@@ -12,10 +12,7 @@ import com.zeroone.star.property.entity.*;
  * @since 2025-05-23
  */
 public interface IPropertyUpdateService {
-    boolean save(PropertyRightRegistration prr
-            , PropertyRightRegistrationDetail prrd
-            , BusinessPropertyRightRegistration bprr
-            , FileRel fileRel);
+    String save(AddPropertyDTO dto);
 
 
     //删除产权登记
