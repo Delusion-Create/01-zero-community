@@ -41,9 +41,9 @@ class OwnerDetailUndoDTO : public oatpp::DTO
 	DTO_INIT(OwnerDetailUndoDTO, DTO);
 
 	// 账户编号
-	API_DTO_FIELD_DEFAULT(String, pre_detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"), true, "12240897944722739200");
+	API_DTO_FIELD(String, pre_detail_id, ZH_WORDS_GETTER("owneraccount.owner-detail.detail-id"), true, "12240897944722739200");
 	// 撤销原因
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"), true, "defaultreason");
+	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("owneraccount.owner-detail.remark"), true, "defaultreason");
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);

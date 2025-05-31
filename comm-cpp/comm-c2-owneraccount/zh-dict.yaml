@@ -41,6 +41,7 @@
     name: 账户名称
     id-card: 身份证号
     list: 手机号
+    link: 手机号
     acct-type: 账户类型
     amount: 账户金额
     create-time: 创建时间
