@@ -3,6 +3,8 @@ package com.zeroone.star.project.components.user;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.json.JSONObject;
 import com.zeroone.star.project.components.jwt.JwtComponent;
+import com.zeroone.star.project.constant.RedisConstant;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -26,6 +28,9 @@ public class UserHolder {
     @Resource
     JwtComponent jwtComponent;
 
+    @Resource
+    RedisTemplate<String, Object> redisTemplate;
+
     /**
      * 从请求头中获取用户信息
      * @return 用户信息
@@ -40,18 +45,34 @@ public class UserHolder {
         }
         HttpServletRequest request = servletRequestAttributes.getRequest();
         String userStr = request.getHeader("user");
+        String currentToken = null;
+
         // 不是通过网关过来的，那么执行解析验证JWT
         if (userStr == null) {
             //从token中解析用户信息并设置到Header中去
-            String realToken = request.getHeader("Authorization").replace("Bearer ", "");
-            userStr = jwtComponent.defaultRsaVerify(realToken);
+            String realToken = request.getHeader("Authorization");
+            if (realToken == null || !realToken.startsWith("Bearer ")) {
+                return null;
+            }
+            currentToken = realToken.replace("Bearer ", "");
+
+            // 检查token是否已被注销（Redis中不存在或状态不是active）
+            String tokenStatus = (String) redisTemplate.opsForValue().get(
+                    RedisConstant.LOGOUT_TOKEN_PREFIX + currentToken
+            );
+            if (tokenStatus == null || !"active".equals(tokenStatus)) {
+                // token已被注销，返回null表示未认证
+                return null;
+            }
+
+            userStr = jwtComponent.defaultRsaVerify(currentToken);
         } else {
             userStr = UriEncoder.decode(userStr);
         }
         JSONObject userJsonObject = new JSONObject(userStr);
         // DEBUG_CODE 在没有办法使用token时候可以修改这里的代码伪造用户信息，注意伪造用户代码不要提交到仓库中
         return UserDTO.builder()
-                .id(Convert.toInt(userJsonObject.get("id")))
+                .id(Convert.toStr(userJsonObject.get("id")))
                 .username(userJsonObject.getStr("user_name"))
                 .isEnabled(Convert.toByte(1))
                 .roles(Convert.toList(String.class, userJsonObject.get("authorities")))

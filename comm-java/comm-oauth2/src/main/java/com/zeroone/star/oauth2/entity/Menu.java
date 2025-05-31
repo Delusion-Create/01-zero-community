@@ -17,7 +17,6 @@ import java.io.Serializable;
  */
 @Getter
 @Setter
-@TableName("menu")
 public class Menu implements Serializable {
 
     private static final long serialVersionUID = 1L;

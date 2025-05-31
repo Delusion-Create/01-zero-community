@@ -1,20 +1,5 @@
 server:
-  port: ${sp.auth:10400}
+  port: ${sp.auth}
 spring:
   application:
-    name: ${sn.auth:OAUTH2}
-
-# MyBatis配置
-mybatis-plus:
-  mapper-locations: classpath*:mapper/*.xml
-  type-aliases-package: com.zeroone.star.oauth2.entity
-
-# OAuth2 JWT配置
-security:
-  oauth2:
-    resource:
-      jwt:
-        key-store: classpath:jwt.jks
-        key-store-password: 123456
-        key-pair-alias: jwt
-        key-pair-password: 123456
+    name: ${sn.auth}

@@ -15,12 +15,12 @@
     </resultMap>
 
     <select id="selectByRoleName" resultMap="BaseResultMap">
-        SELECT m.m_id,m.`name`,m.url,mg.icon,m.p_id
-        FROM m_menu m LEFT JOIN m_menu_group mg
-        ON m.g_id=mg.g_id
-        WHERE m.url IS NOT NULL
-        AND m_id IN
-        (SELECT id FROM role_menu WHERE role_id=(SELECT id FROM role WHERE keyword=#{roleName}))
-        ORDER BY seq
+        SELECT m.id,m.name,m.link_url,mg.icon,m.parent_menu_id
+        FROM menu m LEFT JOIN menu mg
+        ON m.parent_menu_id=mg.id
+        WHERE m.link_url IS NOT NULL
+        AND m.id IN
+        (SELECT menu_id FROM role_menu WHERE role_id=(SELECT id FROM role WHERE keyword=#{roleName}))
+        ORDER BY m.priority
     </select>
 </mapper>

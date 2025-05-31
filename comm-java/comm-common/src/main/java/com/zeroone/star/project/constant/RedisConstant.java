@@ -15,4 +15,14 @@ public interface RedisConstant {
      * 角色资源映射Map的key
      */
     String RESOURCE_ROLES_MAP = "AUTH:RESOURCE_ROLES";
+
+    /**
+     * 注销token的key前缀
+     */
+    String LOGOUT_TOKEN_PREFIX = "AUTH:LOGOUT_TOKEN:";
+
+    /**
+     * 验证码的key前缀
+     */
+    String CAPTCHA_PREFIX = "AUTH:CAPTCHA:";
 }
