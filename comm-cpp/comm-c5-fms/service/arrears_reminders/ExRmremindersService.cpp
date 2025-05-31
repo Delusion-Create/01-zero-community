@@ -41,6 +41,23 @@ std::list<ExRmremindersDTO::Wrapper> ExRmremindersService::getData()
 // 通过ofc_id删除数据
 bool ExRmremindersService::removeData(const oatpp::List<oatpp::String>& ofc_id)
 {
-	return nullptr;
+	ExRmremindersDAO dao;
+	// 开启事务
+	dao.getSqlSession()->beginTransaction();
+	// 循环删除
+	int rows = 0;
+	for (auto one : *ofc_id.get())
+	{
+		rows += dao.deleteById(one.getValue({}));
+	}
+	// 判断是否全部删除成功
+	if (rows == ofc_id->size()) {
+		// 提交事务
+		dao.getSqlSession()->commitTransaction();
+		return true;
+	}
+	// 回滚事务
+	dao.getSqlSession()->rollbackTransaction();
+	return false;
 }
 

@@ -13,8 +13,8 @@ public:
 
 	//导出数据
 	std::list<ExRmremindersDTO::Wrapper> getData();
-	// 通过ofc_id删除数据
-	bool removeData(const oatpp::List<oatpp::String>& ofc_id);
+	// 通过ID删除数据
+	bool removeData(const oatpp::List<oatpp::String>& ids);
 };
 
 #endif // !_EXRMREMINDERS_SERVICE_

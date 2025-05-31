@@ -12,7 +12,7 @@ std::list<ExRmremindersDO> ExRmremindersDAO::getAll()
 	return sqlSession->executeQuery<ExRmremindersDO, ExRmremindersMapper>(sql, mapper);
 }
 // 通过ID删除数据
-int ExRmremindersDAO::deleteByid(std::string ofc_id)
+int ExRmremindersDAO::deleteById(std::string ofc_id)
 {
 	string sql = "DELETE FROM `owe_fee_callable` WHERE `ofc_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", ofc_id);

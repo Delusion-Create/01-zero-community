@@ -6,7 +6,26 @@
 // 删除欠费催缴
 ListJsonVO<String>::Wrapper RmremindersController::execRemoveSample(const List<String>& ids)
 {
-	return ListJsonVO<String>::Wrapper();
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	ExRmremindersService service;
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
 }
 
 // 导出欠费催缴

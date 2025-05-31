@@ -15,6 +15,6 @@ public:
 	//查询excle要导出的数据
 	std::list<ExRmremindersDO> getAll();
 	// 通过ID删除数据
-	int deleteByid(std::string ofc_id);
+	int deleteById(std::string ofc_id);
 };
 #endif // !_SAMPLE_DAO_
