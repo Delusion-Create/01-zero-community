@@ -20,6 +20,15 @@ class DepositReportPageJsonVO : public JsonVO<DepositReportPageDTO::Wrapper> {
 	DTO_INIT(DepositReportPageJsonVO, JsonVO<DepositReportPageDTO::Wrapper>);
 };
 
+/**
+ * 导出结果VO
+ */
+class DepositReportExportVO : public JsonVO<DepositReportExportDTO::Wrapper>
+{
+	DTO_INIT(DepositReportExportVO, JsonVO<DepositReportExportDTO::Wrapper>)
+};
+
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_DEPOSIT_REPORT_VO_

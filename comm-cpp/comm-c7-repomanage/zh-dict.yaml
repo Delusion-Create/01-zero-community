@@ -1,4 +1,6 @@
 depositReport:
+ community:
+  id: 社区编号
  get:
   summary: 查询押金报表
  number: 报表编号

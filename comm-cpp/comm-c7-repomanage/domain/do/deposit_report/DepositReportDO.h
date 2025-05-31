@@ -3,36 +3,38 @@
 #define _DEPOSIT_REPORT_DO_
 #include "../DoInclude.h"
 
-class DepositReportVO 
-{	
-	// 暂时定义的VO 后续根据实际数据库表定义
+/**
+ * 押金报表数据库实体类
+ */
+class DepositReportDO
+{
 	// 编号
 	CC_SYNTHESIZE(string, id, Id);
-	// 姓名
-	CC_SYNTHESIZE(string, name, Name);
-	// 性别
-	CC_SYNTHESIZE(string, sex, Sex);
-	// 年龄
-	CC_SYNTHESIZE(int, age, Age);
-	// 创建人
+	// 报表编号
+	CC_SYNTHESIZE(int, depositReport_number, DepositReport_number);
+	// 组编号
+	CC_SYNTHESIZE(int, depositReport_group_number, DepositReport_group_number);
+	// 选项标题
+	CC_SYNTHESIZE(string, depositReport_option_title, DepositReport_option_title);
+	// 创建者
 	CC_SYNTHESIZE(string, createBy, CreateBy);
 	// 创建时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
-	// 修改人
+	// 修改者
 	CC_SYNTHESIZE(string, updateBy, UpdateBy);
 	// 修改时间
 	CC_SYNTHESIZE(string, updateTime, UpdateTime);
 public:
-	DepositReportVO() {
+	DepositReportDO() {
 		id = "";
-		name = "";
-		sex = "";
-		age = -1;
+		depositReport_number = 0;
+		depositReport_group_number = 0;
+		depositReport_option_title = "";
+		createBy = "";
+		createTime = "";
+		updateBy = "";
+		updateTime = "";
 	}
 };
-
-
-
-
 
 #endif // !_DEPOSIT_REPORT_DO_
