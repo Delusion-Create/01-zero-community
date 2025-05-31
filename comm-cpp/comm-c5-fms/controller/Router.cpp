@@ -27,6 +27,7 @@
 #include "controller/arrears_reminders/ExRmremindersController.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
 #include "../controller/refund_reviews/YyycReviewsController.h"
+#include "../controller/arrears_reminders/YArrears_RemindersController.h"
 #include "controller/refund_reviews/BlueRefundAudit.h"
 #include"./controller/reprint_vouchers/SupRecepitController.h"
 #include "payment_reviews/PaymentAuditController.h"
@@ -68,6 +69,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(BlueRefundAduitController);
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
+	ROUTER_SIMPLE_BIND(YArrears_RemindersController);
 	ROUTER_SIMPLE_BIND(PayRemainBuController);
 	ROUTER_SIMPLE_BIND(RefundReviewController);
 	ROUTER_SIMPLE_BIND(SupRecepitController);
@@ -79,7 +81,6 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	
 	ROUTER_SIMPLE_BIND(RainDisTypesController);*/
-	
 }
 
 #ifdef HTTP_SERVER_DEMO

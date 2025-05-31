@@ -1,4 +1,4 @@
-axing:
+﻿axing:
   delete: 删除催缴
   summary: 获取费用汇总列表(条件+分页)
   payremind: 导出催缴
@@ -313,13 +313,27 @@ payremind:
  post2:
   summary: 新增催缴
  field:
- owner_name: 业主名称
- fee_name: 费用名称
- callable_way: 催收方式
- staff_name: 处理人
- state: 状态
- payer_obj_name: 付费对象名称
- remark:   说明
+  owner_name: 业主名称
+  staff_name: 处理人
+  payer_obj_name: 付费对象名称
+  remark: 说明
+  ofc_id: id
+  community_id: 小区分片字段
+  owner_id: 业主id
+  payer_obj_id: 付费对象id
+  payer_obj_type: 付费类型
+  config_id: 收费项目id
+  fee_id: 费用id
+  fee_name: 费用名称
+  amountd_owed: 催缴金额
+  callable_way: 催缴方式： WECHAT 微信 SMS 短信 PRINT 上门催缴
+  staff_id: 催缴人
+  state: 状态 W 带催缴 C 催缴完成 F催缴失败 D 催缴中
+  start_time: 费用结束时间，当时跑账单时的费用结束时间
+  end_time: 截止时间
+  create_time: 创建时间
+  status_cd: 数据状态，详细参考c_status表，S 保存，0, 在用 1失效
+
 
 Bupayremind:
   get:
