@@ -140,10 +140,12 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 							<el-button v-bind="btn">{{ btn?.label }}</el-button>
 						</template>
 					</el-popconfirm>
+
+					<!-- loading增加逻辑 只要按钮有加载等待配置 就使用 -->
 					<el-button
 						v-else
 						v-bind="btn"
-						:loading="key === 1 && sureBtnMap[index]?.loading"
+						:loading="(key === 1 && sureBtnMap[index]?.loading) || btn?.loading"
 						@click="
 							btn.btnClick({
 								dialog: { options, index },
