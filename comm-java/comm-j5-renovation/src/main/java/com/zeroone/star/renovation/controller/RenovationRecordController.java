@@ -17,10 +17,7 @@ import com.zeroone.star.renovation.entity.RoomRenovationRecord;
 import com.zeroone.star.renovation.service.IRenovationDetailService;
 import com.zeroone.star.renovation.service.IRenovationRecordService;
 import com.zeroone.star.renovation.service.impl.MsRecordDetailMapper;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -75,9 +72,12 @@ public class RenovationRecordController implements RenovationRecordApis {
     }
     @ApiOperation(value = "删除跟进记录")
     @DeleteMapping("/delete")
-    @ApiImplicitParam(name = "recordId", value = "装修跟踪记录id", required = true,example = "172025051967580002")
+    @ApiImplicitParams({
+             @ApiImplicitParam(name = "recordId", value = "装修跟踪记录id", required = true, dataType = "String",example = "172025051967580002"),
+             @ApiImplicitParam(name = "communityId", value = "小区id", required = true, dataType = "String",example =  "2023052267100146")
+    })
     @Override
-    public JsonVO<String> deleteRenovationRecord(String recordId) {
+    public JsonVO<String> deleteRenovationRecord(String recordId,String communityId) {
         if (renovationRecordService.removeRenovationRecord(recordId)){
             return JsonVO.success("删除成功");
         }

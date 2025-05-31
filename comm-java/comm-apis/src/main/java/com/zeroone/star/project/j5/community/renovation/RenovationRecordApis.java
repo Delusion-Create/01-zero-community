@@ -36,7 +36,7 @@ public interface RenovationRecordApis {
      * @param recordId 删除数据对象
      * @return 删除结果
      */
-    JsonVO<String> deleteRenovationRecord(String recordId);
+    JsonVO<String> deleteRenovationRecord(String recordId,String communityId);
     /**
      * 查看房屋装修记录详情
      * @param query 查询数据对象id
