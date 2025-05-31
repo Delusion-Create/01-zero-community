@@ -342,16 +342,16 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		footerButtons: [
 			{
-				label: "取消",
+				label: transformI18n($t("common.buttons.cancel")),
 				type: "info",
 				btnClick: ({ dialog: { options, index }, button }) => {
-					console.log(options, index, button);
+					// console.log(options, index, button);
 					closeDialog(options, index);
 				},
 			},
 
 			{
-				label: "重置",
+				label: transformI18n($t("common.buttons.reset")),
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
 					// 手动重置表单
@@ -360,7 +360,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			},
 
 			{
-				label: "确定",
+				label: transformI18n($t("common.buttons.submit")),
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// 提交表单时 校验
