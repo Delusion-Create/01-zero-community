@@ -21,6 +21,7 @@
 #include "ApiHelper.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
 #include "../controller/refund_reviews/YyycReviewsController.h"
+#include "../controller/arrears_reminders/YArrears_RemindersController.h"
 //#include "../controller/refund_reviews/RefundReview.h"
 
 #ifdef HTTP_SERVER_DEMO
@@ -56,7 +57,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(YyycDisTypesController);
 	ROUTER_SIMPLE_BIND(YyycReviewsController);
-
+	ROUTER_SIMPLE_BIND(YArrears_RemindersController);
 }
 
 #ifdef HTTP_SERVER_DEMO
