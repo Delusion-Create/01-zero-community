@@ -14,17 +14,16 @@ public:
 	SummfeeDO mapper(ResultSet* resultSet) const override
 	{
 		SummfeeDO data;
-		// 时间
-		data.setReceipt_id(resultSet->getString(1));
-		data.setCreate_time(resultSet->getString(2));
+		// 
+		data.setCreate_time(resultSet->getString(1));
 		// 费用项id
-		data.setObj_id(resultSet->getString(3));
+		data.setObj_id(resultSet->getString(2));
 		// 费用项名称
-		data.setObj_name(resultSet->getString(4));
+		data.setObj_name(resultSet->getString(3));
 		// 应收金额
-		data.setReceivable_amount(resultSet->getInt(5));
+		data.setReceivable_amount(resultSet->getInt(4));
 		// 实收金额
-		data.setAmount(resultSet->getInt(6));
+		data.setAmount(resultSet->getInt(5));
 		return data;
 	}
 };

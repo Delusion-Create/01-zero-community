@@ -19,7 +19,6 @@ class FeeSummaryDTO : public oatpp::DTO
 
 	// 时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("axing.summ.create_time"));
-	API_DTO_FIELD_DEFAULT(String, receipt_id, ZH_WORDS_GETTER("axing.summ.receipt_id"));
 	// 费用项id
 	API_DTO_FIELD_DEFAULT(String, obj_id, ZH_WORDS_GETTER("axing.summ.obj_id"));
 	// 费用项名称

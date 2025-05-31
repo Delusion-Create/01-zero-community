@@ -44,12 +44,11 @@ std::list<SummfeeDO> SummfeeDAO::selectWithPage(const SummfeeQuery::Wrapper& que
     SqlParams params;
     string sql = R"(
         SELECT 
-            fee_receipt.receipt_id,
-            fee_receipt.create_time,
-            fee_receipt.obj_id,
-            fee_receipt.obj_name,
-            fee_receipt.receivable_amount,
-            fee_receipt.amount
+            create_time,
+            obj_id,
+            obj_name,
+            receivable_amount,
+            amount
         FROM 
             fee_receipt
     )";

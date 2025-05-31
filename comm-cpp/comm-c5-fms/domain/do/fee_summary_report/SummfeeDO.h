@@ -10,8 +10,6 @@
 class SummfeeDO
 {
 public:
-    //// 收据ID
-    CC_SYNTHESIZE(std::string, receipt_id, Receipt_id);
     // 创建时间
     CC_SYNTHESIZE(std::string, create_time, Create_time);
     // 费用对象ID
@@ -26,7 +24,6 @@ public:
 
 public:
     SummfeeDO() {
-        receipt_id = "";
         create_time = "";
         obj_id = "";
         obj_name = "";
