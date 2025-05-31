@@ -31,6 +31,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.util.*;
 
 import java.util.List;
@@ -115,6 +116,8 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                 logger.debug("文件 {} (原始名: {}) 上传到FastDFS成功，group: {}, storageId: {}", fileId, originalFileName, fastDfsFileInfo.getGroup(), fastDfsFileInfo.getStorageId());
 
                 String fastDfsFileSavePath = fastDfsClientComponent.fetchUrl(fastDfsFileInfo, serverUrl, true);
+                URL url = new URL(fastDfsFileSavePath);
+                String fileSaveName = url.getPath();
 
                 /** 保存文件元数据到 hc_file 表 **/
                 HcFileDO hcFileDO = HcFileDO.builder()
@@ -122,18 +125,19 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                         .communityId(invoicePhotoUploadDTO.getCommunityId())
                         .fileName(originalFileName)
                         .suffix(suffix)
+                        .context("invoice_photo")
                         .createTime(new Date())
-                        .statusCd("1")
+                        .statusCd("0")
                         .build();
 
                 Map<String, Object> fileInfoMap = new HashMap<>();
                 fileInfoMap.put("fileId", hcFileDO.getFileId());
                 fileInfoMap.put("communityId", hcFileDO.getCommunityId());
                 fileInfoMap.put("fileName", hcFileDO.getFileName());
-                // fileInfoMap.put("context", hcFileDO.getContext());
+                fileInfoMap.put("context", hcFileDO.getContext());
                 fileInfoMap.put("suffix", hcFileDO.getSuffix());
                 fileInfoMap.put("createTime", hcFileDO.getCreateTime());
-                fileInfoMap.put("statusCd", "1");
+                fileInfoMap.put("statusCd", "0");
 
                 int saveFileFlag = hcFileMapper.saveFile(fileInfoMap);
                 if (saveFileFlag < 1) {
@@ -142,7 +146,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                 }
                 logger.debug("文件元数据保存到hc_file成功，fileId: {}", fileId);
 
-                /** 创建 FileRelPo 记录文件与发票申请的关联 **/
+                /** 创建 FileRelDo 记录文件与发票申请的关联 **/
                 FileRelDO fileRelDO = FileRelDO.builder()
                         .fileRelId(UUID.randomUUID().toString().replace("-", "").substring(0, 30))
                         .bId("-1")
@@ -150,12 +154,12 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                         .saveWay(FILE_SAVE_WAY_FASTDFS)
                         .objId(invoicePhotoUploadDTO.getApplyId())
                         .fileRealName(originalFileName)
-                        .fileSaveName(fastDfsFileSavePath)
+                        .fileSaveName(fileSaveName)
                         .createTime(new Date())
-                        .statusCd("1")
+                        .statusCd("0")
                         .build();
 
-                /** 调用 FileRelDao 保存关联记录 **/
+                /** 调用 FileRelMapper 保存关联记录 **/
                 Map<String, Object> fileRelInfoMap = new HashMap<>();
                 fileRelInfoMap.put("fileRelId", fileRelDO.getFileRelId());
                 fileRelInfoMap.put("objId", fileRelDO.getObjId());
