@@ -18,7 +18,7 @@ public:
         data.setStatus_cd(resultSet->getString(5));
         data.setOwner_count(resultSet->getInt(6));
         data.setCar_count(resultSet->getInt(7));
-        data.setComplaint_count(resultSet->getInt(8));
+        //data.setComplaint_count(resultSet->getInt(8));
         return data;
     }
 };

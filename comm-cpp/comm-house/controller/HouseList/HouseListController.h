@@ -25,7 +25,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "house_id", ZH_WORDS_GETTER("houselist.field.house_id"), "", false);
         API_DEF_ADD_QUERY_PARAMS(String, "status_cd", ZH_WORDS_GETTER("houselist.field.status_cd"), "0", false);
         API_DEF_ADD_QUERY_PARAMS(String, "floor_num", ZH_WORDS_GETTER("houselist.field.floor_num"), "1", true);
-        API_DEF_ADD_QUERY_PARAMS(String, "unit_num", ZH_WORDS_GETTER("houselits.field.unit_num"), "1", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "unit_num", ZH_WORDS_GETTER("houselitst.field.unit_num"), "1", false);
         
     }
     ENDPOINT(API_M_GET, "/house/list", queryHouseList, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
