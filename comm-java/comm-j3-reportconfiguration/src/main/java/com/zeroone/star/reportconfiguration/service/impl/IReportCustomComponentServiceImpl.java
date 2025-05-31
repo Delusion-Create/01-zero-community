@@ -17,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Map;
+
 @Service
 public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RCCDO> implements IReportCustomComponentService {
 
@@ -43,24 +45,22 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
 
         // 3. 非空字段才加入查询条件
         if (StringUtils.isNotBlank(query.getComponentId())) {
-            wrapper.eq("component_id", query.getComponentId());
+            wrapper.and(wrapper1 ->wrapper1.eq("component_id", query.getComponentId()));
         }
         if (StringUtils.isNotBlank(query.getName())) {
-            wrapper.like("name", query.getName());
+            wrapper.and(wrapper1 ->wrapper1.like("name", query.getName()));
         }
-        if(StringUtils.isNotBlank(query.getComponentType()) && (query.getComponentType().equals("1001") ||
+        if(StringUtils.isNotBlank(query.getComponentType()) && ((query.getComponentType().equals("1001") ||
                 query.getComponentType().equals("2002")||query.getComponentType().equals("3003")||query.getComponentType().equals("4004"))
-                ||query.getComponentType().equals("5005")){
-            wrapper.eq("component_type", query.getComponentType());
+                ||query.getComponentType().equals("5005"))){
+            wrapper.and(wrapper1 ->wrapper1.eq("component_type", query.getComponentType()));
         }
 
         // 4. 执行查询并转换
-
         Page<RCCDO> resultPage = rccMapper.selectPage(page, wrapper);
         if(resultPage.getTotal()<=0 || resultPage.getSize()<=0){
             return null;
         }
-
         return  PageDTO.create(resultPage, src -> msRCCMapper.DO_VO(src));
 
 
