@@ -348,6 +348,31 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				...formProps,
 			}),
 
+		async doBeforeClose({ options, index }) {
+			const formComputed = expenseItemSettingFormInstance.value.formComputed;
+			const defaultValues = props.defaultValues;
+			const res = isEqual(formComputed, defaultValues);
+			if (!res) {
+				await ElMessageBox.confirm("你有未提交的更改，确定要关闭么？", "未提交更改", {
+					distinguishCancelAndClose: true,
+					confirmButtonText: "确认关闭弹框",
+					cancelButtonText: "点错了",
+					draggable: true,
+					type: "warning",
+				})
+					.then(() => {
+						closeDialog(options, index);
+					})
+					.catch((action: Action) => {
+						if (action === "confirm") {
+							closeDialog(options, index);
+						}
+					});
+			} else {
+				closeDialog(options, index);
+			}
+		},
+
 		footerButtons: [
 			{
 				label: transformI18n($t("common.buttons.cancel")),

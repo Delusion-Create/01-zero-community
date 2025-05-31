@@ -80,6 +80,8 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 </script>
 
 <template>
+	<!-- @beforeClose="eventsCallBack('doBeforeClose', options, index)" -->
+
 	<el-dialog
 		v-for="(options, index) in dialogStore"
 		:key="index"
@@ -87,6 +89,11 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 		v-model="options.visible"
 		class="pure-dialog"
 		:fullscreen="fullscreen ? true : options?.fullscreen ? true : false"
+		:before-close="
+			() => {
+				eventsCallBack('doBeforeClose', options, index);
+			}
+		"
 		@closed="handleClose(options, index)"
 		@opened="eventsCallBack('open', options, index)"
 		@openAutoFocus="eventsCallBack('openAutoFocus', options, index)"
