@@ -18,20 +18,55 @@
 */
 #include "stdafx.h"
 #include "PaymentAuditController.h"
+#include "../../service/payment_reviews/PaymentAuditService.h"
+#include "../ApiDeclarativeServicesHelper.h"
+#include "ExcelComponent.h"
+#include "SimpleDateTimeFormat.h"
 
-PaymentAuditListJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditList(const PageQuery::Wrapper& query)
+PaymentAuditListJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditList(const PaymentAuditListQuery::Wrapper& query)
 {
-	return nullptr;
+	PaymentAuditService service;
+	// 查询数据
+	auto result = service.getList(query);
+	// 响应结果
+	auto jvo = PaymentAuditListJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+
 }
 
-PaymentAuditDetailJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditDetail(const String& fee_id)
+PaymentAuditDetailJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditDetail(const String& id)
 {
-	return nullptr;
+	// 定义返回数据对象
+	auto jvo = PaymentAuditDetailJsonVO::createShared();
+
+	// 参数校验
+	// 非空校验
+	if (!id)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	PaymentAuditService service;
+	// 执行数据新增
+	auto res = service.getDetail(id.getValue({}));
+	jvo->success(res);
+
+	//响应结果
+	return jvo;
 }
 
-PaymentAuditHistoryJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditHistory(const PageQuery::Wrapper& query)
+PaymentAuditHistoryJsonVO::Wrapper PaymentAuditController::execQueryPaymentAuditHistory(const PaymentAuditHistoryQuery::Wrapper& query)
 {
-	return nullptr;
+	PaymentAuditService service;
+	// 查询数据
+	auto result = service.getHistory(query);
+	// 响应结果
+	auto jvo = PaymentAuditHistoryJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 

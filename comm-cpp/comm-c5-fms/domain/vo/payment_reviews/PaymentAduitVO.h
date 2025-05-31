@@ -26,16 +26,16 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 //获取缴费审核列表json对象
-class PaymentAuditListJsonVO : public JsonVO<PaymentAuditListDTO::Wrapper> {
-	DTO_INIT(PaymentAuditListJsonVO, JsonVO<PaymentAuditListDTO::Wrapper>);
+class PaymentAuditListJsonVO : public JsonVO<PaymentAuditListPageDTO::Wrapper> {
+	DTO_INIT(PaymentAuditListJsonVO, JsonVO<PaymentAuditListPageDTO::Wrapper>);
 };
 //获取缴费审核详情json对象
 class PaymentAuditDetailJsonVO : public JsonVO<PaymentAuditDetailDTO::Wrapper> {
 	DTO_INIT(PaymentAuditDetailJsonVO, JsonVO<PaymentAuditDetailDTO::Wrapper>);
 };
 //获取缴费历史列表json对象
-class PaymentAuditHistoryJsonVO : public JsonVO<PaymentAuditHistoryDTO::Wrapper> {
-	DTO_INIT(PaymentAuditHistoryJsonVO, JsonVO<PaymentAuditHistoryDTO::Wrapper>);
+class PaymentAuditHistoryJsonVO : public JsonVO<PaymentAuditHistoryPageDTO::Wrapper> {
+	DTO_INIT(PaymentAuditHistoryJsonVO, JsonVO<PaymentAuditHistoryPageDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

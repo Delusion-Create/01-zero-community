@@ -44,7 +44,7 @@ public: // 定义接口
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_type", ZH_WORDS_GETTER("paymentaudit.field.payer_obj_type"), "fangwu", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("paymentaudit.field.state"), "0", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "object_id", ZH_WORDS_GETTER("paymentaudit.field.obj_name"), "1-1-1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "value", ZH_WORDS_GETTER("paymentaudit.field.value"), "1-1-1", false);
 
 	}
 	// 获取缴费审核列表接口端点
@@ -59,8 +59,8 @@ public: // 定义接口
 	ENDPOINT_INFO(queryPaymentAuditDetail) {
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("paymentaudit.detail.summary"), PaymentAuditDetailJsonVO::Wrapper);
-		// 定义参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id"), "902025051894710014", true);
+		// 费用id（非用户输入）
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id_a"), "902025051894710014", true);
 	}
 	// 获取缴费审核详情接口端点
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/paymentaudit/get-detail", queryPaymentAuditDetail, QUERY(String, fee_id), execQueryPaymentAuditDetail(fee_id));
@@ -79,7 +79,8 @@ public: // 定义接口
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("paymentaudit.field.start_time"), "2025-03-06", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("paymentaudit.field.end_time"), "2025-03-06", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id"), "902025051894710014", false);
+		// 费用id（非用户输入）
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("paymentaudit.field.fee_id_a"), "902025051894710014", true);
 	}
 	// 获取缴费历史列表接口端点
 	ENDPOINT(API_M_GET, "/paymentaudit/get-history", queryPaymentAuditHistory, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -93,11 +94,11 @@ public: // 定义接口
 
 private: // 定义接口执行函数
 	// 声执行函数
-	PaymentAuditListJsonVO::Wrapper execQueryPaymentAuditList(const PageQuery::Wrapper& listquery);
+	PaymentAuditListJsonVO::Wrapper execQueryPaymentAuditList(const PaymentAuditListQuery::Wrapper& listquery);
 
 	PaymentAuditDetailJsonVO::Wrapper execQueryPaymentAuditDetail(const String& fee_id);
 
-	PaymentAuditHistoryJsonVO::Wrapper execQueryPaymentAuditHistory(const PageQuery::Wrapper& historyquery);
+	PaymentAuditHistoryJsonVO::Wrapper execQueryPaymentAuditHistory(const PaymentAuditHistoryQuery::Wrapper& historyquery);
 
 };
 
