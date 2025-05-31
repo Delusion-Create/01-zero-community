@@ -26,7 +26,7 @@ public:
 		auto thirdServerConfig = ns.getConfig("./conf/third-services.yaml");
 		data.setOwner_id(resultSet->getString(1));
 		data.setName(resultSet->getString(2));
-		std::string file = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3) + "/";
+		std::string file = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3);
 		data.setFile_real_name(file);
 		data.setSex(resultSet->getString(4));
 		data.setId_card(resultSet->getString(5));
@@ -56,8 +56,8 @@ public:
 		auto thirdServerConfig = ns.getConfig("./conf/third-services.yaml");
 		data->setOwner_id(resultSet->getString(1));
 		data->setName(resultSet->getString(2));
-		std::string fileName = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3) + "/";
-		data->setFile_real_name(URIUtil::urlDecode(fileName));
+		std::string fileName = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3);
+		data->setFile_real_name(fileName);
 		//data->setFile_real_name(URIUtil::urlDecode(fileName));
 		data->setSex(resultSet->getString(4));
 		data->setId_card(resultSet->getString(5));
