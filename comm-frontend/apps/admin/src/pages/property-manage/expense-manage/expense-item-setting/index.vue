@@ -296,6 +296,15 @@ const formProps: ExpenseItemSettingFormProps = {
 	defaultValues: cloneDeep(defaultForm),
 };
 
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
+
 /** 打开弹框 */
 function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
@@ -357,7 +366,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 					// 提交表单时 校验
 					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
 					if (res) {
-						closeDialog(options, index);
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						// closeDialog(options, index);
 					}
 				},
 			},
