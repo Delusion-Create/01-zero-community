@@ -6,7 +6,6 @@ import com.zeroone.star.dashboard.service.IConsoleService;
 import com.zeroone.star.project.vo.j1.dashboard.console.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -52,7 +51,7 @@ public class IConsoleServiceImpl implements IConsoleService {
 
 
         // 尝试从缓存中获取数据,相关常量定义请看DashBoardConstant
-        String cacheKey = CACHE_KEY_REPAIR_STATS;
+        String cacheKey = CACHE_KEY_REPAIR_STATS + ":" + communityId;
         RepairStatisticsVO cachedResult = (RepairStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
@@ -102,14 +101,14 @@ public class IConsoleServiceImpl implements IConsoleService {
                 .build();
 
 
-        redisTemplate.opsForValue().set(cacheKey, vo, 5 , TimeUnit.MINUTES);
+        SaveCache(cacheKey, vo, 5, TimeUnit.MINUTES);
         return vo;
     }
 
 
     @Override
     public ComplaintStatisticsVO getAllComplaintStats(String communityId) {
-        String cacheKey = CACHE_KEY_COMPLAINT_STATS;
+        String cacheKey = CACHE_KEY_COMPLAINT_STATS + ":" + communityId;
         ComplaintStatisticsVO cachedResult = (ComplaintStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
@@ -150,14 +149,14 @@ public class IConsoleServiceImpl implements IConsoleService {
                 .processingComplaints(processingComplaints)
                 .processedComplaints(processedComplaints)
                 .build();
-        redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+        SaveCache(cacheKey, vo, 5, TimeUnit.MINUTES);
         return vo;
     }
 
 
     @Override
     public ResidentRegistrationStatisticsVO getAllRegistrationStats(String communityId) {
-        String cacheKey = CACHE_KEY_REGISTER_STATS;
+        String cacheKey = CACHE_KEY_REGISTER_STATS + ":" + communityId;
         ResidentRegistrationStatisticsVO cachedResult = (ResidentRegistrationStatisticsVO) redisTemplate.opsForValue().get(cacheKey);
         if (cachedResult != null) {
             return cachedResult;
@@ -173,8 +172,7 @@ public class IConsoleServiceImpl implements IConsoleService {
                 .unboundHouseCount(unboundCount)
                 .boundHouseCount(boundCount)
                 .build();
-
-        redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+        SaveCache(cacheKey, vo, 5, TimeUnit.MINUTES);
         return vo;
     }
 
@@ -182,7 +180,7 @@ public class IConsoleServiceImpl implements IConsoleService {
     @Override
     public BusinessCommunityVO getAllBusinessCommunitys(String communityId) {
         //  缓存
-        String cacheKey = CACHE_KEY_BUSINESS_COMMUNITY;
+        String cacheKey = CACHE_KEY_BUSINESS_COMMUNITY + ":" + communityId;
         BusinessCommunityVO cachedResult = (BusinessCommunityVO) redisTemplate.opsForValue().get(cacheKey);
         if (cachedResult != null) {
             return cachedResult;
@@ -210,15 +208,15 @@ public class IConsoleServiceImpl implements IConsoleService {
                     .shopCount(totalStoreCount)
                     .parkingCount(businessCommunityMapper.getParkingSpaceCount(communityId))
                     .build();
-            // 将结果存储到缓存中
-            redisTemplate.opsForValue().set(cacheKey, vo, 5, TimeUnit.MINUTES);
+            // 将结果存储到缓存
+            SaveCache(cacheKey, vo, 5, TimeUnit.MINUTES);
         return vo;
     }
 
     @Override
     public List<OwnerFeedbackVO> getAllOwnerFeedback(String communityId) {
         // 尝试从缓存中获取数据
-        String cacheKey = CACHE_KEY_OWNER_FEEDBACK;
+        String cacheKey = CACHE_KEY_OWNER_FEEDBACK + ":" + communityId;
         List<OwnerFeedbackVO> cachedResult = (List<OwnerFeedbackVO>) redisTemplate.opsForValue().get(cacheKey);
 
         if (cachedResult != null) {
@@ -247,10 +245,15 @@ public class IConsoleServiceImpl implements IConsoleService {
             }
         }
         // 4. 缓存并返回
-        redisTemplate.opsForValue().set(cacheKey, result, 5, TimeUnit.MINUTES);
+        SaveCache(cacheKey, result , 5 , TimeUnit.MINUTES);
         return result;
-
     }
+
+
+    public void SaveCache(String cacheKey, Object result , int expiration , TimeUnit timeUnit){
+        redisTemplate.opsForValue().set(cacheKey, result, expiration, timeUnit);
+    }
+
 
 
 }
