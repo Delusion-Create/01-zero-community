@@ -10,6 +10,7 @@ import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQu
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -52,4 +53,9 @@ public interface InvoiceMapper extends BaseMapper<Invoice> {
      */
     List<AuditRecordsDTO> selectAuditRecords(InvoiceDetailsQuery auditRecords);
 
+    /**
+     * 添加发票条目
+     * @param invoiceItem
+     */
+    void insertInvoiceItem(InvoiceItem invoiceItem);
 }

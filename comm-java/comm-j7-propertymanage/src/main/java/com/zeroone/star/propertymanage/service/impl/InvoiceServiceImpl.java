@@ -15,6 +15,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.FileRelDO;
 import com.zeroone.star.propertymanage.entity.HcFileDO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
 import com.zeroone.star.propertymanage.mapper.FileRelMapper;
 import com.zeroone.star.propertymanage.mapper.HcFileMapper;
 import com.zeroone.star.propertymanage.mapper.InvoiceMapper;
@@ -64,6 +65,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
     /**
      * 获取发票列表
+     *
      * @param query 查询参数
      * @return 发票列表
      */
@@ -80,7 +82,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
             throw new Exception("发票编号缺失");
         }
 
-        if (invoicePhotoUploadDTO.getCommunityId() == null || StringUtils.isBlank(invoicePhotoUploadDTO.getCommunityId())){
+        if (invoicePhotoUploadDTO.getCommunityId() == null || StringUtils.isBlank(invoicePhotoUploadDTO.getCommunityId())) {
             throw new Exception("社区Id缺失");
         }
 
@@ -181,8 +183,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
             return savedFileIdentifiers;
 
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             logger.error("文件上传和关联过程中发生未知错误:", e);
             throw new Exception("文件上传过程中发生未知错误：" + e.getMessage(), e);
         }
@@ -190,7 +191,8 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
     /**
      * 获取发票详情
-     * @param applyId 申请ID
+     *
+     * @param applyId     申请ID
      * @param communityId 小区ID
      * @return 发票详情
      */
@@ -201,6 +203,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
     /**
      * 获取发票详情---开票明细
+     *
      * @param
      * @return 发票详情
      */
@@ -211,6 +214,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
 
     /**
      * 获取发票详情----审核记录
+     *
      * @param
      * @return 审核记录
      */
@@ -219,6 +223,8 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
         return invoiceMapper.selectAuditRecords(auditRecords);
     }
 
-
+    public void addInvoiceItem(InvoiceItem invoiceItem) {
+        invoiceMapper.insertInvoiceItem(invoiceItem);
+    }
 }
 

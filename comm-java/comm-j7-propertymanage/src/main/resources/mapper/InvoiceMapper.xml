@@ -6,6 +6,12 @@
     <resultMap id="SelectInvoice" type="com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO">
         <id property="applyId" column="apply_id"/>
     </resultMap>
+    <insert id="insertInvoiceItem" parameterType="com.zeroone.star.propertymanage.entity.InvoiceItem" keyProperty="itemId">
+          insert into invoice_apply_item(item_id,apply_id,item_type,item_name,item_obj_id,item_amount,community_id,remark,status_cd
+          ,pay_time,create_time)
+        values (#{itemId},#{applyId},#{itemType},#{itemName},#{itemObjId},#{itemAmount},#{communityId},#{remark},#{statusCd}
+               ,#{payTime},#{createTime})
+    </insert>
     <select id="selectInvoice" resultMap="SelectInvoice">
         select
                ia.apply_id,ia.invoice_type,ia.owner_name,ia.create_user_name,

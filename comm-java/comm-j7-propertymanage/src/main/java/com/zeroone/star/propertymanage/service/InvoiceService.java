@@ -10,6 +10,7 @@ import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQu
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
 import com.zeroone.star.propertymanage.service.impl.InvoiceServiceImpl;
 import io.swagger.models.auth.In;
 import org.springframework.stereotype.Component;
@@ -53,4 +54,8 @@ public interface InvoiceService extends IService<Invoice>{
    * @return 审核记录
    */
    List<AuditRecordsDTO> listAuditRecords(InvoiceDetailsQuery auditRecords);
+
+
+
+    void addInvoiceItem(InvoiceItem invoiceItem);
 }

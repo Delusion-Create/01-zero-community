@@ -1,5 +1,6 @@
 package com.zeroone.star.propertymanage.entity;
 
+import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -23,8 +24,13 @@ public class Invoice implements Serializable {
     /**
      * ID
      */
-    @TableId(value = "apply_id", type = IdType.AUTO)
+     @TableId(value = "apply_id")
     private String applyId;
+
+    //雪花算法生成id
+    public Invoice () {
+        this.applyId = IdUtil.getSnowflakeNextIdStr();
+    }
 
     /**
      * 业主发票ID
