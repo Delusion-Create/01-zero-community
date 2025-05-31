@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * <p>
@@ -22,10 +23,14 @@ public class CommunityInfoVO {
     private String communityId;
     @ApiModelProperty(value = "小区名称", example = "HC演示小区3")
     private String name;
+    @ApiModelProperty(value = "物业公司", example = "HC演示物业2")
+    private String propertyName;
     @ApiModelProperty(value = "附近地标，如王府井北60米", example = "无")
     private String nearbyLandmarks;
     @ApiModelProperty(value = "城市编码", example = "630103")
     private String cityCode;
+    @ApiModelProperty(value = "创建时间", example = "2024-01-22 15:06:00")
+    private Date createTime;
     @ApiModelProperty(value = "社区编码", example = "123456")
     private String value;
 
@@ -37,7 +42,7 @@ public class CommunityInfoVO {
     private BigDecimal feePrice;
     @ApiModelProperty(value = "客服电话", example = "18909711443")
     private String tel;
-    @ApiModelProperty(value = "业务状态 1000 为待审核 1200审核拒绝", example = "0")
+    @ApiModelProperty(value = "业务状态 1000 为待审核 1100为审核通过 1200审核拒绝", example = "1000")
     private String state;
 
 }
