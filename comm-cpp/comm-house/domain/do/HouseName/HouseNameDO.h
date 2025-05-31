@@ -1,38 +1,37 @@
 #pragma once
+#ifndef _HOUSENAME_DO_
+#define _HOUSENAME_DO_
+
 #include "../DoInclude.h"
 
-/**
- * 房屋数据库实体类
- */
 class HouseNameDO
 {
-    // 房屋ID
-    CC_SYNTHESIZE(string, id, Id);
-    // 楼栋号
-    CC_SYNTHESIZE(string, buildingNo, BuildingNo);
-    // 单元号
-    CC_SYNTHESIZE(string, unitNo, UnitNo);
-    // 房屋唯一名称
-    CC_SYNTHESIZE(string, houseName, HouseName);
-    // 业主名称
-    CC_SYNTHESIZE(string, ownerName, OwnerName);
-    // 创建人
-    CC_SYNTHESIZE(string, createBy, CreateBy);
-    // 创建时间
-    CC_SYNTHESIZE(string, createTime, CreateTime);
-    // 修改人
-    CC_SYNTHESIZE(string, updateBy, UpdateBy);
-    // 修改时间
-    CC_SYNTHESIZE(string, updateTime, UpdateTime);
+    //房屋ID
+    CC_SYNTHESIZE(string, house_id, House_id);
+    //业务ID
+    CC_SYNTHESIZE(string, b_id, B_id);
+    //房屋编号
+    CC_SYNTHESIZE(string, house_num, House_num);
+    //单元ID
+    CC_SYNTHESIZE(string, unit_id, Unit_id);
+    //业主姓名
+    CC_SYNTHESIZE(string, owner_name, Owner_name);
+    //楼栋号
+    CC_SYNTHESIZE(string, floor_num, Floor_num);
+    //单元号
+    CC_SYNTHESIZE(string, unit_num, Unit_num);
+    //创建时间
+    CC_SYNTHESIZE(string, create_time, Create_time);
+    //数据状态
+    CC_SYNTHESIZE(string, status_cd, Status_cd);
+
 public:
-    HouseNameDO() {
-        id = "";
-        buildingNo = "";
-        unitNo = "";
-        houseName = "";
-        ownerName = "";
+    HouseNameDO()
+    {
+        b_id = "";
+        status_cd = "0";
     }
 };
 
-// 给HouseDO智能指针设定一个别名方便使用
-typedef std::shared_ptr<HouseNameDO> PtrHouseNameDO;
+typedef shared_ptr<HouseNameDO> PtrHouseNameDO;
+#endif

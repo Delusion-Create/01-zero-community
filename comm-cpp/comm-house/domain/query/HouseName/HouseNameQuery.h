@@ -1,37 +1,26 @@
 #pragma once
+#ifndef _HOUSENAME_QUERY_
+#define _HOUSENAME_QUERY_
+
 #include "../../GlobalInclude.h"
-#include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-/**
- * 房屋分页查询对象
- */
-class HouseNameQuery : public PageQuery
+class HouseNameQuery : public oatpp::DTO
 {
-    DTO_INIT(HouseNameQuery, PageQuery);
-    // 楼栋号 - 设置为必填
-    DTO_FIELD(String, buildingNo);
-    DTO_FIELD_INFO(buildingNo) {
-        info->description = ZH_WORDS_GETTER("housename.field.buildingNo");
-        info->required = true; // 设置为必填
+    DTO_INIT(HouseNameQuery, DTO);
+
+    //楼栋号
+    DTO_FIELD(String, floor_num);
+    DTO_FIELD_INFO(floor_num) {
+        info->description = ZH_WORDS_GETTER("housename.field.floor_num");
     }
-    // 单元号 - 设置为必填
-    DTO_FIELD(String, unitNo);
-    DTO_FIELD_INFO(unitNo) {
-        info->description = ZH_WORDS_GETTER("housename.field.unitNo");
-        info->required = true; // 设置为必填
-    }
-    // 房屋名称 - 可选
-    DTO_FIELD(String, houseName);
-    DTO_FIELD_INFO(houseName) {
-        info->description = ZH_WORDS_GETTER("housename.field.houseName");
-    }
-    // 业主名称 - 可选
-    DTO_FIELD(String, ownerName);
-    DTO_FIELD_INFO(ownerName) {
-        info->description = ZH_WORDS_GETTER("housename.field.ownerName");
+    //单元号
+    DTO_FIELD(String, unit_num);
+    DTO_FIELD_INFO(unit_num) {
+        info->description = ZH_WORDS_GETTER("housename.field.unit_num");
     }
 };
 
 #include OATPP_CODEGEN_END(DTO)
+#endif

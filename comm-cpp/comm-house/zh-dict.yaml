@@ -57,10 +57,10 @@ housename:
   summary: 获取房屋名称列表
  field:
   id: 房屋ID
-  buidingNo: 楼栋号 
-  unitNo: 单元号
-  houseName: 房屋名称
-  ownerName: 业主名称
+  floor_num: 楼栋号 
+  unit_num: 单元号
+  house_num: 房屋名称
+  owner_name: 业主名称
 
 house:
  get:

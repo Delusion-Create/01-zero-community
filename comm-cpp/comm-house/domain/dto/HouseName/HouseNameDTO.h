@@ -1,47 +1,36 @@
 #pragma once
+#ifndef _HOUSENAME_DTO_
+#define _HOUSENAME_DTO_
+
 #include "../../GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-/**
- * 房屋传输对象
- */
 class HouseNameDTO : public oatpp::DTO
 {
     DTO_INIT(HouseNameDTO, DTO);
-    // 房屋ID
-    DTO_FIELD(String, id);
-    DTO_FIELD_INFO(id) {
-        info->description = ZH_WORDS_GETTER("housename.field.id");
-    }
-    // 楼栋号
-    DTO_FIELD(String, buildingNo);
-    DTO_FIELD_INFO(buildingNo) {
-        info->description = ZH_WORDS_GETTER("housename.field.buildingNo");
-    }
-    // 单元号
-    DTO_FIELD(String, unitNo);
-    DTO_FIELD_INFO(unitNo) {
-        info->description = ZH_WORDS_GETTER("housename.field.unitNo");
-    }
-    // 房屋名称
-    DTO_FIELD(String, houseName);
-    DTO_FIELD_INFO(houseName) {
-        info->description = ZH_WORDS_GETTER("housename.field.houseName");
-    }
-    // 业主名称
-    DTO_FIELD(String, ownerName);
-    DTO_FIELD_INFO(ownerName) {
-        info->description = ZH_WORDS_GETTER("housename.field.ownerName");
-    }
-};
 
-/**
- * 房屋分页传输对象
- */
-class HouseNamePageDTO : public PageDTO<HouseNameDTO::Wrapper>
-{
-    DTO_INIT(HouseNamePageDTO, PageDTO<HouseNameDTO::Wrapper>);
+    //房屋编号
+    DTO_FIELD(String, house_num);
+    DTO_FIELD_INFO(house_num) {
+        info->description = ZH_WORDS_GETTER("housename.field.house_num");
+    }
+    //业主姓名
+    DTO_FIELD(String, owner_name);
+    DTO_FIELD_INFO(owner_name) {
+        info->description = ZH_WORDS_GETTER("housename.field.owner_name");
+    }
+    //楼栋号
+    DTO_FIELD(String, floor_num);
+    DTO_FIELD_INFO(floor_num) {
+        info->description = ZH_WORDS_GETTER("housename.field.floor_num");
+    }
+    //单元号
+    DTO_FIELD(String, unit_num);
+    DTO_FIELD_INFO(unit_num) {
+        info->description = ZH_WORDS_GETTER("housename.field.unit_num");
+    }
 };
 
 #include OATPP_CODEGEN_END(DTO)
+#endif
