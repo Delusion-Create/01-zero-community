@@ -22,6 +22,7 @@ public class RCCDTO {
     /*
      * 组件组 C是普通组件 Q 查询条件组件
      */
+
     @NotNull
     @ApiModelProperty(value = "组件组",example = "C")
     private String componentGroup;
