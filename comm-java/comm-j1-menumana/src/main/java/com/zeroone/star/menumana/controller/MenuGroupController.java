@@ -46,8 +46,7 @@ public class MenuGroupController implements MenuGroupApis {
     @Override
     @PostMapping("/add-menu-group")
     public JsonVO<String> addMenuGroup(@RequestBody MenuGroupDTO menuGroupDTO) {
-        boolean s = menuGroupService.addMenuGroup(menuGroupDTO);
-        if(s==true){
+        if(menuGroupService.addMenuGroup(menuGroupDTO)){
             return JsonVO.create(null, ResultStatus.SUCCESS);
         }else{
             return JsonVO.create(null, ResultStatus.FAIL);
@@ -59,8 +58,7 @@ public class MenuGroupController implements MenuGroupApis {
     @PutMapping("/update-menu-group/{gId}")
     public JsonVO<String> updateMenuGroup(@ApiParam(value = "菜单组id", example = "800201904001") @PathVariable("gId") String gId,
                                           @RequestBody MenuGroupDTO menuGroupDTO) {
-        boolean b = menuGroupService.updateMenuGroup(gId, menuGroupDTO);
-        if(b==true){
+        if(menuGroupService.updateMenuGroup(gId, menuGroupDTO)){
             return JsonVO.success("修改成功");
         }
         return JsonVO.fail("修改失败");
