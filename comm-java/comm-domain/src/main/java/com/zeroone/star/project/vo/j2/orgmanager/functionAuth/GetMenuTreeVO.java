@@ -44,7 +44,8 @@ public class GetMenuTreeVO {
     @ApiModelProperty(value = "是否显示（Y=显示，N=不显示）", example = "Y")
     private String isShow;
 
-
+    @ApiModelProperty(value = "子菜单", example = "--")
+    private List<GetMenuTreeVO> children;
 }
 
 
