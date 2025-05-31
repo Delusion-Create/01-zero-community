@@ -24,7 +24,7 @@ import javax.validation.constraints.Pattern;
 @ApiModel(value = "装修记录详情查询对象")
 public class RenovationDetailQuery extends PageQuery {
 
-    @ApiModelProperty(value = "装修记录id",example = "172024021547940360",required = true)
+    @ApiModelProperty(value = "装修跟踪记录ID",example = "172024021547940360",required = true)
     @NotBlank(message = "装修记录id不能为空")
     private String recordId;
 

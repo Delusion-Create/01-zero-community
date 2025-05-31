@@ -24,7 +24,7 @@ public class RenovationDetailDTO {
     @NotBlank(message = "房屋id不能为空")
     private String roomId;
 
-    @ApiModelProperty(value = "文件地址")
+    @ApiModelProperty(value = "图片/视频地址")
     private String url;
 
     @ApiModelProperty(value = "创建时间",example = "2024-02-19 21:59:48")

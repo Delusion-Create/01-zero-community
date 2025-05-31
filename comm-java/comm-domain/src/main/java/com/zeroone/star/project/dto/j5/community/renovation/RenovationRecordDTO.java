@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 public class RenovationRecordDTO extends AddRenovationRecordDTO{
 
 
-    @ApiModelProperty(value = "装修记录id",example = "172021111350580555")
+    @ApiModelProperty(value = "装修跟踪记录ID",example = "172021111350580555")
     private String recordId;
 
     @ApiModelProperty(value = "操作人员id",example = "30202305221014327189000174")
