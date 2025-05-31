@@ -2,9 +2,24 @@
 #include "controller/feediscount/DiscountController.h"
 #include "domain/query/feediscount/DiscountQuery.h"
 #include "domain/vo/feediscount/DiscountVo.h"
+#include "service/feediscount/DiscountService.h"
 
 StringJsonVO::Wrapper DiscountController::execAddDiscount(const DiscountAddDTO::Wrapper& dto, const PayloadDTO& payload) {
 	auto jvo = StringJsonVO::createShared();
+
+	//·Ç¿ÕĞ£Ñé
+	if (!dto->discount_name || !dto->discount_type || !dto->discount_desc) {
+		jvo->init(String(-1), RS_PARAMS_INVALID);
+	}
+	DiscountService service;
+	string id = service.saveData(dto, payload);
+
+	if (id != "") {
+		jvo->success(String(id));
+	}
+	else {
+		jvo->fail(String(id));
+	}
 
 	return jvo;
 }

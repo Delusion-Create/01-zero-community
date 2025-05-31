@@ -26,10 +26,10 @@ class DiscountAddDTO : public oatpp::DTO {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_type");
 	}
 
-	//规则ID
-	DTO_FIELD(Vector<String>, rule_id);
-	DTO_FIELD_INFO(rule_id) {
-		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
+	//折扣说明 只有一个
+	DTO_FIELD(String, discount_desc);
+	DTO_FIELD_INFO(discount_desc) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_desc");
 	}
 
 	//规格名称1

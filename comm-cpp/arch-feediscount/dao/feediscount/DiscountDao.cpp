@@ -28,28 +28,30 @@ std::string DiscountDAO::queryConditionBuilder(const DiscountQuery::Wrapper& que
 
 uint64_t DiscountDAO::insert(const DiscountDo& iObj) {
 	SqlParams params;
-	string sql_fee_discount = "INSERT INTO fee_discount VALUES(?,?,?,?,?,?,?,'0') ";
-	uint64_t RE_fee_discount= sqlSession->executeUpdate(sql_fee_discount,"%s%s%s%s%s%s%s"
+	string sql_fee_discount = "INSERT INTO fee_discount VALUES(?,?,?,?,?,?, NOW() ,'0') ";
+	uint64_t RE_fee_discount= sqlSession->executeUpdate(sql_fee_discount,"%s%s%s%s%s%s" //6¸ö
 		,iObj.getDIscountId(),iObj.getCommunityId(),iObj.getDiscountType(),iObj.getDiscountName(),
-		iObj.getRuleId(),iObj.getDiscountDesc(),iObj.getCreateTime());
+		iObj.getDiscountDesc(), iObj.getRuleId()/*,iObj.getCreateTime())*/);
 	if (RE_fee_discount == 0) {
 		return -1;
 	}
 
+	std::vector<string> discountspecid = iObj.getDiscountSpecId();
 	std::vector<string> specid = iObj.getSpecId();
 	std::vector<string> specname = iObj.getSpecName();
 	std::vector<string> specvalue = iObj.getSpecValue();
 	int len = specid.size();
-	string sql_fee_discount_spec = "INSERT INTO fee_discount_spec VALUSE(?,?,?,?,?,?,?,'0' ) ";
-	
-	for (int i = 1;i <= len;i++) {
-		uint64_t RE_fee_discount_spec = sqlSession->executeUpdate(sql_fee_discount_spec, "%s%s%s%s%s%s%s",
-			iObj.getDiscountSpecId(),iObj.getDIscountId(),iObj.getCommunityId(),specid[i],specname[i],specvalue[i],iObj.getCreateTime());
+
+	string sql_fee_discount_spec = "INSERT INTO fee_discount_spec VALUES(?,?,?,?,?,?, NOW() ,'0' ) ";
+
+
+	for (int i = 0;i < len;i++) {
+		uint64_t RE_fee_discount_spec = sqlSession->executeUpdate(sql_fee_discount_spec, "%s%s%s%s%s%s",	//6¸ö
+			discountspecid[i], iObj.getDIscountId(), iObj.getCommunityId(), specid[i], specname[i], specvalue[i]/*,iObj.getCreateTime()*/);
 		if (RE_fee_discount_spec == 0) {
 			return -1;
 		}
 	}
-
 	return 1;
 }
 uint64_t DiscountDAO::update(const DiscountDo& uObj) {
