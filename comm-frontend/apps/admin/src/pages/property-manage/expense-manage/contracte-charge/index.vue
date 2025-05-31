@@ -19,6 +19,7 @@ interface 合同收费_列表数据 {
 	开始时间: string;
 	结束时间: string;
 }
+
 const tableDataItem: 合同收费_列表数据 = {
 	合同编号: "合同编号",
 	父合同编号: "父合同编号",
@@ -87,11 +88,32 @@ const columns = ref<TableColumnList>([
 		slot: "operation",
 	},
 ]);
+
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
+	pagination: pagination.value,
 });
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
@@ -176,7 +198,13 @@ async function handleSearch() {
 			<!-- 表格组件 -->
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
 					<template #operation="{ row }">
 						<ElButton type="warning">{{
 							transformI18n($t("propertyManage_expensesManage.contracte-charge.payFee"))
