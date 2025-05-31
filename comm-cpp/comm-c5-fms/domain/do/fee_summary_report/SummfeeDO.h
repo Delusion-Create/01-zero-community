@@ -10,14 +10,14 @@
 class SummfeeDO
 {
 public:
-    // 收据ID
-    CC_SYNTHESIZE(string, receipt_id, Receipt_id);
+    //// 收据ID
+    //CC_SYNTHESIZE(string, receipt_id, Receipt_id);
+    // 创建时间
+    CC_SYNTHESIZE(string, create_time, Create_time);
     // 费用对象ID
     CC_SYNTHESIZE(string, obj_id, Obj_id);
     // 费用对象名称
     CC_SYNTHESIZE(string, obj_name, Obj_name);
-    // 创建时间
-    CC_SYNTHESIZE(string, create_time, Create_time);
     // 应收金额
     CC_SYNTHESIZE(string, receivable_amount, Receivable_amount);
     // 实收金额
@@ -26,7 +26,7 @@ public:
 
 public:
     SummfeeDO() {
-        receipt_id = "";
+        //receipt_id = "";
         create_time = "";
         obj_id = "";
         obj_name = "";
