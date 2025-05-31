@@ -4,6 +4,8 @@ import com.zeroone.star.building.entity.BuildingUnit;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
 
+import java.util.List;
+
 /**
  * <p>
  *  服务类
@@ -14,5 +16,5 @@ import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
  */
 public interface IBuildingUnitService extends IService<BuildingUnit> {
     BuildingUnitDTO getUnitInfoByUnitId(String unitId);
-
+    List<BuildingUnitDTO> getUnitInfoByFloorId(String floorId);
 }

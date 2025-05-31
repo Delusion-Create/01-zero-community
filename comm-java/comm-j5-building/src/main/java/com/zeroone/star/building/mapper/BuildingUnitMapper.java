@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * <p>
  *  Mapper 接口
@@ -21,4 +23,11 @@ public interface BuildingUnitMapper extends BaseMapper<BuildingUnit> {
      * @return BuildingUnitDTO 对象
      */
     BuildingUnitDTO getUnitInfoByUnitId(String unitId);
+
+     /**
+     * 根据 floor_id 获取 BuildingUnitDTO 数据
+     * @param floorId 楼id
+     * @return BuildingUnitDTO 列表
+     */
+     List<BuildingUnitDTO> getUnitInfoByFloorId(String floorId);
 }

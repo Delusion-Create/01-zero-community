@@ -24,21 +24,21 @@ public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
     @Override
     public void setInfo_BuildingRoomDTO_common(BuildingRoomVO info, BuildingRoomDTO buildingRoomDTO) {
         //获取共同属性
-        info.setApartment(buildingRoomDTO.getApartment());
-        info.setBuiltUpArea(buildingRoomDTO.getBuiltUpArea());
+        //info.setApartment(buildingRoomDTO.getApartment());
+        //info.setBuiltUpArea(buildingRoomDTO.getBuiltUpArea());
         info.setCommunityId(buildingRoomDTO.getCommunityId());
-        info.setFeeCoefficient(buildingRoomDTO.getFeeCoefficient());
+        //info.setFeeCoefficient(buildingRoomDTO.getFeeCoefficient());
         info.setLayer(buildingRoomDTO.getLayer());
-        info.setRoomArea(buildingRoomDTO.getRoomArea());
+        //info.setRoomArea(buildingRoomDTO.getRoomArea());
         info.setRoomId(buildingRoomDTO.getRoomId());
         info.setRoomNum(buildingRoomDTO.getRoomNum());
-        info.setRoomRent(buildingRoomDTO.getRoomRent());
-        info.setRoomType(buildingRoomDTO.getRoomType());
-        info.setRoomSubType(buildingRoomDTO.getRoomSubType());
-        info.setSection(buildingRoomDTO.getSection());
+        //info.setRoomRent(buildingRoomDTO.getRoomRent());
+       // info.setRoomType(buildingRoomDTO.getRoomType());
+        //info.setRoomSubType(buildingRoomDTO.getRoomSubType());
+        //info.setSection(buildingRoomDTO.getSection());
         info.setState(buildingRoomDTO.getState());
-        info.setStatusCd(buildingRoomDTO.getStatusCd());
-        info.setCreateTime(buildingRoomDTO.getCreateTime());
+        //info.setStatusCd(buildingRoomDTO.getStatusCd());
+        //info.setCreateTime(buildingRoomDTO.getCreateTime());
     }
 
     @Override
@@ -52,8 +52,8 @@ public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
         //获取业主信息
         info.setOwnerId(buildingOwnerDTO.getOwnerId());
         info.setOwnerName(buildingOwnerDTO.getOwnerName());
-        info.setIdCard(buildingOwnerDTO.getIdCard());
-        info.setLink(buildingOwnerDTO.getLink());
+        //info.setIdCard(buildingOwnerDTO.getIdCard());
+        //info.setLink(buildingOwnerDTO.getLink());
     }
 
 

@@ -8,6 +8,8 @@ import com.zeroone.star.project.dto.j5.community.building.BuildingUnitDTO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * <p>
@@ -26,5 +28,10 @@ public class BuildingUnitServiceImpl extends ServiceImpl<BuildingUnitMapper, Bui
     public BuildingUnitDTO getUnitInfoByUnitId(String unitId) {
         System.out.println(buildingUnitMapper.getUnitInfoByUnitId(unitId));
         return buildingUnitMapper.getUnitInfoByUnitId(unitId);
+    }
+
+    @Override
+    public List<BuildingUnitDTO> getUnitInfoByFloorId(String floorId) {
+        return buildingUnitMapper.getUnitInfoByFloorId(floorId);
     }
 }

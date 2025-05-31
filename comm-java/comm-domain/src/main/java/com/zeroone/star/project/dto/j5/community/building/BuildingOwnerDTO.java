@@ -21,10 +21,4 @@ public class BuildingOwnerDTO {
     @NotBlank(message = "业主名字不能为空")
     String ownerName;
 
-    @ApiModelProperty(value = "身份证号", example = "15211111111111111")
-    String idCard;
-
-    @ApiModelProperty(value = "联系人手机号", example = "17709711234")
-    String link;
-
 }
