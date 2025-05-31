@@ -39,6 +39,10 @@ public class NotepadServiceImpl extends ServiceImpl<NotepadMapper, NotePad> impl
      */
     @Override
     public PageDTO<NotepadDTO> list(NotepadQuery query) {
+        String objId = query.getObjId();
+        if(StringUtils.isBlank(objId)){
+            throw new RuntimeException("请先选择房屋");
+        }
         log.info("分页查询成功");
         if(query.getPageIndex() <= 0 || query.getPageSize() <= 0){
             throw new RuntimeException("分页查询参数有误");
