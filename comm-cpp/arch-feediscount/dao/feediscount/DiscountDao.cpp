@@ -78,7 +78,7 @@ uint64_t DiscountDAO::delete_(const DiscountDo& dObj) {
 vector<DiscountDo> DiscountDAO::selectWithPage(const DiscountQuery::Wrapper& query) {
 	SqlParams params;
 	vector<DiscountDo> res;
-	string sql = "SELECT fd.discount_id , fd.discount_name , fd.discount_type , fdr.rule_name , fd.create_time FROM fee_discount fd LEFT JOIN fee_discount_rule fdr ON fd.rule_id = fdr.rule_id ";
+	string sql = "SELECT fd.discount_id , fd.discount_name , fd.discount_type , fdr.rule_name , fd.create_time , fd.rule_id FROM fee_discount fd LEFT JOIN fee_discount_rule fdr ON fd.rule_id = fdr.rule_id ";
 	sql += "LIMIT " + std::to_string((query->pageIndex - 1) * query->pageSize) + "," + std::to_string(query->pageSize);
 	DiscountPageMapper mapper;
 	list<DiscountPageDo> mre = sqlSession->executeQuery<DiscountPageDo>(sql,mapper,params);
@@ -105,6 +105,7 @@ vector<DiscountDo> DiscountDAO::selectWithPage(const DiscountQuery::Wrapper& que
 		data.setCreateTime(i.getCreateTime());
 		data.setSpecName(specName);
 		data.setSpecValue(specValue);
+		data.setRuleId(i.getRuleId());
 		res.push_back(data);
 	}
 	return res;

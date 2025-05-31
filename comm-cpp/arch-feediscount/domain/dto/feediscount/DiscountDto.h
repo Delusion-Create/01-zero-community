@@ -128,6 +128,12 @@ class DiscountPageShowDTO : public oatpp::DTO {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_type");
 	}
 
+	//规则ID
+	DTO_FIELD(String, rule_id);
+	DTO_FIELD_INFO(rule_id) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
+	}
+
 	//规则名称
 	DTO_FIELD(String, rule_name);
 	DTO_FIELD_INFO(rule_name) {

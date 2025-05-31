@@ -161,6 +161,7 @@ DiscountPageDTO::Wrapper DiscountService::listAll(const DiscountQuery::Wrapper& 
 		dto->discount_name = i.getDiscountName();
 		dto->discount_type = i.getDiscountType();
 		dto->rule_name = i.getRuleName();
+		dto->rule_id = i.getRuleId();
 		dto->create_time = i.getCreateTime();
 		auto oldSpecName = i.getSpecName();
 		auto specName = oatpp::Vector<oatpp::String>::createShared();

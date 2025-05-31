@@ -16,6 +16,7 @@ public:
 		data.setDiscountType(resultSet->getString(3));
 		data.setRuleName(resultSet->getString(4));
 		data.setCreateTime(resultSet->getString(5));
+		data.setRuleId(resultSet->getString(6));
 		return data;
 	}
 };

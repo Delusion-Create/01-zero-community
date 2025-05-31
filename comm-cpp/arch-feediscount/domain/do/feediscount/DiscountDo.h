@@ -58,6 +58,9 @@ class DiscountPageDo {
 	//discount_type	(1)	折扣类型
 	CC_SYNTHESIZE(string, discount_type, DiscountType);
 
+	//rule_id (1)	规则ID
+	CC_SYNTHESIZE(string, rule_id, RuleId);
+
 	//rule_id (1)	规则名
 	CC_SYNTHESIZE(string, rule_name, RuleName);
 
