@@ -520,7 +520,65 @@ DataStatFeeDetailPageJsonVO::Wrapper DatastatController::executeQueryFeeDetaile(
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportFeeDetaile(const DatastatFeeDetailQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatFeeDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module1.mudule_name"),
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.module1.room_name") ,
+                ZH_WORDS_GETTER("datastat.field.module1.name") ,
+                ZH_WORDS_GETTER("datastat.field.module1.qianfei") ,
+                ZH_WORDS_GETTER("datastat.field.module1.wuye") ,
+                ZH_WORDS_GETTER("datastat.field.module1.yajin") ,
+                ZH_WORDS_GETTER("datastat.field.module1.tingche") ,
+                ZH_WORDS_GETTER("datastat.field.module1.meiqi") ,
+                ZH_WORDS_GETTER("datastat.field.module1.qunuan") ,
+                ZH_WORDS_GETTER("datastat.field.module1.weixiu") ,
+                ZH_WORDS_GETTER("datastat.field.module1.fuwu") ,
+                ZH_WORDS_GETTER("datastat.field.module1.qita") ,
+                ZH_WORDS_GETTER("datastat.field.module1.shuifei") ,
+                ZH_WORDS_GETTER("datastat.field.module1.dianfei") ,
+                ZH_WORDS_GETTER("datastat.field.module1.zujin") ,
+                ZH_WORDS_GETTER("datastat.field.module1.gongtan")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, item->ow);
+                ex->setCellValue(row, col++, std::to_string(item->qianfei));
+                ex->setCellValue(row, col++, std::to_string(item->wuye));
+                ex->setCellValue(row, col++, std::to_string(item->yajin));
+                ex->setCellValue(row, col++, std::to_string(item->tingche));
+                ex->setCellValue(row, col++, std::to_string(item->meiqi));
+                ex->setCellValue(row, col++, std::to_string(item->qunuan));
+                ex->setCellValue(row, col++, std::to_string(item->weixiu));
+                ex->setCellValue(row, col++, std::to_string(item->fuwu));
+                ex->setCellValue(row, col++, std::to_string(item->qita));
+                ex->setCellValue(row, col++, std::to_string(item->shuifei));
+                ex->setCellValue(row, col++, std::to_string(item->dianfei));
+                ex->setCellValue(row, col++, std::to_string(item->zujin));
+                ex->setCellValue(row, col++, std::to_string(item->gongtan));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-datastat-fee-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 影响成功结果
+    return response;
 }
 
 DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query)
@@ -537,7 +595,66 @@ DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDe
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportChargeDetaile(const DatastatChargeDetailQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatChargeDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 将数据写入到Excel中(表中有个字段来源于query而非dto,所以lambda表达式要捕获query)
+    // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
+    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module2.module_name") + query->fee_name,
+        [result, query](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.module2.building") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_house") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_chargeable_house") ,
+                ZH_WORDS_GETTER("datastat.field.module2.arrears_history") ,
+                ZH_WORDS_GETTER("datastat.field.module2.all_arrears") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_paid_house_today") ,
+                ZH_WORDS_GETTER("datastat.field.module2.cost_for_paid_today") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_notpaid_house_history") ,
+                ZH_WORDS_GETTER("datastat.field.module2.cost_for_arrears_history") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_paid_house_month") ,
+                ZH_WORDS_GETTER("datastat.field.module2.num_for_last_house") ,
+                ZH_WORDS_GETTER("datastat.field.module2.percentage_for_paid_house") ,
+                ZH_WORDS_GETTER("datastat.field.module2.fees_for_received_month") ,
+                ZH_WORDS_GETTER("datastat.field.module2.fees_for_notreceived_month"),
+                ZH_WORDS_GETTER("datastat.field.module2.charge_rate")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->building);
+                ex->setCellValue(row, col++, std::to_string(item->num_for_house));
+                ex->setCellValue(row, col++, std::to_string(item->num_for_chargeable_house));
+                ex->setCellValue(row, col++, std::to_string(item->arrears_history));
+                ex->setCellValue(row, col++, std::to_string(item->all_arrears));
+                ex->setCellValue(row, col++, std::to_string(item->num_for_paid_house_today));
+                ex->setCellValue(row, col++, std::to_string(item->cost_for_paid_today));
+                ex->setCellValue(row, col++, std::to_string(item->num_for_notpaid_house_history));
+                ex->setCellValue(row, col++, std::to_string(item->cost_for_arrears_history));
+                ex->setCellValue(row, col++, std::to_string(item->num_for_paid_house_month));
+                ex->setCellValue(row, col++, std::to_string(item->num_for_last_house));
+                ex->setCellValue(row, col++, std::to_string(item->percentage_for_paid_house));
+                ex->setCellValue(row, col++, std::to_string(item->fees_for_received_month));
+                ex->setCellValue(row, col++, std::to_string(item->fees_for_notreceived_month));
+                ex->setCellValue(row, col++, std::to_string(item->charge_rate));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-datastat-charge-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 影响成功结果
+    return response;
 }
 
 DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query)
@@ -555,7 +672,50 @@ DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDeta
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthDetaile(const DatastatMonthDetailQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatMonthDetailService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 将数据写入到Excel中
+    // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
+    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module3.module_name") + query->fee_name,
+        [result, query](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.module3.house") ,
+                ZH_WORDS_GETTER("datastat.field.module3.ow") ,
+                ZH_WORDS_GETTER("datastat.field.module3.final") ,
+                ZH_WORDS_GETTER("datastat.field.module3.name_fee") ,
+                ZH_WORDS_GETTER("datastat.field.module3.time_income") ,
+                ZH_WORDS_GETTER("datastat.field.module3.cashier") ,
+                ZH_WORDS_GETTER("datastat.field.module3.time_pay")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, item->ow);
+                ex->setCellValue(row, col++, std::to_string(item->final));
+                ex->setCellValue(row, col++, item->name_fee);
+                ex->setCellValue(row, col++, item->time_income);
+                ex->setCellValue(row, col++, item->cashier);
+                ex->setCellValue(row, col++, item->time_pay);
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-datastat-month-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 影响成功结果
+    return response;
 }
 
 DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query)
@@ -572,7 +732,46 @@ DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(con
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::execExportMonthFee(const DatastatMonthFeeQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DatastatMonthFeeService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 将数据写入到Excel中
+    // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
+    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module4.module_name") + query->fee_name,
+        [result, query](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.module4.house") ,
+                ZH_WORDS_GETTER("datastat.field.module4.ow") ,
+                ZH_WORDS_GETTER("datastat.field.module4.arrears_name") ,
+                ZH_WORDS_GETTER("datastat.field.module4.arrears_time") ,
+                ZH_WORDS_GETTER("datastat.field.module4.arrears_num")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, item->ow);
+                ex->setCellValue(row, col++, item->arrears_name);
+                ex->setCellValue(row, col++, item->arrears_time);
+                ex->setCellValue(row, col++, std::to_string(item->arrears_num));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-datastat-month-fee-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 影响成功结果
+    return response;
 }
 
 

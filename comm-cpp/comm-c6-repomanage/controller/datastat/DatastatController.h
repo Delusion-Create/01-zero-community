@@ -210,9 +210,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "11", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "11", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "11", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "1001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "", false);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileQuery", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -230,9 +230,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "1001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "", false);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -250,7 +250,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatChargeDetailPageJsonVO);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
 
 	}
 	//处理
@@ -265,7 +265,7 @@ public:
 
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module2"), oatpp::Void);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module2.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/chargeDetaileExport", exportChargeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -281,10 +281,10 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthDetailPageJsonVO);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "", false);
 
 	}
 	//处理
@@ -298,10 +298,10 @@ public:
 
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module3"), oatpp::Void);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module3.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module3.building"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module3.start_time"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module3.end_time"), "", false);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthDetaileExport", exportMonthDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -317,10 +317,10 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(DatastatMonthFeePageJsonVO);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "", false);
 
 	}
 	//处理
@@ -334,10 +334,10 @@ public:
 
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("datastat.export.module4"), oatpp::Void);
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "test", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "test", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("datastat.field.module4.fee_name"), ZH_WORDS_GETTER("datastat.field.module1.wuye"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "building", ZH_WORDS_GETTER("datastat.field.module4.building"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("datastat.field.module4.start_time"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("datastat.field.module4.end_time"), "", false);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/monthFeeExport", exportMonthFee, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
