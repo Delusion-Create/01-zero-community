@@ -14,8 +14,8 @@ public class CarQuery extends PageQuery {
     @ApiModelProperty(value = "车位编号", example = "A1")
     private String num;
 
-    @ApiModelProperty(value = "车位状态", example = "2")
-    private String state;
+    @ApiModelProperty(value = "车位状态", example = "1")
+    private Integer valid;
 
     @ApiModelProperty(value = "业主名称", example = "一刀")
     private String name;

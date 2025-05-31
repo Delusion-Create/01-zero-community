@@ -1,6 +1,7 @@
 package com.zeroone.star.parkmanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.entity.VehicleDO;
 import com.zeroone.star.project.dto.PageDTO;
@@ -34,7 +35,7 @@ public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
      * @param carQuery
      * @return 车辆信息
      */
-    PageDTO<OwnerCarInfoVO> selectOwnerCarInfoByPage(CarQuery carQuery);
+    Page<OwnerCarInfoVO> selectOwnerCarInfoByPage(@Param("page") Page<OwnerCarInfoVO> page, @Param("carQuery") CarQuery carQuery);
 
     /**
      * 根据车辆id查询车辆信息

@@ -1,6 +1,7 @@
 package com.zeroone.star.parkmanage.service.impl;
 
 import com.alibaba.excel.EasyExcel;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
@@ -20,6 +21,7 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
@@ -58,20 +60,15 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
     @Override
     public PageDTO<OwnerCarInfoVO> selectOwnerCarInfoByPage(CarQuery carQuery) {
-        // 处理车位状态
-        if (carQuery.getState() != null) {
-            // 不为空，转为数据表真正的信息
-            String state = carQuery.getState();
-            if ("1".equals(state)) {
-                carQuery.setState("1001");
-            } else if ("2".equals(state)) {
-                carQuery.setState("3003");
-            } else if ("3".equals(state)){
-                carQuery.setState("2002");
-            }
-        }
+        // 创建分页对象
+        Page<OwnerCarInfoVO> page = Page.of(carQuery.getPageIndex(), carQuery.getPageSize());
 
-        return ownerVehicleMapper.selectOwnerCarInfoByPage(carQuery);
+        // 执行分页查询
+        Page<OwnerCarInfoVO> resultPage = ownerVehicleMapper.selectOwnerCarInfoByPage(page, carQuery);
+
+        ownerVehicleMapper.selectOwnerCarInfoByPage(resultPage, carQuery);
+
+        return PageDTO.create(resultPage);
     }
 
     @Value("${spring.application.name}")

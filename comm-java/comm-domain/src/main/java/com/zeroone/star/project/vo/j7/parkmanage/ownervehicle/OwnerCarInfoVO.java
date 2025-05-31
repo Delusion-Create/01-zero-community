@@ -14,7 +14,7 @@ public class OwnerCarInfoVO implements Serializable {
 
     private String carNum;//车牌号
 
-    private String carTypeCd;//成员车辆统计
+    private String memberCarNum;//成员车辆统计
 
     private String unitId;//单元ID
 

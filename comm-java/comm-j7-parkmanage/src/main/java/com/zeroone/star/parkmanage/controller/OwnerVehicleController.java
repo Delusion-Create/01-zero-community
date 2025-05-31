@@ -372,14 +372,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation("获取车辆列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<OwnerCarInfoVO>> queryCarList(CarQuery carQuery) {
-        PageDTO<OwnerCarInfoVO> ownerCarInfoVOPageDTO = ownerVehicleService.selectOwnerCarInfoByPage(carQuery);
-        // 1. 开启分页（假设使用 MyBatis-PageHelper）
-//        Page<OwnerCarInfoVO> page = PageHelper.startPage(query.getPageIndex(), query.getPageSize());
-//
-//        // 2. 执行查询（Mapper 返回的 Page 对象会被分页插件自动填充）
-//        mapper.selectOwnerCarInfoByPage(query);
-
-        return JsonVO.success(ownerCarInfoVOPageDTO);
+        return JsonVO.success(ownerVehicleService.selectOwnerCarInfoByPage(carQuery));
     }
 
     @ApiOperation(value = "删除车辆")
