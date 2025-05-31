@@ -37,7 +37,7 @@ uint64_t selectCarDAO::count(const CarQuery::Wrapper& query)
 	
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
-	cout << sql << endl;
+	//cout << sql << endl;
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
@@ -78,7 +78,7 @@ std::list<CarDO> selectCarDAO::selectWithPage(const CarQuery::Wrapper& query)
 		LEFT JOIN(SELECT main.car_id, COUNT(mem.member_id) AS member_car_num FROM owner_car main INNER JOIN owner_car mem ON main.car_id = mem.member_id  AND mem.status_cd = '0' WHERE main.car_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.car_id) member ON member.car_id = owner_car.car_id)";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
-	cout << sql << endl;
+	//cout << sql << endl;
 	// 构建排序语句
 	sql += " ORDER BY owner_car.create_time DESC ";
 	// 构建分页条件

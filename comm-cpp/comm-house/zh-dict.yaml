@@ -2,8 +2,8 @@
  query-by-cat_num:
   summary: 查询车辆信息
  get:
+  state: 车位状态 出售S，出租H ，空闲F
   summary: 查询所有车位
-  mstate: 正常状态
  field:
   car_num: 车牌号
   car_type: 车牌类型

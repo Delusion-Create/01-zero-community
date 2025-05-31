@@ -21,7 +21,7 @@ class CarQuery :public PageQuery
 		info->description = ZH_WORDS_GETTER("car.field.num");
 	}
 	// ³µÎ»×´Ì¬
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("car.field.state"));
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("car.get.state"));
 };
 
 
