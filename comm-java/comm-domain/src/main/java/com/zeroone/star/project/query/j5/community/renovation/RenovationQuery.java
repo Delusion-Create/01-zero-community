@@ -31,7 +31,7 @@ public class RenovationQuery extends PageQuery {
     private String personName;
     @ApiModelProperty(value = "联系电话", example = "12333333333")
     private String personTel;
-    @ApiModelProperty(value = "状态", example = "1000")  //1000 待审核 2000 审核不通过 3000 装修中 4000 待验收 5000 验收成功 6000 验收失败
+    @ApiModelProperty(value = "状态", example = "待审核")  //1000 待审核 2000 审核不通过 3000 装修中 4000 待验收 5000 验收成功 6000 验收失败
     private String state;
     @ApiModelProperty(value = "是否延期", example = "N")  //Y违规 N正常
     private String isPostpone;
