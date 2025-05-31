@@ -10,7 +10,7 @@ std::string HouseSelectDAO::queryConditionBuilder(const HouseSelectQuery::Wrappe
 
     if (query->floor_num)
     {
-        sqlCondition << " AND `f_floor`.`floor_num`=?";
+        sqlCondition << " AND `f_floor`.`name`=?";
         SQLPARAMS_PUSH(params, "s", std::string, query->floor_num.getValue(""));
     }
     if (query->unit_num)
@@ -20,7 +20,7 @@ std::string HouseSelectDAO::queryConditionBuilder(const HouseSelectQuery::Wrappe
     }
     if (query->room_num)
     {
-        sqlCondition << " AND `f_house`.`room_num` LIKE ?";
+        sqlCondition << " AND `building_room`.`room_num` LIKE ?";
         SQLPARAMS_PUSH(params, "s", std::string, "%" + query->room_num.getValue("") + "%");
     }
     return sqlCondition.str();
@@ -29,8 +29,8 @@ std::string HouseSelectDAO::queryConditionBuilder(const HouseSelectQuery::Wrappe
 uint64_t HouseSelectDAO::count(const HouseSelectQuery::Wrapper& query)
 {
     SqlParams params;
-    string sql = "SELECT COUNT(*) FROM `f_house` "
-        "LEFT JOIN `building_unit` ON `f_house`.`unit_id`=`building_unit`.`unit_id` "
+    string sql = "SELECT COUNT(*) FROM `building_room` "
+        "LEFT JOIN `building_unit` ON `building_room`.`unit_id`=`building_unit`.`unit_id` "
         "LEFT JOIN `f_floor` ON `building_unit`.`floor_id`=`f_floor`.`floor_id` ";
     sql += queryConditionBuilder(query, params);
     return sqlSession->executeQueryNumerical(sql, params);
@@ -39,10 +39,10 @@ uint64_t HouseSelectDAO::count(const HouseSelectQuery::Wrapper& query)
 std::list<HouseSelectDO> HouseSelectDAO::selectHouse(const HouseSelectQuery::Wrapper& query)
 {
     SqlParams params;
-    string sql = "SELECT `f_house`.`house_id`, `f_house`.`room_num`, "
-        "`f_floor`.`floor_num`, `building_unit`.`unit_num`, `f_house`.`layer_num` "
-        "FROM `f_house` "
-        "LEFT JOIN `building_unit` ON `f_house`.`unit_id`=`building_unit`.`unit_id` "
+    string sql = "SELECT `building_room`.`room_id`, `building_room`.`room_num`, "
+        "`f_floor`.`floor_num`, `building_unit`.`unit_num`, `building_room`.`layer` "
+        "FROM `building_room` "
+        "LEFT JOIN `building_unit` ON `building_room`.`unit_id`=`building_unit`.`unit_id` "
         "LEFT JOIN `f_floor` ON `building_unit`.`floor_id`=`f_floor`.`floor_id` ";
     sql += queryConditionBuilder(query, params);
 
