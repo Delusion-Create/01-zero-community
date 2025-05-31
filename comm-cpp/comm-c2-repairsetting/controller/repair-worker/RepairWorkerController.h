@@ -21,7 +21,7 @@ public:
 	// 定义查询维修师傅接口描述
 	ENDPOINT_INFO(queryAllRepairWorker) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairworker.query.summary"), RepairWorkerPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-query-all"), RepairWorkerPageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
@@ -46,7 +46,7 @@ public:
 	// 定义新增维修师傅接口描述
 	ENDPOINT_INFO(addRepairWorker) {
 		// 定义接口标题
-		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairworker.add.summary"));
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("repairsetting.repair-worker.summary-add"));
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式

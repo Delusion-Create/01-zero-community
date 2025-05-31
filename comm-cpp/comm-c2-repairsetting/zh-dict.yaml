@@ -17,9 +17,9 @@
     status_cd: 状态编码
     pay_fee_flag: 是否收费
     price_scope: 收费范围
-repairworker:
+repair-worker:
   query: 
-    summary: 查询所有报修师傅
+    summary: 获取报修师傅列表（条件+分页）
     name: 请输入报修师傅姓名
     user_id: 请输入报修师傅用户ID
   add:
@@ -80,19 +80,24 @@ repairsetting:
     default-community-id:
     default-repair-id: 
   repair-worker:
+    summary-query-all: 获取报修师傅列表（条件+分页）
+    summary-add: 添加报修师傅
     state: 维修师傅状态
-    state_txt: 维修师傅状态中文文本
-    staff_id: 维修师傅id
+    state-txt: 维修师傅状态中文文本
+    staff-id: 维修师傅id
     remark: 备注
     repair-type: 维修类型id 
     repair-type-name: 维修类型名称 
     community-id: 小区id
     repair-id: 报修工单id
     staff-name: 维修师傅姓名
-    create_time: 数据创建时间
-    summary-modify: 修改维修师傅状态
-    summary-remove: 删除维修师傅
+    create-time: 数据创建时间
+    summary-modify: 变更报修师傅
+    summary-remove: 删除报修师傅
     default-repair-type-name: 修水管
     default-community-id: 请输入小区分片id（例如：2023052267100146）
     default-repair-id: 请输入报修工单id（例如：822023053180260013）
+    default-state-txt: 在线
+    default-remark: 生病
     org-name: 组织名称
+    default-org-name: xx物业
