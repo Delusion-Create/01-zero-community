@@ -189,12 +189,9 @@ export function getPluginsList(
 				"@vueuse/core",
 				"vue",
 				"pinia",
-				{
-					"@vueuse/integrations/useAxios": ["useAxios"],
-				},
-				{
-					"@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"],
-				},
+				{ "@vueuse/integrations/useAxios": ["useAxios"] },
+				{ "@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"] },
+				{ "@antfu/utils": ["sleep"] },
 
 				{
 					from: "@ruan-cat/utils",
