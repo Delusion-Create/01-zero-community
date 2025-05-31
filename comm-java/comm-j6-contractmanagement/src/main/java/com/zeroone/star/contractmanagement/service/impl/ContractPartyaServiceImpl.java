@@ -19,6 +19,7 @@ import org.springframework.util.StringUtils;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper, ContractPartya> implements IContractPartyaService {
@@ -47,6 +48,25 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
         // 3 转换为 VO 分页对象
         return PageDTO.create(resultPage, this::convertToVo);
 
+    }
+
+    @Override
+    public List<ContractPartyaVO> getContractPartyaList(String userId) {
+        // 获取当前用户的 storeId
+        String storeId = contractPartyaMapper.getStoreIdByUserId(userId);
+
+        // 构建查询条件
+        LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ContractPartya::getStoreId, storeId)  // 当前商户
+                .eq(ContractPartya::getStatusCd, "0");     // 在用状态
+
+        // 执行查询
+        List<ContractPartya> contractPartyaList = contractPartyaMapper.selectList(wrapper);
+
+        // 将查询结果转换为ContractPartyaVO类型并返回
+        return contractPartyaList.stream()
+                .map(this::convertToVo)
+                .collect(Collectors.toList());
     }
 
     @Override

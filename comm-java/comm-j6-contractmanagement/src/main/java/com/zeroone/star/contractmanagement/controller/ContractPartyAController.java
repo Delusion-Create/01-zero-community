@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import javax.validation.Valid;
+import java.util.List;
 
 /*
  *描述 ：合同甲方的代码实现
@@ -28,6 +29,14 @@ import javax.validation.Valid;
 public class ContractPartyAController implements ContractPartyAApis {
     @Resource
     ContractPartyaServiceImpl contractPartyaService;
+
+    @Resource
+    UserHolder userHolder;
+
+    private String getCurrentUserId() throws Exception {
+        UserDTO currentUser = userHolder.getCurrentUser();
+        return currentUser.getId().toString();
+    }
     //TODO 用户id需要添加
     @PostMapping("/save-contract-partya")
     @ApiOperation(value = "添加合同甲方", notes = "添加新的合同甲方信息")
@@ -58,5 +67,11 @@ public class ContractPartyAController implements ContractPartyAApis {
         return JsonVO.success(contractPartyaVOPageDTO);
     }
 
+    @GetMapping("/list-contract-partya")
+    @ApiOperation(value = "获取合同甲方信息列表")
+    @Override
+    public JsonVO<List<ContractPartyaVO>> listQuery() throws Exception {
+        return JsonVO.success(contractPartyaService.getContractPartyaList(getCurrentUserId()));
+    }
 
 }
