@@ -25,7 +25,7 @@ owner:
   sex: 性别(必填)
   address: 家庭住址(可选)
   accessKey: 门禁钥匙
-  remarks: 备注
-  room_id: 房屋编号
+  remark: 备注
+  room_num: 房屋编号
   page: 页号
   page_size: 序号

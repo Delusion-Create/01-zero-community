@@ -60,6 +60,11 @@ class OwnerDO
 	CC_SYNTHESIZE(std::string, owner_flag, OwnerFlag);
 	// 家庭住址
 	CC_SYNTHESIZE(std::string, address, Address);
+	//创建员工
+	CC_SYNTHESIZE(std::string, create_by, CreateBy);
+	// 房屋编号
+	CC_SYNTHESIZE(std::string, room_num, RoomNum);
+
 public:
 	OwnerDO() {
 		member_id = "";
@@ -79,6 +84,8 @@ public:
 		state = "2000";
 		owner_flag = "T";
 		address = "";
+		create_by = "";
+		room_num = "";
 	}
 };
 

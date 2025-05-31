@@ -44,12 +44,13 @@ public: // 定义接口
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(OwnerQueryJsonVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(OwnerPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("owner.field.room_num"), "1001", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("owner.field.name"), "li ming", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("owner.field.sex"), "N", false);
+
 	}
 	//  定义选择业主列表接口处理
 	ENDPOINT(API_M_GET, "/owner/query", queryselectOwnerList, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -67,7 +68,7 @@ public: // 定义接口
 	//  定义修改业主接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("owner.put.summary"), modifyOwner, StringJsonVO::Wrapper);
 	//  定义修改业主接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/owner/modify", modifyOwner, BODY_DTO(OwnerUpdateDTO::Wrapper, dto), execModifyOwner(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/owner/modify", modifyOwner, BODY_DTO(OwnerDTO::Wrapper, dto), execModifyOwner(dto, authObject->getPayload()));
 
 	//  定义删除业主接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("owner.delete.summary"), removeOwner, ListJsonVO<String>::Wrapper);
@@ -78,11 +79,11 @@ private: // 定义接口执行函数
 
 	// 选择业主列表
 	//OwnerQueryJsonVO::Wrapper execSelectOwnerList(const OwnerQueryDTO::Wrapper& query);
-	StringJsonVO::Wrapper execSelectOwnerList(const PageQuery::Wrapper& query);
+	OwnerPageJsonVO::Wrapper execSelectOwnerList(const OwnerListQuery::Wrapper& query);
 	// 添加业主
 	StringJsonVO::Wrapper execAddOwner(const OwnerAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改业主
-	StringJsonVO::Wrapper execModifyOwner(const OwnerUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execModifyOwner(const OwnerDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 删除业主
 	ListJsonVO<String>::Wrapper execRemoveOwner(const List<String>& ids);
 };

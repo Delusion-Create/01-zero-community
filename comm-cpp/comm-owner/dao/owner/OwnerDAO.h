@@ -45,7 +45,7 @@ public:
 	// 分页查询数据 实现“选择业主列表（条件+分页）”功能
 	std::list<OwnerDO> selectWithPage(const OwnerListQuery::Wrapper& query);
 	// 通过ID查询数据
-	PtrOwnerDO selectById(std::string id);
+	//PtrOwnerDO selectById(std::string id);
 	// 插入数据 实现“添加业主”功能
 	int insert(const OwnerDO& iObj);
 	// 修改数据 实现“修改业主”功能
