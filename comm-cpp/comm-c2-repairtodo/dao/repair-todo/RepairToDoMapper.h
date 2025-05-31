@@ -59,9 +59,13 @@ public:
 	{
 		RepairToDoDO data;
 		data.setRuId(resultSet->getString(1));
-		data.setCommunityId(resultSet->getString(2));
-		data.setPreStaffId(resultSet->getString(3));
-		data.setPreStaffName(resultSet->getString(4));
+		data.setBId(resultSet->getString(2));
+		data.setCommunityId(resultSet->getString(3));
+		data.setRuStaffId(resultSet->getString(4));
+		data.setRuStaffName(resultSet->getString(5));
+		data.setPreStaffId(resultSet->getString(6));
+		data.setPreStaffName(resultSet->getString(7));
+		data.setPreRuId(resultSet->getString(8));
 		return data;
 	}
 };
@@ -86,10 +90,16 @@ public:
 	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<RepairToDoDO>();
-		data->setPreRuId(resultSet->getString(1));
-		data->setCommunityId(resultSet->getString(2));
-		data->setPreStaffId(resultSet->getString(3));
-		data->setPreStaffName(resultSet->getString(4));
+		data->setRuId(resultSet->getString(1));
+		data->setBId(resultSet->getString(2));
+		data->setCommunityId(resultSet->getString(3));
+		data->setRuStaffId(resultSet->getString(4));
+		data->setRuStaffName(resultSet->getString(5));
+		data->setPreStaffId(resultSet->getString(6));
+		data->setPreStaffName(resultSet->getString(7));
+		data->setStartTime(resultSet->getString(8));
+		data->setPreRuId(resultSet->getString(9));
+		
 		return data;
 	}
 };

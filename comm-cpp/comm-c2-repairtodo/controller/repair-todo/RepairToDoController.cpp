@@ -26,9 +26,14 @@ RepairToDoPageJsonVO::Wrapper RepairToDoController::execQueryAll(const RepairToD
 }
 
 //查询所有维修类型
-RepairToDoQueryAllRepairTypePageJsonVO::Wrapper RepairToDoController::execQueryAllRepairType(const RepairToDoQuery::Wrapper& Query)
+RepairToDoQueryAllRepairTypePageJsonVO::Wrapper RepairToDoController::execQueryAllRepairType(const RepairToDoRepairTypeQuery::Wrapper& Query)
 {
 	auto jvo = RepairToDoQueryAllRepairTypePageJsonVO::createShared();
+	if (!Query->community_id)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
 	RepairToDoService service;
 	auto result = service.listAllRepairType(Query);
 	jvo->success(result);
@@ -36,7 +41,7 @@ RepairToDoQueryAllRepairTypePageJsonVO::Wrapper RepairToDoController::execQueryA
 }
 
 //查询所有维修人员
-RepairToDoQueryAllStaffPageJsonVO::Wrapper RepairToDoController::execQueryAllStaffByRepairType(const RepairToDoQuery::Wrapper& Query)
+RepairToDoQueryAllStaffPageJsonVO::Wrapper RepairToDoController::execQueryAllStaffByRepairType(const RepairToDoStaffNameQuery::Wrapper& Query)
 {
 	auto jvo = RepairToDoQueryAllStaffPageJsonVO::createShared();
 	if (!Query->repair_type)

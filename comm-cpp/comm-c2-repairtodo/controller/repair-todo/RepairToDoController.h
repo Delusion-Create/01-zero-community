@@ -51,9 +51,10 @@ public:
 	ENDPOINT_INFO(queryAllRepairType) {
 		// 定义接口通用信息
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-repair-type"), RepairToDoPageJsonVO::Wrapper);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairtodo.field.community_id"), ZH_WORDS_GETTER("repairtodo.field.community_id_default"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-repair-type", queryAllRepairType, RepairToDoQuery, execQueryAllRepairType(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-repair-type", queryAllRepairType, RepairToDoRepairTypeQuery, execQueryAllRepairType(query));
 
 	// 定义获取所有报修师傅接口端点描述
 	ENDPOINT_INFO(queryAllStaff) {
@@ -62,7 +63,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairtodo.field.repair_type"), ZH_WORDS_GETTER("repairtodo.field.repair_type_default"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-staff", queryAllStaff, RepairToDoQuery, execQueryAllStaffByRepairType(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-staff", queryAllStaff, RepairToDoStaffNameQuery, execQueryAllStaffByRepairType(query));
 
 	
 	//  定义报修待办改单接口描述
@@ -90,9 +91,9 @@ private:
 	// 报修待办分页查询执行
 	RepairToDoPageJsonVO::Wrapper execQueryAll(const RepairToDoQuery::Wrapper& Query);
 	// 报修类型查询执行
-	RepairToDoQueryAllRepairTypePageJsonVO::Wrapper execQueryAllRepairType(const RepairToDoQuery::Wrapper& Query);
+	RepairToDoQueryAllRepairTypePageJsonVO::Wrapper execQueryAllRepairType(const RepairToDoRepairTypeQuery::Wrapper& Query);
 	// 报修师傅查询执行
-	RepairToDoQueryAllStaffPageJsonVO::Wrapper execQueryAllStaffByRepairType(const RepairToDoQuery::Wrapper& Query);
+	RepairToDoQueryAllStaffPageJsonVO::Wrapper execQueryAllStaffByRepairType(const RepairToDoStaffNameQuery::Wrapper& Query);
 	// 报修待办转单处理执行
 	StringJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
 	//报修待办退单处理执行

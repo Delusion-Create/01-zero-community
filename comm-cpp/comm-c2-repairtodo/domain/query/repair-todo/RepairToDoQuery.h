@@ -65,5 +65,30 @@ class RepairToDoQuery : public PageQuery
 
 };
 
+
+class RepairToDoRepairTypeQuery :public PageQuery {
+	DTO_INIT(RepairToDoRepairTypeQuery, PageQuery);
+
+	// 小区ID
+	DTO_FIELD(String, community_id);
+	DTO_FIELD_INFO(community_id) {
+		info->description = ZH_WORDS_GETTER("repairtodo.query.community_id");
+	}
+
+};
+
+class RepairToDoStaffNameQuery :public PageQuery {
+	DTO_INIT(RepairToDoStaffNameQuery, PageQuery);
+
+	// 报修类型ID
+	DTO_FIELD(String, repair_type);
+	DTO_FIELD_INFO(repair_type) {
+		info->description = ZH_WORDS_GETTER("repairtodo.query.repair_type");
+	}
+
+};
+
+
+
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRTODOQUERY_H_

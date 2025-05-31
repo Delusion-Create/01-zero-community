@@ -38,7 +38,7 @@ RepairToDoPageDTO::Wrapper RepairToDoService::listAll(const RepairToDoQuery::Wra
 	return pages;
 }
 
-RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairType(const RepairToDoQuery::Wrapper& query)
+RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairType(const RepairToDoRepairTypeQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = RepairToDoQueryAllRepairTypePageDTO::createShared();
@@ -55,7 +55,7 @@ RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairTyp
 	return pages;
 }
 
-RepairToDoQueryAllStaffPageDTO::Wrapper RepairToDoService::listAllStaffByStaffType(const RepairToDoQuery::Wrapper& query)
+RepairToDoQueryAllStaffPageDTO::Wrapper RepairToDoService::listAllStaffByStaffType(const RepairToDoStaffNameQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = RepairToDoQueryAllStaffPageDTO::createShared();
@@ -89,7 +89,22 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	data.setEndTime(SimpleDateTimeFormat::format());
 
 	//组装新增数据
-	RepairToDoDO insert_data;
+	RepairToDoDO insert_data, insert_data1;
+
+	insert_data1.setRuId(select_data->getRuId());
+	insert_data1.setRepairId(data.getRepairId());
+	insert_data1.setBId(select_data->getBId());
+	insert_data1.setCommunityId(select_data->getCommunityId());
+	insert_data1.setCreateTime(SimpleDateTimeFormat::format());
+	insert_data1.setContext(data.getContext());
+	insert_data1.setRuStaffId(select_data->getRuStaffId());
+	insert_data1.setRuStaffName(select_data->getRuStaffName());
+	insert_data1.setPreStaffId(select_data->getPreStaffId());
+	insert_data1.setPreStaffName(select_data->getPreStaffName());
+	insert_data1.setStartTime(select_data->getStartTime());
+	insert_data1.setEndTime(SimpleDateTimeFormat::format());
+	insert_data1.setPreRuId(select_data->getPreRuId());
+
 	/*
 		新增字段类型
 		设置上一节点处理员工
@@ -106,9 +121,9 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 		设置当前处理员工ID
 		设置当前处理员工姓名
 	*/
-	insert_data.setPreStaffId(select_data->getPreStaffId());
-	insert_data.setPreStaffName(select_data->getPreStaffName());
-	insert_data.setPreRuId(select_data->getPreRuId());
+	insert_data.setPreStaffId(select_data->getRuStaffId());
+	insert_data.setPreStaffName(select_data->getRuStaffName());
+	insert_data.setPreRuId(select_data->getRuId());
 	insert_data.setCommunityId(select_data->getCommunityId());
 	insert_data.setCreateTime(SimpleDateTimeFormat::format());
 	insert_data.setStartTime(SimpleDateTimeFormat::format());
@@ -122,7 +137,9 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	insert_data.setRuStaffId(select_staff_id->getRuStaffId());	    //还要再查询
 	insert_data.setRuStaffName(data.getRuStaffName());
 	dao.update_repair_pool_modify(data);
-	return dao.update_repair_user_modify(data) == 1 && dao.insert_repair_user_modify(insert_data) == 1;
+
+
+	return dao.insert_business_repair_user1_modify(insert_data1) == 1 &&dao.insert_business_repair_user2_modify(insert_data)==1  && dao.update_repair_user_modify(data) == 1 && dao.insert_repair_user_modify(insert_data) == 1;
 }
 
 bool RepairToDoService::ModifyDataToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto)

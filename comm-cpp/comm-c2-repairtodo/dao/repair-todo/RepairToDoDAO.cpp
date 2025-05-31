@@ -74,10 +74,11 @@ std::list<RepairToDoDO> RepairToDoDAO::selectWithPage(const RepairToDoQuery::Wra
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
 }
 
-std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoQuery::Wrapper& query)
+std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoRepairTypeQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT repair_type_name FROM r_repair_setting";
+	string sql = "SELECT repair_type_name FROM r_repair_setting WHERE community_id=?";
+	SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 	RepairToDoSelectAllRepairTypeMapper mapper;
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
 }
@@ -86,7 +87,7 @@ std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoQuery
 // 改单操作：根据repair_id查询repair_user表
 PtrRepairToDoDO RepairToDoDAO::selectByRepairId(std::string RepairId)
 {
-	string sql = "SELECT ru_id,community_id,staff_id,staff_name FROM r_repair_user WHERE repair_id=? AND state='10001'";
+	string sql = "SELECT ru_id,b_id,community_id,staff_id,staff_name,pre_staff_id,pre_staff_name,start_time,pre_ru_id FROM r_repair_user WHERE repair_id=? AND state='10001'";
 	PtrRepairToDoSelectMapper mapper;
 	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
 }
@@ -100,7 +101,7 @@ PtrRepairToDoDO RepairToDoDAO::selectStaffIdByStaffName(std::string staffName) {
 
 
 // 改单操作：查询所有报修师傅
-std::list<RepairToDoDO> RepairToDoDAO::selectAllStaffByRepairType(const RepairToDoQuery::Wrapper& query)
+std::list<RepairToDoDO> RepairToDoDAO::selectAllStaffByRepairType(const RepairToDoStaffNameQuery::Wrapper& query)
 {
 	SqlParams params;
 	string sql = "SELECT staff_name FROM r_repair_type_user WHERE repair_type=?";
@@ -117,19 +118,48 @@ int RepairToDoDAO::insert_repair_user_modify(const RepairToDoDO& iObj)
 }
 
 
-// 改单操作：修改repair_pool表
+// 改单操作：修改r_repair_pool表
 int RepairToDoDAO::update_repair_pool_modify(const RepairToDoDO& uObj)
 {
 	string sql = "UPDATE `r_repair_pool` SET `state`='1300' WHERE `repair_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
 }
 
-// 改单操作：修改repair_user表
+// 改单操作：修改r_repair_user表
 int RepairToDoDAO::update_repair_user_modify(const RepairToDoDO& uObj)
 {
 	string sql = "UPDATE r_repair_user SET state = '10004', `end_time` = ?, `context` = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
 	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getEndTime(), uObj.getContext(),uObj.getRepairId());
 }
+
+//改单操作：插入business_repair_user表，插两次
+int RepairToDoDAO::insert_business_repair_user1_modify(const RepairToDoDO& iObj1)
+{
+	string sql = "INSERT INTO `business_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, context, `operate`, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, end_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, '10004', ?, 'ADD', ?, ?, ?, ?, ?, ?, 'auditUser', ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj1.getRuId(), iObj1.getRepairId(), iObj1.getBId(), iObj1.getCommunityId(),
+		iObj1.getCreateTime(), iObj1.getContext(), iObj1.getRuStaffId(),
+		iObj1.getRuStaffName(), iObj1.getPreStaffId(), iObj1.getPreStaffName(),
+		iObj1.getStartTime(), iObj1.getEndTime(),iObj1.getPreRuId());
+}
+
+int RepairToDoDAO::insert_business_repair_user2_modify(const RepairToDoDO& iObj) {
+	string sql2 = "INSERT INTO `business_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, `operate`, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, '10001', 'ADD', ?, ?, ?, ?, ?, 'auditUser', ?)";
+	return sqlSession->executeUpdate(sql2, "%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getRuStaffId(), iObj.getRuStaffName(),
+		iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(),
+		iObj.getPreRuId());
+}
+
+
 
 // 暂停操作：修改repair_pool表里面的状态state为2001
 int RepairToDoDAO::update_repair_pool_suspend(const RepairToDoDO& uObj)

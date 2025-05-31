@@ -22,7 +22,7 @@
     finish: 报修管理-报修待办-办结
     suspend: 报修管理-报修待办-暂停
   field:
-    query-all-repair-type: 查询所有报修类型
+    query-all-repair-type: 查询该小区中的所有报修类型
     query-all-staff: 查询该报修类型对应的所有报修师傅
     query-all: 报修待办--分页查询获取待办列表
     delete: 报修待办--退单处理
