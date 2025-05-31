@@ -1,10 +1,9 @@
 package com.zeroone.star.systemmanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.systemmanage.entity.ReportOweFee;
-import com.zeroone.star.systemmanage.entity.User;
+import com.zeroone.star.systemmanage.entity.ReportOweFeeDO;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface ReportOweFeeMapper extends BaseMapper<ReportOweFee> {
+public interface ReportOweFeeMapper extends BaseMapper<ReportOweFeeDO> {
 }

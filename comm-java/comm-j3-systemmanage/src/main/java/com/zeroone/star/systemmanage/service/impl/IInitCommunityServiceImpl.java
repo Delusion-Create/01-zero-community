@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, SCommunity> implements IInitCommunityService {
+public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, SCommunityDO> implements IInitCommunityService {
 
     @Autowired
     InitCommunityMapper mapper;
@@ -79,15 +79,15 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
      */
     @SneakyThrows
     public JsonVO<PageDTO<InitializedCommunityDTO>> listAll(InitializedCommunityPageQuery query) {
-        Page<SCommunity> page = new Page(query.getPageIndex(), query.getPageSize());
+        Page<SCommunityDO> page = new Page(query.getPageIndex(), query.getPageSize());
 
         //设置查询条件
-        QueryWrapper<SCommunity> wrapper = new QueryWrapper<>();
+        QueryWrapper<SCommunityDO> wrapper = new QueryWrapper<>();
         wrapper.eq(!StringUtils.isEmpty(query.getCommunityId()), "community_id", query.getCommunityId());
         wrapper.like(!StringUtils.isEmpty(query.getName()), "name", query.getName());
 
         //得到pageList,并转换为需要响应的pageDTO
-        Page<SCommunity> pageList = baseMapper.selectPage(page, wrapper);
+        Page<SCommunityDO> pageList = baseMapper.selectPage(page, wrapper);
 
         //查询不到数据时报错
         if (pageList == null || pageList.getTotal() == 0) {
@@ -102,7 +102,7 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         //long pages = count / page.getSize() == 0 ? count / page.getSize() : count / page.getSize() + 1;
         //pageDTO.setPages(pages);
         List<InitializedCommunityDTO> rows = new ArrayList<>();
-        for (SCommunity record : pageList.getRecords()) {
+        for (SCommunityDO record : pageList.getRecords()) {
             InitializedCommunityDTO dto = new InitializedCommunityDTO();
             dto.setCommunityId(record.getCommunityId());
             dto.setName(record.getName());
@@ -160,25 +160,25 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         StringBuffer message = new StringBuffer();
 
         //判断community_id是否存在
-        SCommunity sCommunity = mapper.selectById(communityId);
-        if (sCommunity == null) {
+        SCommunityDO sCommunityDO = mapper.selectById(communityId);
+        if (sCommunityDO == null) {
             message.append("community_id不存在");
             return JsonVO.fail(message.toString());
         }
 
         //根据CID查询f_floor表的floor_id
-        QueryWrapper<Floor> floorQueryWrapper = new QueryWrapper<Floor>().eq("community_id", communityId);
-        List<Floor> floorList = floorMapper.selectList(floorQueryWrapper);
+        QueryWrapper<FloorDO> floorQueryWrapper = new QueryWrapper<FloorDO>().eq("community_id", communityId);
+        List<FloorDO> floorDOList = floorMapper.selectList(floorQueryWrapper);
         List<String> floorIds = new ArrayList<>();
-        for (Floor floor : floorList) {
-            floorIds.add(floor.getFloorId());
+        for (FloorDO floorDO : floorDOList) {
+            floorIds.add(floorDO.getFloorId());
             //System.out.println(floor.getFloorId());
         }
 
         //根据floor_id(集合),在building_unit表中删除对应数据
         int communitys = 0;
         if (floorIds.size() > 0) {
-            QueryWrapper<BuildingUnit> buildingUnitQueryWrapper = new QueryWrapper<>();
+            QueryWrapper<BuildingUnitDO> buildingUnitQueryWrapper = new QueryWrapper<>();
             buildingUnitQueryWrapper.in("floor_id", floorIds);
             //List<BuildingUnit> buildingUnitList = buildingUnitMapper.selectList(buildingUnitQueryWrapper);
             //buildingUnitList.forEach(buildingUnit -> {
@@ -194,19 +194,19 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         message.append("楼栋初始化完成，清理数据【" + deleteFlag + "】条！");
 
         //根据Cid从building_room表中查出room_id
-        QueryWrapper<BuildingRoom> buildingRoomQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<BuildingRoomDO> buildingRoomQueryWrapper = new QueryWrapper<>();
         buildingRoomQueryWrapper.eq("community_id", communityId);
-        List<BuildingRoom> buildingRoomList = buildingRoomMapper.selectList(buildingRoomQueryWrapper);
+        List<BuildingRoomDO> buildingRoomDOList = buildingRoomMapper.selectList(buildingRoomQueryWrapper);
         ArrayList<String> roomIds = new ArrayList<>();
-        for (BuildingRoom buildingRoom : buildingRoomList) {
-            roomIds.add(buildingRoom.getRoomId());
-            System.out.println(buildingRoom.getRoomId());
+        for (BuildingRoomDO buildingRoomDO : buildingRoomDOList) {
+            roomIds.add(buildingRoomDO.getRoomId());
+            System.out.println(buildingRoomDO.getRoomId());
         }
 
         //根据roomIds删除building_owner_room_rel表中对应数据
         if (roomIds.size() > 0) {
-            QueryWrapper<BuildingOwnerRoomRel> buildingOwnerRoomRelQueryWrapper =
-                    new QueryWrapper<BuildingOwnerRoomRel>().in("room_id", roomIds);
+            QueryWrapper<BuildingOwnerRoomRelDO> buildingOwnerRoomRelQueryWrapper =
+                    new QueryWrapper<BuildingOwnerRoomRelDO>().in("room_id", roomIds);
             buildingOwnerRoomRelMapper.delete(buildingOwnerRoomRelQueryWrapper);
         }
 
@@ -215,17 +215,17 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         message.append("房屋初始化完成，清理数据【" + deleteFlagRoot + "】条！");
 
         //根据CID删除building_owner对应表数据
-        QueryWrapper<BuildingOwner> buildingOwnerQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<BuildingOwnerDO> buildingOwnerQueryWrapper = new QueryWrapper<>();
         buildingOwnerQueryWrapper.eq("community_id", communityId);
         int deleteFlagOwner = buildingOwnerMapper.delete(buildingOwnerQueryWrapper);
 
         //根据CID查询ownerAppUser得到UIDs
-        QueryWrapper<OwnerAppUser> ownerAppUserQueryWrapper = new QueryWrapper<OwnerAppUser>();
+        QueryWrapper<OwnerAppUserDO> ownerAppUserQueryWrapper = new QueryWrapper<OwnerAppUserDO>();
         ownerAppUserQueryWrapper.eq("community_id", communityId);
-        List<OwnerAppUser> ownerAppUsers = ownerAppUserMapper.selectList(ownerAppUserQueryWrapper);
+        List<OwnerAppUserDO> ownerAppUserDOS = ownerAppUserMapper.selectList(ownerAppUserQueryWrapper);
         ArrayList<String> userIds = new ArrayList<>();
-        for (OwnerAppUser ownerAppUser : ownerAppUsers) {
-            userIds.add(ownerAppUser.getUserId());
+        for (OwnerAppUserDO ownerAppUserDO : ownerAppUserDOS) {
+            userIds.add(ownerAppUserDO.getUserId());
         }
 
         //根据UID删除user表对应数据
@@ -236,7 +236,7 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
 
         //根据CID删除ownerAppUser，和Account表对应数据
         ownerAppUserMapper.delete(ownerAppUserQueryWrapper);
-        QueryWrapper<Account> accountQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<AccountDO> accountQueryWrapper = new QueryWrapper<>();
         accountQueryWrapper.eq("part_id", communityId);
         accountMapper.delete(accountQueryWrapper);
 
@@ -244,10 +244,10 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         message.append("业主初始化完成，清理数据【" + deleteFlagOwner + "】条！");
 
         //根据CID删除PayFee，PayFeeDetail，ReportOweFee，PayFeeDetailMonth
-        QueryWrapper<PayFee> payFeeQueryWrapper = new QueryWrapper<>();
-        QueryWrapper<ReportOweFee> reportOweFeeQueryWrapper = new QueryWrapper<>();
-        QueryWrapper<PayFeeDetail> payFeeDetailQueryWrapper = new QueryWrapper<>();
-        QueryWrapper<PayFeeDetailMonth> payFeeDetailMonthQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<PayFeeDO> payFeeQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<ReportOweFeeDO> reportOweFeeQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<PayFeeDetailDO> payFeeDetailQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<PayFeeDetailMonthDO> payFeeDetailMonthQueryWrapper = new QueryWrapper<>();
         payFeeQueryWrapper.eq("community_id", communityId);
         reportOweFeeQueryWrapper.eq("community_id", communityId);
         payFeeDetailQueryWrapper.eq("community_id", communityId);
@@ -261,15 +261,15 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         message.append("费用初始化完成，清理数据【" + deleteFlagFee + "】条！");
 
         //ParkingArea,ParkingSpace,OwnerCar格式化
-        QueryWrapper<ParkingArea> parkingAreaQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<ParkingAreaDO> parkingAreaQueryWrapper = new QueryWrapper<>();
         parkingAreaQueryWrapper.eq("community_id", communityId);
         int deleteFlagArea = parkingAreaMapper.delete(parkingAreaQueryWrapper);
         message.append("停车场初始化完成，清理数据【" + deleteFlagArea + "】条！");
-        QueryWrapper<ParkingSpace> parkingSpaceQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<ParkingSpaceDO> parkingSpaceQueryWrapper = new QueryWrapper<>();
         parkingSpaceQueryWrapper.eq("community_id", communityId);
         int deleteFlagSpace = parkingSpaceMapper.delete(parkingSpaceQueryWrapper);
         message.append("停车位初始化完成，清理数据【" + deleteFlagSpace + "】条！");
-        QueryWrapper<OwnerCar> ownerCarQueryWrapper = new QueryWrapper<>();
+        QueryWrapper<OwnerCarDO> ownerCarQueryWrapper = new QueryWrapper<>();
         ownerCarQueryWrapper.eq("community_id", communityId);
         int deleteFlagCar = ownerCarMapper.delete(ownerCarQueryWrapper);
         message.append("车辆初始化完成，清理数据【" + deleteFlagCar + "】条！");
