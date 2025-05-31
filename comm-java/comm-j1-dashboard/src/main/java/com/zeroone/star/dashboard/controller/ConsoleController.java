@@ -36,8 +36,8 @@ public class ConsoleController {
      */
     @GetMapping("/repair-stats")
     @ApiOperation(value = "报修统计")
-    public JsonVO<RepairStatisticsVO> getAllRepairStats(@RequestParam("communityId") String communityId){
-        RepairStatisticsVO allRepairStats = consoleService.getAllRepairStats(communityId);
+    public JsonVO<RepairStatisticsVO> getAllRepairStats(@RequestParam("CommunityIdOrTel") String tel){
+        RepairStatisticsVO allRepairStats = consoleService.getAllRepairStats(tel);
         return JsonVO.success(allRepairStats);
     }
 
@@ -52,8 +52,8 @@ public class ConsoleController {
      */
     @GetMapping("/complaint-stats")
     @ApiOperation(value = "投诉统计")
-    public JsonVO<ComplaintStatisticsVO> getAllComplaintStats(@RequestParam("communityId") String communityId){
-        ComplaintStatisticsVO allComplaintStats = consoleService.getAllComplaintStats(communityId);
+    public JsonVO<ComplaintStatisticsVO> getAllComplaintStats(@RequestParam("CommunityIdOrTel") String tel){
+        ComplaintStatisticsVO allComplaintStats = consoleService.getAllComplaintStats(tel);
         return JsonVO.success(allComplaintStats);
     }
 
@@ -67,9 +67,9 @@ public class ConsoleController {
      */
     @GetMapping("/register-stats")
     @ApiOperation(value = "住户注册统计")
-    public JsonVO<ResidentRegistrationStatisticsVO> getAllRegistrationStats(@RequestParam("communityId") String communityId){
+    public JsonVO<ResidentRegistrationStatisticsVO> getAllRegistrationStats(@RequestParam("CommunityIdOrTel") String tel){
         //TODO: 调用service 获取所有住户注册统计数据
-        ResidentRegistrationStatisticsVO allRegistrationStats = consoleService.getAllRegistrationStats(communityId);
+        ResidentRegistrationStatisticsVO allRegistrationStats = consoleService.getAllRegistrationStats(tel);
         return JsonVO.success(allRegistrationStats);
     }
 
@@ -83,16 +83,16 @@ public class ConsoleController {
      */
     @GetMapping("/business-community")
     @ApiOperation(value ="小区信息")
-    public JsonVO<BusinessCommunityVO> getAllBusinessCommunitys(@RequestParam("communityId") String communityId){
-        BusinessCommunityVO allBusinessCommunitys = consoleService.getAllBusinessCommunitys(communityId);
+    public JsonVO<BusinessCommunityInfoVO> getAllBusinessCommunitys(@RequestParam("CommunityIdOrTel") String tel){
+        BusinessCommunityInfoVO allBusinessCommunitys = consoleService.getAllBusinessCommunitys(tel);
         return JsonVO.success(allBusinessCommunitys);
     }
 
 
     @GetMapping("/Feedback")
     @ApiOperation(value = "业主反馈")
-    public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(@RequestParam("communityId") String communityId){
-        List<OwnerFeedbackVO> allOwnerFeedback = consoleService.getAllOwnerFeedback(communityId);
+    public JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback(@RequestParam("CommunityIdOrTel") String tel){
+        List<OwnerFeedbackVO> allOwnerFeedback = consoleService.getAllOwnerFeedback(tel);
         return JsonVO.success(allOwnerFeedback);
     }
 

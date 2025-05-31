@@ -34,7 +34,7 @@ public interface IConsoleService {
      * 查询所有小区信息
      * @return
      */
-    BusinessCommunityVO getAllBusinessCommunitys(String userId);
+    BusinessCommunityInfoVO getAllBusinessCommunitys(String userId);
 
 
     /**
