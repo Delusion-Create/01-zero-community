@@ -9,6 +9,7 @@ import org.springframework.lang.NonNull;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
+import java.util.List;
 
 /**
  * <p>
@@ -38,7 +39,7 @@ public class AddRenovationRecordDTO {
     @NotBlank(message = "小区id不能为空")
     private String communityId;
 
-    @ApiModelProperty(value = "状态",example = "3000",required = true,notes = "1000-待审核 2000-审核不通过 3000-装修中 4000-待验收 5000-验收成功 6000-验收失败")
+    @ApiModelProperty(value = "状态(1000-待审核 2000-审核不通过 3000-装修中 4000-待验收 5000-验收成功 6000-验收失败)",example = "3000",required = true)
     @NotBlank(message = "状态不能为空")
     @Pattern(regexp = "^(1000|2000|3000|4000|5000|6000)$",message = "状态只能是1000、2000...6000")
     private String state;
@@ -46,10 +47,13 @@ public class AddRenovationRecordDTO {
     @ApiModelProperty(value = "备注",example = "请准备XX材料至物业处填报")
     private String remark;
 
-    @ApiModelProperty(value = "是否违规",example = "true",required = true)
+    @ApiModelProperty(value = "是否违规(true-是,false-否)",example = "true",required = true)
     @NotBlank(message = "是否违规不能为空")
-    private String isTure;
+    private String isViolation;
 
-    @ApiModelProperty(value = "图片地址或视频地址")
-    private String url;
+    @ApiModelProperty(value = "图片地址")
+    private List<String> imgUrls;
+
+    @ApiModelProperty(value = "视频地址")
+    private List<String> videoUrls;
 }

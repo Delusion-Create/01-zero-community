@@ -5,6 +5,7 @@ import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.AddRenovationRecordDTO;
+import com.zeroone.star.project.dto.j5.community.renovation.RenovationDetailDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationRecordDTO;
 import com.zeroone.star.project.j5.community.renovation.RenovationApis;
 import com.zeroone.star.project.j5.community.renovation.RenovationRecordApis;
@@ -16,10 +17,7 @@ import com.zeroone.star.renovation.entity.RoomRenovationRecord;
 import com.zeroone.star.renovation.service.IRenovationDetailService;
 import com.zeroone.star.renovation.service.IRenovationRecordService;
 import com.zeroone.star.renovation.service.impl.MsRecordDetailMapper;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -74,9 +72,12 @@ public class RenovationRecordController implements RenovationRecordApis {
     }
     @ApiOperation(value = "删除跟进记录")
     @DeleteMapping("/delete")
-    @ApiImplicitParam(name = "recordId", value = "跟进记录id", required = true,example = "172025051967580002")
+    @ApiImplicitParams({
+             @ApiImplicitParam(name = "recordId", value = "装修跟踪记录id", required = true, dataType = "String",example = "172025051967580002"),
+             @ApiImplicitParam(name = "communityId", value = "小区id", required = true, dataType = "String",example =  "2023052267100146")
+    })
     @Override
-    public JsonVO<String> deleteRenovationRecord(String recordId) {
+    public JsonVO<String> deleteRenovationRecord(String recordId,String communityId) {
         if (renovationRecordService.removeRenovationRecord(recordId)){
             return JsonVO.success("删除成功");
         }
@@ -86,39 +87,8 @@ public class RenovationRecordController implements RenovationRecordApis {
     @ApiOperation(value = "查看跟进记录详情")
     @GetMapping("/queryDetail")
     @Override
-    public JsonVO<PageDTO<RenovationRecordDTO>> queryRenovationRecordDetail(@Validated RenovationDetailQuery query) {
+    public JsonVO<PageDTO<RenovationDetailDTO>> queryRenovationRecordDetail(@Validated RenovationDetailQuery query) {
         return JsonVO.success(renovationRecordService.listRenovationRecordDetail(query));
     }
 
-
-    @SneakyThrows
-    @ApiOperation(value = "上传文件")
-    @PostMapping("/file/upload")
-    @ResponseBody
-    public JsonVO<String> uploadFile(MultipartFile file) {
-        // 获取文件的后缀名
-        String filename = file.getOriginalFilename();
-        assert filename != null;
-        String extName = filename.substring(filename.lastIndexOf(".") + 1);
-        // 上传文件
-        FastDfsFileInfo fastDfsFileInfo = dfs.uploadFile(file.getBytes(), extName);
-        if (fastDfsFileInfo == null) {
-            return JsonVO.fail("上传失败");
-        }
-        // 获取文件地址
-        String url = dfs.fetchUrl(fastDfsFileInfo, serverUrl, true);
-        return JsonVO.success(url);
-    }
-
-    @SneakyThrows
-    @ApiOperation(value = "删除文件")
-    @DeleteMapping("/file/delete")
-    @ResponseBody
-    public JsonVO<Integer> deleteFile(String group, String storageId) {
-        int i = dfs.deleteFile(FastDfsFileInfo.builder().group(group).storageId(storageId).build());
-        if (i == 0) {
-            return JsonVO.success(i);
-        }
-        return JsonVO.fail(i);
-    }
 }
