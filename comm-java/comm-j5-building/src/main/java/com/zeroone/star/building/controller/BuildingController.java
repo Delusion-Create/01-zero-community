@@ -4,6 +4,8 @@ import com.zeroone.star.building.service.*;
 import com.zeroone.star.project.dto.j5.community.building.*;
 import com.zeroone.star.project.j5.community.building.BuildingApis;
 import com.zeroone.star.project.query.j5.community.building.BuildingRoomQuery;
+import com.zeroone.star.project.query.j5.community.building.BuildingUnitQuery;
+import com.zeroone.star.project.query.j5.community.building.BusinessFloorQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
 import io.swagger.annotations.Api;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import javax.validation.constraints.Pattern;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -132,30 +135,28 @@ public class BuildingController implements BuildingApis {
                 .thenComparingInt(info -> Integer.parseInt(info.getRoomNum()))
         );
         //赋值分页字段 后期可能要修改
-
-
         return JsonVO.success(buildingRoomVOList);
     }
 
     @ApiOperation("获取指定小区结构")
     @GetMapping("query-business-floor")
     @Override
-    public JsonVO<List<BusinessFloorDTO>> queryFloorStructure(String communityId) {
-        if(communityId == null){
+    public JsonVO<List<BusinessFloorDTO>> queryFloorStructure(@Validated BusinessFloorQuery query) {
+        if(query == null){
             return JsonVO.fail(null);
         }
-        List<BusinessFloorDTO> businessFloorDTOList = businessFloor.getFloorDTOByCommunityId(communityId);
+        List<BusinessFloorDTO> businessFloorDTOList = businessFloor.getFloorDTOByCommunityId(query.getCommunityId());
         return JsonVO.success(businessFloorDTOList);
     }
 
     @ApiOperation("获取指定社区楼栋结构")
     @GetMapping("query-building-unit")
     @Override
-    public JsonVO<List<BuildingUnitDTO>> queryRoomStructureByFloorId(String floorId) {
-        if(floorId == null){
+    public JsonVO<List<BuildingUnitDTO>> queryRoomStructureByFloorId(@Validated BuildingUnitQuery query) {
+        if(query == null){
              return JsonVO.fail(null);
         }
-        List<BuildingUnitDTO > buildingUnitDTOList = buildingUnit.getUnitInfoByFloorId(floorId);
+        List<BuildingUnitDTO > buildingUnitDTOList = buildingUnit.getUnitInfoByFloorId(query.getFloorId());
         return JsonVO.success(buildingUnitDTOList);
     }
 }
