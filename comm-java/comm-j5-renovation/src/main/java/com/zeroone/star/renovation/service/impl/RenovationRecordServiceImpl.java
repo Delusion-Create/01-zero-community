@@ -22,6 +22,7 @@ import com.zeroone.star.renovation.mapper.RenovationRecordMapper;
 import com.zeroone.star.renovation.service.IRenovationRecordService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -143,6 +144,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
      * @param dto 添加参数
      * @return 是否添加成功
      */
+    @Transactional
     @Override
     public boolean saveRenovationRecord(AddRenovationRecordDTO dto) {
         //构建装修记录对象
@@ -160,6 +162,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         }*/
         roomRenovationRecord.setStaffId("30202305221014327189000174");
         roomRenovationRecord.setStaffName("HC演示物业2");
+        Boolean result =renovationRecordMapper.insert(roomRenovationRecord)>0;
         //构建文件关系对象
         String recordId = roomRenovationRecord.getRecordId();
             FileRel fileRel = new FileRel();
@@ -190,7 +193,7 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
                 fileRelMapper.insert(fileRel);
             }
         }
-        return  renovationRecordMapper.insert(roomRenovationRecord)>0;
+        return result;
     }
 
     public String stateName(String state){
