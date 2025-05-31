@@ -192,6 +192,7 @@ export function getPluginsList(
 				{ "@vueuse/integrations/useAxios": ["useAxios"] },
 				{ "@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"] },
 				{ "@antfu/utils": ["sleep"] },
+				{ consola: ["consola"] },
 
 				{
 					from: "@ruan-cat/utils",
