@@ -31,10 +31,10 @@ export async function useDoBeforeClose(params: DoBeforeCloseParams) {
 	const isChange = hasChangeForm(defaultValues, formComputed);
 
 	if (isChange) {
-		await ElMessageBox.confirm("你有未提交的更改，确定要关闭么？", "未提交更改", {
+		await ElMessageBox.confirm(transformI18n($t("common.cancel.content")), transformI18n($t("common.cancel.title")), {
 			distinguishCancelAndClose: true,
-			confirmButtonText: "确认关闭弹框",
-			cancelButtonText: "点错了",
+			confirmButtonText: transformI18n($t("common.cancel.confirm")),
+			cancelButtonText: transformI18n($t("common.cancel.cancel")),
 			draggable: true,
 			type: "warning",
 		})
