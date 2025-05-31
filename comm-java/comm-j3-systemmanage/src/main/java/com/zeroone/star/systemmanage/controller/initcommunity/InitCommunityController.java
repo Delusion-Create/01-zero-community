@@ -38,14 +38,12 @@ public class InitCommunityController implements InitCommunityApis {
     /**
      * 格式化数据
      * @param communityId 小区ID
-     * @param userId 当前用户ID（dev）
      * @param password 用户密码
      * @return
      */
     @ApiOperation("格式化数据")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "communityId",value = "小区ID",required = true,example = "2024021911282483"),
-            @ApiImplicitParam(name = "userId",value = "用户ID",required = true,example = "30518939884421922816"),
             @ApiImplicitParam(name = "password",value = "用户密码",required = true,example = "admin")
     })
     @Override
