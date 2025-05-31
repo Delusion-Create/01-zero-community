@@ -48,6 +48,7 @@ interface MsConfigManagerMapper{
      */
     CMappingDO ConfigUpdateDTOToCMappingDO(ConfigUpdateDTO configUpdateDTO);
 }
+
 @Service
 public class ConfigManagerServiceImpl extends ServiceImpl<ConfigManagerMapper, CMappingDO> implements ConfigManagerService {
 

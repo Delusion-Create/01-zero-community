@@ -1,6 +1,7 @@
 package com.zeroone.star.project.j2.configmanager.dict;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.AddDictionaryDTO;
 import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.AddTDictDTO;
 import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.DictionaryDTO;
 
@@ -20,7 +21,7 @@ public interface TDictApis {
      *
      * @return 字典名称列表
      */
-    JsonVO<PageDTO<DictionaryDTO>> queryDictionary(DictionaryQuery query);
+    JsonVO<PageDTO<AddDictionaryDTO>> queryDictionary(DictionaryQuery query);
 
     /**
      * 分页查询目录
@@ -28,7 +29,7 @@ public interface TDictApis {
      * @param query 查询参数
      * @return 菜单目录列表
      */
-    JsonVO<PageDTO<TDictDTO>> queryTDict(
+    JsonVO<PageDTO<AddTDictDTO>> queryTDict(
             TDictQuery query);
 
     /**
@@ -46,7 +47,7 @@ public interface TDictApis {
      * @param tDictDTO 修改目录参数
      * @return 修改结果
      */
-    JsonVO<Boolean> modifyTDict(AddTDictDTO tDictDTO);
+    JsonVO<Boolean> modifyTDict(TDictDTO tDictDTO);
 
     /**
      * 删除目录

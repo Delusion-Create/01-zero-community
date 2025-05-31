@@ -1,11 +1,9 @@
 package com.zeroone.star.configmanager.mapper;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.zeroone.star.configmanager.entity.CMappingDO;
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.project.query.j2.configmanager.ConfigQuery;
+import com.zeroone.star.configmanager.entity.CMappingDO;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
