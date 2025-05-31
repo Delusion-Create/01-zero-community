@@ -20,6 +20,7 @@ private:
 // Parameter:   SqlParams& params 存放查询数据的参数对象
 // Description: 查询条件构建器，根据InspectionPointStatisticQuery对象动态构建查询条件相关参数
 //************************************
+	inline std::string queryConditionBuilder(); // 获取纯条件模板
 	inline std::string queryConditionBuilder(const InspectionPointStatisticQuery::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数

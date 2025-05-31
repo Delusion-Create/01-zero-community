@@ -14,13 +14,6 @@
 class InspectionPointStatisticJsonVO : public JsonVO<InspectionPointStatisticDTO::Wrapper> {
 	DTO_INIT(InspectionPointStatisticJsonVO, JsonVO<InspectionPointStatisticDTO::Wrapper>);
 };
-
-///**
-// * 巡检点统计分页显示JsonVO，用于响应给客户端的Json对象
-// */
-//class InspectionPointStatisticPageJsonVO : public JsonVO<InspectionPointStatisticDTO::Wrapper> {
-//	DTO_INIT(InspectionPointStatisticPageJsonVO, JsonVO<InspectionPointStatisticDTO::Wrapper>);
-//};
 /**
  * 巡检点统计分页显示JsonVO
  */
