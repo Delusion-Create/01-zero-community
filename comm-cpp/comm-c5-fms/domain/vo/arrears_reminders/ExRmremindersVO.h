@@ -5,12 +5,12 @@
 #include "../../dto/arrears_reminders/ExRmremindersDTO.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-class OweInformationJsonVO : public JsonVO<ExRmremindersDTO::Wrapper> {
-	DTO_INIT(OweInformationJsonVO, JsonVO<ExRmremindersDTO::Wrapper>);
+class ExRmremindersJsonVO : public JsonVO<ExRmremindersDTO::Wrapper> {
+	DTO_INIT(ExRmremindersJsonVO, JsonVO<ExRmremindersDTO::Wrapper>);
 };
 
-class CombineOweInformationJsonVO : public JsonVO<CombineExRmremindersDTO::Wrapper> {
-	DTO_INIT(CombineOweInformationJsonVO, JsonVO<CombineExRmremindersDTO::Wrapper>);
+class CombineExRmremindersJsonVO : public JsonVO<CombineExRmremindersDTO::Wrapper> {
+	DTO_INIT(CombineExRmremindersJsonVO, JsonVO<CombineExRmremindersDTO::Wrapper>);
 };
 #include OATPP_CODEGEN_END(DTO)
 
