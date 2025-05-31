@@ -24,10 +24,10 @@ public class MyCommunityVO implements Serializable {
     private Double communityArea;
     @ApiModelProperty(value = "客服电话",example = "18909711443")
     private String tel;
-    @ApiModelProperty(value = "开始时间",example = "2023-05-22 10:14:33")
+    @ApiModelProperty(value = "开始时间",example = "2023-05-22T10:14:33")
     private LocalDateTime startTime;
-    @ApiModelProperty(value = "结束时间",example = "2024-05-22 10:14:33")
+    @ApiModelProperty(value = "结束时间",example = "2024-05-22T10:14:33")
     private LocalDateTime endTime;
-    @ApiModelProperty(value = "状态",example = "1100")
+    @ApiModelProperty(value = "状态 1000为待审核 1100为审核成功 1200为审核拒绝",example = "1100")
     private String state;
 }
