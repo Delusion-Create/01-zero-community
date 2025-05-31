@@ -17,7 +17,7 @@ public class MerchantDTO {
     private String address;
     @ApiModelProperty(value = "联系电话", example = "18502260001")
     private String tel;
-    @ApiModelProperty(value = "商户类型", example = "800900000005")
+    @ApiModelProperty(value = "商户类型", example = "物业公司")
     private String storeType;
     @ApiModelProperty(value = "企业法人", example = "张三")
     private String corporate;

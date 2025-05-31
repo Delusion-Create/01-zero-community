@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>
@@ -15,9 +17,11 @@ import lombok.Data;
  * @version 1.0.0
  */
 @Data
+@Getter
+@Setter
 @ApiModel("报表信息DTO")
 public class MessageDTO extends MessageAddDTO {
-    @ApiModelProperty(value = "报表编号", example = "102021111204870302")
+    @ApiModelProperty(value = "报表编号", example = "102021111204870302",required = true)
     private String customId;
 
 }

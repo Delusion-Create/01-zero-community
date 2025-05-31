@@ -11,6 +11,5 @@ import java.util.List;
 public interface MsReportGroupMapper {
     ReportGroupDO GROUP_DO_DTO_DO(ReportGroupDTO dto);
     ReportGroupVO GROUP_VO_DO_VO(ReportGroupDO _do);
-
     List<ReportGroupVO> toVOlist(List<ReportGroupDO> list);
 }

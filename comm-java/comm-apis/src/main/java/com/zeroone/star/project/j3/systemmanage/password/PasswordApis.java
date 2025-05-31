@@ -1,6 +1,6 @@
 package com.zeroone.star.project.j3.systemmanage.password;
 
-import com.zeroone.star.project.dto.j3.systemmanage.password.UserDto;
+import com.zeroone.star.project.dto.j3.systemmanage.password.UserDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
@@ -12,5 +12,5 @@ public interface PasswordApis {
      * @param userDto 修改密码数据对象
      * @return 修改结果
      */
-    JsonVO<String> modifyStaffPwd(UserDto userDto);
+    JsonVO<String> modifyStaffPwd(UserDTO userDto);
 }

@@ -39,10 +39,13 @@ public class ReportMessageController implements ReportMessageApis {
     @Override
     public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
         PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        if (voPageDTO.getRows().isEmpty()) {
+            return JsonVO.fail(null);
+        }
         return JsonVO.success(voPageDTO);
     }
 
-    @PostMapping("/add-reportmessage")
+    @PostMapping("/add-report-message")
     @ApiOperation(value = "新增报表信息")
     @Override
     public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
@@ -53,15 +56,15 @@ public class ReportMessageController implements ReportMessageApis {
         }
         return JsonVO.fail(null);
     }
-
-
     @GetMapping("/component-rel/pageList")
-    @ApiOperation("获取关联组件列表")
+    @ApiOperation("分页获取关联组件列表")
     @Override
-    public JsonVO<List<ReportComponentRelVo>> queryComponentRelPageList(ReportComponentRelQuery query) {
+    public PageDTO<ReportComponentRelVo> queryComponentRelPageList(ReportComponentRelQuery query) {
 
-        List<ReportComponentRelVo> reportComponentRelVos = reportCustomComponentRel.ComponentRelPageList(query);
-        return JsonVO.success(reportComponentRelVos);
+        PageDTO<ReportComponentRelVo> reportComponentRelVoPageDTO = reportCustomComponentRel.ComponentRelPageList(query);
+
+        return reportComponentRelVoPageDTO;
+
     }
 
     @PostMapping("/save-component-rel")
@@ -80,16 +83,22 @@ public class ReportMessageController implements ReportMessageApis {
     }
 
     @ApiOperation(value = "修改报表信息")
-    @PutMapping("/modify-reportmessage")
+    @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
-        return JsonVO.success("修改报表信息成功");
+        if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
+            return JsonVO.success("修改报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 
     @ApiOperation(value = "删除报表信息")
-    @DeleteMapping("/delete-reportmessage")
+    @DeleteMapping("/delete-report-message")
     @Override
-    public JsonVO<String> removeReportMessage(String customId) {
-        return JsonVO.success("删除报表信息成功");
+    public JsonVO<String> removeReportMessage(@RequestParam String customId) {
+        if (reportMessageService.removeById(customId)){
+            return JsonVO.success("删除报表信息成功");
+        }
+        return JsonVO.fail(null);
     }
 }

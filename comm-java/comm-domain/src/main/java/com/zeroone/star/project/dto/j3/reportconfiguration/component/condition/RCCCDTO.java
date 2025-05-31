@@ -60,10 +60,18 @@ public class RCCCDTO implements Serializable {
 
     /**
      * 排序字段
-     * 控制前端展示顺序，1为倒序，2为正序
+     * 控制前端展示顺序
      */
-    @ApiModelProperty(value = "排序字段，1为倒叙，2为正序", example = "1", required = true)
+    @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
+
+    /**
+     * 组件ID
+     * 关联的组件唯一标识，用于区分不同组件的条件配置
+     * 默认1
+     */
+    @ApiModelProperty(value = "组件ID", example = "1", required = true)
+    private String componentId;
 }
 
 

@@ -1,5 +1,6 @@
 package com.zeroone.star.project.vo.j3.reportconfiguration.component.condition;
 
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -70,4 +71,6 @@ public class RCCCVO {
      */
     @ApiModelProperty(value = "描述信息", example = "可为空")
     private String remark;
+
+
 }
