@@ -369,7 +369,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 						button.btn.loading = true;
 						await testAsync();
 						button.btn.loading = false;
-						// closeDialog(options, index);
+						closeDialog(options, index);
 					}
 				},
 			},

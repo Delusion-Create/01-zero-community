@@ -15,6 +15,8 @@ const defaultValues = props.defaultValues as FieldValues & 费用项设置表单
 /** 表单组件实例 要求对外直接导出本表单实例 */
 const plusFormInstance = useTemplateRef("plusFormRef");
 
+usePlusFormReset(plusFormInstance);
+
 defineExpose({
 	plusFormInstance,
 });
