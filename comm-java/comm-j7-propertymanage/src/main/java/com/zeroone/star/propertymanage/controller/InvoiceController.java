@@ -18,6 +18,7 @@ import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -139,16 +140,16 @@ public class InvoiceController implements InvoiceApis {
     @SneakyThrows
     @ApiOperation(value = "发票详情----查看发票")
     @GetMapping(value = "/query-invoice-details-download-link")
-    public List<String> queryImage(InvoiceDetailsQuery invoiceDetails){
+    public ResponseEntity<List<String>> queryImage(InvoiceDetailsQuery invoiceDetails){
         List<QueryInvoiceImageDTO> invoiceImages = invoiceService.listInvoiceImage(invoiceDetails);
         List<String> imageUrls = new ArrayList<>();
         for (QueryInvoiceImageDTO image : invoiceImages) {
             String fullPath = image.getFileSaveName();
-            String Urls = serverUrl + "/" + fullPath;
+            String Urls = "http://"+serverUrl  + fullPath;
             System.out.println(serverUrl);
             imageUrls.add(Urls);
         }
-        return imageUrls;
+        return ResponseEntity.ok(imageUrls);
     }
 
     /**
