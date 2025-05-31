@@ -2,39 +2,35 @@
 #include "SummfeeDAO.h"
 #include "SummfeeMapper.h"
 #include <sstream>
-
-std::string SummfeeDAO::queryConditionBuilder(const SummfeeQuery::Wrapper& query, SqlParams& params)
+inline std::string SummfeeDAO::queryConditionBuilder(const SummfeeQuery::Wrapper& query, SqlParams& params)
 {
-	stringstream sqlCondition;
-	sqlCondition << " WHERE 1=1";
-	if (query->create_time) {
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
 
-		sqlCondition << " AND `create_time`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->create_time.getValue(""));
-	}
-	if (query->obj_id) {
+    if (query->create_time) {
+        std::string dateStr = query->create_time.getValue("");
 
-		sqlCondition << " AND obj_id=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->obj_id.getValue(""));
-	}
-	if (query->obj_name) {
+        // 检查输入格式并构建条件
+        if (dateStr.length() == 4) { // 年份格式 YYYY
+            sqlCondition << " AND YEAR(create_time) = ?";
+            SQLPARAMS_PUSH(params, "s", std::string, dateStr);
+        }
+        else if (dateStr.length() == 7) { // 年月格式 YYYY-MM
+            sqlCondition << " AND DATE_FORMAT(create_time, '%Y-%m') = ?";
+            SQLPARAMS_PUSH(params, "s", std::string, dateStr);
+        }
+        else if (dateStr.length() == 10) { // 完整日期格式 YYYY-MM-DD
+            sqlCondition << " AND DATE(create_time) = ?";
+            SQLPARAMS_PUSH(params, "s", std::string, dateStr);
+        }
+        else {
+            // 无效日期格式处理
+            throw std::invalid_argument("Invalid date format: " + dateStr);
+        }
+    }
 
-		sqlCondition << " AND obj_name=?";
-		SQLPARAMS_PUSH(params, "s", string, query->obj_name.getValue(""));
-	}
-	if (query->receivable_amount) {
-
-		sqlCondition << " AND receivable_amount=?";
-		SQLPARAMS_PUSH(params, "s", string, query->receivable_amount.getValue(""));
-	}
-	if (query->amount) {
-
-		sqlCondition << " AND amount=?";
-		SQLPARAMS_PUSH(params, "s", string, query->amount.getValue(""));
-	}
-	return sqlCondition.str();
+    return sqlCondition.str();
 }
-
 uint64_t SummfeeDAO::count(const SummfeeQuery::Wrapper& query)
 {
 	SqlParams params;
@@ -47,48 +43,17 @@ uint64_t SummfeeDAO::count(const SummfeeQuery::Wrapper& query)
 
 std::list<SummfeeDO> SummfeeDAO::selectWithPage(const SummfeeQuery::Wrapper& query)
 {
-	SqlParams params;
-	string sql = "SELECT create_time, obj_id, obj_name, receivable_amount, amount FROM fee_receipt ";
-	// 构建查询条件
-	sql += queryConditionBuilder(query, params);
-	// 构建排序语句
-	sql += " ORDER BY IFNULL(`create_time`, `obj_id`) DESC, `obj_id` DESC ";
-	// 构建分页条件
-	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+    SqlParams params;
+    string sql = "SELECT create_time, obj_id, obj_name, receivable_amount, amount FROM fee_receipt ";
 
-	// 执行查询
-	SummfeeMapper mapper;
-	return sqlSession->executeQuery<SummfeeDO>(sql, mapper, params);
+    // 构建查询条件
+    sql += queryConditionBuilder(query, params);
+
+    // 构建分页条件
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) +
+        "," + std::to_string(query->pageSize);
+
+    // 执行查询
+    SummfeeMapper mapper;
+    return sqlSession->executeQuery<SummfeeDO>(sql, mapper, params);
 }
-
-//std::list<SummfeeDAO> SampleDAO::selectByName(const string& name)
-//{
-//	string sql = "SELECT id,name,sex,age FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
-//	SummfeeMapper mapper;
-//	return sqlSession->executeQuery<SummfeeDO>(sql, mapper, "%s", name);
-//}
-//
-//PtrSummfeeDO SummfeeDAO::selectById(std::string id)
-//{
-//	string sql = "SELECT id,name,sex,age FROM sample WHERE `id`=?";
-//	PtrSummfeeMapper mapper;
-//	return sqlSession->executeQueryOne<PtrSummfeeDO>(sql, mapper, "%s", id);
-//}
-//
-//int SummfeeDAO::insert(const SampleDO& iObj)
-//{
-//	string sql = "INSERT INTO `sample` (`id`, `name`, `sex`, `age`, `create_by`, `create_time`) VALUES (?, ?, ?, ?, ?, ?)";
-//	return sqlSession->executeUpdate(sql, "%s%s%s%i%s%s", iObj.getId(), iObj.getName(), iObj.getSex(), iObj.getAge(), iObj.getCreateBy(), iObj.getCreateTime());
-//}
-//
-//int SummfeeDAO::update(const SampleDO& uObj)
-//{
-//	string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
-//	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getSex(), uObj.getAge(), uObj.getUpdateBy(), uObj.getUpdateTime(), uObj.getId());
-//}
-//
-//int SummfeeDAO::deleteById(std::string id)
-//{
-//	string sql = "DELETE FROM `sample` WHERE `id`=?";
-//	return sqlSession->executeUpdate(sql, "%s", id);
-//}

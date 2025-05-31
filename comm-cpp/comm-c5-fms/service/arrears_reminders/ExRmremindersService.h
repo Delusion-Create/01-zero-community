@@ -2,7 +2,7 @@
 #ifndef _EXRMREMINDERS_SERVICE_
 #define _EXRMREMINDERS_SERVICE_
 #include "domain/vo/arrears_reminders/ExRmremindersVO.h"
-#include "domain/query/arrears_reminders/ExRmremindersQuery.h"
+
 #include "domain/dto/arrears_reminders/ExRmremindersDTO.h"
 /**
  * 示例服务实现，演示基础的示例服务实现

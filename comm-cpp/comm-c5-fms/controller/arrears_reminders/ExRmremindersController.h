@@ -6,7 +6,6 @@
 
 #include "domain/vo/arrears_reminders/ExRmremindersVO.h"
 #include "domain/dto/arrears_reminders/ExRmremindersDTO.h"
-#include "domain/query/arrears_reminders/ExRmremindersQuery.h"
 
 #include "domain/vo/BaseJsonVO.h"
 

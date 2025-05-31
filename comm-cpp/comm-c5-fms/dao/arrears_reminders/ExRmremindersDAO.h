@@ -3,7 +3,7 @@
 #define _EXRMREMINDERS_DAO_
 #include "BaseDAO.h"
 #include "../../domain/do/arrears_reminders/ExRmremindersDO.h"
-#include "../../domain/query/arrears_reminders/ExRmremindersQuery.h"
+
 
 /**
  * 示例表数据库操作实现

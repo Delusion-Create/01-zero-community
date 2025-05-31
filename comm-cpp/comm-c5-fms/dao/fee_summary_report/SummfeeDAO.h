@@ -26,15 +26,6 @@ public:
 	uint64_t count(const SummfeeQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<SummfeeDO> selectWithPage(const SummfeeQuery::Wrapper& query);
-	//// 通过姓名查询数据
-	//std::list<SummfeeDO> selectByName(const string& name);
-	//// 通过ID查询数据
-	//PtrSummfeeDO selectById(std::string id);
-	//// 插入数据
-	//int insert(const SummfeeDO& iObj);
-	//// 修改数据
-	//int update(const SummfeeDO& uObj);
-	//// 通过ID删除数据
-	//int deleteById(std::string id);
+
 };
 #endif // !_SUMMFEE_DAO_

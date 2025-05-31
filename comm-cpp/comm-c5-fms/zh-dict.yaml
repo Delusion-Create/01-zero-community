@@ -15,3 +15,12 @@
   state: 状态
   create_time: 创建时间
   remark: 说明
+  summ:
+     create_time: 时间(年2025/月2025-03/日2025-05-20)
+     obj_id: 费用项ID
+     obj_name: 费用项名称
+     receivable_amount: 应收金额(单位:元)
+     amount: 实收金额(单位:元)
+     DTOList: 费用汇总列表
+     total: 总数
+    
