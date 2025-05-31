@@ -8,6 +8,7 @@ import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.service.impl.InvoiceServiceImpl;
@@ -53,4 +54,11 @@ public interface InvoiceService extends IService<Invoice>{
    * @return 审核记录
    */
    List<AuditRecordsDTO> listAuditRecords(InvoiceDetailsQuery auditRecords);
+
+    /**
+     * 执行发票登记核销操作
+     * @param requestParam 登记核销信息
+     * @return
+     */
+    void registerInvoiceApply(RegisterInvoiceQuery requestParam);
 }

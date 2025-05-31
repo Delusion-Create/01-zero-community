@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.validation.Valid;
 import java.util.List;
 
 import java.util.List;
@@ -172,9 +173,9 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "上传发票")
     @PostMapping("upload-invoice")
     @Override
-    public JsonVO<List<String>> uploadInvoicePhoto(@RequestParam("applyId") String applyId,
-                                                   @RequestParam("communityId") String communityId,
-                                                   @RequestPart("uploadFiles") List<MultipartFile> uploadFiles) {
+    public JsonVO<List<String>> uploadInvoicePhoto(@RequestParam("applyId") @Valid String applyId,
+                                                   @RequestParam("communityId") @Valid String communityId,
+                                                   @RequestPart("uploadFiles") @Valid List<MultipartFile> uploadFiles) {
         InvoicePhotoUploadDTO invoicePhotoUploadDTO = InvoicePhotoUploadDTO.builder()
                 .applyId(applyId)
                 .communityId(communityId)
@@ -187,9 +188,9 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "登记发票")
     @PostMapping("register-invoice")
     @Override
-    public JsonVO registerInvoiceApply(@RequestBody RegisterInvoiceQuery requestParam) {
-        // TODO: 业务逻辑未实现，会触发更新invoice_apply表和记录invoice_event
-        return null;
+    public JsonVO registerInvoiceApply(@RequestBody @Valid RegisterInvoiceQuery requestParam) {
+        invoiceService.registerInvoiceApply(requestParam);
+        return JsonVO.success("登记成功");
     }
 
 }

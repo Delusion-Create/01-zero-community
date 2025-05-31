@@ -32,7 +32,7 @@ public class InvoiceEventCreateDTO implements Serializable {
     private String eventType;
 
     @ApiModelProperty(value = "创建人Id")
-    private String createUserId;
+    private Integer createUserId;
 
     @ApiModelProperty(value = "创建人名称")
     private String createUserName;

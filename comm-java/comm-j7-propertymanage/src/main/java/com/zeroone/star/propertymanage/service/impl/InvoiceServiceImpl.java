@@ -1,26 +1,24 @@
 package com.zeroone.star.propertymanage.service.impl;
 
 import cn.hutool.core.lang.UUID;
+import cn.hutool.core.util.IdUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
-import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
 import com.zeroone.star.propertymanage.entity.FileRelDO;
 import com.zeroone.star.propertymanage.entity.HcFileDO;
 import com.zeroone.star.propertymanage.entity.Invoice;
-import com.zeroone.star.propertymanage.mapper.FileRelMapper;
-import com.zeroone.star.propertymanage.mapper.HcFileMapper;
-import com.zeroone.star.propertymanage.mapper.InvoiceMapper;
+import com.zeroone.star.propertymanage.entity.InvoiceEventDO;
+import com.zeroone.star.propertymanage.mapper.*;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import lombok.SneakyThrows;
-import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +26,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
-import java.io.InputStream;
 import java.net.URL;
 import java.util.*;
 
@@ -50,6 +45,8 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     @Autowired
     private FileRelMapper fileRelMapper;
     @Autowired
+    private InvoiceEventMapper invoiceEventMapper;
+    @Autowired
     private FastDfsClientComponent fastDfsClientComponent;
 
     @Value("${fastdfs.server-url")
@@ -58,7 +55,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     private static Logger logger = LoggerFactory.getLogger(InvoiceServiceImpl.class);
 
     // 定义发票图片的关联类型编码
-    private static final String FILE_REL_TYPE_INVOICE_IMAGE = "29000"; // 发票
+    private static final String FILE_REL_TYPE_INVOICE_IMAGE = "29000"; // 发票图片
 
     // 定义文件存储方式 (与 file_rel 表的 save_way 字段对应)
     private static final String FILE_SAVE_WAY_FASTDFS = "fastdfs";
@@ -77,17 +74,6 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     @Transactional
     @Override
     public List<String> uploadInvoicePhoto(InvoicePhotoUploadDTO invoicePhotoUploadDTO) {
-        if (invoicePhotoUploadDTO.getApplyId() == null || StringUtils.isBlank(invoicePhotoUploadDTO.getApplyId())) {
-            throw new Exception("发票编号缺失");
-        }
-
-        if (invoicePhotoUploadDTO.getCommunityId() == null || StringUtils.isBlank(invoicePhotoUploadDTO.getCommunityId())){
-            throw new Exception("社区Id缺失");
-        }
-
-        if (invoicePhotoUploadDTO.getFiles() == null || invoicePhotoUploadDTO.getFiles().isEmpty()) {
-            throw new Exception("图片列表缺失");
-        }
 
         List<String> savedFileIdentifiers = new ArrayList<>();
         try {
@@ -181,6 +167,29 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                 /** 将 FastDFS 文件标识添加到结果列表 **/
                 savedFileIdentifiers.add(fastDfsFileSavePath);
 
+                /** 将发票图片上传事件更新到invoice_event表中 **/
+                String eventId = String.valueOf(IdUtil.getSnowflake(1,1).nextId());
+                InvoiceEventDO invoiceEventDO = InvoiceEventDO.builder()
+                        .eventId(eventId.length() > 30 ? eventId.substring(0, 30) : eventId)
+                        .applyId(invoicePhotoUploadDTO.getApplyId())
+                        .eventType(InvoiceEventCreateDTO.STATE_UPLOAD)
+                        .remark("上传发票")
+                        //Todo:生产环境开发时去掉注释
+                        //.createUserId(new UserHolder().getCurrentUser().getId().toString())
+                        //.createUserName(new UserHolder().getCurrentUser().getUsername())
+                        .createUserId("111")
+                        .createUserName("UserName")
+                        .communityId(invoicePhotoUploadDTO.getCommunityId())
+                        .createTime(new Date())
+                        .statusCd("0")
+                        .build();
+
+                int saveEventFlag = invoiceEventMapper.saveInvoiceEvent(invoiceEventDO);
+                if (saveEventFlag < 1) {
+                    logger.error("保存发票上传事件失败");
+                    throw new Exception("保存发票事件失败");
+                }
+
             } // 结束文件遍历循环
 
             return savedFileIdentifiers;
@@ -223,6 +232,55 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
         return invoiceMapper.selectAuditRecords(auditRecords);
     }
 
+    @SneakyThrows
+    @Override
+    @Transactional
+    public void registerInvoiceApply(RegisterInvoiceQuery requestParam) {
+        // 1. 根据 eventType 确定要更新的发票申请状态
+        String newState;
+        // 2. 更新发票申请状态
+        Invoice invoice = Invoice.builder()
+                .applyId(requestParam.getApplyId())
+                .communityId(requestParam.getCommunityId())
+                .build();
+        // 如果前端选择了4004领用，则更新invoice_apply表中的状态为已领用，选择了5005登记，则不做更新
+        if (InvoiceEventCreateDTO.EVENT_TYPE_GET.equals(requestParam.getEventType())) {
+            newState = InvoiceApplyUpdateDTO.STATE_COMPLETE;
+            invoice.setState(newState);
+        }
+        LambdaUpdateWrapper<Invoice> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.eq(Invoice::getApplyId, invoice.getApplyId())
+                .eq(Invoice::getCommunityId, invoice.getCommunityId())
+                .eq(Invoice::getStatusCd, "0");
+        int updateFlag = baseMapper.update(invoice, updateWrapper);
+        if (updateFlag < 1) {
+            logger.error("更新发票申请状态失败失败");
+            throw new RuntimeException("更新发票申请状态失败：未找到符合条件的记录");
+        }
+
+        // 3. 创建发票事件DO
+        String eventId = String.valueOf(IdUtil.getSnowflake(1,1).nextId());
+        InvoiceEventDO invoiceEventDO = InvoiceEventDO.builder()
+                .eventId(eventId.length() > 30 ? eventId.substring(0, 30) : eventId)
+                .applyId(requestParam.getApplyId())
+                .remark(requestParam.getRemark())
+                .eventType(requestParam.getEventType())
+                .communityId(requestParam.getCommunityId())
+                //Todo:生产环境开发时去掉注释
+                //.createUserId(new UserHolder().getCurrentUser().getId().toString())
+                //.createUserName(new UserHolder().getCurrentUser().getUsername())
+                .createUserId("111")
+                .createUserName("UserName")
+                .createTime(new Date())
+                .statusCd("0")
+                .build();
+
+        int saveEventFlag = invoiceEventMapper.saveInvoiceEvent(invoiceEventDO);
+        if (saveEventFlag < 1) {
+            logger.error("保存发票登记事件失败");
+            throw new RuntimeException("保存发票登记事件失败");
+        }
+    }
 
 }
 
