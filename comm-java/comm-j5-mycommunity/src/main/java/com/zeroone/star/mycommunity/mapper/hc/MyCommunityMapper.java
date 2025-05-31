@@ -3,7 +3,7 @@ package com.zeroone.star.mycommunity.mapper.hc;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.zeroone.star.communityinfo.entity.SCommunity;
+import com.zeroone.star.mycommunity.entity.SCommunity;
 import com.zeroone.star.project.vo.j5.community.mycommunity.AllMyCommunityVO;
 import com.zeroone.star.project.vo.j5.community.mycommunity.MyCommunityVO;
 
