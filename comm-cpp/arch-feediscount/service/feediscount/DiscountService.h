@@ -12,7 +12,9 @@ private:
 
 public:
 	string saveData(const DiscountAddDTO::Wrapper& dto, const PayloadDTO& payload);
-
+	int deleteDate(const DiscountDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
+	string updateData(const DiscountChangeDTO::Wrapper& dto, const PayloadDTO& payload);
+	DiscountPageDTO::Wrapper listAll(const DiscountQuery::Wrapper& query);
 };
 
 #endif

@@ -22,6 +22,7 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const DiscountQuery::Wrapper& query, SqlParams& params);
 public:
+	int count();
 	uint64_t insert(const DiscountDo& iObj);
 	uint64_t update(const DiscountDo& uObj);
 	uint64_t delete_(const DiscountDo& dObj);

@@ -17,7 +17,8 @@ discount:
    community_id: 社区ID
    discount_type: 折扣类型
    discount_name: 打折名称
-   rule_id: 规则ID
+   rule_id: 规则ID 
+   rule_name: 规则名称
    discount_desc: 打折说明
   fee_discount_spec:
    discount_spec_id: 主键ID
