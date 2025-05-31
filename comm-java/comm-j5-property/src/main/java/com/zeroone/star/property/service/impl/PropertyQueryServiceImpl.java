@@ -44,8 +44,8 @@ public class PropertyQueryServiceImpl
         //构建查询条件
         QueryWrapper<PropertyRightRegistration> wrapper=new QueryWrapper<>();
         wrapper.like(StringUtils.isNotBlank(query.getName()),"name",query.getName())
-                .eq(query.getRoomId() != null,"roomId",query.getRoomId())
-                .eq(StringUtils.isNotBlank(query.getRoomNum()),"roomNum",query.getRoomNum());
+                .eq(query.getRoomId() != null,"prr.room_id",query.getRoomId())
+                .eq(StringUtils.isNotBlank(query.getRoomNum()),"room_num",query.getRoomNum());
         //获得查询结果
         Page<PropertyRightRegistration> result=propertyQueryMapper.selectWithRoomNum(page,wrapper);
         return  PageDTO.create(result, src -> ms.propertyRightRegistrationToDTO(src));
