@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.orgmanager.mapper.EmpListMapper">
+
+    <select id="selectByPgId" resultType="com.zeroone.star.orgmanager.entity.UUserDO">
+        SELECT u.*, pr.pgId
+        FROM u_user u
+        JOIN p_privilege_user pu ON u.userId = pu.userId
+        JOIN p_privilege_rel pr ON pu.pId = pr.pId
+        <where>
+            pr.pgId = #{pgId} AND u.statusCd = '0'
+        </where>
+        ORDER BY u.createTime DESC
+    </select>
+
+</mapper>

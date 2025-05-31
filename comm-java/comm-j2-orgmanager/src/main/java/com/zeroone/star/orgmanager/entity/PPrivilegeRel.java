@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.Entity;
+package com.zeroone.star.orgmanager.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;

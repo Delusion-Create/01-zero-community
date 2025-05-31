@@ -1,9 +1,8 @@
 package com.zeroone.star.project.j2.orgmanager.rolepermission;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.AddEmpListDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.EmpListDTO;
-import com.zeroone.star.project.query.j2.orgmanager.rolepermission.EmpListQuery;
+import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
+import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
 /**
@@ -19,14 +18,18 @@ public interface EmpListApis {
 
     /**
      * 新增关联
-     * @param addEmpListDTO
+     * @param pId
+     * @param pgId
      * @return
      */
-    JsonVO<String> addEmpList(AddEmpListDTO addEmpListDTO);
+    JsonVO<Boolean> addEmpList(String pId, String pgId);
+
     /**
      * 删除关联
-     * @param id 主键ID
-     * @return 删除结果
+     *
+     * @param pId
+     * @param pgId
+     * @return
      */
-    JsonVO<String> removeEmpList(String id);
+    JsonVO<String> removeEmpList(String pId, String pgId);
 }
