@@ -29,38 +29,16 @@ public class QueryRoutePointServiceImp extends
 
 
     public PageDTO<RoutePointDTO> listAllPoint(RoutePointQuery query) {
-        //构建分页查询对象
-        Page<zhangyvsen_InspectionPoint> page = new Page<zhangyvsen_InspectionPoint>(query.getPageIndex(),query.getPageSize());
-        QueryWrapper<zhangyvsen_InspectionRoutePointRel> wrapper = new QueryWrapper<zhangyvsen_InspectionRoutePointRel>();
+        // 构建分页对象
+        Page<zhangyvsen_InspectionPoint> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
-        wrapper .eq("community_id",query.getCommunityId() )
-                .select("inspection_id")
-                .eq("inspection_route_id",query.getInspectionRouteId());
-        List<zhangyvsen_InspectionRoutePointRel> list = zhangyvsen_RoutePointRelMapper.selectList(wrapper);
+        // 调用联表查询
+        Page<zhangyvsen_InspectionPoint> pageResult = baseMapper.selectPointsWithTimeByRoute(query, page);
 
-        //当该小区没有巡检路线时，或者路线与小区不匹配返回空分页
-        if(list.isEmpty()){
-            return PageDTO.create(page,src -> msInspectionPointMapper.toDTO(src));
-        }
+       // 返回结果
+        return PageDTO.create(pageResult, src -> msInspectionPointMapper.toDTO(src));
 
-        // 提取 inspectionId 列表
-        List<String> inspectionIds = list.stream()
-                .map(zhangyvsen_InspectionRoutePointRel::getInspectionId)
-                .distinct()
-                .collect(Collectors.toList());
-        System.out.println("inspectionIds: " + inspectionIds);
-        //当该路线上没有巡检点返回空分页
-        if (inspectionIds.isEmpty()) {
-            return PageDTO.create(page, src -> msInspectionPointMapper.toDTO(src)); // 返回空分页
-        }
-        // 根据 inspectionId 查询巡检点信息
-        QueryWrapper<zhangyvsen_InspectionPoint> pointWrapper = new QueryWrapper<zhangyvsen_InspectionPoint>();
-        pointWrapper.in("inspection_id",inspectionIds);
-
-        Page<zhangyvsen_InspectionPoint> pageResult = baseMapper.selectPage(page, pointWrapper);
-
-
-           return PageDTO.create(pageResult,src->  msInspectionPointMapper.toDTO(src));
 
     }
+
 }

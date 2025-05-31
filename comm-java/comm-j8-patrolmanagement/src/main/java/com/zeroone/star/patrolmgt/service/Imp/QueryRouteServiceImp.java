@@ -39,12 +39,22 @@ public class QueryRouteServiceImp extends ServiceImpl<RouteMapper, zhangyvsen_In
             throw new IllegalArgumentException("communityId 不能为空");
         }
         wrapper
-                .eq(StringUtils.isNotBlank(query.getCommunityId()), "community_id", query.getCommunityId())
-                    .eq( "inspection_route_id", query.getInspectionRouteId())
-                        .or()
-                    .eq( "route_name", query.getRouteName())
-                        .or()
-                    .eq( "seq", query.getSeq());
+                .eq(StringUtils.isNotBlank(query.getCommunityId()), "community_id", query.getCommunityId());
+        // 路线ID不为空时加入查询条件
+        if (StringUtils.isNotBlank(query.getInspectionRouteId())) {
+            wrapper.eq("inspection_route_id", query.getInspectionRouteId());
+        }
+
+        // 路线名称不为空时加入查询条件
+        if (StringUtils.isNotBlank(query.getRouteName())) {
+            wrapper.eq("route_name", query.getRouteName());
+        }
+
+        // 序号不为空时加入查询条件
+        if (query.getSeq() != null) {
+            wrapper.eq("seq", query.getSeq());
+        }
+
         //查询结果
         Page<zhangyvsen_InspectionRoute> pageResult = baseMapper.selectPage(page,wrapper);
         //返回结果
