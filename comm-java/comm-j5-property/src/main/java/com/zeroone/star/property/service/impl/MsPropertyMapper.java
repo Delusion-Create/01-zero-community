@@ -47,6 +47,11 @@ public interface MsPropertyMapper {
 
     BusinessPropertyRightRegistrationDetail addPropertyDtoToBprrd(AddPropertyDTO dto);
 
+    BuildingUnit addPropertyDtoToUnit(AddPropertyDTO addPropertyDTO);
+
+    BuildingRoom addPropertyDtoToRoom(AddPropertyDTO addPropertyDTO);
+
+    FFloor addPropertyDtoToFloor(AddPropertyDTO addPropertyDTO);
 
     //dtoToDo
     FileRel dtoToFileRel(PropertyDTO dto);

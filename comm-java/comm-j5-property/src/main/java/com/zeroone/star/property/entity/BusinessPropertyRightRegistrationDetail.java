@@ -38,6 +38,9 @@ public class BusinessPropertyRightRegistrationDetail implements Serializable {
      */
     private String securities;
 
+    private String fundIsPaid;
+
+    private String taxIsPaid;
     /**
      * 创建时间
      */
@@ -54,10 +57,7 @@ public class BusinessPropertyRightRegistrationDetail implements Serializable {
      */
     private String operate;
 
-    /**
-     * 是否缴费  ture 是   false 否
-     */
-    private String isTrue;
+
 
 
 }

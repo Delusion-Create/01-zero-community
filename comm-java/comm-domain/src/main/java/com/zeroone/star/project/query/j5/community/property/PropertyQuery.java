@@ -17,13 +17,6 @@ import javax.validation.constraints.Pattern;
 @Data
 public class PropertyQuery  extends PageQuery {
 
-    @ApiModelProperty(value = "查询页码", example = "1",required = true)
-    private long pageIndex;
-
-    @ApiModelProperty(value = "查询条数", example = "10",required = true)
-    private long pageSize;
-
-
     @ApiModelProperty(value="房屋ID", example = "752022121911900401")
     private  String roomId;
 

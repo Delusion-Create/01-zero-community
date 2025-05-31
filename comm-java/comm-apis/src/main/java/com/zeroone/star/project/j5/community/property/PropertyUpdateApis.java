@@ -3,6 +3,12 @@ package com.zeroone.star.project.j5.community.property;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * <p>
@@ -18,7 +24,7 @@ public interface PropertyUpdateApis {
      * @param addDto
      * @return
      */
-    JsonVO<String> addProperty(AddPropertyDTO addDto);
+    public JsonVO<String> addProperty(AddPropertyDTO addDto);
 
     /**
      * 删除房屋产权
@@ -48,4 +54,8 @@ public interface PropertyUpdateApis {
      * @return
      */
     JsonVO<String> checkProperty(PropertyDTO propertyDto);
+
+    @ApiOperation("上传图片")
+    @PostMapping("upload")
+    JsonVO<String> uploadFile(@ApiParam(value = "上传的图片", required = true) MultipartFile file);
 }

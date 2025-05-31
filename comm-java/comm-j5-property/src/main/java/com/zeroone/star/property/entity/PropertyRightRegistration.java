@@ -7,8 +7,12 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
+
+import javax.validation.constraints.Pattern;
 
 /**
  * <p>
@@ -84,6 +88,7 @@ public class PropertyRightRegistration implements Serializable {
      * 小区ID
      */
     private String communityId;
+
 
 
 }
