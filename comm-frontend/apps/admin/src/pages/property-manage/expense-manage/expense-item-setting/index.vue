@@ -9,6 +9,10 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { isEqual } from "lodash-es";
+import { ElMessage, ElMessageBox } from "element-plus";
+import type { Action } from "element-plus";
+
 import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
 import ExpenseItemSettingForm from "./components/form.vue";
 
@@ -290,12 +294,6 @@ interface OpenDialogParams {
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
-/** 表单组件需要的props */
-const formProps: ExpenseItemSettingFormProps = {
-	form: cloneDeep(defaultForm),
-	defaultValues: cloneDeep(defaultForm),
-};
-
 const [isLoadingT, setIsLoadingT] = useToggle(false);
 async function testAsync() {
 	setIsLoadingT(true);
@@ -308,6 +306,14 @@ async function testAsync() {
 /** 打开弹框 */
 function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
+
+	const title = `${modeText.value}费用项设置`;
+
+	/** 表单组件需要的props */
+	const formProps: ExpenseItemSettingFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
 
 	const testEditProps: ExpenseItemSettingFormProps = {
 		form: {
@@ -324,15 +330,17 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		defaultValues: cloneDeep(row),
 	};
 
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
 	addDialog({
 		...defaultAddDialogParams,
-		title: `${modeText.value}费用项设置`,
-		props: isAdd.value
-			? formProps
-			: {
-					form: isEdit.value ? testEditProps.form : cloneDeep(row),
-					defaultValues: cloneDeep(row),
-				},
+		title,
+		props,
 
 		contentRenderer: () =>
 			h(ExpenseItemSettingForm, {
@@ -344,9 +352,30 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			{
 				label: transformI18n($t("common.buttons.cancel")),
 				type: "info",
-				btnClick: ({ dialog: { options, index }, button }) => {
+				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
-					closeDialog(options, index);
+					const formComputed = expenseItemSettingFormInstance.value.formComputed;
+					const defaultValues = props.defaultValues;
+					const res = isEqual(formComputed, defaultValues);
+					if (!res) {
+						await ElMessageBox.confirm("你有未提交的更改，确定要关闭么？", "未提交更改", {
+							distinguishCancelAndClose: true,
+							confirmButtonText: "确认关闭弹框",
+							cancelButtonText: "点错了",
+							draggable: true,
+							type: "warning",
+						})
+							.then(() => {
+								closeDialog(options, index);
+							})
+							.catch((action: Action) => {
+								if (action === "confirm") {
+									closeDialog(options, index);
+								}
+							});
+					} else {
+						closeDialog(options, index);
+					}
 				},
 			},
 

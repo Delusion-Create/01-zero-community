@@ -17,10 +17,6 @@ const plusFormInstance = useTemplateRef("plusFormRef");
 
 usePlusFormReset(plusFormInstance);
 
-defineExpose({
-	plusFormInstance,
-});
-
 /**
  * 本表单组件 实际使用的表单对象
  * @description
@@ -36,6 +32,10 @@ const toRefForm = cloneDeep(props.form) as FieldValues & 费用项设置表单_V
  * 本表单对象都来自于外部传递
  */
 const form = ref(toRefForm);
+/** 只读的表单对象 用于外部做判断 */
+const formComputed = computed(() => {
+	return form.value;
+});
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
@@ -187,15 +187,9 @@ const plusFormColumnsComputed = computed(() => plusFormColumns.value);
 /** 表单校验 */
 const plusFormRules = {};
 
-onMounted(() => {
-	/** elform 表单实例 */
-	const formInstance = plusFormInstance.value.formInstance;
-	// 重置表单
-	formInstance.resetFields();
-	// 清空校验
-	formInstance.clearValidate();
-	// 重设表单
-	plusFormInstance.value.handleReset();
+defineExpose({
+	plusFormInstance,
+	formComputed,
 });
 </script>
 
