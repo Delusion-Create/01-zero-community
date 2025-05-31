@@ -303,6 +303,7 @@ async function testAsync() {
 function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
 
+	/** 弹框标题 */
 	const title = `${modeText.value}费用项设置`;
 
 	/** 表单组件需要的props */
@@ -326,6 +327,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		defaultValues: cloneDeep(row),
 	};
 
+	/** 弹框组件所需的变量 */
 	const props = isAdd.value
 		? formProps
 		: {
@@ -333,6 +335,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				defaultValues: cloneDeep(row),
 			};
 
+	/** 根据不同模式下 变化的表单默认重置对象 */
 	const defaultValues = props.defaultValues;
 
 	addDialog({
