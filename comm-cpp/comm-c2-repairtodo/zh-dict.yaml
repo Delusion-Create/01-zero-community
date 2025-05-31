@@ -52,6 +52,8 @@
     ru_id: 报修派单ID
     staff_name: 维修师傅姓名
     repair_type: 报修类型ID
+    
+    is_material: 是否使用材料
 
     is_use_material: 是否使用材料
     repair_after_photo_path: 维修后照片路径

@@ -145,6 +145,10 @@ class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 	DTO_INIT(RepairToDoUpdateToFinishDTO, DTO);
 	// 报修单ID
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"), true, "822024021727861281");
+	// 是否用料
+	API_DTO_FIELD(Boolean, is_material, ZH_WORDS_GETTER("repairtodo.field.is_material"), true, "1");
+
+	// 
 
 	// 处理意见
 	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.finish_context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));

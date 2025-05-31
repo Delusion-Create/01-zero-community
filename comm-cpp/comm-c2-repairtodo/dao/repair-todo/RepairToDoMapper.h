@@ -31,6 +31,8 @@ public:
 };
 
 
+
+
 /**
  * Ê¾Àı±í×Ö¶ÎÆ¥ÅäÓ³Éä
  */
@@ -81,6 +83,40 @@ public:
 		return data;
 	}
 };
+
+
+// ²éÑ¯r_repair_pool×Ö¶ÎÆ¥ÅäÓ³Éä
+class PtrRepairToDoSelectRepairPoolMapper: public Mapper<PtrRepairToDoDO>
+{
+public:
+	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<RepairToDoDO>();
+		data->setBId(resultSet->getString(1));
+		data->setCommunityId(resultSet->getString(2));
+		data->setRepairType(resultSet->getString(3));
+		data->setRepairName(resultSet->getString(4));
+		data->setTel(resultSet->getString(5));
+		data->setContext(resultSet->getString(6));
+		data->setCreateTime(resultSet->getString(7));
+		data->setState(resultSet->getString(8));
+		data->setStatusCd(resultSet->getString(9));
+		data->setRepairObjType(resultSet->getString(10));
+		data->setRepairObjId(resultSet->getString(11));
+		data->setRepairObjName(resultSet->getString(12));
+		data->setAppointmentTime(resultSet->getString(13));
+		data->setMaintenanceType(resultSet->getString(14));
+		data->setRepairChannel(resultSet->getString(15));
+		data->setRepairMaterials(resultSet->getString(16));
+		data->setRepairFee(resultSet->getString(17));
+		data->setPayType(resultSet->getString(18));
+
+
+		return data;
+	}
+};
+
+
 /**
  * ²éÑ¯±ír_repair_user×Ö¶ÎÆ¥ÅäÓ³Éä-´´½¨ÖÇÄÜÖ¸Õë¶ÔÏó
  */

@@ -17,6 +17,8 @@ class RepairToDoDO
 	// 年龄
 	CC_SYNTHESIZE(int, age, Age);
 
+	//数据状态
+	CC_SYNTHESIZE(string, status_cd, StatusCd);
 	// 报修对象名称（位置）
 	CC_SYNTHESIZE(string, repair_obj_name, RepairObjName);
 
@@ -70,6 +72,29 @@ class RepairToDoDO
 	// 上一节点处理ID
 	CC_SYNTHESIZE(string, pre_ru_id, PreRuId);
 
+	/*
+	* 以下是r_repair_pool表的字段
+	*/
+	// 报修类型
+	CC_SYNTHESIZE(string, repair_type, RepairType);
+	// 数据状态 添加ADD 删除DEL 修改MOD
+	CC_SYNTHESIZE(string, operate, Operate);
+
+
+	// 报修对象类型 001小区 002楼栋 003单元 004房间
+	CC_SYNTHESIZE(string, repair_obj_type, RepairObjType);
+	// 报修对象Id
+	CC_SYNTHESIZE(string, repair_obj_id, RepairObjId);
+	// 维修类型
+	CC_SYNTHESIZE(string, maintenance_type, MaintenanceType);
+	// 报修渠道
+	CC_SYNTHESIZE(string, repair_channel, RepairChannel);
+	// 维修物料
+	CC_SYNTHESIZE(string, repair_materials, RepairMaterials);
+	//费用明细
+	CC_SYNTHESIZE(string, repair_fee, RepairFee);
+	//支付方式
+	CC_SYNTHESIZE(string, pay_type, PayType);
 
 public:
 	RepairToDoDO() {

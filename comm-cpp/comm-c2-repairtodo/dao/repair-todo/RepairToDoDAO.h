@@ -30,7 +30,7 @@ public:
 
 
 	//改单操作
-	PtrRepairToDoDO selectByRepairId(std::string RepairId);
+	PtrRepairToDoDO selectByRepairId(const std::string RepairId);
 	std::list<RepairToDoDO> selectAllStaffByRepairType(const RepairToDoStaffNameQuery::Wrapper& query);
 	int insert_repair_user_modify(const RepairToDoDO& iObj);
 	int update_repair_pool_modify(const RepairToDoDO& uObj);
@@ -38,10 +38,15 @@ public:
 	PtrRepairToDoDO selectStaffIdByStaffName(std::string staffName);
 	int insert_business_repair_user1_modify(const RepairToDoDO& iObj1);
 	int insert_business_repair_user2_modify(const RepairToDoDO& iObj);
+	PtrRepairToDoDO select_repair_pool_modify(const std::string RepairId);
+	int insert_business_repair_pool_modify(const RepairToDoDO& iObj1);
+
 
 	//暂停操作
 	int update_repair_pool_suspend(const RepairToDoDO& uObj);
 	int insert_repair_user_suspend(const RepairToDoDO& iObj);
+	int insert_business_repair_user_suspend(const RepairToDoDO& iObj);
+	int insert_business_repair_pool_suspend(const RepairToDoDO& iObj1);
 	//退单操作
 	PtrRepairToDoDO selectRemoveData(std::string RepairId);
 	int update_repair_pool_remove(const RepairToDoDO& uObj);
