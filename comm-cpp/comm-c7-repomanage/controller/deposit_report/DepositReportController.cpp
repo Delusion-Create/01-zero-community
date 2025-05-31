@@ -29,15 +29,31 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>  Depos
 	// 创建Excel组件
 	ExcelComponent excel;
 
-	// 设置表头
-	std::vector<std::string>& header{ ZH_WORDS_GETTER("deposit.field.number"), ZH_WORDS_GETTER("deposit.field.group_number"), ZH_WORDS_GETTER("deposit.field.option_title") };
-		
+	// 将dataList转换为vector<vector<string>>格式
+	std::vector<std::vector<std::string>> vectorData;
+	
+	// 添加表头
+	std::vector<std::string> headerRow;
+	headerRow.push_back(ZH_WORDS_GETTER("deposit.field.number"));
+	headerRow.push_back(ZH_WORDS_GETTER("deposit.field.group_number"));
+	headerRow.push_back(ZH_WORDS_GETTER("deposit.field.option_title"));
+	vectorData.push_back(headerRow);
+	
+	// 添加数据行
+	for (auto dto : dataList->rows)
+	{
+		std::vector<std::string> row;
+		row.push_back(std::to_string(dto->depositReport_number));
+		row.push_back(std::to_string(dto->depositReport_group_number));
+		row.push_back(dto->depositReport_option_title);
+		vectorData.push_back(row);
+	}
 
 	// 写入数据
 	string fileName = "deposit_report_" + community_id + "_" + SimpleDateTimeFormat::format("%Y%m%d_%H%M%S") + ".xlsx";
 	string filePath = "D:\\" + fileName;
 		
-	excel.writeVectorToFile(filePath, fileName, dataList);
+	excel.writeVectorToFile(filePath, fileName, vectorData);
 		
 
 	// 使用FastDFS上传文件
