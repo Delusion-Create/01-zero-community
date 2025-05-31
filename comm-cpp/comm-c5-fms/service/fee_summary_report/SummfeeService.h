@@ -13,14 +13,6 @@ class SummfeeService
 public:
 	// 分页查询所有数据
 	FeeSummaryPageDTO::Wrapper listAll(const SummfeeQuery::Wrapper& query);
-	//// 通过ID查询单个数据
-	//SummfeeDTO::Wrapper getById(std::string id);
-	// 保存数据
-	//std::string saveData(const SummfeeAddDTO::Wrapper& dto);
-	//// 修改数据
-	//bool updateData(const SampleDTO::Wrapper& dto);
-	//// 通过ID删除数据
-	//bool removeData(const oatpp::List<oatpp::String>& ids);
 };
 
 #endif // !_SAMPLE_SERVICE_

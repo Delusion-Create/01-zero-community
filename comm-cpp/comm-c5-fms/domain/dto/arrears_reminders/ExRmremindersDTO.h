@@ -28,7 +28,7 @@ class ExRmremindersDTO : public oatpp::DTO
 
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("owe.start_time"));
 
-	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("owe.end_time"));
+	//API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("owe.end_time"));
 
 	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("owe.staff_name"));
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("owe.state"));
@@ -36,6 +36,13 @@ class ExRmremindersDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owe.remark"));
 };
 
+/**
+ * 示例分页传输对象
+ */
+class ExRmremindersPageDTO : public PageDTO<ExRmremindersDTO::Wrapper>
+{
+	DTO_INIT(ExRmremindersPageDTO, PageDTO<ExRmremindersDTO::Wrapper>);
+};
 /**
  *传输对象
  */

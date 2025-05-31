@@ -29,7 +29,7 @@ public:  // 定义接口
 		//ui的显示
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("axing.payremind"), Void);
 		//参数的描述
-		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("axing.download.summary"), "payremind.xlsx", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("axing.download.summary"), "payremind.xlsx", false);
 		//加凭证
 		API_DEF_ADD_AUTH();
 	}

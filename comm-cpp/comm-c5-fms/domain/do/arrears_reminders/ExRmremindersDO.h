@@ -19,8 +19,8 @@ class ExRmremindersDO
 	CC_SYNTHESIZE(string, amountd_owed, Amountd_owed);
 	// 开始时间
 	CC_SYNTHESIZE(string, start_time, Start_time);
-	// 截止时间
-	CC_SYNTHESIZE(string, end_time, End_time);
+	//// 截止时间
+	//CC_SYNTHESIZE(string, end_time, End_time);
 	// 催缴方式
 	CC_SYNTHESIZE(string, callable_way, Callable_way);
 	// 催缴人
@@ -39,7 +39,7 @@ public:
 		fee_name = "";
 		amountd_owed = "";
 		start_time = "";
-		end_time = "";
+		/*end_time = "";*/
 		callable_way = "";
 		staff_name = "";
 		state = "";
