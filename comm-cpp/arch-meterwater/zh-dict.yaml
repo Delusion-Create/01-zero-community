@@ -2,7 +2,7 @@
   feetype: 费用类型
   feeproject: 收费项目
   metertype: 抄表类型
-  roomid: 房屋名称（楼栋-单元-房间号）
+  roomid: 房屋名称（例如：1栋1单元1室）
   predegrees: 上期度数
   curdegrees: 本期度数
   prereadtime: 上期读表时间
@@ -21,3 +21,4 @@ put:
 
 add:
   summary: 添加水电抄表    
+   

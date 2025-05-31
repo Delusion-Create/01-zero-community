@@ -46,9 +46,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "meterid", ZH_WORDS_GETTER("watermeter.meterid"), "102025051598760067", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "metertype", ZH_WORDS_GETTER("watermeter.metertype"), "xxx", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "roomid", ZH_WORDS_GETTER("watermeter.roomid"), "1-1-101", false);	
+		API_DEF_ADD_QUERY_PARAMS(String, "water_id", ZH_WORDS_GETTER("watermeter.meterid"), "102025051598760067", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "meter_type", ZH_WORDS_GETTER("watermeter.metertype"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "obj_name", ZH_WORDS_GETTER("watermeter.roomid"), "", false);
 	}
 	// 定义分页查询水电抄表接口处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));

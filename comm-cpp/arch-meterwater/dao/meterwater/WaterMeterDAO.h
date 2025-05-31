@@ -40,6 +40,8 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const WaterMeterQuery::Wrapper& query, SqlParams& params);
 public:
+	// 统计数据条数
+	uint64_t count(const WaterMeterQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<WaterMeterDO> selectWithPage(const WaterMeterQuery::Wrapper& query);
 	// 通过ID查询数据

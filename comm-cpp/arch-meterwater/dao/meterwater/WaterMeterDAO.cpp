@@ -43,6 +43,16 @@ std::string WaterMeterDAO::queryConditionBuilder(const WaterMeterQuery::Wrapper&
 	return sqlCondition.str();
 }
 
+uint64_t WaterMeterDAO::count(const WaterMeterQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT COUNT(*) FROM meter_water ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 执行查询
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
 std::list<WaterMeterDO> WaterMeterDAO::selectWithPage(const WaterMeterQuery::Wrapper& query)
 {
 	SqlParams params;

@@ -142,6 +142,7 @@ public:
 		this->fee_id = "";
 		this->status_cd = "0";
 		this->obj_name = "";
+		this->create_time = "";
 	}
 	PayloadDTO(std::string _sub, int64_t _exp, std::string _username, std::list<std::string> _authorities) :
 		sub(_sub), exp(_exp), username(_username), authorities(_authorities)
@@ -193,6 +194,8 @@ public:
 	void setStatus_cd(std::string val) { status_cd = val; }
 	std::string getObj_name() const { return obj_name; }
 	void setObj_name(std::string val) { obj_name = val; }
+	std::string getCreate_time() const { return create_time; }
+	void setCreate_time(std::string val) { create_time = val; }
 
 	// 添加权限
 	void putAuthority(std::string authstr) { authorities.push_back(authstr); }
@@ -209,6 +212,37 @@ public:
 		// 转换id
 		obj->add_claim("id", id);
 		// TIP：新增字段在后面补充即可
+		// water_id
+		obj->add_claim("water_id", water_id);
+		// b_id
+		obj->add_claim("b_id", b_id);
+		// meter_type
+		obj->add_claim("meter_type", meter_type);
+		// obj_type
+		obj->add_claim("obj_type", obj_type);
+		// obj_id
+		obj->add_claim("obj_id", obj_id);
+		// pre_degrees
+		obj->add_claim("pre_degrees", pre_degrees);
+		// cur_degrees
+		obj->add_claim("cur_degrees", cur_degrees);
+		// pre_reading_time
+		obj->add_claim("pre_reading_time", pre_reading_time);
+		// cur_reading_time
+		obj->add_claim("cur_reading_time", cur_reading_time);
+		// community_id
+		obj->add_claim("community_id", community_id);
+		// remark
+		obj->add_claim("remark", remark);
+		// fee_id
+		obj->add_claim("fee_id", fee_id);
+		// status_cd
+		obj->add_claim("status_cd", status_cd);
+		// obj_name
+		obj->add_claim("obj_name", obj_name);
+		// create_time
+		obj->add_claim("create_time", create_time);
+
 	}
 
 	// 将jwt_object的属性转换到Payload中
