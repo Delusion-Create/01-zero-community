@@ -58,4 +58,10 @@ public interface InvoiceService extends IService<Invoice>{
 
 
     void addInvoiceItem(InvoiceItem invoiceItem);
+
+    /**
+     * 删除发票明细表
+     * @param invoiceId
+     */
+    void deleteInvoiceItem(String invoiceId);
 }

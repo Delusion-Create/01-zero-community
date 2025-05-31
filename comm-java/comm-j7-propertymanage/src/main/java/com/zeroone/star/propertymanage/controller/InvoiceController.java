@@ -148,7 +148,7 @@ public class InvoiceController implements InvoiceApis {
         InvoiceItem invoiceItem = BeanUtil.copyProperties(addInvoiceDTO, InvoiceItem.class);
         iinvoiceService.addInvoice(invoice);
         invoiceService.addInvoiceItem(invoiceItem);
-        return null;
+        return JsonVO .success("添加成功");
     }
 
     /**
@@ -181,6 +181,7 @@ public class InvoiceController implements InvoiceApis {
     @Override
     public JsonVO<String> deleteInvoice(String invoiceId) {
         iinvoiceService.deleteInvoice( invoiceId);
+        invoiceService.deleteInvoiceItem(invoiceId);
          return JsonVO.success("删除成功");
     }
 

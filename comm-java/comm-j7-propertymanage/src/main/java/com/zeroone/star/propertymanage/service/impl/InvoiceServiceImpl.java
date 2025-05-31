@@ -226,5 +226,15 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     public void addInvoiceItem(InvoiceItem invoiceItem) {
         invoiceMapper.insertInvoiceItem(invoiceItem);
     }
+
+    /**
+     * 删除发票明细
+     *
+     * @param
+     * @return 删除发票明细
+     */
+    public void deleteInvoiceItem(String applyId) {
+        invoiceMapper.deleteInvoiceItem(applyId);
+    }
 }
 
