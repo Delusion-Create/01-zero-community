@@ -20,6 +20,14 @@ public class RCCVO {
     private String componentType;
 
     /*
+      * 组件类型
+      *  组件组为C 1001 表格，2002 饼状图 等等
+         组件组为Q 3003 input 4004 select 5005 日期
+      * */
+    @ApiModelProperty(value = "组件类型",example ="表格")
+    private String componentTypeText;
+
+    /*
      * 查询方式
      * */
     @ApiModelProperty(value = "查询方式",example = "1")

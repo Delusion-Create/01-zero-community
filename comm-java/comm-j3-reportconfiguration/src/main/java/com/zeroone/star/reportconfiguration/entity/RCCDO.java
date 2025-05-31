@@ -4,8 +4,10 @@ package com.zeroone.star.reportconfiguration.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 
 import java.io.Serializable;
@@ -15,9 +17,9 @@ import java.time.LocalDateTime;
  * 对应表 report_custom_component
  */
 
-@Getter
-@Setter
+@Data
 @TableName("report_custom_component")
+@ToString
 public class RCCDO implements Serializable {
 
     /**

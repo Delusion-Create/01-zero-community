@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
@@ -14,6 +15,7 @@ import com.zeroone.star.reportconfiguration.mapper.RCCMapper;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RCCDO> implements IReportCustomComponentService {
@@ -33,9 +35,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     @Override
     public PageDTO<RCCVO> queryRCC(RCCQuery query) {
         // 1. 参数校验
-        if (query.getPageIndex() <= 0 || query.getPageSize() <= 0 || query.getPageSize() > 100) {
-            throw new IllegalArgumentException("分页参数不合法");
-        }
+
 
         // 2. 构建分页和查询条件
         Page<RCCDO> page = new Page<>(query.getPageIndex(), query.getPageSize());
@@ -43,7 +43,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
 
         // 3. 非空字段才加入查询条件
         if (StringUtils.isNotBlank(query.getComponentId())) {
-            wrapper.like("component_id", query.getComponentId());
+            wrapper.eq("component_id", query.getComponentId());
         }
         if (StringUtils.isNotBlank(query.getName())) {
             wrapper.like("name", query.getName());
@@ -51,8 +51,13 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
 
         // 4. 执行查询并转换
 
-            Page<RCCDO> resultPage = rccMapper.selectPage(page, wrapper);
-            return PageDTO.create(resultPage, src -> msRCCMapper.DO_VO(src));
+        Page<RCCDO> resultPage = rccMapper.selectPage(page, wrapper);
+        if(resultPage.getTotal()<=0 || resultPage.getSize()<=0){
+            return null;
+        }
+
+        return  PageDTO.create(resultPage, src -> msRCCMapper.DO_VO(src));
+
 
     }
 
@@ -62,16 +67,19 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
      * @param rcc 前端传递给后端添加的表
      * @return
      */
+    @Transactional
     @Override
-    public String saveRCC(RCCDTO rcc) {
+    public String saveRCC(RCCAddDTO rcc) {
 
-
+        System.out.println(rcc);
         // 转换为DO并插入
-        RCCDO rccDO = msRCCMapper.DTO_DO(rcc);
+        RCCDO rccDO = msRCCMapper.AddDTO_DO(rcc);
+        System.out.println("-----------------");
+        System.out.println(rccDO);
+        System.out.println("-----------------");
         if (rccMapper.insert(rccDO) <= 0) {
-            throw new RuntimeException("插入失败");
+            return "";
         }
-
         // 直接返回组件ID（假设componentId是主键或业务ID）
         return rccDO.getComponentId();
     }
@@ -84,7 +92,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     @Override
     public String updateRCC(RCCDTO rcc) {
         if (rcc == null || StringUtils.isBlank(rcc.getComponentId())) {
-            throw new IllegalArgumentException("组件ID不能为空");
+            return "";
         }
 
         // 执行更新
@@ -94,7 +102,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
                         .eq(RCCDO::getComponentId, rcc.getComponentId()));
 
         if (updated <= 0) {
-            throw new RuntimeException("更新失败，未找到对应记录");
+            return "";
         }
 
         return rcc.getComponentId();
@@ -109,7 +117,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
     @Override
     public String deleteRCC(String componentId) {
         if (StringUtils.isBlank(componentId)) {
-            throw new IllegalArgumentException("组件ID不能为空");
+            return "";
         }
 
         // 执行删除
@@ -118,7 +126,7 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
                         .eq(RCCDO::getComponentId, componentId));
 
         if (deleted <= 0) {
-            throw new RuntimeException("删除失败，未找到对应记录");
+            return "";
         }
 
         return componentId;
