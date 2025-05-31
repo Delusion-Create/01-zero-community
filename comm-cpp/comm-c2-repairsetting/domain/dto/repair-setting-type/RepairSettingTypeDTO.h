@@ -49,7 +49,7 @@ class RepairSettingAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairSettingAddDTO, DTO);
 	// 类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"));
+	API_DTO_FIELD(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"), true, ZH_WORDS_GETTER("repairsetting.repair-default.rtname"));
 	// 报修类型设置 维修单200
 	API_DTO_FIELD(String, repair_setting_type, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypesetting"), true, "200");
 	// 派单方式 100 抢单 200 指派 300 轮训
