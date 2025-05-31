@@ -40,6 +40,21 @@ public:
 
 	// 其他服务类的查询
 	OtherStatPageDTO::Wrapper getOtherData(const OtherStatQuery::Wrapper& query);
+
+
+	/*   2222222222222222222222 */
+	//收款方式查询
+	DataStatMethodDTO::Wrapper listAllMethod(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//实收费用查询 - 返回列表
+	oatpp::List<DataStatFinalCostDTO::Wrapper> listAllShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//实收费用查询 - 返回分页数据
+	DataStatShishouPageDTO::Wrapper listShishouWithPage(const oatpp::Object<DataStatALLSearchQuery>& query);
+	////是否欠费查询
+	//DataStatQianfeiDTO::Wrapper listALLQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//详细查询
+	DataStatShishouDetailPageDTO::Wrapper listShishouDetailWithPage(const DataStatDetailSearchQuery::Wrapper& query);
+	//欠费统计分页查询
+	DataStatQianfeiPageDTO::Wrapper listQianfeiWithPage(const oatpp::Object<DataStatALLSearchQuery>& query);
 };
 
 #endif // !DATASTATSERVICE_H

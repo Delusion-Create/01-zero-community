@@ -424,29 +424,29 @@ class DataStatCostDTO : public oatpp::DTO
 {
     DTO_INIT(DataStatCostDTO, DTO);
     // 物业
-    API_DTO_FIELD_DEFAULT(String, wuye, ZH_WORDS_GETTER("datastat.field.cost.wuye"));
+    API_DTO_FIELD_DEFAULT(Float64, wuye, ZH_WORDS_GETTER("datastat.field.cost.wuye"));
     // 押金
-    API_DTO_FIELD_DEFAULT(String, yajin, ZH_WORDS_GETTER("datastat.field.cost.yajin"));
+    API_DTO_FIELD_DEFAULT(Float64, yajin, ZH_WORDS_GETTER("datastat.field.cost.yajin"));
     // 停车费
-    API_DTO_FIELD_DEFAULT(String, tingche, ZH_WORDS_GETTER("datastat.field.cost.tingche"));
+    API_DTO_FIELD_DEFAULT(Float64, tingche, ZH_WORDS_GETTER("datastat.field.cost.tingche"));
     // 煤气费
-    API_DTO_FIELD_DEFAULT(String, meiqi, ZH_WORDS_GETTER("datastat.field.cost.meiqi"));
+    API_DTO_FIELD_DEFAULT(Float64, meiqi, ZH_WORDS_GETTER("datastat.field.cost.meiqi"));
     // 取暖费
-    API_DTO_FIELD_DEFAULT(String, qunuan, ZH_WORDS_GETTER("datastat.field.cost.qunuan"));
+    API_DTO_FIELD_DEFAULT(Float64, qunuan, ZH_WORDS_GETTER("datastat.field.cost.qunuan"));
     // 维修费
-    API_DTO_FIELD_DEFAULT(String, weixiu, ZH_WORDS_GETTER("datastat.field.cost.weixiu"));
+    API_DTO_FIELD_DEFAULT(Float64, weixiu, ZH_WORDS_GETTER("datastat.field.cost.weixiu"));
     // 其他
-    API_DTO_FIELD_DEFAULT(String, qita, ZH_WORDS_GETTER("datastat.field.cost.qita"));
+    API_DTO_FIELD_DEFAULT(Float64, qita, ZH_WORDS_GETTER("datastat.field.cost.qita"));
     // 服务费
-    API_DTO_FIELD_DEFAULT(String, fuwu, ZH_WORDS_GETTER("datastat.field.cost.fuwu"));
+    API_DTO_FIELD_DEFAULT(Float64, fuwu, ZH_WORDS_GETTER("datastat.field.cost.fuwu"));
     //水费
-    API_DTO_FIELD_DEFAULT(String, shuifei, ZH_WORDS_GETTER("datastat.field.cost.shuifei"));
+    API_DTO_FIELD_DEFAULT(Float64, shuifei, ZH_WORDS_GETTER("datastat.field.cost.shuifei"));
     //电费
-    API_DTO_FIELD_DEFAULT(String, dianfei, ZH_WORDS_GETTER("datastat.field.cost.dianfei"));
+    API_DTO_FIELD_DEFAULT(Float64, dianfei, ZH_WORDS_GETTER("datastat.field.cost.dianfei"));
     //租金
-    API_DTO_FIELD_DEFAULT(String, zujin, ZH_WORDS_GETTER("datastat.field.cost.zujin"));
+    API_DTO_FIELD_DEFAULT(Float64, zujin, ZH_WORDS_GETTER("datastat.field.cost.zujin"));
     // 公摊费
-    API_DTO_FIELD_DEFAULT(String, gongtan, ZH_WORDS_GETTER("datastat.field.cost.gongtan"));
+    API_DTO_FIELD_DEFAULT(Float64, gongtan, ZH_WORDS_GETTER("datastat.field.cost.gongtan"));
 };
 
 //定义实收统计对象继承费用类
@@ -460,7 +460,8 @@ class DataStatFinalCostDTO : public DataStatCostDTO
     //收费户数
     API_DTO_FIELD_DEFAULT(Int32, costnum, ZH_WORDS_GETTER("datastat.field.cost-num"));
     //实收
-    API_DTO_FIELD_DEFAULT(Int32, final, ZH_WORDS_GETTER("datastat.field.cost.final"));
+    API_DTO_FIELD_DEFAULT(Float64, final, ZH_WORDS_GETTER("datastat.field.cost.final"));
+    API_DTO_FIELD_DEFAULT(Float64, allfinal, ZH_WORDS_GETTER("datastat.field.cost.allfinal"));
 
 };
 
@@ -470,13 +471,13 @@ class DataStatDetailCostDTO : public DataStatCostDTO {
     DTO_INIT(DataStatDetailCostDTO, DataStatCostDTO);
 
     //实收
-    API_DTO_FIELD_DEFAULT(Int32, final, ZH_WORDS_GETTER("datastat.field.cost.final"));
+    API_DTO_FIELD_DEFAULT(Float64, final, ZH_WORDS_GETTER("datastat.field.cost.final"));
     //楼栋
     API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.house"));
     //业主
     API_DTO_FIELD_DEFAULT(String, host, ZH_WORDS_GETTER("datastat.field.host"));
     //总实收
-    API_DTO_FIELD_DEFAULT(String, allfinal, ZH_WORDS_GETTER("datastat.field.cost.allfinal"));
+    API_DTO_FIELD_DEFAULT(Float64, allfinal, ZH_WORDS_GETTER("datastat.field.cost.allfinal"));
 
 };
 
@@ -484,17 +485,17 @@ class DataStatDetailCostDTO : public DataStatCostDTO {
 class DataStatMethodDTO : public oatpp::DTO {
     DTO_INIT(DataStatMethodDTO, DTO);
 
-    API_DTO_FIELD_DEFAULT(Int32, cash, ZH_WORDS_GETTER("datastat.field.method.cash"));
+    API_DTO_FIELD_DEFAULT(Float64, cash, ZH_WORDS_GETTER("datastat.field.method.cash"));
 
-    API_DTO_FIELD_DEFAULT(Int32, wechat, ZH_WORDS_GETTER("datastat.field.method.wechat"));
+    API_DTO_FIELD_DEFAULT(Float64, wechat, ZH_WORDS_GETTER("datastat.field.method.wechat"));
 
-    API_DTO_FIELD_DEFAULT(Int32, zhifubao, ZH_WORDS_GETTER("datastat.field.method.zhifubao"));
+    API_DTO_FIELD_DEFAULT(Float64, zhifubao, ZH_WORDS_GETTER("datastat.field.method.zhifubao"));
 
-    API_DTO_FIELD_DEFAULT(Int32, POS, ZH_WORDS_GETTER("datastat.field.method.POS"));
+    API_DTO_FIELD_DEFAULT(Float64, POS, ZH_WORDS_GETTER("datastat.field.method.POS"));
 
-    API_DTO_FIELD_DEFAULT(Int32, Transfer, ZH_WORDS_GETTER("datastat.field.method.transfer"));
+    API_DTO_FIELD_DEFAULT(Float64, Transfer, ZH_WORDS_GETTER("datastat.field.method.transfer"));
 
-    API_DTO_FIELD_DEFAULT(Int32, refund, ZH_WORDS_GETTER("datastat.field.method.refund"));
+    API_DTO_FIELD_DEFAULT(Float64, refund, ZH_WORDS_GETTER("datastat.field.method.refund"));
 };
 
 //定义一个欠费统计类继承费用类
@@ -505,10 +506,23 @@ class DataStatQianfeiDTO : public DataStatCostDTO {
     API_DTO_FIELD_DEFAULT(String, house, ZH_WORDS_GETTER("datastat.field.house"));
 
     //欠费
-    API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("datastat.field.cost.qianfei"));
+    API_DTO_FIELD_DEFAULT(Float64, qianfei, ZH_WORDS_GETTER("datastat.field.cost.qianfei"));
 
     //总欠费
-    API_DTO_FIELD_DEFAULT(Int32, allqianfei, ZH_WORDS_GETTER("datastat.field.cost.allqianfei"));
+    API_DTO_FIELD_DEFAULT(Float64, allqianfei, ZH_WORDS_GETTER("datastat.field.cost.allqianfei"));
+};
+
+class DataStatShishouPageDTO : public PageDTO<DataStatFinalCostDTO::Wrapper> {
+    DTO_INIT(DataStatShishouPageDTO, PageDTO<DataStatFinalCostDTO::Wrapper>);
+};
+class DataStatShishouDetailPageDTO : public PageDTO<DataStatDetailCostDTO::Wrapper> {
+    DTO_INIT(DataStatShishouDetailPageDTO, PageDTO<DataStatDetailCostDTO::Wrapper>);
+};
+class DataStatMethodPageDTO : public PageDTO<DataStatMethodDTO::Wrapper> {
+    DTO_INIT(DataStatMethodPageDTO, PageDTO<DataStatMethodDTO::Wrapper>);
+};
+class DataStatQianfeiPageDTO : public PageDTO<DataStatQianfeiDTO::Wrapper> {
+    DTO_INIT(DataStatQianfeiPageDTO, PageDTO<DataStatQianfeiDTO::Wrapper>);
 };
 
 

@@ -42,6 +42,14 @@
 #include "yaml-cpp/yaml.h"
 #include "sw/redis++/redis++.h"
 
+// 基础C++标准库
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <list>
+#include <vector>
+#include <memory>
+
 #endif // !LINUX
 
 #endif //STDAFX_H

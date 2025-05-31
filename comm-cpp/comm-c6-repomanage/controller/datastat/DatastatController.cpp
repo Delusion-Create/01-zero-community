@@ -24,6 +24,11 @@
 #include <service/datastat/DataStatService.h>
 #include <controller/ApiDeclarativeServicesHelper.h>
 
+#include "../../service/datastat/DataStatService.h"
+#include "../../domain/vo/datastat/DataStatVO.h"
+#include "../../domain/dto/datastat/DataStatDTO.h"
+#include "../../domain/query/datastat/DataStatQuery.h"
+
 #include <regex>
 #include <chrono>
 #include <sstream>
@@ -209,40 +214,295 @@ OtherStatPageJsonVO::Wrapper DatastatController::execQueryOtherStat(const OtherS
 }
 //
 DataStatMethodVO::Wrapper DatastatController::executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query) {
-
-	return {};
+    DataStatService serve;
+    auto jvo = DataStatMethodVO::createShared();
+    auto res = serve.listAllMethod(query);
+    jvo->success(res);
+    return jvo;
 }
 
-DataStatQianfeiVO::Wrapper DatastatController::executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query) {
-	return {};
+DataStatQianfeiPageVO::Wrapper DatastatController::executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query) {
+    // 创建Service对象
+    DataStatService service;
+
+    // 创建返回的VO对象
+    auto jvo = DataStatQianfeiPageVO::createShared();
+
+    // 调用Service层获取分页欠费统计数据
+    auto pageDto = service.listQianfeiWithPage(query);
+
+    // 设置成功响应
+    jvo->success(pageDto);
+
+    return jvo;
 }
-DataStatDetailCostVO::Wrapper DatastatController::executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query) {
-	return {};
+DataStatShishouDetailPageVO::Wrapper DatastatController::executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query) {
+    // 创建Service对象
+    DataStatService service;
+
+    // 创建返回的VO对象
+    auto jvo = DataStatShishouDetailPageVO::createShared();
+
+    // 调用Service层获取分页实收明细数据
+    auto pageDto = service.listShishouDetailWithPage(query);
+
+    // 设置成功响应
+    jvo->success(pageDto);
+
+    return jvo;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DataStatService service;
+    // 查询数据
+    auto result = service.listShishouDetailWithPage(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff("shishou-detail",
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.house"),
+                ZH_WORDS_GETTER("datastat.field.host"),
+                ZH_WORDS_GETTER("datastat.field.cost.wuye"),
+                ZH_WORDS_GETTER("datastat.field.cost.yajin"),
+                ZH_WORDS_GETTER("datastat.field.cost.tingche"),
+                ZH_WORDS_GETTER("datastat.field.cost.meiqi"),
+                ZH_WORDS_GETTER("datastat.field.cost.qunuan"),
+                ZH_WORDS_GETTER("datastat.field.cost.weixiu"),
+                ZH_WORDS_GETTER("datastat.field.cost.qita"),
+                ZH_WORDS_GETTER("datastat.field.cost.fuwu"),
+                ZH_WORDS_GETTER("datastat.field.cost.shuifei"),
+                ZH_WORDS_GETTER("datastat.field.cost.dianfei"),
+                ZH_WORDS_GETTER("datastat.field.cost.zujin"),
+                ZH_WORDS_GETTER("datastat.field.cost.gongtan"),
+                ZH_WORDS_GETTER("datastat.field.cost.final")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, item->host);
+                ex->setCellValue(row, col++, std::to_string(item->wuye));
+                ex->setCellValue(row, col++, std::to_string(item->yajin));
+                ex->setCellValue(row, col++, std::to_string(item->tingche));
+                ex->setCellValue(row, col++, std::to_string(item->meiqi));
+                ex->setCellValue(row, col++, std::to_string(item->qunuan));
+                ex->setCellValue(row, col++, std::to_string(item->weixiu));
+                ex->setCellValue(row, col++, std::to_string(item->qita));
+                ex->setCellValue(row, col++, std::to_string(item->fuwu));
+                ex->setCellValue(row, col++, std::to_string(item->shuifei));
+                ex->setCellValue(row, col++, std::to_string(item->dianfei));
+                ex->setCellValue(row, col++, std::to_string(item->zujin));
+                ex->setCellValue(row, col++, std::to_string(item->gongtan));
+                ex->setCellValue(row, col, std::to_string(item->final));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-shishou-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 返回成功结果
+    return response;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportShishou(const DataStatALLSearchQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DataStatService service;
+    // 查询数据
+    auto result = service.listShishouWithPage(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff("shishou",
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.house"),
+                ZH_WORDS_GETTER("datastat.field.hostnum"),
+                ZH_WORDS_GETTER("datastat.field.costnum"),
+                ZH_WORDS_GETTER("datastat.field.cost.wuye"),
+                ZH_WORDS_GETTER("datastat.field.cost.yajin"),
+                ZH_WORDS_GETTER("datastat.field.cost.tingche"),
+                ZH_WORDS_GETTER("datastat.field.cost.meiqi"),
+                ZH_WORDS_GETTER("datastat.field.cost.qunuan"),
+                ZH_WORDS_GETTER("datastat.field.cost.weixiu"),
+                ZH_WORDS_GETTER("datastat.field.cost.qita"),
+                ZH_WORDS_GETTER("datastat.field.cost.fuwu"),
+                ZH_WORDS_GETTER("datastat.field.cost.shuifei"),
+                ZH_WORDS_GETTER("datastat.field.cost.dianfei"),
+                ZH_WORDS_GETTER("datastat.field.cost.zujin"),
+                ZH_WORDS_GETTER("datastat.field.cost.gongtan"),
+                ZH_WORDS_GETTER("datastat.field.cost.final"),
+                ZH_WORDS_GETTER("datastat.field.cost.allfinal")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, std::to_string(item->hostnum));
+                ex->setCellValue(row, col++, std::to_string(item->costnum));
+                ex->setCellValue(row, col++, std::to_string(item->wuye));
+                ex->setCellValue(row, col++, std::to_string(item->yajin));
+                ex->setCellValue(row, col++, std::to_string(item->tingche));
+                ex->setCellValue(row, col++, std::to_string(item->meiqi));
+                ex->setCellValue(row, col++, std::to_string(item->qunuan));
+                ex->setCellValue(row, col++, std::to_string(item->weixiu));
+                ex->setCellValue(row, col++, std::to_string(item->qita));
+                ex->setCellValue(row, col++, std::to_string(item->fuwu));
+                ex->setCellValue(row, col++, std::to_string(item->shuifei));
+                ex->setCellValue(row, col++, std::to_string(item->dianfei));
+                ex->setCellValue(row, col++, std::to_string(item->zujin));
+                ex->setCellValue(row, col++, std::to_string(item->gongtan));
+                ex->setCellValue(row, col++, std::to_string(item->final));
+                ex->setCellValue(row, col, std::to_string(item->allfinal));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-shishou-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 返回成功结果
+    return response;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportMethod(const DataStatALLSearchQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DataStatService service;
+    // 查询数据
+    auto result = service.listAllMethod(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff("method",
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.method.cash"),
+                ZH_WORDS_GETTER("datastat.field.method.wechat"),
+                ZH_WORDS_GETTER("datastat.field.method.zhifubao"),
+                ZH_WORDS_GETTER("datastat.field.method.transfer"),
+                ZH_WORDS_GETTER("datastat.field.method.refund"),
+                ZH_WORDS_GETTER("datastat.field.method.pos")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            col = 1;
+            ex->setCellValue(row, col++, std::to_string(result->cash));
+            ex->setCellValue(row, col++, std::to_string(result->wechat));
+            ex->setCellValue(row, col++, std::to_string(result->zhifubao));
+            ex->setCellValue(row, col++, std::to_string(result->Transfer));
+            ex->setCellValue(row, col++, std::to_string(result->refund));
+            ex->setCellValue(row, col, std::to_string(result->POS));
+            ex->setRowProperties(row++);
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-method-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 返回成功结果
+    return response;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> DatastatController::executeExportQianfei(const DataStatALLSearchQuery::Wrapper& query)
 {
-	return {};
+    // 定义一个Service
+    DataStatService service;
+    // 查询数据
+    auto result = service.listQianfeiWithPage(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff("qianfei",
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("datastat.field.house"),
+                ZH_WORDS_GETTER("datastat.field.cost.wuye"),
+                ZH_WORDS_GETTER("datastat.field.cost.yajin"),
+                ZH_WORDS_GETTER("datastat.field.cost.tingche"),
+                ZH_WORDS_GETTER("datastat.field.cost.meiqi"),
+                ZH_WORDS_GETTER("datastat.field.cost.qunuan"),
+                ZH_WORDS_GETTER("datastat.field.cost.weixiu"),
+                ZH_WORDS_GETTER("datastat.field.cost.qita"),
+                ZH_WORDS_GETTER("datastat.field.cost.fuwu"),
+                ZH_WORDS_GETTER("datastat.field.cost.shuifei"),
+                ZH_WORDS_GETTER("datastat.field.cost.dianfei"),
+                ZH_WORDS_GETTER("datastat.field.cost.zujin"),
+                ZH_WORDS_GETTER("datastat.field.cost.gongtan"),
+                ZH_WORDS_GETTER("datastat.field.cost.qianfei"),
+                ZH_WORDS_GETTER("datastat.field.cost.allqianfei")
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->house);
+                ex->setCellValue(row, col++, std::to_string(item->wuye));
+                ex->setCellValue(row, col++, std::to_string(item->yajin));
+                ex->setCellValue(row, col++, std::to_string(item->tingche));
+                ex->setCellValue(row, col++, std::to_string(item->meiqi));
+                ex->setCellValue(row, col++, std::to_string(item->qunuan));
+                ex->setCellValue(row, col++, std::to_string(item->weixiu));
+                ex->setCellValue(row, col++, std::to_string(item->qita));
+                ex->setCellValue(row, col++, std::to_string(item->fuwu));
+                ex->setCellValue(row, col++, std::to_string(item->shuifei));
+                ex->setCellValue(row, col++, std::to_string(item->dianfei));
+                ex->setCellValue(row, col++, std::to_string(item->zujin));
+                ex->setCellValue(row, col++, std::to_string(item->gongtan));
+                ex->setCellValue(row, col++, std::to_string(item->qianfei));
+                ex->setCellValue(row, col, std::to_string(item->allqianfei));
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+    // 设置响应头信息
+    std::string filename = "rp-qianfei-" + SimpleDateTimeFormat::format() + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    // 返回成功结果
+    return response;
 }
 
-DataStatFinalCostVO::Wrapper DatastatController::executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query)
+DataStatShishouPageVO::Wrapper DatastatController::executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query)
 {
-	return {};
+    // 创建Service对象
+    DataStatService service;
+
+    // 创建返回的VO对象
+    auto jvo = DataStatShishouPageVO::createShared();
+
+    // 调用Service层获取分页数据
+    auto pageDto = service.listShishouWithPage(query);
+
+    // 设置成功响应
+    jvo->success(pageDto);
+
+    return jvo;
 }
 
 /*			数据统计-3		*/

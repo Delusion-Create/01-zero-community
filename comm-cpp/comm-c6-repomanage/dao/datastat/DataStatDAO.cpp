@@ -22,6 +22,17 @@
 #include "DataStatDAO.h"
 #include "DataStatMapper.h"
 
+#include <sstream>
+#include <iostream>
+#include <list>
+// Add missing SQL includes
+#include "SqlSession.h"
+#include "BaseDAO.h"
+// Add DTO includes
+#include "../../domain/dto/datastat/DataStatDTO.h"
+
+using namespace std;
+
 ExpenseStatDTO::Wrapper DataStatDao::queryExpense(const ExpenseStatQuery::Wrapper& query) {
     auto expenStatDTO = ExpenseStatDTO::createShared();
 
@@ -1417,4 +1428,1087 @@ double DataStatDao::queryintegralUseCount(const OtherStatQuery::Wrapper& query) 
 
     DoubleMapper mapper;
     return sqlSession->executeQueryOne<double>(sql, mapper, params);
+}
+
+/*                                            22222222222222222222222           2                                               */
+// 查询条件构建器
+std::string DataStatDao::queryConditionBuilder(const oatpp::Object<DataStatALLSearchQuery>& query, SqlParams& params)
+{
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+
+    if (query->communityId) {
+        sqlCondition << " AND community_id = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    if (query->begintime) {
+        sqlCondition << " AND create_time >= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+
+    if (query->endtime) {
+        sqlCondition << " AND create_time <= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    return sqlCondition.str();
+}
+
+list<DataStatFinalCostDO> DataStatDao::queryShishou(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 先执行一个简单的测试查询，看看是否有楼栋数据
+    stringstream testSql;
+    testSql << "SELECT COUNT(*) FROM f_floor WHERE status_cd = '0'";
+    if (query->communityId) {
+        testSql << " AND community_id = ?";
+        SqlParams testParams;
+        SQLPARAMS_PUSH(testParams, "s", std::string, query->communityId.getValue(""));
+        auto count = sqlSession->executeQueryNumerical(testSql.str(), testParams);
+        cout << "Total floors in community: " << count << endl;
+    }
+    else {
+        auto count = sqlSession->executeQueryNumerical(testSql.str());
+        cout << "Total floors: " << count << endl;
+    }
+
+    // 按楼栋分组统计各项费用实收情况
+    sql << "SELECT ";
+    sql << "CONCAT(f.floor_num, '栋') as house, ";
+    // 业主数量 - 统计该楼栋下的业主数
+    sql << "COUNT(DISTINCT br.owner_id) as hostnum, ";
+    // 缴费户数 - 统计该楼栋下有缴费记录的房屋数
+    sql << "COUNT(DISTINCT CASE WHEN pfd.detail_id IS NOT NULL THEN br.room_id END) as costnum, ";
+
+    // 各费用类型的实收金额统计 - 基于TT.sql的正确费用类型编码
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010001' THEN pfd.received_amount ELSE 0 END), 0) as wuye, ";      // 物业费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010006' THEN pfd.received_amount ELSE 0 END), 0) as yajin, ";     // 押金
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010008' THEN pfd.received_amount ELSE 0 END), 0) as tingche, ";   // 停车费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010009' THEN pfd.received_amount ELSE 0 END), 0) as meiqi, ";     // 煤气费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010011' THEN pfd.received_amount ELSE 0 END), 0) as qunuan, ";    // 取暖费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010012' THEN pfd.received_amount ELSE 0 END), 0) as weixiu, ";    // 维修费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010014' THEN pfd.received_amount ELSE 0 END), 0) as qita, ";      // 其他费用
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010013' THEN pfd.received_amount ELSE 0 END), 0) as fuwu, ";     // 服务费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010015' THEN pfd.received_amount ELSE 0 END), 0) as shuifei, ";  // 水费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010016' THEN pfd.received_amount ELSE 0 END), 0) as dianfei, ";  // 电费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010018' THEN pfd.received_amount ELSE 0 END), 0) as zujin, ";    // 租金
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010017' THEN pfd.received_amount ELSE 0 END), 0) as gongtan, ";  // 公摊费
+
+    // 实收总额
+    sql << "IFNULL(SUM(pfd.received_amount), 0) as final, ";
+
+    // 全社区实收总额
+    sql << "(SELECT IFNULL(SUM(pfd2.received_amount), 0) ";
+    sql << "FROM pay_fee_detail pfd2 ";
+    sql << "INNER JOIN pay_fee pf2 ON pfd2.fee_id = pf2.fee_id AND pf2.status_cd = '0' ";
+    sql << "WHERE pfd2.status_cd = '0' ";
+    if (query->communityId) {
+        sql << "AND pfd2.community_id = ? ";
+    }
+    if (query->begintime) {
+        sql << "AND pfd2.create_time >= ? ";
+    }
+    if (query->endtime) {
+        sql << "AND pfd2.create_time <= ? ";
+    }
+    sql << ") as allfinal ";
+
+    // 关联表查询 - 使用LEFT JOIN确保即使没有房间或缴费记录也能显示楼栋
+    sql << "FROM f_floor f ";
+    sql << "LEFT JOIN building_unit bu ON f.floor_id = bu.floor_id AND bu.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON bu.unit_id = br.unit_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN pay_fee pf ON br.room_id = pf.payer_obj_id AND pf.payer_obj_type = '3333' AND pf.status_cd = '0' ";
+    sql << "LEFT JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id AND pfd.status_cd = '0' ";
+
+    // 基础条件 - 只过滤楼栋的状态
+    sql << "WHERE f.status_cd = '0' ";
+
+    // 社区ID条件
+    if (query->communityId) {
+        sql << "AND f.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 时间条件 - 作为LEFT JOIN的附加条件
+    if (query->begintime || query->endtime) {
+        sql << "AND (pfd.detail_id IS NULL OR (1=1 ";
+        if (query->begintime) {
+            sql << "AND pfd.create_time >= ? ";
+            SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+        }
+        if (query->endtime) {
+            sql << "AND pfd.create_time <= ? ";
+            SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+        }
+        sql << ")) ";
+    }
+
+    // 按楼栋分组
+    sql << "GROUP BY f.floor_id, f.floor_num ";
+    sql << "ORDER BY f.floor_num";
+
+    // 为allfinal子查询添加参数
+    if (query->communityId) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    // 调试输出SQL
+    cout << "Generated SQL: " << sql.str() << endl;
+
+    // 执行查询
+    DataStatFinalCostMapper mapper;
+    return sqlSession->executeQuery<DataStatFinalCostDO, DataStatFinalCostMapper>(sql.str(), mapper, params);
+}
+
+DataStatDetailCostDTO::Wrapper DataStatDao::queryShiShouDetail(const oatpp::Object<DataStatDetailSearchQuery>& query)
+{
+    return DataStatDetailCostDTO::createShared();
+}
+
+DataStatMethodDTO::Wrapper DataStatDao::queryMethod(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    auto method = DataStatMethodDTO::createShared();
+    method->cash = querycash(query);
+    method->wechat = querywecht(query);
+    method->zhifubao = queryzhifubao(query);
+    method->Transfer = queryTransfer(query);
+    method->refund = queryrefund(query);
+    method->POS = queryPOS(query);
+    return method;
+}
+
+
+double DataStatDao::querycash(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计所有表中的现金支付总额
+    sql << "SELECT IFNULL(SUM(total_cash), 0.0) as total_amount FROM ( ";
+
+    // 1. car_inout_payment表 - 停车缴费记录（现金）
+    sql << "SELECT SUM(CAST(real_charge AS DECIMAL(10,2))) as total_cash ";
+    sql << "FROM car_inout_payment ";
+    sql << "WHERE status_cd = '0' AND pay_type = '1' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 2. reserve_goods_order表 - 预约商品订单（现金）
+    sql << "SELECT SUM(received_amount) as total_cash ";
+    sql << "FROM reserve_goods_order ";
+    sql << "WHERE status_cd = '0' AND pay_way = '1' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 3. community_space_person表 - 场地预约（现金）
+    sql << "SELECT SUM(received_amount) as total_cash ";
+    sql << "FROM community_space_person ";
+    sql << "WHERE status_cd = '0' AND pay_way = '1' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 4. parking_coupon_order表 - 停车券订单（现金）
+    sql << "SELECT SUM(received_amount) as total_cash ";
+    sql << "FROM parking_coupon_order ";
+    sql << "WHERE status_cd = '0' AND pay_type = '1' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_cash";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "现金支付总额: " << result << endl;
+    return result;
+}
+
+double DataStatDao::querywecht(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计所有表中的微信支付总额
+    sql << "SELECT IFNULL(SUM(total_wechat), 0.0) as total_amount FROM ( ";
+
+    // 1. car_inout_payment表 - 停车缴费记录（微信）
+    sql << "SELECT SUM(CAST(real_charge AS DECIMAL(10,2))) as total_wechat ";
+    sql << "FROM car_inout_payment ";
+    sql << "WHERE status_cd = '0' AND pay_type = '2' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 2. reserve_goods_order表 - 预约商品订单（微信）
+    sql << "SELECT SUM(received_amount) as total_wechat ";
+    sql << "FROM reserve_goods_order ";
+    sql << "WHERE status_cd = '0' AND pay_way = '2' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 3. community_space_person表 - 场地预约（微信）
+    sql << "SELECT SUM(received_amount) as total_wechat ";
+    sql << "FROM community_space_person ";
+    sql << "WHERE status_cd = '0' AND pay_way = '2' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 4. parking_coupon_order表 - 停车券订单（微信相关：2-POS刷卡，3-微信二维码，5-微信公众号，6-微信小程序）
+    sql << "SELECT SUM(received_amount) as total_wechat ";
+    sql << "FROM parking_coupon_order ";
+    sql << "WHERE status_cd = '0' AND pay_type IN ('3', '5', '6') ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_wechat";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "微信支付总额: " << result << endl;
+    return result;
+}
+
+double DataStatDao::queryzhifubao(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计所有表中的支付宝支付总额
+    sql << "SELECT IFNULL(SUM(total_alipay), 0.0) as total_amount FROM ( ";
+
+    // 1. car_inout_payment表 - 停车缴费记录（支付宝）
+    sql << "SELECT SUM(CAST(real_charge AS DECIMAL(10,2))) as total_alipay ";
+    sql << "FROM car_inout_payment ";
+    sql << "WHERE status_cd = '0' AND pay_type = '3' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 2. reserve_goods_order表 - 预约商品订单（支付宝）
+    sql << "SELECT SUM(received_amount) as total_alipay ";
+    sql << "FROM reserve_goods_order ";
+    sql << "WHERE status_cd = '0' AND pay_way = '3' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 3. community_space_person表 - 场地预约（支付宝）
+    sql << "SELECT SUM(received_amount) as total_alipay ";
+    sql << "FROM community_space_person ";
+    sql << "WHERE status_cd = '0' AND pay_way = '3' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 4. parking_coupon_order表 - 停车券订单（支付宝）
+    sql << "SELECT SUM(received_amount) as total_alipay ";
+    sql << "FROM parking_coupon_order ";
+    sql << "WHERE status_cd = '0' AND pay_type = '4' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_alipay";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "支付宝支付总额: " << result << endl;
+    return result;
+}
+
+double DataStatDao::queryTransfer(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计转账支付总额
+    sql << "SELECT IFNULL(SUM(total_transfer), 0.0) as total_amount FROM ( ";
+
+    // 1. parking_coupon_order表 - 停车券订单（转账）
+    sql << "SELECT SUM(received_amount) as total_transfer ";
+    sql << "FROM parking_coupon_order ";
+    sql << "WHERE status_cd = '0' AND pay_type = '7' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_transfer";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "转账支付总额: " << result << endl;
+    return result;
+}
+
+double DataStatDao::queryPOS(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计POS支付总额
+    sql << "SELECT IFNULL(SUM(total_pos), 0.0) as total_amount FROM ( ";
+
+    // 1. parking_coupon_order表 - 停车券订单（POS刷卡）
+    sql << "SELECT SUM(received_amount) as total_pos ";
+    sql << "FROM parking_coupon_order ";
+    sql << "WHERE status_cd = '0' AND pay_type = '2' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_pos";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "POS支付总额: " << result << endl;
+    return result;
+}
+
+double DataStatDao::queryrefund(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    std::stringstream sql;
+
+    // 统计退款总额
+    sql << "SELECT IFNULL(SUM(total_refund), 0.0) as total_amount FROM ( ";
+
+    // 1. return_pay_fee表 - 普通退费记录
+    sql << "SELECT SUM(received_amount) as total_refund ";
+    sql << "FROM return_pay_fee ";
+    sql << "WHERE status_cd = '0' AND state = '1100' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "UNION ALL ";
+
+    // 2. business_return_pay_fee表 - 业务退费记录
+    sql << "SELECT SUM(received_amount) as total_refund ";
+    sql << "FROM business_return_pay_fee ";
+    sql << "WHERE status_cd = '0' AND state = '1100' ";
+    if (query->communityId) {
+        sql << "AND community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        sql << "AND create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        sql << "AND create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") AS combined_refund";
+
+    // 执行查询
+    DoubleMapper mapper;
+    double result = sqlSession->executeQueryOne<double>(sql.str(), mapper, params);
+    cout << "退款总额: " << result << endl;
+    return result;
+}
+
+
+//统计欠费总额
+double DataStatDao::queryallqianfei(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 基于report_owe_fee表计算所有楼栋的总欠费
+    sql << "SELECT IFNULL(SUM(t.amount_owed), 0) as total_qianfei ";
+    sql << "FROM report_owe_fee t ";
+    sql << "WHERE t.amount_owed > 0 ";
+
+    // 社区ID条件
+    if (query->communityId) {
+        sql << "AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 时间条件 - 使用end_time字段
+    if (query->endtime) {
+        sql << "AND t.end_time < ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    // 执行查询
+    string sqlStr = sql.str();
+    return sqlSession->executeQueryNumerical(sqlStr, params);
+}
+
+
+list<DataStatFinalCostDO> DataStatDao::queryShishouWithPage(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 完全按照抓包SQL的结构来构建查询
+    sql << "SELECT ";
+    sql << "a.floor_id floorId, ";
+    sql << "a.floor_num floorNum, ";
+    sql << "a.name floorName, ";
+    sql << "td.status_cd feeTypeCd, ";
+
+    // 房间总数统计 - 与抓包SQL完全一致
+    sql << "(SELECT COUNT(1) ";
+    sql << "FROM building_room br ";
+    sql << "LEFT JOIN building_unit bu ON bu.unit_id = br.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE 1 = 1 ";
+    sql << "AND a.status_cd = '0' ";
+    sql << "AND br.status_cd = '0' ";
+    sql << "AND bu.floor_id = a.floor_id) roomCount, ";
+
+    // 缴费房间数统计 - 与抓包SQL完全一致
+    sql << "(SELECT COUNT(1) ";
+    sql << "FROM ( ";
+    sql << "SELECT bu.floor_id, br.room_id ";
+    sql << "FROM pay_fee_detail t ";
+    sql << "INNER JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.payer_obj_type = '3333' AND pf1.status_cd = '0' ";
+    sql << "INNER JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE 1 = 1 ";
+    sql << "AND t.status_cd = '0' ";
+
+    if (query->communityId) {
+        sql << "AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    if (query->begintime) {
+        sql << "AND t.create_time > ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+
+    if (query->endtime) {
+        sql << "AND t.create_time < ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "GROUP BY bu.floor_id, br.room_id ";
+    sql << ") b ";
+    sql << "WHERE b.floor_id = a.floor_id) feeRoomCount, ";
+
+    // 实收金额统计 - 与抓包SQL完全一致
+    sql << "(SELECT IFNULL(SUM(t.received_amount), 0.0) receivedFee ";
+    sql << "FROM pay_fee_detail t ";
+    sql << "INNER JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.payer_obj_type = '3333' AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE 1 = 1 ";
+    sql << "AND bu.floor_id = a.floor_id ";
+    sql << "AND t.status_cd = '0' ";
+
+    if (query->communityId) {
+        sql << "AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    if (query->begintime) {
+        sql << "AND t.create_time > ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+
+    if (query->endtime) {
+        sql << "AND t.create_time < ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << "AND pf1.fee_type_cd = td.status_cd) receivedFee ";
+
+    // 主表连接 - 与抓包SQL完全一致
+    sql << "FROM f_floor a ";
+    sql << "LEFT JOIN t_dict td ON td.table_name = 'pay_fee_config' AND td.table_columns = 'fee_type_cd_show' ";
+    sql << "WHERE 1 = 1 ";
+    sql << "AND a.status_cd = '0' ";
+
+    if (query->communityId) {
+        sql << "AND a.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 排序
+    sql << "ORDER BY a.seq ";
+
+    // 分页
+    if (query->pageIndex && query->pageSize) {
+        uint64_t offset = static_cast<uint64_t>((query->pageIndex.getValue(1) - 1)) * query->pageSize.getValue(10);
+        sql << " LIMIT " << offset << ", " << query->pageSize.getValue(10);
+    }
+
+    string sqlStr = sql.str();
+    cout << "Generated Shishou SQL: " << sqlStr << endl;
+
+    DataStatPageMapper mapper;
+    return sqlSession->executeQuery<DataStatFinalCostDO, DataStatPageMapper>(sqlStr, mapper, params);
+}
+
+uint64_t DataStatDao::countShishou(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 统计有实收记录的楼栋数量
+    sql << "SELECT COUNT(DISTINCT f.floor_id) ";
+    sql << "FROM f_floor f ";
+    sql << "LEFT JOIN building_unit bu ON f.floor_id = bu.floor_id AND bu.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON bu.unit_id = br.unit_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN pay_fee pf ON br.room_id = pf.payer_obj_id AND pf.payer_obj_type = '3333' AND pf.status_cd = '0' ";
+    sql << "LEFT JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id AND pfd.status_cd = '0' ";
+
+    sql << "WHERE f.status_cd = '0' ";
+
+    if (query->communityId) {
+        sql << "AND f.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 如果有时间范围条件，也加入
+    if (query->begintime || query->endtime) {
+        sql << "AND (pfd.detail_id IS NOT NULL AND 1=1 ";
+        if (query->begintime) {
+            sql << "AND pfd.create_time >= ? ";
+            SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+        }
+        if (query->endtime) {
+            sql << "AND pfd.create_time <= ? ";
+            SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+        }
+        sql << ") ";
+    }
+
+    // 确保该楼栋有实际收款记录
+    sql << "AND pfd.received_amount > 0 ";
+
+    string sqlStr = sql.str();
+    cout << "Generated countShishou SQL: " << sqlStr << endl;
+
+    return sqlSession->executeQueryNumerical(sqlStr, params);
+}
+
+list<DataStatQianfeiDO> DataStatDao::queryQianfeiWithPage(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    sql << "SELECT ";
+    sql << "CONCAT(a.floor_num, '栋') as house, ";
+
+    // 物业费 - 888800010001 (基于抓包SQL的逻辑)
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010001'), 0.0) as wuye, ";
+
+    // 押金 - 888800010006
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010006'), 0.0) as yajin, ";
+
+    // 停车费 - 888800010008
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010008'), 0.0) as tingche, ";
+
+    // 煤气费 - 888800010009
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010009'), 0.0) as meiqi, ";
+
+    // 取暖费 - 888800010011
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010011'), 0.0) as qunuan, ";
+
+    // 维修费 - 888800010012
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010012'), 0.0) as weixiu, ";
+
+    // 其他费用 - 888800010014
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010014'), 0.0) as qita, ";
+
+    // 服务费 - 888800010013
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010013'), 0.0) as fuwu, ";
+
+    // 水费 - 888800010015
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010015'), 0.0) as shuifei, ";
+
+    // 电费 - 888800010016
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010016'), 0.0) as dianfei, ";
+
+    // 租金 - 888800010018
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010018'), 0.0) as zujin, ";
+
+    // 公摊费 - 888800010017
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0 AND pf1.fee_type_cd = '888800010017'), 0.0) as gongtan, ";
+
+    // 该楼栋总欠费 (按照抓包SQL的逻辑：通过pay_fee.payer_obj_id关联房间)
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "WHERE bu.floor_id = a.floor_id AND t.community_id = ? AND t.amount_owed > 0), 0.0) as qianfei, ";
+
+    // 全社区总欠费
+    sql << "IFNULL((SELECT SUM(t.amount_owed) FROM report_owe_fee t ";
+    sql << "WHERE t.community_id = ? AND t.amount_owed > 0), 0.0) as allqianfei ";
+
+    // 主表查询
+    sql << "FROM f_floor a ";
+    sql << "WHERE 1=1 ";
+
+    if (query->communityId) {
+        sql << "AND a.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    sql << "AND a.status_cd = '0' ";
+
+    // 添加时间条件
+    if (query->endtime) {
+        // 所有子查询都需要加时间条件
+        // 这里需要调整SQL结构，因为时间条件是在子查询中
+    }
+
+    sql << "ORDER BY a.seq ";
+
+    if (query->pageIndex && query->pageSize) {
+        uint64_t offset = static_cast<uint64_t>((query->pageIndex.getValue(1) - 1)) * query->pageSize.getValue(10);
+        sql << " LIMIT " << offset << ", " << query->pageSize.getValue(10);
+    }
+
+    // 为allfinal子查询添加参数
+    if (query->communityId) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+    if (query->begintime) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+    if (query->endtime) {
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    cout << "Generated Qianfei SQL: " << sql.str() << endl;
+
+    DataStatQianfeiMapper mapper;
+    return sqlSession->executeQuery<DataStatQianfeiDO, DataStatQianfeiMapper>(sql.str(), mapper, params);
+}
+
+uint64_t DataStatDao::countQianfei(const oatpp::Object<DataStatALLSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 统计有欠费记录的楼栋数量（基于report_owe_fee表）
+    sql << "SELECT COUNT(DISTINCT f.floor_id) ";
+    sql << "FROM f_floor f ";
+    sql << "WHERE f.status_cd = '0' ";  // 修复：去掉多余的 \\ 转义符号
+    sql << "AND EXISTS ( ";
+    sql << "    SELECT 1 FROM report_owe_fee t ";
+    sql << "    LEFT JOIN pay_fee pf1 ON t.fee_id = pf1.fee_id AND pf1.status_cd = '0' ";
+    sql << "    LEFT JOIN building_room br ON pf1.payer_obj_id = br.room_id AND br.status_cd = '0' ";
+    sql << "    LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "    WHERE bu.floor_id = f.floor_id ";
+    sql << "    AND t.amount_owed > 0 ";
+
+    // 社区ID条件
+    if (query->communityId) {
+        sql << "    AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 时间条件
+    if (query->endtime) {
+        sql << "    AND t.end_time < ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    sql << ") ";
+
+    // 社区ID条件（主查询）
+    if (query->communityId) {
+        sql << "AND f.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 执行计数查询
+    string sqlStr = sql.str();
+    return sqlSession->executeQueryNumerical(sqlStr, params);
+}
+
+// 实收明细分页查询 - 基于抓包SQL逻辑
+list<DataStatDetailCostDO> DataStatDao::queryShiShouDetailWithPage(const oatpp::Object<DataStatDetailSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 基于抓包SQL的逻辑构建查询 - 返回15个字段
+    sql << "SELECT ";
+    // 基本信息字段（但只有house和host会被DTO使用）
+    sql << "CONCAT(f.floor_num, '栋', bu.unit_num, '单元', t.room_num, '室') as house, ";
+    sql << "IFNULL(bo.name, '') as host, ";
+
+    // 各费用类型实收金额统计 - 12个费用字段
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010001' THEN pfd.received_amount ELSE 0 END), 0) as wuye, ";      // 物业费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010006' THEN pfd.received_amount ELSE 0 END), 0) as yajin, ";     // 押金
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010008' THEN pfd.received_amount ELSE 0 END), 0) as tingche, ";   // 停车费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010009' THEN pfd.received_amount ELSE 0 END), 0) as meiqi, ";     // 煤气费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010011' THEN pfd.received_amount ELSE 0 END), 0) as qunuan, ";    // 取暖费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010012' THEN pfd.received_amount ELSE 0 END), 0) as weixiu, ";    // 维修费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010014' THEN pfd.received_amount ELSE 0 END), 0) as qita, ";      // 其他费用
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010013' THEN pfd.received_amount ELSE 0 END), 0) as fuwu, ";     // 服务费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010015' THEN pfd.received_amount ELSE 0 END), 0) as shuifei, ";  // 水费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010016' THEN pfd.received_amount ELSE 0 END), 0) as dianfei, ";  // 电费
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010018' THEN pfd.received_amount ELSE 0 END), 0) as zujin, ";    // 租金
+    sql << "IFNULL(SUM(CASE WHEN pf.fee_type_cd = '888800010017' THEN pfd.received_amount ELSE 0 END), 0) as gongtan, ";  // 公摊费
+
+    // 实收总额
+    sql << "IFNULL(SUM(pfd.received_amount), 0) as final ";  // 实收总额
+
+    // 表关联 - 完全按照抓包SQL的结构
+    sql << "FROM building_room t ";
+    sql << "INNER JOIN building_unit bu ON t.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "INNER JOIN f_floor f ON bu.floor_id = f.floor_id AND f.status_cd = '0' ";
+    sql << "LEFT JOIN building_owner_room_rel borr ON t.room_id = borr.room_id AND borr.status_cd = '0' ";
+    sql << "LEFT JOIN building_owner bo ON borr.owner_id = bo.member_id AND bo.status_cd = '0' ";
+    sql << "INNER JOIN pay_fee pf ON t.room_id = pf.payer_obj_id AND pf.payer_obj_type = '3333' AND pf.status_cd = '0' ";
+    sql << "INNER JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id AND pfd.status_cd = '0' ";
+
+    // 查询条件 - 对应抓包SQL的6个查询参数
+    sql << "WHERE 1=1 ";
+
+    // 1. 开始时间条件：pfd.create_time >= ?
+    if (query->begintime) {
+        sql << "AND pfd.create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+
+    // 2. 结束时间条件：pfd.create_time <= ?
+    if (query->endtime) {
+        sql << "AND pfd.create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    // 基本条件
+    sql << "AND t.status_cd = '0' ";
+
+    // 3. 房间号模糊查询：t.room_num like concat('%',?,'%')
+    if (query->house && !query->house.getValue("").empty()) {
+        sql << "AND t.room_num LIKE CONCAT('%', ?, '%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->house.getValue(""));
+    }
+
+    // 4. 社区ID条件：t.community_id = ?
+    if (query->communityId) {
+        sql << "AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 5. 业主姓名模糊查询：bo.`name` like concat('%',?,'%')
+    if (query->host && !query->host.getValue("").empty()) {
+        sql << "AND bo.name LIKE CONCAT('%', ?, '%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->host.getValue(""));
+    }
+
+    // 6. 业主电话精确查询：bo.link = ?
+    if (query->phone && !query->phone.getValue("").empty()) {
+        sql << "AND bo.link = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->phone.getValue(""));
+    }
+
+    // 按房间分组 - 对应抓包SQL的 group by t.room_id
+    sql << "GROUP BY t.room_id ";
+
+    // 排序
+    sql << "ORDER BY f.seq, bu.unit_num, t.room_num ";
+
+    // 分页
+    if (query->pageIndex && query->pageSize) {
+        uint64_t offset = static_cast<uint64_t>((query->pageIndex.getValue(1) - 1)) * query->pageSize.getValue(10);
+        sql << " LIMIT " << offset << ", " << query->pageSize.getValue(10);
+    }
+
+    string sqlStr = sql.str();
+    cout << "Generated ShiShouDetail SQL: " << sqlStr << endl;
+
+    DataStatDetailCostMapper mapper;
+    return sqlSession->executeQuery<DataStatDetailCostDO, DataStatDetailCostMapper>(sqlStr, mapper, params);
+}
+
+// 实收明细总数查询 - 基于抓包SQL逻辑
+uint64_t DataStatDao::countShiShouDetail(const oatpp::Object<DataStatDetailSearchQuery>& query)
+{
+    SqlParams params;
+    stringstream sql;
+
+    // 基于抓包SQL计数逻辑 - 对应抓包SQL的count结构
+    sql << "SELECT COUNT(1) as count FROM ( ";
+    sql << "SELECT t.room_id ";
+    sql << "FROM building_room t ";
+    sql << "INNER JOIN building_unit bu ON t.unit_id = bu.unit_id AND bu.status_cd = '0' ";
+    sql << "INNER JOIN f_floor f ON bu.floor_id = f.floor_id AND f.status_cd = '0' ";
+    sql << "LEFT JOIN building_owner_room_rel borr ON t.room_id = borr.room_id AND borr.status_cd = '0' ";
+    sql << "LEFT JOIN building_owner bo ON borr.owner_id = bo.member_id AND bo.status_cd = '0' ";
+    sql << "INNER JOIN pay_fee pf ON t.room_id = pf.payer_obj_id AND pf.payer_obj_type = '3333' AND pf.status_cd = '0' ";
+    sql << "INNER JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id AND pfd.status_cd = '0' ";
+    sql << "WHERE 1=1 ";
+
+    // 查询条件 - 完全对应抓包SQL的6个查询参数
+
+    // 1. 开始时间条件：pfd.create_time >= ?
+    if (query->begintime) {
+        sql << "AND pfd.create_time >= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->begintime.getValue(""));
+    }
+
+    // 2. 结束时间条件：pfd.create_time <= ?
+    if (query->endtime) {
+        sql << "AND pfd.create_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->endtime.getValue(""));
+    }
+
+    // 基本条件
+    sql << "AND t.status_cd = '0' ";
+
+    // 3. 房间号模糊查询：t.room_num like concat('%',?,'%')
+    if (query->house && !query->house.getValue("").empty()) {
+        sql << "AND t.room_num LIKE CONCAT('%', ?, '%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->house.getValue(""));
+    }
+
+    // 4. 社区ID条件：t.community_id = ?
+    if (query->communityId) {
+        sql << "AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+    }
+
+    // 5. 业主姓名模糊查询：bo.`name` like concat('%',?,'%')
+    if (query->host && !query->host.getValue("").empty()) {
+        sql << "AND bo.name LIKE CONCAT('%', ?, '%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->host.getValue(""));
+    }
+
+    // 6. 业主电话精确查询：bo.link = ?
+    if (query->phone && !query->phone.getValue("").empty()) {
+        sql << "AND bo.link = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->phone.getValue(""));
+    }
+
+    // 按房间分组 - 对应抓包SQL的 group by t.room_id
+    sql << "GROUP BY t.room_id ";
+    sql << ") a";
+
+    string sqlStr = sql.str();
+    cout << "Generated countShiShouDetail SQL: " << sqlStr << endl;
+
+    return sqlSession->executeQueryNumerical(sqlStr, params);
 }

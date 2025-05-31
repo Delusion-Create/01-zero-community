@@ -23,7 +23,7 @@
 #include <BaseDAO.h>
 #include <domain/dto/datastat/DataStatDTO.h>
 #include <domain/query/datastat/DataStatQuery.h>
-
+#include "../../domain/do/datastat/DataStatDO.h"
 /*
  * 数据统计，工单统计，出入统计，其他统计的DAO层
  */
@@ -40,6 +40,39 @@ public:
 
 	// 查询其他统计数据
 	OtherStatDTO::Wrapper queryOther(const OtherStatQuery::Wrapper& query);
+
+
+    /*  2  */
+	// 查询条件构建器
+	std::string queryConditionBuilder(const oatpp::Object<DataStatALLSearchQuery>& query, SqlParams& params);
+	//总览查询 - 实收统计
+	list<DataStatFinalCostDO> queryShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
+
+	//总览查询 - 实收统计（带分页）
+	list<DataStatFinalCostDO> queryShishouWithPage(const oatpp::Object<DataStatALLSearchQuery>& query);
+
+	//查询实收统计总数
+	uint64_t countShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
+	//详细查询
+	DataStatDetailCostDTO::Wrapper queryShiShouDetail(const oatpp::Object<DataStatDetailSearchQuery>& query);
+
+	//实收明细分页查询
+	list<DataStatDetailCostDO> queryShiShouDetailWithPage(const oatpp::Object<DataStatDetailSearchQuery>& query);
+
+	//查询实收明细总数
+	uint64_t countShiShouDetail(const oatpp::Object<DataStatDetailSearchQuery>& query);
+	//方法查询
+	DataStatMethodDTO::Wrapper queryMethod(const oatpp::Object<DataStatALLSearchQuery>& query);
+
+	//欠费统计分页查询
+	list<DataStatQianfeiDO> queryQianfeiWithPage(const oatpp::Object<DataStatALLSearchQuery>& query);
+
+	//查询欠费统计总数
+	uint64_t countQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
+
+	//计算所有楼栋的总欠费
+	double queryallqianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
+
 
 private:
 	/*
@@ -224,6 +257,15 @@ private:
 
     // 使用积分
     double queryintegralUseCount(const OtherStatQuery::Wrapper& query);
+
+	/*             2         */
+	//方法统计
+	double querycash(const oatpp::Object<DataStatALLSearchQuery>& query);
+	double querywecht(const oatpp::Object<DataStatALLSearchQuery>& query);
+	double queryzhifubao(const oatpp::Object<DataStatALLSearchQuery>& query);
+	double queryPOS(const oatpp::Object<DataStatALLSearchQuery>& query);
+	double queryTransfer(const oatpp::Object<DataStatALLSearchQuery>& query);
+	double queryrefund(const oatpp::Object<DataStatALLSearchQuery>& query);
 };
 
 #endif // !DATASTATDAO_H

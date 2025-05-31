@@ -107,22 +107,57 @@ public:
 
     /*              数据统计-2          */        
 	//定义查询实收统计接口端点描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou.summary"), queryShishou, DataStatFinalCostVO::Wrapper);
+	ENDPOINT_INFO(queryShishou) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.query-shishou.summary"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DataStatShishouPageVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.community"), "ccc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "begintime", ZH_WORDS_GETTER("datastat.field.begintime"), "2022-2-2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endtime", ZH_WORDS_GETTER("datastat.field.endtime"), "2022-2-2", false);
+	}
 	//定义查询实收统计接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receiptsQuery", queryShishou, DataStatALLSearchQuery, executeQueryShishou(query));
 
 	//定义实收明细接口端点描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-shishou-detail.summary"), queryShishouDetail, DataStatDetailCostVO::Wrapper);
+	ENDPOINT_INFO(queryShishouDetail) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.query-shishou-detail.summary"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DataStatShishouDetailPageVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.community"), "ccc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "begintime", ZH_WORDS_GETTER("datastat.field.begintime"), "2022-2-2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endtime", ZH_WORDS_GETTER("datastat.field.endtime"), "2022-2-2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "house", ZH_WORDS_GETTER("datastat.field.house"), "one_unit", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "host", ZH_WORDS_GETTER("datastat.field.host"), "lucy", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "phone", ZH_WORDS_GETTER("datastat.field.phone"), "134888888", false);
+	}
 	//定义实收查询接口端点描述
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/receiptsDetailQuery", queryShishouDetail, DataStatDetailSearchQuery, executeQueryShishouDetail(query));
 
-	//定义查询收款方式接口端点描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-method.summary"), queryMethod, DataStatMethodVO::Wrapper);
+	//定义查询实收统计接口端点描述
+	ENDPOINT_INFO(queryMethod) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.query-method.summary"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DataStatMethodVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.community"), "ccc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "begintime", ZH_WORDS_GETTER("datastat.field.begintime"), "2022-2-2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endtime", ZH_WORDS_GETTER("datastat.field.endtime"), "2022-2-2", false);
+	}
 	//处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/methodQuery", queryMethod, DataStatALLSearchQuery, executeQueryMethod(query));
 
-	//定义欠费统计方式接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("datastat.query-qianfei.summary"), queryQianfei, DataStatQianfeiVO::Wrapper);
+	//定义查询实收统计接口端点描述
+	ENDPOINT_INFO(queryQianfei) {
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("datastat.query-qianfei.summary"));
+		API_DEF_ADD_AUTH();
+		API_DEF_ADD_RSP_JSON_WRAPPER(DataStatQianfeiPageVO);
+		API_DEF_ADD_PAGE_PARAMS();
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("datastat.field.community"), "ccc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "begintime", ZH_WORDS_GETTER("datastat.field.begintime"), "2022-2-2", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endtime", ZH_WORDS_GETTER("datastat.field.endtime"), "2022-2-2", false);
+	}
 	//处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/reportmanage/datastat/arrearsQuery", queryQianfei, DataStatALLSearchQuery, executeQueryQianfei(query));
 
@@ -324,16 +359,16 @@ private:
     OtherStatPageJsonVO::Wrapper execQueryOtherStat(const OtherStatQuery::Wrapper& query);
     /*          数据统计-2      */        
 	//实收统计
-	DataStatFinalCostVO::Wrapper executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
+	DataStatShishouPageVO::Wrapper executeQueryShishou(const oatpp::Object<DataStatALLSearchQuery>& query);
 
 	//收款方式
 	DataStatMethodVO::Wrapper executeQueryMethod(const oatpp::Object<DataStatALLSearchQuery>& query);
 
 	//欠费统计
-	DataStatQianfeiVO::Wrapper executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
+	DataStatQianfeiPageVO::Wrapper executeQueryQianfei(const oatpp::Object<DataStatALLSearchQuery>& query);
 
 	//实收明细
-	DataStatDetailCostVO::Wrapper executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
+	DataStatShishouDetailPageVO::Wrapper executeQueryShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);
 
 	//导出实收明细函数
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportShishouDetail(const DataStatDetailSearchQuery::Wrapper& query);

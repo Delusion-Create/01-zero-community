@@ -159,7 +159,7 @@ class DataStatALLSearchQuery : public PageQuery {
 	API_DTO_FIELD_DEFAULT(String, endtime, ZH_WORDS_GETTER("datastat.field.endtime"));
 
 	//小区
-	API_DTO_FIELD_DEFAULT(String, community, ZH_WORDS_GETTER("datastat.field.community"));
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("datastat.field.community"));
 };
 
 //定义一个明细查询对象 （也就是下方明细的查询传输对象）
@@ -173,7 +173,7 @@ class DataStatDetailSearchQuery : public PageQuery {
 	API_DTO_FIELD_DEFAULT(String, endtime, ZH_WORDS_GETTER("datastat.field.endtime"));
 
 	//小区
-	API_DTO_FIELD_DEFAULT(String, community, ZH_WORDS_GETTER("datastat.field.community"));
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("datastat.field.community"));
 
 	//楼栋可选
 	API_DTO_FIELD(String, house, ZH_WORDS_GETTER("datastat.field.house"), false, {});

@@ -91,22 +91,38 @@ class DataStatCostVO : public JsonVO<DataStatCostDTO::Wrapper> {
 class DataStatFinalCostVO : public JsonVO<DataStatFinalCostDTO::Wrapper> {
 	DTO_INIT(DataStatFinalCostVO, JsonVO<DataStatFinalCostDTO::Wrapper>)
 };
+//分页版
+class DataStatShishouPageVO : public JsonVO<DataStatShishouPageDTO::Wrapper> {
+	DTO_INIT(DataStatShishouPageVO, JsonVO<DataStatShishouPageDTO::Wrapper>)
+};
 
 // 实收明细统计 VO
 class DataStatDetailCostVO : public JsonVO<DataStatDetailCostDTO::Wrapper> {
 	DTO_INIT(DataStatDetailCostVO, JsonVO<DataStatDetailCostDTO::Wrapper>)
 };
 
+//分页版
+class DataStatShishouDetailPageVO : public JsonVO<DataStatShishouDetailPageDTO::Wrapper> {
+	DTO_INIT(DataStatShishouDetailPageVO, JsonVO<DataStatShishouDetailPageDTO::Wrapper>)
+};
+
 // 支付方式 VO
 class DataStatMethodVO : public JsonVO<DataStatMethodDTO::Wrapper> {
 	DTO_INIT(DataStatMethodVO, JsonVO<DataStatMethodDTO::Wrapper>)
+};
+//分页
+class DataStatMethodPageVO : public JsonVO<DataStatMethodPageDTO::Wrapper> {
+	DTO_INIT(DataStatMethodPageVO, JsonVO<DataStatMethodPageDTO::Wrapper>)
 };
 
 // 欠费统计 VO
 class DataStatQianfeiVO : public JsonVO<DataStatQianfeiDTO::Wrapper> {
 	DTO_INIT(DataStatQianfeiVO, JsonVO<DataStatQianfeiDTO::Wrapper>)
 };
-
+//分页版
+class DataStatQianfeiPageVO : public JsonVO<DataStatQianfeiPageDTO::Wrapper> {
+	DTO_INIT(DataStatQianfeiPageVO, JsonVO<DataStatQianfeiPageDTO::Wrapper>)
+};
 
 // 宏观查询
 class DataStatALLSearchVO : public JsonVO<DataStatALLSearchQuery::Wrapper> {

@@ -238,7 +238,7 @@ datastat:
   summary1: 导出实收统计
   summary3: 导出收款方式
   summary4: 导出欠费统计
-
+ building: 栋
 test:
  inf1: 楼栋收费率
  inf2: 费用项收费率
