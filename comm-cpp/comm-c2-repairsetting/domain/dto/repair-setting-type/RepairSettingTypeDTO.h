@@ -86,6 +86,8 @@ class RepairSettingModifyDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairSettingModifyDTO, DTO);
 
+	// 唯一标识 工单设置ID
+	API_DTO_FIELD(String, setting_id, ZH_WORDS_GETTER("repairsetting.repair-mysql.sid"), true, ZH_WORDS_GETTER("repairsetting.repair-default.sid"));
 	// 类型名称
 	API_DTO_FIELD(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-mysql.retypename"), true, ZH_WORDS_GETTER("repairsetting.repair-default.rtname"));
 	// 报修类型设置 维修单200

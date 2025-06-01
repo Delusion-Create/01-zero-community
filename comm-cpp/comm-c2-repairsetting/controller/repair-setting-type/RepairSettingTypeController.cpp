@@ -54,14 +54,14 @@ StringJsonVO::Wrapper RepairSettingController::RepairSettingTypeModify(const Rep
 	RepairSettingService service;
 	// 执行数据修改
 	dto->setPayload(&payload);
-	// 这里应该是传唯一标识，但RepairSettingModifyDTO中只有repair_type_name是唯一标识，所以传出repair_type_name
+	// 这里应该是传唯一标识(setting_id)
 	if (service.RepairSettingTypeModifyData(dto))
 	{
-		jvo->success(dto->repair_type_name);
+		jvo->success(dto->setting_id);
 	}
 	else
 	{
-		jvo->fail(dto->repair_type_name);
+		jvo->fail(dto->setting_id);
 	}
 	// 响应结果
 	return jvo;

@@ -11,8 +11,10 @@
   rvisitflag: 是否回访
   remark: 填写说明
   ctime: 数据创建时间
+  sid: 工单设置ID(做唯一标识)
  # DTO等跟数据库相关需要的默认值（这里是add维修单的）
  repair-default:
+  sid: 工单设置ID
   rtname: 修水管(任意名称)
   remark: 说明
 
