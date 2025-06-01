@@ -29,6 +29,7 @@ export const defaultAddDialogParams: DialogOptions = {
 	draggable: true,
 	fullscreenIcon: true,
 	closeOnClickModal: false,
+	destroyOnClose: true,
 	top: "10vh",
 	fullscreen: deviceDetection(),
 };
