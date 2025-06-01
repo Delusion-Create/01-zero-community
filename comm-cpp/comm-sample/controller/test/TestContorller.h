@@ -20,11 +20,16 @@
 #ifndef _TESTCONTORLLER_H_
 #define _TESTCONTORLLER_H_
 
+
+
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/query/PageQuery.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
+
+
+
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
@@ -41,6 +46,10 @@ public: // 定义接口
 		API_DEF_ADD_PAGE_PARAMS();
 		// 接口返回参数
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("sample.field.name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "sex", ZH_WORDS_GETTER("sample.field.sex"), "N", false);
 	}
 	// 测试接口端点
 	ENDPOINT(API_M_GET, "/test", queryTest, QUERIES(QueryParams, params)) {
@@ -55,5 +64,9 @@ private: // 定义接口执行函数
 };
 
 #include OATPP_CODEGEN_END(ApiController)
+
+
+
+
 
 #endif // !_TESTCONTORLLER_H_
