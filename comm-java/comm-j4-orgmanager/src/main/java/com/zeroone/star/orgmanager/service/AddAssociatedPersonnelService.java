@@ -8,7 +8,6 @@ public interface AddAssociatedPersonnelService {
      * @param associatedPersonnelDTO
      */
     void addAssociatedPersonnel(AddAssociatedPersonnelDTO associatedPersonnelDTO);
-
     /**
      * 删除关联人员设置
      * @param deleteScheduleDTO

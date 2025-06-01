@@ -126,16 +126,16 @@ public class SchedulingController implements SchedulingApis {
     @Override
     public JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
         associatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
-        return JsonVO.success("success");
+        return JsonVO.success("添加成功");
     }
 
     @ApiOperation("删除排班关联人员")
-    @DeleteMapping("/delete-Associated-Personnel/{userID}")
+    @DeleteMapping("/delete-Associated-Personnel/{staffId}/{scheduleId}")
     @Override
-    public JsonVO deleteAssociatedPersonnel(@PathVariable String userID) {
-        if(associatedPersonnelService.deleteAssociatedPersonnel(userID)){
-            return JsonVO.success("success");
+    public JsonVO<String> deleteAssociatedPersonnel(@PathVariable String staffId, @PathVariable String scheduleId) {
+        if (associatedPersonnelService.deleteAssociatedPersonnel(staffId, scheduleId)) {
+            return JsonVO.success("删除成功");
         }
-        return JsonVO.success("false");
+        return JsonVO.fail("删除失败");
     }
 }

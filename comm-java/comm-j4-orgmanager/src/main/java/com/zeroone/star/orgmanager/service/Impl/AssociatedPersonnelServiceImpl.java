@@ -1,5 +1,8 @@
 package com.zeroone.star.orgmanager.service.Impl;
 
+import cn.hutool.core.lang.Snowflake;
+import cn.hutool.core.util.IdUtil;
+import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.zeroone.star.orgmanager.entity.AssociatedPersonnelClasses;
@@ -14,8 +17,11 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.LocalDateTime;
-import java.util.UUID;
+
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static net.minidev.asm.ConvertDate.convertToDate;
 
@@ -33,31 +39,40 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
         BeanUtils.copyProperties(dto, entity);
         // 2. 设置默认值
         entity.setStatusCd(1); // 默认为有效状态
-        // 修改为Date类型
-        entity.setCreateTime(convertToDate(LocalDateTime.now()));
-        // 3. 生成唯一ID（使用UUID或业务规则）
-        entity.setCsId(UUID.randomUUID().toString().replace("-", ""));
+        entity.setCreateTime(new Date());
+        // 3. 雪花算法生成唯一ID
+        Snowflake snowflake = IdUtil.createSnowflake(1, 1);
+        String scsId = String.valueOf(snowflake.nextId()); // 生成19位数字ID
+        entity.setScsId(scsId);
         // 4. 插入数据库
         associatedPersonnelMapper.insertAssociatedPersonnel(entity);
     }
 
     @Transactional
     @Override
-    public boolean deleteAssociatedPersonnel(String user_id) {
-        // 1. 逻辑删除：更新状态为无效
-        AssociatedPersonnelClasses entity = new AssociatedPersonnelClasses();
-        entity.setCsId(user_id);
-        entity.setStatusCd(0); // 0表示无效
-        // 修改为Date类型
-        entity.setCreateTime(convertToDate(LocalDateTime.now()));
-        // 2. 执行更新
-        int rows=associatedPersonnelMapper.deleteByClassesAndStaffId(user_id);
-
+    public boolean deleteAssociatedPersonnel(String staffId, String scheduleId) {
+        // 1. 构建参数Map
+        Map<String, Object> params = new HashMap<>();
+        params.put("staffId", staffId);
+        params.put("scheduleId", scheduleId);
+        // 2. 执行逻辑删除
+        int rows = associatedPersonnelMapper.deleteByClassesAndStaffId(params);
         return rows > 0;
     }
-    // PersonnelSchedulingServiceImpl.java
+    @Transactional
     @Override
     public PageDTO<PersonnelSchedulingVO> listPersonnelScheduling(PersonnelScheduleQuery query) {
+        // 校验查询参数
+        if (query.getYear() == null || query.getMonth() == null) {
+            LocalDate now = LocalDate.now();
+            query.setYear(now.getYear());
+            query.setMonth(now.getMonthValue());
+        }
+
+        // 计算当月天数
+        YearMonth yearMonth = YearMonth.of(query.getYear(), query.getMonth());
+        query.setDaysInMonth(yearMonth.lengthOfMonth());
+
         // 创建 MyBatis-Plus 分页对象
         Page<PersonnelSchedulingVO> page = new Page<>(
                 query.getPageIndex(),  // 继承自 PageQuery
@@ -67,9 +82,42 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
         // 执行分页查询
         IPage<PersonnelSchedulingVO> result = schedulingTableMapper.selectAttendanceSchedule(page, query);
 
-        // 设置 scheduleDetail
-        for (PersonnelSchedulingVO vo : result.getRecords()) {
-            vo.setScheduleDetails(vo.getScheduleDetails());
+        // 处理查询结果
+        List<PersonnelSchedulingVO> records = result.getRecords();
+        if (CollectionUtils.isNotEmpty(records)) {
+            // 按员工ID分组，构建日历视图
+            Map<String, List<PersonnelSchedulingVO>> staffScheduleMap = records.stream()
+                    .collect(Collectors.groupingBy(PersonnelSchedulingVO::getStaffId));
+
+            // 日期格式化器
+            DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            ZoneId zoneId = ZoneId.systemDefault();
+
+            // 重新构建返回结果
+            List<PersonnelSchedulingVO> processedRecords = new ArrayList<>();
+            staffScheduleMap.forEach((staffId, schedules) -> {
+                PersonnelSchedulingVO staffVO = schedules.get(0);
+
+                // 构建员工完整排班详情，处理日期格式转换
+                Map<String, String> scheduleDetails = schedules.stream()
+                        .filter(vo -> vo.getAttendanceDate() != null) // 过滤空日期
+                        .collect(Collectors.toMap(
+                                vo -> {
+                                    // 将 Date 转换为 LocalDate 再格式化为字符串
+                                    Instant instant = vo.getAttendanceDate().toInstant();
+                                    LocalDate localDate = instant.atZone(zoneId).toLocalDate();
+                                    return localDate.format(dateFormatter);
+                                },
+                                PersonnelSchedulingVO::getScheduleTime,
+                                (existing, replacement) -> existing // 处理重复日期的策略
+                        ));
+
+                staffVO.setScheduleDetails(scheduleDetails);
+                processedRecords.add(staffVO);
+            });
+
+            // 更新结果记录
+            result.setRecords(processedRecords);
         }
 
         // 转换为自定义分页对象
