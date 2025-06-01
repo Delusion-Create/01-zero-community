@@ -17,6 +17,16 @@
   amount: 合同金额
   start_time: 合同开始时间
   end_time:	合同结束时间
+ newfield:
+  fee_name: 费用项目
+  fee_flag: 费用标志
+  fee_type_cd: 费用类型
+  additional_amount: 应收金额（固定费用）
+  create_time: 创建时间
+  start_time: 开始时间
+  end_time: 结束时间
+  square_price: 每平单价
+  state: 状态
  delete: 
   remove: 取消合同费用
  put:
