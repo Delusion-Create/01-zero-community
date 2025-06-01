@@ -21,6 +21,7 @@
 #include "ApiHelper.h"
 
 #include "test/TestContorller.h"
+#include "OutHouse/OutHouseController.h"
 
 // ��������˹ر�Swagger�ĵ���
 #ifdef CLOSE_SWAGGER_DOC
@@ -44,4 +45,5 @@ void Router::initRouter()
 
 	//#TIP :ϵͳ��չ·�ɶ��壬д���������
 	ROUTER_SIMPLE_BIND(TestController);
+	ROUTER_SIMPLE_BIND(OutHouseController);
 }

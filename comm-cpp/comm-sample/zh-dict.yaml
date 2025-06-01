@@ -1,2 +1,18 @@
 ﻿test:
  summary: 这是一个测试接口
+IntoHouse:
+ post:
+  summary: 入住房屋
+
+ field:
+  rel_id: 关系id
+  owner_id: 业主id
+  room_id: 房间id
+  b_id: 业务id
+  state: 业务状态
+  user_id: 用户id
+  remark: 备注
+  create_time: 创建时间
+  status_cd: 数据状态
+  start_time: 起租时间
+  end_time: 结束时间
