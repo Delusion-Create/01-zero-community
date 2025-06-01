@@ -20,7 +20,7 @@ public interface IReportGroupService {
 
     List<ReportGroupVO> getGroupNameList();
 
-    void saveGroup(AddGroupDTO addGroupDTO);
-    void removeGroup(String groupId);
-    void updateGroup(GroupDTO groupDTO);
+    String saveGroup(AddGroupDTO addGroupDTO);
+    Integer removeGroup(String groupId);
+    Integer updateGroup(GroupDTO groupDTO);
 }
