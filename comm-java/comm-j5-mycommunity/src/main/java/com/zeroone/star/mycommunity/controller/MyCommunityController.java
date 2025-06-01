@@ -51,7 +51,7 @@ public class MyCommunityController implements MyCommunityApis {
      * @return 我的小区数据展示模型
      */
     @GetMapping("query-my-community")
-    @ApiOperation("根据小区id查看入驻小区")
+    @ApiOperation("查看入驻小区")
     @Override
     @Cacheable(cacheNames = "mycommunityCache",key = "#query.communityId")
     public JsonVO<PageDTO<MyCommunityVO>> queryMyCommunityById(@Validated MyCommunityQuery query) {
@@ -73,18 +73,18 @@ public class MyCommunityController implements MyCommunityApis {
         return result ? JsonVO.success(""):JsonVO.fail("");
     }
 
-    /**
-     * 根据当前登录用户查询所有我的小区信息
-     * @param query 查询我的所有小区信息的参数
-     * @return 我的所有小区数据展示模型
-     */
-    @Override
-    @ApiOperation("查看所有入驻小区")
-    @GetMapping("query-all-my-community")
-    public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(@Validated AllMyCommunityQuery query) {
-        PageDTO<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
-        return JsonVO.success(allMyCommunity);
-    }
+    // /**
+    //  * 根据当前登录用户查询所有我的小区信息
+    //  * @param query 查询我的所有小区信息的参数
+    //  * @return 我的所有小区数据展示模型
+    //  */
+    // @Override
+    // @ApiOperation("查看所有入驻小区")
+    // @GetMapping("query-all-my-community")
+    // public JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(@Validated AllMyCommunityQuery query) {
+    //     PageDTO<AllMyCommunityVO> allMyCommunity = myCommunityService.listMyCommunity(query);
+    //     return JsonVO.success(allMyCommunity);
+    // }
 
     /**
      * 上传客服二维码

@@ -30,4 +30,17 @@ public class MyCommunityVO implements Serializable {
     private LocalDateTime endTime;
     @ApiModelProperty(value = "状态 1000为待审核 1100为审核成功 1200为审核拒绝",example = "1100")
     private String state;
+
+     @ApiModelProperty(value = "小区地标",example = "123")
+     private  String nearbyLandmarks;
+     @ApiModelProperty(value = "城市编码",example = "110102")
+     private String cityCode;
+     @ApiModelProperty(value = "小区地址",example = "青海省西宁市城中区")
+     private String address;
+     @ApiModelProperty(value = "地区X坐标",example = "101.33")
+     private String mapX;
+     @ApiModelProperty(value = "地区Y坐标",example = "101.33")
+     private String mapY;
+     @ApiModelProperty(value = "客服二维码",example = "https://www.baidu.com")
+     private String qrCode;
 }

@@ -36,12 +36,12 @@ public interface MyCommunityApis {
      */
     JsonVO<String> modifyMyCommunity(MyCommunityDTO myCommunityDTO);
 
-    /**
-     * 根据当前登录用户查询所有我的小区信息
-     * @param query 查询我的所有小区信息的参数
-     * @return 我的所有小区数据展示模型
-     */
-    JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
+    // /**
+    //  * 根据当前登录用户查询所有我的小区信息
+    //  * @param query 查询我的所有小区信息的参数
+    //  * @return 我的所有小区数据展示模型
+    //  */
+    // JsonVO<PageDTO<AllMyCommunityVO>> queryAllMyCommunity(AllMyCommunityQuery query);
 
     /**
      * 上传客服二维码
