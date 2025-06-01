@@ -15,18 +15,17 @@ public interface IContractPartyaService extends IService<ContractPartya> {
      * @param conditions
      * @return
      */
-    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions);
+    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) throws Exception;
 
     /**
-     * @param userId 当前用户的用户id
      * @return
      */
-    List<ContractPartyaVO> getContractPartyaList(String userId);
+    List<ContractPartyaVO> getContractPartyaList() throws Exception;
 
     /**
      *
      * @param addDTO
      * @return
      */
-    String addContractPartya(ContractPartyaAddDTO addDTO);
+    String addContractPartya(ContractPartyaAddDTO addDTO) throws Exception;
 }
