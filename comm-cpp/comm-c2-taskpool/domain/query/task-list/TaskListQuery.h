@@ -18,7 +18,7 @@ class TaskListQuery : public PageQuery {
     API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("taskpool.task-list.repair-id"));
     // 报修人
     API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("taskpool.task-list.repair-name"));
-    //报修电话
+    // 报修电话
     API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("taskpool.task-list.tel"));
     // 报修类型
     API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("taskpool.task-list.repair-type"));

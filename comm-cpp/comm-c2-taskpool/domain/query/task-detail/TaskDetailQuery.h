@@ -9,13 +9,10 @@
 /**
  * 工单详情查询对象
  */
-class TaskDetailQuery : public PageQuery {
-    DTO_INIT(TaskDetailQuery, PageQuery);
+class TaskDetailQuery : public oatpp::DTO {
+    DTO_INIT(TaskDetailQuery, DTO);
     // 工单编号
-    DTO_FIELD(String, repairId);
-    DTO_FIELD_INFO(repairId) {
-        info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-id");
-    }
+    API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("taskpool.task-list.front-repair-id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

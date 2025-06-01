@@ -53,6 +53,9 @@ std::string TaskListDAO::queryConditionBuilder(const TaskListQuery::Wrapper& que
 				<< ")";
 			SQLPARAMS_PUSH(params, "s", std::string, repairSettingTypeCode);
 		}
+		else {
+			sqlCondition << " AND 1=0 ";
+		}
 	}
 	//报修位置
 	if (query->repair_obj_name) {
@@ -78,6 +81,9 @@ std::string TaskListDAO::queryConditionBuilder(const TaskListQuery::Wrapper& que
 		if (!maintenanceTypeCode.empty()) {
 			sqlCondition << " AND pool.maintenance_type=?";
 			SQLPARAMS_PUSH(params, "s", std::string, maintenanceTypeCode);
+		}
+		else {
+			sqlCondition << " AND 1=0 ";
 		}
 	}
 	//开始时间
@@ -111,23 +117,17 @@ std::list<TaskListDO> TaskListDAO::selectWithPage_r_repair_pool(const TaskListQu
             pool.repair_id,
             pool.repair_obj_name,
             setting.repair_type_name,
-            dict_maintenance.name AS maintenance_type_name,
+            pool.maintenance_type,
             pool.repair_name,
             pool.tel,
             pool.appointment_time,
             pool.create_time,
-            dict_state.name AS state_name
+            pool.state
         FROM
             r_repair_pool pool
         LEFT JOIN r_repair_setting setting
             ON pool.repair_type = setting.repair_type
                AND pool.community_id = setting.community_id
-        LEFT JOIN t_dict dict_maintenance
-            ON dict_maintenance.table_columns = 'maintenance_type'
-               AND dict_maintenance.status_cd = pool.maintenance_type
-        LEFT JOIN t_dict dict_state
-            ON dict_state.table_name = 'housekeeping_serv_pool'
-               AND dict_state.status_cd = pool.state
     )";
 	// 拼接查询条件
 	sql += queryConditionBuilder(query, params);

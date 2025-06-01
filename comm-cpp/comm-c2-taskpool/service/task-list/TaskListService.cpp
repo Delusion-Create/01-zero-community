@@ -33,6 +33,24 @@ TaskListPageDTO::Wrapper TaskListService::listAll(const TaskListQuery::Wrapper& 
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_id, RepairId, repair_obj_name, RepairObjName, repair_type, RepairTypeName,
 			maintenance_type, MaintenanceTypeName, repair_name, RepairName, tel, Tel, appointment_time, AppointmentTime,
 			create_time, CreateTime, state, StateName);
+
+		//×Ö·ûÓ³Éä
+		if (sub.getMaintenanceTypeName() == "1001") dto->maintenance_type_txt = ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-1001");
+		else if (sub.getMaintenanceTypeName() == "1002") dto->maintenance_type_txt = ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-1002");
+		else if (sub.getMaintenanceTypeName() == "1003") dto->maintenance_type_txt = ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-1003");
+		else if (sub.getMaintenanceTypeName() == "1004") dto->maintenance_type_txt = ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-1004");
+
+		if(sub.getStateName() == "1000") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1000");
+		else if (sub.getStateName() == "1100") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1100");
+		else if (sub.getStateName() == "1200") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1200");
+		else if (sub.getStateName() == "1300") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1300");
+		else if (sub.getStateName() == "1400") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1400");
+		else if (sub.getStateName() == "1500") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1500");
+		else if (sub.getStateName() == "1700") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1700");
+		else if (sub.getStateName() == "1800") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1800");
+		else if (sub.getStateName() == "1900") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-1900");
+		else if (sub.getStateName() == "2000") dto->state_txt = ZH_WORDS_GETTER("taskpool.task-list.state-2000");
+
 		pages->addData(dto);
 	}
 	return pages;

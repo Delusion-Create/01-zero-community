@@ -50,4 +50,35 @@ public:
 	}
 };
 
+class PtrExportTaskDetailMapper : public Mapper<PtrTaskDetailDO>
+{
+public:
+	PtrTaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<TaskDetailDO>();
+		data->setRepairId(resultSet->getString(1));
+		data->setRepairName(resultSet->getString(2));
+		data->setTel(resultSet->getString(3));
+		data->setRepairObjName(resultSet->getString(4));
+		data->setTaskContext(resultSet->getString(5));
+		data->setRepairTypeName(resultSet->getString(6));
+		data->setMaintenanceTypeName(resultSet->getString(7));
+		return data;
+	}
+};
+
+class ExportCirculateMapper : public Mapper<TaskDetailDO>
+{
+public:
+	TaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		TaskDetailDO data;
+		data.setStaffName(resultSet->getString(1));
+		data.setState(resultSet->getString(2));
+		data.setStartTime(resultSet->getString(3));
+		data.setCost(resultSet->getString(4));
+		data.setUserContext(resultSet->getString(5));
+		return data;
+	}
+};
 #endif // !_TASKDETAILMAPPER_

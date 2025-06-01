@@ -5,6 +5,9 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+/**
+* 工单池->工单列表删除和修改信息的数据传输模型
+*/
 class TaskListGetIdDTO : public oatpp::DTO {
     DTO_INIT(TaskListGetIdDTO, DTO);
     // 工单编号
@@ -42,9 +45,11 @@ class TaskListDTO : public oatpp::DTO {
     // 报修位置
     API_DTO_FIELD(String, repair_obj_name, ZH_WORDS_GETTER("taskpool.task-list.repair-obj-name"), true, ZH_WORDS_GETTER("taskpool.task-list.default-repair-obj-name"));
     // 报修类型
-    API_DTO_FIELD(String, repair_type, ZH_WORDS_GETTER("taskpool.task-list.repair-type"), true, "102024022311472638");
+    API_DTO_FIELD(String, repair_type, ZH_WORDS_GETTER("taskpool.task-list.repair-type"), true, ZH_WORDS_GETTER("taskpool.task-list.default-repair-type"));
     // 维修类型
     API_DTO_FIELD(String, maintenance_type, ZH_WORDS_GETTER("taskpool.task-list.maintenance-type"), true, ZH_WORDS_GETTER("taskpool.task-list.default-maintenance-type"));
+    // 维修类型中文映射
+    API_DTO_FIELD_DEFAULT(String, maintenance_type_txt, ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-txt"), true, ZH_WORDS_GETTER("taskpool.task-list.default-maintenance-type-txt"));
     // 报修人
     API_DTO_FIELD(String, repair_name, ZH_WORDS_GETTER("taskpool.task-list.repair-name"), true, ZH_WORDS_GETTER("taskpool.task-list.default-repair-name"));
     // 联系方式
@@ -55,6 +60,8 @@ class TaskListDTO : public oatpp::DTO {
     API_DTO_FIELD(String, create_time, ZH_WORDS_GETTER("taskpool.task-list.create-time"), true, "2025-05-30 15:11:20");
     // 状态
     API_DTO_FIELD(String, state, ZH_WORDS_GETTER("taskpool.task-list.state"), true, ZH_WORDS_GETTER("taskpool.task-list.default-state"));
+    // 状态中文映射
+    API_DTO_FIELD_DEFAULT(String, state_txt, ZH_WORDS_GETTER("taskpool.task-list.state-txt"),true, ZH_WORDS_GETTER("taskpool.task-list.default-state-txt"));
 };
 
 /**

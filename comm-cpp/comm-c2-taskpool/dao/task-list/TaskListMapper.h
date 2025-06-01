@@ -17,12 +17,12 @@ public:
 		data.setRepairId(resultSet->getString("repair_id"));
 		data.setRepairObjName(resultSet->getString("repair_obj_name"));
 		data.setRepairTypeName(resultSet->getString("repair_type_name"));
-		data.setMaintenanceTypeName(resultSet->getString("maintenance_type_name"));
+		data.setMaintenanceTypeName(resultSet->getString("maintenance_type"));
 		data.setRepairName(resultSet->getString("repair_name"));
 		data.setTel(resultSet->getString("tel"));
 		data.setAppointmentTime(resultSet->getString("appointment_time"));
 		data.setCreateTime(resultSet->getString("create_time"));
-		data.setStateName(resultSet->getString("state_name"));
+		data.setStateName(resultSet->getString("state"));
 		return data;
 	}
 };

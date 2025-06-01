@@ -65,3 +65,63 @@ int TaskDetailDAO::insert_r_repair_user(const TaskDetailDO& iObj)
     }
     return 0;
 }
+
+
+PtrTaskDetailDO TaskDetailDAO::selectExportTaskDetail_r_repair_pool(const TaskDetailQuery::Wrapper& query)
+{
+    string sql = R"(
+        SELECT
+            pool.repair_id,
+            pool.repair_name,
+            pool.tel,
+            pool.repair_obj_name,
+            pool.context,
+            setting.repair_type_name,
+            dict.name AS maintenance_type_name
+        FROM
+            r_repair_pool pool
+        LEFT JOIN r_repair_setting setting
+            ON pool.repair_type = setting.repair_type
+        LEFT JOIN t_dict dict
+            ON dict.table_columns = 'maintenance_type'
+            AND dict.status_cd = pool.maintenance_type
+        WHERE
+            pool.repair_id = ? AND pool.status_cd='0'
+    )";
+    PtrExportTaskDetailMapper mapper;
+    return sqlSession->executeQueryOne<PtrTaskDetailDO>(sql, mapper, "%s", query->repair_id.getValue(""));
+}
+
+uint64_t TaskDetailDAO::count_r_repair_user(const TaskDetailQuery::Wrapper& query)
+{
+    string sql = "SELECT COUNT(*) FROM r_repair_user WHERE repair_id = ? AND status_cd='0'";
+    // Ö´ÐÐ²éÑ¯
+    return sqlSession->executeQueryNumerical(sql, "%s", query->repair_id.getValue(""));
+}
+
+std::list<TaskDetailDO> TaskDetailDAO::selectExportCirculate_r_repair_user(const TaskDetailQuery::Wrapper& query)
+{
+    string sql = R"(
+        SELECT
+            user.staff_name,
+            dict.name AS state,
+            user.start_time,
+            CONCAT(
+                 FLOOR(TIMESTAMPDIFF(SECOND, user.start_time, IFNULL(user.end_time, NOW())) / 3600), ':',
+                 LPAD(FLOOR(MOD(TIMESTAMPDIFF(SECOND, user.start_time, IFNULL(user.end_time, NOW())), 3600) / 60), 2, '0')
+            ) AS cost,
+            user.context
+        FROM
+            r_repair_user user
+        LEFT JOIN t_dict dict
+            ON dict.table_name = 'r_repair_user'
+            AND dict.status_cd = user.state
+        WHERE
+            user.repair_id = ? AND user.status_cd='0'
+    )";
+
+    ExportCirculateMapper mapper;
+    return sqlSession->executeQuery<TaskDetailDO>(sql, mapper, "%s", query->repair_id.getValue(""));
+}
+
+

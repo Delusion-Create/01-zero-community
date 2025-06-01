@@ -26,6 +26,30 @@ class TaskDetailDO
 	CC_SYNTHESIZE(string, communityId, CommunityId);
 	// 报修师傅ID
 	CC_SYNTHESIZE(string, staffId, StaffId);
+
+	// 打印 工单详情 
+	// 报修人
+	CC_SYNTHESIZE(string, repairName, RepairName);
+	// 联系电话
+	CC_SYNTHESIZE(string, tel, Tel);
+	// 位置	
+	CC_SYNTHESIZE(string, repairObjName, RepairObjName);
+	// 报修内容
+	CC_SYNTHESIZE(string, taskContext, TaskContext);
+	// 报修类型(多表)
+	CC_SYNTHESIZE(string, repairTypeName, RepairTypeName);
+	// 维修类型（多表）
+	CC_SYNTHESIZE(string, maintenanceTypeName, MaintenanceTypeName);
+
+	// 打印 工单流转
+	// 状态
+	CC_SYNTHESIZE(string, state, State);
+	// 处理时间
+	CC_SYNTHESIZE(string, startTime, StartTime);
+	// 耗时
+	CC_SYNTHESIZE(string, cost, Cost);
+	//意见
+	CC_SYNTHESIZE(string, userContext, UserContext);
 public:
 	TaskDetailDO()
 	{
@@ -38,6 +62,16 @@ public:
 		repairType = "";
 		communityId = "";
 		staffId = "";
+		repairName = "";
+		tel = "";
+		repairObjName = "";
+		taskContext = "";
+		repairTypeName = "";
+		maintenanceTypeName = "";
+		state = "";
+		startTime = "";
+		cost = "";
+		userContext = "";
 	}
 
 };
