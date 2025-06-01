@@ -6,28 +6,35 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
+// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+
 interface 合同收费_列表数据 {
-	合同名称: string;
 	合同编号: string;
 	父合同编号: string;
+	合同名称: string;
 	合同类型: string;
 	乙方: string;
 	合同金额: string;
 	开始时间: string;
 	结束时间: string;
 }
+
 const tableDataItem: 合同收费_列表数据 = {
-	合同编号: "合同编号",
-	父合同编号: "父合同编号",
-	合同类型: "合同类型",
-	乙方: "乙方",
-	合同金额: "合同金额",
-	开始时间: "开始时间",
-	结束时间: "结束时间",
-	合同名称: "合同名称",
+	合同编号: "1234567890",
+	父合同编号: "1234567890",
+	合同名称: "物业服务合同",
+	合同类型: "物业费合同",
+	乙方: "某物业公司",
+	合同金额: "10000.00",
+	开始时间: "2025-01-01",
+	结束时间: "2025-12-31",
 };
 /** 表格数据 */
 const tableData = ref<合同收费_列表数据[]>(
@@ -35,66 +42,266 @@ const tableData = ref<合同收费_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "合同编号",
-			label: "合同编号",
-			width: 120,
-		},
-		{
-			prop: "父合同编号",
-			label: "父合同编号",
-			width: 120,
-		},
-		{
-			prop: "合同类型",
-			label: "合同类型",
-			width: 120,
-		},
-		{
-			prop: "乙方",
-			label: "乙方",
-			width: 120,
-		},
-		{
-			prop: "合同金额",
-			label: "合同金额",
-			width: 120,
-		},
-		{
-			prop: "开始时间",
-			label: "开始时间",
-			width: 120,
-		},
-		{
-			prop: "结束时间",
-			label: "结束时间",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "合同编号",
+		prop: "合同编号",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "父合同编号",
+		prop: "父合同编号",
+		width: 120,
+	},
+	{
+		label: "合同名称",
+		prop: "合同名称",
+		width: 120,
+	},
+	{
+		label: "合同类型",
+		prop: "合同类型",
+		width: 120,
+	},
+	{
+		label: "乙方",
+		prop: "乙方",
+		width: 120,
+	},
+	{
+		label: "合同金额",
+		prop: "合同金额",
+		width: 120,
+	},
+	{
+		label: "开始时间",
+		prop: "开始时间",
+		width: 200,
+	},
+	{
+		label: "结束时间",
+		prop: "结束时间",
+		width: 200,
+	},
+	{
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 290,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
 });
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
+/** 表格组件 配置 */
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps, // 基础配置
+	data: tableData.value, // 表格数据
+	columns: [], // 动态列配置
+	pagination: pagination.value, // 分页配置
+});
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "合同收费",
+	columns: columns.value,
+});
+/** 表格搜索栏组件 配置  */
+interface 合同收费_列表查询_VO {
+	合同编号?: string;
+	合同名称?: string;
+	合同类型?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 合同收费_列表查询_VO = {
+	合同编号: "",
+	合同名称: "",
+	合同类型: "",
+};
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 合同编号
+	{
+		label: transformI18n($t("propertyManage_expensesManage.contracte-charge.contractNumber")),
+		prop: "合同编号",
+		valueType: "input",
+	},
+
+	// 合同名称
+	{
+		label: transformI18n($t("propertyManage_expensesManage.contracte-charge.contractName")),
+		prop: "合同名称",
+		valueType: "input",
+	},
+	// 合同类型
+	{
+		label: transformI18n($t("propertyManage_expensesManage.contracte-charge.contractType")),
+		prop: "合同类型",
+		valueType: "input",
+	},
+]);
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: "add" | "edit" | "info";
+}
+
+const { mode, modeText, setMode, isAdd } = useMode();
+
+/** 表单组件需要的props */
+const formProps: ExpenseItemSettingFormProps = {
+	form: defaultForm,
+};
+
+/** 打开弹框 */
+function openDialog({ mode }: OpenDialogParams) {
+	setMode(mode);
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			费用类型: "物业费",
+			收费项目: "水费历史欠费",
+			合同状态: "待审核",
+			计费起始时间: "2023-01-01",
+			计费结束时间: "2023-12-31",
+		},
+	};
+
+	addDialog({
+		...defaultAddDialogParams,
+		title: `${modeText.value}合同收费`,
+		props: isAdd.value ? formProps : testEditProps,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		footerButtons: [
+			{
+				label: "取消",
+				type: "info",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					console.log(options, index, button);
+					closeDialog(options, index);
+				},
+			},
+
+			{
+				label: "重置",
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: "确定",
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
+						if (res) {
+							// 提交成功
+							console.log("提交成功", res);
+							closeDialog(options, index);
+						} else {
+							// 提交失败
+							console.log("提交失败");
+						}
+					});
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>合同收费</h2>
-		<PureTable :="pureTableProps">
-			<template #operation="{ row }">
-				<ElButton type="default">{{ transformI18n($t("欠费缴费")) }}</ElButton>
-				<ElButton type="info">{{ transformI18n($t("common.buttons.info")) }}</ElButton>
-				<ElButton type="default">{{ transformI18n($t("查看费用")) }}</ElButton>
+		<!-- 表格搜索栏组件 -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<!-- 表格操作栏组件 -->
+			<template #buttons>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
-		</PureTable>
+
+			<!-- 表格组件 -->
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
+					<template #operation="{ row }">
+						<ElButton type="warning">{{
+							transformI18n($t("propertyManage_expensesManage.contracte-charge.payFee"))
+						}}</ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger">
+							{{ transformI18n($t("propertyManage_expensesManage.contracte-charge.viewFee")) }}
+						</ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
