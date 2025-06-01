@@ -75,8 +75,9 @@ public interface OrganizationApis {
 
     /**
      * 点击关联员工后,选择员工列表
-     * @param   userId
+     * @param orgId
+     * @param userIds
      * @return
      */
-    JsonVO<String> addStaffs(List<String> userId);
+    JsonVO<String> addStaffs(String orgId,List<String> userIds);
 }
