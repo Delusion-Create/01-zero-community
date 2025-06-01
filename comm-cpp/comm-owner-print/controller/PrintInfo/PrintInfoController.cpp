@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -240,7 +240,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		pdf->drawText(content[10].as<std::string>(), curX + 100, tableY, page);
 		// 总计
 		// 中文形式
-		std::string ansCn = convertCn(statItem->amount);
+		std::string ansCn = convertCn(std::to_string(sumMoney));
 		// 确保设置了中文字体
 		//pdf->getCnSFont("SimSun"); // 使用 "SimSun" 或 "SimHei"
 		pdf->drawText(ansCn, 490, tableY, page);
