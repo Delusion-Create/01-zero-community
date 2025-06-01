@@ -4,6 +4,7 @@ import { stringify } from "qs";
 import NProgress from "../progress";
 import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
+import { ElMessage } from "element-plus";
 
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
@@ -20,8 +21,9 @@ const defaultConfig: AxiosRequestConfig = {
 	},
 };
 
-class PureHttp {
-	constructor() {
+export class PureHttp {
+	constructor(isUseAxios: boolean = false) {
+		this.isUseAxios = isUseAxios;
 		this.httpInterceptorsRequest();
 		this.httpInterceptorsResponse();
 	}
@@ -163,6 +165,74 @@ class PureHttp {
 				 * 需要减少相应解包 并对此增加01s项目集的通用相应处理
 				 */
 				else {
+					/**
+					 * 不解包的原始数据
+					 * @description
+					 * useAxios 会默认解包一层数据 所以本回调函数在任何情况下，均不应该默认解包一次
+					 *
+					 * 在成功的回调内 不做解包数据
+					 *
+					 * 在业务失败的回调内 解包数据
+					 */
+					const _nowrapData = response;
+
+					/** 业务失败后 直接返回的数据 */
+					const _data = response.data as JsonVO<any>;
+
+					// 警告 文件请求接口没有返回以下信息 可能会导致错误
+					const { code = 1, data = {}, message = "" } = _data;
+
+					// HTTP响应状态码正常
+					if (response.status === 200) {
+						if ("code" in response.data) {
+							if (code === HttpCode.SUCCESS) {
+								// 将数据继续传递下去
+								return Promise.resolve(_nowrapData);
+							}
+
+							if (code === HttpCode.FORBIDDEN) {
+								// 权限不足
+								ElMessage.error("权限不够，请联系管理员");
+								// 将数据继续传递下去
+								return Promise.reject(_data);
+							}
+
+							if (code === HttpCode.UNAUTHORIZED) {
+								// 警告 这里展示没有刷新token或者是重新登陆的业务逻辑
+								// 将数据继续传递下去
+								return Promise.reject(_data);
+							}
+
+							if (code === HttpCode.NOT_FOUND) {
+								ElMessage.warning(message || "404访问页面不存在");
+								return Promise.reject(_data);
+							}
+
+							if (
+								isConditionsSome([() => code === HttpCode.CONTENT_TYPE_ERR, () => code === HttpCode.PARAMS_INVALID])
+							) {
+								ElMessage.warning(message || "请求参数或请求头错误");
+								return Promise.reject(_data);
+							}
+
+							// 显示操作失败提示
+							// ElMessage.error(data.message || '操作失败!!!')
+							return Promise.reject(_data);
+						}
+
+						return Promise.reject(_data);
+					}
+
+					// 接口404的情况
+					else if (response.status === 404) {
+						ElMessage.warning("404访问页面不存在");
+						return Promise.reject(_data);
+					}
+
+					// 其他情况
+					else {
+						return Promise.reject(_data);
+					}
 				}
 			},
 
