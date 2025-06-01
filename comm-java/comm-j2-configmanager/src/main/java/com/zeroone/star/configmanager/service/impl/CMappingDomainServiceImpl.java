@@ -67,6 +67,7 @@ public class CMappingDomainServiceImpl extends ServiceImpl<CMappingDomainMapper,
             MappingDomainNameDTO dto = new MappingDomainNameDTO();
             dto.setDomainName(domain.getDomainName());
             dto.setId(domain.getId());
+            dto.setRemark(domain.getRemark());
             result.add(dto);
         }
         return result;
