@@ -33,15 +33,15 @@ repair:
 # amin
 today-inspection-table:
  get:
-  summary: 分页查询今日巡检列表
+  summary: 获取今日巡检列表（条件+分页）
  export:
-  summary: 导出今日巡检列表数据
+  summary: 导出巡检点统计
 inspection-statistics-table:
  get:
-  summary: 分页查询巡检统计列表
+  summary: 获取巡检点统计列表（条件+分页）
  export:
-  summary: 导出巡检统计列表数据
-insepction-report:
+  summary: 导出今日巡检
+inspection-report:
  field:
   area-name: 区域名称
   area-status: 区域状态
@@ -55,11 +55,9 @@ insepction-report:
   startdate: 开始日期
 
 # cat
-test:
- summary: 这是一个测试接口
 owner-payment-detail:
  get:
-  summary: 分页查询业主缴费明细
+  summary: 获取业主缴费明细列表（条件+分页）
  field:
   ownerName: 业主
   roomNum: 房屋编号
@@ -70,9 +68,9 @@ owner-payment-detail:
   receivedAmount: 预收费用
   feeTypeCd: 收费大类
   pfYear: 年份
-owner-payment-exrort:
+owner-payment-export:
  export:
-  summary: 分页导出业主缴费明细
+  summary: 导出业主缴费明细
  field:
   fileName: 文件名称
   fileType: 文件类型
@@ -81,7 +79,7 @@ owner-payment-exrort:
   statusCd: 状态
   remark: 备注
 
-# aba
+# cba
 analysis-arrears:
   summary:
     query-basic: "获取未收情况列表"
@@ -98,39 +96,45 @@ repair_report:
  classificationtable: 
   download: 下载
   public_area: 公共区域
-  repair_type: 维修类型
+  repair_type: 类型
   num: 数量
-  query: 维修报表分项列表查询
-  export: 维修报表分项列表导出
+  query: 获取报修分项表列表（条件+分页）
+  export: 导出报修分项表
+  start_date: 起始日期
+  end_date: 终止日期
+  filename: 测试文件名
+  sheet: 报修分项表
 
 # qiu
 Unrepair:
+ communityId: 小区ID
  repairId: 订单号
- StartDate: 报修开始日期
+ createTime: 报修开始日期
  repairName: 报修人
- repairTel: 报修电话
- repairLocated: 报修位置
- NowRepairName: 当前处理人
- endDate: 结单时间
+ tel: 报修电话
+ repairObjName: 报修位置
+ staffName: 当前处理人
+ endTime: 结单时间
  state: 订单状态
- repairStartDate: 报修开始时间
- repairEndDate: 报修结束时间
  get:
-  summary: 报修未完成分页查询
+  query: 报修未完成分页查询
   export: 导出报修未完成
 
 # hjjrepair_report:
- dissatisfiedrepair:
-  repair_time: 报修时间
-  repair_location: 报修位置
-  repair_id: 报修单号
+dissatisfied-repair:
+ get: 
+  summary: 获取不满意报修列表（条件+分页）
+ export:
+  summary: 导出不满意报修
+ field: 
+  repair-time: 报修时间
+  repair-location: 报修位置
+  repair-id: 报修单号
   status: 状态
   reason: 不满意原因
-  start_date: 起始日期
-  end_date: 终止日期
-  get:
-   summary: 报修不满意
-  export: 导出
+  start-date: 起始日期
+  end-date: 终止日期
+ 
 
 # siyi
 unpaid-house:
@@ -180,4 +184,38 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+ export:
+    summary: 导出押金报表
 
+ #kiki30
+repair-report-fee:
+ get:
+  summary: 获取报修收费分页列表
+ export: 
+  summary: 导出报修收费列表
+ field:
+  date: 报修日期
+  name: 报修人
+  phone: 报修人电话
+  location: 报修地点
+  repairId: 报修单号
+
+alex:
+ community:
+  id: 小区id
+ repair:
+  work_order_id: 工单号
+  repair_type: 报修类型
+  requester_name: 报修人
+  request_location: 报修位置
+  requester_telephone: 报修电话
+  work_order_status: 工单状态
+  request_time: 报修时间
+  previous_processor: 上一处理人
+  current_processor: 当前处理人
+  dispatching_time: 派单时间
+  handle_time: 处理时间
+  processor_status: 处理人状态
+  request_content: 报修内容
+  details: 获取报修明细列表（条件+分页）
+  export: 导出报修明细
