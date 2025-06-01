@@ -22,13 +22,13 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const ForceBackQuery::Wrapper& query, SqlParams& params);
 public:
-	// 统计数据条数
-	uint64_t count(const ForceBackQuery::Wrapper& query);
-	// 分页查询数据
-	std::list<ForceBackDO> selectWithPage(const ForceBackQuery::Wrapper& query);
-	// 插入数据
-	int insert(const ForceBackDO& iObj); 
-	// 修改数据
-	int update(const ForceBackDO& uObj);
+	// 统计数据条数  r_repair_pool rp表
+	uint64_t ForceBack_count(const ForceBackQuery::Wrapper& query);
+	// 分页查询数据 r_repair_pool表、r_repair_setting表、t_dict表
+	std::list<ForceBackDO> ForceBack_selectWithPage(const ForceBackQuery::Wrapper& query);
+	// 插入数据 
+	//int ForceBack_insert(const ForceBackDO& iObj);
+	// 修改数据 r_repair_pool表
+	int ForceBack_update(const ForceBackDO& uObj);
 };
 #endif // !_FORCEBACKDAO_H_

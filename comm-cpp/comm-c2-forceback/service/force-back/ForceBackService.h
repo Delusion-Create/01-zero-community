@@ -12,11 +12,11 @@ class ForceBackService
 {
 public:
 	// 分页查询所有数据
-	ForceBackPageDTO::Wrapper listAll(const ForceBackQuery::Wrapper& query);
-	// 保存数据
-	std::string saveData(const ForceBackAddDTO::Wrapper& dto);
-	// 修改数据
-	bool updateData(const ForceBackModifyDTO::Wrapper& dto);
+	ForceBackPageDTO::Wrapper ForceBack_listAll(const ForceBackQuery::Wrapper& query);
+	// 保存数据 
+	std::string ForceBacak_saveData(const ForceBackAddDTO::Wrapper& dto);
+	// 修改数据 
+	bool ForceBack_updateData(const ForceBackModifyDTO::Wrapper& dto);
 };
 
 #endif // !_FORCEBACKSERVICE_H_

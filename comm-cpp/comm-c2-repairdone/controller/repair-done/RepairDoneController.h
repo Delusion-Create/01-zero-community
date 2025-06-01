@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRDONE_CONTROLLER_
 #define _REPAIRDONE_CONTROLLER_
 
@@ -7,45 +7,49 @@
 #include "domain/dto/repair-done/RepairDoneDTO.h"
 #include "domain/vo/repair-done/RepairDoneVO.h"
 
-// 0 ¶¨ÒåAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 å®šä¹‰APIæ§åˆ¶å™¨ä½¿ç”¨å®
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
-// ±¨ĞŞÒÑ°ì¿ØÖÆÆ÷
-class RepairDoneController : public oatpp::web::server::api::ApiController // 1 ¼Ì³Ğ¿ØÖÆÆ÷
+// æŠ¥ä¿®å·²åŠæ§åˆ¶å™¨
+class RepairDoneController : public oatpp::web::server::api::ApiController // 1 ç»§æ‰¿æ§åˆ¶å™¨
 {
-	// 2 ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
+	// 2 å®šä¹‰æ§åˆ¶å™¨è®¿é—®å…¥å£
 	API_ACCESS_DECLARE(RepairDoneController);
-	// 3 ¶¨Òå½Ó¿Ú
+	// 3 å®šä¹‰æ¥å£
 public:
-	// 3.1 ¶¨Òå±¨ĞŞÒÑ°ì·ÖÒ³²éÑ¯½Ó¿ÚµÄÃèÊö
+	// 3.1 å®šä¹‰æŠ¥ä¿®å·²åŠåˆ†é¡µæŸ¥è¯¢æ¥å£çš„æè¿°
 	ENDPOINT_INFO(queryAll) {
-		// ¶¨ÒåÍ¨ÓÃÃèÊö
+		// å®šä¹‰é€šç”¨æè¿°
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairdone.repair-done.query-all"), RepairDonePageJsonVO::Wrapper);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
-		// Î¬ĞŞÀàĞÍ
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		// å°åŒºid
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairdone.repair-done.community_id"), "2024022647620054", false);
+		// ç»´ä¿®ç±»å‹
 		API_DEF_ADD_QUERY_PARAMS(String, "maintenance_type", ZH_WORDS_GETTER("repairdone.repair-done.maintenance_type"), ZH_WORDS_GETTER("repairdone.repair-done.default-maintenance_type"), false);
-		// ±¨ĞŞÈË
+		// æŠ¥ä¿®äºº
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("repairdone.repair-done.repair_name"), ZH_WORDS_GETTER("repairdone.repair-done.default-repair_name"), false);
-		// ÁªÏµ·½Ê½
+		// è”ç³»æ–¹å¼
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("repairdone.repair-done.tel"), "18909711442", false);
-		// ±¨ĞŞÀàĞÍ
+		// æŠ¥ä¿®ç±»å‹
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairdone.repair-done.repair_type"), ZH_WORDS_GETTER("repairdone.repair-done.default-repair_type"), false);
-		// ±¨ĞŞ×´Ì¬
+		// æŠ¥ä¿®çŠ¶æ€
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repairdone.repair-done.state"), ZH_WORDS_GETTER("repairdone.repair-done.default-state"), false);
+		// æŠ¥ä¿®çŠ¶æ€
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("repairdone.repair-done.repair_id"), "822024022794890018", false);
 	}
-	// 3.2 ¶¨Òå±¨ĞŞÒÑ°ì·ÖÒ³²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰æŠ¥ä¿®å·²åŠåˆ†é¡µæŸ¥è¯¢æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/repair-done/repair-done/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(query, RepairDoneQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
 private:
 	RepairDonePageJsonVO::Wrapper execQueryAll(const RepairDoneQuery::Wrapper& query);
 };
 
-// 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 å–æ¶ˆAPIæ§åˆ¶å™¨ä½¿ç”¨å®
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
 #endif // !_REPAIRDONE_CONTROLLER_

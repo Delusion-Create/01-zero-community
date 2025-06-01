@@ -20,15 +20,16 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const RepairReturnQuery::Wrapper& query, SqlParams& params);
+	inline std::string RepairReturn_queryConditionBuilder(const RepairReturnQuery::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数
-	uint64_t count(const RepairReturnQuery::Wrapper& query);
-	// 分页查询数据
-	std::list<RepairReturnDO> selectWithPage(const RepairReturnQuery::Wrapper& query);
-	// 插入数据
-	int insert(const RepairReturnDO& iObj);
-	// 修改数据
-	int update(const RepairReturnDO& uObj);
+	uint64_t RepairReturn_count(const RepairReturnQuery::Wrapper& query);
+	// 分页查询数据 r_repair_pool表、r_repair_setting表、t_dict表 
+	std::list<RepairReturnDO> RepairReturn_selectWithPage(const RepairReturnQuery::Wrapper& query);
+	// 插入数据 r_repair_return_visit表
+	int RepairReturn_insert(const RepairReturnDO& iObj);
+
+	// 修改数据 r_repair_return_visit表
+	//int RepairReturn_update(const RepairReturnDO& uObj);
 };
 #endif // !_REPAIRRETURNDAO_H_

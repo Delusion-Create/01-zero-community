@@ -20,21 +20,12 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const RepairDoneQuery::Wrapper& query, SqlParams& params);
+	inline std::string RepairDone_queryConditionBuilder(const RepairDoneQuery::Wrapper& query, SqlParams& params);
 public:
-	// 统计数据条数
-	uint64_t count(const RepairDoneQuery::Wrapper& query);
-	// 分页查询数据
-	std::list<RepairDoneDO> selectWithPage(const RepairDoneQuery::Wrapper& query);
-	// 通过姓名查询数据
-	std::list<RepairDoneDO> selectByName(const string& name);  //参数应该需要修改
-	// 通过ID查询数据
-	PtrRepairDoneDO selectById(std::string id); //参数应该需要修改
-	// 插入数据
-	int insert(const RepairDoneDO& iObj);
-	// 修改数据
-	int update(const RepairDoneDO& uObj);
-	// 通过ID删除数据
-	int deleteById(std::string id);
+	// 统计数据条数 r_repair_pool表
+	uint64_t RepairDone_count(const RepairDoneQuery::Wrapper& query);
+	// 分页查询数据  r_repair_pool表、r_repair_setting表、t_dict表
+	std::list<RepairDoneDO> RepairDone_selectWithPage(const RepairDoneQuery::Wrapper& query);
+	
 };
 #endif // !_REPAIRDONEDAO_H_

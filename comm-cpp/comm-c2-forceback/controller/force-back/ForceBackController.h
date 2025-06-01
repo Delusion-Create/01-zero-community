@@ -18,6 +18,7 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("forceback.force-back.community_id"), "2024022647620054", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("forceback.force-back.repair_type"), ZH_WORDS_GETTER("forceback.force-back.default-repair_type"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("forceback.force-back.repair_name"), ZH_WORDS_GETTER("forceback.force-back.default-repair_name"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("forceback.force-back.tel"), "18909711442", false);

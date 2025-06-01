@@ -15,14 +15,17 @@ public:
 	{
 		RepairDoneDO data;
 		//与sql查询顺序一致
-		data.setSettingId(resultSet->getString(1));
+		data.setRepairId(resultSet->getString(1));
 		data.setRepairObjName(resultSet->getString(2));
 		data.setRepairType(resultSet->getString(3));
-		data.setMaintenanceType(resultSet->getString(4));
-		data.setRepairName(resultSet->getString(5));
-		data.setTel(resultSet->getString(6));
-		data.setAppointmentTime(resultSet->getString(7));
-		data.setState(resultSet->getString(8));
+		data.setRepairTypeDetail(resultSet->getString(4));
+		data.setMaintenanceType(resultSet->getString(5));
+		data.setMaintenanceTypeDetail(resultSet->getString(6));
+		data.setRepairName(resultSet->getString(7));
+		data.setTel(resultSet->getString(8));
+		data.setAppointmentTime(resultSet->getString(9));
+		data.setState(resultSet->getString(10));
+		data.setStateDetail(resultSet->getString(11));
 		return data;
 	}
 };
@@ -37,14 +40,17 @@ public:
 	{
 		auto data = std::make_shared<RepairDoneDO>();
 		//与sql查询顺序一致
-		data->setSettingId(resultSet->getString(1));
+		data->setRepairId(resultSet->getString(1));
 		data->setRepairObjName(resultSet->getString(2));
 		data->setRepairType(resultSet->getString(3));
-		data->setMaintenanceType(resultSet->getString(4));
-		data->setRepairName(resultSet->getString(5));
-		data->setTel(resultSet->getString(6));
-		data->setAppointmentTime(resultSet->getString(7));
-		data->setState(resultSet->getString(8));
+		data->setRepairTypeDetail(resultSet->getString(4));
+		data->setMaintenanceType(resultSet->getString(5));
+		data->setMaintenanceTypeDetail(resultSet->getString(6));
+		data->setRepairName(resultSet->getString(7));
+		data->setTel(resultSet->getString(8));
+		data->setAppointmentTime(resultSet->getString(9));
+		data->setState(resultSet->getString(10));
+		data->setStateDetail(resultSet->getString(11));
 		return data;
 	}
 };

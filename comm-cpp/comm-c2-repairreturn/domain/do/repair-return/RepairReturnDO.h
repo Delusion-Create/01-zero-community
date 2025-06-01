@@ -10,7 +10,7 @@
 class RepairReturnDO
 {
 	// 工单编码  （C++数据类型，mysql中表名，大驼峰命名法）
-	CC_SYNTHESIZE(string, setting_id, SettingId);
+	CC_SYNTHESIZE(string, repair_id, RepairId);
 	//位置
 	CC_SYNTHESIZE(string, repair_obj_name, RepairObjName);
 	// 报修类型 
@@ -28,8 +28,6 @@ class RepairReturnDO
 	//回访内容
 	CC_SYNTHESIZE(string, context, Context);
 
-	//报修id
-	CC_SYNTHESIZE(string, repair_id, RepairId);
 	//回访id
 	CC_SYNTHESIZE(string, visit_id, VisitId);
 	//小区id
@@ -42,9 +40,13 @@ class RepairReturnDO
 	CC_SYNTHESIZE(string, create_time, CreateTime);
 	//数据状态
 	CC_SYNTHESIZE(string, status_cd, StatusCd);
+	//报修类型-中文映射
+	CC_SYNTHESIZE(string, repair_type_detail, RepairTypeDetail);
+	//报修状态-中文映射
+	CC_SYNTHESIZE(string, state_detail, StateDetail);
 public:
 	RepairReturnDO() {
-		setting_id = "";
+		repair_id = "";
 		repair_type = "";
 		repair_name = "";
 		tel = "";

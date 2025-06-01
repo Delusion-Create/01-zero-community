@@ -11,7 +11,7 @@ RepairReturnPageJsonVO::Wrapper RepairReturnController::execQueryRepairReturn(co
 	// 定义一个Service
 	RepairReturnService service;
 	// 查询数据
-	auto result = service.listAll(query);
+	auto result = service.RepairReturn_listAll(query);
 	// 响应结果
 	auto jvo = RepairReturnPageJsonVO::createShared();
 	jvo->success(result);
@@ -40,7 +40,7 @@ StringJsonVO::Wrapper RepairReturnController::execAddRepairReturnDetail(const Re
 	RepairReturnService service;
 	// 执行数据新增
 	dto->setPayload(&payload);
-	std::string repair_id = service.saveData(dto);
+	std::string repair_id = service.RepairReturn_saveData(dto);
 	if (repair_id != "") {
 		jvo->success(repair_id);
 	}

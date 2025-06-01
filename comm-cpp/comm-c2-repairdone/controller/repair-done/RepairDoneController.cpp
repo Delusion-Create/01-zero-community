@@ -10,7 +10,7 @@ RepairDonePageJsonVO::Wrapper RepairDoneController::execQueryAll(const RepairDon
 	// 定义一个Service
 	RepairDoneService service;
 	// 查询数据
-	auto result = service.listAll(query);
+	auto result = service.RepairDone_listAll(query);
 	// 响应结果
 	auto jvo = RepairDonePageJsonVO::createShared();
 	jvo->success(result);

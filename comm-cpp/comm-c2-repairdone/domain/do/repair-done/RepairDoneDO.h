@@ -1,30 +1,39 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRDONEDO_H_
 #define _REPAIRDONEDO_H_
 #include "../DoInclude.h"
 /**
- * Ê¾ÀıÊı¾İ¿âÊµÌåÀà
- * Ç°¶Ë¿ÉÒÔ²Ù×÷µÄ×Ö¶Î£ºmaintenance-type¡¢repair_name¡¢tel¡¢repair_type¡¢state
- * ºó¶Ë×Ô¶¯Éú³ÉÆäËû×Ö¶Î
+ * ç¤ºä¾‹æ•°æ®åº“å®ä½“ç±»
+ * å‰ç«¯å¯ä»¥æ“ä½œçš„å­—æ®µï¼šmaintenance-typeã€repair_nameã€telã€repair_typeã€state
+ * åç«¯è‡ªåŠ¨ç”Ÿæˆå…¶ä»–å­—æ®µ
  */
 class RepairDoneDO
 {
-	// ¹¤µ¥±àÂë £¨C++Êı¾İÀàĞÍ£¬mysqlÖĞ±íÃû£¬´óÍÕ·åÃüÃû·¨£©
-	CC_SYNTHESIZE(string, setting_id, SettingId);
-	//Î»ÖÃ
+	// å·¥å•ç¼–ç  ï¼ˆC++æ•°æ®ç±»å‹ï¼Œmysqlä¸­è¡¨åï¼Œå¤§é©¼å³°å‘½åæ³•ï¼‰
+	CC_SYNTHESIZE(string, repair_id, RepairId);
+	//ä½ç½®
 	CC_SYNTHESIZE(string, repair_obj_name, RepairObjName);
-	// ±¨ĞŞÀàĞÍ 
+	// æŠ¥ä¿®ç±»å‹ 
 	CC_SYNTHESIZE(string, repair_type, RepairType);
-	//Î¬ĞŞÀàĞÍ
+	//ç»´ä¿®ç±»å‹
 	CC_SYNTHESIZE(string, maintenance_type, MaintenanceType);
-	// ±¨ĞŞÈË
+	// æŠ¥ä¿®äºº
 	CC_SYNTHESIZE(string, repair_name, RepairName);
-	//ÁªÏµ·½Ê½
+	//è”ç³»æ–¹å¼
 	CC_SYNTHESIZE(string, tel, Tel);
-	//Ô¤Ô¼Ê±¼ä
+	//é¢„çº¦æ—¶é—´
 	CC_SYNTHESIZE(string, appointment_time, AppointmentTime);
-	//±¨ĞŞ×´Ì¬
+	//æŠ¥ä¿®çŠ¶æ€
 	CC_SYNTHESIZE(string, state, State);
+
+	//æŠ¥ä¿®çŠ¶æ€-ä¸­æ–‡æ˜ å°„
+	CC_SYNTHESIZE(string, state_detail, StateDetail);
+	//ä½ç½®-ä¸­æ–‡æ˜ å°„
+	//CC_SYNTHESIZE(string, repair_obj_name_detail, RepairObjNameDetail);
+	//ç»´ä¿®ç±»å‹-ä¸­æ–‡æ˜ å°„
+	CC_SYNTHESIZE(string, maintenance_type_detail, MaintenanceTypeDetail);
+	//æŠ¥ä¿®ç±»å‹-ä¸­æ–‡æ˜ å°„
+	CC_SYNTHESIZE(string, repair_type_detail, RepairTypeDetail);
 	
 public:
 	RepairDoneDO() {
@@ -35,6 +44,6 @@ public:
 		state = "";
 	}
 };
-// ¸øSampleDOÖÇÄÜÖ¸ÕëÉè¶¨Ò»¸ö±ğÃû·½±ãÊ¹ÓÃ
+// ç»™SampleDOæ™ºèƒ½æŒ‡é’ˆè®¾å®šä¸€ä¸ªåˆ«åæ–¹ä¾¿ä½¿ç”¨
 typedef std::shared_ptr<RepairDoneDO> PtrRepairDoneDO;
 #endif // !_REPAIRDONEDO_H_

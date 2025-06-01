@@ -10,7 +10,7 @@
 class ForceBackDO
 {
 	// 工单编码  （C++数据类型，mysql中表名，大驼峰命名法）
-	CC_SYNTHESIZE(string, setting_id, SettingId);
+	//CC_SYNTHESIZE(string, setting_id, SettingId);
 	//位置
 	CC_SYNTHESIZE(string, repair_obj_name, RepairObjName);
 	// 报修类型 
@@ -35,6 +35,10 @@ class ForceBackDO
 	CC_SYNTHESIZE(string, repair_fee, RepairFee);
 	//支付方式
 	CC_SYNTHESIZE(string, pay_type, PayType);
+	//报修类型-中文映射
+	CC_SYNTHESIZE(string, repair_type_detail, RepairTypeDetail);
+	//报修状态-中文映射
+	CC_SYNTHESIZE(string, state_detail, StateDetail);
 public:
 	ForceBackDO() {
 		repair_type = "";

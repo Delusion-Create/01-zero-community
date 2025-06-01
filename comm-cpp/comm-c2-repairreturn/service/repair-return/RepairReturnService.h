@@ -11,12 +11,12 @@
 class RepairReturnService
 {
 public:
-	// 分页查询所有数据
-	RepairReturnPageDTO::Wrapper listAll(const RepairReturnQuery::Wrapper& query);
+	// 分页查询所有数据 
+	RepairReturnPageDTO::Wrapper RepairReturn_listAll(const RepairReturnQuery::Wrapper& query);
 	// 保存数据
-	std::string saveData(const RepairReturnAddDTO::Wrapper& dto);
+	std::string RepairReturn_saveData(const RepairReturnAddDTO::Wrapper& dto);
 	// 修改数据
-	bool updateData(const RepairReturnDTO::Wrapper& dto);
+	bool RepairReturn_updateData(const RepairReturnDTO::Wrapper& dto);
 };
 
 #endif // !_REPAIRRETURNSERVICE_H_

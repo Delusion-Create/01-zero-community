@@ -28,11 +28,13 @@ class RepairReturnDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReturnDTO, DTO);
 	// 工单编码
-	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("repairreturn.repair-return.setting_id"));
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairreturn.repair-return.repair_id"));
 	//位置
 	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_obj_name"));
 	// 报修类型 
 	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"));
+	// 报修类型-中文映射 
+	API_DTO_FIELD_DEFAULT(String, repair_type_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_type_detail"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"));
 	// 联系方式
@@ -41,6 +43,8 @@ class RepairReturnDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("repairreturn.repair-return.appointment_time"));
 	// 回访状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
+	//报修状态-中文映射
+	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairdone.repair-done.state_detail"));
 	// 满意度
 	//API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
 	// 回访内容

@@ -1,9 +1,9 @@
 ﻿repairreturn:
   repair-return:
-    summary-query-all: 分页查询报修回访数据
+    summary-query-all: 获取回访单列表
     summary-add: 添加一条报修回访反馈数据
     summary-modify: 修改报修回访数据
-    setting_id: 工单编码
+    repair_id: 工单编码
     repair_type: 报修类型
     repair_name: 报修人
     repair_obj_name: 报修位置
@@ -18,3 +18,4 @@
     default-repair_name: 张三
     community_id: 小区id
     visit_person_name: 回访人
+    

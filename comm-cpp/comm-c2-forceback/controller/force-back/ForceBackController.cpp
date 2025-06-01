@@ -10,7 +10,7 @@ ForceBackPageJsonVO::Wrapper ForceBackController::execQueryForceBack(const Force
 	// 定义一个Service
 	ForceBackService service;
 	// 查询数据
-	auto result = service.listAll(query);
+	auto result = service.ForceBack_listAll(query);
 	// 响应结果
 	auto jvo = ForceBackPageJsonVO::createShared();
 	jvo->success(result);
@@ -18,7 +18,6 @@ ForceBackPageJsonVO::Wrapper ForceBackController::execQueryForceBack(const Force
 }
 
 //修改强制回单状态
-
 StringJsonVO::Wrapper ForceBackController::execModifyForceBack(const ForceBackModifyDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	auto jvo = StringJsonVO::createShared();
@@ -33,7 +32,7 @@ StringJsonVO::Wrapper ForceBackController::execModifyForceBack(const ForceBackMo
 	ForceBackService service;
 	// 执行数据修改
 	dto->setPayload(&payload);
-	if (service.updateData(dto)) {
+	if (service.ForceBack_updateData(dto)) {
 		jvo->success(dto->repair_id);
 	}
 	else

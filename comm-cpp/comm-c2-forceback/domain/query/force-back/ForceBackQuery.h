@@ -1,21 +1,23 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _FORCEBACKQUERY_H_
 #define _FORCEBACKQUERY_H_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
- * ¶¨ÒåÒ»¸öÇ¿ÖÆ»Øµ¥µÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªå¼ºåˆ¶å›å•çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class ForceBackQuery : public PageQuery
 {
-	// ¶¨Òå³õÊ¼»¯
+	// å®šä¹‰åˆå§‹åŒ–
 	DTO_INIT(ForceBackQuery, PageQuery);
-	// ±¨ĞŞÀàĞÍ 
+	// å°åŒºid
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("forceback.force-back.community_id"));
+	// æŠ¥ä¿®ç±»å‹ 
 	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.force-back.repair_type"));
-	// ±¨ĞŞÈË
+	// æŠ¥ä¿®äºº
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.force-back.repair_name"));
-	//±¨ĞŞµç»°
+	//æŠ¥ä¿®ç”µè¯
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("forceback.force-back.tel"));
 
 };

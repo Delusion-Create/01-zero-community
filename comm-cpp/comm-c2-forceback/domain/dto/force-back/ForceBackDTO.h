@@ -25,11 +25,13 @@ class ForceBackDTO : public oatpp::DTO
 	//报修id
 	 API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("forceback.force-back.repair_id"));
 	// 工单编码
-	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("forceback.force-back.setting_id"));
+	//API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("forceback.force-back.setting_id"));
 	//位置
 	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("forceback.force-back.repair_obj_name"));
 	// 报修类型 
 	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("forceback.force-back.repair_type"));
+	// 报修类型-中文映射 
+	API_DTO_FIELD_DEFAULT(String, repair_type_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_type_detail"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("forceback.force-back.repair_name"));
 	//联系方式
@@ -40,6 +42,8 @@ class ForceBackDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("forceback.force-back.create_time"));
 	//状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("forceback.force-back.state"));
+	//报修状态-中文映射
+	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairdone.repair-done.state_detail"));
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -60,7 +64,7 @@ class ForceBackModifyDTO : public oatpp::DTO
 	//维修类型
 	API_DTO_FIELD_DEFAULT(String, repair_materials, ZH_WORDS_GETTER("forceback.force-back.repair_materials"));
 	//总价
-	API_DTO_FIELD(String, repair_fee, ZH_WORDS_GETTER("forceback.force-back.repair_fee"), false, "100");
+	API_DTO_FIELD_DEFAULT(String, repair_fee, ZH_WORDS_GETTER("forceback.force-back.repair_fee"));
 	//支付方式
 	API_DTO_FIELD(String, pay_type, ZH_WORDS_GETTER("forceback.force-back.pay_type"), false, "1");
 	// 关联一个PayloadDTO负载数据对象
