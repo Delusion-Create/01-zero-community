@@ -44,7 +44,7 @@ PrintInfoPageDTO::Wrapper PrintInfoService::listAll(const PrintInfoQuery::Wrappe
 		auto dto = PrintInfoDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, ar_id, Ar_id, create_time, Create_time, acct_name, Acct_name, acct_type, Acct_type);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_name, Owner_name, receivable_amount, Receivable_amount, prime_rate, Prime_rate);
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, received_amount, Received_amount, remark, Remark, amount, Amount, page_name, Page_name);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, received_amount, Received_amount, remark, Remark, amount, Amount, page_name, Page_name, name, Name);
 		pages->addData(dto);
 	}
 	return pages;

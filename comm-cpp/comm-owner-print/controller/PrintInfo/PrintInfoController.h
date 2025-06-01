@@ -35,24 +35,26 @@ class PrintInfoController : public oatpp::web::server::api::ApiController // ¼Ì³
 	// ¶¨Òå´òÓ¡ÏûÏ¢µÄ·ÃÎÊÈë¿Ú
 	API_ACCESS_DECLARE(PrintInfoController);
 public:
-	// ´òÓ¡Ô¤´æÊÕ¾İµÄµ¼³ö½Ó¿ÚÃèÊö
-	//ENDPOINT_INFO(exportRpt) {
-	//	// ´òÓ¡Ô¤´æÊÕ¾İµÄÃèÊö
-	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("PrintInfo.Rpt.export.summary"), Void);
-	//	// ´òÓ¡Ô¤´æÊÕ¾İµÄ·ÖÒ³²éÑ¯²ÎÊıÃèÊö
-	//	API_DEF_ADD_PAGE_PARAMS();
-	//	// Ô¤´æ·ÑÓÃid
-	//	API_DEF_ADD_QUERY_PARAMS(String, "prestore_id", ZH_WORDS_GETTER("PrintInfo.field.prestore_id"), "1", true);
-	//	// Ô¤´æ·ÑÓÃÀàĞÍ
-	//	API_DEF_ADD_QUERY_PARAMS(String, "prestore_type", ZH_WORDS_GETTER("PrintInfo.field.prestore_type"), "8003", false);
-	//}
-	//// ´òÓ¡Ô¤´æÊÕ¾İµÄ½Ó¿Ú´¦Àí
-	//ENDPOINT(API_M_GET, "PrintInfo/export-Rpt", exportRpt, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-	//	// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
-	//	API_HANDLER_QUERY_PARAM(userQuery, PrintInfoQuery, queryParams);
-	//	// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
-	//	return execExportPrintRpt(userQuery);
-	//}
+	 //´òÓ¡Ô¤´æÊÕ¾İµÄµ¼³ö½Ó¿ÚÃèÊö
+	ENDPOINT_INFO(exportRpt) {
+		// ´òÓ¡Ô¤´æÊÕ¾İµÄÃèÊö
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("PrintInfo.export.Rpt.summary"), Void);
+		// ´òÓ¡Ô¤´æÊÕ¾İµÄ·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		API_DEF_ADD_PAGE_PARAMS();
+		// ÒµÖ÷
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example"), true);
+		// ÒµÖ÷id
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("PrintInfo.field.owner_id"), "32121313", true);
+		// ÁªÏµ·½Ê½
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("PrintInfo.field.link"), "15956132115", true);
+	}
+	// ´òÓ¡Ô¤´æÊÕ¾İµÄ½Ó¿Ú´¦Àí
+	ENDPOINT(API_M_GET, "PrintInfo/export-Rpt", exportRpt, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		API_HANDLER_QUERY_PARAM(userQuery, PrintInfoQuery, queryParams);
+		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		return execExportPrintRpt(userQuery);
+	}
 
 	// ´òÓ¡Ô¤´æĞ¡Æ±µÄµ¼³ö½Ó¿ÚÃèÊö
 	ENDPOINT_INFO(exportSlip) {
@@ -60,8 +62,12 @@ public:
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("PrintInfo.export.Slip.summary"), Void);
 		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
 		API_DEF_ADD_PAGE_PARAMS();
-		// µ¥ºÅ
-		API_DEF_ADD_QUERY_PARAMS(String, "ar_id", ZH_WORDS_GETTER("PrintInfo.field.ar_id"), "1", true);
+		// ÒµÖ÷
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example"), true);
+		// ÒµÖ÷id
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("PrintInfo.field.owner_id"), "32121313", true);
+		// ÁªÏµ·½Ê½
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("PrintInfo.field.link"), "15956132115", true);
 	}
 	// ¶¨Òåµ½´¦½Ó¿Ú´¦Àí
 	ENDPOINT(API_M_GET, "PrintInfo/export-Slip", exportSlip, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -74,7 +80,7 @@ public:
 
 private:
 	// ´òÓ¡Ô¤´æÊÕ¾İµÄÖ´ĞĞº¯Êı
-	//std::shared_ptr<OutgoingResponse> execExportPrintRpt(const PrintInfoQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExportPrintRpt(const PrintInfoQuery::Wrapper& query);
 	// ´òÓ¡Ô¤´æĞ¡Æ±µÄÖ´ĞĞº¯Êı
 	std::shared_ptr<OutgoingResponse> execExportPrintSlip(const PrintInfoQuery::Wrapper& query);
 

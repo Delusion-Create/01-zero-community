@@ -1,6 +1,4 @@
-﻿test:
- summary: 这是一个测试接口
-OwnerInfo:
+﻿OwnerInfo:
  post:
   summary: 入住房屋
  modify:
@@ -18,6 +16,7 @@ OwnerInfo:
   start_time: 起租时间
   end_time: 结束时间
 PrintInfo:
+ example: 蔡徐坤
  export:
   Slip: 
    summary: 打印预存小票
@@ -35,3 +34,6 @@ PrintInfo:
   remark: 备注
   amount: 总计
   page_name:  开票人 
+  name: 小区名称
+  owner_id: 业主id
+  link: 联系方式

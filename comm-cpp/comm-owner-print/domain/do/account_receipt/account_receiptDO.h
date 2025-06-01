@@ -45,6 +45,8 @@ class AccountReceiptDO
 	CC_SYNTHESIZE(string, amount, Amount);
 	// 物业的名称
 	CC_SYNTHESIZE(string, page_name, Page_name);
+	// 小区名称
+	CC_SYNTHESIZE(string, name, Name);
 
 public:
 	AccountReceiptDO() {
@@ -55,6 +57,7 @@ public:
 		received_amount = "";
 		create_time = "";
 		remark = "";
+		name = "";
 	}
 };
 

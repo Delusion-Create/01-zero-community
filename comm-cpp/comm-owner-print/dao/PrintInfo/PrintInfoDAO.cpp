@@ -24,9 +24,17 @@
 std::string PrintInfoDAO::queryConditionBuilder(const PrintInfoQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
-	if (query->ar_id) {
-		sqlCondition << " AND `ar_id`=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->ar_id.getValue(""));
+	if (query->owner_name) {
+		sqlCondition << " AND account_receipt.owner_name=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->owner_name.getValue(""));
+	}
+	if (query->owner_id) {
+		sqlCondition << " AND account_receipt.owner_id=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->owner_id.getValue(""));
+	}
+	if (query->link) {
+		sqlCondition << " AND account_receipt.link=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
 	}
 	return sqlCondition.str();
 }
@@ -34,7 +42,15 @@ std::string PrintInfoDAO::queryConditionBuilder(const PrintInfoQuery::Wrapper& q
 uint64_t PrintInfoDAO::count(const PrintInfoQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM account_receipt";
+	string sql = R"(
+		SELECT 
+			COUNT(*)
+		FROM
+			account_receipt
+		LEFT JOIN account ON account.acct_id=account_receipt.acct_id 
+		LEFT JOIN fee_print_page ON fee_print_page.community_id=account_receipt.community_id
+		LEFT JOIN s_community ON account_receipt.community_id=s_community.community_id
+	)";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -44,20 +60,24 @@ uint64_t PrintInfoDAO::count(const PrintInfoQuery::Wrapper& query)
 std::list<AccountReceiptDO> PrintInfoDAO::selectWithPage(const PrintInfoQuery::Wrapper& query) {
 	SqlParams params;
 	string sql = R"(
-		SELECT 
-				ar.ar_id,
-				ar.create_time,
-				(SELECT a.acct_name FROM account a WHERE a.acct_id = ar.acct_id) AS acct_name,
-				(SELECT a.acct_type FROM account a WHERE a.acct_id=ar.acct_id) AS acct_type,
-				ar.owner_name,
-				ar.receivable_amount,
-				ar.prime_rate,
-				(SELECT a.amount FROM account a WHERE a.acct_id=ar.acct_id) AS acct_amount,
-				ar.remark,
-				ar.received_amount,
-				(SELECT fpp.page_name FROM fee_print_page fpp WHERE fpp.community_id = ar.community_id) AS  page_name
-		FROM 
-			account_receipt ar 
+		SELECT
+			account_receipt.ar_id,
+			account_receipt.create_time,
+			account.acct_name,
+			account.acct_type,
+			account_receipt.owner_name,
+			account_receipt.receivable_amount,
+			account_receipt.prime_rate,
+			account.amount,
+			account_receipt.remark,
+			account_receipt.received_amount,
+			fee_print_page.page_name,
+			s_community.name
+		FROM
+			account_receipt
+		LEFT JOIN account ON account.acct_id=account_receipt.acct_id 
+		LEFT JOIN fee_print_page ON fee_print_page.community_id=account_receipt.community_id
+		LEFT JOIN s_community ON account_receipt.community_id=s_community.community_id
     )";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);

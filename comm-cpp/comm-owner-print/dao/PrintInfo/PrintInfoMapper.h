@@ -43,6 +43,7 @@ public:
 		data.setRemark(resultSet->getString(9));
 		data.setReceived_amount(resultSet->getString(10));
 		data.setPage_name(resultSet->getString(11));
+		data.setName(resultSet->getString(12));
 		return data;
 	}
 };

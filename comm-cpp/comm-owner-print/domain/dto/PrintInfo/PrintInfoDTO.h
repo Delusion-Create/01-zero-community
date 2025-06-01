@@ -42,6 +42,8 @@ class PrintInfoDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, amount, ZH_WORDS_GETTER("PrintInfo.field.amount"));
 	// 开票人
 	API_DTO_FIELD_DEFAULT(String, page_name, ZH_WORDS_GETTER("PrintInfo.field.page_name"));
+	// 小区名称
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("PrintInfo.field.name"));
 };
 
 /**
