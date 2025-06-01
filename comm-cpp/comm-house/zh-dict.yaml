@@ -130,3 +130,45 @@ houseselect:
   floor_num: 楼栋号
   unit_num: 单元号
   layer_num: 楼层
+﻿car:
+ query-by-cat_num:
+  summary: 查询车辆信息
+ get:
+  state: 车位状态 出售S，出租H ，空闲F
+  summary: 查询所有车位
+ field:
+  car_num: 车牌号
+  car_type: 车牌类型
+  lease_type: 车辆类型
+  car_color: 颜色
+  name: 业主姓名
+  num: 车位编号
+  room_num: 房屋号
+  member_num: 成员车辆数
+  valid_time: 有效时间
+  state: 状态
+  remark: 备注
+owner:
+ field:
+  id: 业主id
+  face: 业主人脸
+  img-url: 图片src
+  name: 业主姓名
+  sex: 性别
+  link: 联系方式
+  id_card: 身份证号
+  address: 业主地址
+  context: 报修名称
+  house_num: 房屋数
+  owner_member_num: 业主成员数量
+  car_number: 车辆数
+  contract_num: 合同数
+  complaint_num: 投诉数
+  repair_num: 报修数
+  key: 门禁钥匙
+  room_num: 房屋编号
+  amount_owed: 欠费
+ get:
+  summary: 获取业主列表
+
+

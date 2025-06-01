@@ -85,4 +85,23 @@ void Router::createSampleRouter()
 	// ��WebSocket������
 	router->addController(WSContorller::createShared());
 }
+	//#TIP :ϵͳ��չ·�ɶ��壬д���������
+	ROUTER_SIMPLE_BIND(CarController);
+	ROUTER_SIMPLE_BIND(OwnerController);
+
+}
+#ifdef HTTP_SERVER_DEMO
+void Router::createSampleRouter()
+{
+	// ��ʾ��������
+	ROUTER_SIMPLE_BIND(SampleController);
+	// ���û�������
+	ROUTER_SIMPLE_BIND(UserController);
+	// ���ļ�������
+	ROUTER_SIMPLE_BIND(FileController);
+	
+	// ��WebSocket������
+	router->addController(WSContorller::createShared());
+}
+}
 #endif

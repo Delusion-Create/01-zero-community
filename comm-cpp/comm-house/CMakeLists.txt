@@ -14,9 +14,7 @@ include_directories ("./")
 include_directories ("../lib-oatpp/include")
 include_directories ("../lib-mysql/include")
 include_directories ("../lib-common/include")
-=======
-include_directories ("${CMAKE_CURRENT_SOURCE_DIR}/domain")
-<<<<<<< c1
+
 
 # 链接库路径，程序运行的时候也在这里找
 link_directories (${PROJECT_BINARY_DIR}/lib-oatpp)
