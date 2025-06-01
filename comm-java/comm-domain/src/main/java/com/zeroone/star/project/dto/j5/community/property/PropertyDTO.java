@@ -19,7 +19,7 @@ import javax.validation.constraints.Pattern;
 @Data
 public class PropertyDTO{
 
-    @ApiModelProperty(value="房屋产权ID", example = "102022122430650861",required = true)
+    @ApiModelProperty(value="房屋产权ID", example = "1928667430155063296",required = true)
     private  String prrId;
 
     @ApiModelProperty(value = "姓名",example = "Jungle",required = true)
@@ -39,18 +39,18 @@ public class PropertyDTO{
     private String address;
 
 
-    @ApiModelProperty(value = "小区Id",example = "111222333444556566",required = true)
+    @ApiModelProperty(value = "小区Id",example = "2023052267100146",required = true)
     private String communityId;
 
 
-    @ApiModelProperty(value = "楼栋名",example = "一号楼",required = true)
+    @ApiModelProperty(value = "楼栋名",example = "1栋",required = true)
     private String floorName;
 
 
-    @ApiModelProperty(value = "单元编号",example = "一单元",required = true)
+    @ApiModelProperty(value = "单元编号",example = "1",required = true)
     private String unitNum;
 
-    @ApiModelProperty(value = "房屋编号",example = "一号房",required = true)
+    @ApiModelProperty(value = "房屋编号",example = "1001",required = true)
     private String roomNum;
 
     @ApiModelProperty(value = "对象ID",example = "772023061990824972",required = true)

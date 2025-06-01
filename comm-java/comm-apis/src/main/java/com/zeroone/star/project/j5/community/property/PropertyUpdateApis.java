@@ -45,6 +45,7 @@ public interface PropertyUpdateApis {
      */
     JsonVO<String> checkProperty(@ApiParam(value = "产权登记Id", required = true)String prrId
             ,@ApiParam(value = "审核状态", required = true)String state
-            ,String remark);
+            ,String remark
+            ,@ApiParam(value = "小区Id", required = true)String communityId);
 
 }

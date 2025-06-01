@@ -40,18 +40,18 @@ public class AddPropertyDTO {
     private String address;
 
 
-    @ApiModelProperty(value = "小区Id",example = "111222333444556566",required = true)
+    @ApiModelProperty(value = "小区Id",example = "2023052267100146",required = true)
     private String communityId;
 
 
-    @ApiModelProperty(value = "楼栋名",example = "一号楼",required = true)
+    @ApiModelProperty(value = "楼栋名",example = "1栋",required = true)
     private String floorName;
 
 
-    @ApiModelProperty(value = "单元编号",example = "一单元",required = true)
+    @ApiModelProperty(value = "单元编号",example = "1",required = true)
     private String unitNum;
 
-    @ApiModelProperty(value = "房屋编号",example = "一号房",required = true)
+    @ApiModelProperty(value = "房屋编号",example = "1001",required = true)
     private String roomNum;
 
     @Pattern(regexp = "是|否", message = "缴费状态只能为   是|否")
@@ -74,35 +74,8 @@ public class AddPropertyDTO {
     @ApiModelProperty(value = "对象ID",example = "772023061990824972",required = true)
     private String objId;
 
-/*    @Pattern(regexp = "0|1|2", message = "状态只能是:0 未审核  1 审核通过  2 审核拒绝")
-    @ApiModelProperty(value = "审核状态",example = "0")
-    private String state;*/
 
 
-/*    @Pattern(regexp = "ADD|MOD|DEL", message = "数据状态，添加ADD，修改MOD 删除DEL")
-    @ApiModelProperty(value = "数据状态",example = "MOD")
-    private String operate;*/
-
-
-/*     @ApiModelProperty(value = "房屋Id",example = "111222333444556566")
-    private String roomId;*/
-
-
-
-/*    @ApiModelProperty(value = "楼栋编号",example = "1")
-    private String floorNum;*/
-
-
-    //@NotBlank(message = "楼号Id不能为空")
-
-/*    @ApiModelProperty(value = "楼号Id",example = "1311")
-    private String floorId;*/
-
-/*    @ApiModelProperty(value = "单元Id",example = "1")
-    private String unitId;*/
-
-/*    @ApiModelProperty(value = "单元编号",example = "一单元")
-    private String unitNum;*/
 
 /*    @Pattern(regexp = "001|002|003|004", message = " 材料状态只能为这些值:001身份证   002购房合同   003维修基金   004契税")
     @ApiModelProperty(value = "材料类型",example = "001")
