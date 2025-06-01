@@ -416,7 +416,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		// 二维码保存位置
 		std::string filepath = "QR_Code.jpg";
 		// 生成二维码到文件
-		std::string url = "www.baidu.com";
+		std::string url = "https://ys.mihoyo.com/?utm_source=backup307&from_channel=backup307#/";
 		int QRCode_Y = 145;
 		// 设置二维码保存的地址以及二维码的长和宽
 		bool success = PdfComponent::genPictureCodeToFile(filepath, 21,21, url, "QRCode");
