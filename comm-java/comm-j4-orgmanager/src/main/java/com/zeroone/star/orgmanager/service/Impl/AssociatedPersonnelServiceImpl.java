@@ -68,36 +68,29 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
             query.setYear(now.getYear());
             query.setMonth(now.getMonthValue());
         }
-
         // 计算当月天数
         YearMonth yearMonth = YearMonth.of(query.getYear(), query.getMonth());
         query.setDaysInMonth(yearMonth.lengthOfMonth());
-
         // 创建 MyBatis-Plus 分页对象
         Page<PersonnelSchedulingVO> page = new Page<>(
                 query.getPageIndex(),  // 继承自 PageQuery
                 query.getPageSize()    // 继承自 PageQuery
         );
-
         // 执行分页查询
         IPage<PersonnelSchedulingVO> result = schedulingTableMapper.selectAttendanceSchedule(page, query);
-
         // 处理查询结果
         List<PersonnelSchedulingVO> records = result.getRecords();
         if (CollectionUtils.isNotEmpty(records)) {
             // 按员工ID分组，构建日历视图
             Map<String, List<PersonnelSchedulingVO>> staffScheduleMap = records.stream()
                     .collect(Collectors.groupingBy(PersonnelSchedulingVO::getStaffId));
-
             // 日期格式化器
             DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             ZoneId zoneId = ZoneId.systemDefault();
-
             // 重新构建返回结果
             List<PersonnelSchedulingVO> processedRecords = new ArrayList<>();
             staffScheduleMap.forEach((staffId, schedules) -> {
                 PersonnelSchedulingVO staffVO = schedules.get(0);
-
                 // 构建员工完整排班详情，处理日期格式转换
                 Map<String, String> scheduleDetails = schedules.stream()
                         .filter(vo -> vo.getAttendanceDate() != null) // 过滤空日期
@@ -111,15 +104,12 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
                                 PersonnelSchedulingVO::getScheduleTime,
                                 (existing, replacement) -> existing // 处理重复日期的策略
                         ));
-
                 staffVO.setScheduleDetails(scheduleDetails);
                 processedRecords.add(staffVO);
             });
-
             // 更新结果记录
             result.setRecords(processedRecords);
         }
-
         // 转换为自定义分页对象
         PageDTO<PersonnelSchedulingVO> pageResult = new PageDTO<>();
         pageResult.setPageIndex(result.getCurrent());
