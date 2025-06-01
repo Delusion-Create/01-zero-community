@@ -158,7 +158,6 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 	return res;
 }
 
-
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintInfoController::execExportPrintRpt(const PrintInfoQuery::Wrapper& query) {
 	// 定义一个service
 	PrintInfoService service;
@@ -175,10 +174,8 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		// 将realData转为从数据库查到的值
 		auto dto = static_cast<PrintInfoPageDTO::Wrapper*>(realData);
 		auto dto_stat = *(*dto)->rows;
-		if (dto_stat.empty()) {
-			return;
-		}
 		auto statItem = dto_stat.back();
+		
 		// 表格 y 的当前位置
 		int curX = 15;
 		// 表格 x 的当前位置
@@ -206,7 +203,6 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 			pdf->drawText(content[i].as<std::string>(), t, curY, page);
 		}
 		curY -= excelHeightO;
-
 
 		// 编号
 		int num = 1;
@@ -410,7 +406,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		// 开票人
 		starty -= 15;
 		pdf->drawText(content[13] + statItem->page_name, 5, starty, page);
-		starty -= 50;
+		starty -= 62;
 		pdf->drawText(content[14], 0, starty, page);
 		
 		// 二维码保存位置
@@ -419,13 +415,13 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		std::string url = "https://ys.mihoyo.com/?utm_source=backup307&from_channel=backup307#/";
 		int QRCode_Y = 145;
 		// 设置二维码保存的地址以及二维码的长和宽
-		bool success = PdfComponent::genPictureCodeToFile(filepath, 21,21, url, "QRCode");
+		bool success = PdfComponent::genPictureCodeToFile(filepath, 0,0, url, "QRCode");
 		if (success)
 		{
 			// 加载图片文件
 			HPDF_Image image = HPDF_LoadJpegImageFromFile(pdf->getDoc(), filepath.c_str());
 			// 绘制图片到PDF中 
-			pdf->drawImage(image, 0, 192);
+			pdf->drawImage(image, 0, 180);
 		}
 
 		});
