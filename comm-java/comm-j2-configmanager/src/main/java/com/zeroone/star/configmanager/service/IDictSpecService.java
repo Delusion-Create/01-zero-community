@@ -9,6 +9,7 @@ import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 
 import java.util.List;
 
+
 /**
  * <p>
  *  服务类接口,继承IService,自带了CRUD方法
@@ -18,6 +19,14 @@ import java.util.List;
  * @since 2025-05-19
  */
 public interface IDictSpecService extends IService<DictSpec> {
+
+
+    /**
+     * 新增字典类型
+     * @param dictSpecAddDTO 字典类型信息
+     * @return 是否成功
+     */
+    int saveDictSpec(DictSpecAddDTO dictSpecAddDTO);
 
     /**
      * 分页查询字典类型数据
@@ -30,5 +39,5 @@ public interface IDictSpecService extends IService<DictSpec> {
      * 查询字典类型的所有名称列表
      * @return 字典类型名称列表
      * */
-    List<DictSpecAddDTO> queryListNames();
+    List<DictSpecDTO> queryListNames();
 }

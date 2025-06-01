@@ -45,10 +45,12 @@ public class DictSpecController implements DictSpecApis {
     @ApiOperation(value = "添加字典类型")
     @Override
     public JsonVO<String> addDictSpec(@Validated @RequestBody DictSpecAddDTO addDto) {
-        DictSpec dictSpec = ms.addDtoToDo(addDto);
-        if (service.save(dictSpec))
-            return JsonVO.success(dictSpec.getSpecId());
-        return JsonVO.fail("添加失败");
+        int i = service.saveDictSpec(addDto);
+        if (i == 0)
+            return JsonVO.fail("添加失败");
+        if (i == 2)
+            return JsonVO.fail("名称重复");
+        return JsonVO.success("添加成功");
     }
 
     @PutMapping ("/modify")
@@ -67,22 +69,20 @@ public class DictSpecController implements DictSpecApis {
     @ApiImplicitParam( name = "id", value = "字典类型编号", required = true, dataType = "String" )
     @Override
     public JsonVO<String> deleteDictSpec( String id) {
-        DictSpec dictSpec = service.getById(id);
-        dictSpec.setStatusCd("1");
-        if (service.updateById(dictSpec))
-            return JsonVO.success(id);
+        if (service.removeById(id))
+            return JsonVO.success("删除成功");
         return JsonVO.fail("删除失败");
     }
 
     @GetMapping("/query-names")
     @ApiOperation(value = "查询字典类型名称列表")
     @Override
-    public JsonVO<List<DictSpecAddDTO>> queryListNames() {
-         return JsonVO.success(service.queryListNames());
+    public JsonVO<List<DictSpecDTO>> queryListNames() {
+        return JsonVO.success(service.queryListNames());
     }
 
     @GetMapping("/query-all")
-    @ApiOperation(value = "分页查询字典类型列表")
+    @ApiOperation(value = "查询字典类型列表(条件+分页)")
     @Override
     public JsonVO<PageDTO<DictSpecDTO>> queryAll(@Validated DictSpecQuery condition) {
         return JsonVO.success(service.queryAll(condition));

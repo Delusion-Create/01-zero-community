@@ -5,6 +5,7 @@ import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecAddDTO;
 import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecDTO;
 import org.mapstruct.Mapper;
 
+
 /**
  * <p>
  * 用于将实体类自动转换为DTO类,实现类在target中生成
@@ -24,10 +25,10 @@ public interface MsDictSpecMapper {
     DictSpecDTO dictSpecToDto(DictSpec ddo);
 
     /**
-    * 将实体类转换为Add DTO
-    * @param ddo 实体类
-    * @return 转换结果
-    * */
+     * 将实体类转换为Add DTO
+     * @param ddo 实体类
+     * @return 转换结果
+     * */
     DictSpecAddDTO dictSpecToAddDto(DictSpec ddo);
 
     /**
