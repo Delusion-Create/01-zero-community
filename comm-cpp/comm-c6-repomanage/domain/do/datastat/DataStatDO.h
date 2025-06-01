@@ -212,7 +212,6 @@ public:
 // 给DatastatFeeDetailDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<DatastatFeeDetailDO> PtrDatastatFeeDetailDO;
 
-
 /**
  * 收缴情况数据库实体类
  */

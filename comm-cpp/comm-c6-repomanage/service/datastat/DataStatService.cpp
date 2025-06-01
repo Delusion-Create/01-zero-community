@@ -363,6 +363,7 @@ DatastatFeeDetailPageDTO::Wrapper DatastatFeeDetailService::listAll(const Datast
 	for (DatastatFeeDetailDO sub : result)
 	{
 		auto dto = DatastatFeeDetailDTO::createShared();
+
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, house, Room_name, ow, Name, qianfei, Qianfei, wuye, Wuye, yajin, Yajin, tingche, Tingche, meiqi, Meiqi);
 
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, qunuan, Qunuan, weixiu, Weixiu, fuwu, Fuwu, qita, Qita, shuifei, Shuifei, dianfei, Dianfei, zujin, Zujin, gongtan, Gongtan);

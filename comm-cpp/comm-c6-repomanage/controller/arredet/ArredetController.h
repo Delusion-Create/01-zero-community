@@ -48,7 +48,7 @@ public: // 定义接口
 
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/arredetQuery", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/arredet/arredetQuery", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, ArredetQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -69,7 +69,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "deadlinetime", ZH_WORDS_GETTER("arredet.deadlinetime"), "5", false);
 	}
 	// 定义端点
-	ENDPOINT(API_M_GET, "/reportmanage/arredetExport", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/arredet/arredetExport", downloadFile, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return execDownloadFile(filename);
 	}
 

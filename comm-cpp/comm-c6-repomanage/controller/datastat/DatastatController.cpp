@@ -36,6 +36,7 @@
 bool validateDateFormat(const std::string& date);
 bool validateCommunityId(const std::string& communityId);
 bool validateCommunityName(const std::string& communityName);
+std::string cleanExcelSheetTitle(const std::string& title);
 
 ExpenseStatPageJsonVO::Wrapper DatastatController::execQueryExpenseStat(const ExpenseStatQuery::Wrapper& query) {
     auto jvo = ExpenseStatPageJsonVO::createShared();
@@ -524,6 +525,18 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     DatastatFeeDetailService service;
     // 查询数据
     auto result = service.listAll(query);
+
+    // 获取原始工作表名称
+    std::string originalTitle = ZH_WORDS_GETTER("datastat.field.module1.mudule_name");
+
+    // 清理工作表名称，移除非法字符并截断过长的名称
+    std::string cleanTitle = cleanExcelSheetTitle(originalTitle);
+
+    // 如果清理后的名称为空，使用默认名称
+    if (cleanTitle.empty()) {
+        cleanTitle = "Sheet1";
+    }
+
     // 将数据写入到Excel中
     auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module1.mudule_name"),
         [result](ExcelComponent* ex) {
@@ -565,18 +578,23 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
                 ex->setCellValue(row, col++, std::to_string(item->dianfei));
                 ex->setCellValue(row, col++, std::to_string(item->zujin));
                 ex->setCellValue(row, col++, std::to_string(item->gongtan));
+
                 ex->setRowProperties(row++);
             }
         });
+
     // 组装下发数据
     const char* charData = reinterpret_cast<const char*>(buff.data());
     auto fstring = String(charData, buff.size());
+
     // 创建响应头
     auto response = createResponse(Status::CODE_200, fstring);
+
     // 设置响应头信息
     std::string filename = "rp-datastat-fee-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
     response->putHeader("Content-Disposition", "attachment; filename=" + filename);
     response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
     // 影响成功结果
     return response;
 }
@@ -871,4 +889,33 @@ bool validateCommunityName(const std::string& communityName) {
     }
 
     return true;
+}
+
+// 清理Excel工作表名称的辅助函数
+std::string cleanExcelSheetTitle(const std::string& title) {
+    // 定义Excel工作表名称中的非法字符
+    const std::string invalidChars = R"([\]/?*:")";
+
+    // 移除非法字符
+    std::string cleanTitle;
+    std::copy_if(title.begin(), title.end(),
+        std::back_inserter(cleanTitle),
+        [&invalidChars](char c) {
+            return invalidChars.find(c) == std::string::npos;
+        });
+
+    // 截断过长的名称（Excel限制为31个字符）
+    if (cleanTitle.length() > 31) {
+        cleanTitle = cleanTitle.substr(0, 31);
+    }
+
+    // 移除首尾的单引号
+    if (!cleanTitle.empty() && cleanTitle.front() == '\'') {
+        cleanTitle.erase(0, 1);
+    }
+    if (!cleanTitle.empty() && cleanTitle.back() == '\'') {
+        cleanTitle.pop_back();
+    }
+
+    return cleanTitle;
 }

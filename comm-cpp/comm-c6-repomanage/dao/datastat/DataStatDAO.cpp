@@ -2592,6 +2592,8 @@ std::list<DatastatFeeDetailDO> DatastatFeeDetailDAO::selectWithPage(const Datast
 
 
 
+
+
 //收缴情况实现--------------------
 std::string DatastatChargeDetailDAO::queryConditionBuilder(const DatastatChargeDetailQuery::Wrapper& query, SqlParams& params)
 {

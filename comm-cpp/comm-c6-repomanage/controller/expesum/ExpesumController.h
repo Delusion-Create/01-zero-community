@@ -31,7 +31,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "roomIds", ZH_WORDS_GETTER("fee-summary.field.roomIds"), "1001", false);
     }
     // 分页查询接口处理
-    ENDPOINT(API_M_GET, "/reportmanage/buildingRatesQuery", queryBuildingRates,
+    ENDPOINT(API_M_GET, "/reportmanage/expesum/buildingRatesQuery", queryBuildingRates,
         QUERIES(QueryParams, params))
     {
         API_HANDLER_QUERY_PARAM(query, BuildingRateQuery, params);
@@ -52,7 +52,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingIds", ZH_WORDS_GETTER("fee-summary.field.buildingIds"), "A1,B2", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "roomIds", ZH_WORDS_GETTER("fee-summary.field.roomIds"), "1001", false);
     }
-    ENDPOINT(API_M_GET, "/reportmanage/feeItemRatesQuery", queryFeeItemRates,
+    ENDPOINT(API_M_GET, "/reportmanage/expesum/feeItemRatesQuery", queryFeeItemRates,
         QUERIES(QueryParams, params))
     {
         API_HANDLER_QUERY_PARAM(query, FeeItemRateQuery, params);
@@ -93,7 +93,7 @@ public:
 
 	}
 	// 定义查询接口
-	ENDPOINT(API_M_GET, "/reportmanage/expesumQuery", queryExpesum, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/reportmanage/expesum/expesumQuery", queryExpesum, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
 	{
 		//解析查询参数
 		API_HANDLER_QUERY_PARAM(query, ExpeSumQuery, params);
@@ -117,7 +117,7 @@ public:
 
 	}
 	//定义导出接口
-	ENDPOINT(API_M_GET, "/reportmanage/expesumExport", exportExpesum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/reportmanage/expesum/expesumExport", exportExpesum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(exportQuery, ExpeSumQuery, queryParams);
 		return execExport(exportQuery);

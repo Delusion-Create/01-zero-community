@@ -291,6 +291,7 @@ public:
 	std::list<DatastatFeeDetailDO> selectWithPage(const DatastatFeeDetailQuery::Wrapper& query);
 };
 
+
 /**
  * 欠费明细数据库操作实现
  */
