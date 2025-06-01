@@ -11,6 +11,9 @@
 // 添加合同收费数据传输对象
 class ContractpayAddDTO : public oatpp::DTO {
 	DTO_INIT(ContractpayAddDTO, DTO);
+
+	// 合同信息字段，还做外面那个分页查询的话就还会再用，到时候再复制粘贴出去
+	/*
 	// 合同编码
 	API_DTO_FIELD_DEFAULT(String, contract_code, ZH_WORDS_GETTER("contractpay.field.code"));
 	// 合同名称
@@ -25,6 +28,27 @@ class ContractpayAddDTO : public oatpp::DTO {
 	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("contractpay.field.start_time"));
 	// 合同结束时间
 	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("contractpay.field.end_time"));
+	*/
+	
+	// 合同费用字段
+	// 费用项目
+	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("contractpay.newfield.fee_name"));
+	// 费用标志
+	API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("contractpay.newfield.fee_flag"));
+	// 费用类型
+	API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("contractpay.newfield.fee_type_cd"));
+	// 应收金额（固定费用）
+	API_DTO_FIELD_DEFAULT(String, additional_amount, ZH_WORDS_GETTER("contractpay.newfield.additional_amount"));
+	// 创建时间
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("contractpay.newfield.create_time"));
+	// 开始时间
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("contractpay.newfield.start_time"));
+	// 结束时间
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("contractpay.newfield.end_time"));
+	// 每平单价
+	API_DTO_FIELD_DEFAULT(String, square_price, ZH_WORDS_GETTER("contractpay.newfield.square_price"));
+	// 状态
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("contractpay.newfield.state"));
 };
 
 // 合同收费分页数据传输对象
