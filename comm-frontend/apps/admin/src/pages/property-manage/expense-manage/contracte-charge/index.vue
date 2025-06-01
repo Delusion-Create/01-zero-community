@@ -6,13 +6,19 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
+// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+
 interface 合同收费_列表数据 {
-	合同名称: string;
 	合同编号: string;
 	父合同编号: string;
+	合同名称: string;
 	合同类型: string;
 	乙方: string;
 	合同金额: string;
@@ -21,14 +27,14 @@ interface 合同收费_列表数据 {
 }
 
 const tableDataItem: 合同收费_列表数据 = {
-	合同编号: "合同编号",
-	父合同编号: "父合同编号",
-	合同类型: "合同类型",
-	乙方: "乙方",
-	合同金额: "合同金额",
-	开始时间: "开始时间",
-	结束时间: "结束时间",
-	合同名称: "合同名称",
+	合同编号: "1234567890",
+	父合同编号: "1234567890",
+	合同名称: "物业服务合同",
+	合同类型: "物业费合同",
+	乙方: "某物业公司",
+	合同金额: "10000.00",
+	开始时间: "2025-01-01",
+	结束时间: "2025-12-31",
 };
 /** 表格数据 */
 const tableData = ref<合同收费_列表数据[]>(
@@ -110,10 +116,10 @@ async function handleCurrentPageChange(currentPage: number) {
 
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [],
-	pagination: pagination.value,
+	...defaultPureTableProps, // 基础配置
+	data: tableData.value, // 表格数据
+	columns: [], // 动态列配置
+	pagination: pagination.value, // 分页配置
 });
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
@@ -182,6 +188,82 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: "add" | "edit" | "info";
+}
+
+const { mode, modeText, setMode, isAdd } = useMode();
+
+/** 表单组件需要的props */
+const formProps: ExpenseItemSettingFormProps = {
+	form: defaultForm,
+};
+
+/** 打开弹框 */
+function openDialog({ mode }: OpenDialogParams) {
+	setMode(mode);
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			费用类型: "物业费",
+			收费项目: "水费历史欠费",
+			合同状态: "待审核",
+			计费起始时间: "2023-01-01",
+			计费结束时间: "2023-12-31",
+		},
+	};
+
+	addDialog({
+		...defaultAddDialogParams,
+		title: `${modeText.value}合同收费`,
+		props: isAdd.value ? formProps : testEditProps,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		footerButtons: [
+			{
+				label: "取消",
+				type: "info",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					console.log(options, index, button);
+					closeDialog(options, index);
+				},
+			},
+
+			{
+				label: "重置",
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: "确定",
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
+						if (res) {
+							// 提交成功
+							console.log("提交成功", res);
+							closeDialog(options, index);
+						} else {
+							// 提交失败
+							console.log("提交失败");
+						}
+					});
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
@@ -193,8 +275,11 @@ async function handleSearch() {
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<!-- 表格操作栏组件 -->
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
+
 			<!-- 表格组件 -->
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
