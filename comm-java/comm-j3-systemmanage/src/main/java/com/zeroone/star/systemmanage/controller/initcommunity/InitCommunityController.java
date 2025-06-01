@@ -5,19 +5,23 @@ import com.zeroone.star.project.dto.j3.systemmanage.initcommunity.InitializedCom
 import com.zeroone.star.project.j3.systemmanage.initcommunity.InitCommunityApis;
 import com.zeroone.star.project.query.j3.systemmanage.initcommunity.InitializedCommunityPageQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.systemmanage.service.IInitCommunityService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/systemmanage")
 @Api(tags = "初始化小区")
+@Validated
 public class InitCommunityController implements InitCommunityApis {
+
+    @Autowired
+    IInitCommunityService service;
 
     /**
      * 获取小区列表（分页+条件）
@@ -28,25 +32,23 @@ public class InitCommunityController implements InitCommunityApis {
     @Override
     @GetMapping("/query-coummunities")
     public JsonVO<PageDTO<InitializedCommunityDTO>> queryCommunities(InitializedCommunityPageQuery query) {
-        return null;
+        return service.listAll(query);
     }
 
     /**
      * 格式化数据
      * @param communityId 小区ID
-     * @param userId 当前用户ID（dev）
      * @param password 用户密码
      * @return
      */
     @ApiOperation("格式化数据")
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "communityId",value = "小区ID",required = true),
-            @ApiImplicitParam(name = "userId",value = "用户ID",required = true),
-            @ApiImplicitParam(name = "password",value = "用户密码",required = true)
+            @ApiImplicitParam(name = "communityId",value = "小区ID",required = true,example = "2024021911282483"),
+            @ApiImplicitParam(name = "password",value = "用户密码",required = true,example = "admin")
     })
     @Override
     @DeleteMapping("/remove-data")
-    public JsonVO<String> removeData(String communityId, String userId, String password) {
-        return null;
+    public JsonVO<String> removeData(String communityId, String password) {
+        return service.removeData(communityId,password);
     }
 }
