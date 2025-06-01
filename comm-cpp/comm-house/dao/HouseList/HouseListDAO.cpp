@@ -47,7 +47,9 @@ std::list<HouseListDO> HouseListDAO::selectHouseList(const HouseListQuery::Wrapp
         "`building_unit`.`unit_num`, `building_room`.`status_cd`, "
         "(SELECT COUNT(*) FROM `building_owner` WHERE `building_owner`.`user_id`=`building_room`.`user_id`) AS owner_count, "
         "(SELECT COUNT(*) FROM `owner_car` WHERE `owner_car`.`owner_id` IN "
-        "(SELECT `owner_id` FROM `building_owner` WHERE `building_owner`.`user_id`=`building_room`.`user_id`)) AS car_count "
+        "(SELECT `owner_id` FROM `building_owner` WHERE `building_owner`.`user_id`=`building_room`.`user_id`)) AS car_count, "
+        "(SELECT COUNT(*) FROM `complaint` WHERE `complaint`.`owner_id` IN "
+        "(SELECT `owner_id` FROM `building_owner` WHERE `building_owner`.`user_id`=`building_room`.`user_id`)) AS complaint_count "
         "FROM `building_room` "
         "LEFT JOIN `building_unit` ON `building_room`.`unit_id`=`building_unit`.`unit_id` "
         "LEFT JOIN `f_floor` ON `building_unit`.`floor_id`=`f_floor`.`floor_id` ";
