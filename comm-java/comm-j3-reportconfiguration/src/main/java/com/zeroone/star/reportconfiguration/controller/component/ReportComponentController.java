@@ -36,7 +36,7 @@ public class ReportComponentController implements ReportComponentApis {
     @Autowired
     private IReportCustomComponentService rccService;
 
-    @ApiOperation(value = "获取报表组件列表")
+    @ApiOperation(value = "获取报表组件列表(条件+分页)")
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<RCCVO>> queryComponent( RCCQuery query) {
