@@ -204,7 +204,7 @@ bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wr
 	// Í¨¹ýstaff_name²éÑ¯staff_id
 	auto select_staff_id = dao.selectStaffIdByStaffName(data.getRuStaffName());
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
-	if (!select_data || select_data->getPreStaffId() == "-1" ||!select_staff_id ||!select_repair_pool)
+	if (!select_data || select_data->getPreStaffId() == "-1")
 		return nullptr;
 	data.setEndTime(SimpleDateTimeFormat::format());
 
