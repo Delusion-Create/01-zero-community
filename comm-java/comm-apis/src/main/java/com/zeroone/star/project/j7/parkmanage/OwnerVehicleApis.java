@@ -50,7 +50,7 @@ public interface OwnerVehicleApis {
      * @param query
      * @return
      */
-    JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query);
+    JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(String carId);
 
 
     /**

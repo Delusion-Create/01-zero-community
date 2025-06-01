@@ -31,7 +31,7 @@ public class VehicleDO {
     private String remark; // 备注
     private String status; // 状态名称 (从字典表获取)
     private String memberVehicle; // 成员车辆数量 (从子查询获取，可能需要转换为其他类型)
-    private String room; // 房屋号 (TODO: 需要关联获取)
+    private String room; // 房屋号
     private String bId; // building_owner_room_rel ID或其他用途
     private String idCard; // 业主身份证号
     private String carType; // 车辆类型编码
@@ -47,5 +47,4 @@ public class VehicleDO {
     private String userId;//  用户ID
     private String createTime;//创建时间
 
-    // TODO: 核对并添加其他数据库中导出所需但未在此列出的字段
 } 

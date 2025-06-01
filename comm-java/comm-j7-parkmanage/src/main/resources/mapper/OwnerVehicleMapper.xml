@@ -67,4 +67,64 @@
             AND pa_id = #{paId}
             AND status_cd = '0'
     </select>
+
+    <!-- 根据业主姓名和手机号查询业主信息 -->
+    <select id="getOwnerByNameAndTel" resultType="com.zeroone.star.parkmanage.entity.BuildingOwner">
+        SELECT member_id, name, link, user_id, community_id
+        FROM building_owner
+        WHERE name = #{name} AND link = #{tel} AND status_cd = '0'
+    </select>
+
+    <!-- 根据停车场区域和车位编号查询车位信息 -->
+    <select id="getParkingSpaceByNums" resultType="com.zeroone.star.parkmanage.entity.ParkingSpace">
+        SELECT ps.ps_id, ps.num, ps.state, ps.parking_type, ps.pa_id
+        FROM parking_space ps
+                 JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        WHERE pa.num = #{areaNum} AND ps.num = #{spaceNum} AND ps.status_cd = '0' AND pa.status_cd = '0'
+    </select>
+
+    <!-- 查询同一辆车在同一车位的所有历史记录 -->
+    <select id="findCarHistoryByCarNumAndPsId" resultType="com.zeroone.star.parkmanage.entity.OwnerCar">
+        SELECT 
+            oc.*,
+            ps.num as spaceNum,
+            pa.num as areaNum
+        FROM 
+            owner_car oc
+            LEFT JOIN parking_space ps ON oc.ps_id = ps.ps_id
+            LEFT JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        WHERE 
+            oc.car_num = #{carNumber}
+            AND oc.ps_id = #{psId}
+        ORDER BY 
+            oc.create_time DESC
+    </select>
+
+    <!-- 根据车牌号和车位ID查询车辆记录 -->
+    <select id="findCarByCarNumAndPsId" resultType="com.zeroone.star.parkmanage.entity.OwnerCar">
+        SELECT 
+            oc.*,
+            ps.num as spaceNum,
+            pa.num as areaNum
+        FROM 
+            owner_car oc
+            LEFT JOIN parking_space ps ON oc.ps_id = ps.ps_id
+            LEFT JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        WHERE 
+            oc.car_num = #{carNumber}
+            AND oc.ps_id = #{psId}
+    </select>
+
+    <!-- 插入业务车辆记录 -->
+    <insert id="insertBusinessOwnerCar" parameterType="com.zeroone.star.parkmanage.entity.BusinessOwnerCar">
+        INSERT INTO business_owner_car (
+            member_id, owner_id, car_id, ps_id, car_num, car_type, car_type_cd,
+            car_brand, car_color, start_time, end_time, community_id, operate,
+            b_id, create_time, state, lease_type, user_id
+        ) VALUES (
+            #{memberId}, #{ownerId}, #{carId}, #{psId}, #{carNum}, #{carType}, #{carTypeCd},
+            #{carBrand}, #{carColor}, #{startTime}, #{endTime}, #{communityId}, #{operate},
+            #{bId}, DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'), #{state}, #{leaseType}, #{userId}
+        )
+    </insert>
 </mapper> 

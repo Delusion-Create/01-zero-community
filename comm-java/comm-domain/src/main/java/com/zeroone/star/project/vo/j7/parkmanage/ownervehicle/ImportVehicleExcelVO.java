@@ -41,5 +41,5 @@ public class ImportVehicleExcelVO {
     private String parkingLotType;
 
     @ApiModelProperty(value = "车位状态", example = "S")
-    private String leaseType;
+    private String status;
 } 

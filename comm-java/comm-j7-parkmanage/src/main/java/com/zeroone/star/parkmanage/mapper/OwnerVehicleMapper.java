@@ -1,17 +1,12 @@
 package com.zeroone.star.parkmanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.parkmanage.entity.OwnerCar;
-import com.zeroone.star.parkmanage.entity.VehicleDO;
+import com.zeroone.star.parkmanage.entity.*;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
-import com.zeroone.star.parkmanage.entity.BuildingOwner;
-import com.zeroone.star.parkmanage.entity.ParkingSpace;
-import com.zeroone.star.parkmanage.entity.ParkingArea;
-import com.zeroone.star.parkmanage.entity.COrders;
-import com.zeroone.star.parkmanage.entity.UnitemLog;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Param;
+import java.util.List;
 
 @Mapper
 public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
@@ -109,11 +104,59 @@ public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
     ParkingSpace getParkingSpaceByNumAndPaId(@Param("num") String num, @Param("paId") String paId);
 
     /**
+     * 根据车牌号查询车辆记录列表
+     * @param carNumber 车牌号
+     * @return 车辆记录列表
+     */
+    @Select("SELECT oc.*, ps.num as spaceNum, pa.num as areaNum FROM owner_car oc " +
+            "LEFT JOIN parking_space ps ON oc.ps_id = ps.ps_id " +
+            "LEFT JOIN parking_area pa ON ps.pa_id = pa.pa_id " +
+            "WHERE oc.car_num = #{carNumber} " +
+            "AND oc.status_cd = '0' " +
+            "ORDER BY oc.create_time DESC")
+    List<OwnerCar> findCarsByCarNum(@Param("carNumber") String carNumber);
+
+    /**
+     * 根据车牌号和车位ID查询车辆的所有历史记录
+     * @param carNumber 车牌号
+     * @param psId 车位ID
+     * @return 车辆历史记录列表
+     */
+    List<OwnerCar> findCarHistoryByCarNumAndPsId(@Param("carNumber") String carNumber, @Param("psId") String psId);
+
+    /**
+     * 插入业务车辆记录
+     * @param businessOwnerCar 业务车辆记录
+     * @return 影响行数
+     */
+    int insertBusinessOwnerCar(BusinessOwnerCar businessOwnerCar);
+
+    /**
+     * 获取指定车牌号的最后一条有效记录
+     * @param carNum 车牌号
+     * @return 最后一条有效记录
+     */
+    @Select("SELECT * FROM owner_car WHERE car_num = #{carNum} AND status_cd = '0' ORDER BY create_time DESC LIMIT 1")
+    OwnerCar getLastValidCarByCarNum(@Param("carNum") String carNum);
+
+    @Select("SELECT * FROM owner_car WHERE car_num = #{carNum} AND status_cd = '0'")
+    OwnerCar getCarInfoByCarNum(String carNumber);
+
+    /**
      * 根据车牌号和业主ID查询车辆信息
      * @param carNumber 车牌号
      * @param memberId 业主ID
      * @return OwnerCar 车辆信息，如果不存在则返回 null
      */
-    @Select("SELECT * FROM owner_car WHERE car_num = #{carNumber} AND member_id = #{memberId}")
+    @Select("SELECT * FROM owner_car WHERE car_num = #{carNumber} AND member_id = #{memberId} AND status_cd = '0'")
     OwnerCar getCarByNumberAndOwner(String carNumber, String memberId);
+
+    /**
+     * 根据车牌号和车位ID查询有效的、未释放的车辆记录
+     * @param carNumber 车牌号
+     * @param psId 车位ID
+     * @return OwnerCar 车辆记录，如果不存在或状态不符则返回 null
+     */
+    @Select("SELECT * FROM owner_car WHERE car_num = #{carNumber} AND ps_id = #{psId} AND status_cd = '0' AND state = '1001'")
+    OwnerCar getActiveCarByCarNumAndPsId(@Param("carNumber") String carNumber, @Param("psId") String psId);
 }
