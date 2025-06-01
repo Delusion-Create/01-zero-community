@@ -37,4 +37,11 @@ public interface IRenovationService extends IService<RoomRenovation> {
      * @return 审核结果
      */
     boolean updateStatus(String rId, String state, String examineRemark);
+
+    /**
+     * 修改装修
+     * @param entity 装修实体类
+     * @return 修改结果
+     */
+    boolean updateRenoById(RoomRenovation entity);
 }

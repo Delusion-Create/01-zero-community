@@ -50,7 +50,6 @@ public class RenovationController implements RenovationApis {
     @Override
     public JsonVO<String> addRenovation(@Validated @RequestBody RenovationAddDTO addDto) {
         RoomRenovation roomRenovation = ms.addDtoToRenovation(addDto);
-        roomRenovation.setRoomId("0");
         if(service.save(roomRenovation)) {
             return JsonVO.success(roomRenovation.getRId());
         }
@@ -61,7 +60,7 @@ public class RenovationController implements RenovationApis {
     @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyRenovation(@Validated @RequestBody RenovationDTO modifyDto) {
-        if(service.updateById(ms.DtoToRenovation(modifyDto))) {
+        if(service.updateRenoById(ms.DtoToRenovation(modifyDto))) {
             return JsonVO.success(modifyDto.getRId());
         }
         return JsonVO.fail(null);

@@ -65,12 +65,67 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
     }
 
     @Override
+    public boolean updateRenoById(RoomRenovation entity) {
+        String isViolation = entity.getIsViolation();
+        switch (isViolation){
+            case "是":
+                entity.setIsViolation("Y");
+                break;
+            case "否":
+                entity.setIsViolation("N");
+                break;
+        }
+        String isPostpone = entity.getIsPostpone();
+        switch (isPostpone){
+            case "是":
+                entity.setIsPostpone("Y");
+                break;
+            case "否":
+                entity.setIsPostpone("N");
+                break;
+        }
+        String state = entity.getState();
+        switch (state){
+            case "待审核":
+                entity.setState("1000");
+                break;
+            case "审核不通过":
+                entity.setState("2000");
+                break;
+            case "装修中":
+                entity.setState("3000");
+                break;
+            case "待验收":
+                entity.setState("4000");
+                break;
+            case "验收成功":
+                entity.setState("5000");
+                break;
+            case "验收失败":
+                entity.setState("6000");
+                break;
+        }
+
+        return rm.updateRenoById(entity);
+    }
+
+    @Override
     public boolean updateByRId(String rId) {
         return rm.updateByRId(rId);
     }
 
     @Override
     public boolean updateStatus(String rId, String state, String examineRemark) {
+        switch (state){
+            case "审核通过":
+                state = "3000";
+                break;
+            case "审核不通过":
+                state = "2000";
+                break;
+            default:
+                break;
+        }
         return rm.updateStatus(rId, state, examineRemark);
     }
 
