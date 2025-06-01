@@ -52,24 +52,35 @@ class PureHttp {
 	private httpInterceptorsRequest(): void {
 		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
 		PureHttp.axiosInstance.interceptors.request.use(
-			async (config: PureHttpRequestConfig): Promise<any> => {
+			async function onFulfilled(config: PureHttpRequestConfig): Promise<any> {
 				// 开启进度条动画
 				NProgress.start();
-				// 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
+
+				/**
+				 * 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
+				 * 但是在本次项目中 是不会传递 beforeRequestCallback 函数的
+				 */
 				if (typeof config.beforeRequestCallback === "function") {
 					config.beforeRequestCallback(config);
 					return config;
 				}
+
 				if (PureHttp.initConfig.beforeRequestCallback) {
 					PureHttp.initConfig.beforeRequestCallback(config);
 					return config;
 				}
-				/** 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题） */
+
+				/**
+				 * 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题）
+				 * TODO: 需要看情况补全全部不需要额外token的接口
+				 */
 				const whiteList = ["/refresh-token", "/login"];
+
 				return whiteList.some((url) => config.url.endsWith(url))
 					? config
 					: new Promise((resolve) => {
 							const data = getToken();
+
 							if (data) {
 								const now = new Date().getTime();
 								const expired = parseInt(data.expires) - now <= 0;
@@ -99,7 +110,8 @@ class PureHttp {
 							}
 						});
 			},
-			(error) => {
+
+			function onRejected(error) {
 				return Promise.reject(error);
 			},
 		);
@@ -109,8 +121,9 @@ class PureHttp {
 	private httpInterceptorsResponse(): void {
 		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
 		const instance = PureHttp.axiosInstance;
+
 		instance.interceptors.response.use(
-			(response: PureHttpResponse) => {
+			async function onFulfilled(response: PureHttpResponse) {
 				const $config = response.config;
 				// 关闭进度条动画
 				NProgress.done();
@@ -119,13 +132,15 @@ class PureHttp {
 					$config.beforeResponseCallback(response);
 					return response.data;
 				}
+
 				if (PureHttp.initConfig.beforeResponseCallback) {
 					PureHttp.initConfig.beforeResponseCallback(response);
 					return response.data;
 				}
 				return response.data;
 			},
-			(error: PureHttpError) => {
+
+			function onRejected(error: PureHttpError) {
 				const $error = error;
 				$error.isCancelRequest = Axios.isCancel($error);
 				// 关闭进度条动画
