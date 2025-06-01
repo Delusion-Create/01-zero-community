@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.zeroone.star.building.mapper.BusinessFloorMapper">
 
-    <!-- 根据 communityId 和 floor_id 查询并映射为 BusinessFloorDTO -->
+    <!-- 根据 communityId 和 floorId 查询并映射为 BusinessFloorDTO -->
     <select id="getFloorNumByCommunityIdAndFloorId" resultType="com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO">
         SELECT
             floor_num AS floorNum
@@ -18,9 +18,7 @@
         SELECT
             floor_id AS floorId,
             floor_num AS floorNum,
-            `name` AS floorName,
-            seq,
-            community_id AS communityId
+            `name` AS floorName
         FROM
             business_floor
         WHERE

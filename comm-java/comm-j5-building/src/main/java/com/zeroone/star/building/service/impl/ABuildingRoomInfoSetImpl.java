@@ -10,23 +10,25 @@ public class ABuildingRoomInfoSetImpl implements ABuildingRoomInfoSet {
 
     @Override
     public void setInfo_BuildingUnitDTO(BuildingRoomVO info, BuildingUnitDTO buildingUnitDTO) {
-        info.setUnitId(buildingUnitDTO.getUnitId());
-        info.setUnitNum(buildingUnitDTO.getUnitNum());
-        info.setFloorId(buildingUnitDTO.getFloorId());
+        //优化 并注释
+//        info.setUnitId(buildingUnitDTO.getUnitId());
+//        info.setUnitNum(buildingUnitDTO.getUnitNum());
+//        info.setFloorId(buildingUnitDTO.getFloorId());
     }
 
     @Override
     public void setInfo_BusinessFloorDTO(BuildingRoomVO info, BusinessFloorDTO businessFloorDTO) {
-        info.setFloorNum(businessFloorDTO.getFloorNum());
+        //优化 并注释
+        //info.setFloorNum(businessFloorDTO.getFloorNum());
     }
 
 
     @Override
     public void setInfo_BuildingRoomDTO_common(BuildingRoomVO info, BuildingRoomDTO buildingRoomDTO) {
-        //获取共同属性
+        //获取共同属性 优化并注释
         //info.setApartment(buildingRoomDTO.getApartment());
         //info.setBuiltUpArea(buildingRoomDTO.getBuiltUpArea());
-        info.setCommunityId(buildingRoomDTO.getCommunityId());
+        //info.setCommunityId(buildingRoomDTO.getCommunityId());
         //info.setFeeCoefficient(buildingRoomDTO.getFeeCoefficient());
         info.setLayer(buildingRoomDTO.getLayer());
         //info.setRoomArea(buildingRoomDTO.getRoomArea());

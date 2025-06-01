@@ -19,7 +19,7 @@ import java.util.List;
 @Mapper
 public interface BusinessFloorMapper extends BaseMapper<BusinessFloor> {
     /**
-     * 根据 communityId 和 floor_id 获取楼层信息
+     * 根据 communityId 和 floorId 获取楼层信息
      * @param communityId 社区ID
      * @param floorId 楼层ID
      * @return 包含 floorNum 的 BusinessFloorDTO 对象

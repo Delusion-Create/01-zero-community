@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 @Getter
 @Setter
@@ -22,12 +23,15 @@ public class BusinessFloorDTO {
     @NotBlank(message = "楼名称不能为空")
     String floorName;
 
-    @ApiModelProperty(value = "序号", example = "1")
-    String seq;
+//    @ApiModelProperty(value = "序号", example = "1")
+//    String seq;
 
-    @ApiModelProperty(value = "所属社区编号", example = "1")
-    String communityId;
+//    @ApiModelProperty(value = "所属社区编号", example = "1")
+//    String communityId;
 
-     @ApiModelProperty(value = "楼id", example = "1")
-    String floor_id;
+    @ApiModelProperty(value = "楼id", example = "1")
+    String floorId;
+
+    @ApiModelProperty(value = "单元", example = "1")
+    List<BuildingUnitDTO> buildingUnitDTOList;
 }
