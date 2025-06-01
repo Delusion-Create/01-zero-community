@@ -198,7 +198,7 @@ public:
 		// 呼叫执行函数响应结果
 		return executeExportQianfei(QianfeiQuery);
 	}
-    /*          数据统计-3          */    
+	/*              数据统计-3            */
 	//定义欠费明细方式接口描述
 	ENDPOINT_INFO(queryFeeDetaile) {
 		// 定义接口标题
@@ -210,9 +210,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "1001", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.room_name"), "1001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.name"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.link"), "", false);
 	}
 	//处理
 	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileQuery", queryFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -230,12 +230,12 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.house"), "1001", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.ow"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_name", ZH_WORDS_GETTER("datastat.field.module1.room_name"), "1001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("datastat.field.module1.name"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.link"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetailExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -344,7 +344,6 @@ public:
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatMonthFeeQuery, queryParams);
 		return execExportMonthFee(userQuery);
 	}
-
 private:
     // 查询费用统计数据
     ExpenseStatPageJsonVO::Wrapper execQueryExpenseStat(const ExpenseStatQuery::Wrapper& query);
@@ -381,7 +380,9 @@ private:
 
 	//导出欠费
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> executeExportQianfei(const DataStatALLSearchQuery::Wrapper& query);
-    /*              数据统计-3          */
+
+
+	/*              数据统计-3            */
 	//欠费明细
 	DataStatFeeDetailPageJsonVO::Wrapper executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query);
 

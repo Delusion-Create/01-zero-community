@@ -134,6 +134,7 @@ class DataStatDetailSearchVO : public JsonVO<DataStatDetailSearchQuery::Wrapper>
 	DTO_INIT(DataStatDetailSearchVO, JsonVO<DataStatDetailSearchQuery::Wrapper>)
 };
 
+/*              数据统计-3            */
 /**
  * 欠费明细VO对象
  */

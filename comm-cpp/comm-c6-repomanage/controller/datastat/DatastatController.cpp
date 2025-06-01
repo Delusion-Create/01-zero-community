@@ -506,7 +506,8 @@ DataStatShishouPageVO::Wrapper DatastatController::executeQueryShishou(const oat
     return jvo;
 }
 
-/*			数据统计-3		*/
+
+/*              数据统计-3            */
 DataStatFeeDetailPageJsonVO::Wrapper DatastatController::executeQueryFeeDetaile(const oatpp::Object<DatastatFeeDetailQuery>& query)
 {
     // 定义一个Service
@@ -526,19 +527,8 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     // 查询数据
     auto result = service.listAll(query);
 
-    // 获取原始工作表名称
-    std::string originalTitle = ZH_WORDS_GETTER("datastat.field.module1.mudule_name");
-
-    // 清理工作表名称，移除非法字符并截断过长的名称
-    std::string cleanTitle = cleanExcelSheetTitle(originalTitle);
-
-    // 如果清理后的名称为空，使用默认名称
-    if (cleanTitle.empty()) {
-        cleanTitle = "Sheet1";
-    }
-
     // 将数据写入到Excel中
-    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module1.mudule_name"),
+    auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module1.module_name"),
         [result](ExcelComponent* ex) {
             // 写入表头
             ex->addHeader({
@@ -599,6 +589,8 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     return response;
 }
 
+
+
 DatastatChargeDetailPageJsonVO::Wrapper DatastatController::executeQueryChargeDetaile(const oatpp::Object<DatastatChargeDetailQuery>& query)
 {
     // 定义一个Service
@@ -617,6 +609,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     DatastatChargeDetailService service;
     // 查询数据
     auto result = service.listAll(query);
+
     // 将数据写入到Excel中(表中有个字段来源于query而非dto,所以lambda表达式要捕获query)
     // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
     auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module2.module_name") + query->fee_name,
@@ -659,21 +652,29 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
                 ex->setCellValue(row, col++, std::to_string(item->fees_for_received_month));
                 ex->setCellValue(row, col++, std::to_string(item->fees_for_notreceived_month));
                 ex->setCellValue(row, col++, std::to_string(item->charge_rate));
+
                 ex->setRowProperties(row++);
             }
         });
+
     // 组装下发数据
     const char* charData = reinterpret_cast<const char*>(buff.data());
     auto fstring = String(charData, buff.size());
+
     // 创建响应头
     auto response = createResponse(Status::CODE_200, fstring);
+
     // 设置响应头信息
     std::string filename = "rp-datastat-charge-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
     response->putHeader("Content-Disposition", "attachment; filename=" + filename);
     response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
     // 影响成功结果
     return response;
 }
+
+
+
 
 DatastatMonthDetailPageJsonVO::Wrapper DatastatController::executeQueryMonthDetaile(const oatpp::Object<DatastatMonthDetailQuery>& query)
 {
@@ -694,6 +695,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     DatastatMonthDetailService service;
     // 查询数据
     auto result = service.listAll(query);
+
     // 将数据写入到Excel中
     // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
     auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module3.module_name") + query->fee_name,
@@ -720,21 +722,32 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
                 ex->setCellValue(row, col++, item->time_income);
                 ex->setCellValue(row, col++, item->cashier);
                 ex->setCellValue(row, col++, item->time_pay);
+
+
                 ex->setRowProperties(row++);
             }
         });
+
     // 组装下发数据
     const char* charData = reinterpret_cast<const char*>(buff.data());
     auto fstring = String(charData, buff.size());
+
     // 创建响应头
     auto response = createResponse(Status::CODE_200, fstring);
+
     // 设置响应头信息
     std::string filename = "rp-datastat-month-detail-" + SimpleDateTimeFormat::format() + ".xlsx";
     response->putHeader("Content-Disposition", "attachment; filename=" + filename);
     response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
     // 影响成功结果
     return response;
 }
+
+
+
+
+
 
 DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(const oatpp::Object<DatastatMonthFeeQuery>& query)
 {
@@ -744,6 +757,7 @@ DatastatMonthFeePageJsonVO::Wrapper DatastatController::executeQueryMonthFee(con
     auto result = service.listAll(query);
     // 响应结果
     auto jvo = DatastatMonthFeePageJsonVO::createShared();
+
     jvo->success(result);
     return jvo;
 }
@@ -754,6 +768,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
     DatastatMonthFeeService service;
     // 查询数据
     auto result = service.listAll(query);
+
     // 将数据写入到Excel中
     // 因为这个表格要用到query里的费用类型作为sheetname的一部分，所以lambda表达式需要捕获query进去
     auto buff = ExcelComponent().writeVectorToBuff(ZH_WORDS_GETTER("datastat.field.module4.module_name") + query->fee_name,
@@ -776,22 +791,27 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Datast
                 ex->setCellValue(row, col++, item->arrears_name);
                 ex->setCellValue(row, col++, item->arrears_time);
                 ex->setCellValue(row, col++, std::to_string(item->arrears_num));
+
+
                 ex->setRowProperties(row++);
             }
         });
+
     // 组装下发数据
     const char* charData = reinterpret_cast<const char*>(buff.data());
     auto fstring = String(charData, buff.size());
+
     // 创建响应头
     auto response = createResponse(Status::CODE_200, fstring);
+
     // 设置响应头信息
     std::string filename = "rp-datastat-month-fee-" + SimpleDateTimeFormat::format() + ".xlsx";
     response->putHeader("Content-Disposition", "attachment; filename=" + filename);
     response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
     // 影响成功结果
     return response;
 }
-
 
 
 

@@ -124,9 +124,9 @@ datastat:
   communityName: 社区名称
   module1:
    module_name: 欠费明细
-   house: 房屋编号
-   ow: 业主名称
-   phone: 手机号
+   room_name: 房屋编号
+   name: 业主名称
+   link: 手机号
    qianfei: 欠费
    wuye: 物业费
    yajin: 押金

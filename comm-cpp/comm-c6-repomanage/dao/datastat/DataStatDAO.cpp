@@ -2514,7 +2514,7 @@ uint64_t DataStatDao::countShiShouDetail(const oatpp::Object<DataStatDetailSearc
 }
 
 
-/*33333333333333333333333*/
+/*              数据统计-3            */
 //欠费明细实现--------------------
 std::string DatastatFeeDetailDAO::queryConditionBuilder(const DatastatFeeDetailQuery::Wrapper& query, SqlParams& params)
 {
@@ -2589,8 +2589,6 @@ std::list<DatastatFeeDetailDO> DatastatFeeDetailDAO::selectWithPage(const Datast
     DatastatFeeDetailMapper mapper;
     return sqlSession->executeQuery<DatastatFeeDetailDO>(sql, mapper, params);
 }
-
-
 
 
 

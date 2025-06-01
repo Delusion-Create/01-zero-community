@@ -526,7 +526,7 @@ class DataStatQianfeiPageDTO : public PageDTO<DataStatQianfeiDTO::Wrapper> {
 };
 
 
-////////// 3
+/*              数据统计-3            */
 /**
  * 欠费明细数据传输对象
  */
@@ -682,7 +682,6 @@ class DatastatMonthFeePageDTO : public PageDTO<DatastatMonthFeeDTO::Wrapper>
 {
     DTO_INIT(DatastatMonthFeePageDTO, PageDTO<DatastatMonthFeeDTO::Wrapper>);
 };
-
 
 #include OATPP_CODEGEN_END(DTO)
 

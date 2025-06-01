@@ -152,7 +152,7 @@ public:
 };
 
 
-/*3333333333333333333333333*/
+/*              数据统计-3            */
 /**
  * 欠费明细数据库实体类
  */
@@ -211,6 +211,7 @@ public:
 
 // 给DatastatFeeDetailDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<DatastatFeeDetailDO> PtrDatastatFeeDetailDO;
+
 
 /**
  * 收缴情况数据库实体类
@@ -337,5 +338,6 @@ public:
 
 // 给DatastatMonthFeeDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<DatastatMonthFeeDO> PtrDatastatMonthFeeDO;
+
 
 #endif // !_DATASTAT_DO_ 

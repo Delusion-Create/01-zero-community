@@ -268,6 +268,7 @@ private:
 	double queryrefund(const oatpp::Object<DataStatALLSearchQuery>& query);
 };
 
+/*              数据统计-3            */
 /**
  * 欠费明细数据库操作实现
  */
@@ -290,7 +291,6 @@ public:
 	// 分页查询数据
 	std::list<DatastatFeeDetailDO> selectWithPage(const DatastatFeeDetailQuery::Wrapper& query);
 };
-
 
 /**
  * 欠费明细数据库操作实现
@@ -362,6 +362,5 @@ public:
 	// 分页查询数据
 	std::list<DatastatMonthFeeDO> selectWithPage(const DatastatMonthFeeQuery::Wrapper& query);
 };
-
 
 #endif // !DATASTATDAO_H

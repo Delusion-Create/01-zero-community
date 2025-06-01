@@ -186,8 +186,7 @@ class DataStatDetailSearchQuery : public PageQuery {
 };
 
 
-////////// 3
-
+/*              数据统计-3            */
 /**
  * 欠费明细查询对象
  */
@@ -196,11 +195,11 @@ class DatastatFeeDetailQuery : public PageQuery
 	DTO_INIT(DatastatFeeDetailQuery, PageQuery);
 
 	//房屋编号
-	API_DTO_FIELD_DEFAULT(String, room_name, ZH_WORDS_GETTER("datastat.field.module1.house"));
+	API_DTO_FIELD_DEFAULT(String, room_name, ZH_WORDS_GETTER("datastat.field.module1.room_name"));
 	//业主名称
-	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("datastat.field.module1.ow"));
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("datastat.field.module1.name"));
 	//手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("datastat.field.module1.phone"));
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("datastat.field.module1.link"));
 
 };
 
