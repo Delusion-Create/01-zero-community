@@ -19,14 +19,12 @@ public interface OrganizationInfoMapper {
      * @param orgId 组织ID
      * @return 组织信息列表
      */
-    @Select("SELECT id, org_name, org_level, icon, href, pid FROM t_dict WHERE id = #{orgId} OR pid = #{orgId} ORDER BY org_level")
-    @Results({
-            @Result(property = "id", column = "id"),
-            @Result(property = "orgName", column = "org_name"),
-            @Result(property = "orgLevel", column = "org_level"),
-            @Result(property = "icon", column = "icon"),
-            @Result(property = "href", column = "href"),
-            @Result(property = "pid", column = "pid")
+    @Select("SELECT org_id, org_name, org_level, parent_org_id FROM u_org WHERE parent_org_id = #{orgId}")
+     @Results({
+            @Result(property = "org_id", column = "org_id"),
+            @Result(property = "org_name", column = "org_name"),
+            @Result(property = "org_level", column = "org_level"),
+            @Result(property = "parent_org_id", column = "parent_org_id")
     })
     List<ClassOrganizationVO> selectOrganizationTreeByOrgId(String orgId);
 
