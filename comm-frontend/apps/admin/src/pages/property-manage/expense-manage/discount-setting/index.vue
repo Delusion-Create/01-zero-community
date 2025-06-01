@@ -7,8 +7,14 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
+
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
+// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
 
 interface 折扣设置_列表数据 {
 	折扣ID: string;
@@ -186,6 +192,81 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: "add" | "edit" | "info";
+}
+
+const { mode, modeText, setMode, isAdd } = useMode();
+
+/** 表单组件需要的props */
+const formProps: ExpenseItemSettingFormProps = {
+	form: defaultForm,
+};
+
+/** 打开弹框 */
+function openDialog({ mode }: OpenDialogParams) {
+	setMode(mode);
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			折扣名称: "折扣名称",
+			折扣类型: "优惠",
+			规则: "规则名称",
+			描述: "描述",
+		},
+	};
+
+	addDialog({
+		...defaultAddDialogParams,
+		title: `${modeText.value}费用项设置`,
+		props: isAdd.value ? formProps : testEditProps,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		footerButtons: [
+			{
+				label: "取消",
+				type: "info",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					console.log(options, index, button);
+					closeDialog(options, index);
+				},
+			},
+
+			{
+				label: "重置",
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: "确定",
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
+						if (res) {
+							// 提交成功
+							console.log("提交成功", res);
+							closeDialog(options, index);
+						} else {
+							// 提交失败
+							console.log("提交失败");
+						}
+					});
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
@@ -196,7 +277,9 @@ async function handleSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
@@ -209,7 +292,9 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit' })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
