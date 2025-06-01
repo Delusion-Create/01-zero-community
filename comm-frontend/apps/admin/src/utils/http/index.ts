@@ -38,6 +38,13 @@ class PureHttp {
 	/** 保存当前`Axios`实例对象 */
 	private static axiosInstance: AxiosInstance = Axios.create(defaultConfig);
 
+	/**
+	 * 当前请求实例 是否是 useAxios 函数专用版？
+	 * @description
+	 * @default false 默认为否。
+	 */
+	private isUseAxios = false;
+
 	/** 重连原始请求 */
 	private static retryOriginalRequest(config: PureHttpRequestConfig) {
 		return new Promise((resolve) => {
@@ -123,10 +130,17 @@ class PureHttp {
 		const instance = PureHttp.axiosInstance;
 
 		instance.interceptors.response.use(
-			async function onFulfilled(response: PureHttpResponse) {
+			/**
+			 * function onFulfilled
+			 * 这个函数没办法使用function写法 只能用箭头函数
+			 * 因为要使用实例专属的字段 使用this
+			 */
+			async (response: PureHttpResponse) => {
 				const $config = response.config;
+
 				// 关闭进度条动画
 				NProgress.done();
+
 				// 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
 				if (typeof $config.beforeResponseCallback === "function") {
 					$config.beforeResponseCallback(response);
@@ -137,7 +151,19 @@ class PureHttp {
 					PureHttp.initConfig.beforeResponseCallback(response);
 					return response.data;
 				}
-				return response.data;
+
+				// 如果不是useAxios函数专用版 那就直接返回解包后的数据
+				if (!this.isUseAxios) {
+					return response.data;
+				}
+
+				//
+				/**
+				 * 否则就是 useAxios 函数专用版
+				 * 需要减少相应解包 并对此增加01s项目集的通用相应处理
+				 */
+				else {
+				}
 			},
 
 			function onRejected(error: PureHttpError) {
