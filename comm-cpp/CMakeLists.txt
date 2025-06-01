@@ -171,7 +171,4 @@ endif()
 add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("comm-sample")
-add_subdirectory("comm-owner_message")
-add_subdirectory("comm-owner")
-add_subdirectory("comm-ohouse")
 add_subdirectory("comm-ownerr")
