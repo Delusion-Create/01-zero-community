@@ -15,7 +15,8 @@ public:
 	// 分页查询所有数据
 	InspectionPointStatisticPageDTO::Wrapper listAll(const InspectionPointStatisticQuery::Wrapper& query);
 	
-	std::list<InspectionPointStatisticDO>listAllExport();
+	oatpp::List<InspectionPointStatisticDTO::Wrapper>
+		InspectionPointStatisticService::listAllExport(const InspectionPointStatisticQuery::Wrapper& query);
 };
 
 #endif // !_INSPECTION_POINT_STATISTIC_SERVICE_H_

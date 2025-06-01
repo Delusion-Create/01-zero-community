@@ -82,8 +82,16 @@ InspectionPointStatisticPageDTO::Wrapper InspectionPointStatisticService::listAl
     }
     return pages;
 }
-std::list<InspectionPointStatisticDO> InspectionPointStatisticService::listAllExport()
+oatpp::List<InspectionPointStatisticDTO::Wrapper>
+InspectionPointStatisticService::listAllExport(const InspectionPointStatisticQuery::Wrapper& query)
 {
-	InspectionPointStatisticDAO dao;
-	return dao.listAllDO();
+    // 复用分页查询逻辑获取原始数据
+    auto pages = listAll(query);
+    auto exportList = oatpp::List<InspectionPointStatisticDTO::Wrapper>::createShared();
+
+    // 直接返回已分组的数据结构
+    for (const auto& item : *pages->rows) {
+        exportList->push_back(item);
+    }
+    return exportList;
 }

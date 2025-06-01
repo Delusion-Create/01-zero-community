@@ -3,6 +3,7 @@
 #include "FastDfsClient.h"
 #include "InspectionPointStatisticController.h"
 #include "service/report_management/inspection_report/InspectionPointStatisticService.h"
+#include <SimpleDateTimeFormat.h>
 
 InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController::execQueryAll(const InspectionPointStatisticQuery::Wrapper& query)
 {
@@ -15,50 +16,55 @@ InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController:
 	jvo->success(result);
 	return jvo;
 }
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>InspectionReporStatisticsController::
-execExportInspectionStatisticsTable(const InspectionPointStatisticQuery::Wrapper& query)
+
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>
+InspectionReporStatisticsController::execExportInspectionStatisticsTable(const InspectionPointStatisticQuery::Wrapper& query)
 {
-	//// 定义一个Service
-	//SampleService service;
-	//// 查询数据
-	//auto result = service.listAll(query);
+	// 1. 获取分组数据
+	InspectionPointStatisticService service;
+	auto exportData = service.listAllExport(query);
 
-	//// 将数据写入到Excel中
-	//auto buff = ExcelComponent().writeVectorToBuff("sample",
-	//	[result](ExcelComponent* ex) {
-	//		// 写入表头
-	//		ex->addHeader({
-	//			ZH_WORDS_GETTER("sample.field.id") ,
-	//			ZH_WORDS_GETTER("sample.field.name") ,
-	//			ZH_WORDS_GETTER("sample.field.age") ,
-	//			ZH_WORDS_GETTER("sample.field.sex")
-	//			});
-	//		// 写入数据
-	//		int row = 2;
-	//		int col = 1;
-	//		for (auto item : *(result->rows.get())) {
-	//			col = 1;
-	//			ex->setCellValue(row, col++, item->id);
-	//			ex->setCellValue(row, col++, item->name);
-	//			ex->setCellValue(row, col++, std::to_string(item->age));
-	//			ex->setCellValue(row, col, item->sex);
-	//			ex->setRowProperties(row++);
-	//		}
-	//	});
+	// 2. 生成Excel文件
+	auto buff = ExcelComponent().writeVectorToBuff("inspection_stats",
+		[exportData](ExcelComponent* ex) {
+			// 设置多语言表头
+			ex->addHeader({
+				ZH_WORDS_GETTER("inspection-report.field.point-id"),
+				ZH_WORDS_GETTER("inspection-report.field.master-name"),
+				ZH_WORDS_GETTER("inspection-report.field.mater-status"),
+				ZH_WORDS_GETTER("inspection-report.field.mater-status")
+				});
 
-	//// 组装下发数据
-	//const char* charData = reinterpret_cast<const char*>(buff.data());
-	//auto fstring = String(charData, buff.size());
+			// 动态列结构处理
+			int row = 2;
+			for (auto& point : *exportData) {
+				// 第一列：巡检点名称
+				ex->setCellValue(row, 1, point->inspectionPointName);
 
-	//// 创建响应头
-	//auto response = createResponse(Status::CODE_200, fstring);
+				// 动态写入职工数据
+				int col = 2;
+				for (auto& staff : *point->staffs) {
+					// 1. 职工姓名直接传递（已经是String类型）
+					ex->setCellValue(row, col++, staff->staffName);
+					// 2. 整数类型转换为字符串
+					ex->setCellValue(row, col++,
+						std::to_string(*staff->inspectEd));  
+					ex->setCellValue(row, col++,
+						std::to_string(*staff->unInspection)); 
+				}
+				ex->setRowProperties(row++);
+			}
+		});
 
-	//// 设置响应头信息
-	//std::string filename = "rp-sample-" + SimpleDateTimeFormat::format() + ".xlsx";
-	//response->putHeader("Content-Disposition", "attachment; filename=" + filename);
-	//response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+	// 3. 构建响应
+	auto response = createResponse(Status::CODE_200,
+		String(reinterpret_cast<const char*>(buff.data()), buff.size()));
 
-	//// 影响成功结果
-	//return response;
-	return nullptr;
+	// 4. 设置下载头
+	std::string filename = "巡检统计-" + SimpleDateTimeFormat::format("%Y%m%d") + ".xlsx";
+	response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+	response->putHeader(Header::CONTENT_TYPE,
+		"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+	return response;
 }
