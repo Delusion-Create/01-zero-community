@@ -373,6 +373,8 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		starty -= 15;
 		pdf->drawText(content[3], 0, starty, page);
 
+		// 小票的总金额
+		long long sumMoney = 0;
 		// 绘制pdf动态内容
 		for (auto item : *(*dto)->rows) {
 			// 账户名称
@@ -399,10 +401,12 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 			starty -= 15;			
 			pdf->drawText(content[11], 0, starty, page);
 
+			// 总金额量
+			sumMoney += std::stoi(item->received_amount);
 		}
-		// 总计			高精度加法(还未完成)
+		// 总计
 		starty -= 15;
-		pdf->drawText(content[12] + statItem->amount, 5, starty, page);
+		pdf->drawText(content[12] + std::to_string(sumMoney), 5, starty, page);
 		// 开票人
 		starty -= 15;
 		pdf->drawText(content[13] + statItem->page_name, 5, starty, page);
