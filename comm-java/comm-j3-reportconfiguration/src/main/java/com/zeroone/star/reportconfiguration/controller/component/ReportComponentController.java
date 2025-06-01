@@ -51,22 +51,36 @@ public class ReportComponentController implements ReportComponentApis {
     @PostMapping("/add")
     @Override
     public JsonVO<String> addComponent(@RequestBody RCCAddDTO componentAddDTO) {
-        String result=rccService.saveRCC(componentAddDTO);
-        if(result!=null&&!"".equals(result)){
+        // 参数校验
+        if (componentAddDTO == null) {
+            return JsonVO.fail("请求参数不能为空");
+        }
+
+        String result = rccService.saveRCC(componentAddDTO);
+
+        // 判断结果是否为ID（假设ID是数字）
+        if (result != null && !result.isEmpty() && result.matches("\\d+")) {
             return JsonVO.success(result);
         }
-        return JsonVO.fail(result);
+
+        // 如果result为null或空，使用默认错误消息
+        String errorMsg = (result == null || result.isEmpty()) ? "操作失败" : result;
+        return JsonVO.fail(errorMsg);
     }
 
     @ApiOperation(value = "修改报表组件")
     @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyComponent(@RequestBody RCCDTO componentDTO) {
+        if(componentDTO==null){
+            return JsonVO.fail("请求参数不能为空");
+        }
         String result=rccService.updateRCC(componentDTO);
-        if(result!=null&&!"".equals(result)){
+        if(result!=null&& result.matches("\\d+")){
             return JsonVO.success(result);
         }
-        return JsonVO.fail(result);
+        String errorMsg=(result == null || result.isEmpty())?"操作失败" : result;
+        return JsonVO.fail(errorMsg);
     }
 
     @ApiOperation(value = "删除报表组件")
@@ -74,9 +88,10 @@ public class ReportComponentController implements ReportComponentApis {
     @Override
     public JsonVO<String> removeComponent( String componentId) {
         String result=rccService.deleteRCC(componentId);
-        if(result!=null&&!"".equals(result)){
+        if(result!=null&& result.matches("\\d+")){
             return JsonVO.success(result);
         }
-        return JsonVO.fail(result);
+        String errorMsg=(result == null || result.isEmpty())?"操作失败" : result;
+        return JsonVO.fail(errorMsg);
     }
 }
