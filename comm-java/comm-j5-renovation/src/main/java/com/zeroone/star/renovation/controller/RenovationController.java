@@ -40,7 +40,7 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "获取装修列表(条件+分页)")
     @GetMapping("/query")
     @Override
-    public JsonVO<PageDTO<RenovationDTO>> queryRenovation(RenovationQuery query, String communityId) {
+    public JsonVO<PageDTO<RenovationDTO>> queryRenovation(@Validated RenovationQuery query, String communityId) {
         return JsonVO.success(service.listAll(query, communityId));
     }
 

@@ -7,7 +7,9 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.Future;
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
@@ -41,11 +43,13 @@ public class RenovationAddDTO {
     private String personTel;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "装修开始时间", example = "2021-05-17 00:00:00", required = true)
-    @NotBlank(message = "装修开始时间不能为空")
+    @NotNull(message = "装修开始时间不能为空")
+    @Future(message = "装修开始时间只接受未来")
     private LocalDateTime startTime;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "装修结束时间", example = "2021-12-19 23:59:59", required = true)
-    @NotBlank(message = "装修结束时间不能为空")
+    @NotNull(message = "装修结束时间不能为空")
+    @Future(message = "装修结束时间只接收未来")
     private LocalDateTime endTime;
     @ApiModelProperty(value = "装修单位", example = "chd装修大队", required = true)
     @NotBlank(message = "装修单位不能为空")
