@@ -1,4 +1,4 @@
-import Axios, { type AxiosInstance, type AxiosRequestConfig, type CustomParamsSerializer } from "axios";
+import Axios, { type AxiosInstance, type AxiosRequestConfig, type CustomParamsSerializer, AxiosError } from "axios";
 import type { PureHttpError, RequestMethods, PureHttpResponse, PureHttpRequestConfig } from "./types.d";
 import { stringify } from "qs";
 import NProgress from "../progress";
@@ -237,6 +237,12 @@ export class PureHttp {
 			},
 
 			function onRejected(error: PureHttpError) {
+				if (
+					isConditionsSome([() => error.code === AxiosError.ECONNABORTED, () => error.code === AxiosError.ERR_NETWORK])
+				) {
+					ElMessage.error("连接服务器失败!!!");
+				}
+
 				const $error = error;
 				$error.isCancelRequest = Axios.isCancel($error);
 				// 关闭进度条动画
