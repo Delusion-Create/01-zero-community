@@ -17,27 +17,71 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-#ifndef _TABLEREADINGTYPEDTO_H_
-#define _TABLEREADINGTYPEDTO_H_
+#ifndef _TABLEREADINGTYPEADD_H_
+#define _TABLEREADINGTYPEADD_H_
 
 #include "../../GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
- * 抄表类型数据传输模型
+ * 新增抄表类型数据传输模型
  */
-class TableReadingTypeDTO : public oatpp::DTO
+class TableReadingTypeAddDTO : public oatpp::DTO
 {
-	DTO_INIT(TableReadingTypeDTO, DTO);
+	DTO_INIT(TableReadingTypeAddDTO, DTO);
+	// 名称
+	API_DTO_FIELD(String, type_name, ZH_WORDS_GETTER("table-reading-type.field.type-name"), true, "abc");
+	// 说明
+	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("table-reading-type.field.remark"), true, "def");
+	// 社区id
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("table-reading-type.field.community-id"), true, "2024022647620054");
+};
+
+/**
+ * 抄表类型完整数据传输模型
+ */
+class TableReadingTypeDTO : public TableReadingTypeAddDTO 
+{
+	
+	DTO_INIT(TableReadingTypeDTO, TableReadingTypeAddDTO);
+
 	// 抄表类型id
 	API_DTO_FIELD_DEFAULT(String, type_id, ZH_WORDS_GETTER("table-reading-type.field.type-id"));
-	// 名称
-	API_DTO_FIELD_DEFAULT(String, type_name, ZH_WORDS_GETTER("table-reading-type.field.type-name"));
-	// 说明
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("table-reading-type.field.remark"));
 	// 创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("table-reading-type.field.create-time"));
+
 };
+
+/**
+ * 修改抄表类型数据传输模型
+ */
+class TableReadingTypeUpdateDTO : public oatpp::DTO
+{
+
+	DTO_INIT(TableReadingTypeUpdateDTO, DTO);
+
+	// 名称
+	API_DTO_FIELD(String, type_name, ZH_WORDS_GETTER("table-reading-type.field.type-name"), true, "abc");
+	// 说明
+	API_DTO_FIELD(String, remark, ZH_WORDS_GETTER("table-reading-type.field.remark"), true, "def");
+	// 抄表类型id
+	API_DTO_FIELD(String, type_id, ZH_WORDS_GETTER("table-reading-type.field.type-id"), true, "12241958387776098304");
+
+};
+
+/**
+ * 删除抄表类型数据传输模型
+ */
+class TableReadingTypeRemoveDTO : public oatpp::DTO
+{
+
+	DTO_INIT(TableReadingTypeRemoveDTO, DTO);
+
+	// 抄表类型id
+	API_DTO_FIELD(String, type_id, ZH_WORDS_GETTER("table-reading-type.field.type-id"), true, "12241958387776098304");
+
+};
+
 
 /**
  * 抄表类型分页传输对象
@@ -48,4 +92,4 @@ class TableReadingTypePageDTO : public PageDTO<TableReadingTypeDTO::Wrapper>
 };
 
 #include OATPP_CODEGEN_END(DTO)
-#endif // _TABLEREADINGTYPEDTO_H_
+#endif // !_TABLEREADINGTYPEADD_H_

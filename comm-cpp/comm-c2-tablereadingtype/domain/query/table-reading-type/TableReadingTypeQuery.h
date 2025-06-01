@@ -32,8 +32,8 @@ class TableReadingTypeQuery : public PageQuery
 {
 	// 定义初始化
 	DTO_INIT(TableReadingTypeQuery, PageQuery);
-	// 昵称
-	API_DTO_FIELD_DEFAULT(String, type_id, ZH_WORDS_GETTER("table-reading-type.field.type-id"));
+	// 小区id
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("table-reading-type.field.community-id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)
