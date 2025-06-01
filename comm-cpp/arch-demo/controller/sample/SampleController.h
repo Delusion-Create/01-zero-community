@@ -84,7 +84,7 @@ public:
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, SampleQuery, queryParams);
 		// 呼叫执行函数响应结果
-		return execExportSample(userQuery);
+		return execExportSample(userQuery); 
 	}
 
 	// 3.1 定义新增接口描述
