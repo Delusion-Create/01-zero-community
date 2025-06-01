@@ -20,7 +20,7 @@ public interface RoleManagerApis {
     /**
      * 添加角色
      */
-    JsonVO<String> addRole(RoleAddDTO addDTO);
+    JsonVO<String> addRole(RoleAddDTO addDTO,String store_id);
 
     /**
      * 修改角色
@@ -29,8 +29,8 @@ public interface RoleManagerApis {
 
     /**
      * 删除角色
-     * @param id 角色id
+     * @param pg_id 角色id
      * @return 删除结果
      */
-    JsonVO<String> deleteRole(String id);
+    JsonVO<String> deleteRole(String pg_id);
 }
