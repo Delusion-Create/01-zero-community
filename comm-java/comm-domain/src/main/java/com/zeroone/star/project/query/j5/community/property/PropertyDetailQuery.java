@@ -26,11 +26,11 @@ public class PropertyDetailQuery extends PageQuery {
     private  String communityId;
     @ApiModelProperty(value="产权登记ID", example = "102024022019845984",required = true)
     private  String prrId;
-    @ApiModelProperty(value="楼栋", example = "2")
+    @ApiModelProperty(value="楼栋", example = "2",required = true)
     private  String floorNum;
-    @ApiModelProperty(value="单元", example = "1")
+    @ApiModelProperty(value="单元", example = "1",required = true)
     private  String unitNum;
-    @ApiModelProperty(value="房屋编号", example = "110")
+    @ApiModelProperty(value="房屋编号", example = "110",required = true)
     private  String roomNum;
 
 

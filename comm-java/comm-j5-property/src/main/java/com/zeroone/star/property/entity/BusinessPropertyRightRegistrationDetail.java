@@ -24,6 +24,7 @@ public class BusinessPropertyRightRegistrationDetail implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
+     * 房屋产权详情ID
      * 主键id
      */
     private String prrdId;
@@ -58,6 +59,8 @@ public class BusinessPropertyRightRegistrationDetail implements Serializable {
      * 是否缴费  ture 是   false 否
      */
     private String isTrue;
+
+    private String url;
 
 
 }

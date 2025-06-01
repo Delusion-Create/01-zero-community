@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -46,6 +47,8 @@ public class PropertyRightRegistrationDetail implements Serializable {
      */
     private String isTrue;
 
+
+    private String fileRealName;
     /**
      * 创建时间
      */
