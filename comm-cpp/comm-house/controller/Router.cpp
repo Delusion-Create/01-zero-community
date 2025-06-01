@@ -25,14 +25,9 @@
 #include "HouseSelect/HouseSelectController.h"
 #include "HouseList/HouseListController.h"
 
-#ifdef HTTP_SERVER_DEMO
-#include "user/UserController.h"
-#include "sample/SampleController.h"
-#include "file/FileController.h"
-#include "ws/WSController.h"
-#endif
-#include "unit/UnitController.h"
-#include "floor/FloorController.h"
+
+#include "house/HouseController.h"
+
 
 // ��������˹ر�Swagger�ĵ���
 #ifdef CLOSE_SWAGGER_DOC
@@ -53,9 +48,6 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
-#ifdef HTTP_SERVER_DEMO
-	createSampleRouter();
-#endif
 
 	//#TIP :ϵͳ��չ·�ɶ��壬д���������
 	ROUTER_SIMPLE_BIND(UnitController);
@@ -105,3 +97,7 @@ void Router::createSampleRouter()
 }
 }
 #endif
+	
+	ROUTER_SIMPLE_BIND(HouseController);
+
+}
