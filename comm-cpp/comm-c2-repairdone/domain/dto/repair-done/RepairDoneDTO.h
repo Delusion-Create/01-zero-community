@@ -8,51 +8,33 @@
 class RepairDoneDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairDoneDTO, DTO);
-	// 报修已办 工单编号
-	DTO_FIELD(String, setting_id);
-	DTO_FIELD_INFO(setting_id) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.setting-id");
-	}
-	// 报修已办 位置
-	DTO_FIELD(String, community_id);
-	DTO_FIELD_INFO(community_id) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.community-id");
-	}
-	// 报修已办 报修类型
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.repair-type");
-	}
-	// 报修已办 维修类型
-	DTO_FIELD(String, maintenance_type);
-	DTO_FIELD_INFO(maintenance_type) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.maintenance-type");
-	}
-	// 报修已办 报修人
-	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.repair-name");
-	}
-	// 报修已办 联系方式
-	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.tel");
-	}
-	// 报修已办 预约时间
-	DTO_FIELD(String, appointment_time);
-	DTO_FIELD_INFO(appointment_time) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.appointment-time");
-	}
-	// 报修已办 报修状态
-	DTO_FIELD(String, state);
-	DTO_FIELD_INFO(state) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.state");
-	}
-	// 报修已办 操作
-	DTO_FIELD(String, operation);
-	DTO_FIELD_INFO(operation) {
-		info->description = ZH_WORDS_GETTER("comm-c2-repairdone.repair-done.field.operation");
-	}
+	// 工单编码
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairdone.repair-done.repair_id"));
+	//位置
+	API_DTO_FIELD_DEFAULT(String, repair_obj_name, ZH_WORDS_GETTER("repairdone.repair-done.repair_obj_name"));
+	// 报修类型 
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairdone.repair-done.repair_type"));
+	// 报修类型-中文映射 
+	API_DTO_FIELD_DEFAULT(String, repair_type_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_type_detail"));
+	// 维修类型 
+	API_DTO_FIELD_DEFAULT(String, maintenance_type, ZH_WORDS_GETTER("repairdone.repair-done.maintenance_type"));
+	// 维修类型-中文映射 
+	API_DTO_FIELD_DEFAULT(String, maintenance_type_detail, ZH_WORDS_GETTER("repairdone.repair-done.maintenance_type_detail"));
+	// 报修人
+	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairdone.repair-done.repair_name"));
+	//联系方式
+	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairdone.repair-done.tel"));
+	//预约时间
+	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("repairdone.repair-done.appointment_time"));
+	//报修状态
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairdone.repair-done.state"));
+
+	//报修状态-中文映射
+	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairdone.repair-done.state_detail"));
+	//位置-中文映射
+	//API_DTO_FIELD_DEFAULT(String, repair_obj_name_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_obj_name_detail"));
+	
+	
 };
 
 // 报修已办分页传输对象

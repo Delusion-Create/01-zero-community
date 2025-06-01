@@ -1,26 +1,28 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REPAIRRETURNQUERY_H_
 #define _REPAIRRETURNQUERY_H_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
- * ¶¨ÒåÒ»¸ö±¨ĞŞ»Ø·ÃµÄÊı¾İ´«ÊäÄ£ĞÍ
+ * å®šä¹‰ä¸€ä¸ªæŠ¥ä¿®å›è®¿çš„æ•°æ®ä¼ è¾“æ¨¡å‹
  */
 class RepairReturnQuery : public PageQuery
 {
-	// ¶¨Òå³õÊ¼»¯
+	// å®šä¹‰åˆå§‹åŒ–
 	DTO_INIT(RepairReturnQuery, PageQuery);
-	// ¹¤µ¥±àÂë
-	API_DTO_FIELD_DEFAULT(String, setting_id, ZH_WORDS_GETTER("repairreturn.repair-return.setting_id"));
-	// ±¨ĞŞÀàĞÍ 
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type_name"));
-	// ±¨ĞŞÈË
+	// å°åŒºid
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"));
+	// å·¥å•ç¼–ç 
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairreturn.repair-return.repair_id"));
+	// æŠ¥ä¿®ç±»å‹ 
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"));
+	// æŠ¥ä¿®äºº
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"));
-	// ÁªÏµ·½Ê½
+	// è”ç³»æ–¹å¼
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("repairreturn.repair-return.tel"));
-	// »Ø·Ã×´Ì¬
-	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairreturn.repair-return.return_visit_flag"));
+	// å›è®¿çŠ¶æ€
+	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
 };
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_REPAIRRETURNQUERY_H_

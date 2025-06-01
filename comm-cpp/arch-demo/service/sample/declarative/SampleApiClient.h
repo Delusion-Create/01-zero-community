@@ -45,5 +45,4 @@ class SampleApiClient : public oatpp::web::client::ApiClient // 2 继承这个类
 #include OATPP_CODEGEN_END(ApiClient)
 	// 3 取消ApiClient控制器使用宏---结束
 };
-
 #endif // !_SAMPLEAPICLIENT_H_

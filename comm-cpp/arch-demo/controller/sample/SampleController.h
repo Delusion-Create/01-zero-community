@@ -101,7 +101,6 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddSample(dto, authObject->getPayload()));
 	}
-
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("sample.put.summary"), modifySample, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理

@@ -99,7 +99,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Sample
 	// 上传到dfs
 	ZO_CREATE_DFS_CLIENT_URL(dfs, urlPrefix);
 	auto rest = dfs.uploadFile(charData, buff.size(), "xlsx");
-	cout  << urlPrefix << rest << endl;
+	cout << urlPrefix << rest << endl;
 
 	// 创建响应头
 	auto response = createResponse(Status::CODE_200, fstring);
