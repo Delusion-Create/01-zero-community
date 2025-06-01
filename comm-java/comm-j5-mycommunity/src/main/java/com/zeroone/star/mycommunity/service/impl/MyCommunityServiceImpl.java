@@ -5,7 +5,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.communityinfo.entity.SCommunity;
+
+import com.zeroone.star.mycommunity.entity.SCommunity;
 import com.zeroone.star.mycommunity.entity.SStore;
 import com.zeroone.star.mycommunity.entity.User;
 import com.zeroone.star.mycommunity.mapper.hc.MyCommunityMapper;

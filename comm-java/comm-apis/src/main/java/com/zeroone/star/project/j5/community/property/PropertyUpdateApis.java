@@ -47,7 +47,4 @@ public interface PropertyUpdateApis {
             ,@ApiParam(value = "审核状态", required = true)String state
             ,String remark);
 
-    @ApiOperation("上传图片")
-    @PostMapping("upload")
-    JsonVO<String> uploadFile(@ApiParam(value = "上传的图片", required = true) MultipartFile file);
 }

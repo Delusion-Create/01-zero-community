@@ -17,4 +17,17 @@ public class BusinessFloorDTO {
     @ApiModelProperty(value = "楼编号", example = "1")
     @NotBlank(message = "楼编号不能为空")
     String floorNum;
+
+    @ApiModelProperty(value = "楼名称", example = "1号楼")
+    @NotBlank(message = "楼名称不能为空")
+    String floorName;
+
+    @ApiModelProperty(value = "序号", example = "1")
+    String seq;
+
+    @ApiModelProperty(value = "所属社区编号", example = "1")
+    String communityId;
+
+     @ApiModelProperty(value = "楼id", example = "1")
+    String floor_id;
 }

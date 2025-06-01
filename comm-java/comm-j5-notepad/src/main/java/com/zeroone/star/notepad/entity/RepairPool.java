@@ -1,12 +1,9 @@
 package com.zeroone.star.notepad.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
 import java.time.LocalDateTime;
 
 @Data
@@ -17,7 +14,9 @@ public class RepairPool {
     // 2024-02-26 17:36:54	1000	0	004	752024022246330013	2栋1单元111室	2024-02-26 17:35:51		T
 
     @ApiModelProperty(value = "报修ID", example = "822024022663000249", required = true)
-    private String repairId;
+    @TableId(value = "repair_id", type = IdType.ASSIGN_ID)
+    private Long repairId;
+
 
     @ApiModelProperty(value = "业务ID，默认值为-1", example = "202024022655180250", required = true)
     private String bId;

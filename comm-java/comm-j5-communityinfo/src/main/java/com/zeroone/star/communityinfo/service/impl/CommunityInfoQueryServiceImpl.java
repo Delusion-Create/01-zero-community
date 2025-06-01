@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.communityinfo.entity.CityArea;
 import com.zeroone.star.communityinfo.entity.SCommunity;
+import com.zeroone.star.communityinfo.entity.SCommunityMember;
 import com.zeroone.star.communityinfo.mapper.CityAreaMapper;
 import com.zeroone.star.communityinfo.mapper.CommunityInfoMapper;
 import com.zeroone.star.communityinfo.service.CommunityInfoQueryService;
@@ -52,21 +53,9 @@ public class CommunityInfoQueryServiceImpl implements CommunityInfoQueryService 
 
     @Override
     public PageDTO<CommunityInfoVO> listCommunityInfo(CommunityInfoQuery query) {
-
-        // 构建分页查询对象
-        Page<SCommunity> page = new Page<>(query.getPageIndex(), query.getPageSize());
-        QueryWrapper<SCommunity> wrapper = new QueryWrapper<>();
-        wrapper.like(!StringUtils.isEmpty(query.getCommunityId()),"community_id",query.getCommunityId());
-        wrapper.like(!StringUtils.isEmpty(query.getCityCode()),"city_code",query.getCityCode());
-        wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
-        wrapper.like("status_cd", 0);
-
-        wrapper.orderBy(true,false,"create_time");
-        wrapper.orderBy(true,false,"community_id");
-
-        // 查询数据
-        Page<SCommunity> pageResult = communityInfoMapper.selectPage(page, wrapper);
-        return PageDTO.create(pageResult, src -> msCommunityInfoMapper.sCommunityToVO(src));
+        Page<CommunityInfoVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        Page<CommunityInfoVO> pageResult = communityInfoMapper.selectCommunityWithProperty(page, query.getCommunityId(), query.getCityCode(), query.getName());
+        return PageDTO.create(pageResult);
     }
 
     @Resource(name = "nameListRedisTemplate")

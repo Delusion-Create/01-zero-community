@@ -7,13 +7,14 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.notepad.entity.NotePadDetail;
 import com.zeroone.star.notepad.mapper.NotepadDetailMapper;
 import com.zeroone.star.notepad.service.NotepadDetailService;
+import com.zeroone.star.notepad.service.NotepadService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.DeleteNotepadDetailDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.NotepadDetailDTO;
 import com.zeroone.star.project.dto.j5.community.notepad.SaveNotepadDetailDTO;
 import com.zeroone.star.project.query.j5.community.notepad.ListNotepadDetailQuery;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -22,6 +23,8 @@ import java.util.List;
 @Service
 public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, NotePadDetail> implements NotepadDetailService {
 
+    @Autowired
+    NotepadService notepadService;
 
     @Override
     public PageDTO<NotepadDetailDTO> list(ListNotepadDetailQuery notepadQuery) {
@@ -67,6 +70,11 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, N
         detail.setStatusCd(String.valueOf(0));
         int count = baseMapper.insert(detail);
 
+        // 2.检查业务是否受理完成
+        if (notepadDTO.getState().equals("W")){
+
+        }
+
         // 2.判断是否成功
         if (count == 0) {
             throw new RuntimeException("跟进进度失败");
@@ -79,12 +87,19 @@ public class NotepadDetailServiceImpl extends ServiceImpl<NotepadDetailMapper, N
     public void remove(DeleteNotepadDetailDTO notepadDTO) {
         log.info("开始删除跟进进度....");
 
-        // 1.封装逻辑删除条件  Id + statuCd
+        // 1.Id数据校验
+        NotePadDetail detail = baseMapper.selectById(notepadDTO.getDetailId());
+        String noteId = detail.getNoteId();
+        if (!notepadDTO.getNoteId().equals(noteId)){
+            throw new RuntimeException("反馈业务Id参数有误");
+        }
+
+        // 2.封装逻辑删除条件  Id + statuCd
         NotePadDetail notepad = new NotePadDetail();
         notepad.setDetailId(notepadDTO.getDetailId());
         notepad.setStatusCd(String.valueOf(1));
 
-        // 2.执行逻辑删除
+        // 3.执行逻辑删除
         int count = baseMapper.updateById(notepad);
 
         // 3.判断是否删除成功

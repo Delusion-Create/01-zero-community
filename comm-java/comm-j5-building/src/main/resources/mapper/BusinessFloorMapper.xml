@@ -14,4 +14,17 @@
             floor_id = #{floorId}
     </select>
 
+    <select id="getFloorDTOByCommunityId" resultType="com.zeroone.star.project.dto.j5.community.building.BusinessFloorDTO">
+        SELECT
+            floor_id AS floorId,
+            floor_num AS floorNum,
+            `name` AS floorName,
+            seq,
+            community_id AS communityId
+        FROM
+            business_floor
+        WHERE
+            community_id = #{communityId}
+        ORDER BY seq ASC, `name` ASC;
+    </select>
 </mapper>

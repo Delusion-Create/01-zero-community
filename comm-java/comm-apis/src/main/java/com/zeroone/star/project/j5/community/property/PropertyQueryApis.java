@@ -8,6 +8,10 @@ package com.zeroone.star.project.j5.community.property;
         import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
         import com.zeroone.star.project.query.j5.community.property.PropertyQuery;
         import com.zeroone.star.project.vo.JsonVO;
+        import io.swagger.annotations.ApiOperation;
+        import io.swagger.annotations.ApiParam;
+        import org.springframework.web.bind.annotation.PostMapping;
+        import org.springframework.web.multipart.MultipartFile;
 
 /**
  * <p>
@@ -34,6 +38,10 @@ public interface PropertyQueryApis {
      */
 
     JsonVO<PageDTO<PropertyDetailDTO>> queryPropertyDetail(PropertyDetailQuery query);
+
+    @ApiOperation("上传客服二维码")
+    @PostMapping("upload")
+    JsonVO<String> uploadFile(@ApiParam(value = "上传的客服二维码", required = true) MultipartFile file);
 }
 
 

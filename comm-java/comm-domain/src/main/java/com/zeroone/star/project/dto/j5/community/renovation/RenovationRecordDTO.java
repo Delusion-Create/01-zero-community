@@ -22,20 +22,17 @@ import java.time.LocalDateTime;
 public class RenovationRecordDTO extends AddRenovationRecordDTO{
 
 
-    @ApiModelProperty(value = "装修记录id",example = "172021111350580555")
+    @ApiModelProperty(value = "装修跟踪记录ID",example = "172021111350580555")
     private String recordId;
 
-    @ApiModelProperty(value = "员工id",example = "30202305221014327189000174")
+    @ApiModelProperty(value = "操作人员id",example = "30202305221014327189000174")
     private String staffId;
 
-    @ApiModelProperty(value = "员工姓名",example = "HC演示物业")
+    @ApiModelProperty(value = "操作人员",example = "HC演示物业")
     private String staffName;
 
     @ApiModelProperty(value = "创建时间",example = "2024-02-19 21:59:48")
     private LocalDateTime createTime;
-
-    @ApiModelProperty(value = "数据状态",example = "0")
-    private String statusCd;
 
     @ApiModelProperty(value = "状态名称",example = "装修中")
     private String stateName;

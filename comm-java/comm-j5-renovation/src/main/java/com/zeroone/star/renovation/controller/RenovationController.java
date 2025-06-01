@@ -70,7 +70,7 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @DeleteMapping("/delete-by-id")
     @Override
-    public JsonVO<String> removeRenovation(@NotBlank(message = "rId不能为空") String rId) {
+    public JsonVO<String> removeRenovation(@RequestParam @NotBlank(message = "rId不能为空") String rId) {
         if(service.removeById(rId)) {
             return JsonVO.success(rId);
         }
@@ -97,7 +97,7 @@ public class RenovationController implements RenovationApis {
     })
     @GetMapping("/modify-state")
     @Override
-    public JsonVO<String> modifyRenoStatus(@NotBlank(message = "rId不能为空") String rId, @NotBlank(message = "state不能为空") String state, String examineRemark) {
+    public JsonVO<String> modifyRenoStatus(@RequestParam @NotBlank(message = "rId不能为空") String rId, @RequestParam @NotBlank(message = "state不能为空") String state, String examineRemark) {
         if(service.updateStatus(rId, state, examineRemark)) {
             return JsonVO.success(rId);
         }
@@ -108,7 +108,7 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @GetMapping("/modify-by-id")
     @Override
-    public JsonVO<String> modifyRenoStatusById(@NotBlank(message = "rId不能为空") String rId) {
+    public JsonVO<String> modifyRenoStatusById(@RequestParam @NotBlank(message = "rId不能为空") String rId) {
         if(service.updateByRId(rId)){
             return JsonVO.success(rId);
         }

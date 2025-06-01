@@ -1,8 +1,8 @@
 package com.zeroone.star.mycommunity.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.communityinfo.entity.SCommunity;
+
+import com.zeroone.star.mycommunity.entity.SCommunity;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.mycommunity.MyCommunityDTO;
 import com.zeroone.star.project.query.j5.community.mycommunity.AllMyCommunityQuery;

@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 @Data
 @ApiModel("车位结构图显示对象")
 public class ParkingVO {
@@ -35,7 +37,7 @@ public class ParkingVO {
     private String records;*/
 
     @ApiModelProperty(value = "欠费金额", example = "0.00")
-    private Double oweAmount;
+    private BigDecimal oweAmount;
 
     /*@ApiModelProperty(value = "业主id", example = "772023120586090338")
     private String ownerId;*/

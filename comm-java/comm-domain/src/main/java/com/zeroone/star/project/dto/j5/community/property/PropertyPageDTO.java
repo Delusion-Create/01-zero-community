@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.Value;
 
+import javax.validation.constraints.Pattern;
+
 /**
  * <p>
  * 描述：房屋产权数据传输模型
@@ -37,8 +39,9 @@ public class PropertyPageDTO {
     @ApiModelProperty(value="地址", example = "啊啊啊",required = true)
     private  String address;
 
+    @Pattern(regexp = "0|1|2", message = " 审核状态  0 未审核  1 审核通过  2 审核拒绝")
     @ApiModelProperty(value="状态", example = "0",required = true)
-    private  boolean state;//state=0,代表未审核
+    private  String state;
 
 
 
