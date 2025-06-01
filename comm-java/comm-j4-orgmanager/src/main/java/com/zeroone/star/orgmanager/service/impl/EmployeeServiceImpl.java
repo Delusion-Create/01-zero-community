@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.service.Impl;
+package com.zeroone.star.orgmanager.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;

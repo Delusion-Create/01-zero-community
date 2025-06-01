@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.service.Impl;
+package com.zeroone.star.orgmanager.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.orgmanager.constant.OrganizationDeleteStatus;
