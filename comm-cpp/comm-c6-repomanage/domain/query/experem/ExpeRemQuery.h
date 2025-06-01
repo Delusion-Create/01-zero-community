@@ -30,7 +30,7 @@
  */
 class ExpeRemQuery : public PageQuery
 {
-	DTO_INIT(ExpeRemQuery, DTO);
+	DTO_INIT(ExpeRemQuery, PageQuery);
 	// 房屋编号/合同名称
 	API_DTO_FIELD_DEFAULT(String, objName, ZH_WORDS_GETTER("experem.field.pId"));
 

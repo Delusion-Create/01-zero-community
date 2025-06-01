@@ -1,7 +1,7 @@
 /*
  Copyright Zero One Star. All rights reserved.
 
- @Author: mlg
+ @Author: awei
  @Date: 2022/10/25 14:26:52
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,31 +30,27 @@
 std::string ExpeRemDAO::queryConditionBuilder(const ExpeRemQuery::Wrapper& query, SqlParams& params)
 {
     std::stringstream sqlCondition;
-    sqlCondition << " WHERE 1=1";
+    sqlCondition << " WHERE t.state = '2008001' AND t.status_cd = '0'";
 
-    // 状态条件：t.state = ?
-    if (query->feeName) {
-        sqlCondition << " AND t.feeName = ?";
-        SQLPARAMS_PUSH(params, "s", std::string, query->feeName.getValue(""));
-    }
-
-    // 状态条件：t.state = ?
     if (query->objName) {
-        sqlCondition << " AND t.objName = ?";
-        SQLPARAMS_PUSH(params, "s", std::string, query->objName.getValue(""));
+        sqlCondition << " AND pfa.`value` LIKE ?";
+        SQLPARAMS_PUSH(params, "s", std::string, "%" + query->objName.getValue("") + "%");
     }
 
-    // 状态条件：t.state = ?
-    if (query->link) {
-        sqlCondition << " AND t.link = ?";
-        SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
-    }
-    // 状态条件：t.state = ?
     if (query->ownerName) {
-        sqlCondition << " AND t.ownerName = ?";
-        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+        sqlCondition << " AND pfa2.`value` LIKE ?";
+        SQLPARAMS_PUSH(params, "s", std::string, "%" + query->ownerName.getValue("") + "%");
     }
 
+    if (query->link) {
+        sqlCondition << " AND pfa1.`value` LIKE ?";
+        SQLPARAMS_PUSH(params, "s", std::string, "%" + query->link.getValue("") + "%");
+    }
+
+    if (query->feeName) {
+        sqlCondition << " AND pfc.fee_name LIKE ?";
+        SQLPARAMS_PUSH(params, "s", std::string, "%" + query->feeName.getValue("") + "%");
+    }
 
     return sqlCondition.str();
 }
@@ -67,19 +63,22 @@ std::string ExpeRemDAO::queryConditionBuilder(const ExpeRemQuery::Wrapper& query
 uint64_t ExpeRemDAO::count(const ExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
-    // 构建SQL查询语句进行统计
     std::string sql =
         "SELECT COUNT(1) count "
-        "FROM pay_fee t "
-        "INNER JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa ON t.fee_id = pfa.fee_id AND pfa.spec_cd = '390012' AND pfa.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa1 ON t.fee_id = pfa1.fee_id AND pfa1.spec_cd = '390009' AND pfa1.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa2 ON t.fee_id = pfa2.fee_id AND pfa2.spec_cd = '390008' AND pfa2.status_cd = '0' ";
+        "FROM ( "
+        "    SELECT pfc.fee_name feeName, pfa.`value` objName, pfa1.`value` link, pfa2.`value` ownerName, "
+        "           t.end_time endTime, t.payer_obj_type payerObjType "
+        "    FROM pay_fee t "
+        "    INNER JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
+        "    LEFT JOIN pay_fee_attrs pfa ON t.fee_id = pfa.fee_id AND pfa.spec_cd = '390012' AND pfa.status_cd = '0' "
+        "    LEFT JOIN pay_fee_attrs pfa1 ON t.fee_id = pfa1.fee_id AND pfa1.spec_cd = '390009' AND pfa1.status_cd = '0' "
+        "    LEFT JOIN pay_fee_attrs pfa2 ON t.fee_id = pfa2.fee_id AND pfa2.spec_cd = '390008' AND pfa2.status_cd = '0' ";
 
-    // 拼接查询条件
+    // 构建查询条件
     sql += queryConditionBuilder(query, params);
+    sql += " ) t";
 
-    // 执行统计查询并返回结果
+    // 执行查询
     return sqlSession->executeQueryNumerical(sql, params);
 }
 
@@ -91,72 +90,27 @@ uint64_t ExpeRemDAO::count(const ExpeRemQuery::Wrapper& query)
 std::list<ExpeRemDO> ExpeRemDAO::selectWithPage(const ExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
-    // 构建SQL查询语句，选择需要查询的字段
     std::string sql =
-        "SELECT pfc.fee_name feeName, pfa.`value` objName, pfa1.`value` link, "
-        "pfa2.`value` ownerName, t.end_time endTime, t.payer_obj_type payerObjType "
+        "SELECT pfc.fee_name feeName, pfa.`value` objName, pfa1.`value` link, pfa2.`value` ownerName, "
+        "       t.end_time endTime, t.payer_obj_type payerObjType "
         "FROM pay_fee t "
         "INNER JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
         "LEFT JOIN pay_fee_attrs pfa ON t.fee_id = pfa.fee_id AND pfa.spec_cd = '390012' AND pfa.status_cd = '0' "
         "LEFT JOIN pay_fee_attrs pfa1 ON t.fee_id = pfa1.fee_id AND pfa1.spec_cd = '390009' AND pfa1.status_cd = '0' "
         "LEFT JOIN pay_fee_attrs pfa2 ON t.fee_id = pfa2.fee_id AND pfa2.spec_cd = '390008' AND pfa2.status_cd = '0' ";
 
-    // 拼接查询条件
+    // 构建查询条件
     sql += queryConditionBuilder(query, params);
 
-    // 排序条件，按结束时间降序，费用ID降序
-    sql += " ORDER BY t.end_time DESC, t.fee_id DESC ";
+    // 构建排序语句
+    sql += " ORDER BY t.end_time DESC ";
 
-    // 分页处理，计算偏移量和每页数量
-    sql += " LIMIT " + std::to_string((query->pageIndex - 1) * query->pageSize) + "," + std::to_string(query->pageSize);
+    // 构建分页条件
+    int pageIndex = query->pageIndex > 0 ? query->pageIndex : 1;
+    int pageSize = query->pageSize > 0 ? query->pageSize : 20;
+    sql += " LIMIT " + std::to_string((pageIndex - 1) * pageSize) + "," + std::to_string(pageSize);
 
-    // 执行查询并通过Mapper映射结果
+    // 执行查询
     ExpeRemMapper mapper;
     return sqlSession->executeQuery<ExpeRemDO>(sql, mapper, params);
-}
-
-/**
- * 通过业主名称查询费用提醒记录
- * @param ownerName 业主名称
- * @return 符合条件的费用提醒记录列表
- */
-std::list<ExpeRemDO> ExpeRemDAO::selectByOwnerName(const std::string& ownerName)
-{
-    // 构建SQL查询语句，通过业主名称查询费用提醒记录
-    std::string sql =
-        "SELECT pfc.fee_name feeName, pfa.`value` objName, pfa1.`value` link, "
-        "pfa2.`value` ownerName, t.end_time endTime, t.payer_obj_type payerObjType "
-        "FROM pay_fee t "
-        "INNER JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa ON t.fee_id = pfa.fee_id AND pfa.spec_cd = '390012' AND pfa.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa1 ON t.fee_id = pfa1.fee_id AND pfa1.spec_cd = '390009' AND pfa1.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa2 ON t.fee_id = pfa2.fee_id AND pfa2.spec_cd = '390008' AND pfa2.status_cd = '0' "
-        "WHERE t.ownerName = ?";
-
-    // 执行查询并映射结果
-    ExpeRemMapper mapper;
-    return sqlSession->executeQuery<ExpeRemDO>(sql, mapper, "%s", ownerName);
-}
-
-/**
- * 通过费用ID查询单条费用提醒记录
- * @param feeId 费用ID
- * @return 费用提醒记录的智能指针
- */
-PtrExpeRemDO ExpeRemDAO::selectById(std::string feeId)
-{
-    // 构建SQL查询语句，通过费用ID查询单条费用提醒记录
-    std::string sql =
-        "SELECT pfc.fee_name feeName, pfa.`value` objName, pfa1.`value` link, "
-        "pfa2.`value` ownerName, t.end_time endTime, t.payer_obj_type payerObjType "
-        "FROM pay_fee t "
-        "INNER JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa ON t.fee_id = pfa.fee_id AND pfa.spec_cd = '390012' AND pfa.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa1 ON t.fee_id = pfa1.fee_id AND pfa1.spec_cd = '390009' AND pfa1.status_cd = '0' "
-        "LEFT JOIN pay_fee_attrs pfa2 ON t.fee_id = pfa2.fee_id AND pfa2.spec_cd = '390008' AND pfa2.status_cd = '0' "
-        "WHERE t.fee_id = ?";
-
-    // 执行查询并映射结果为智能指针
-    PtrExpeRemMapper mapper;
-    return sqlSession->executeQueryOne<PtrExpeRemDO>(sql, mapper, "%s", feeId);
 }

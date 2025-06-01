@@ -6,22 +6,22 @@
 class ExpeRemDO {
 private:
 
-    // 费用项名称
-    CC_SYNTHESIZE(string, feeName, FeeName);
     // 房屋编号/合同名称
     CC_SYNTHESIZE(string, objName, ObjName);
-    // 业主手机号
-    CC_SYNTHESIZE(string, link, Link);
     // 业主名称
     CC_SYNTHESIZE(string, ownerName, OwnerName);
-    // 费用开始时间
-    CC_SYNTHESIZE(string, startTime, StartTime);
+    // 业主手机号
+    CC_SYNTHESIZE(string, link, Link);
+    // 费用项
+    CC_SYNTHESIZE(string, feeName, FeeName);
     // 费用id
-    CC_SYNTHESIZE(string, feeId, feeId);
-    // 结束时间
-    CC_SYNTHESIZE(std::string, endTime, EndTime);
+    CC_SYNTHESIZE(string, feeId, FeeId);
     // 付费对象类型 3333 房屋 6666 是车位
     CC_SYNTHESIZE(std::string, payerObjType, PayerObjType);
+    // 费用开始时间
+    CC_SYNTHESIZE(string, startTime, StartTime);
+    // 结束时间
+    CC_SYNTHESIZE(int, endTime, EndTime);
 public:
     ExpeRemDO() {
         feeName = "";
@@ -30,7 +30,7 @@ public:
         ownerName = "";
         startTime = "";
         feeId = "";
-        endTime = "";
+        endTime = 0;
         payerObjType = "";
     }
 };

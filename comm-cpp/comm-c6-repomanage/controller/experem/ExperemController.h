@@ -21,13 +21,13 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "pId", ZH_WORDS_GETTER("experem.field.pId"), "3231212", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("experem.field.name"), "hhh", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("experem.field.tel"), "121323232", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "logColumn", ZH_WORDS_GETTER("experem.field.logColumn"), "Water", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "objName", ZH_WORDS_GETTER("experem.field.pId"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("experem.field.name"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("experem.field.tel"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeName", ZH_WORDS_GETTER("experem.field.logColumn"), "", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/preExperemQuery", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/experem/pre-experem-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -40,13 +40,13 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "pId", ZH_WORDS_GETTER("experem.field.pId"), "3231212", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("experem.field.name"), "hhh", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("experem.field.tel"), "121323232", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "logColumn", ZH_WORDS_GETTER("experem.field.logColumn"), "Water", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "objName", ZH_WORDS_GETTER("experem.field.pId"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("experem.field.name"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("experem.field.tel"), "121323232", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeName", ZH_WORDS_GETTER("experem.field.logColumn"), "Water", false);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/preExperemExport", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/experem/pre-experem-export", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果

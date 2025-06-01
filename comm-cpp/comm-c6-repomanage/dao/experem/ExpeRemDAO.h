@@ -2,7 +2,7 @@
 /*
  Copyright Zero One Star. All rights reserved.
 
- @Author: mlg
+ @Author: awei
  @Date: 2022/10/25 14:23:49
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,7 +22,7 @@
 #include "BaseDAO.h"
 #include "../../domain/do/experem/ExpeRemDO.h"
 #include "../../domain/query/experem/ExpeRemQuery.h"
-
+#include "../../domain/dto/experem/ExpeRemDTO.h"
 /**
  * 示例表数据库操作实现
  */
@@ -44,9 +44,5 @@ public:
 	uint64_t count(const ExpeRemQuery::Wrapper& query);
 	// 分页查询费用提醒记录
 	std::list<ExpeRemDO> selectWithPage(const ExpeRemQuery::Wrapper& query);
-	// 通过业主名称查询费用提醒记录
-	std::list<ExpeRemDO> selectByOwnerName(const std::string& ownerName);
-	// 通过费用ID查询费用提醒记录
-	PtrExpeRemDO selectById(std::string feeId);
 };
 #endif // !_ExpeRem_DAO_

@@ -29,10 +29,7 @@ class ExpeRemService
 public:
     // 分页查询经验移除相关数据
     ExpeRemPageDTO::Wrapper listAll(const ExpeRemQuery::Wrapper& query);
-    // 通过 ID 查询经验移除相关数据
-    ExpeRemDTO::Wrapper getById(std::string id);
-    // 保存经验移除相关数据
-    //std::string saveData(const ExpeRemAddDTO::Wrapper& dto);
+
 };
 
 #endif // !_EXPEREM_SERVICE_

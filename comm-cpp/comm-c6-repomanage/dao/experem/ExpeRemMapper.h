@@ -1,9 +1,8 @@
 #pragma once
-#pragma once
 /*
  Copyright Zero One Star. All rights reserved.
 
- @Author: mlg
+ @Author: awei
  @Date: 2022/10/25 14:21:55
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,12 +32,10 @@ public:
     ExpeRemDO mapper(ResultSet* resultSet) const override
     {
         ExpeRemDO data;
-        data.setFeeName(resultSet->getString(1));
-        data.setObjName(resultSet->getString(2));
-        data.setLink(resultSet->getString(3));
-        data.setOwnerName(resultSet->getString(4));
-        data.setEndTime(resultSet->getString(5));
-        data.setPayerObjType(resultSet->getString(6));
+        data.setObjName(resultSet->getString("objName"));
+        data.setLink(resultSet->getString("link"));
+        data.setOwnerName(resultSet->getString("ownerName"));
+        data.setFeeName(resultSet->getString("feename"));
         return data;
     }
 };
@@ -52,12 +49,10 @@ public:
     PtrExpeRemDO mapper(ResultSet* resultSet) const override
     {
         auto data = std::make_shared<ExpeRemDO>();
-        data->setFeeName(resultSet->getString(1));
-        data->setObjName(resultSet->getString(2));
-        data->setLink(resultSet->getString(3));
-        data->setOwnerName(resultSet->getString(4));
-        data->setEndTime(resultSet->getString(5));
-        data->setPayerObjType(resultSet->getString(6));
+        data->setObjName(resultSet->getString("objName"));
+        data->setLink(resultSet->getString("link"));
+        data->setOwnerName(resultSet->getString("ownerName"));
+        data->setFeeName(resultSet->getString("feename"));
         return data;
     }
 };
