@@ -6,140 +6,39 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
-* ¹¤µ¥ÏêÇé´òÓ¡Êı¾İ´«ÊäÄ£ĞÍ
-*/
-class TaskDetailPrintDTO : public oatpp::DTO {
-    DTO_INIT(TaskDetailPrintDTO, DTO);
-    // ¹¤µ¥±àºÅ
-    API_DTO_FIELD_DEFAULT(String, repairId, ZH_WORDS_GETTER("task-detail.field.repair-id"));
-    // ±¨ĞŞÈË
-    API_DTO_FIELD_DEFAULT(String, repairName, ZH_WORDS_GETTER("task-detail.field.repair-name"));
-    // ÁªÏµ·½Ê½
-    API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("task-detail.field.tel"));
-    // ±¨ĞŞÎ»ÖÃ
-    API_DTO_FIELD_DEFAULT(String, repairObjType, ZH_WORDS_GETTER("task-detail.field.repair-obj-type"));
-    // ±£ĞŞÄÚÈİ
-    API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("task-detail.field.context"));
-    // ´¦ÀíÈË
-    API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER("task-detail.field.staff-name"));
-    // ×´Ì¬
-    API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("task-detail.field.state"));
-    // Òâ¼û
-    API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("task-detail.field.remark"));
-    // ´¦ÀíÊ±¼ä
-    API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("task-detail.field.start-time"));
-    // ºÄÊ±
-    API_DTO_FIELD_DEFAULT(String, duration, ZH_WORDS_GETTER("task-detail.field.duration"));
-};
-
-/**
-*	¹¤µ¥ÏêÇéÖĞµÄ¹¤µ¥±àºÅ´«Êä¶ÔÏó
-*/
-class TaskDetailQueryDTO : public oatpp::DTO
-{
-	DTO_INIT(TaskDetailQueryDTO, DTO);
-	// ¹¤µ¥±àºÅ
-	DTO_FIELD(String, repair_id);
-	DTO_FIELD_INFO(repair_id) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-id");
-	}
-};
-
-/**
-*	¹¤µ¥ÏêÇéÖĞµÄ¹¤µ¥Á÷×ªÊı¾İ´«ÊäÄ£ĞÍ
-*/
-class TaskDetailCirculateDTO : public TaskDetailQueryDTO
-{
-	DTO_INIT(TaskDetailCirculateDTO, TaskDetailQueryDTO);
-	// ´¦ÀíÈË
-	DTO_FIELD(String, staff_name);
-	DTO_FIELD_INFO(staff_name) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.staff-name");
-	}
-	// ¹¤µ¥Á÷×ª×´Ì¬
-	DTO_FIELD(String, circulation_state);
-	DTO_FIELD_INFO(circulation_state) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.circulation-state");
-	}
-	// ´¦Àí¿ªÊ¼Ê±¼ä
-	DTO_FIELD(String, start_time);
-	DTO_FIELD_INFO(start_time) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.start-time");
-	}
-	// ´¦Àí½áÊøÊ±¼ä
-	DTO_FIELD(String, end_time);
-	DTO_FIELD_INFO(end_time) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.end-time");
-	}
-	// ºÄÊ±
-	DTO_FIELD(String, cost);
-	DTO_FIELD_INFO(cost) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.cost");
-	}
-	// ¹¤µ¥Á÷×ªÒâ¼û
-	DTO_FIELD(String, user_context);
-	DTO_FIELD_INFO(user_context) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-detail.user-context");
-	}
-};
-/**
-*	¹¤µ¥³Ø¹¤µ¥ÏêÇéĞÅÏ¢Êı¾İ´«ÊäÄ£ĞÍ
-*/
-class TaskDetailGetDTO : public TaskDetailCirculateDTO
-{
-	DTO_INIT(TaskDetailGetDTO, TaskDetailCirculateDTO);
-	// ±¨ĞŞÀàĞÍ
-	DTO_FIELD(String, repair_type);
-	DTO_FIELD_INFO(repair_type) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-type");
-	}
-	// ±¨ĞŞÈË
-	DTO_FIELD(String, repair_name);
-	DTO_FIELD_INFO(repair_name) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-name");
-	}
-	// ÁªÏµ·½Ê½
-	DTO_FIELD(String, tel);
-	DTO_FIELD_INFO(tel) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.tel");
-	}
-	// Î»ÖÃ
-	DTO_FIELD(String, repair_obj_name);
-	DTO_FIELD_INFO(repair_obj_name) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.repair-obj-name");
-	}
-	// Ô¤Ô¼Ê±¼ä
-	DTO_FIELD(String, appointment_time);
-	DTO_FIELD_INFO(appointment_time) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.appointment-time");
-	}
-	// ¹¤µ¥ÏêÇé×´Ì¬
-	DTO_FIELD(String, task_state);
-	DTO_FIELD_INFO(task_state) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.task-state");
-	}
-	// ±¨ĞŞÄÚÈİ
-	DTO_FIELD(String, task_context);
-	DTO_FIELD_INFO(task_context) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.task-context");
-	}
-	// Î¬ĞŞÀàĞÍ
-	DTO_FIELD(String, maintenance_type);
-	DTO_FIELD_INFO(maintenance_type) {
-		info->description = ZH_WORDS_GETTER("taskpool.task-list.maintenance-type");
-	}
-};
-/**
- * ÅÉµ¥Êı¾İ´«ÊäÄ£ĞÍ
+ *	ä»»åŠ¡è¯¦æƒ…è·å–ä¿¡æ¯æ•°æ®ä¼ è¾“æ¨¡å‹
  */
-class TaskDetaiAddDTO : public oatpp::DTO
+class TaskDetailGetDTO : public oatpp::DTO
 {
-	DTO_INIT(TaskDetaiAddDTO, DTO);
-	// ±¨ĞŞÊ¦¸µ
-	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("taskpool.task-detail.staff-name"));
-	// ´¦ÀíÒâ¼û
-	API_DTO_FIELD_DEFAULT(String, user_context, ZH_WORDS_GETTER("taskpool.task-detail.user-context"));
-
+    DTO_INIT(TaskDetailGetDTO, DTO);
+    // æŠ¥ä¿®å•å·
+    API_DTO_FIELD_DEFAULT(String, repairId, ZH_WORDS_GETTER("task-detail.field2.repair-id"));
+    // æŠ¥ä¿®ç±»å‹
+    API_DTO_FIELD_DEFAULT(String, repairType, ZH_WORDS_GETTER("task-detail.field2.repair-type"));
+    // æŠ¥ä¿®ç±»å‹æ–‡æœ¬
+    API_DTO_FIELD_DEFAULT(String, repairTypeTxt, ZH_WORDS_GETTER("task-detail.field2.repair-type-txt"));
+    // æŠ¥ä¿®äºº
+    API_DTO_FIELD_DEFAULT(String, repairName, ZH_WORDS_GETTER("task-detail.field2.repair-name"));
+    // è”ç³»æ–¹å¼
+    API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("task-detail.field2.tel"));
+    // æŠ¥ä¿®å¯¹è±¡åç§°
+    API_DTO_FIELD_DEFAULT(String, repairObjName, ZH_WORDS_GETTER("task-detail.field2.repair-obj-name"));
+    // é¢„çº¦æ—¶é—´
+    API_DTO_FIELD_DEFAULT(String, appointmentTime, ZH_WORDS_GETTER("task-detail.field2.appointment-time"));
+    // è¶…æ—¶æ—¶é—´
+    API_DTO_FIELD_DEFAULT(String, timeoutTime, ZH_WORDS_GETTER("task-detail.field2.timeout-time"));
+    // æå•æ—¶é•¿
+    API_DTO_FIELD_DEFAULT(String, time, ZH_WORDS_GETTER("task-detail.field2.time"));
+    // å®Œæˆæ—¶é—´
+    API_DTO_FIELD_DEFAULT(String, completeTime, ZH_WORDS_GETTER("task-detail.field2.complete-time"));
+    // åˆ›å»ºæ—¶é—´
+    API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("task-detail.field2.create-time"));
+    // çŠ¶æ€
+    API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("task-detail.field2.state"));
+    // çŠ¶æ€æ–‡æœ¬
+    API_DTO_FIELD_DEFAULT(String, stateTxt, ZH_WORDS_GETTER("task-detail.field2.state-txt"));
+    // æŠ¥ä¿®å†…å®¹
+    API_DTO_FIELD_DEFAULT(String, context, ZH_WORDS_GETTER("task-detail.field2.context"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

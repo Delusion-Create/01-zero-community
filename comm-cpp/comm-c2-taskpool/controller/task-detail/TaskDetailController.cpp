@@ -1,18 +1,27 @@
 #include "stdafx.h"
 #include "TaskDetailController.h"
+#include "../../service/task-detail/TaskDetailService.h"
 
-TaskDetailPrintJsonVO::Wrapper TaskDetailController::execPrintTaskDetail(const TaskDetailQuery::Wrapper& query)
-{
-    return {};
-}
-// 定义获取工单详情数据函数
+// 瀹氫箟鑾峰彇宸ュ崟璇︽儏鏁版嵁鍑芥暟
 TaskDetailGetJsonVO::Wrapper TaskDetailController::execQueryTaskDetailById(const String& repair_id)
 {
-	return {};
-}
+    // 瀹氫箟杩斿洖鏁版嵁瀵硅薄
+    auto jvo = TaskDetailGetJsonVO::createShared();
 
-// 定义派单数据函数
-TaskDetailAddJsonVO::Wrapper TaskDetailController::execAddTaskDetail(const TaskDetaiAddDTO::Wrapper& dto, const PayloadDTO& payload)
-{
-	return {};
+    // 鍙傛暟鏍￠獙
+    // 闈炵┖鏍￠獙
+    if (!repair_id)
+    {
+        jvo->init(nullptr, RS_PARAMS_INVALID);
+        return jvo;
+    }
+
+    // 瀹氫箟涓�涓猄ervice
+    TaskDetailService service;
+    // 鎵ц鏁版嵁鏌ヨ
+    auto res = service.getById(repair_id.getValue({}));
+    jvo->success(res);
+
+    // 鍝嶅簲缁撴灉
+    return jvo;
 }

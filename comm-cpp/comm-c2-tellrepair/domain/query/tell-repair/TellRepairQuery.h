@@ -9,7 +9,7 @@
  you may not use this file except in compliance with the License.
  You may obtain a copy of the License at
 
-	  https://www.apache.org/licenses/LICENSE-2.0
+      https://www.apache.org/licenses/LICENSE-2.0
 
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
@@ -26,63 +26,51 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * Ê¾Àý·ÖÒ³²éÑ¯¶ÔÏó
+ * ç”µè¯æŠ¥ä¿®åˆ†é¡µæŸ¥è¯¢å¯¹è±¡
  */
 class TellRepairQuery : public PageQuery
 {
-	DTO_INIT(TellRepairQuery, PageQuery);
+    DTO_INIT(TellRepairQuery, PageQuery);
 
-    // ¹¤µ¥±àºÅ
-    DTO_FIELD(String, repair_id);
-    DTO_FIELD_INFO(repair_id) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.repair_id");
-    }
-
-    // Î»ÖÃ
-    DTO_FIELD(UInt64, community_id);
-    DTO_FIELD_INFO(community_id) {
+    // å°åŒºid
+    DTO_FIELD(String, community_id);
+    DTO_FIELD_INFO(community_id)
+    {
         info->description = ZH_WORDS_GETTER("tell-repair.field.community_id");
     }
 
-    // ±¨ÐÞÀàÐÍ
-    DTO_FIELD(UInt64, repair_obj_type);
-    DTO_FIELD_INFO(repair_obj_type) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.repair_obj_type");
+    // å·¥å•ç¼–å·
+    DTO_FIELD(String, repair_id);
+    DTO_FIELD_INFO(repair_id)
+    {
+        info->description = ZH_WORDS_GETTER("tell-repair.field.repair_id");
     }
 
-    // ±¨ÐÞÈË
+    // æŠ¥ä¿®äºº
     DTO_FIELD(String, repair_name);
-    DTO_FIELD_INFO(repair_name) {
+    DTO_FIELD_INFO(repair_name)
+    {
         info->description = ZH_WORDS_GETTER("tell-repair.field.repair_name");
     }
 
-    // ÁªÏµ·½Ê½
+    // è”ç³»æ–¹å¼
     DTO_FIELD(String, tel);
-    DTO_FIELD_INFO(tel) {
+    DTO_FIELD_INFO(tel)
+    {
         info->description = ZH_WORDS_GETTER("tell-repair.field.tel");
     }
 
-    // Ô¤Ô¼Ê±¼ä
-    DTO_FIELD(String, appointment_time);
-    DTO_FIELD_INFO(appointment_time) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.appointment_time");
+    // æŠ¥ä¿®ç±»åž‹
+    DTO_FIELD(String, repair_type);
+    DTO_FIELD_INFO(repair_type)
+    {
+        info->description = ZH_WORDS_GETTER("tell-repair.field.repair_type");
     }
-
-    // ³¬Ê±Ê±¼ä
-    DTO_FIELD(String, overtime_time);
-    DTO_FIELD_INFO(overtime_time) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.overtime_time");
-    }
-
-    // Ìá½»Ê±¼ä
-    DTO_FIELD(String, create_time);
-    DTO_FIELD_INFO(create_time) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.create_time");
-    }
-
-    DTO_FIELD(UInt64, status_cd);
-    DTO_FIELD_INFO(status_cd) {
-        info->description = ZH_WORDS_GETTER("tell-repair.field.status_cd");
+    //æŠ¥ä¿®çŠ¶æ€
+    DTO_FIELD(UInt64, state);
+    DTO_FIELD_INFO(state)
+    {
+        info->description = ZH_WORDS_GETTER("tell-repair.field.state");
     }
 };
 
