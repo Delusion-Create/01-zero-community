@@ -22,10 +22,12 @@ class RepairSettingGetQuery : public PageQuery
 	// 报修类型设置(新)
 	API_DTO_FIELD_DEFAULT(String, repair_setting_type, "repair_setting_type");
 
-	// 区域（小区分片ID）区域: public_area（非房屋T，房屋F)
+	// 区域: public_area（非房屋T，房屋F)
 	API_DTO_FIELD_DEFAULT(String, public_area, ZH_WORDS_GETTER("repairsetting.repair-controller.id"));
 	// 是否回访 回访标识 001 都不回访 002 已评价不回访 003 都回访
 	API_DTO_FIELD_DEFAULT(String, return_visit_flag, ZH_WORDS_GETTER("repairsetting.repair-controller.visit"));
+	// 小区id，默认为111小区(2024022154856948)
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-controller.cid"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

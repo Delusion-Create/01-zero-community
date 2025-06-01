@@ -7,6 +7,12 @@ std::string RepairSettingDAO::RepairSettingTypeQuery_r_repair_setting_Builder(co
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
+	// 小区id，默认为111小区(2024022154856948)
+	if (query->community_id)
+	{
+		sqlCondition << " AND `community_id`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue("2024022154856948"));
+	}
 	// 报修类型名称
 	if (query->repair_type_name)
 	{
@@ -20,14 +26,14 @@ std::string RepairSettingDAO::RepairSettingTypeQuery_r_repair_setting_Builder(co
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_way.getValue("200"));
 	}
 
-	// 报修类型设置(改一下)
+	// 报修类型设置
 	if (query->repair_setting_type)
 	{
 		sqlCondition << " AND `repair_setting_type`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_setting_type.getValue("200"));
 	}
 
-	// 区域(改一下)
+	// 区域
 	if (query->public_area)
 	{
 		sqlCondition << " AND `public_area`=?";
@@ -40,7 +46,7 @@ std::string RepairSettingDAO::RepairSettingTypeQuery_r_repair_setting_Builder(co
 		sqlCondition << " AND `return_visit_flag`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->return_visit_flag.getValue("003"));
 	}
-
+	// sqlCondition << " AND r_s.`status_cd`=\"0\"";
 	return sqlCondition.str();
 }
 
