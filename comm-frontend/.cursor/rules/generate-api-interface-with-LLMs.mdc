@@ -76,7 +76,7 @@ export function sysManagerModifyUserDetail<T = string>(options: UseAxiosOptionsJ
 ```
 
 1. 生成的 jsdoc 注释，不要包含任何 `@see` 字样。不需要增加额外的链接。
-2. 导入 `useRequest` 接口请求工具时，导入语法要严格使用 `src\composables\use-request\tests\import.example.ts` 提供的例子来导入。我们导入时已经使用路径别名了。
+2. 导入 `useRequest` 接口请求工具时，导入语法要严格使用上述文档提供的例子来导入。我们导入时已经使用路径别名了。
 
 ## api 测试代码，生成案例
 
