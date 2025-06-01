@@ -47,6 +47,10 @@ public class ContractTypeController implements ContractTypeApis {
 
     @Resource
     MsContractTypeSpecMapper metaMapper;
+
+
+
+
     @ApiOperation(value = "获取合同类型列表（条件+分页）")
     @GetMapping("/query-contract-types")
     @Override
@@ -98,25 +102,25 @@ public class ContractTypeController implements ContractTypeApis {
     @PostMapping("/add-contract-type")
     @ApiOperation(value = "新增合同类型")
     @Override
-    public JsonVO<String> addContractType(@RequestBody @Valid ContractTypeDTO dto) {
+    public JsonVO<Boolean> addContractType(@RequestBody @Valid ContractTypeDTO dto) {
         Integer result=contractTypeService.addContractType(dto);
         if(result == 0){
             //插入失败
-            return JsonVO.fail("新增失败");
+            return JsonVO.fail(false);
         }
         //插入成功
-        return JsonVO.success("新增成功");
+        return JsonVO.success(true);
     }
 
     @PutMapping("/update-contract-type")
     @ApiOperation("修改合同类型")
     @Override
-    public JsonVO<String> updateContractType(@RequestBody @Valid ContractTypeDTO contractTypeDTO) {
+    public JsonVO<Boolean> updateContractType(@RequestBody @Valid ContractTypeDTO contractTypeDTO) {
         Integer result = contractTypeService.updateContractType(contractTypeDTO);
         if(result == 0){
-            return JsonVO.fail("修改失败");
+            return JsonVO.fail(false);
         }
-        return JsonVO.success("修改成功");
+        return JsonVO.success(true);
     }
     @ApiOperation(value = "获取合同类型扩展信息列表（条件+分页）",notes = "需要分页查询的条件")
     @GetMapping("/queryAll-contract-type-info")
@@ -129,10 +133,10 @@ public class ContractTypeController implements ContractTypeApis {
     @PostMapping("/add-extend-info")
     @ApiOperation("添加合同扩展信息")
     @Override
-    public JsonVO<String> addContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
+    public JsonVO<Boolean> addContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
         ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
         contractTypeSpecService.addContractExtInfo(entity);
-        return JsonVO.success("保存成功");
+        return JsonVO.success(true);
     }
     @PutMapping("/modify-extend-info")
     @ApiOperation("修改合同扩展信息")
@@ -150,12 +154,12 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation(value = "删除合同类型",notes = "需要传入合同类型数据")
     @DeleteMapping("/remove-contract-type")
     @Override
-    public JsonVO<String> remove(@RequestBody @Valid ContractTypeDTO contractDTO) {
+    public JsonVO<Boolean> remove(@RequestBody @Valid ContractTypeDTO contractDTO) {
         Integer result = contractTypeService.removeContractType(contractDTO);
         if (result==0){
-            return JsonVO.fail("删除失败");
+            return JsonVO.fail(false);
         }
-        return JsonVO.success(contractDTO.getContractTypeId());
+        return JsonVO.success(true);
     }
 }
 

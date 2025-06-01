@@ -41,7 +41,7 @@ public class ContractChangePlanDTO {
     private String contractType;
 
     @ApiModelProperty(value = "合同类型名称", example = "测试合同类型RC1")
-    private String contractTypeName;
+    private String contractTypeName;//
 
     @ApiModelProperty(value = "甲方（变更后）", example = "小李", required = true)
     @NotBlank(message = "甲方不能为空")
@@ -77,7 +77,7 @@ public class ContractChangePlanDTO {
 
     @ApiModelProperty(value = "合同金额", example = "1000.00")
     @Digits(integer = 10, fraction = 2, message = "合同金额格式应为最多10位整数和2位小数")
-    private BigDecimal amount;
+    private String amount;
 
     @ApiModelProperty(value = "合同开始时间（变更后）", example = "2025-05-16 00:00:00", required = true)
     @NotBlank(message = "合同开始时间不能为空")
@@ -93,24 +93,24 @@ public class ContractChangePlanDTO {
 
     @ApiModelProperty(value = "变更备注", example = "合同变更测试2", notes = "描述变更原因或说明")
     @Size(max = 200, message = "变更备注最多200字")
-    private String changeRemark;
+    private String changeRemark;//
 
     @ApiModelProperty(value = "审核流程参数", example = "contractChangeMainBody", notes = "标识变更类型（如主体变更）")
     @Pattern(regexp = "contractChangeMainBody|.*", message = "参数需符合变更类型规范")
-    private String param;
+    private String param;//
 
     @ApiModelProperty(value = "下一步审核用户ID", example = "")
-    private String nextUserId;
+    private String nextUserId;//
 
     @ApiModelProperty(value = "计划类型", example = "1001", notes = "可选固定值，如1001代表常规计划")
-    private String planType;
+    private String planType;//
 
     @ApiModelProperty(value = "关联房间列表", example = "[]", notes = "合同涉及的房间ID集合")
-    private List<String> rooms;
+    private List<ContractRoomDTO> rooms;//
 
     @ApiModelProperty(value = "员工姓名（可选）", example = "")
-    private String staffName;
+    private String staffName;//
 
     @ApiModelProperty(value = "审核标识", example = "2002", notes = "审核流程中的状态码")
-    private String audit;
+    private String audit;//
 }

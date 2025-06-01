@@ -26,7 +26,4 @@ public class ContractQuery extends PageQuery {
     @ApiModelProperty(value = "合同类型", example = "812025051689920006")
     private String contractType;
 
-    @ApiModelProperty(value = "商户id",example = "402019032924930007")
-    private String storeId;
-
 }

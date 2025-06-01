@@ -1,9 +1,8 @@
 package com.zeroone.star.contractmanagement.controller;
 
-import com.zeroone.star.contractmanagement.service.IDraftContractService;
+import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
-import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.JsonVO;
@@ -16,8 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.Collections;
-import java.util.List;
 
 
 /*
@@ -30,7 +27,7 @@ import java.util.List;
 public class DraftContractController  implements DraftContractApis {
 
     @Resource
-    private IDraftContractService draftContractService;
+    private IContractService draftContractService;
 
 
     @GetMapping("/query-contract")

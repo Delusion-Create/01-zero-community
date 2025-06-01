@@ -39,12 +39,12 @@ public interface ContractTypeApis {
     /**
      * 新增合同类型
      */
-    JsonVO<String> addContractType(ContractTypeDTO contractTypeDTO);
+    JsonVO<Boolean> addContractType(ContractTypeDTO contractTypeDTO);
 
     /**
      * 修改合同类型
      */
-    JsonVO<String> updateContractType(ContractTypeDTO contractTypeDTO);
+    JsonVO<Boolean> updateContractType(ContractTypeDTO contractTypeDTO);
 
 
     /**
@@ -56,10 +56,11 @@ public interface ContractTypeApis {
 
     /**
      * 添加合同扩展信息
+     *
      * @param contractExtMetaDTO
      * @return 保存是否成功
      */
-    JsonVO<String> addContractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
+    JsonVO<Boolean> addContractExtInfo(ContractExtMetaDTO contractExtMetaDTO);
     /**
      * 修改合同扩展信息
      * @param contractExtMetaDTO
@@ -69,7 +70,7 @@ public interface ContractTypeApis {
 
     /**
      * 删除合同类型扩展信息
-     * @param specCd 合同类型编号
+     * @param contractTypeSpecDTO 合同类型编号
      * @return 返回删除结果
      */
     JsonVO<String> deleteContractTypeExtend(ContractTypeSpecDTO contractTypeSpecDTO);
@@ -91,9 +92,10 @@ public interface ContractTypeApis {
 
     /**
      * 删除合同类型
+     *
      * @param contractDTO
      * @return
      */
-    JsonVO<String>  remove(ContractTypeDTO contractDTO);
+    JsonVO<Boolean> remove(ContractTypeDTO contractDTO);
 
 }

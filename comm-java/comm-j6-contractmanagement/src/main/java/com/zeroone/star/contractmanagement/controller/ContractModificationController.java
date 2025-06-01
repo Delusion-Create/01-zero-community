@@ -1,5 +1,7 @@
 package com.zeroone.star.contractmanagement.controller;
 
+import com.zeroone.star.contractmanagement.entity.Contract;
+import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractModificationApis;
@@ -11,6 +13,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import javax.validation.Valid;
 import java.util.List;
 
@@ -22,6 +25,8 @@ import java.util.List;
 @RequestMapping("/contract/change")
 @Api(tags = "合同变更")
 public class ContractModificationController implements ContractModificationApis {
+    @Resource
+    private IContractService contractService;
     @ApiOperation("获取合同变更列表（条件+分页）")
     @GetMapping("/get-contract-change")
     @Override
@@ -36,24 +41,14 @@ public class ContractModificationController implements ContractModificationApis 
         return null;
     }
 
-    @GetMapping("/get-subject-change")
-    @ApiOperation("主体变更")
-    @Override
-    public JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractChangeQuery condition) {
-        return null;
-    }
-
-    @GetMapping("/get-tenancy-adjust")
-    @ApiOperation("租期调整")
-    @Override
-    public JsonVO<ContractChangePlanDTO> queryByNameLike(String contractNameLike) {
-        return null;
-    }
-
     @PutMapping("/modify-asset-change")
-    @ApiOperation("资产变更")
+    @ApiOperation("主体变更--租期调整--资产变更")
     @Override
-    public JsonVO<String> modifyContractChangePlan(@RequestBody @Valid ContractChangePlanDTO dto) {
-        return null;
+    public JsonVO<String> modifyContractChangePlan(@RequestBody @Valid ContractChangePlanDTO dto)   {
+        Contract contract = contractService.updateyContractChangePlan(dto);
+        if (contract != null) {
+            return JsonVO.success("合同变更成功");
+        }
+        return JsonVO.fail(null);
     }
 }

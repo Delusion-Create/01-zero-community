@@ -27,22 +27,10 @@ public interface ContractModificationApis {
     public JsonVO<List<ContractPrintVO>> listChangeDetails(ContractPrintQuery query);
 
 
-    /**
-     * 主体变更
-     * @param condition 查询条件
-     * @return 查询结果
-     */
-    JsonVO<PageDTO<ContractChangePlanDTO>> queryAll(ContractChangeQuery condition);
+
 
     /**
-     * 租期调整
-     * @param contractNameLike 合同名称
-     * @return 查询结果
-     */
-    JsonVO<ContractChangePlanDTO> queryByNameLike(String contractNameLike);
-
-    /**
-     * 资产变更
+     * 资产变更 主体变更 租期调整
      * @param contractChangePlanDTO 修改数据
      * @return 修改结果
      */

@@ -35,10 +35,10 @@ import java.util.List;
 public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper, ContractPartya> implements IContractPartyaService {
 
     @Resource
-    MsContractPartyaMapper msContractPartyaMapper;
+    private MsContractPartyaMapper msContractPartyaMapper;
 
     @Resource
-    ContractPartyaMapper contractPartyaMapper;
+    private ContractPartyaMapper contractPartyaMapper;
     @Override
     public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) {
         // 1 构建查询条件

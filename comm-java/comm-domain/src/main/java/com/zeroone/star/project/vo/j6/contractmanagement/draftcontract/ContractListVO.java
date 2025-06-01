@@ -20,6 +20,9 @@ public class ContractListVO {
     @ApiModelProperty(value = "合同编号",example = "1222001")
     private String contractCode;
 
+    @ApiModelProperty(value = "审核类型",example = "1001")
+    private String audit;
+
     @ApiModelProperty(value = "父合同编号")
     private String contractFatherCode;
 
