@@ -235,7 +235,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("datastat.field.module1.phone"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetaileExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/datastat/feeDetailExport", exportFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, DatastatFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
