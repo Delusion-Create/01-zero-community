@@ -131,15 +131,15 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "删除物业公司")
     @DeleteMapping("/updateCompany/{storeId}")
-    public JsonVO<String> deleteCompany(@RequestParam String storeId) {
+    public JsonVO<String> deleteCompany(@PathVariable String storeId) {
         propertyManagementService.deleteCompany(storeId);
         return JsonVO.success("删除成功");
     }
 
     @Override
     @ApiOperation(value = "限制物业登录")
-    @PutMapping("/limitCompanyLogin/{storeId}/{operate}")
-    public JsonVO<String> limitCompanyLogin(@RequestParam String storeId, @RequestParam String operate) {
+    @PutMapping("/limitCompanyLogin/{storeId}/operate/{operate}")
+    public JsonVO<String> limitCompanyLogin(@PathVariable String storeId, @PathVariable String operate) {
         propertyManagementService.limitCompanyLogin(storeId, operate);
         return JsonVO.success("限制成功");
     }
@@ -147,7 +147,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation(value = "重置物业公司密码")
     @PutMapping("/resetCompanyPassword/{storeId}")
-    public JsonVO<String> resetCompanyPassword(@RequestParam String storeId) {
+    public JsonVO<String> resetCompanyPassword(@PathVariable String storeId) {
         String newPassword = propertyManagementService.resetCompanyPassword(storeId);
         return JsonVO.success(newPassword);
     }
