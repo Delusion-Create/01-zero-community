@@ -1,11 +1,11 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
-import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.contractmanagement.entity.*;
@@ -18,20 +18,22 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.C
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangePlanVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractFileVo;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractListVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractSelectVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> implements IContractService {
@@ -61,50 +63,82 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @Resource
     private   ContractChangePlanRoomMapper contractChangePlanRoomMapper;
 
-    @SneakyThrows
+    @Resource
+    private ContractFileMapper contractFileMapper;
+
+    private String getStoreIdFromHeader() {
+        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attrs != null) {
+            HttpServletRequest request = attrs.getRequest();
+            return request.getHeader("store-id");
+        }
+        return null;
+    }
     @Override
     public JsonVO<PageDTO<ContractListVO>> listContract(ContractQuery cquery) {
-        //获取storeId
-        String userId = userHolder.getCurrentUser().getId().toString();
-        SStore sStore = sStoreMapper.selectByUserId(userId);
+        // 构造条件
+        QueryWrapper<Contract> wrapper = new QueryWrapper<>();
+        //TODO 需要storeid
+        wrapper.eq("c.store_id","102025051658480005");
 
-        LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
-
-        wrapper.eq(Contract::getStoreId,sStore.getStoreId());
-
-        // 模糊查询名称
-        if (StringUtils.isNotBlank(cquery.getContractNameLike())) {
-            wrapper.like(Contract::getContractName, cquery.getContractNameLike());
+        String storeId = getStoreIdFromHeader();
+        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(storeId)) {
+            wrapper.eq("c.store_id", storeId);
         }
 
-        // 模糊查询编码
-        if (StringUtils.isNotBlank(cquery.getContractCode())) {
-            wrapper.like(Contract::getContractCode, cquery.getContractCode());
+        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractName())) {
+            wrapper.like("Contract_name", cquery.getContractName());
         }
 
-        // 精准匹配类型
-        if (StringUtils.isNotBlank(cquery.getContractType())) {
-            wrapper.eq(Contract::getContractType, cquery.getContractType());
+        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractCode())) {
+            wrapper.like("Contract_code", cquery.getContractCode());
         }
 
-        // 设置分页条件
-        Page<Contract> contractPage = new Page<>(cquery.getPageIndex(), cquery.getPageSize());
-
-        // 执行分页查询
-        Page<Contract> resultPage = baseMapper.selectPage(contractPage, wrapper);
-        List<Contract> records = resultPage.getRecords();
-
-        // 转换为 VO 列表
-        List<ContractListVO> contractlistVOS = new ArrayList<>();
-        for (Contract record : records) {
-            contractlistVOS.add(msContractMapper.toContractVO(record));
+        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractType())) {
+            wrapper.eq("Contract_type", cquery.getContractType());
         }
 
-        // 封装 PageDTO
+        // 全查（含 contract_type + contract_file 的一个 file_real_name、file_save_name）
+        List<ContractListVO> list = baseMapper.selectContractInfo(wrapper);
+
+        // 手动分页
+        int total = list.size();
+        int fromIndex = (int) Math.min((cquery.getPageIndex() - 1) * cquery.getPageSize(), total);
+        int toIndex = (int) Math.min(fromIndex + cquery.getPageSize(), total);
+        List<ContractListVO> pagedList = list.subList(fromIndex, toIndex);
+
+        // 查询附件信息（额外补充）
+        List<String> contractIds = pagedList.stream()
+                .map(ContractListVO::getContractId)
+                .filter(StringUtils::isNotBlank)
+                .distinct()
+                .collect(Collectors.toList());
+
+        List<ContractFile> fileList = contractFileMapper.selectFilesByContractIds(contractIds);
+
+        // 按 contract_id 分组
+        Map<String, List<AttrFileVO>> fileMap = fileList.stream()
+                .collect(Collectors.groupingBy(
+                        ContractFile::getContractId,
+                        Collectors.mapping(f -> {
+                            AttrFileVO vo = new AttrFileVO();
+                            vo.setFileRealName(f.getFileRealName());
+                            vo.setFileSaveName(f.getFileSaveName());
+                            return vo;
+                        }, Collectors.toList())
+                ));
+
+        // 回填 attrs 字段
+        for (ContractListVO vo : pagedList) {
+            vo.setAttrs(fileMap.getOrDefault(vo.getContractId(), new ArrayList<>()));
+        }
+
+        // 封装分页对象
         PageDTO<ContractListVO> pageDTO = new PageDTO<>();
-        pageDTO.setRows(contractlistVOS);
-
+        pageDTO.setRows(pagedList);
+        pageDTO.setTotal((long) total);
         return JsonVO.success(pageDTO);
+
     }
     @Override
     public ContractDTO getContractById(String id) {
@@ -123,7 +157,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     public PageDTO<ContractSelectVO> listSelectContract(ContractQuery contractQuery) {
         //构建wrapper
         LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
-         wrapper.like(Contract::getContractName, contractQuery.getContractNameLike());
+         wrapper.like(Contract::getContractName, contractQuery.getContractName());
         List<Contract> contracts = contractMapper.selectList(wrapper);
         //查询
         Page<Contract> page = new Page<>(contractQuery.getPageIndex(), contractQuery.getPageSize());
