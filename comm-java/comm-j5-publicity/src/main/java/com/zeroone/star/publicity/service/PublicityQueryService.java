@@ -30,5 +30,5 @@ public interface PublicityQueryService {
      * @param query 小区公示详情查询条件
      * @return 小区公示详情
      */
-    List<PublicityDetailDTO> listPublicityDetail(PublicityDetailQuery query);
+    PublicityDetailDTO getPublicityDetail(PublicityDetailQuery query);
 }

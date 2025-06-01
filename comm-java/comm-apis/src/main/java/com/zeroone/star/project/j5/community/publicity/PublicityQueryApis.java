@@ -32,5 +32,5 @@ public interface PublicityQueryApis {
      * @param query 查询条件
      * @return 公示详情
      */
-    JsonVO<List<PublicityDetailDTO>> queryPublicityDetail(PublicityDetailQuery query);
+    JsonVO<PublicityDetailDTO> queryPublicityDetail(PublicityDetailQuery query);
 }

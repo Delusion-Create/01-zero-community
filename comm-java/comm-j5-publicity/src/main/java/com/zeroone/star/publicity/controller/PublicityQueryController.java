@@ -38,14 +38,14 @@ public class PublicityQueryController implements PublicityQueryApis {
     @ApiOperation("获取公示列表（条件+分页）")
     @GetMapping("query-publicity-list")
     @Override
-    public JsonVO<PageDTO<PublicityDTO>>  queryPublicityList(PublicityQuery query) {
+    public JsonVO<PageDTO<PublicityDTO>>  queryPublicityList(@Validated PublicityQuery query) {
         return JsonVO.success(queryService.listPublicity(query));
     }
 
     @ApiOperation("获取公示详情")
     @GetMapping("query-publicity-detail")
     @Override
-    public JsonVO<List<PublicityDetailDTO>> queryPublicityDetail(PublicityDetailQuery query) {
-        return JsonVO.success(queryService.listPublicityDetail(query));
+    public JsonVO<PublicityDetailDTO> queryPublicityDetail(@Validated PublicityDetailQuery query) {
+        return JsonVO.success(queryService.getPublicityDetail(query));
     }
 }
