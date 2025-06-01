@@ -31,7 +31,7 @@ uint64_t OwnerDAO::count(const OwnerListQuery::Wrapper& query)
 std::list<OwnerDO> OwnerDAO::selectWithPage(const OwnerListQuery::Wrapper& query)
 {
     SqlParams params;
-    std::string sql = "SELECT name,sex,link,id_card,create_by FROM building_owner ";
+    std::string sql = "SELECT name,sex,link,id_card,create_by,remark,address,owner_id FROM building_owner ";
     sql += queryConditionBuilder(query, params);
     sql += " ORDER BY create_time DESC,owner_id DESC ";
     sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);

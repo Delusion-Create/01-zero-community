@@ -33,23 +33,26 @@ public:
     {
         OwnerDO data;
         /*data.setMemberId(resultSet->getString(1));
-        data.setOwnerId(resultSet->getString(2));
+        
         data.setBId(resultSet->getString(3));*/
         data.setName(resultSet->getString(1));
         data.setSex(resultSet->getString(2));
         //data.setAge(resultSet->getString(6));
         data.setLink(resultSet->getString(3));
+        data.setRemark(resultSet->getString(4));
+        data.setAddress(resultSet->getString(5));
+        data.setOwnerId(resultSet->getString(6));
         /*data.setUserId(resultSet->getString(8));
-        data.setRemark(resultSet->getString(9));
+        
         data.setCreateTime(resultSet->getString(10));
         data.setStatusCd(resultSet->getString(11));
         data.setOwnerTypeCd(resultSet->getString(12));
         data.setCommunityId(resultSet->getString(13));*/
-        data.setIdCard(resultSet->getString(4));
+        data.setIdCard(resultSet->getString(7));
        /* data.setState(resultSet->getString(15));
         data.setOwnerFlag(resultSet->getString(16));
-        data.setAddress(resultSet->getString(17));*/
-        data.setCreateBy(resultSet->getString(5));
+        */
+        data.setCreateBy(resultSet->getString(8));
        // data.setRoomNum(resultSet->getString(19));
         return data;
     }
