@@ -172,6 +172,15 @@ class PureHttp {
 	public get<T, P>(url: string, params?: AxiosRequestConfig<P>, config?: PureHttpRequestConfig): Promise<T> {
 		return this.request<T>("get", url, params, config);
 	}
+
+	/**
+	 * 获得接口请求实例
+	 * @description
+	 * 其他请求工具需要使用该示例
+	 */
+	public getInstance() {
+		return PureHttp.axiosInstance;
+	}
 }
 
 export const http = new PureHttp();
