@@ -6,6 +6,17 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+/**
+ * 工单详情查询对象
+ */
+class TaskDetailQuery : public PageQuery {
+    DTO_INIT(TaskDetailQuery, PageQuery);
+    // 工单编号
+    DTO_FIELD(String, repairId);
+    DTO_FIELD_INFO(repairId) {
+        info->description = ZH_WORDS_GETTER("task-list.field.repair-id");
+    }
+};
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_TASKDETAILQUERY_H_

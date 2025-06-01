@@ -1,22 +1,3 @@
-#pragma once
-/*
- Copyright Zero One Star. All rights reserved.
-
- @Author: awei
- @Date: 2022/10/25 14:21:55
-
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
-
-		https://www.apache.org/licenses/LICENSE-2.0
-
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
-*/
 #ifndef _TASKDETAIL_MAPPER_
 #define _TASKDETAIL_MAPPER_
 
@@ -71,6 +52,81 @@ public:
 	}
 };
 
+/**
+ * 派单r_repair_pool查询结果字段匹配映射
+ */
+class RepairPoolMapper : public Mapper<TaskDetailDO>
+{
+public:
+	TaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		TaskDetailDO data;
+		data.setRepairType(resultSet->getString(1));
+		data.setCommunityId(resultSet->getString(2));
+		return data;
+	}
+};
 
+/**
+ * 派单r_repair_type_user查询结果字段匹配映射
+ */
+class RepairTypeUserMapper : public Mapper<TaskDetailDO>
+{
+public:
+	TaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		TaskDetailDO data;
+		data.setStaffId(resultSet->getString(1));
+		data.setStaffName(resultSet->getString(2));
+		return data;
+	}
+};
+/**
+ * 派单r_repair_user查询结果字段匹配映射
+ */
+class RepairUserMapper : public Mapper<TaskDetailDO>
+{
+public:
+	TaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		TaskDetailDO data;
+		data.setRuId(resultSet->getString(1));
+		data.setStaffId(resultSet->getString(2));
+		data.setStaffName(resultSet->getString(3));
+		return data;
+	}
+};
+
+class PtrExportTaskDetailMapper : public Mapper<PtrTaskDetailDO>
+{
+public:
+	PtrTaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<TaskDetailDO>();
+		data->setRepairId(resultSet->getString(1));
+		data->setRepairName(resultSet->getString(2));
+		data->setTel(resultSet->getString(3));
+		data->setRepairObjName(resultSet->getString(4));
+		data->setTaskContext(resultSet->getString(5));
+		data->setRepairTypeName(resultSet->getString(6));
+		data->setMaintenanceTypeName(resultSet->getString(7));
+		return data;
+	}
+};
+
+class ExportCirculateMapper : public Mapper<TaskDetailDO>
+{
+public:
+	TaskDetailDO mapper(ResultSet* resultSet) const override
+	{
+		TaskDetailDO data;
+		data.setStaffName(resultSet->getString(1));
+		data.setState(resultSet->getString(2));
+		data.setStartTime(resultSet->getString(3));
+		data.setCost(resultSet->getString(4));
+		data.setUserContext(resultSet->getString(5));
+		return data;
+	}
+};
 
 #endif // !_TASKDETAIL_MAPPER_
