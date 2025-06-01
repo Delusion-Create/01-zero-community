@@ -66,6 +66,19 @@ class HouseAddDTO : public oatpp::DTO
 };
 
 /**
+ * 示例删除数据传输对象
+ */
+class HouseRemoveDTO : public oatpp::DTO
+{
+	DTO_INIT(HouseRemoveDTO, DTO);
+	// 房屋编号
+	DTO_FIELD(String, id);
+	DTO_FIELD_INFO(id) {
+		info->description = ZH_WORDS_GETTER("house.home.id.summary");
+	}
+};
+
+/**
  * 示例传输对象
  */
 class HouseDTO : public HouseAddDTO

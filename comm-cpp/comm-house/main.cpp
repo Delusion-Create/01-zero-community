@@ -23,6 +23,7 @@
 #include "controller/Router.h"
 #include "controller/OtherComponent.hpp"
 #include "DbInit.h"
+#include "FastDfsClient.h"
 
 #ifdef LINUX
 #include "NacosClient.h"
@@ -147,9 +148,25 @@ void parseServerArgs(int argc, char* argv[]) {
 #endif
 }
 
+void testDfs() {
+	FastDfsClient dfsClint("192.168.159.130");
+
+	// 上传文件
+	string res = dfsClint.uploadFile("D:\\WWUhfSIYuxUbrzg3DBZ6D.png");
+	cout << res << endl;
+
+	// 下载文件
+	//dfsClint.downloadFile()
+	// 删除文件
+	cout << dfsClint.deleteFile(res) << endl;
+}
+
 int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
+
+	//测试dfs
+	testDfs();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接

@@ -25,7 +25,7 @@
   post :
    summary: 交房，购入房产
   delete :
-   summary: 退房，出售房产
+   summary: 退房，出售房产(输入房屋编号)
   doorNumber:
    summary: 门牌号 
   phoneNumber:
