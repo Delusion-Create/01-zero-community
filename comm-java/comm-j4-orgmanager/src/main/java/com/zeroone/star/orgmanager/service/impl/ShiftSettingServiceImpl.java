@@ -2,6 +2,7 @@ package com.zeroone.star.orgmanager.service.impl;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.zeroone.star.orgmanager.entity.Classes;
 import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.mapper.ShiftSettingMapper;
@@ -27,7 +28,6 @@ import java.beans.Transient;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 
 @Service
@@ -236,10 +236,11 @@ public class ShiftSettingServiceImpl implements ShiftSettingService {
         String[] arr = null;
         for(String timePeriod : timePeriods){
             //生成一个随机的8位数
-            int randomNum = ThreadLocalRandom.current().nextInt(10000000, 100000000);
+            //int randomNum = ThreadLocalRandom.current().nextInt(10000000, 100000000);
             ClassesTime classesTime = new ClassesTime();
             classesTime.setClassesId(classManagerDTO.getClassId());
-            classesTime.setTimeId(time + randomNum);
+            // 使用雪花算法生成主键Id
+            classesTime.setTimeId(IdWorker.getIdStr());
             arr = timePeriod.split("~");
             classesTime.setStartTime(arr[0]);
             classesTime.setEndTime(arr[1]);
