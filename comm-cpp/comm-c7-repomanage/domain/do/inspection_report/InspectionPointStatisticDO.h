@@ -11,7 +11,7 @@ class InspectionPointStatisticDO
 	// 巡检点名称->inspection_name
 	CC_SYNTHESIZE(string, inspectionPointName, InspectionPointName);
 	//巡检位置->point_obj_name
-	CC_SYNTHESIZE(string, pointObjName, PointObjName);
+	CC_SYNTHESIZE(string, pointObjName, PointObjName); 
 	//员工->staff_name
 	CC_SYNTHESIZE(string, staffName, StaffName);
 	//已巡检个数

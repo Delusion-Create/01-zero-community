@@ -20,7 +20,13 @@ InspectionPointStatisticPageDTO::Wrapper InspectionPointStatisticService::listAl
     pages->total = count;
     pages->calcPages();
     list<InspectionPointStatisticDO> result = dao.selectWithPage(query);
-
+    //调试日志
+    //for(const auto &it:result)
+    //{
+    //   
+    //    cout << "sql查询后do领域模型的结果是" << endl;
+    //    cout << it.getInspectionPointName()<<" "<< it.getPointObjName()<<" "<< it.getStaffName()<<" "<< it.getInspectEd()<<" "<< it.getUnInspection()<<' ' << it.getState() << endl;//乱码了
+    //}
     // 使用map优化分组逻辑
     std::map<std::string, InspectionPointStatisticDTO::Wrapper> pointMap;
     std::map<std::pair<std::string, std::string>, bool> staffSet; // 复合键: (pointName, staffName)
@@ -71,8 +77,7 @@ InspectionPointStatisticPageDTO::Wrapper InspectionPointStatisticService::listAl
 
     // 组装分页数据
     for (auto& [_, dto] : pointMap) {
-        dto->staffs =
-            oatpp::List<MaintenanceMasterDTO::Wrapper>::createShared(); // 显式初始化
+        // 不再重置staffs列表，保留已经填充的数据
         pages->addData(dto);
     }
     return pages;

@@ -6,7 +6,7 @@
 #include "domain/query/inspection_report/InspectionPointStatisticQuery.h"
 #include "domain/do/inspection_report/InspectionPointStatisticDO.h"
 /**
- * 示例表数据库操作实现
+ * 巡检统计表数据库操作实现
  */
 class InspectionPointStatisticDAO : public BaseDAO
 {
