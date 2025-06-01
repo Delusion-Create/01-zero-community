@@ -47,7 +47,12 @@ public class AddNotepadDTO {
 
     @NotBlank(message ="内容信息不能为空不能为空")
     @ApiModelProperty(value="内容",example = "W",required = true)
-    private String title;
+    private String content;
+
+    @ApiModelProperty( value = "小区id",example = "102022082133420005",required = true)
+    @Pattern( regexp = "^[0-9]+$",  message = "小区id必须是数字")
+    private String communityId;
+
 
 
 }
