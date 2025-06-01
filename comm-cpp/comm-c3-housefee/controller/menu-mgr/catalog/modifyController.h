@@ -57,7 +57,7 @@ public://定义接口
 	}
 	// 3.2 定义查询接口处理
 	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.modify"), queryModify, StringJsonVO::Wrapper);
-	ENDPOINT(API_M_GET, "/modify", queryModify, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "housefee/expensemodifyrecord-page", queryModify, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, modifyQuery, queryParams);
 		// 呼叫执行函数响应结果

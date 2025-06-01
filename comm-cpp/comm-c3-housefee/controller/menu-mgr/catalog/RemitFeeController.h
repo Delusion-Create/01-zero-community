@@ -1,20 +1,20 @@
 #pragma once
-#ifndef _HOUSEFEECONTROLLER_H_
-#define _HOUSEFEECONTROLLER_H_
-#include "domain/dto/dtos/HouseFeeDTO.h"
-#include "domain/query/querys/HouseFeeQuery.h"
-#include "domain/vo/vos/HouseFeeVO.h"
+#ifndef _REMITFEECONTROLLER_H_
+#define _REMITFEECONTROLLER_H_
+#include "domain/dto/dtos/RemitFeeDTO.h"
+#include "domain/query/querys/RemitFeeQuery.h"
+#include "domain/vo/vos/RemitFeeVO.h"
 #include "domain/vo/BaseJsonVO.h"
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
 
-class HouseFeeController :public oatpp::web::server::api::ApiController
+class RemitFeeController :public oatpp::web::server::api::ApiController
 {
-	API_ACCESS_DECLARE(HouseFeeController);
+	API_ACCESS_DECLARE(RemitFeeController);
 public://定义接口
 	ENDPOINT_INFO(queryRecord) {
 
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("menu-catalog.record.summary"), HouseFeePageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("menu-catalog.record.summary"), RemitFeePageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
@@ -50,9 +50,9 @@ public://定义接口
 	}
 	// 3.2 定义查询接口处理
 	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.record"), queryRecord, StringJsonVO::Wrapper);
-	ENDPOINT(API_M_GET, "/record", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "housefee/paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, HouseFeeQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryRecord(query));
 	}
@@ -61,8 +61,8 @@ public://定义接口
 
 private://定义接口执行函数
 	// 3.3 演示分页查询数据
-	HouseFeeJsonVO::Wrapper execQueryRecord(const HouseFeeQuery::Wrapper& query);
-	
+	RemitFeeJsonVO::Wrapper execQueryRecord(const RemitFeeQuery::Wrapper& query);
+
 
 };
 

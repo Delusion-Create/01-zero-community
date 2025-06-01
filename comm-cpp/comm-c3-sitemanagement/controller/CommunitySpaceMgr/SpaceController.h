@@ -29,7 +29,7 @@ public:
 		
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/communityspacemgr", queryList, QUERIES(QueryParams, params)) {
+	ENDPOINT(API_M_GET, "/sitementmanagement/query-venue-page", queryList, QUERIES(QueryParams, params)) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, PageQuery, params);
 		// 呼叫执行函数响应结果
@@ -48,7 +48,7 @@ public:
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/communityspacemgr/query-time", queryTime, QUERIES(QueryParams, params)) {
+	ENDPOINT(API_M_GET, "/sitemanagement/query-opentime", queryTime, QUERIES(QueryParams, params)) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, PageQuery, params);
 		// 呼叫执行函数响应结果
@@ -58,7 +58,7 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("CommunitySpaceMgr.put.summary"), modifyTime, CommunitySpaceTimeMgrJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/communityspacemgr/modify-time", modifyTime, BODY_DTO(CommunitySpaceTimeMgrDTO::Wrapper, dto),
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/sitemanagement/modify-opentime", modifyTime, BODY_DTO(CommunitySpaceTimeMgrDTO::Wrapper, dto),
 		execModifyTime(dto, authObject->getPayload()));
 private:
 	StringJsonVO::Wrapper execQueryList(const PageQuery::Wrapper& query);

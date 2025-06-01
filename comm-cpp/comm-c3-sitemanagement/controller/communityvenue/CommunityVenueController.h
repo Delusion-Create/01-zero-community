@@ -25,7 +25,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("venue.field.name"), "", true);
         API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("venue.field.id"), "d934050a8bb373e8f8eed0bf7507ec17", true);
     }
-    ENDPOINT(API_M_GET, "/", queryVenue,
+    ENDPOINT(API_M_GET, "/sitemanagement/query-stadium-page", queryVenue,
         QUERIES(QueryParams, qps),
         API_HANDLER_AUTH_PARAME)
     {
@@ -44,7 +44,7 @@ public:
         API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
     }
     // 3.2 定义新增接口处理
-    ENDPOINT(API_M_POST, "/venue", addVenue, BODY_DTO(CommunityVenueAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_POST, "/sitemanagement/add-stadium", addVenue, BODY_DTO(CommunityVenueAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
         // 呼叫执行函数响应结果
         API_HANDLER_RESP_VO(execAddVenue(dto, authObject->getPayload()));
     }
@@ -52,13 +52,13 @@ public:
     /*--- 修改场馆 ---*/
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("venue.put.summary"), modifyVenue, StringJsonVO::Wrapper);
     // 3.2 定义修改接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/venue", modifyVenue, BODY_DTO(CommunityVenueModifyDTO::Wrapper, dto), execModifyVenue(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/sitemanagement/modify-stadium", modifyVenue, BODY_DTO(CommunityVenueModifyDTO::Wrapper, dto), execModifyVenue(dto, authObject->getPayload()));
 
     /*--- 删除场馆 ---*/
     // 3.1 定义删除接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("venue.delete.summary"), deleteVenue, ListJsonVO<String>::Wrapper);
     // 3.2 定义删除接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/venue", deleteVenue, BODY_DTO(List<String>, ids), execDeleteVenue(ids));
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/sitemanagement/delete-stadium", deleteVenue, BODY_DTO(List<String>, ids), execDeleteVenue(ids));
 
 private:
     CommunityVenuePageJsonVO::Wrapper execQueryVenue(const CommunityVenueQuery::Wrapper& query);

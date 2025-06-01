@@ -52,7 +52,7 @@ public://定义接口
 	}
 	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.detail"), queryDetail, StringJsonVO::Wrapper);
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/detail", queryDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "housefee/paymentrecorddetail", queryDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, detailQuery, queryParams);
 		// 呼叫执行函数响应结果

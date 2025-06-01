@@ -77,7 +77,7 @@ house_fee:
    pay_fee_end_time: 收费截至时间
    title: 支付房屋费用
  reduce:
-  title: 取消房屋费用s
+  title: 取消房屋费用
 
 account:
  info:

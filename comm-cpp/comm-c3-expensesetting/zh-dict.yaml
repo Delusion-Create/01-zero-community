@@ -1,9 +1,9 @@
-﻿FeeMgr:
+﻿
+FeeMgr:
  query: 
   summary: 分页查询折扣信息
  query-by-fee_id: 
   summary: 折扣id查询详细折扣费用
- 
  field: 
   fee_id: 费用id
   fee_name: 费用项目
@@ -11,23 +11,29 @@
   fee_type: 费用类型
   fee_pay: 应收金额
   status: 状态
-pay-fee :
+
+#34014
+feeMgr :
  get:
   summary : 分页查询费用项列表
   getItem : 获取费用项名称列表
  field:
-  configId : 编号(如:922025051946850015)
-  feeType: 费用类型
-  feeItem: 收费项目
-  feeIcon: 费用标识(如:一次性费用)
-  urgeType: 催缴类型
-  payType: 付费类型(如:预付费)
-  payCycle: 缴费周期(单位:月)
+  config_id: 主键ID
+  fee_type_cd: 费用类型(如:888800010012)
+  fee_name: 收费项目
+  fee_flag: 费用标识 (一次性/周期性费用)
+  payment_cd: 付费类型 (预付费)
+  payment_cycle: 缴费周期
+  start_time: 开始时间
+  end_time: 结束时间
   validDate: 有效期
-  computingFormula: 公式
-  squarePrice: 计费单价(单位:元)
-  additionalAmount: 附加/固定费用(单位:元)
-  deductFrom: 账户抵扣(是/否)
+  computing_formula: 计算公式
+  square_price: 计费单价
+  additional_amount: 固定费用
+  deduct_from: 是否支持账户抵扣
+  itemList : 费用项列表
+
+
 /fee_itemlog/query:
  get:
   summary: 分页查询费用

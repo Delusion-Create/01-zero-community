@@ -39,7 +39,7 @@ public :
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("house_fee.add.community_id"), "752023063035460053", true);
 	}
 
-	ENDPOINT(API_M_POST, "/fee-management/house-charge/add-house-fee", addHouseFee, BODY_DTO(AddHouseFeeDTO::Wrapper,dto), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_POST, "/housefee/add-housefee", addHouseFee, BODY_DTO(AddHouseFeeDTO::Wrapper,dto), API_HANDLER_AUTH_PARAME)
 	{
 		PayloadDTO a;
 		auto vo = Int32JsonVO::createShared();
@@ -60,7 +60,7 @@ public :
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("house_fee.modify.end_time"), "2025-05-21 0 23:59:59", true);
 
 	}
-	ENDPOINT(API_M_POST, "fee-management/house-charge/modify-house-fee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "housefee/modify-housefee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		API_HANDLER_RESP_VO(vo);
 	}
@@ -75,7 +75,7 @@ public :
 
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee. modify. fee_id"), "902025052181251299", true);
 	}
-	ENDPOINT(API_M_DEL, "fee-management/house-charge/modify-house-fee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_DEL, "housefee/modify-housefee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		API_HANDLER_RESP_VO(vo);
 	}
@@ -96,7 +96,7 @@ public :
 		API_DEF_ADD_QUERY_PARAMS(Float32, "amount", ZH_WORDS_GETTER("house_fee.pay.amount"), 110.0, true);
 		API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("house_fee. pay. remark"), u8"这是一条备注", false);
 	}
-	ENDPOINT(API_M_POST, "fee-management/house-charge/pay-fee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME){
+	ENDPOINT(API_M_POST, "housefee/payfee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME){
 		auto vo = Int32JsonVO::createShared();
 		API_HANDLER_RESP_VO(vo);
 	}

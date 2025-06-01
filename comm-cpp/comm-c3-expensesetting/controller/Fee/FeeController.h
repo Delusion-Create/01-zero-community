@@ -27,7 +27,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_type", ZH_WORDS_GETTER("FeeMgr.field.fee_type"), "weiyue", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/feemgr/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/expensesetting/query-discount-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, FeeMgrQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -43,7 +43,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("FeeMgr.field.fee_id"), "132025051652540020", false);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/feemgr/query-by-fee_id", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/expensesetting/query-by-fee_id", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
 /*
 
 // 3.1 定义房屋号查询接口描述(电话申请优惠中获取业主和订单)

@@ -1,14 +1,14 @@
 ﻿venue:
   get:
-    summary: 分页查询场馆
+    summary: 获取场馆列表（条件+分页）
   query-by-id:
     summary: 通过 ID 查询场馆
   post:
     summary: 新增场馆
   put:
-    summary: 修改场馆信息
+    summary: 修改场馆
   delete:
-    summary: 删除场馆支持批量
+    summary: 删除场馆
   field:
     venueId: 场馆编号                       # CommunityVenueDTO 中定义:contentReference[oaicite:9]{index=9}
     name: 场馆名称                         # CommunityVenueAddDTO 中定义:contentReference[oaicite:10]{index=10}
@@ -21,11 +21,11 @@
     venueIds: 场馆编号列表                  # CommunityVenueDeleteDTO 中定义:contentReference[oaicite:17]{index=17}
 space:
  add-space:
-  summary: 添加场地接口
+  summary: 添加场地
  delete-space: 
-  summary: 删除场地接口
+  summary: 删除场地
  modify-space:
-  summary: 修改场地接口
+  summary: 修改场地
  field:
   name: 场地名称
   feeMoney: 每小时费用

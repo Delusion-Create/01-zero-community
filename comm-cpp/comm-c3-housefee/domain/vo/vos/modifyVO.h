@@ -5,7 +5,7 @@
 #include "../../GlobalInclude.h"
 #include "../../dto/dtos/modifyDTO.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
-	
+
 
 class modifyJsonVO :public JsonVO<modifyDTO::Wrapper> {
 	DTO_INIT(modifyJsonVO, JsonVO<modifyDTO::Wrapper>);

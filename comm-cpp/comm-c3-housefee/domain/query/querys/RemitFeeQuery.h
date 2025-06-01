@@ -1,12 +1,12 @@
 #pragma once
-#ifndef _HOUSEFEEQUERY_H_
-#define  _HOUSEFEEQUERY_H_
+#ifndef _REMITFEEQUERY_H_
+#define  _REMITFEEQUERY_H_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-class HouseFeeQuery :public PageQuery {
-	DTO_INIT(HouseFeeQuery, DTO);
+class RemitFeeQuery :public PageQuery {
+	DTO_INIT(RemitFeeQuery, DTO);
 	//  receipt_id: 费用项
 	API_DTO_FIELD_DEFAULT(String, receipt_id, ZH_WORDS_GETTER("record.get.receipt_id"));
 	//pay_obj: 收费对象

@@ -49,7 +49,7 @@ public:
 	}
 
 	// 3.2 定义接口处理（支持 id + 分页）
-	ENDPOINT(API_M_GET, "/fee_itemlog/query", queryid, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/expensesetting/query-fee", queryid, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 将所有参数封装成 FeeItemQuery
 		API_HANDLER_QUERY_PARAM(query, FeeItemQuery, queryParams);
 
@@ -60,16 +60,16 @@ public:
 	// 3.1 定义新增接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/insert.post.summary"), additemlog, StringJsonVO::Wrapper);
 	// 3.2 定义新增接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/fee_itemlog/insert", additemlog, BODY_DTO(FeeItemAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert-fee", additemlog, BODY_DTO(FeeItemAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
 
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/modify.put.summary"), modifyitemlog, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/fee_itemlog/modify", modifyitemlog, BODY_DTO(FeeItemDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/expensesetting/modify-fee", modifyitemlog, BODY_DTO(FeeItemDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/delete.delete.summary"), removeSample, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/fee_itemlog/delete", removeSample, BODY_DTO(List<String>, ids), execRemoveitem(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete-fee", removeSample, BODY_DTO(List<String>, ids), execRemoveitem(ids));
 
 private:
 	// 3.3 演示ID查询数据

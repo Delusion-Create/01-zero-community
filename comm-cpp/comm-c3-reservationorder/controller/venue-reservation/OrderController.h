@@ -28,7 +28,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "appointmentTime", ZH_WORDS_GETTER("venue-reservation.field.appointmentTime"), "2025-05-21+13%3A25%3A00", false);
 	}
 	// 定义场地预约订单分页查询接口处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/ordercontroller/query-order", queryOrder, OrderQuery, execQueryOrder(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/ordercontroller/queryorder-page", queryOrder, OrderQuery, execQueryOrder(query));
 
 	// 定义取消预约接口描述
 	ENDPOINT_INFO(removeOrder) {
@@ -36,7 +36,7 @@ public:
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("venue-reservation.remove-order.summary"), StringJsonVO::Wrapper);
 	}
 	// 定义取消预约接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/ordercontroller/remove-order", removeOrder, BODY_DTO(String, cspId), execRemoveOrder(cspId));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/ordercontroller/cancelcorder", removeOrder, BODY_DTO(String, cspId), execRemoveOrder(cspId));
 
 	// 定义场地预约订单分页查询接口执行函数
 	OrderQuery::Wrapper execQueryOrder(const OrderQuery::Wrapper& query);

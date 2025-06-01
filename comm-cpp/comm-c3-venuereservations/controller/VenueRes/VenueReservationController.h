@@ -22,7 +22,7 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
         API_DEF_ADD_QUERY_PARAMS(String, "reservationStatus", ZH_WORDS_GETTER("VenueReservationMgr.field.reservationStatus"), "Confirmed", false);
         API_DEF_ADD_RSP_JSON_WRAPPER(VenueReservationMgrPageJsonVO);
     }
-    ENDPOINT(API_M_GET, "/venuereservationmgr/query", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/venuereservations/query-reservation-page", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, VenueReservationMgrQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAllReservations(query));
     }
@@ -30,9 +30,9 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
     // 添加预约接口声明
     ENDPOINT_INFO(addReservation)
     {
-        API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("venuereservationmgr.add.summary"), VenueReservationMgrJsonVO::Wrapper);
+        API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("VenueReservationMgr.add.summary"), VenueReservationMgrJsonVO::Wrapper);
     }
-    ENDPOINT(API_M_POST, "/venuereservationmgr/add", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, reservationDTO), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_POST, "/venuereservations/add-reservation", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, reservationDTO), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_RESP_VO(execAddReservation(reservationDTO));
     }
 
