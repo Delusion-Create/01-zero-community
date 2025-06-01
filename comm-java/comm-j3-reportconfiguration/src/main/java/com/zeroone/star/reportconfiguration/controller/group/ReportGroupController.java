@@ -45,16 +45,18 @@ public class ReportGroupController implements ReportGroupApis {
     @PostMapping ("/add-group")
     @Override
     public JsonVO<String> addGroup(@RequestBody AddGroupDTO addGroupDTO) {
-        iReportGroupService.saveGroup(addGroupDTO);
-        return JsonVO.success("添加成功");
+        String groupId = iReportGroupService.saveGroup(addGroupDTO);
+        return JsonVO.success(groupId);
     }
 
     @ApiOperation(value = "修改报表组")
     @PutMapping("/modify-group")
     @Override
     public JsonVO<String> modifyGroup(@RequestBody GroupDTO groupDTO) {
-        iReportGroupService.updateGroup(groupDTO);
-        return JsonVO.success("修改成功");
+        Integer cnt = iReportGroupService.updateGroup(groupDTO);
+        String groupId = groupDTO.getGroupId();
+        if(cnt > 0) return JsonVO.success(groupId);
+        return JsonVO.fail(groupId + "不存在");
     }
 
     @ApiOperation(value = "删除报表组")
@@ -62,7 +64,8 @@ public class ReportGroupController implements ReportGroupApis {
     @DeleteMapping("/remove-group")
     @Override
     public JsonVO<String> removeGroup(String groupId) {
-        iReportGroupService.removeGroup(groupId);
-        return JsonVO.success("删除成功");
+        Integer cnt = iReportGroupService.removeGroup(groupId);
+        if(cnt > 0) return JsonVO.success(groupId);
+        return JsonVO.fail(groupId + "不存在");
     }
 }

@@ -50,27 +50,28 @@ public class IReportGroupServiceImpl implements IReportGroupService {
     }
 
     @Override
-    public void saveGroup(AddGroupDTO addGroupDTO) {
+    public String saveGroup(AddGroupDTO addGroupDTO) {
         ReportGroupDO reportGroupDO = new ReportGroupDO();
         BeanUtil.copyProperties(addGroupDTO, reportGroupDO);
         reportGroupMapper.insert(reportGroupDO);
+        return reportGroupDO.getGroupId();
     }
 
     @Override
-    public void removeGroup(String groupId) {
-        reportGroupMapper.deleteById(groupId);
+    public Integer removeGroup(String groupId) {
+        return reportGroupMapper.deleteById(groupId);
     }
 
     @Override
-    public void updateGroup(GroupDTO groupDTO) {
+    public Integer updateGroup(GroupDTO groupDTO) {
         String id = groupDTO.getGroupId();
         ReportGroupDO dbGroup = reportGroupMapper.selectById(id);
         if(BeanUtil.isEmpty(dbGroup)) {
-            throw new RuntimeException("更新失败");
+            return 0;
         }
         ReportGroupDO reportGroupDO = new ReportGroupDO();
-        reportGroupDO.setGroup_id(id);
+        reportGroupDO.setGroupId(id);
         BeanUtil.copyProperties(groupDTO, reportGroupDO);
-        reportGroupMapper.updateById(reportGroupDO);
+        return reportGroupMapper.updateById(reportGroupDO);
     }
 }
