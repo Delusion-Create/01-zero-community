@@ -19,7 +19,7 @@
 */
 #ifndef _ROOM_DO_
 #define _ROOM_DO_
-#include "../DoInclude.h"
+#include "domain/do/DoInclude.h"
 
 /**
  * 示例数据库实体类

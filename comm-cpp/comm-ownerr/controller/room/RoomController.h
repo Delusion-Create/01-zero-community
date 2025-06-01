@@ -30,17 +30,15 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("room.query-all.field.room_num"), "2-1-1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("room.query-all.field.room_num"), "1001", false);
 	}
-	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/building_room", queryRoom, QUERIES(QueryParams, queryParams)) {
-		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, PageQuery, queryParams);
-		// 调用实际的业务逻辑方法
-		auto responseDto = execQueryRoom(query);
 
-		// 创建并返回响应对象
-		return createDtoResponse(Status::CODE_200, responseDto);
+	// 3.2 定义查询接口处理
+	ENDPOINT(API_M_GET, "/room", queryRoom, QUERIES(QueryParams, queryParams)) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, RoomQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryRoom(userQuery));
 	}
 
 	
