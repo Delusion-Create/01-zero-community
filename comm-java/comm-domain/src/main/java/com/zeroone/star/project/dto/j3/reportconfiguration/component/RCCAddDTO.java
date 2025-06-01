@@ -18,7 +18,7 @@ public class RCCAddDTO {
      * 组件组 C是普通组件 Q 查询条件组件
      */
     @NotNull
-    @ApiModelProperty(value = "组件组",example = "C")
+    @ApiModelProperty(value = "组件组",example = "组件组 C是普通组件 Q 查询条件组件")
     private String componentGroup;
 
     /*
@@ -27,7 +27,7 @@ public class RCCAddDTO {
         组件组为Q 3003 input 4004 select 5005 日期
      * */
     @NotNull
-    @ApiModelProperty(value = "组件类型",example ="1001")
+    @ApiModelProperty(value = "组件类型",example ="组件类型,组件组 为C时 1001 表格，2002 饼状图 等等 组件组为Q 3003 input 4004 select 5005 日期 等等")
     private String componentType;
 
     /*
@@ -62,7 +62,7 @@ public class RCCAddDTO {
      * S 表示已保存，0 表示在用，1 表示失效
      */
     @NotNull
-    @ApiModelProperty(value = "数据状态",example = "1")
+    @ApiModelProperty(value = "数据状态",example = "数据状态，详细参考c_status表，S 保存，0, 在用 1失效")
     private String statusCd;
 
     /**

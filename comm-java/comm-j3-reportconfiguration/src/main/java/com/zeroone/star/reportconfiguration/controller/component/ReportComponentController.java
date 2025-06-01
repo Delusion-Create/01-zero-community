@@ -13,6 +13,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.constraints.NotNull;
 
 
 /**
@@ -86,7 +87,7 @@ public class ReportComponentController implements ReportComponentApis {
     @ApiOperation(value = "删除报表组件")
     @DeleteMapping("/delete")
     @Override
-    public JsonVO<String> removeComponent( String componentId) {
+    public JsonVO<String> removeComponent(@NotNull String componentId) {
         String result=rccService.deleteRCC(componentId);
         if(result!=null&& result.matches("\\d+")){
             return JsonVO.success(result);
