@@ -114,9 +114,9 @@
         WHERE s.store_id = #{dto.storeId};
     </update>
     <update id="resetCompanyPassword">
-        UPDATE s_store
-        SET password = #{newPassword}
-        WHERE store_id = #{storeId};
+        UPDATE u_user u
+        SET u.password = #{password}
+        WHERE u.user_id = (select s.user_id from s_store s where s.store_id = #{storeId});
     </update>
     <update id="limitCompanyLogin">
         UPDATE s_store

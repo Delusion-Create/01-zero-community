@@ -1,6 +1,7 @@
 package com.zeroone.star.datamanager.service.impl;
 
 
+import cn.hutool.crypto.digest.BCrypt;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -107,7 +108,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      */
     @Override
     public void limitCompanyLogin(String storeId, String operate) {
-        propertyManagementMapper.limitCompanyLogin(storeId,  operate);
+        propertyManagementMapper.limitCompanyLogin(storeId, operate);
     }
 
     /**
@@ -119,9 +120,10 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
     @Override
     public String resetCompanyPassword(String storeId) {
         Random random = new Random();
-        int password = random.nextInt(900000) + 100000;
-        String newPassword = Integer.toString(password);
-        propertyManagementMapper.resetCompanyPassword(storeId, newPassword);
+        int ranPassword = random.nextInt(900000) + 100000;
+        String newPassword = Integer.toString(ranPassword);
+        String password = BCrypt.hashpw(newPassword);
+        propertyManagementMapper.resetCompanyPassword(storeId, password);
         return newPassword;
     }
 }
