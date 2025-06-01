@@ -5,8 +5,10 @@
 //TodayInspectionTableController
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/query/inspection_report/TodayInspectionTableQuery.h"
-#include "domain/dto/inspection_report/TodayInspectionTableDTO.h"
-#include "domain/vo/inspection_report/TodayInspectionTableVO.h"
+#include "domain/vo/inspection_report/InspectionPointStatisticVO.h"
+#include "domain/query/inspection_report/InspectionPointStatisticQuery.h"
+#include "domain/dto/inspection_report/InspectionPointStatisticDTO.h"
+
 
 // 0 定义API控制器使用宏
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
@@ -23,12 +25,14 @@ public:
 	// 定义查询接口描述
 	ENDPOINT_INFO(queryAll) {
 		//定义接口描述和响应格式                                      TodayInspectionTableJsonVO
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("today-inspection-table.get.summary"), TodayInspectionTablePageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("today-inspection-table.get.summary"), InspectionPointStatisticPageJsonVO::Wrapper);
 
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "1", false);
+
 	}
 	//  定义查询接口处理
 	ENDPOINT(API_M_GET, "/report-management/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -48,6 +52,8 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "1", false);
+
 	}
 	//  定义导出接口处理
 	ENDPOINT(API_M_GET, "/report-management/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -59,7 +65,7 @@ public:
 
 private:
 	// 分页查询数据
-	TodayInspectionTablePageJsonVO::Wrapper execQueryAll(const TodayInspectionTableQuery::Wrapper& query);
+	InspectionPointStatisticPageJsonVO::Wrapper execQueryAll(const TodayInspectionTableQuery::Wrapper& query);
 	// 演示导出数据
 	std::shared_ptr<OutgoingResponse> execExportTodayInspectionTable(const TodayInspectionTableQuery::Wrapper& query);
 };

@@ -3,6 +3,8 @@
 #define _INSPECTION_POINT_STATISTIC_QUERY_H_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
+#include "domain/query/inspection_report/TodayInspectionTableQuery.h"
+
 //InspectionPointStatisticQuery
 #include OATPP_CODEGEN_BEGIN(DTO)
 /**
@@ -17,6 +19,7 @@ class InspectionPointStatisticQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, deadline, ZH_WORDS_GETTER("inspection-report.field.deadline"));
 	//Ð¡ÇøId
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("inspection-report.field.communityid"));
+
 };
 
 #endif // !_INSPECTION_POINT_STATISTIC_QUERY_H_

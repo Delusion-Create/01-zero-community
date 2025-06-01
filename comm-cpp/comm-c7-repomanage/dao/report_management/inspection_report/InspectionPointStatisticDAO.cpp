@@ -7,7 +7,7 @@
 
 std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionPointStatisticQuery::Wrapper& query, SqlParams& params)
 {
-    cout << "正在构建WHERE语句" << endl;
+    //cout << "正在构建WHERE语句" << endl;
     cout << "传入的条件：" << query->startDate.getValue("") << " " << query->deadline.getValue("") << "  " << query->community_id.getValue("") << endl;
 	std::stringstream sqlCondition;
 	sqlCondition << " AND 1=1 ";
@@ -24,7 +24,7 @@ std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionP
 		sqlCondition << " AND it.create_time <= STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
 		SQLPARAMS_PUSH(params, "s", std::string, query->deadline.getValue(""));
 	}
-    cout << "构建完成" << endl;
+    //cout << "构建完成" << endl;
 	return sqlCondition.str();
     
 }
@@ -32,7 +32,7 @@ std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionP
 std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPage(
     const InspectionPointStatisticQuery::Wrapper& query)
 {
-    cout << "正在执行sql语句" << endl;
+    //cout << "正在执行sql语句" << endl;
     SqlParams params;
     // 预生成条件字符串避免重复调用
     std::string condition = queryConditionBuilder(query, params);
@@ -95,8 +95,8 @@ std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPag
     int offset = (query->pageIndex - 1) * query->pageSize;
     SQLPARAMS_PUSH(params, "i", int, offset);
     SQLPARAMS_PUSH(params, "i", int, query->pageSize);
-    cout <<"params.size=" << params.size() << endl;
-    cout << "执行sql语句中。。。" << endl;
+    //cout <<"params.size=" << params.size() << endl;
+    //cout << "执行sql语句中。。。" << endl;
     // 执行查询
     InspectionPointStatisticMapper mapper;
     return sqlSession->executeQuery<InspectionPointStatisticDO>(sql.str(), mapper, params);
@@ -110,7 +110,7 @@ std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::listAllDO()
 uint64_t InspectionPointStatisticDAO::count(const InspectionPointStatisticQuery::Wrapper& query) {
     SqlParams params;
     std::stringstream sql;
-    cout << "开始执行count函数" << endl;
+    //cout << "开始执行count函数" << endl;
 
     // 构建子查询：完全复用主查询的分组逻辑
     sql << "SELECT COUNT(1) FROM ("
