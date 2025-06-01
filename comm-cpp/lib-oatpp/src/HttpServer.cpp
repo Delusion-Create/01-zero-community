@@ -1,4 +1,4 @@
-ï»¿/*
+/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -27,15 +27,15 @@
 #include "../include/AppComponent.hpp"
 #include "../include/IpUtil.h"
 
-// å¦‚æœæ²¡æœ‰å®šä¹‰å…³é—­æœåŠ¡å™¨å¯†ç 
+// Èç¹ûÃ»ÓĞ¶¨Òå¹Ø±Õ·şÎñÆ÷ÃÜÂë
 #ifndef STOP_PWD
 #define STOP_PWD "01star"
 #endif
 
-// å®šä¹‰ä¸€ä¸ªå…¨å±€å˜é‡ï¼Œè®¾ç½®æ˜¯å¦è®©æœåŠ¡å™¨è¿è¡Œ
+// ¶¨ÒåÒ»¸öÈ«¾Ö±äÁ¿£¬ÉèÖÃÊÇ·ñÈÃ·şÎñÆ÷ÔËĞĞ
 bool isAllowServerRun = true;
 
-// å®šä¹‰å…³é—­è¯·æ±‚æ§åˆ¶å™¨
+// ¶¨Òå¹Ø±ÕÇëÇó¿ØÖÆÆ÷
 #include OATPP_CODEGEN_BEGIN(ApiController)
 class ServerCloseController : public oatpp::web::server::api::ApiController {
 public:
@@ -58,59 +58,59 @@ public:
 
 void HttpServer::initServer(string port, string host, function<void(Endpoints*, HttpRouter*)> bindRouterFun, function<void(std::shared_ptr<AbstractComponentReg>*)> otherComponentRegCall)
 {
-	// æ³¨å†Œç¯å¢ƒç»„ä»¶
+	// ×¢²á»·¾³×é¼ş
 	AppComponent components;
-	// æ³¨å†Œå…¶å®ƒç»„ä»¶
+	// ×¢²áÆäËü×é¼ş
 	std::shared_ptr<AbstractComponentReg> other = nullptr;
 	if (otherComponentRegCall)
 	{
 		otherComponentRegCall(&other);
 	}
 
-	// åˆ›å»ºç›‘å¬ç«¯å£çš„ConnectionProviderç»„ä»¶
+	// ´´½¨¼àÌı¶Ë¿ÚµÄConnectionProvider×é¼ş
 	uint16_t currPort = (uint16_t)strtoul(port.c_str(), NULL, 0);
 	OATPP_CREATE_COMPONENT(std::shared_ptr<oatpp::network::ServerConnectionProvider>, serverConnectionProvider)([=] {
 		return oatpp::network::tcp::server::ConnectionProvider::createShared({ host, currPort, oatpp::network::Address::IP_4 });
 		}());
-	// è·å–è·¯ç”±ç»„ä»¶
+	// »ñÈ¡Â·ÓÉ×é¼ş
 	OATPP_COMPONENT(std::shared_ptr<oatpp::web::server::HttpRouter>, router);
-	// è·å–è¿æ¥å¤„ç†ç»„ä»¶
+	// »ñÈ¡Á¬½Ó´¦Àí×é¼ş
 	OATPP_COMPONENT(std::shared_ptr<oatpp::network::ConnectionHandler>, connectionHandler, "http");
-	// è·å–è¿æ¥æä¾›ç»„ä»¶
+	// »ñÈ¡Á¬½ÓÌá¹©×é¼ş
 	OATPP_COMPONENT(std::shared_ptr<oatpp::network::ServerConnectionProvider>, connectionProvider);
-	// åˆ›å»ºæœåŠ¡
+	// ´´½¨·şÎñ
 	oatpp::network::Server server(connectionProvider, connectionHandler);
-	// æ‰“å°æœåŠ¡å™¨ä¿¡æ¯
+	// ´òÓ¡·şÎñÆ÷ĞÅÏ¢
 	OATPP_LOGI("Server", "Running on port %s...", connectionProvider->getProperty("port").toString()->c_str());
 
 #ifndef CLOSE_SWAGGER_DOC
-	// åˆ›å»ºæ–‡æ¡£ç«¯ç‚¹
+	// ´´½¨ÎÄµµ¶Ëµã
 	oatpp::web::server::api::Endpoints docEndpoints;
 
-	// åˆå§‹åŒ–è·¯ç”±
+	// ³õÊ¼»¯Â·ÓÉ
 	bindRouterFun(&docEndpoints, router.get());
 
-	// æ·»åŠ APIæ–‡æ¡£æ§åˆ¶å™¨
+	// Ìí¼ÓAPIÎÄµµ¿ØÖÆÆ÷
 	router->addController(oatpp::swagger::Controller::createShared(docEndpoints));
 #else
-	// åˆå§‹åŒ–è·¯ç”±
+	// ³õÊ¼»¯Â·ÓÉ
 	bindRouterFun(nullptr, router.get());
 #endif
 
-	// æ·»åŠ å…³é—­æœåŠ¡æ§åˆ¶å™¨
+	// Ìí¼Ó¹Ø±Õ·şÎñ¿ØÖÆÆ÷
 	router->addController(ServerCloseController::createShared());
 	OATPP_LOGI("Server", "Router init success");
 
 #ifndef CLOSE_SWAGGER_DOC
 	OATPP_LOGI("Server", "local  api doc url is http://localhost:%s/swagger/ui", port.c_str());
 
-	// è·å–ipåœ°å€
+	// »ñÈ¡ipµØÖ·
 	std::vector<std::string> addresses;
 	if (IpUtil::getLocalIpAddress(&addresses))
 	{
 		for (auto ip : addresses)
 		{
-			// å»æ‰IPV6åœ°å€æ˜¾ç¤º
+			// È¥µôIPV6µØÖ·ÏÔÊ¾
 			if (ip.find("::") == string::npos)
 			{
 				OATPP_LOGI("Server", "remote api doc url is http://%s:%s/swagger/ui", ip.c_str(), port.c_str());
@@ -119,14 +119,14 @@ void HttpServer::initServer(string port, string host, function<void(Endpoints*, 
 	}
 #endif
 
-	// ç»‘å®šäº¤äº’ä¿¡å·ç›‘å¬ï¼ˆCtrl + Cï¼‰
+	// °ó¶¨½»»¥ĞÅºÅ¼àÌı£¨Ctrl + C£©
 	signal(SIGINT, [](int signum)
 		{
 			isAllowServerRun = false;
 			OATPP_LOGI("Server", "server stop ok");
 		});
 
-	// è¿è¡ŒæœåŠ¡
+	// ÔËĞĞ·şÎñ
 	server.run([=] {return isAllowServerRun; });
 }
 

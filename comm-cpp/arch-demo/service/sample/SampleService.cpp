@@ -76,7 +76,7 @@ std::string SampleService::saveData(const SampleAddDTO::Wrapper& dto)
 	// 生成 UUID
 	//UuidFacade uf;
 	//data.setId(uf.genUuid());
-	
+
 	// 生成雪花ID
 	SnowFlake sf(1, 1);
 	data.setId(std::to_string(sf.nextId()));
@@ -117,7 +117,7 @@ bool SampleService::removeData(const oatpp::List<oatpp::String>& ids)
 	}
 	// 判断是否全部删除成功
 	if (rows == ids->size()) {
-        // 提交事务
+		// 提交事务
 		dao.getSqlSession()->commitTransaction();
 		return true;
 	}
