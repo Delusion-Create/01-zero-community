@@ -27,6 +27,6 @@ public:
 	// 分页查询数据
 	std::list<RoomDO> selectWithPage(const RoomQuery::Wrapper& query);
 	// 通过ID查询数据
-	PtrRoomDO selectById(std::string id);
+	//PtrRoomDO selectById(std::string id);
 };
 #endif // !_ROOM_DAO_

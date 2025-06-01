@@ -78,6 +78,10 @@ class RoomDTO : public oatpp::DTO
 class RoomPageDTO : public PageDTO<RoomDTO::Wrapper>
 {
 	DTO_INIT(RoomPageDTO, PageDTO<RoomDTO::Wrapper>);
+	//DTO_FIELD(String, room_num);
+	//DTO_FIELD_INFO(room_num) {
+	//	info->description = ZH_WORDS_GETTER("room.query-all.field.room_num");
+	//}
 };
 
 #include OATPP_CODEGEN_END(DTO)

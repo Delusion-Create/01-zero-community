@@ -34,20 +34,20 @@ RoomPageDTO::Wrapper RoomService::listAll(const RoomQuery::Wrapper& query)
 	return pages;
 }
 
-RoomDTO::Wrapper RoomService::getById(std::string id)
-{
-	// 查询数据
-	RoomDAO dao;
-	auto res = dao.selectById(id);
-
-	// 没有查询到数据
-	if (!res)
-		return nullptr;
-
-	// 查询到数据转换成DTO
-	auto dto = RoomDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, room_num, Room_num, layer, Layer, built_up_area, Built_up_area, state, State, room_type, Room_type, room_rent, Room_rent);
-	return dto;
-}
+//RoomDTO::Wrapper RoomService::getById(std::string id)
+//{
+//	// 查询数据
+//	RoomDAO dao;
+//	auto res = dao.selectById(id);
+//
+//	// 没有查询到数据
+//	if (!res)
+//		return nullptr;
+//
+//	// 查询到数据转换成DTO
+//	auto dto = RoomDTO::createShared();
+//	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, room_num, Room_num, layer, Layer, built_up_area, Built_up_area, state, State, room_type, Room_type, room_rent, Room_rent);
+//	return dto;
+//}
 
 

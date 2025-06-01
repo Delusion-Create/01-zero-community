@@ -32,7 +32,7 @@ public:
 	// 分页查询所有数据
 	RoomPageDTO::Wrapper listAll(const RoomQuery::Wrapper& query);
 	// 通过ID查询单个数据
-	RoomDTO::Wrapper getById(std::string id);
+	//RoomDTO::Wrapper getById(std::string id);
 
 };
 
