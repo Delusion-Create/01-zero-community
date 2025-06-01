@@ -96,7 +96,7 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "添加物业公司")
-    @PostMapping(value = "addCompany")
+    @PostMapping(value = "/addCompany")
     public JsonVO<String> addCompany(@RequestBody CompanyDTO dto) {
         try{
             propertyManagementService.addCompany(dto);
@@ -109,7 +109,7 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "修改物业公司")
-    @PutMapping(value = "modifyCompany")
+    @PutMapping(value = "/modifyCompany")
     public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
         try {
             if (dto.getStoreName() == null) {

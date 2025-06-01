@@ -72,13 +72,13 @@ public interface PropertyManagementApis {
     //玺朽
 
     // 慢慢升空
-
     /**
      * 获取物业公司列表（条件+分页接口）
      * @param query
      * @return
      */
     JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query);
+
 
     /**
      * 新增物业公司

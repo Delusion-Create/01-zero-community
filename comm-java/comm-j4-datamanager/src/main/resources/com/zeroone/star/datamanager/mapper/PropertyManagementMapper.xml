@@ -109,23 +109,31 @@
     </select>
 
 
-    <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
+    <insert id="insert" parameterType="com.zeroone.star.datamanager.entity.SStore">
         INSERT INTO s_store (
-            store_id, name, address, tel,
-            nearby_landmarks, user_id,
-            map_x, map_y, create_time, status_cd, state
+            store_id,
+            name,
+            address,
+            tel,
+            nearby_landmarks,
+            user_id,
+            map_x,
+            map_y,
+            create_time,
+            status_cd,
+            state
         ) VALUES (
-                     COALESCE(#{dto.storeId}, UUID()),
-                     #{dto.storeName},
-                     #{dto.address},
-                     #{dto.tel},
-                     #{dto.nearbyLandmarks},
-                     #{dto.userName},
-                     COALESCE(#{dto.mapX}, '0'),
-                     COALESCE(#{dto.mapY}, '0'),
-                     NOW(),
-                     '0',
-                     '48001'
+                     #{storeId},
+                     #{name},
+                     #{address},
+                     #{tel},
+                     #{nearbyLandmarks},
+                     #{userId},
+                     COALESCE(#{mapX}, '0'),
+                     COALESCE(#{mapY}, '0'),
+                     #{createTime},
+                     COALESCE(#{statusCd}, '0'),
+                     COALESCE(#{state}, '48001')
                  )
     </insert>
 

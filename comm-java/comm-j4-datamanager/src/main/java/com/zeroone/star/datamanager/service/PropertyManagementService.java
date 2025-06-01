@@ -1,8 +1,6 @@
 package com.zeroone.star.datamanager.service;
 
 
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
@@ -16,12 +14,14 @@ import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
 import java.util.List;
 
 public interface PropertyManagementService {
+
     /**
      * 获取物业公司（条件+分页接口）
      * @param query
      * @return
      */
     PageDTO<CompanyVO> getCompanyList(CompanyQuery query);
+
 
     /**
      * 分页查询物业公司
