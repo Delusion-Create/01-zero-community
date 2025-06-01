@@ -216,7 +216,13 @@ async function handleSearch() {
 
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
 					<template #operation="{ row }">
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
