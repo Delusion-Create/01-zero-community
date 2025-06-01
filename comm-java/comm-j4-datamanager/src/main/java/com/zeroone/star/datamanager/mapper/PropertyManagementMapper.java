@@ -56,4 +56,9 @@ public interface PropertyManagementMapper extends BaseMapper<MMenuGroupCommunity
 
 
     void insertMenuGroupCommunity( List<MMenuGroupCommunity> mMenuGroupCommunityList);
+    void deleteByStoreId(@Param("storeId") String storeId);
+
+    void limitCompanyLogin(@Param("storeId") String storeI, String operate);
+
+    void resetCompanyPassword(@Param("storeId") String storeId, String password);
 }

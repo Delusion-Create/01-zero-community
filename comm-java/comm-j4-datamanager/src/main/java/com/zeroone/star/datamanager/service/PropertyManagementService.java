@@ -17,6 +17,7 @@ public interface PropertyManagementService {
 
     /**
      * 获取物业公司（条件+分页接口）
+     *
      * @param query
      * @return
      */
@@ -25,6 +26,7 @@ public interface PropertyManagementService {
 
     /**
      * 分页查询物业公司
+     *
      * @param dto
      * @return
      */
@@ -33,12 +35,15 @@ public interface PropertyManagementService {
 
     /**
      * 修改物业公司
+     *
      * @param dto
      * @return
      */
     void modifyCompany(CompanyDTO dto) throws Exception;
+
     /**
      * 分页查询加入小区列表
+     *
      * @param query
      * @return
      */
@@ -77,4 +82,27 @@ public interface PropertyManagementService {
      * @param dto
      */
     void updateCommunityMenuGroup(CommunityMenuGroupDTO dto);
+    /**
+     * 删除物业公司
+     *
+     * @param storeId
+     * @return
+     */
+    void deleteCompany(String storeId);
+
+    /**
+     * 限制物业登录
+     *
+     * @param storeId
+     * @return
+     */
+    void limitCompanyLogin(String storeId,String operate);
+
+    /**
+     * 重置物业公司密码
+     *
+     * @param storeId
+     * @return
+     */
+    String resetCompanyPassword(String storeId);
 }

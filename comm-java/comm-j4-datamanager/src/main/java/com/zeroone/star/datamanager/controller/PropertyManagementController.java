@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Random;
 
 
 /**
@@ -89,7 +90,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("获取物业公司（条件+分页接口）")
     @GetMapping("/getCompanyList")
-    public JsonVO<PageDTO<CompanyVO>> getCompanyList(@RequestBody CompanyQuery query){
+    public JsonVO<PageDTO<CompanyVO>> getCompanyList(@RequestBody CompanyQuery query) {
         PageDTO<CompanyVO> result = propertyManagementService.getCompanyList(query);
         return JsonVO.success(result);
     }
@@ -98,10 +99,10 @@ public class PropertyManagementController implements PropertyManagementApis {
     @ApiOperation(value = "添加物业公司")
     @PostMapping(value = "/addCompany")
     public JsonVO<String> addCompany(@RequestBody CompanyDTO dto) {
-        try{
+        try {
             propertyManagementService.addCompany(dto);
             return JsonVO.success("添加成功");
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("添加失败:{}", e.getMessage());
             return JsonVO.fail("添加失败");
         }
@@ -114,20 +115,20 @@ public class PropertyManagementController implements PropertyManagementApis {
         try {
             if (dto.getStoreName() == null) {
                 return JsonVO.fail("名称不能为空");
-            }else if(dto.getAddress() == null) {
+            } else if (dto.getAddress() == null) {
                 return JsonVO.fail("地址不能为空");
-            }else if(dto.getTel() == null) {
+            } else if (dto.getTel() == null) {
                 return JsonVO.fail("电话不能为空");
-            }else if(dto.getUserName() == null) {
+            } else if (dto.getUserName() == null) {
                 return JsonVO.fail("公司法人不能为空");
-            }else if(dto.getCreateDate() == null) {
+            } else if (dto.getCreateDate() == null) {
                 return JsonVO.fail("成立日期不能为空");
-            }else if(dto.getNearbyLandmarks() == null) {
+            } else if (dto.getNearbyLandmarks() == null) {
                 return JsonVO.fail("地标不能为空");
             }
             propertyManagementService.modifyCompany(dto);
             return JsonVO.success("修改成功");
-        }catch (Exception e) {
+        } catch (Exception e) {
             log.error("修改失败: {}", e.getMessage());
             return JsonVO.fail("修改失败");
         }
@@ -135,22 +136,25 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "删除物业公司")
-    @DeleteMapping("/updateCompany/{companyId}")
-    public JsonVO<String> deleteCompany(@RequestParam String companyId) {
-        return null;
+    @DeleteMapping("/updateCompany/{storeId}")
+    public JsonVO<String> deleteCompany(@PathVariable String storeId) {
+        propertyManagementService.deleteCompany(storeId);
+        return JsonVO.success("删除成功");
     }
 
     @Override
     @ApiOperation(value = "限制物业登录")
-    @PutMapping("/limitCompanyLogin/{companyId}")
-    public JsonVO<String> limitCompanyLogin(@RequestParam String companyId) {
-        return null;
+    @PutMapping("/limitCompanyLogin/{storeId}/operate/{operate}")
+    public JsonVO<String> limitCompanyLogin(@PathVariable String storeId, @PathVariable String operate) {
+        propertyManagementService.limitCompanyLogin(storeId, operate);
+        return JsonVO.success("限制成功");
     }
 
     @Override
     @ApiOperation(value = "重置物业公司密码")
-    @PutMapping("/resetCompanyPassword/{companyId}")
-    public JsonVO<String> resetCompanyPassword(@RequestBody String companyId) {
-        return null;
+    @PutMapping("/resetCompanyPassword/{storeId}")
+    public JsonVO<String> resetCompanyPassword(@PathVariable String storeId) {
+        String newPassword = propertyManagementService.resetCompanyPassword(storeId);
+        return JsonVO.success(newPassword);
     }
 }

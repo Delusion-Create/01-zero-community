@@ -3,10 +3,10 @@ package com.zeroone.star.datamanager.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.zeroone.star.datamanager.entity.SStore;
+import cn.hutool.crypto.digest.BCrypt;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import cn.hutool.core.util.IdUtil; // 导入Hutool的IdUtil
 import java.util.UUID;
+import java.util.Random;
 
 /**
  * @author Henry
@@ -45,6 +46,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 获取物业公司（条件+分页接口）
+     *
      * @param query
      * @return
      */
@@ -53,7 +55,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         //偏移量
         long offset = (query.getPageIndex() - 1) * query.getPageSize();
         // 查询总记录数
-        long  total  = propertyManagementMapper.selectCount(query);
+        long total = propertyManagementMapper.selectCount(query);
         // 查询当前页数据
         List<CompanyVO> companyList = propertyManagementMapper.selectPage(query, offset, query.getPageSize());
         // 计算总页数
@@ -70,6 +72,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 添加物业公司
+     *
      * @param dto
      * @return
      */
@@ -97,6 +100,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 修改物业公司
+     *
      * @param dto
      * @return
      */
@@ -107,8 +111,10 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
             throw new RuntimeException("未找到该公司，修改失败");
         }
     }
+
     /**
      * 分页查询加入小区列表
+     *
      * @param query
      * @return
      */
@@ -221,6 +227,39 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         propertyManagementMapper.insertMenuGroupCommunity(mMenuGroupCommunityList);
     }
 
+    /**
+     * 删除物业公司
+     *
+     * @param storeId
+     */
+    @Override
+    public void deleteCompany(String storeId) {
+        propertyManagementMapper.deleteByStoreId(storeId);
+    }
 
+    /**
+     * 限制物业登录
+     *
+     * @param storeId
+     */
+    @Override
+    public void limitCompanyLogin(String storeId, String operate) {
+        propertyManagementMapper.limitCompanyLogin(storeId, operate);
+    }
 
+    /**
+     * 重置物业公司密码
+     *
+     * @param storeId
+     * @return
+     */
+    @Override
+    public String resetCompanyPassword(String storeId) {
+        Random random = new Random();
+        int ranPassword = random.nextInt(900000) + 100000;
+        String newPassword = Integer.toString(ranPassword);
+        String password = BCrypt.hashpw(newPassword);
+        propertyManagementMapper.resetCompanyPassword(storeId, password);
+        return newPassword;
+    }
 }
