@@ -1,25 +1,28 @@
-package com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege;
+package com.zeroone.star.project.dto.j2.orgmanager;
 
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
-
 /**
- * 添加数据权限模型
+ * <p>
+ * 描述：添加数据权限数据传输对象
+ * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author hubery
+ * @version 1.0.0
  */
-@ApiModel(value = "添加数据权限模型")
 @Data
+@ApiModel("添加数据权限数据传输对象")
 public class DataPrivilegeAddDTO {
-    @ApiModelProperty(value = "权限名称", example = "A级权限", required = true)
-    @NotBlank(message = "名称不能为空")
-    String name;
-    @ApiModelProperty(value = "编号", example = "1", required = true)
-    @NotBlank(message = "编号不能为空")
-    String code;
-    @ApiModelProperty(value = "备注", example = " 备注", required = true)
-    @NotBlank(message = "备注不能为空")
-    String remark;
+    @ApiModelProperty(value = "小区id",example = "123456",required = true)
+    private String communityId;
+    @ApiModelProperty(value = "名称",example = "测试数据权限",required = true)
+    private String name;
+    @ApiModelProperty(value = "编号",example = "111111",required = true)
+    private String code;
+    @ApiModelProperty(value = "备注",example = "测试",required = true)
+    private String remark;
 }
