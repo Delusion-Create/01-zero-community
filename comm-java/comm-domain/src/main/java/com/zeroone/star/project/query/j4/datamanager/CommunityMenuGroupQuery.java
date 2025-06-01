@@ -10,7 +10,7 @@ import lombok.Data;
  */
 @Data
 @ApiModel(value = "查询小区属性")
-public class CommunityAttrQuery {
+public class CommunityMenuGroupQuery {
     @ApiModelProperty(value = "小区id", example = "2022092200930358",required = true)
     private String communityId;
 }

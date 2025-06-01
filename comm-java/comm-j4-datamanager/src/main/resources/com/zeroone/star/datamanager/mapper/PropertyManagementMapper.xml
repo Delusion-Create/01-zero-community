@@ -75,6 +75,39 @@
         order by s.create_time desc
         limit #{offset}, #{pageSize}
     </select>
+    <select id="queryJoinCommunityList"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO">
+        select s_community.community_id as communityId,
+               name as communityName,
+               address as communityAddress,
+               city_code as cityCode,
+               state
+        from s_community left join s_community_member
+            on s_community.community_id = s_community_member.community_id
+       <where>
+           and s_community_member.community_member_id = #{query.communityMemberId}
+           <if test="query.communityId != null and query.communityId != ''">
+                and s_community.community_id = #{query.communityId}
+           </if>
+           <if test="query.communityName != null and query.communityName != ''">
+                and s_community.name like concat('%',#{query.communityName},'%')
+           </if>
+               and s_community.status_cd = '0'
+       </where>
+        limit #{pageIndex}, #{pageSize}
+    </select>
+    <select id="selectCommunityMenuGroup"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup">
+        select name as communityName,
+               g_id as gId,
+               status_cd as statusCd
+        from tt.m_menu_group_community
+        where community_id = #{communityId}
+          and create_time =
+              (select max(create_time) from tt.m_menu_group_community where community_id = #{communityId})
+
+    </select>
+
 
     <insert id="insert" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
         INSERT INTO s_store (
@@ -94,6 +127,15 @@
                      '0',
                      '48001'
                  )
+    </insert>
+
+    <insert id="insertMenuGroupCommunity">
+        insert into tt.m_menu_group_community (
+            gc_id, g_id, name, community_id, community_name
+        ) VALUES
+                <foreach collection="mMenuGroupCommunityList" item="item" separator=",">
+                    (#{item.gcId}, #{item.gId}, #{item.name}, #{item.communityId}, #{item.communityName})
+                </foreach>
     </insert>
 
     <update id="updateByStoreId" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
