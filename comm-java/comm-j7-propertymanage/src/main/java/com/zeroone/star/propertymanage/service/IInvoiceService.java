@@ -19,5 +19,9 @@ public interface IInvoiceService extends IService<Invoice> {
      */
     void  deleteInvoice(String invoiceId);
 
+    /**
+     * 添加发票条目
+     * @param invoice 发票信息
+     */
     void addInvoice(Invoice invoice);
 }

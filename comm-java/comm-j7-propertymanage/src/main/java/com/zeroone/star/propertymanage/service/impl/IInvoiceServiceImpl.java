@@ -32,7 +32,7 @@ public class IInvoiceServiceImpl extends ServiceImpl<IInvoiceMapper, Invoice> im
     }
 
     public void addInvoice(Invoice invoice) {
-        this.save(invoice);
+        save(invoice);
     }
 
 }
