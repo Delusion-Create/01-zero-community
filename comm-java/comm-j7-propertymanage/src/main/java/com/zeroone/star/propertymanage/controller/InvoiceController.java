@@ -140,7 +140,7 @@ public class InvoiceController implements InvoiceApis {
     @SneakyThrows
     @ApiOperation(value = "发票详情----查看发票")
     @GetMapping(value = "/query-invoice-details-download-link")
-    public ResponseEntity<List<String>> queryImage(InvoiceDetailsQuery invoiceDetails){
+    public List<String> queryImage(InvoiceDetailsQuery invoiceDetails){
         List<QueryInvoiceImageDTO> invoiceImages = invoiceService.listInvoiceImage(invoiceDetails);
         List<String> imageUrls = new ArrayList<>();
         for (QueryInvoiceImageDTO image : invoiceImages) {
@@ -149,7 +149,7 @@ public class InvoiceController implements InvoiceApis {
             System.out.println(serverUrl);
             imageUrls.add(Urls);
         }
-        return ResponseEntity.ok(imageUrls);
+        return imageUrls;
     }
 
     /**

@@ -80,7 +80,7 @@ public interface InvoiceApis {
      * 发票详情-------查看发票下载地址
      * @param downloadLink 发票下载地址
      */
-    ResponseEntity<List<String>> queryImage(InvoiceDetailsQuery downloadLink);
+    List<String> queryImage(InvoiceDetailsQuery downloadLink);
 
     /**
      * 登记发票
