@@ -1,0 +1,16 @@
+﻿floor :
+    get :  
+        summary : 查询接口
+    field:
+        floor_id : 楼栋ID
+        floor_num : 楼栋编号
+        name : 楼栋名称
+        community_id : 小区ID
+    query-by-id :
+        summary : 根据floor_id查询接口
+    post :
+        summary : 新增数据接口
+    put :
+        summary : 修改数据接口
+    params :
+        name : 001号楼
