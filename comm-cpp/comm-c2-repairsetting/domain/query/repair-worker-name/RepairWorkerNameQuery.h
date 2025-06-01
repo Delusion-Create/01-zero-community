@@ -14,10 +14,12 @@ class RepairWorkerNameQuery : public oatpp::DTO
 {
 	// 定义初始化
 	DTO_INIT(RepairWorkerNameQuery, DTO);
-	// 报修类型名称
-	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"));
 	// 小区id
 	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"));
+	// 报修类型名称
+	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"));
+	//传入单号
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

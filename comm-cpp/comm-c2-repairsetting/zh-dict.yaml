@@ -37,3 +37,106 @@
   
   outvisit: 是否回访
   visit: 001 都不回访 002 已评价不回访 003 都回访
+repairsettingtype:
+  delete:
+    summary: 删除报修设置类型
+  field:
+    repair_type_name: 维修类型名称
+    repair_way: 维修方式
+    is_shou: 是否展示
+    remark: 备注
+    repair_setting_type: 维修设置类型
+    public_area: 是否是公共区域
+    notify_type: 通知方式
+    return_visit_flag: 是否支持退回来访
+    repair_type: 维修类型
+    setting_id: 工单ID
+    b_id: 业务ID
+    community_id: 小区ID
+    status_cd: 状态编码
+    pay_fee_flag: 是否收费
+    price_scope: 收费范围
+repair-worker:
+  query: 
+    summary: 获取报修师傅列表（条件+分页）
+    name: 请输入报修师傅姓名
+    user_id: 请输入报修师傅用户ID
+  add:
+    summary: 添加报修师傅
+  field:
+    name: 姓名
+    photo_path: 照片路径
+    creat_time: 创建时间
+    org_id: 组织ID
+    age: 年龄
+    tel: 手机号
+    sex: 性别
+    email: 邮箱
+    address: 地址
+    id: id
+    user_id: 用户ID
+    password: 密码
+    location_cd: 用户地区
+    level_cd: 用户级别
+    b_id: 业务ID
+    status_cd: 状态编码
+    repair_type: 维修类型
+    status: 状态
+    repair_type_name: 维修类型名称
+  # DTO等跟数据库相关需要的中文
+  repair-mysql:
+    retypename: 类型名称
+    rway: 派单方式
+    retypesetting: 报修类型设置
+    cid: 区域
+    ishow: 选填，说明
+    nway: 必填，通知方式
+    rvisitflag: 是否回访
+repairsetting: 
+  # controller接口需要的中文
+  repair-controller:
+    get: 获取报修设置类型
+    add: 添加报修设置类型
+    modify: 修改报修设置类型
+    outtypename: 类型名称
+    typename: 请输入类型名称
+    outway: 派单方式
+    way: 请选择派单方式
+    outset: 报修类型设置
+    set: 请选择报修类型设置
+    outid: 区域
+    id: 请选择区域
+    outvisit: 是否回访
+    visit: 请选择是否回访
+  repair-worker-name:
+    repair-type: 维修类型id 
+    repair-type-name: 维修类型名称 
+    community-id: 小区id
+    repair-id: 报修工单id
+    staff-name: 维修师傅姓名
+    summary-query-all: 查询符合条件的所有维修师傅的名字
+    default-repair-type-name: 请输入维修类型名称（例如：下水道堵塞）
+    default-community-id:
+    default-repair-id: 
+  repair-worker:
+    summary-query-all: 获取报修师傅列表（条件+分页）
+    summary-add: 添加报修师傅
+    state: 维修师傅状态
+    state-txt: 维修师傅状态中文文本
+    staff-id: 维修师傅id
+    remark: 备注
+    repair-type: 维修类型id 
+    repair-type-name: 维修类型名称 
+    community-id: 小区id
+    repair-id: 报修工单id
+    staff-name: 维修师傅姓名
+    create-time: 数据创建时间
+    summary-modify: 变更报修师傅
+    summary-remove: 删除报修师傅
+    default-repair-type-name: 修水管
+    default-community-id: 请输入小区分片id（例如：2023052267100146）
+    default-repair-id: 请输入报修工单id（例如：822023053180260013）
+    default-state-txt: 在线
+    default-remark: 生病
+    org-name: 组织名称
+    default-org-name: xx物业

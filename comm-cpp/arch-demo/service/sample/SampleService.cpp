@@ -1,4 +1,4 @@
-/*
+ï»¿/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -25,12 +25,12 @@
 
 SamplePageDTO::Wrapper SampleService::listAll(const SampleQuery::Wrapper& query)
 {
-	// ¹¹½¨·µ»Ø¶ÔÏó
+	// æ„å»ºè¿”å›å¯¹è±¡
 	auto pages = SamplePageDTO::createShared();
 	pages->pageIndex = query->pageIndex;
 	pages->pageSize = query->pageSize;
 
-	// ²éÑ¯Êı¾İ×ÜÌõÊı
+	// æŸ¥è¯¢æ•°æ®æ€»æ¡æ•°
 	SampleDAO dao;
 	uint64_t count = dao.count(query);
 	if (count <= 0)
@@ -38,11 +38,11 @@ SamplePageDTO::Wrapper SampleService::listAll(const SampleQuery::Wrapper& query)
 		return pages;
 	}
 
-	// ·ÖÒ³²éÑ¯Êı¾İ
+	// åˆ†é¡µæŸ¥è¯¢æ•°æ®
 	pages->total = count;
 	pages->calcPages();
 	list<SampleDO> result = dao.selectWithPage(query);
-	// ½«DO×ª»»³ÉDTO
+	// å°†DOè½¬æ¢æˆDTO
 	for (SampleDO sub : result)
 	{
 		auto dto = SampleDTO::createShared();
@@ -54,15 +54,15 @@ SamplePageDTO::Wrapper SampleService::listAll(const SampleQuery::Wrapper& query)
 
 SampleDTO::Wrapper SampleService::getById(std::string id)
 {
-	// ²éÑ¯Êı¾İ
+	// æŸ¥è¯¢æ•°æ®
 	SampleDAO dao;
 	auto res = dao.selectById(id);
 
-	// Ã»ÓĞ²éÑ¯µ½Êı¾İ
+	// æ²¡æœ‰æŸ¥è¯¢åˆ°æ•°æ®
 	if (!res)
 		return nullptr;
 
-	// ²éÑ¯µ½Êı¾İ×ª»»³ÉDTO
+	// æŸ¥è¯¢åˆ°æ•°æ®è½¬æ¢æˆDTO
 	auto dto = SampleDTO::createShared();
 	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, sex, Sex, age, Age);
 	return dto;
@@ -70,36 +70,36 @@ SampleDTO::Wrapper SampleService::getById(std::string id)
 
 std::string SampleService::saveData(const SampleAddDTO::Wrapper& dto)
 {
-	// ×é×°DOÊı¾İ
+	// ç»„è£…DOæ•°æ®
 	SampleDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Sex, sex, Age, age);
-	// Éú³É UUID
+	// ç”Ÿæˆ UUID
 	//UuidFacade uf;
 	//data.setId(uf.genUuid());
 	
-	// Éú³ÉÑ©»¨ID
+	// ç”Ÿæˆé›ªèŠ±ID
 	SnowFlake sf(1, 1);
 	data.setId(std::to_string(sf.nextId()));
 
-	// ÉèÖÃ´´½¨ÈË
+	// è®¾ç½®åˆ›å»ºäºº
 	data.setCreateBy(dto->getPayload()->getUsername());
-	// ÉèÖÃ´´½¨Ê±¼ä
+	// è®¾ç½®åˆ›å»ºæ—¶é—´
 	data.setCreateTime(SimpleDateTimeFormat::format());
-	// Ö´ĞĞÊı¾İÌí¼Ó
+	// æ‰§è¡Œæ•°æ®æ·»åŠ 
 	SampleDAO dao;
 	return dao.insert(data) == 1 ? data.getId() : "";
 }
 
 bool SampleService::updateData(const SampleDTO::Wrapper& dto)
 {
-	// ×é×°DOÊı¾İ
+	// ç»„è£…DOæ•°æ®
 	SampleDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Sex, sex, Age, age, Id, id);
-	// ÉèÖÃĞŞ¸ÄÈË
+	// è®¾ç½®ä¿®æ”¹äºº
 	data.setUpdateBy(dto->getPayload()->getUsername());
-	// ÉèÖÃĞŞ¸ÄÊ±¼ä
+	// è®¾ç½®ä¿®æ”¹æ—¶é—´
 	data.setUpdateTime(SimpleDateTimeFormat::format());
-	// Ö´ĞĞÊı¾İĞŞ¸Ä
+	// æ‰§è¡Œæ•°æ®ä¿®æ”¹
 	SampleDAO dao;
 	return dao.update(data) == 1;
 }
@@ -107,21 +107,21 @@ bool SampleService::updateData(const SampleDTO::Wrapper& dto)
 bool SampleService::removeData(const oatpp::List<oatpp::String>& ids)
 {
 	SampleDAO dao;
-	// ¿ªÆôÊÂÎñ
+	// å¼€å¯äº‹åŠ¡
 	dao.getSqlSession()->beginTransaction();
-	// Ñ­»·É¾³ı
+	// å¾ªç¯åˆ é™¤
 	int rows = 0;
 	for (auto one : *ids.get())
 	{
 		rows += dao.deleteById(one.getValue({}));
 	}
-	// ÅĞ¶ÏÊÇ·ñÈ«²¿É¾³ı³É¹¦
+	// åˆ¤æ–­æ˜¯å¦å…¨éƒ¨åˆ é™¤æˆåŠŸ
 	if (rows == ids->size()) {
-        // Ìá½»ÊÂÎñ
+        // æäº¤äº‹åŠ¡
 		dao.getSqlSession()->commitTransaction();
 		return true;
 	}
-	// »Ø¹öÊÂÎñ
+	// å›æ»šäº‹åŠ¡
 	dao.getSqlSession()->rollbackTransaction();
 	return false;
 }

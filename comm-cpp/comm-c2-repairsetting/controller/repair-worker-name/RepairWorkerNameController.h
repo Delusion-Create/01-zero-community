@@ -23,13 +23,17 @@ public:
 		// 维修类型名称
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name",
 			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-type-name"),
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-type-name"), true);
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-repair-type-name"), false);
+		//报修工单号
+		API_DEF_ADD_QUERY_PARAMS(String, "repair_id",
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.repair-id"),
+			"822024022794890018", true);
 		// 小区分片名
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id",
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.community_id"), 
-			ZH_WORDS_GETTER("repairsetting.repair-worker-name.default-community-id"), true);
+			ZH_WORDS_GETTER("repairsetting.repair-worker-name.community-id"), 
+			"2024022154856948", true);
 	}
-	ENDPOINT(API_M_GET, "/repair-worker-name/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c2-repairsetting/repair-worker-name/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairWorkerNameQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -39,9 +43,7 @@ public:
 	
 private:
 	//根据维修类型名称查询师傅名称列表
-	RepairWorkerNameJsonVO::Wrapper execQueryByRepairTypeName(const RepairWorkerNameQuery::Wrapper& query);
-
-
+	RepairWorkerNamePageJsonVO::Wrapper execQueryByRepairTypeName(const RepairWorkerNameQuery::Wrapper& query);
 };
 
 
