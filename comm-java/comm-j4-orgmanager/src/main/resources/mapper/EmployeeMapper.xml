@@ -179,4 +179,16 @@
             </if>
         </where>
     </select>
+
+    <select id="getRelCdByName" resultType="String" parameterType="String">
+        select status_cd
+        FROM t_dict
+        where name = #{job} AND table_columns = 'rel_cd' AND table_name = 'u_org_staff_rel'
+    </select>
+
+    <update id="updateRelCd" parameterType="String">
+        UPDATE u_org_staff_rel
+        SET rel_cd = #{relCd}
+        WHERE staff_id = #{userId}
+    </update>
 </mapper>

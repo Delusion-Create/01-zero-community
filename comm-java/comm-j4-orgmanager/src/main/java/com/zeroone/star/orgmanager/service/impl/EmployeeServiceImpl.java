@@ -1,4 +1,4 @@
-package com.zeroone.star.orgmanager.service.impl;
+package com.zeroone.star.orgmanager.service.Impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -18,8 +18,11 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.mapstruct.Mapper;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -31,6 +34,7 @@ import com.zeroone.star.orgmanager.entity.UUser;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j4.orgmanager.employee.EmployeeQuery;
 import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
+import com.alibaba.fastjson2.JSON;
 
 
 import java.util.List;
@@ -56,6 +60,9 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
     @Resource
     FastDfsClientComponent dfs;
 
+    @Resource
+    RedisTemplate<String, String> redisTemplate;
+
     /**
      * 删除员工
      * @param userId 员工的user_id字段
@@ -63,12 +70,12 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      */
     @Override
     public String deleteEmployee(String userId) {
-        log.info("deleteEmployee:userId:", userId);
         try{
             LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
             lambdaUpdateWrapper.set(UUser::getStatusCd,1).eq(UUser::getUserId,userId);
-            employeeMapper.update(null, lambdaUpdateWrapper);
-            return "success";
+            int row = employeeMapper.update(null, lambdaUpdateWrapper);
+            if(row > 0) return "success";
+            return "user不存在";
         }catch (Exception e){
             e.printStackTrace();
             return "fail";
@@ -83,22 +90,33 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      */
     @SneakyThrows
     @Override
-    public EmployeeBaseInfoVO getEmployeeBaseInfo(String userId) {
-        LambdaQueryWrapper<UUser> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(UUser::getUserId,userId);
-        UUser user = employeeMapper.selectOne(lambdaQueryWrapper);
-        EmployeeBaseInfoVO employeeBaseInfoVO = emMapper.UUserToEmployeeBaseInfoVO(user);
-        employeeBaseInfoVO.setSex(employeeBaseInfoVO.getSex().equals("0") ? "男" : "女");
-        String url = employeeMapper.getFileSaveName(userId);
-        employeeBaseInfoVO.setPicture(null);
-        if(url != null){
+    public JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId) {
+        try{
+            LambdaQueryWrapper<UUser> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+            lambdaQueryWrapper.eq(UUser::getUserId,userId);
+            UUser user = employeeMapper.selectOne(lambdaQueryWrapper);
+            if(user == null) {
+                JsonVO<EmployeeBaseInfoVO> jsonVO = new JsonVO<>();
+                jsonVO.setCode(9999);
+                jsonVO.setMessage("user不存在");
+                jsonVO.setData(null);
+                return jsonVO;
+            }
+            EmployeeBaseInfoVO employeeBaseInfoVO = emMapper.UUserToEmployeeBaseInfoVO(user);
+            employeeBaseInfoVO.setSex(employeeBaseInfoVO.getSex().equals("0") ? "男" : "女");
+            String url = employeeMapper.getFileSaveName(userId);
+            employeeBaseInfoVO.setPicture(null);
+            if(url != null){
 //            FastDfsFileInfo fastDfsFileInfo = getFastDfsFileInfo(url);
 //            byte[] picture = dfs.downloadFile(fastDfsFileInfo);
 //            employeeBaseInfoVO.setPicture(picture);
-            url = url.substring(0, url.indexOf('?'));
-            employeeBaseInfoVO.setPicture(url);
+                url = url.substring(0, url.indexOf('?'));
+                employeeBaseInfoVO.setPicture(url);
+            }
+            return JsonVO.success(employeeBaseInfoVO);
+        }catch (Exception e){
+            return JsonVO.fail(null);
         }
-        return employeeBaseInfoVO;
     }
 
     /**
@@ -107,42 +125,53 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      * @return 员工组织权限信息
      */
     @Override
-    public EmpOrgAuthorityVO getEmpOrgAuthority(String userId) {
-        UOrgStaffRel uosr = employeeMapper.selectRelCdAndOrgId(userId);
-        String orgId = uosr.getOrgId();
-        String relCd = uosr.getRelCd();
-        String org = null;
-        if (orgId != null) {
-            UOrg uOrg = employeeMapper.selectUOrg(orgId);
-            if(uOrg != null){
-                org = uOrg.getOrgName();
-                //寻找父组织
-                while(!uOrg.getParentOrgId().equals(orgId)){
-                    orgId = uOrg.getParentOrgId();
-                    uOrg = employeeMapper.selectUOrg(uOrg.getParentOrgId());
-                    org = uOrg.getOrgName() + " / " + org;
+    public JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId) {
+        try{
+            UOrgStaffRel uosr = employeeMapper.selectRelCdAndOrgId(userId);
+            if(uosr == null) {
+                JsonVO<EmpOrgAuthorityVO> jsonVO = new JsonVO<>();
+                jsonVO.setCode(9999);
+                jsonVO.setMessage("user不存在");
+                jsonVO.setData(null);
+                return jsonVO;
+            }
+            String orgId = uosr.getOrgId();
+            String relCd = uosr.getRelCd();
+            String org = null;
+            if (orgId != null) {
+                UOrg uOrg = employeeMapper.selectUOrg(orgId);
+                if(uOrg != null){
+                    org = uOrg.getOrgName();
+                    //寻找父组织
+                    while(!uOrg.getParentOrgId().equals(orgId)){
+                        orgId = uOrg.getParentOrgId();
+                        uOrg = employeeMapper.selectUOrg(uOrg.getParentOrgId());
+                        org = uOrg.getOrgName() + " / " + org;
+                    }
                 }
             }
+            String job = null;
+            if(relCd != null) job = employeeMapper.selectJob(relCd);
+            PPrivilegeUser ppu = employeeMapper.selectPIdAndStoreId(userId);
+            String pId = null;
+            String storeId = null;
+            if(ppu != null){
+                pId = ppu.getPId();
+                storeId = ppu.getStoreId();
+            }
+            String associatedRoles = null;
+            List<String> associatedCommunities = null;
+            List<EmpAuthTreeVO> authorities = null;
+            if(storeId != null) associatedCommunities = employeeMapper.selectAssociatedCommunities(storeId);
+            if(pId != null){
+                associatedRoles = employeeMapper.selectAssociatedRoles(pId);
+                String domain = employeeMapper.selectDomain(pId);
+                if(domain != null) authorities = getEmpAuth(domain);
+            }
+            return JsonVO.success(new EmpOrgAuthorityVO(org,job,associatedRoles,associatedCommunities,authorities));
+        }catch (Exception e){
+            return JsonVO.fail(null);
         }
-        String job = null;
-        if(relCd != null) job = employeeMapper.selectJob(relCd);
-        PPrivilegeUser ppu = employeeMapper.selectPIdAndStoreId(userId);
-        String pId = null;
-        String storeId = null;
-        if(ppu != null){
-            pId = ppu.getPId();
-            storeId = ppu.getStoreId();
-        }
-        String associatedRoles = null;
-        List<String> associatedCommunities = null;
-        List<EmpAuthTreeVO> authorities = null;
-        if(storeId != null) associatedCommunities = employeeMapper.selectAssociatedCommunities(storeId);
-        if(pId != null){
-            associatedRoles = employeeMapper.selectAssociatedRoles(pId);
-            String domain = employeeMapper.selectDomain(pId);
-            if(domain != null) authorities = getEmpAuth(domain);
-        }
-        return new EmpOrgAuthorityVO(org,job,associatedRoles,associatedCommunities,authorities);
     }
 
     /**
@@ -150,6 +179,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      * @param addEmployeeDTO 添加员工信息
      * @return 相应数据
      */
+    @Transactional
     @Override
     public String addEmployee(AddEmployeeDTO addEmployeeDTO) {
         try{
@@ -165,7 +195,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
             uUser.setUserId(userId);
             String relCd = employeeMapper.selectRelCd(addEmployeeDTO.getJob());
             String orgId = employeeMapper.selectOrgId(addEmployeeDTO.getAssociatedOrg());
-            String bId = getRandomId("20");;
+            String bId = getRandomId("20");
             String storeId = "400000000000000001";
             UOrgStaffRel uOrgStaffRel = new UOrgStaffRel(
                     getRandomId("84"),bId,orgId,userId,relCd,now,"0",storeId
@@ -194,6 +224,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
             return "success";
         }catch (Exception e){
             e.printStackTrace();
+            TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
             return "fail";
         }
     }
@@ -203,16 +234,20 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      * @param modifyEmployeeDTO 修改员工信息
      * @return 响应数据
      */
+    @Transactional
     @Override
     public String modifyEmployee(ModifyEmployeeDTO modifyEmployeeDTO) {
-
         try{
             LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = getModifyEmployeeLambdaUpdateWrapper(modifyEmployeeDTO);
             if(lambdaUpdateWrapper != null) employeeMapper.update(null, lambdaUpdateWrapper);
+            String userId = modifyEmployeeDTO.getUserId();
             if(modifyEmployeeDTO.getJob() != null){
-                UOrgStaffRel uosr = employeeMapper.selectRelCdAndOrgId(modifyEmployeeDTO.getUserId());
-                String relCd = uosr.getRelCd();
-                employeeMapper.updateJob(relCd,modifyEmployeeDTO.getJob());
+                String relCd = employeeMapper.getRelCdByName(modifyEmployeeDTO.getJob());
+                if(relCd != null){
+                    employeeMapper.updateRelCd(relCd,userId);
+                }else{
+                    throw new RuntimeException("参数出错");
+                }
             }
             //头像
             if(modifyEmployeeDTO.getPicture() != null){
@@ -225,8 +260,13 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
                 employeeMapper.updateFileRel(modifyEmployeeDTO.getUserId(),filename,url);
             }
             return "success";
+        }catch (RuntimeException e){
+            e.printStackTrace();
+            TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+            return "参数出错";
         }catch (Exception e){
             e.printStackTrace();
+            TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
             return "fail";
         }
     }
@@ -266,15 +306,20 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
      */
     @Override
     public String resetPassword(String userId) {
-        //得到六位数字
-        Random random = new Random();
-        Integer password = random.nextInt(900000) + 100000;
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        String ppassword = passwordEncoder.encode(password.toString());
-        LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
-        lambdaUpdateWrapper.set(UUser::getPassword,ppassword).eq(UUser::getUserId,userId);
-        employeeMapper.update(null, lambdaUpdateWrapper);
-        return password.toString();
+        try{
+            //得到六位数字
+            Random random = new Random();
+            Integer password = random.nextInt(900000) + 100000;
+            BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+            String ppassword = passwordEncoder.encode(password.toString());
+            LambdaUpdateWrapper<UUser> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+            lambdaUpdateWrapper.set(UUser::getPassword,ppassword).eq(UUser::getUserId,userId);
+            int row = employeeMapper.update(null, lambdaUpdateWrapper);
+            if(row > 0) return password.toString();
+            else return "user不存在";
+        }catch (Exception e){
+            return "fail";
+        }
     }
 
     private static String getRandomId(String prefix){
@@ -305,6 +350,9 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
     }
 
     private List<EmpAuthTreeVO> getEmpAuth(String domain){
+        //先从redis中查找
+        String authJson = redisTemplate.opsForValue().get("EmpAuth_"+domain);
+        if(authJson != null) return JSON.parseArray(authJson, EmpAuthTreeVO.class);
         List<EmpAuthTreeVO> rootNodes = new ArrayList<>();
         Map<String,EmpAuthTreeVO> nodeMap = new HashMap<>();
         List<EmpAuthTreeVO> nodes = new ArrayList<>();
@@ -350,7 +398,8 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, UUser> impl
                 }
             }
         }
-
+        authJson = JSON.toJSONString(rootNodes);
+        redisTemplate.opsForValue().set("EmpAuth_"+domain,authJson);
         return rootNodes;
     }
 

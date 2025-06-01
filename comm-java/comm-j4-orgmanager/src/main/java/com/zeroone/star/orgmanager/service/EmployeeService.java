@@ -14,9 +14,9 @@ import com.zeroone.star.project.vo.j4.orgmanager.EmployeeListVO;
 public interface EmployeeService  extends IService<UUser> {
     String deleteEmployee(String userId);
 
-    EmployeeBaseInfoVO getEmployeeBaseInfo(String userId);
+    JsonVO<EmployeeBaseInfoVO> getEmployeeBaseInfo(String userId);
 
-    EmpOrgAuthorityVO getEmpOrgAuthority(String userId);
+    JsonVO<EmpOrgAuthorityVO> getEmpOrgAuthority(String userId);
 
     String addEmployee(AddEmployeeDTO addEmployeeDTO);
 
