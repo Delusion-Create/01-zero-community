@@ -16,6 +16,7 @@
 > >
 > > `domain`  -- 领域模型实体
 > >
+
 > > `CMakeLists.txt` -- `Cmake`跨平台编译配置文件
 > >
 > > `Macros.h` -- 通用宏定义
@@ -29,7 +30,9 @@
 > > `public.pem` -- `RSA`公钥
 > >
 > > `zh-dict.yaml` -- 中文词典配置
+> >
 > > `fonts` -- 存放ttf字体目录
+> > 
 > > `tpl` -- 存放模板配置的目录
 
 ## 各层命名规范

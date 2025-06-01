@@ -116,7 +116,7 @@ StringJsonVO::Wrapper SampleController::execAddSample(const SampleAddDTO::Wrappe
 		return jvo;
 	}
 	// 有效值校验
-	if (dto->age < 0 || dto->name->empty() || dto->sex->empty())
+	if (dto->age < 0 || dto->name->empty() || dto->sex->empty() )
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
