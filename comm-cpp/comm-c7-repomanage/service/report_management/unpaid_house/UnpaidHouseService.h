@@ -10,7 +10,8 @@
 class UnpaidHouseService
 {
 public:
-	UnpaidHousePageDTO::Wrapper listAll(const UnpaidHouseQuery::Wrapper& query);
+	UnpaidHousePageDTO::Wrapper listWithPage(const UnpaidHouseQuery::Wrapper& query);
+	oatpp::List<UnpaidHouseDTO::Wrapper> listAll(const UnpaidHouseQuery::Wrapper& query);
 };
 
 #endif // !_UNPAIDHOUSESERVICE_

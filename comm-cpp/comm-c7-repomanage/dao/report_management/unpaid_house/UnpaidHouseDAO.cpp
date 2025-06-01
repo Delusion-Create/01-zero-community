@@ -68,3 +68,22 @@ std::list<UnpaidHouseDO> UnpaidHouseDAO::selectWithPage(const UnpaidHouseQuery::
 	UnpaidHouseMapper mapper;
 	return sqlSession->executeQuery<UnpaidHouseDO>(sql, mapper, params);
 }
+
+std::list<UnpaidHouseDO> UnpaidHouseDAO::selectAll(const UnpaidHouseQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT t.room_id roomId, f.floor_num floorNum, bu.unit_num unitNum, t.room_num roomNum, "
+		"bo.owner_id ownerId, bo.name ownerName, bo.link "
+		"FROM building_room t ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 构建排序语句
+	sql += " ORDER BY bo.name";
+	// 构建分页条件
+	//sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+	// 执行查询
+	UnpaidHouseMapper mapper;
+	return sqlSession->executeQuery<UnpaidHouseDO>(sql, mapper, params);
+
+}

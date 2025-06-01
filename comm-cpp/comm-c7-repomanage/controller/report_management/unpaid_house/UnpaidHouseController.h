@@ -59,7 +59,7 @@ public: // 3 定义接口
 		// 定义通用描述（授权、标题、响应）
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("unpaid-house.export.summary"), Void);
 		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
+		//API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "floorId", ZH_WORDS_GETTER("unpaid-house.field.floor-id"), "732025051428961120", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025051429391121", false);

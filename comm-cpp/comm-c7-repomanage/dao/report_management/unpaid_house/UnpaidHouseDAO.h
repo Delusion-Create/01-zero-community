@@ -16,6 +16,9 @@ public:
 	uint64_t count(const UnpaidHouseQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<UnpaidHouseDO> selectWithPage(const UnpaidHouseQuery::Wrapper& query);
+	// 下载查询数据
+	std::list<UnpaidHouseDO> selectAll(const UnpaidHouseQuery::Wrapper& query);
+
 };
 
 #endif // !_UNPAIDHOUSEDAO_

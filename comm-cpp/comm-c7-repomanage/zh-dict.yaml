@@ -146,6 +146,7 @@ unpaid-house:
  export:
   summary: 导出未收费房屋
  field:
+  row-id: 序号
   floor-id: 楼栋ID
   floor-num: 楼栋编号
   unit-id: 单元ID

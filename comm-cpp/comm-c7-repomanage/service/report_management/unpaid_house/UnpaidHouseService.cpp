@@ -1,11 +1,13 @@
 #include "stdafx.h"
 #include "UnpaidHouseService.h"
 #include "dao/report_management/unpaid_house/UnpaidHouseDAO.h"
-#include "../../../domain/do/unpaid_house/UnpaidHouseDO.h"
+#include "domain/do/unpaid_house/UnpaidHouseDO.h"
+#include "oatpp/core/macro/codegen.hpp"
+#include "oatpp/core/Types.hpp"
+#include "../../../../lib-oatpp/include/oatpp/core/data/mapping/type/List.hpp"
 
 
-
-UnpaidHousePageDTO::Wrapper UnpaidHouseService::listAll(const UnpaidHouseQuery::Wrapper& query)
+UnpaidHousePageDTO::Wrapper UnpaidHouseService::listWithPage(const UnpaidHouseQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto pages = UnpaidHousePageDTO::createShared();
@@ -32,4 +34,22 @@ UnpaidHousePageDTO::Wrapper UnpaidHouseService::listAll(const UnpaidHouseQuery::
 		pages->addData(dto);
 	}
 	return pages;
+
+}
+
+oatpp::List<UnpaidHouseDTO::Wrapper> UnpaidHouseService::listAll(const UnpaidHouseQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto rows = oatpp::List<UnpaidHouseDTO::Wrapper>::createShared();
+	// 查询数据
+	UnpaidHouseDAO dao;
+	list<UnpaidHouseDO> result = dao.selectAll(query);
+	// 将DO转换成DTO
+	for (UnpaidHouseDO sub : result)
+	{
+		auto dto = UnpaidHouseDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, roomId, RoomId, floorNum, FloorNum, unitNum, UnitNum, roomNum, RoomNum, ownerId, OwnerId, ownerName, OwnerName, link, Link);
+		rows->push_back(dto);
+	}
+	return rows;
 }
