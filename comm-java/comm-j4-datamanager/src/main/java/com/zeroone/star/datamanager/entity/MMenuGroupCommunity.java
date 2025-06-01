@@ -1,7 +1,5 @@
 package com.zeroone.star.datamanager.entity;
-import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.annotation.*;
-import io.github.classgraph.json.Id;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
