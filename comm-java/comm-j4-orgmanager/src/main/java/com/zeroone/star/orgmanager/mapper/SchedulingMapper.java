@@ -54,4 +54,6 @@ public interface SchedulingMapper {
 
      @Select("SELECT schedule_id, staffId, staff_name,create_time FROM schedule_staff WHERE schedule_id = #{scheduleId}")
      List<ScheduleClassStaffVO> selectStaff(long scheduleId);
+
+     Long countTotal(ScheduleQuery query);
 }
