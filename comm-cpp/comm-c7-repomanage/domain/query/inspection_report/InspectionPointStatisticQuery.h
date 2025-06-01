@@ -16,7 +16,7 @@ class InspectionPointStatisticQuery : public PageQuery
 	//截止日期
 	API_DTO_FIELD_DEFAULT(String, deadline, ZH_WORDS_GETTER("inspection-report.field.deadline"));
 	//小区Id
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("inspection-report.field.deadline"));
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("inspection-report.field.communityid"));
 };
 
 #endif // !_INSPECTION_POINT_STATISTIC_QUERY_H_

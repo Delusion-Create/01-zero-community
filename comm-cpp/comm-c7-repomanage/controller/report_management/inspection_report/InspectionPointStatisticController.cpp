@@ -31,8 +31,8 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 			ex->addHeader({
 				ZH_WORDS_GETTER("inspection-report.field.point-id"),
 				ZH_WORDS_GETTER("inspection-report.field.master-name"),
-				ZH_WORDS_GETTER("inspection-report.field.mater-status"),
-				ZH_WORDS_GETTER("inspection-report.field.mater-status")
+				ZH_WORDS_GETTER("inspection-report.field.master-inspected"),
+				ZH_WORDS_GETTER("inspection-report.field.master-uninspection")
 				});
 
 			// 动态列结构处理
@@ -61,10 +61,9 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 		String(reinterpret_cast<const char*>(buff.data()), buff.size()));
 
 	// 4. 设置下载头
-	std::string filename = "巡检统计-" + SimpleDateTimeFormat::format("%Y%m%d") + ".xlsx";
+	std::string filename = "rp-InspectionReporStatistics- " + SimpleDateTimeFormat::format("%Y%m%d") + ".xlsx";
 	response->putHeader("Content-Disposition", "attachment; filename=" + filename);
-	response->putHeader(Header::CONTENT_TYPE,
-		"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+	response->putHeader(Header::CONTENT_TYPE,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
 	return response;
 }

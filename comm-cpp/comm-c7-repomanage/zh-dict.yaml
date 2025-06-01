@@ -43,13 +43,13 @@ inspection-statistics-table:
   summary: 导出巡检点统计
 inspection-report:
  field:
-  area-name: 区域名称
-  area-status: 区域状态
-  master-name: 维修师傅姓名
-  mater-status: 维修师傅状态
-  point-id: 巡检点
+  master-name: 小区巡检职工名
+  master-inspected: 已巡检个数
+  master-uninspection: 未巡检个数
+  point-id: 巡检点名称
   areas: 巡检点包括的巡检区域
-  masters: 巡检点包括的维修师傅
+  masters: 巡检点包括的小区巡检职工及状态
+  communityid: 小区编号
   today: 今天的日期
   deadline: 截止日期
   startdate: 开始日期
