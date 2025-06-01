@@ -47,14 +47,29 @@
     context: 报修内容
     remove_context: 退单原因
     suspend_context: 暂停原因
-    finish_context: 办结处理意见
     state_detail: 状态详情
     ru_id: 报修派单ID
     staff_name: 维修师傅姓名
     repair_type: 报修类型ID
-    
-    is_material: 是否使用材料
 
+    finish_context: 办结处理意见
+    res_id: 商品ID
+    res_count: 商品数量
+    is_material: 是否使用材料
+    pay_type: 支付方式
+    price: 价格
+    total_price: 总价
+
+
+    materials: 商品材料列表
+    material_id: 商品材料ID
+    material_name: 商品材料名称
+    material_count: 商品材料数量
+    material_one_price: 商品材料单价
+    material_unit: 商品材料单位
+    material_specification: 商品材料规格
+
+    material_total_price: 材料总价
     is_use_material: 是否使用材料
     repair_after_photo_path: 维修后照片路径
     repair_before_photo_path: 维修前照片路径
@@ -68,9 +83,25 @@
     repair_type_default: 请输入报修类型ID（如：102025052701090065）
     state_default: 请输入报修状态（如：接单）
 
+    res_id_default: 请输入资源ID（如：102025052701090065）
+    
+    res_id_example: 852025053098610026(先检查是否需要用料，如有需要，则给出用料ID)
+    res_count_example: 1(用料数量)
+    pay_type_example: 微信转账
+
+    total_price_example: 1000(总价)
+
+    material_name_example: 电池
+    material_unit_example: 个
     context_remove_example: 我要退单
     context_finish_example: 处理意见：我要办结
     context_suspend_example: 我要暂停
     context_update_example: 我就要改单
     staff_name_example: 张三
 
+  pay:
+    type1: 现金
+    type2: 微信转账
+    type3: 微信公众号
+    type4: 支付宝
+    

@@ -187,4 +187,32 @@ public:
 	}
 };
 
+
+// 办结操作，查询报修对象类型
+class RepairToDoSelectRepairObjTypeMapper : public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setRepairObjType(resultSet->getString(1));
+		return data;
+	}
+};
+
+// 办结操作，查询库存
+class RepairToDoSelectResourceByUseIdAndResIdMapper: public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setStock(resultSet->getString(1));
+		data.setStoreId(resultSet->getString(2));
+		return data;
+	}
+};
+
+
+
 #endif // !_REPAIRTODO_MAPPER_

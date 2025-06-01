@@ -47,19 +47,19 @@ public:
 	// 定义查询所有用户信息接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all", queryAll, RepairToDoQuery, execQueryAll(query));
 
-	// 定义获取待办单列表信息接口端点描述
+	// 定义查询该小区维修类型端点描述
 	ENDPOINT_INFO(queryAllRepairType) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-repair-type"), RepairToDoPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-repair-type"), RepairToDoQueryAllRepairTypePageJsonVO::Wrapper);
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairtodo.field.community_id"), ZH_WORDS_GETTER("repairtodo.field.community_id_default"), true);
 	}
-	// 定义查询所有用户信息接口端点处理
+	// 定义查询该小区维修类型接口端点处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-repair-type", queryAllRepairType, RepairToDoRepairTypeQuery, execQueryAllRepairType(query));
 
 	// 定义获取所有报修师傅接口端点描述
 	ENDPOINT_INFO(queryAllStaff) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-staff"), RepairToDoPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repairtodo.field.query-all-staff"), RepairToDoQueryAllStaffPageJsonVO::Wrapper);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairtodo.field.repair_type"), ZH_WORDS_GETTER("repairtodo.field.repair_type_default"), true);
 	}
 	// 定义查询所有用户信息接口端点处理

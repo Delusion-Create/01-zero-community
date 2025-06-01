@@ -175,14 +175,12 @@ int RepairToDoDAO::insert_business_repair_pool_modify(const RepairToDoDO& iObj1)
 	);
 }
 
-
 // 暂停操作：修改repair_pool表里面的状态state为2001
 int RepairToDoDAO::update_repair_pool_suspend(const RepairToDoDO& uObj)
 {
 	string sql = "UPDATE `r_repair_pool` SET `state`='2001' WHERE `repair_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
 }
-
 // 暂停操作：插入repair_user
 int RepairToDoDAO::insert_repair_user_suspend(const RepairToDoDO& iObj)
 {
@@ -198,21 +196,69 @@ int RepairToDoDAO::insert_repair_user_suspend(const RepairToDoDO& iObj)
 		iObj.getStartTime(), iObj.getEndTime(), iObj.getPreRuId());
 }
 
-//暂停操作：插入busines_repair_user
-int RepairToDoDAO::insert_business_repair_user_suspend(const RepairToDoDO& iObj)
+
+//退单操作：根据repair_id查询repair_user表
+PtrRepairToDoDO RepairToDoDAO::selectRemoveData(std::string RepairId)
+{
+	string sql = "SELECT `ru_id`,`b_id`,`community_id`,`create_time`,`state`,`context`,`status_cd`,`staff_id`,`staff_name`,`pre_staff_id`,`pre_staff_name`, "
+		"`start_time`,`end_time`,`repair_event`,`pre_ru_id` "
+		"FROM r_repair_user WHERE repair_id= ? AND state='10001'";
+	PtrRepairToDoSelectToRemoveMapper mapper;
+	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
+}
+int RepairToDoDAO::update_repair_pool_remove(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE `r_repair_pool` SET `state`='1200' WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
+}
+int RepairToDoDAO::update_repair_user_remove(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE r_repair_user SET state = '10003', `end_time` = ?, `context` = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getEndTime(), uObj.getContext(), uObj.getRepairId());
+}
+// 退单操作：插入
+int RepairToDoDAO::insert_repair_user_remove(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `r_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, status_cd, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getRuState(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
+		iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(),
+		iObj.getStartTime(), iObj.getRepairEvent(), iObj.getPreRuId());
+}
+//退单操作：插入busines_repair_user
+int RepairToDoDAO::insert_business_repair_user_remove(const RepairToDoDO& iObj)
 {
 	string sql = "INSERT INTO `business_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
 		"create_time, state, context, `operate`, staff_id, staff_name, pre_staff_id, "
 		"pre_staff_name, start_time,end_time, repair_event, pre_ru_id) "
-		"VALUES (?, ?, ?, ?, ?, ?,?, ?, ?, ?, ?, ?, ?,?, ?, ?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s",
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
 		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
-		iObj.getCreateTime(), iObj.getRuStaffId(), iObj.getRuStaffName(),
-		iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(),
+		iObj.getCreateTime(), iObj.getState(), iObj.getContext(), iObj.getOperate(), iObj.getRuStaffId(), iObj.getRuStaffName(),
+		iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(), iObj.getEndTime(), iObj.getRepairEvent(),
 		iObj.getPreRuId());
 }
-// 暂停操作：插入busines_repair_pool
-int RepairToDoDAO::insert_business_repair_pool_suspend(const RepairToDoDO& iObj1)
+// 退单操作：插入busines_repair_user2
+int RepairToDoDAO::insert_business_repair_user2_remove(const RepairToDoDO& iObj) {
+	string sql = "INSERT INTO `business_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, `operate`, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getState(), iObj.getOperate(), iObj.getRuStaffId(), iObj.getRuStaffName(),
+		iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(),  iObj.getRepairEvent(),
+		iObj.getPreRuId());
+}
+// 退单操作：插入busines_repair_pool
+int RepairToDoDAO::insert_business_repair_pool_remove(const RepairToDoDO& iObj1)
 {
 	string sql = "INSERT INTO `business_repair_pool` (`repair_id`, `b_id`, `community_id`, "
 		"repair_type, repair_name, tel, `appointment_time`, `context`, create_time, `state`, "
@@ -228,39 +274,137 @@ int RepairToDoDAO::insert_business_repair_pool_suspend(const RepairToDoDO& iObj1
 }
 
 
-//退单操作：根据repair_id查询repair_user表
-PtrRepairToDoDO RepairToDoDAO::selectRemoveData(std::string RepairId)
+// 办结操作
+
+RepairToDoDO RepairToDoDAO::select_repair_obj_type_by_repair_id(const std::string RepairId)
 {
-	string sql = "SELECT `ru_id`,`b_id`,`community_id`,`create_time`,`state`,`context`,`status_cd`,`staff_id`,`staff_name`,`pre_staff_id`,`pre_staff_name`, "
-		"`start_time`,`end_time`,`repair_event`,`pre_ru_id` "
-		"FROM r_repair_user WHERE repair_id= ? AND state='10001'";
-	PtrRepairToDoSelectToRemoveMapper mapper;
-	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
+	string sql = "SELECT `repair_obj_type` FROM r_repair_pool WHERE repair_id= ?";
+	RepairToDoSelectRepairObjTypeMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql,mapper, "%s", RepairId);
 }
 
-int RepairToDoDAO::update_repair_pool_remove(const RepairToDoDO& uObj)
+RepairToDoDO RepairToDoDAO::select_resource_by_res_id_user_id(const std::string ResId, const std::string UserId)
 {
-	string sql = "UPDATE `r_repair_pool` SET `state`='1200' WHERE `repair_id`=?";
-	return sqlSession->executeUpdate(sql, "%s", uObj.getRepairId());
+	string sql = "SELECT `stock`,`store_id` FROM user_storehouse WHERE res_id= ? AND user_id = ?";
+	RepairToDoSelectResourceByUseIdAndResIdMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s%s", ResId, UserId);
 }
 
-int RepairToDoDAO::update_repair_user_remove(const RepairToDoDO& uObj)
+int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
-	string sql = "UPDATE r_repair_user SET state = '10003', `end_time` = ?, `context` = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
-	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getEndTime(), uObj.getContext(), uObj.getRepairId());
+	string sql = "UPDATE `r_repair_pool` SET `state`='1800',maintenance_type = ?,repair_materials = ? WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getMaintenanceType(),uObj.getRepairMaterials(), uObj.getRepairId());
 }
 
-// 退单操作：插入
-int RepairToDoDAO::insert_repair_user_remove(const RepairToDoDO& iObj)
+int RepairToDoDAO::room_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
-	string sql = "INSERT INTO `r_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
-		"create_time, state, status_cd, staff_id, staff_name, pre_staff_id, "
-		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+	string sql = "UPDATE `r_repair_pool` SET `state`='1800',maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
+}
+
+
+int RepairToDoDAO::noroom_update_repair_user_finish(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE `r_repair_user` SET `state`='10002',context = ?,end_time = ? WHERE `repair_id`=? AND state='10001' AND status_cd='0'";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getContext(), uObj.getEndTime(), uObj.getRepairId());
+}
+
+int RepairToDoDAO::update_user_storehouse_finish(const RepairToDoDO& uObj)
+{
+	string sql = "UPDATE `user_storehouse` SET `stock`= ? WHERE `user_id`=? AND `res_id` = ?";
+	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getStock(), uObj.getUserId(), uObj.getResId());
+}
+
+int RepairToDoDAO::noroom_insert_business_repair_user_finish(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `business_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state, context, `operate`, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time,end_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getState(), iObj.getContext(), iObj.getOperate(), iObj.getRuStaffId(), iObj.getRuStaffName(),
+		iObj.getPreStaffId(), iObj.getPreStaffName(), iObj.getStartTime(), iObj.getEndTime(), iObj.getRepairEvent(),
+		iObj.getPreRuId());
+}
+
+int RepairToDoDAO::noroom_insert_business_repair_pool_finish(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `business_repair_pool` (`repair_id`, `b_id`, `community_id`, "
+		"repair_type, repair_name, tel, `appointment_time`, `context`, create_time, `state`, "
+		"`operate`, repair_obj_type, repair_obj_id, repair_obj_name, maintenance_type, repair_channel, repair_materials, repair_fee, pay_type) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(), iObj.getRepairType(), iObj.getRepairName(),
+		iObj.getTel(), iObj.getAppointmentTime(), iObj.getContext(), iObj.getCreateTime(), iObj.getState(), iObj.getOperate(),
+		iObj.getRepairObjType(), iObj.getRepairObjId(), iObj.getRepairObjName(), iObj.getMaintenanceType(), iObj.getRepairChannel(),
+		iObj.getRepairMaterials(), iObj.getRepairFee(), iObj.getPayType()
+	);
+}
+
+int RepairToDoDAO::insert_file_rel_finish(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `file_rel` (`file_rel_id`, `b_id`, `rel_type_cd`, "
+		"`save_way`, `obj_id`, `file_real_name`, `file_save_name`, "
+		"`create_time`, `status_cd`) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s",
+		iObj.getFileRelId(),iObj.getBId(),  iObj.getRelTypeCd(), iObj.getSaveWay(),       
+		iObj.getObjId(), iObj.getFileRealName(),iObj.getFileSaveName(),iObj.getCreateTime(),iObj.getStatusCd()       
+	);
+}
+
+int RepairToDoDAO::insert_resource_store_use_record_finish(const RepairToDoDO& iObj) {
+	string sql = "INSERT INTO `resource_store_use_record` "
+		"(`rsur_id`, `repair_id`, `res_id`, `b_id`, `community_id`, "
+		"`store_id`, `quantity`, `status_cd`, `create_user_id`, "
+		"`create_user_name`, `create_time`, `remark`, `resource_store_name`, `state`) "
 		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
-		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
-		iObj.getCreateTime(), iObj.getRuState(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
-		iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(),
-		iObj.getStartTime(), iObj.getRepairEvent(), iObj.getPreRuId());
+		iObj.getRsurId(),
+		iObj.getRepairId(),
+		iObj.getResId(),
+		iObj.getBId(),
+		iObj.getCommunityId(),
+		iObj.getStoreId(),
+		iObj.getQuantity(),
+		iObj.getStatusCd(),
+		iObj.getCreateUserId(),
+		iObj.getCreateUserName(),
+		iObj.getCreateTime(),
+		iObj.getRemark(),
+		iObj.getResourceStoreName(),
+		iObj.getRecordState()
+	);
+}
+
+
+int RepairToDoDAO::insert_resource_store_use_record2_finish(const RepairToDoDO& iObj) {
+	string sql = "INSERT INTO `resource_store_use_record` "
+		"(`rsur_id`, `repair_id`, `res_id`, `b_id`, `community_id`, "
+		"`store_id`, `quantity`,`unit_price`, `status_cd`, `create_user_id`, "
+		"`create_user_name`, `create_time`, `remark`, `resource_store_name`, `state`) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%f%s%s%s%s%s%s%s",
+		iObj.getRsurId(),
+		iObj.getRepairId(),
+		iObj.getResId(),
+		iObj.getBId(),
+		iObj.getCommunityId(),
+		iObj.getStoreId(),
+		iObj.getQuantity(),
+		iObj.getUnitPrice(),
+		iObj.getStatusCd(),
+		iObj.getCreateUserId(),
+		iObj.getCreateUserName(),
+		iObj.getCreateTime(),
+		iObj.getRemark(),
+		iObj.getResourceStoreName(),
+		iObj.getRecordState()
+	);
 }

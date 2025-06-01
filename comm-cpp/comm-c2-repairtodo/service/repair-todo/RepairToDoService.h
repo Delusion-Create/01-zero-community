@@ -25,8 +25,12 @@ public:
 	// 暂停：也是修改并新增数据
 	bool ModifyDataToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto);
 
-	//退单：修改数据并新增退单数据
+	// 退单：修改数据并新增退单数据
 	bool ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto);
+
+	// 办结：修改数据并新增办结数据
+	bool ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wrapper& dto);
+
 };
 
 #endif // !_REPAIRTODO_SERVICE_

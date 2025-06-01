@@ -139,37 +139,76 @@ class RepairToDoUpdateToRemoveDTO : public oatpp::DTO
 
 
 
+class RepairMaterialItemDTO : public oatpp::DTO {
+	DTO_INIT(RepairMaterialItemDTO, DTO);
+	// 商品ID（必填，默认值建议为空）
+	API_DTO_FIELD(String, res_id, ZH_WORDS_GETTER("repairtodo.field.res_id"), true, "");
+	// 商品名称（必填，默认值可为空）
+	API_DTO_FIELD(String, material_name, ZH_WORDS_GETTER("repairtodo.field.material_name"), true, "");
+	// 商品数量（建议用数值类型而非字符串）
+	API_DTO_FIELD(Int32, material_count, ZH_WORDS_GETTER("repairtodo.field.material_count"), true, 1);
+
+	// 商品单位（建议用字符串类型）
+	API_DTO_FIELD(String, material_unit, ZH_WORDS_GETTER("repairtodo.field.material_unit"), false, "");
+	// 商品规格（建议用字符串类型）
+	API_DTO_FIELD(String, material_specification, ZH_WORDS_GETTER("repairtodo.field.material_specification"), false, "");
+	// 商品单价（建议用浮点数类型）
+	API_DTO_FIELD(Float64, material_price, ZH_WORDS_GETTER("repairtodo.field.material_price"), false, 0.0);
+};
+
+
 //办结操作：负载信息
 class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoUpdateToFinishDTO, DTO);
 	// 报修单ID
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"), true, "822024021727861281");
+
 	// 是否用料
-	API_DTO_FIELD(Boolean, is_material, ZH_WORDS_GETTER("repairtodo.field.is_material"), true, "1");
+	API_DTO_FIELD(String, is_material, ZH_WORDS_GETTER("repairtodo.field.is_material"), true, "1");
+	// 商品列表（核心修改点）
+	API_DTO_FIELD(oatpp::Vector<oatpp::Object<RepairMaterialItemDTO>>, materials,
+		ZH_WORDS_GETTER("repairtodo.field.materials"),
+		true,
+		[]() {
+			auto v = oatpp::Vector<oatpp::Object<RepairMaterialItemDTO>>::createShared();
+			auto item = RepairMaterialItemDTO::createShared();
+			item->res_id = "852025060109790015";
+			item->material_name = ZH_WORDS_GETTER("repairtodo.field.material_name_example");
+			item->material_count = 1;
+			item->material_unit = ZH_WORDS_GETTER("repairtodo.field.material_unit_example");
+			item->material_specification = "1000mAh";
+			item->material_price = 10.0;
+			v->push_back(item);  
+			return v;
+		}());
 
-	// 
-
+	// 支付方式
+	API_DTO_FIELD(String, pay_type, ZH_WORDS_GETTER("repairtodo.field.pay_type"), false, ZH_WORDS_GETTER("repairtodo.field.pay_type_example"));
+	// 商品总金额
+	API_DTO_FIELD(String, total_price, ZH_WORDS_GETTER("repairtodo.field.total_price"), false, ZH_WORDS_GETTER("repairtodo.field.total_price_example"));
 	// 处理意见
 	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.finish_context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));
+
 	// 维修照片路径
-	API_DTO_FIELD(List<String>, repair_before_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_before_photo_path"), true, []() {
-		auto list = List<String>::createShared();
+	API_DTO_FIELD(oatpp::Vector<oatpp::String>, repair_before_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_before_photo_path"), true, []() {
+		auto list = oatpp::Vector<oatpp::String>::createShared();
 		list->push_back("D:\\computer practice\\imgs\\repair_before_1.jpg");
 		list->push_back("D:\\computer practice\\imgs\\repair_before_2.jpg");
 		list->push_back("D:\\computer practice\\imgs\\repair_before_3.jpg");
 		return list;
-		}());
+	}());
+
 
 	// 维修后照片路径
-	API_DTO_FIELD(List<String>, repair_after_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_after_photo_path"), true, []() {
-		auto list = List<String>::createShared();
+	API_DTO_FIELD(oatpp::Vector<oatpp::String>, repair_after_photo_path, ZH_WORDS_GETTER("repairtodo.field.repair_after_photo_path"), true, []() {
+		auto list = oatpp::Vector<oatpp::String>::createShared();
 		list->push_back("D:\\computer practice\\imgs\\repair_after_1.jpg");
 		list->push_back("D:\\computer practice\\imgs\\repair_after_2.jpg");
 		list->push_back("D:\\computer practice\\imgs\\repair_after_3.jpg");
 		return list;
-		}());
-	
+	}());
+
 };
 
 /**

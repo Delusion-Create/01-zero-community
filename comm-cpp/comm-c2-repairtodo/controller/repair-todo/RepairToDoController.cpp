@@ -56,8 +56,6 @@ RepairToDoQueryAllStaffPageJsonVO::Wrapper RepairToDoController::execQueryAllSta
 	return jvo;
 	
 }
-
-
 // 转单处理
 StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload)
 {
@@ -83,7 +81,6 @@ StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO
 	// 响应结果
 	return jvo;
 }
-
 
 // 修改报修状态——》暂停
 StringJsonVO::Wrapper RepairToDoController::executeModifyStateToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto)
@@ -139,12 +136,28 @@ StringJsonVO::Wrapper RepairToDoController::execRemove(const RepairToDoUpdateToR
 
 }
 
-
 // 修改报修状态——》办结
 StringJsonVO::Wrapper RepairToDoController::executeModifyStateToFinish(const RepairToDoUpdateToFinishDTO::Wrapper& dto)
 {
+	/*定义返回数据对象*/
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	if (!dto->repair_id && !dto->repair_before_photo_path && !dto->repair_after_photo_path  && !dto->is_material)
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
 
-
-	return {};
-
+	// 定义一个Service
+	RepairToDoService service;
+	// 执行数据修改
+	if (service.ModifyDataToFinish(dto)) {
+		jvo->success(dto->repair_id);
+	}
+	else
+	{
+		jvo->fail(dto->repair_id);
+	}
+	// 响应结果
+	return jvo;
 }

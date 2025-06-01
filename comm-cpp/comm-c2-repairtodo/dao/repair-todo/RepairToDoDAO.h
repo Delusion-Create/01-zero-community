@@ -45,15 +45,39 @@ public:
 	//暂停操作
 	int update_repair_pool_suspend(const RepairToDoDO& uObj);
 	int insert_repair_user_suspend(const RepairToDoDO& iObj);
-	int insert_business_repair_user_suspend(const RepairToDoDO& iObj);
-	int insert_business_repair_pool_suspend(const RepairToDoDO& iObj1);
+
 	//退单操作
 	PtrRepairToDoDO selectRemoveData(std::string RepairId);
 	int update_repair_pool_remove(const RepairToDoDO& uObj);
 	int update_repair_user_remove(const RepairToDoDO& uObj);
 	int insert_repair_user_remove(const RepairToDoDO& iObj);
-	
+	int insert_business_repair_user_remove(const RepairToDoDO& iObj);
+	int insert_business_repair_user2_remove(const RepairToDoDO& iObj);
+	int insert_business_repair_pool_remove(const RepairToDoDO& iObj1);
 
+
+	//办结操作
+
+
+
+	RepairToDoDO select_repair_obj_type_by_repair_id(const std::string RepairId);
+	RepairToDoDO select_resource_by_res_id_user_id(const std::string ResId, const std::string UserId);
+
+	
+	int noroom_update_repair_pool_finish(const RepairToDoDO& uObj);
+	int noroom_update_repair_user_finish(const RepairToDoDO& uObj);
+	int update_user_storehouse_finish(const RepairToDoDO& uObj);
+
+	int noroom_insert_business_repair_user_finish(const RepairToDoDO& iObj);
+	int noroom_insert_business_repair_pool_finish(const RepairToDoDO& iObj);
+
+	int insert_file_rel_finish(const RepairToDoDO& iObj);
+	int insert_resource_store_use_record_finish(const RepairToDoDO& iObj);
+
+
+	int insert_resource_store_use_record2_finish(const RepairToDoDO& iObj);
+	int room_update_repair_pool_finish(const RepairToDoDO& uObj);
+	
 
 };
 #endif // !_REPAIRTODO_DAO_
