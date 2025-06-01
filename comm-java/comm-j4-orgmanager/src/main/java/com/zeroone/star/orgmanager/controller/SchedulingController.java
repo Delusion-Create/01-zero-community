@@ -54,7 +54,7 @@ public class SchedulingController implements SchedulingApis {
      * @return
      */
     @ApiOperation("获取排版设置列表（条件+分页）")
-    @PostMapping("/listSchedule")
+    @GetMapping("/listSchedule")
     @Override
     public JsonVO<PageDTO<ScheduleVO>> querySchedule(@ModelAttribute ScheduleQuery query) {
        PageDTO<ScheduleVO> list=schedulingService.listSchedule(query);

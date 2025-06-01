@@ -1,23 +1,17 @@
 package com.zeroone.star.orgmanager.service.Impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.orgmanager.constant.OrganizationDeleteStatus;
 import com.zeroone.star.orgmanager.entity.UOrg;
-import com.zeroone.star.orgmanager.entity.UOrgStaffRel;
 import com.zeroone.star.orgmanager.mapper.OrganizationMapper;
 import com.zeroone.star.orgmanager.mapper.OrganizationStaffMapper;
 import com.zeroone.star.orgmanager.service.OrganizationService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.AssociatedStaffDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
-import com.zeroone.star.project.dto.j4.orgmanager.OrganizationDTO;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
-import com.zeroone.star.project.vo.JsonVO;
 import lombok.extern.slf4j.Slf4j;
-import org.ehcache.core.util.CollectionUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -120,6 +114,4 @@ public class OrganizationServiceImpl implements OrganizationService {
         }
         return null;
     }
-
-
 }

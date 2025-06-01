@@ -36,6 +36,17 @@
         GROUP BY
         sc.schedule_id
     </select>
+    <select id="countTotal" resultType="java.lang.Long">
+        select count(schedule_id) from schedule_classes
+        <where>
+            <if test="name != null and name != ''">
+                AND name = #{name}
+            </if>
+            <if test="state != null and state != ''">
+                AND state = #{state}
+            </if>
+        </where>
+    </select>
     <insert id="insertScheduleClasses">
         INSERT INTO schedule_classes
         (schedule_id,b_id,name, schedule_type, schedule_cycle, store_id,state,remark,compute_time,create_time,status_cd)
