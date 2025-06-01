@@ -13,9 +13,4 @@ public class DictionaryQuery extends PageQuery {
             "|分公司副总经理|总经理助理|总公司总经理|总公司副总经理|管理员",
             message = "岗位格式不正确")
     private String name;
-
-    @ApiModelProperty(value = "表名", example = "u_org_staff_rel",required = true)
-    @Pattern(regexp = "u_org_staff_rel|s_store_user",
-            message = "表名不正确")
-    private String tableName;
 }

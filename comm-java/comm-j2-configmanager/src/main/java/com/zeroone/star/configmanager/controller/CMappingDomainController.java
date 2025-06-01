@@ -2,6 +2,7 @@ package com.zeroone.star.configmanager.controller;
 
 
 
+import com.zeroone.star.configmanager.service.ConfigmanagerMappingService;
 import com.zeroone.star.configmanager.service.ICMappingDomainService;
 import com.zeroone.star.configmanager.service.impl.MsMappingDomainMapper;
 import com.zeroone.star.project.dto.PageDTO;
@@ -34,6 +35,13 @@ public class CMappingDomainController implements MappingDomainApis {
     @Autowired
     private MsMappingDomainMapper ms;
 
+    private final ConfigmanagerMappingService configmanagerService;
+
+    public CMappingDomainController(ConfigmanagerMappingService configmanagerService) {
+        this.configmanagerService = configmanagerService;
+    }
+
+
     /**
      * 根据传入条件分页查询配置项并排序
      * @param query 查询条件
@@ -61,33 +69,35 @@ public class CMappingDomainController implements MappingDomainApis {
 
     /**
      * 添加配置项
+     *
      * @param addConfigDTO 添加配置项数据对象
      * @return 添加结果
      */
     @ApiOperation("添加配置项")
     @PostMapping("/add")
     @Override
-    public JsonVO<String> addConfig(@RequestBody AddConfigDTO addConfigDTO) {
-        return null;
+    public JsonVO<Boolean> addConfig(@RequestBody AddConfigDTO addConfigDTO) {
+        return JsonVO.success(configmanagerService.addConfig(addConfigDTO));
     }
 
 
     /**
      * 修改配置项
+     *
      * @param configDTO 修改配置项数据对象
      * @return 修改结果
      */
     @ApiOperation("修改配置项")
     @PutMapping("/update")
     @Override
-    public JsonVO<String> modifyConfig(@RequestBody ConfigDTO configDTO) {
-        return null;
+    public JsonVO<Boolean> modifyConfig(@RequestBody ConfigDTO configDTO) {
+        return JsonVO.success(configmanagerService.updateById(configDTO));
     }
-
 
 
     /**
      * 删除配置项
+     *
      * @param id 配置项编号
      * @return 删除结果
      */
@@ -95,8 +105,8 @@ public class CMappingDomainController implements MappingDomainApis {
     @ApiImplicitParam(name = "id", value = "配置项编号", required = true)
     @DeleteMapping("/delete")
     @Override
-    public JsonVO<String> removeConfig(String id) {
-        return null;
+    public JsonVO<Boolean> removeConfig(String id) {
+        return JsonVO.success(configmanagerService.removeById(id));
     }
 
 

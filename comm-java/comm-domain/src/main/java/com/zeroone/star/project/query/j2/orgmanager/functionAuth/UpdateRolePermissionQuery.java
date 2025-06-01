@@ -10,17 +10,14 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UpdateRolePeissionQuery {
+public class UpdateRolePermissionQuery {
     @ApiModelProperty(value = "角色Id--用来表示谁修改的", example = "6002",required = true)
     private String pgId;
 
-    @ApiModelProperty(value = "权限ID，对应某个权限内容", example = "6002022022407141135")
+    @ApiModelProperty(value = "权限ID,对应某个权限内容", example = "6002022022407141135")
     private String pId;
 
-    @ApiModelProperty(value = "权限标志", example = "1")
-    private String privilegeFlag;
-
-    @ApiModelProperty(value = "状态代码", example = "0")
+    @ApiModelProperty(value = "数据状态,0在用；1失效", example = "0")
     private String statusCd;
 
     @ApiModelProperty(value = "商户ID，用来区分不同的菜单树", example = "402021080402040153")

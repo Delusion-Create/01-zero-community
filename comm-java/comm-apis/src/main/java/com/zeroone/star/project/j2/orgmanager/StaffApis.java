@@ -7,6 +7,8 @@ import com.zeroone.star.project.dto.j2.orgmanager.StaffDTO;
 import com.zeroone.star.project.query.j2.orgmanager.StaffQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+import java.util.List;
+
 /**
  * <p>
  * 描述：关联员工组件接口
@@ -25,18 +27,17 @@ public interface StaffApis {
      */
     JsonVO<PageDTO<StaffDTO>> queryStaff(StaffQuery query);
 
-    //TODO
     /**
      * 添加关联员工
-     * @param
+     * @param addStaffDTO 添加关联员工数据对象
      * @return 添加结果
      */
-    JsonVO<String> addStaff(AddStaffDTO addStaffDTO);
+    JsonVO<Integer> addStaff(AddStaffDTO addStaffDTO);
 
     /**
      * 删除关联员工
      * @param staffId 关联员工id
      * @return 删除结果
      */
-    JsonVO<String> deleteStaff(String staffId);
+    JsonVO<String> removeStaff(String staffId);
 }

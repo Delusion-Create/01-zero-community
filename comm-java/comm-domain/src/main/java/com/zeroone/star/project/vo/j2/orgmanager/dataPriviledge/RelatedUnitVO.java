@@ -14,4 +14,7 @@ public class RelatedUnitVO {
     @ApiModelProperty(value = "单元编号",  example = "1")
     private String unitNum;
 
+    @ApiModelProperty(value = "主键ID",  example = "1928087619657793536")
+    private String dpUnitId;
+
 }

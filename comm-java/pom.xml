@@ -35,6 +35,7 @@
         <module>comm-domain</module>
         <module>comm-apis</module>
         <module>comm-oauth2</module>
+
         <module>comm-gateway</module>
         <module>comm-login</module>
         <module>comm-doc</module>

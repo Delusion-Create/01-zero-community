@@ -1,16 +1,19 @@
 package com.zeroone.star.orgmanager.controller;
 
+import com.zeroone.star.orgmanager.service.EmpListService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.AddEmpListDTO;
-import com.zeroone.star.project.dto.j2.orgmanager.rolepermission.EmpListDTO;
+import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
 import com.zeroone.star.project.j2.orgmanager.rolepermission.EmpListApis;
-import com.zeroone.star.project.query.j2.orgmanager.rolepermission.EmpListQuery;
+import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * 员工关联控制器
@@ -19,26 +22,28 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/orgmanager/group/role")
 public class EmpListController implements EmpListApis {
-
-    @ApiOperation(value = "获取已关联员工列表（条件+分页）",notes = "根据角色查询列表")
-    @Override
+    @Resource
+    private EmpListService empListService;
+    @ApiOperation(value = "获取已关联员工列表（条件+分页）", notes = "根据角色查询列表")
     @GetMapping("/emplist")
-    public JsonVO<PageDTO<EmpListDTO>> queryEmpList(EmpListQuery query) {
-        return null;
+    @Override
+    public JsonVO<PageDTO<EmpListDTO>> queryEmpList(@Validated EmpListQuery query) {
+        return JsonVO.success(empListService.listAllEmp(query));
     }
 
-
-    @ApiOperation(value = "新增关联",notes = "根据ID新增关联")
-    @Override
+    @ApiOperation(value = "新增关联", notes = "根据ID新增关联")
     @PostMapping("/emplist")
-    public JsonVO<String> addEmpList(@RequestBody AddEmpListDTO addEmpListDTO) {
-        return null;
+    @Override
+    public JsonVO<Boolean> addEmpList(String pId, String pgId) {
+        ResultStatus result=empListService.saveEmpList(pId,pgId);
+        return JsonVO.create(result.getCode()==10000,result);
     }
     @ApiImplicitParam(name = "userId", value = "用户ID", required = true)
     @ApiOperation(value = "删除关联",notes = "根据ID删除关联")
     @Override
     @DeleteMapping("/emplist")
-    public JsonVO<String> removeEmpList(String userId) {
-        return null;
+    public JsonVO<String> removeEmpList(String pId, String pgId) {
+        int result=empListService.removeEmpList(pId,pgId);
+        return result>0? JsonVO.success("删除成功"):JsonVO.fail("删除失败");
     }
 }

@@ -1,5 +1,8 @@
 package com.zeroone.star.configmanager.controller;
 
+import com.zeroone.star.configmanager.entity.DictSpec;
+import com.zeroone.star.configmanager.service.IDictSpecService;
+import com.zeroone.star.configmanager.service.impl.MsDictSpecMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecAddDTO;
 import com.zeroone.star.project.dto.j2.configmanager.dict.DictSpecDTO;
@@ -8,9 +11,12 @@ import com.zeroone.star.project.query.j2.configmanager.dict.DictSpecQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -28,19 +34,32 @@ import java.util.List;
 public class DictSpecController implements DictSpecApis {
 
 
+    @Resource
+    private MsDictSpecMapper ms;
+
+    @Resource
+    private IDictSpecService service;
+
 
     @PostMapping("/add")
     @ApiOperation(value = "添加字典类型")
     @Override
     public JsonVO<String> addDictSpec(@Validated @RequestBody DictSpecAddDTO addDto) {
-        return null;
+        DictSpec dictSpec = ms.addDtoToDo(addDto);
+        if (service.save(dictSpec))
+            return JsonVO.success(dictSpec.getSpecId());
+        return JsonVO.fail("添加失败");
     }
 
     @PutMapping ("/modify")
     @ApiOperation(value = "修改字典类型")
     @Override
     public JsonVO<String> modifyDictSpec(@Validated @RequestBody DictSpecDTO dto) {
-       return null;
+        System.out.println(dto.getSpecId());
+        DictSpec dictSpec = ms.dtoToDo(dto);
+        if (service.updateById(dictSpec))
+            return JsonVO.success(dto.getSpecId());
+        return JsonVO.fail("修改失败");
     }
 
     @DeleteMapping("/delete")
@@ -48,23 +67,26 @@ public class DictSpecController implements DictSpecApis {
     @ApiImplicitParam( name = "id", value = "字典类型编号", required = true, dataType = "String" )
     @Override
     public JsonVO<String> deleteDictSpec( String id) {
-        return null;
-
+        DictSpec dictSpec = service.getById(id);
+        dictSpec.setStatusCd("1");
+        if (service.updateById(dictSpec))
+            return JsonVO.success(id);
+        return JsonVO.fail("删除失败");
     }
 
     @GetMapping("/query-names")
-    @ApiOperation(value = "获取字典类型名称列表")
+    @ApiOperation(value = "查询字典类型名称列表")
     @Override
-    public JsonVO<List<Object>> queryListNames() {
-        return null;
-
+    public JsonVO<List<DictSpecAddDTO>> queryListNames() {
+         return JsonVO.success(service.queryListNames());
     }
 
     @GetMapping("/query-all")
-    @ApiOperation(value = "获取字典类型列表（条件+分页）")
+    @ApiOperation(value = "分页查询字典类型列表")
     @Override
     public JsonVO<PageDTO<DictSpecDTO>> queryAll(@Validated DictSpecQuery condition) {
-        return null;
+        return JsonVO.success(service.queryAll(condition));
     }
+
 }
 

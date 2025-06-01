@@ -1,4 +1,4 @@
-package com.zeroone.star.project.dto.j2.orgmanager.rolepermission;
+package com.zeroone.star.project.dto.j2.orgmanager.rolePermission;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -21,4 +21,5 @@ public class EmpListDTO {
     private String address;
     @ApiModelProperty(value ="性别")
     private String sex;
+
 }

@@ -14,6 +14,4 @@ public class SwaggerConfig {
     public Docket ConfigManagerSwagger() {
         return SwaggerCore.defaultDocketBuilder("组织管理模块", "com.zeroone.star.orgmanager.controller", "orgmanager");
     }
-
-
 }

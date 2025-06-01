@@ -1,5 +1,6 @@
 package com.zeroone.star.project.utils.tree;
 
+import lombok.Data;
 import lombok.Setter;
 
 import java.io.Serializable;
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
  * @author 阿伟学长
  * @version 1.0.0
  */
+@Data
 public class TreeNode implements Serializable {
     /**
      * 唯一ID
