@@ -41,7 +41,7 @@ space:
   venueId: 场馆Id
 CommunitySpaceMgr:
  get:
-  summary: 获取场地列表  
+  summary: 获取场地列表（条件+分页） 
   time: 获取场地开放时间
  put:
   summary: 修改场地开放时间
