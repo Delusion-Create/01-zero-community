@@ -15,7 +15,16 @@ public interface RedisConstant {
      * 角色资源映射Map的key
      */
     String RESOURCE_ROLES_MAP = "AUTH:RESOURCE_ROLES";
-    
+
+    /**
+     * 注销token的key前缀
+     */
+    String LOGOUT_TOKEN_PREFIX = "AUTH:LOGOUT_TOKEN:";
+
+    /**
+     * 验证码的key前缀
+     */
+    String CAPTCHA_PREFIX = "AUTH:CAPTCHA:";
     /**
      * 平台统计数据缓存键前缀
      */
@@ -29,5 +38,4 @@ public interface RedisConstant {
     /**
      * 小区报修统计数据缓存键前缀
      */
-    String CACHE_COMMUNITY_REPAIR = "db:community:repair";
-}
+    String CACHE_COMMUNITY_REPAIR = "db:community:repair";}
