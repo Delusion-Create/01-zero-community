@@ -37,6 +37,7 @@ interface TaskDTOMapper {
  * @author JIAN
  */
 
+
 @Service
 public class TaskServiceImpl extends ServiceImpl<TaskMapper, InspectionTask> implements TaskService {
     @Resource
