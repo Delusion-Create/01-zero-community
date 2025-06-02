@@ -90,25 +90,6 @@ const plusFormColumns = ref<PlusColumn[]>([
 			{ label: "免费车", value: "免费车" },
 		],
 		required: true,
-		colProps: {
-			span: 24,
-		},
-	},
-
-	// 开始时间
-	{
-		label: "开始时间",
-		prop: "开始时间",
-		valueType: "date-picker",
-		required: true,
-	},
-
-	// 结束时间
-	{
-		label: "结束时间",
-		prop: "结束时间",
-		valueType: "date-picker",
-		required: true,
 	},
 
 	// 业主
@@ -138,6 +119,22 @@ const plusFormColumns = ref<PlusColumn[]>([
 			{ label: "是", value: "是" },
 			{ label: "否", value: "否" },
 		],
+		required: true,
+	},
+
+	// 开始时间
+	{
+		label: "开始时间",
+		prop: "开始时间",
+		valueType: "date-picker",
+		required: true,
+	},
+
+	// 结束时间
+	{
+		label: "结束时间",
+		prop: "结束时间",
+		valueType: "date-picker",
 		required: true,
 	},
 
