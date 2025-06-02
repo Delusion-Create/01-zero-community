@@ -51,16 +51,16 @@ feeMgr :
 #nybs
 /fee_itemlog/query:
  get:
-  summary: 分页查询费用
+  summary: 获取费用项修改记录（条件+分页）
 /fee_itemlog/insert:
  post:
-  summary: 添加一条费用
+  summary: 添加费用项
 /fee_itemlog/modify:
  put:
-  summary: 修改一条费用
+  summary: 修改费用项
 /fee_itemlog/delete:
  delete:
-  summary: 删除费用
+  summary: 删除费用项
 fee-item:
  field:
   feeName: 费用类型

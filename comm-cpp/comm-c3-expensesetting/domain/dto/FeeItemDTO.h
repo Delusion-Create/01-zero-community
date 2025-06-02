@@ -7,7 +7,8 @@
 
 #ifndef _FEEITEMDTO_H_
 #define _FEEITEMDTO_H_
-
+#include "oatpp/core/macro/codegen.hpp"
+#include "oatpp/core/Types.hpp"
 #include "../GlobalInclude.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 
@@ -19,52 +20,57 @@ class FeeItemAddDTO : public oatpp::DTO
     DTO_INIT(FeeItemAddDTO, DTO);
 
     // 费用类型
-    API_DTO_FIELD_DEFAULT(String, feeName, ZH_WORDS_GETTER("fee-item.field.feeName"));
+    API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("fee-item.field.fee_type_cd"));
 
     // 费用标识
-    API_DTO_FIELD_DEFAULT(String, feeIcon, ZH_WORDS_GETTER("fee-item.field.feeIcon"));
+    API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("fee-item.field.fee_flag"));
 
     // 缴费周期
-    API_DTO_FIELD(Int32, paymentCycle, ZH_WORDS_GETTER("fee-item.field.paymentCycle"), true, 1);
+    API_DTO_FIELD_DEFAULT(String, payment_cycle, ZH_WORDS_GETTER("fee-item.field.payment_cycle"), true, 1);
 
     // 收费项目
-    API_DTO_FIELD_DEFAULT(String, chargeItem, ZH_WORDS_GETTER("fee-item.field.chargeItem"));
+    API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee-item.field.fee_name"));
 
     // 付费类型
-    API_DTO_FIELD_DEFAULT(String, payType, ZH_WORDS_GETTER("fee-item.field.payType"));
+    API_DTO_FIELD_DEFAULT(String, payment_cd, ZH_WORDS_GETTER("fee-item.field.payment_cd"));
 
     // 预付期
-    API_DTO_FIELD_DEFAULT(String, prepaymentDays, ZH_WORDS_GETTER("fee-item.fieldprepaymentDays"));
+    API_DTO_FIELD_DEFAULT(String, prepayment_period, ZH_WORDS_GETTER("fee-item.prepayment_period"));
 
     // 开始时间
-    API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("fee-item.field.startTime"));
+    API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("fee-item.field.start_time"));
 
     // 结束时间
-    API_DTO_FIELD_DEFAULT(String, endTime, ZH_WORDS_GETTER("fee-item.field.endTime"));
+    API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("fee-item.field.end_time"));
 
     // 单位
-    API_DTO_FIELD_DEFAULT(String, unit, ZH_WORDS_GETTER("fee-item.field.unit"));
+    API_DTO_FIELD_DEFAULT(String, units, ZH_WORDS_GETTER("fee-item.field.units"));
 
     // 是否支持账户抵扣
-    API_DTO_FIELD_DEFAULT(String, accountDeductible, ZH_WORDS_GETTER("fee-item.field.accountDeductible"));
+    API_DTO_FIELD_DEFAULT(String, deduct_from, ZH_WORDS_GETTER("fee-item.field.deduct_from"));
 
     // 手机缴费
-    API_DTO_FIELD_DEFAULT(String, mobilePay, ZH_WORDS_GETTER("fee-item.field.mobilePay"));
+    API_DTO_FIELD_DEFAULT(String, pay_online, ZH_WORDS_GETTER("fee-item.field.pay_online"));
 
     // 进位方式
-    API_DTO_FIELD_DEFAULT(String, roundingType, ZH_WORDS_GETTER("fee-item.field.roundingType"));
+    API_DTO_FIELD_DEFAULT(String, scale, ZH_WORDS_GETTER("fee-item.field.scale"));
 
     // 保留小数位
-    API_DTO_FIELD(Int32, decimalPlace, ZH_WORDS_GETTER("fee-item.field.decimalPlace"), true, 1);
+    API_DTO_FIELD(Int32, decimal_place, ZH_WORDS_GETTER("fee-item.field.decimal_place"), true, 2);
 
     // 计算公式
-    API_DTO_FIELD_DEFAULT(String, formula, ZH_WORDS_GETTER("fee-item.field.formula"));
+    API_DTO_FIELD_DEFAULT(String, computing_formula, ZH_WORDS_GETTER("fee-item.field.computing_formula"));
 
     // 计费单价
-    API_DTO_FIELD_DEFAULT(String, unitPrice, ZH_WORDS_GETTER("fee-item.field.unitPrice"));
+    API_DTO_FIELD_DEFAULT(String, square_price, ZH_WORDS_GETTER("fee-item.field.square_price"));
 
     // 固定费用
-    API_DTO_FIELD_DEFAULT(String, fixedFee, ZH_WORDS_GETTER("fee-item.field.fixedFee"));
+    API_DTO_FIELD_DEFAULT(String, additional_amount, ZH_WORDS_GETTER("fee-item.field.additional_amount"));
+
+    // 社区 ID
+    API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("fee-item.field.community_id"));
+
+    CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 
@@ -76,7 +82,7 @@ class FeeItemDTO : public FeeItemAddDTO
     DTO_INIT(FeeItemDTO, FeeItemAddDTO);
 
     // 主键 ID
-    API_DTO_FIELD_DEFAULT(String, feeId, ZH_WORDS_GETTER("fee-itemlog.field.caId"));
+    API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("fee-itemlog.field.caId"));
 };
 
 
@@ -86,6 +92,23 @@ class FeeItemDTO : public FeeItemAddDTO
 class FeeItemPageDTO : public PageDTO<FeeItemDTO::Wrapper>
 {
     DTO_INIT(FeeItemPageDTO, PageDTO<FeeItemDTO::Wrapper>);
+};
+
+/**
+ * 修改费用项传输模型
+ */
+class FeeItemModifyDTO : public FeeItemAddDTO
+{
+    DTO_INIT(FeeItemModifyDTO, FeeItemAddDTO);
+
+    // 主键 ID
+    API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("fee-itemlog.field.caId"));
+};
+class FeeItemDeleteDTO : public oatpp::DTO {
+
+    DTO_INIT(FeeItemDeleteDTO, DTO)
+
+        DTO_FIELD(String, config_id); // 仅保留 config_id 一个字段
 };
 
 #include OATPP_CODEGEN_END(DTO)
