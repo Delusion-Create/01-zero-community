@@ -21,15 +21,24 @@ class SpaceAddDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, tel, ZH_WORDS_GETTER("space.field.adminTel"));
 	// 状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("space.field.statusCd"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
+
+// 修改场地的数据传输对象
+class SpaceUpdateDTO : public SpaceAddDTO
+{
+	DTO_INIT(SpaceUpdateDTO, SpaceAddDTO);
+	// 场地id
+	API_DTO_FIELD_DEFAULT(String, spaceId, ZH_WORDS_GETTER("space.field.spaceId"));
 };
 
 // 完整的场地信息
-class SpaceDTO : public SpaceAddDTO 
+class SpaceDTO : public SpaceUpdateDTO
 {
-	DTO_INIT(SpaceDTO, SpaceAddDTO);
+	DTO_INIT(SpaceDTO, SpaceUpdateDTO);
 
-	// 场地id
-	API_DTO_FIELD_DEFAULT(String, spaceId, ZH_WORDS_GETTER("space.field.spaceId"));
 	// 预约开始时间
 	API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("space.field.startTime"));
 	// 预约结束时间
