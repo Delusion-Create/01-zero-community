@@ -17,7 +17,6 @@ ClassificationTablePageJsonVO::Wrapper ClassificationTableController::execQueryC
 }
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ClassificationTableController::execExportExcel(const String &filename)
 {
-
 	ClassificationTableService server;
 	auto ClassificationTableList = server.listAllExport();
 

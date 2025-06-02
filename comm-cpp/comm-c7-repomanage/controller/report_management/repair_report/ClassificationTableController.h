@@ -40,7 +40,6 @@ public:
 	ENDPOINT_INFO(exportExcelClassificationTable) {
 		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
 		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("repair_report.classificationtable.filename"), "ClassificationTable.xlsx", true);
-		
 	}
 	// 定义端点
 	ENDPOINT(API_M_GET, "/repair-report/classification-table/export", exportExcelClassificationTable, QUERY(String, filename)) {
@@ -56,4 +55,4 @@ private:
 
 #include OATPP_CODEGEN_END(ApiController)
 
-#endif 
+#endif //
