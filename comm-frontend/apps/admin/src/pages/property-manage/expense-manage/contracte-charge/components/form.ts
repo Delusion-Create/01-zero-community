@@ -29,4 +29,6 @@ export const defaultForm: 合同收费表单_VO = {
 export interface ExpenseItemSettingFormProps {
 	/** 表单数据 */
 	form: 合同收费表单_VO;
+	/** 表单组件重置时默认使用的对象 */
+	defaultValues: 合同收费表单_VO;
 }
