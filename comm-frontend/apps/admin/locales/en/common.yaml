@@ -24,7 +24,16 @@ buttons:
   info: Info
   del: Delete
   cancel: Cancel
+  reset: Reset
+  submit: Submit
   save: Save
+
+cancel:
+  title: No changes have been submitted.
+  confirm: Confirm to close the dialog box
+  cancel: Clicked the wrong place
+  content: You have unsaved changes. Are you sure you want to close?
+
 search:
   pureTotal: Total
   pureHistory: History

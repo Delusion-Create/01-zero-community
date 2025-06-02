@@ -12,6 +12,8 @@ import { transformI18n } from "@/plugins/i18n";
 import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
 import ExpenseItemSettingForm from "./components/form.vue";
 
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+
 interface 费用项设置_列表数据 {
 	编号: string;
 	费用类型: string;
@@ -34,7 +36,7 @@ const tableDataItem: 费用项设置_列表数据 = {
 	付费类型: "预付费",
 	缴费周期: "1",
 	公式: "建筑面积*单价+附加费",
-	计费单价: "0.5	",
+	计费单价: "250",
 	附加固定费用: "0.0",
 	账户抵扣: "是",
 	状态: "启用",
@@ -282,24 +284,111 @@ async function handleSearch() {
 
 /** 打开弹框 参数 */
 interface OpenDialogParams {
-	mode: "add" | "edit" | "info";
+	mode: Mode;
+	row?: 费用项设置_列表数据;
 }
 
-const { mode, modeText, setMode } = useMode();
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
-/** 表单组件需要的props */
-const formProps: ExpenseItemSettingFormProps = {
-	form: defaultForm,
-};
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
 
 /** 打开弹框 */
-function openDialog({ mode }: OpenDialogParams) {
+function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
+
+	/** 弹框标题 */
+	const title = `${modeText.value}费用项设置`;
+
+	/** 表单组件需要的props */
+	const formProps: ExpenseItemSettingFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			费用类型: "水费",
+			收费项目: "水费历史欠费",
+			费用标识: "周期性费用",
+			付费类型: "预付费",
+			计费单价: "230.1",
+			账户抵扣: "是",
+			状态: "启用",
+		},
+		// @ts-ignore
+		defaultValues: cloneDeep(row),
+	};
+
+	/** 弹框组件所需的变量 */
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = props.defaultValues;
+
 	addDialog({
 		...defaultAddDialogParams,
-		title: `${modeText.value}费用项设置`,
-		props: formProps,
-		contentRenderer: () => h(ExpenseItemSettingForm),
+		title,
+		props,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = expenseItemSettingFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// console.log(options, index, button);
+					const formComputed = expenseItemSettingFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
 	});
 }
 </script>
@@ -307,8 +396,6 @@ function openDialog({ mode }: OpenDialogParams) {
 <template>
 	<section class="index-root">
 		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
-
-		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
@@ -327,7 +414,9 @@ function openDialog({ mode }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
