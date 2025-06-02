@@ -589,7 +589,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         }
         String psId = dto.getPsId();
         ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
-        if(parkingSpace.getState() != "F"){
+        if(!parkingSpace.getState().equals("F")){
             return "车位不是空闲状态，不能续租";
         }
         parkingSpace.setState("H");
