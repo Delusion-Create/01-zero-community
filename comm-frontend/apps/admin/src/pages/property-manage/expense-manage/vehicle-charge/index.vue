@@ -9,6 +9,11 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
+import ExpenseItemSettingForm from "./components/form.vue";
+
+const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+
 interface 车辆收费_列表数据 {
 	车牌号: string;
 	"停车场(单位:号)": string;
@@ -182,6 +187,115 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: Mode;
+	row?: 车辆收费_列表数据;
+}
+
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
+
+/** 打开弹框 */
+function openDialog({ mode, row }: OpenDialogParams) {
+	setMode(mode);
+
+	/** 弹框标题 */
+	const title = `${modeText.value}车辆收费`;
+
+	/** 表单组件需要的props */
+	const formProps: ExpenseItemSettingFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const testEditProps: ExpenseItemSettingFormProps = {
+		form: {
+			...defaultForm,
+			收费范围: "小区",
+			费用类型: "水费",
+			收费项目: "收费项目",
+			车位状态: "已出售",
+			计费起始时间: "2025-01-01",
+			计费结束时间: "2025-12-31",
+		},
+		// @ts-ignore
+		defaultValues: cloneDeep(row),
+	};
+
+	/** 弹框组件所需的变量 */
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = props.defaultValues;
+
+	addDialog({
+		...defaultAddDialogParams,
+		title,
+		props,
+
+		contentRenderer: () =>
+			h(ExpenseItemSettingForm, {
+				ref: expenseItemSettingFormInstance,
+				...formProps,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = expenseItemSettingFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// console.log(options, index, button);
+					const formComputed = expenseItemSettingFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
+					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
@@ -203,7 +317,7 @@ async function handleSearch() {
 				<ElButton type="primary">
 					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.customCreate")) }}
 				</ElButton>
-				<ElButton type="success">
+				<ElButton type="success" @click="openDialog({ mode: 'add' })">
 					{{ transformI18n($t("propertyManage_expensesManage.vehicle-charge.batchCreate")) }}
 				</ElButton>
 				<ElButton type="success">
