@@ -7,20 +7,20 @@
 class AddHouseFeeDTO : public oatpp::DTO
 {
 	DTO_INIT(AddHouseFeeDTO, DTO);
-	
+
 	//房屋ID house_id
 	DTO_FIELD(String, house_id);
 	DTO_FIELD_INFO(house_id) {
 		info->description = ZH_WORDS_GETTER("house_fee.add.house_id");
 	}
-	
+
 	//费用类型 fee_type
 	DTO_FIELD(String, fee_type);
 	DTO_FIELD_INFO(fee_type)
 	{
 		info->description = ZH_WORDS_GETTER("house_fee.add.fee_type");
 	}
-	
+
 	//收费项目 charge_project
 	DTO_FIELD(String, charge_project);
 	DTO_FIELD_INFO(charge_project)
@@ -41,10 +41,10 @@ class AddHouseFeeDTO : public oatpp::DTO
 	}
 
 	//计费结束时间 end_time
-	DTO_FIELD(Int64, amount);
+	DTO_FIELD(Float64, amount);
 	DTO_FIELD_INFO(amount)
 	{
-		info->description = ZH_WORDS_GETTER("house_fee.add.end_time");
+		info->description = ZH_WORDS_GETTER("house_fee.add.amount");
 	}
 
 	DTO_FIELD(String, community_id);
@@ -52,9 +52,16 @@ class AddHouseFeeDTO : public oatpp::DTO
 	{
 		info->description = ZH_WORDS_GETTER("house_fee.add.community_id");
 	}
+
+	//配置id
+	DTO_FIELD(String, config_id);
+	DTO_FIELD_INFO(config_id) {
+		info->description = ZH_WORDS_GETTER("house_fee.add.config_id");
+	}
+
 };
 
-class ModifyHouseFeeDTO : public  oatpp::DTO 
+class ModifyHouseFeeDTO : public  oatpp::DTO
 {
 	DTO_INIT(ModifyHouseFeeDTO, DTO);
 
@@ -101,6 +108,9 @@ class AccountDTO :public oatpp::DTO
 {
 	DTO_INIT(AccountDTO, DTO);
 
+	DTO_FIELD(Boolean, flag);
+
+
 	DTO_FIELD(String, account_type);
 	DTO_FIELD_INFO(account_type)
 	{
@@ -112,7 +122,7 @@ class AccountDTO :public oatpp::DTO
 	{
 		info->description = ZH_WORDS_GETTER("account.info.name");
 	}
-	
+
 	DTO_FIELD(Float32, account_amount);
 
 	DTO_FIELD_INFO(account_amount)
@@ -140,7 +150,7 @@ class PayFeeDTO : AccountDTO
 	}
 
 
-	DTO_FIELD(String, cycle);
+	DTO_FIELD(Int32, cycle);
 	DTO_FIELD_INFO(cycle)
 	{
 		info->description = ZH_WORDS_GETTER("house_fee.pay.ycle");
@@ -151,7 +161,7 @@ class PayFeeDTO : AccountDTO
 	{
 		info->description = ZH_WORDS_GETTER("house_fee.pay.real_cycle");
 	}
-	
+
 	DTO_FIELD(String, pay_fee_start_time);
 	DTO_FIELD_INFO(pay_fee_start_time)
 	{
@@ -176,12 +186,60 @@ class PayFeeDTO : AccountDTO
 		info->description = ZH_WORDS_GETTER("house_fee.pay.amount");
 	}
 
+	DTO_FIELD(Float32, amount_due); //应缴金额
+	DTO_FIELD_INFO(amount_due)
+	{
+		info->description = ZH_WORDS_GETTER("house_fee.pay.amount_due");
+	}
+
+	DTO_FIELD(Float32, pay_amount);
+	DTO_FIELD_INFO(pay_amount)
+	{
+		info->description = ZH_WORDS_GETTER("house_fee.pay.pay_amount");
+	}
+
 	DTO_FIELD(String, remark);
 	DTO_FIELD_INFO(remark)
 	{
 		info->description = ZH_WORDS_GETTER("house_fee.pay.remark");
 	}
 
+	DTO_FIELD(String, community_id);
+	DTO_FIELD_INFO(community_id)
+	{
+		info->description = ZH_WORDS_GETTER("house_fee.add.community_id");
+	}
 };
+
+class CalcHousePayDTO : public oatpp::DTO
+{
+	DTO_INIT(CalcHousePayDTO, oatpp::DTO);
+
+	DTO_FIELD(String, community_id);
+	DTO_FIELD(String, config_id);
+	DTO_FIELD(String, charge_project);
+	DTO_FIELD(String, start_time);
+	DTO_FIELD(String, end_time);
+	DTO_FIELD(String, fee_type);
+	DTO_FIELD_INFO(fee_type)
+	{
+		info->description = ZH_WORDS_GETTER("house_fee.add.fee_type");
+	}
+
+	DTO_FIELD(Float64, built_up_area);
+	DTO_FIELD(Float64, room_area);
+};
+
+class CalcDiscountDTO :public oatpp::DTO
+{
+	DTO_INIT(CalcDiscountDTO, oatpp::DTO);
+
+	DTO_FIELD(String, community_id);
+	DTO_FIELD(String, fee_type);
+	DTO_FIELD(Float64, amount);
+	;
+};
+
+
 #include OATPP_CODEGEN_END(DTO)
 #endif
