@@ -75,4 +75,12 @@ public class OwnerCar implements Serializable {
     // 状态，1001 正常状态，2002 车位释放欠费状态  3003 车位释放
     private String state;
 
+    /**
+     * 设置成员id与汽车id一致
+     * @param carId
+     */
+    public void setCarId(String carId) {
+        this.carId = carId;
+        this.memberId = carId;
+    }
 }
