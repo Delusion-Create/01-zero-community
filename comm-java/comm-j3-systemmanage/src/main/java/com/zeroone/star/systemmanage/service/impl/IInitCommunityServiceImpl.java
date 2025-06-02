@@ -136,7 +136,7 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         String userId = String.valueOf(userHolder.getCurrentUser().getId());
 
         //判断缓存中是否有userId
-        String pwd = stringRedisTemplate.opsForValue().get(userId);
+        String pwd = stringRedisTemplate.opsForValue().get(userId+PASSWD_SALT);
         if (StringUtils.isEmpty(pwd) || !pwd.equals(password)) {
             //根据传入uID和pwd判断是否格式化
             QueryWrapper<User> userQueryWrapper = new QueryWrapper<>();
@@ -149,7 +149,7 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             } else if (!user.getPassword().equals(md5Pwd)) {
                 return JsonVO.fail("初始化时输入的密码不正确，初始化失败！");
             } else {
-                stringRedisTemplate.opsForValue().set(userId, password);
+                stringRedisTemplate.opsForValue().set(userId+PASSWD_SALT, password);
             }
             System.out.println("========未通过缓存==========");
         } else {
