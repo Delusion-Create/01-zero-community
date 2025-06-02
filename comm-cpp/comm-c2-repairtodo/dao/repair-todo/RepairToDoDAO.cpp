@@ -78,7 +78,7 @@ std::list<RepairToDoDO> RepairToDoDAO::selectWithPage(const RepairToDoQuery::Wra
 std::list<RepairToDoDO> RepairToDoDAO::selectAllRepairType(const RepairToDoRepairTypeQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT repair_type_name FROM r_repair_setting WHERE community_id=?";
+	string sql = "SELECT repair_type_name FROM r_repair_setting WHERE community_id=? AND status_cd='0'";
 	SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 	RepairToDoSelectAllRepairTypeMapper mapper;
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
@@ -101,7 +101,7 @@ PtrRepairToDoDO RepairToDoDAO::selectStaffIdByStaffName(std::string staffName) {
 std::list<RepairToDoDO> RepairToDoDAO::selectAllStaffByRepairType(const RepairToDoStaffNameQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT staff_name FROM r_repair_type_user WHERE repair_type=?";
+	string sql = "SELECT DISTINCT staff_name FROM r_repair_type_user WHERE repair_type = ?";
 	SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
 	RepairToDoSelectAllStaffMapper mapper;
 	return sqlSession->executeQuery<RepairToDoDO>(sql, mapper, params);
@@ -155,7 +155,7 @@ PtrRepairToDoDO RepairToDoDAO::select_repair_pool_modify(const std::string Repai
 {
 	string sql = "SELECT `b_id`,`community_id`,`repair_type`,`repair_name`,`tel`,`context`,`create_time`,`state`,`status_cd`,`repair_obj_type`,`repair_obj_id`,`repair_obj_name`,`appointment_time`, "
 		"maintenance_type,repair_channel,repair_materials,repair_fee,pay_type "
-		"FROM r_repair_pool WHERE repair_id= ?";
+		"FROM r_repair_pool WHERE repair_id= ? ";
 	PtrRepairToDoSelectRepairPoolMapper mapper;
 	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RepairId);
 }
@@ -299,7 +299,7 @@ int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
 int RepairToDoDAO::room_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
 	string sql = "UPDATE `r_repair_pool` SET `state`='1800',maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%s", uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s", uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
 }
 
 
@@ -386,18 +386,19 @@ int RepairToDoDAO::insert_resource_store_use_record_finish(const RepairToDoDO& i
 int RepairToDoDAO::insert_resource_store_use_record2_finish(const RepairToDoDO& iObj) {
 	string sql = "INSERT INTO `resource_store_use_record` "
 		"(`rsur_id`, `repair_id`, `res_id`, `b_id`, `community_id`, "
-		"`store_id`, `quantity`,`unit_price`, `status_cd`, `create_user_id`, "
+		"`store_id`, `quantity`, `unit_price`, `status_cd`, `create_user_id`, "
 		"`create_user_name`, `create_time`, `remark`, `resource_store_name`, `state`) "
-		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%f%s%s%s%s%s%s%s",
+	return sqlSession->executeUpdate(sql,
+		"%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",  // 注意 quantity 应为字符串
 		iObj.getRsurId(),
 		iObj.getRepairId(),
 		iObj.getResId(),
 		iObj.getBId(),
 		iObj.getCommunityId(),
 		iObj.getStoreId(),
-		iObj.getQuantity(),
+		iObj.getQuantity(),  // 确保返回字符串
 		iObj.getUnitPrice(),
 		iObj.getStatusCd(),
 		iObj.getCreateUserId(),
@@ -405,6 +406,6 @@ int RepairToDoDAO::insert_resource_store_use_record2_finish(const RepairToDoDO& 
 		iObj.getCreateTime(),
 		iObj.getRemark(),
 		iObj.getResourceStoreName(),
-		iObj.getRecordState()
+		iObj.getRecordState()  // 确认是否对应 state
 	);
 }

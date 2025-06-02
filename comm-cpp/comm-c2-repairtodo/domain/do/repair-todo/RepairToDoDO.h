@@ -121,8 +121,7 @@ class RepairToDoDO
 	CC_SYNTHESIZE(string, material_count, MaterialCount);
 	// 支付方式
 	CC_SYNTHESIZE(string, pay_type,PayType);
-	// 价格
-	CC_SYNTHESIZE(string, material_price,MaterialPrice);
+
 	
 	// 商品单位
 	CC_SYNTHESIZE(string, material_unit, MaterialUnit);
@@ -189,7 +188,7 @@ class RepairToDoDO
 	// 数量
 	CC_SYNTHESIZE(string, quantity, Quantity);
 	// 单价
-	CC_SYNTHESIZE(double, unit_price, UnitPrice);
+	CC_SYNTHESIZE(string, unit_price, UnitPrice);
 	// 创建用户ID
 	CC_SYNTHESIZE(string, create_user_id, CreateUserId);
 	// 创建用户名称
@@ -258,7 +257,6 @@ public:
 		resource_store_name = "";
 		record_state = "";
 		material_count = "";
-		material_price = 0.0;
 		material_unit = "";
 		file_rel_id = "";
 		rel_type_cd = "";
