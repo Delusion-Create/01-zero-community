@@ -1,4 +1,4 @@
-package com.zeroone.star.project.query.j1.privilege;
+package com.zeroone.star.project.query.j1.menumana.privilege;
 
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;

@@ -12,7 +12,8 @@ import com.zeroone.star.menumana.mapper.StoreTypeMapper;
 import com.zeroone.star.menumana.service.IPrivilegeService;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
-import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
+
+import com.zeroone.star.project.query.j1.menumana.privilege.PrivilegeQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;

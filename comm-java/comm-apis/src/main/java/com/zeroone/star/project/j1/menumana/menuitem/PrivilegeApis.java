@@ -3,7 +3,7 @@ package com.zeroone.star.project.j1.menumana.menuitem;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
-import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
+import com.zeroone.star.project.query.j1.menumana.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.menumana.privilege.PrivilegeQueryVO;
 

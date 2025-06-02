@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.menumana.entity.Privilege;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeAddDTO;
 import com.zeroone.star.project.dto.j1.menumana.privilege.PrivilegeDTO;
-import com.zeroone.star.project.query.j1.privilege.PrivilegeQuery;
+import com.zeroone.star.project.query.j1.menumana.privilege.PrivilegeQuery;
 
 /**
 * @author cv
