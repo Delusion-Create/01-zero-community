@@ -16,15 +16,9 @@ import lombok.NoArgsConstructor;
  * @version 1.0
  * @date 2025/5/19
  */
-@AllArgsConstructor
-@NoArgsConstructor
-@Data
+
+
 public class RCCCQuery extends PageQuery {
 
-    /**
-     * 排序字段
-     * 用于根据 seq
-     */
-    @ApiModelProperty(value = "排序字段", example = "1", required = false)
-    private Integer seq;
+//用于拓展
 }
