@@ -48,7 +48,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "water_id", ZH_WORDS_GETTER("watermeter.meterid"), "102025051598760067", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "meter_type", ZH_WORDS_GETTER("watermeter.metertype"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "obj_name", ZH_WORDS_GETTER("watermeter.roomid"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "obj_name", ZH_WORDS_GETTER("watermeter.roomid"), "1-1-101", false);
 	}
 	// 定义分页查询水电抄表接口处理
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));
@@ -70,6 +70,7 @@ public:
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("put.summary"), modifyMeter, StringJsonVO::Wrapper);
 	// 定义修改水电抄表接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/watermeter/modify-meter", modifyMeter, BODY_DTO(WaterMeterDTO::Wrapper, dto), executeModifyMeter(dto, authObject->getPayload()));
+
 
 	// 定义新增水电抄表接口描述
 	ENDPOINT_INFO(addMeter) {

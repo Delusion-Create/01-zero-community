@@ -36,17 +36,14 @@ public:
 		data.setB_id(resultSet->getString(2));
 		data.setMeter_type(resultSet->getString(3));
 		data.setObj_type(resultSet->getString(4));
-		data.setObj_id(resultSet->getString(5));
-		data.setPre_degrees(resultSet->getInt(6));
-		data.setCur_degrees(resultSet->getInt(7));
-		data.setPre_reading_time(resultSet->getString(8));
-		data.setCur_reading_time(resultSet->getString(9));
-		data.setCommunity_id(resultSet->getString(10));
-		data.setRemark(resultSet->getString(11));
-		data.setFee_id(resultSet->getString(12));
-		data.setStatus_cd(resultSet->getString(13));
-		data.setObj_name(resultSet->getString(14));
-		data.setCreate_time(resultSet->getString(15));
+		data.setPre_degrees(resultSet->getInt(5));
+		data.setCur_degrees(resultSet->getInt(6));
+		data.setPre_reading_time(resultSet->getString(7));
+		data.setCur_reading_time(resultSet->getString(8));
+		data.setRemark(resultSet->getString(9));
+		data.setStatus_cd(resultSet->getString(10));
+		data.setObj_name(resultSet->getString(11));
+		data.setCreate_time(resultSet->getString(12));
 
 		return data;
 	}
@@ -65,16 +62,14 @@ public:
 		data->setB_id(resultSet->getString(2));
 		data->setMeter_type(resultSet->getString(3));
 		data->setObj_type(resultSet->getString(4));
-		data->setObj_id(resultSet->getString(5));
-		data->setPre_degrees(resultSet->getInt(6));
-		data->setCur_degrees(resultSet->getInt(7));
-		data->setPre_reading_time(resultSet->getString(8));
-		data->setCur_reading_time(resultSet->getString(9));
-		data->setCommunity_id(resultSet->getString(10));
-		data->setRemark(resultSet->getString(11));
-		data->setFee_id(resultSet->getString(12));
-		data->setStatus_cd(resultSet->getString(13));
-		data->setObj_name(resultSet->getString(14));
+		data->setPre_degrees(resultSet->getInt(5));
+		data->setCur_degrees(resultSet->getInt(6));
+		data->setPre_reading_time(resultSet->getString(7));
+		data->setCur_reading_time(resultSet->getString(8));
+		data->setRemark(resultSet->getString(9));
+		data->setStatus_cd(resultSet->getString(10));
+		data->setObj_name(resultSet->getString(11));
+		data->setCreate_time(resultSet->getString(12));
 		return data;
 	}
 };

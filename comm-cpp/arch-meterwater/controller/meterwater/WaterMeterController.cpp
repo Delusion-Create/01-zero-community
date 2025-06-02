@@ -70,7 +70,7 @@ StringJsonVO::Wrapper WaterMeterController::executeAddMeter(const WaterMeterAddD
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
-	if (!dto->meter_type || !dto->obj_name || !dto->pre_degrees || !dto->cur_degrees || !dto->pre_reading_time || !dto->cur_reading_time)
+	if (!dto->meter_type || !dto->obj_name || !dto->pre_degrees || !dto->pre_reading_time || !dto->cur_reading_time)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;

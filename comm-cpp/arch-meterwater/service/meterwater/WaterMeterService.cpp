@@ -73,8 +73,21 @@ std::string WaterMeterService::saveData(const WaterMeterAddDTO::Wrapper& dto)
 	WaterMeterDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Meter_type, meter_type, Obj_name, obj_name, Pre_degrees, pre_degrees, Cur_degrees, cur_degrees, Pre_reading_time, pre_reading_time, Cur_reading_time, cur_reading_time, Remark, remark);
 	// 生成ID
-	UuidFacade uf;
-	data.setWater_id(uf.genUuid());
+	UuidFacade uf1,uf2,uf3;
+	std::string fullUuid1 = uf1.genUuid(); 
+	std::string shortUuid1 = fullUuid1.substr(0, 18); 
+	data.setWater_id(shortUuid1);
+
+	std::string fullUuid2 = uf2.genUuid();
+	std::string shortUuid2 = fullUuid2.substr(0, 18);
+	data.setObj_id(shortUuid2);
+
+	std::string fullUuid3 = uf1.genUuid();
+	std::string shortUuid3 = fullUuid3.substr(0, 18);
+	data.setFee_id(shortUuid3);
+
+	data.setCommunity_id("2024022655510404");
+	data.setObj_type("3333");
 	// 设置创建时间
 	data.setCreate_time(SimpleDateTimeFormat::format());
 	// 执行数据添加
@@ -86,7 +99,7 @@ bool WaterMeterService::updateData(const WaterMeterDTO::Wrapper& dto)
 {
 	// 组装DO数据
 	WaterMeterDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Pre_degrees, pre_degrees, Cur_degrees, cur_degrees, Pre_reading_time, pre_reading_time, Cur_reading_time, cur_reading_time, Remark, remark);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Water_id, water_id, Pre_degrees, pre_degrees, Cur_degrees, cur_degrees, Pre_reading_time, pre_reading_time, Cur_reading_time, cur_reading_time, Remark, remark);
 	// 执行数据修改
 	WaterMeterDAO dao;
 	return dao.update(data) == 1;

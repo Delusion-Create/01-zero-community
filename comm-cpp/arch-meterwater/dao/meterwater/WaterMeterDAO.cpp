@@ -79,14 +79,14 @@ PtrWaterMeterDO WaterMeterDAO::selectById(std::string id)
 
 int WaterMeterDAO::insert(const WaterMeterDO& iObj)
 {
-	string sql = "INSERT INTO `meter_water` (`fee_id`, `meter_type`, `obj_name`, `pre_degrees`, `cur_degrees`, `pre_reading_time`, `cur_reading_time`) VALUES (?, ?, ?, ?, ?, ?, ?)";
-	return sqlSession->executeUpdate(sql, "%s%s%s%f%f%s%s", iObj.getFee_id(), iObj.getMeter_type(), iObj.getObj_name(), iObj.getPre_degrees(), iObj.getCur_degrees(), iObj.getPre_reading_time(), iObj.getCur_reading_time());
+	string sql = "INSERT INTO `meter_water` ( `water_id`, `meter_type`, `obj_name`, `pre_degrees`, `cur_degrees`, `pre_reading_time`, `cur_reading_time`, `remark`, `obj_type`, `obj_id`, `community_id`, `fee_id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	return sqlSession->executeUpdate(sql, "%s%s%s%d%d%s%s%s%s%s%s%s", iObj.getWater_id(), iObj.getMeter_type(), iObj.getObj_name(), iObj.getPre_degrees(), iObj.getCur_degrees(), iObj.getPre_reading_time(), iObj.getCur_reading_time(), iObj.getRemark(), iObj.getObj_type(), iObj.getObj_id(), iObj.getCommunity_id(), iObj.getFee_id());
 }
 
 int WaterMeterDAO::update(const WaterMeterDO& uObj)
 {
-	string sql = "UPDATE `meter_water` SET `pre_degrees`=?, `cur_degrees`=?, `pre_reading_time`=?, `cur_reading_time`=?, WHERE `water_id`=?";
-	return sqlSession->executeUpdate(sql, "%f%f%s%s%s", uObj.getPre_degrees(), uObj.getCur_degrees(), uObj.getPre_reading_time(), uObj.getCur_reading_time(), uObj.getWater_id());
+	string sql = "UPDATE `meter_water` SET `pre_degrees`=?, `cur_degrees`=?, `pre_reading_time`=?, `cur_reading_time`=?, `remark`=? WHERE `water_id`=?";
+	return sqlSession->executeUpdate(sql, "%d%d%s%s%s%s", uObj.getPre_degrees(), uObj.getCur_degrees(), uObj.getPre_reading_time(), uObj.getCur_reading_time(), uObj.getRemark(), uObj.getWater_id());
 }
 
 int WaterMeterDAO::deleteById(std::string id)

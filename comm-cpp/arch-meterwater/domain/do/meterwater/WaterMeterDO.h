@@ -31,12 +31,12 @@ class WaterMeterDO
 	CC_SYNTHESIZE(string, water_id, Water_id);
 	// 业务ID (默认-1)
 	CC_SYNTHESIZE(string, b_id, B_id);
+	// 对象ID，1001 是房屋 2002 是车位
+	CC_SYNTHESIZE(string, obj_id, Obj_id);
 	// 抄表类型
 	CC_SYNTHESIZE(string, meter_type, Meter_type);
 	// 类型 1001 房屋 2002 车位
 	CC_SYNTHESIZE(string, obj_type, Obj_type);
-	// 对象ID，1001 是房屋 2002 是车位
-	CC_SYNTHESIZE(string, obj_id, Obj_id);
 	// 上期度数
 	CC_SYNTHESIZE(float, pre_degrees, Pre_degrees);
 	// 本期度数
@@ -45,8 +45,6 @@ class WaterMeterDO
 	CC_SYNTHESIZE(string, pre_reading_time, Pre_reading_time);
 	// 本期读表时间
 	CC_SYNTHESIZE(string, cur_reading_time, Cur_reading_time);
-	// 小区ID
-	CC_SYNTHESIZE(string, community_id, Community_id);
 	// 创建时间
 	CC_SYNTHESIZE(string, create_time, Create_time);
 	// 数据状态，详细参考c_status表，0, 在用 1失效
@@ -55,6 +53,8 @@ class WaterMeterDO
 	CC_SYNTHESIZE(string, remark, Remark);
 	// 费用ID
 	CC_SYNTHESIZE(string, fee_id, Fee_id);
+	// 小区ID
+	CC_SYNTHESIZE(string, community_id, Community_id);
 	// 对象名称
 	CC_SYNTHESIZE(string, obj_name, Obj_name);
 	// 抄表单价
@@ -71,11 +71,11 @@ public:
 		cur_degrees = 0;
 		pre_reading_time = "";
 		cur_reading_time = "";
-		community_id = "";
 		remark = "";
-		fee_id = "";
 		status_cd = "0";
 		obj_name = "";
+		create_time = "2025-01-1 00:00:00";
+		price = 0;
 	}
 };
 

@@ -11,16 +11,17 @@
 class WaterMeterAddDTO : public oatpp::DTO
 {
 	DTO_INIT(WaterMeterAddDTO, DTO);
-	// 费用类型
-	DTO_FIELD(String, fee_type_cd);
-	DTO_FIELD_INFO(fee_type_cd) {
-		info->description = ZH_WORDS_GETTER("watermeter.feetype");
-	}
-	// 收费项目
-	DTO_FIELD(String, config_id);
-	DTO_FIELD_INFO(config_id) {
-		info->description = ZH_WORDS_GETTER("watermeter.feeproject");
-	}
+	//// 费用类型
+	//DTO_FIELD(String, fee_type_cd);
+	//DTO_FIELD_INFO(fee_type_cd) {
+	//	info->description = ZH_WORDS_GETTER("watermeter.feetype");
+	//}
+	//// 收费项目
+	//DTO_FIELD(String, config_id);
+	//DTO_FIELD_INFO(config_id) {
+	//	info->description = ZH_WORDS_GETTER("watermeter.feeproject");
+	//}
+	// 	
 	// 抄表类型
 	DTO_FIELD(String, meter_type);
 	DTO_FIELD_INFO(meter_type) {
@@ -56,6 +57,16 @@ class WaterMeterAddDTO : public oatpp::DTO
 	DTO_FIELD_INFO(remark) {
 		info->description = ZH_WORDS_GETTER("watermeter.remark");
 	}
+	////类型 1001 房屋 2002 车位
+	//DTO_FIELD(String, obj_type);
+	//DTO_FIELD_INFO(obj_type) {
+	//	info->description = ZH_WORDS_GETTER("watermeter.objtype");
+	//}
+	////对象ID，1001 是房屋 2002 是车位
+	//DTO_FIELD(String, obj_id);
+	//DTO_FIELD_INFO(obj_id) {
+	//	info->description = ZH_WORDS_GETTER("watermeter.objtype");
+	//}
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
