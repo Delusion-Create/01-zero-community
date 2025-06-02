@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _HOUSEFEECONTROLLER_H_
 #define _HOUSEFEECONTROLLER_H_
-
+#include "domain/vo/BaseJsonVO.h"
 #include "domain/vo/HouseFeeMgrVO.h"
 #include "domain/dto/HouseFeeMgrDTO.h"
 #include "domain/query/HouseFeeMgrQuery.h"
@@ -20,12 +20,13 @@ public://定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("HouseFeeMgr.field.communityId"), "2024022692080516", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "roomNum", ZH_WORDS_GETTER("HouseFeeMgr.field.roomNum"), "01-1-1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "status", ZH_WORDS_GETTER("HouseFeeMgr.field.status"), "2008001", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "ownerNameLike", ZH_WORDS_GETTER("HouseFeeMgr.field.ownerNameLike"), "kid", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/housefee/query-housefee-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/housefeemgr/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, HouseFeeMgrQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -41,7 +42,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("HouseFeeMgr.field.fee_id"), "902025051980230067", false);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/housefee/query-by-fee_id", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/housefeemgr/query-by-fee_id", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
 
 	// 3.1 定义房屋号查询接口描述(电话申请优惠中获取业主和订单)
 	ENDPOINT_INFO(queryByRoomNum)
@@ -52,7 +53,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "roomNum", ZH_WORDS_GETTER("HouseFeeMgr.field.roomNum"), "01-1-1", false);
 	}
 	// 3.2 定义房屋号查询接口处理(电话申请优惠中获取业主和订单)
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/housefee/query-by-roomnum", queryByRoomNum, QUERY(String, roomNum), execQueryByRoomNum(roomNum));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/housefeemgr/query-by-roomnum", queryByRoomNum, QUERY(String, roomNum), execQueryByRoomNum(roomNum));
 
 
 

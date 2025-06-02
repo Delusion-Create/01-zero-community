@@ -85,9 +85,11 @@ account:
   name: 账户名
   amount: 账户金额
 
+
+#413dik
 HouseFeeMgr:
  query: 
-  summary: 分页查询房屋费用
+  summary: 获取房屋费用列表（条件+分页）
  query-by-fee_id: 
   summary: 费用id查询详细房屋费用
  query-by-roomNum: 
@@ -107,3 +109,4 @@ HouseFeeMgr:
   roomNum: 房屋号
   fee_order: 费用批次
   status: 状态
+  communityId: 社区id

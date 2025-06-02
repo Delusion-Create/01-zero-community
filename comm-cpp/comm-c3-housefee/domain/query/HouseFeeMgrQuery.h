@@ -10,6 +10,8 @@ class HouseFeeMgrQuery :public PageQuery
 {
 	DTO_INIT(HouseFeeMgrQuery, PageQuery);
 
+	//ÉçÇøºÅ
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("HouseFeeMgr.field.communityId"));
 	//·¿ÎÝºÅ
 	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("HouseFeeMgr.field.roomNum"));
 	//×´Ì¬
