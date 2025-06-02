@@ -11,6 +11,6 @@ import javax.validation.constraints.NotBlank;
 public class CountDTO extends CountAddDTO{
     @ApiModelProperty(value = "底层统计编号", example = "102025052043900004",required = true)
     @NotBlank(message = "统计编号不能为空")
-    private String footer_Id;
+    private String footerId;
     
 }
