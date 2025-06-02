@@ -14,8 +14,6 @@
 /**
 * 报修不满意控制器
 */
-
-
 class DissatisfiedRepairController : public oatpp::web::server::api::ApiController // 1 继承控制器
 {
 	// 2 定义控制器访问入口
@@ -35,7 +33,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end-date", ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"), "yyyy/mm/dd", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, DissatisfiedRepairQuery, queryParams);
 		// 呼叫执行函数响应结果
