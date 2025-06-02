@@ -24,6 +24,4 @@ public interface IParkingAreaService extends IService<ParkingArea> {
     void insertParkingLot(InsertParkingLotDTO insertParkingLotDTO);
 
     void updateParkingLot(UpdateParkingLotDTO updateParkingLotDTO);
-
-    String getPaNum(String communityId,String bId);
 }

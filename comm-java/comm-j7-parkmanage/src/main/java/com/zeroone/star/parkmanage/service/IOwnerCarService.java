@@ -2,6 +2,7 @@ package com.zeroone.star.parkmanage.service;
 
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.zeroone.star.parkmanage.entity.OwnerCar1;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddMemberVehicleDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
@@ -15,9 +16,9 @@ import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQu
  * @author daimon
  * @since 2025-05-31
  */
-public interface IOwnerCarService extends IService<OwnerCar> {
+public interface IOwnerCarService extends IService<OwnerCar1> {
 
-    OwnerCar saveAddToOwnerCar(AddMemberVehicleDTO addMemberVehicleDTO);
+    OwnerCar1 saveAddToOwnerCar(AddMemberVehicleDTO addMemberVehicleDTO);
 
     PageDTO<MemberVehicleDTO> listMemberVehicle(MemberVehicleQuery query);
 }

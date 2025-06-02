@@ -124,17 +124,6 @@ public class ParkingAreaServiceImpl extends ServiceImpl<ParkingAreaMapper, Parki
         parkingAreaAttrMapper.update(parkingAreaAttr,queryWrapperAttr);
 
     }
-
-    @Override
-    public String getPaNum(String communityId,String bId) {
-        QueryWrapper<ParkingArea> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("community_id", communityId).eq("b_id",bId);
-        ParkingArea parkingArea = baseMapper.selectOne(queryWrapper);
-        if(parkingArea == null){
-            return "null";
-        }
-        return parkingArea.getNum();
-    }
 }
 
 

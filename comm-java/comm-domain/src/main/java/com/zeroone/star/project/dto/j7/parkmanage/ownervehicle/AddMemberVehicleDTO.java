@@ -22,6 +22,8 @@ public class AddMemberVehicleDTO {
     private String carColor;
     @ApiModelProperty(value = "汽车Id",example = "102024022034585148")
     private String carId;
+    @ApiModelProperty(value = "成员ID",example = "102024022034585148")
+    private String memberId;
     @ApiModelProperty(value = "备注")
     private String remark;
 }

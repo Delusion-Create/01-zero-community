@@ -4,6 +4,7 @@ import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
+import com.zeroone.star.parkmanage.entity.OwnerCar1;
 import com.zeroone.star.parkmanage.service.IBusinessOwnerCarService;
 import com.zeroone.star.parkmanage.service.IOwnerCarService;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
@@ -98,7 +99,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @PostMapping("add-member-vehicle")
     @Override
     public JsonVO<String> addMemberVehicle(AddMemberVehicleDTO addMemberVehicleDTO) {
-        OwnerCar ownerCar = ownerCarService.saveAddToOwnerCar(addMemberVehicleDTO);
+        OwnerCar1 ownerCar = ownerCarService.saveAddToOwnerCar(addMemberVehicleDTO);
         if(ownerCarService.save(ownerCar)){
             return JsonVO.success(ownerCar.getMemberId());
         }
