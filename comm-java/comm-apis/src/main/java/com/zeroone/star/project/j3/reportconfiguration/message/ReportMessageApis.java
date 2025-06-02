@@ -39,7 +39,7 @@ public interface ReportMessageApis {
      * @param query
      * @return
      */
-    public PageDTO<ReportComponentRelVo> queryComponentRelPageList( ReportComponentRelQuery query);
+    public JsonVO<PageDTO<ReportComponentRelVo>>  queryComponentRelPageList( ReportComponentRelQuery query);
 
 
     /**
