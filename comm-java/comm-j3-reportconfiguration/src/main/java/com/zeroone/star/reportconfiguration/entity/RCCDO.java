@@ -4,8 +4,10 @@ package com.zeroone.star.reportconfiguration.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 
 import java.io.Serializable;
@@ -15,16 +17,16 @@ import java.time.LocalDateTime;
  * 对应表 report_custom_component
  */
 
-@Getter
-@Setter
+@Data
 @TableName("report_custom_component")
+@ToString
 public class RCCDO implements Serializable {
 
     /**
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      */
-    @TableId(value = "conditionId", type = IdType.ASSIGN_UUID)
+    @TableId(value = "component_id", type = IdType.ASSIGN_ID)
     private String componentId;
 
     /**

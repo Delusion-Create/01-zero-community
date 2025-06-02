@@ -15,7 +15,7 @@ import javax.validation.constraints.NotBlank;
 @ToString
 @ApiModel("报表信息添加")
 public class MessageAddDTO {
-    @ApiModelProperty(value = "报表组", example = "groupId对应组名称",required = true)
+    @ApiModelProperty(value = " 报表组ID", example = "102021111007300001 报修报表 102022022795370086 营业报表 102022051141350637 巡检报表",required = true)
     @NotBlank(message = "报表组不能为空")
     private String groupId;
 
