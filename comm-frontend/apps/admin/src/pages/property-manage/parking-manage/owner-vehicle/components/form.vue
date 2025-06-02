@@ -98,7 +98,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		prop: "业主",
 		valueType: "input",
 		required: true,
-		disabled: true, //不可输入且有一个【按钮】和一个【添加链接】
+		disabled: true, //不可输入（这里disabled无用）且有一个【按钮】和一个【添加链接】
 	},
 
 	// 车位
@@ -107,7 +107,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		prop: "车位",
 		valueType: "input",
 		required: true,
-		disabled: true, //不可输入且有一个【按钮】和一个【添加链接】
+		disabled: true, //不可输入（这里disabled无用）且有一个【按钮】和一个【添加链接】
 	},
 
 	// 业主车辆
