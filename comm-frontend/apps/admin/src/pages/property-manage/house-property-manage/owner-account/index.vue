@@ -12,7 +12,7 @@ import { transformI18n } from "@/plugins/i18n";
 import { type OwnerAccountFormProps, defaultForm } from "./components/form";
 import OwnerAccountForm from "./components/form.vue";
 
-const OwnerAccountFormInstance = ref<InstanceType<typeof OwnerAccountForm> | null>(null);
+const ownerAccountFormInstance = ref<InstanceType<typeof OwnerAccountForm> | null>(null);
 
 interface 业主账户_列表数据 {
 	账户编号: string;
@@ -260,12 +260,12 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		contentRenderer: () =>
 			h(OwnerAccountForm, {
-				ref: OwnerAccountFormInstance,
+				ref: ownerAccountFormInstance,
 				...formProps,
 			}),
 
 		async doBeforeClose({ options, index }) {
-			const formComputed = OwnerAccountFormInstance.value.formComputed;
+			const formComputed = ownerAccountFormInstance.value.formComputed;
 			await useDoBeforeClose({ defaultValues, formComputed, index, options });
 		},
 
@@ -275,7 +275,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "info",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
-					const formComputed = OwnerAccountFormInstance.value.formComputed;
+					const formComputed = ownerAccountFormInstance.value.formComputed;
 					await useDoBeforeClose({ defaultValues, formComputed, index, options });
 				},
 			},
@@ -285,7 +285,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
 					// 手动重置表单
-					OwnerAccountFormInstance.value.plusFormInstance.handleReset();
+					ownerAccountFormInstance.value.plusFormInstance.handleReset();
 				},
 			},
 
@@ -294,7 +294,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// 提交表单时 校验
-					const res = await OwnerAccountFormInstance.value.plusFormInstance.handleSubmit();
+					const res = await ownerAccountFormInstance.value.plusFormInstance.handleSubmit();
 					if (res) {
 						button.btn.loading = true;
 						await testAsync();
