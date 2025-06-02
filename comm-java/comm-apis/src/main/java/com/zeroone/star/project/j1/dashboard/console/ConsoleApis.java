@@ -24,7 +24,7 @@ public interface ConsoleApis {
 
 
 
-    JsonVO<List<BusinessCommunityVO>> getAllBusinessCommunitys();
+    JsonVO<List<BusinessCommunityInfoVO>> getAllBusinessCommunitys();
 
 
     JsonVO<List<OwnerFeedbackVO>> getAllOwnerFeedback();

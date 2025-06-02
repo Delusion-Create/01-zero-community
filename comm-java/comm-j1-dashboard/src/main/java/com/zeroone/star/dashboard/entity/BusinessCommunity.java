@@ -1,56 +1,115 @@
 package com.zeroone.star.dashboard.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class BusinessCommunity {
+/**
+ * <p>
+ * 
+ * </p>
+ *
+ * @author wunianwufeng
+ * @since 2025-05-30
+ */
+@Getter
+@Setter
+@TableName("business_community")
+public class BusinessCommunity implements Serializable {
 
-    /**
-     * 楼宇数量
-     */
-    @ApiModelProperty(value = "楼宇数量", example = "0")
-    @TableField("building_count")
-    private Integer buildingCount;
-
-    /**
-     * 房屋数量
-     */
-    @ApiModelProperty(value = "房屋数量", example = "0")
-    @TableField("house_count")
-    private Integer houseCount;
+    private static final long serialVersionUID = 1L;
 
     /**
-     * 商铺数量
+     * 小区ID
      */
-    @ApiModelProperty(value = "商铺数量", example = "0")
-    @TableField("shop_count")
-    private Integer shopCount;
+    private String communityId;
 
     /**
-     * 车位数量
+     * 业务Id
      */
-    @ApiModelProperty(value = "车位数量", example = "0")
-    @TableField("parking_count")
-    private Integer parkingCount;
+    private String bId;
 
     /**
-     * 登记住户数量
+     * 小区名称
      */
-    @ApiModelProperty(value = "登记住户数量", example = "0")
-    @TableField("resident_count")
-    private Integer residentCount;
+    private String name;
 
     /**
-     * 车辆数量
+     * 小区地址
      */
-    @ApiModelProperty(value = "车辆数量", example = "0")
-    @TableField("vehicle_count")
-    private Integer vehicleCount;
+    private String address;
+
+    /**
+     * 根据定位获取城市编码
+     */
+    private String cityCode;
+
+    /**
+     * 地标，如王府井北60米
+     */
+    private String nearbyLandmarks;
+
+    /**
+     * 地区 x坐标
+     */
+    private String mapX;
+
+    /**
+     * 地区 y坐标
+     */
+    private String mapY;
+
+    /**
+     * 月份
+     */
+    private Integer month;
+
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
+
+    /**
+     * 数据状态，添加ADD，修改MOD 删除DEL
+     */
+    private String operate;
+
+    /**
+     * '业务状态 1000 为待审核 1200审核拒绝'
+     */
+    private String state;
+
+    /**
+     * 小区面积
+     */
+    private BigDecimal communityArea;
+
+    /**
+     * 联系方式
+     */
+    private String tel;
+
+    /**
+     * 缴费周期
+     */
+    private Long payFeeMonth;
+
+    /**
+     * 缴费周期
+     */
+    private BigDecimal feePrice;
+
+    /**
+     * 客服二维码
+     */
+    private String qrCode;
+
+
 }

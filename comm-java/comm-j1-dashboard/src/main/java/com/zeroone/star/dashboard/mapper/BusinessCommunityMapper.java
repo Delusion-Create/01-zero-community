@@ -1,38 +1,23 @@
 package com.zeroone.star.dashboard.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.dashboard.entity.BuildingOwner;
+import com.zeroone.star.dashboard.entity.BusinessCommunity;
 import org.apache.ibatis.annotations.Mapper;
-
-import java.util.List;
+import org.apache.ibatis.annotations.Select;
 
 /**
  * <p>
  *  Mapper 接口
  * </p>
  *
- * @author fayff
- * @since 2025-05-21
+ * @author wunianwufeng
+ * @since 2025-05-30
  */
 @Mapper
-public interface BusinessCommunityMapper extends BaseMapper<BuildingOwner> {
+public interface BusinessCommunityMapper extends BaseMapper<BusinessCommunity> {
 
 
-    List<BuildingOwner> selectAllCommunityIdByUserId(String userId);
-
-    List<BuildingOwner> selectAllUserIdByCommunityId(String communityId);
-
-    Integer getBuildingRoomCount(String userId);
-
-    Integer getRegisteredCount(String userId);
-
-    Integer getBuildingUnitCount(String userId);
-
-    Integer getOwnerCarCount(String communityId);
-
-    Integer getParkingSpaceCount(String communityId);
-
-    Integer getSStoreCount(String communityId);
-
+    @Select("select community_id from business_community where tel=#{tel}")
+    String getCommunityIdByTel(String tel);
 
 }
