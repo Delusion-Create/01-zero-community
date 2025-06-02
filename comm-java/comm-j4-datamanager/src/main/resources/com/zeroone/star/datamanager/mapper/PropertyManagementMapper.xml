@@ -4,25 +4,50 @@
 <mapper namespace="com.zeroone.star.datamanager.mapper.PropertyManagementMapper">
 
     <sql id="commonConditions">
-        <trim prefix="WHERE" prefixOverrides="OR">
+        <trim prefix="WHERE" prefixOverrides="AND">
             <if test="query.storeId != null and query.storeId != ''">
-                OR s.store_id = #{query.storeId}
+                AND s.store_id = #{query.storeId}
             </if>
             <if test="query.storeName != null and query.storeName != ''">
-                OR s.name LIKE CONCAT('%', #{query.storeName}, '%')
+                AND s.name LIKE CONCAT('%', #{query.storeName}, '%')
             </if>
             <if test="query.tel != null and query.tel != ''">
-                OR s.tel = #{query.tel}
+                AND s.tel = #{query.tel}
             </if>
         </trim>
     </sql>
+
+    <select id="countCompanies" resultType="java.lang.Long">
+        SELECT COUNT(1) AS total
+        FROM s_store s
+        LEFT JOIN u_user u ON s.tel = u.tel
+        <include refid="commonConditions"/>
+    </select>
+
+    <select id="getCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        SELECT
+        s.store_id AS storeId,
+        s.name AS storeName,
+        s.address AS address,
+        s.tel AS administrator,
+        s.tel AS tel,
+        u.name AS userName,
+        s.create_time AS createDate,
+        IFNULL(s.nearby_landmarks, '') AS nearbyLandmarks,
+        s.create_time AS createTime
+        FROM s_store s
+        LEFT JOIN u_user u ON s.tel = u.tel
+        <include refid="commonConditions"/>
+        ORDER BY s.create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
 
 
     <select id="queryCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
         <choose>
             <!-- 处理分页查询（返回具体数据） -->
             <when test="offset != null and pageSize != null">
-                SELECT
+                SELECT DISTINCT
                 s.store_id AS storeId,
                 s.name AS storeName,
                 s.address AS address,

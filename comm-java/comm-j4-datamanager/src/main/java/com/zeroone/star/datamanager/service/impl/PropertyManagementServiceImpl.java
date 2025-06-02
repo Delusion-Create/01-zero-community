@@ -38,22 +38,17 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      */
     @Override
     public PageDTO<CompanyVO> getCompanyList(CompanyQuery query) {
-
-        Map<String, Object> params = new HashMap<>();
-        params.put("query", query);
-        params.put("offset", (query.getPageIndex() - 1) * query.getPageSize());
-        params.put("pageSize", query.getPageSize());
-
-
-
         // 查询总记录数
-        Long total = (Long) propertyManagementMapper.queryCompanyList(params);
+        Long total = propertyManagementMapper.countCompanies(query);
 
-        // 如果是分页查询，重新设置参数并查询数据
+        query.setPageIndex(1);
+        query.setPageSize(10);
+
+        // 如果是分页查询，查询数据
         List<CompanyVO> companyList = Collections.emptyList();
         if (query.getPageIndex() > 0 && query.getPageSize() > 0) {
-            params.put("offset", (query.getPageIndex() - 1) * query.getPageSize());
-            companyList = (List<CompanyVO>) propertyManagementMapper.queryCompanyList(params);
+            long offset = (query.getPageIndex() - 1) * query.getPageSize();
+            companyList = propertyManagementMapper.getCompanyList(query, offset, query.getPageSize());
             // 计算总页数
             long totalPages = (total + query.getPageSize() - 1) / query.getPageSize();
             return new PageDTO<>(total, totalPages, query.getPageSize(), query.getPageIndex(), companyList);
