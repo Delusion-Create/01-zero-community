@@ -59,10 +59,16 @@ public:
 	// 3.2 定义修改接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment", modifyCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execModifyCarPayment(dto, authObject->getPayload()));
 
-	// 3.1 定义删除接口描述
+	/*/ 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/carpayment", removeCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execRemoveCarPayment(dto, authObject->getPayload()));
+	*/
+
+	// 删除场地接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
+	// 定义删除接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/carpayment", removeCarPayment, BODY_DTO(List<String>, ids), execRemoveCarPayment(ids));
 
 
 	// 3.1 定义缴费接口描述
@@ -77,7 +83,8 @@ private:
 	// 3.3 演示修改数据
 	StringJsonVO::Wrapper execModifyCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.3 演示删除数据
-	StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	//StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	ListJsonVO<String>::Wrapper execRemoveCarPayment(const List<String>& ids);
 	// 3.3 演示缴费数据
 	StringJsonVO::Wrapper execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
 };

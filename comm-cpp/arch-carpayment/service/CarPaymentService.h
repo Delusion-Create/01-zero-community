@@ -16,7 +16,9 @@ public:
 	// 修改数据
 	bool updateData(const CarPaymentDTO::Wrapper& dto);
 	// 通过ID删除数据
-	bool removeData(const CarPaymentDTO::Wrapper& dto);
+	//bool removeData(const CarPaymentDTO::Wrapper& dto);
+	// 	// 通过ID删除数据
+	bool removeData(const oatpp::List<oatpp::String>& ids);
 	// 缴纳费用
 	bool payFee(const CarPaymentDTO::Wrapper& dto);
 };

@@ -105,7 +105,7 @@ StringJsonVO::Wrapper CarPaymentController::execModifyCarPayment(const CarPaymen
 	// 响应结果
 	return jvo;
 }
-
+/*
 StringJsonVO::Wrapper CarPaymentController :: execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 	
@@ -130,7 +130,32 @@ StringJsonVO::Wrapper CarPaymentController :: execRemoveCarPayment(const CarPaym
 	}
 	// 响应结果
 	return jvo;
+}*/
+
+ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const List<String>& ids)
+{
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	CarPaymentService service;
+	// 执行数据删除
+	if (service.removeData(ids)) {
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
 }
+
 
 StringJsonVO::Wrapper CarPaymentController::execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload)
 {
