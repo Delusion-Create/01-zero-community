@@ -19,7 +19,7 @@ import java.util.List;
 @ApiModel("登录显示对象")
 @Data
 public class LoginVO {
-    @ApiModelProperty(value = "用户唯一编号", example = "1")
+    @ApiModelProperty(value = "用户唯一编号", example = "30520751775595118592")
     private String id;
 
     @ApiModelProperty(value = "用户名", example = "admin")

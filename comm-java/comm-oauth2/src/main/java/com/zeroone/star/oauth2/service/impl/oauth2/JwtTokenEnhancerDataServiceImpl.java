@@ -21,12 +21,12 @@ import java.util.Map;
 public class JwtTokenEnhancerDataServiceImpl implements JwtTokenEnhancerDataService {
     @Override
     public Map<String, Object> enhance(SecurityUser securityUser) {
-        // 获取数据库用户DO对象
+        // 获取数据库用户DO对象（现在User实体映射到u_user表）
         User user = (User) securityUser.getExtendsObject();
         Map<String, Object> info = new HashMap<>(1);
         // FIXME: 如果要扩展凭证中的负载数据,需要修改这里的代码
-        // 把用户ID设置到JWT中
-        info.put("id", user.getId());
+        // 把用户业务ID（user_id）设置到JWT中
+        info.put("id", user.getUserId());
         return info;
     }
 }
