@@ -13,7 +13,8 @@ public:
 	RepairToDoDO mapper(ResultSet* resultSet) const override
 	{
 		RepairToDoDO data;
-		data.setRepairTypeName(resultSet->getString(1));
+		data.setRepairType(resultSet->getString(1));
+		data.setRepairTypeName(resultSet->getString(2));
 		return data;
 	}
 };
@@ -25,7 +26,8 @@ public:
 	RepairToDoDO mapper(ResultSet* resultSet) const override
 	{
 		RepairToDoDO data;
-		data.setStaffName(resultSet->getString(1));
+		data.setRuStaffId(resultSet->getString(1));
+		data.setStaffName(resultSet->getString(2));
 		return data;
 	}
 };
@@ -42,12 +44,15 @@ public:
 	RepairToDoDO mapper(ResultSet* resultSet) const override
 	{
 		RepairToDoDO data;
-		data.setRepairObjName(resultSet->getString(1));
-		data.setRepairTypeName(resultSet->getString(2));
-		data.setRepairName(resultSet->getString(3));
-		data.setTel(resultSet->getString(4));
-		data.setAppointmentTime(resultSet->getString(5));
-		data.setState(resultSet->getString(6));
+		data.setRepairId(resultSet->getString(1));
+		data.setRepairObjName(resultSet->getString(2));
+		data.setRepairTypeName(resultSet->getString(3));
+		data.setRepairName(resultSet->getString(4));
+		data.setTel(resultSet->getString(5));
+		data.setAppointmentTime(resultSet->getString(6));
+		data.setState(resultSet->getString(7));
+		data.setPreStaffId(resultSet->getString(8));
+		data.setPreStaffName(resultSet->getString(9));
 		return data;
 	}
 };
@@ -79,7 +84,7 @@ public:
 	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<RepairToDoDO>();
-		data->setRuStaffId(resultSet->getString(1));
+		data->setRuStaffName(resultSet->getString(1));
 		return data;
 	}
 };
