@@ -5,9 +5,9 @@
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
 
-import { ExpenseItemSettingFormProps, 费用类型, 合同收费表单_VO, defaultForm } from "./form";
+import { ContracteChargeFormProps, 费用类型, 合同收费表单_VO, defaultForm } from "./form";
 
-const props = defineProps<ExpenseItemSettingFormProps>();
+const props = defineProps<ContracteChargeFormProps>();
 
 /** 默认的表单重置变量 */
 const defaultValues = props.defaultValues as FieldValues & 合同收费表单_VO;

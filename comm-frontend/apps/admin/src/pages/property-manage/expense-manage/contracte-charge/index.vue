@@ -9,10 +9,10 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
-import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
-import ExpenseItemSettingForm from "./components/form.vue";
+import { type ContracteChargeFormProps, defaultForm } from "./components/form";
+import ContracteChargeForm from "./components/form.vue";
 
-const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+const ContracteChargeFormInstance = ref<InstanceType<typeof ContracteChargeForm> | null>(null);
 
 interface 合同收费_列表数据 {
 	合同编号: string;
@@ -213,12 +213,12 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	const title = `${modeText.value}合同收费`;
 
 	/** 表单组件需要的props */
-	const formProps: ExpenseItemSettingFormProps = {
+	const formProps: ContracteChargeFormProps = {
 		form: cloneDeep(defaultForm),
 		defaultValues: cloneDeep(defaultForm),
 	};
 
-	const testEditProps: ExpenseItemSettingFormProps = {
+	const testEditProps: ContracteChargeFormProps = {
 		form: {
 			...defaultForm,
 			费用类型: "物业费",
@@ -248,13 +248,13 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		props,
 
 		contentRenderer: () =>
-			h(ExpenseItemSettingForm, {
-				ref: expenseItemSettingFormInstance,
+			h(ContracteChargeForm, {
+				ref: ContracteChargeFormInstance,
 				...formProps,
 			}),
 
 		async doBeforeClose({ options, index }) {
-			const formComputed = expenseItemSettingFormInstance.value.formComputed;
+			const formComputed = ContracteChargeFormInstance.value.formComputed;
 			await useDoBeforeClose({ defaultValues, formComputed, index, options });
 		},
 
@@ -264,7 +264,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "info",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
-					const formComputed = expenseItemSettingFormInstance.value.formComputed;
+					const formComputed = ContracteChargeFormInstance.value.formComputed;
 					await useDoBeforeClose({ defaultValues, formComputed, index, options });
 				},
 			},
@@ -274,7 +274,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
 					// 手动重置表单
-					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+					ContracteChargeFormInstance.value.plusFormInstance.handleReset();
 				},
 			},
 
@@ -283,7 +283,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// 提交表单时 校验
-					const res = await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit();
+					const res = await ContracteChargeFormInstance.value.plusFormInstance.handleSubmit();
 					if (res) {
 						button.btn.loading = true;
 						await testAsync();
