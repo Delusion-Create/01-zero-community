@@ -1,4 +1,4 @@
-package com.zeroone.star.menumana.service.impl;
+package com.zeroone.star.menumana.mapper;
 
 import com.zeroone.star.menumana.entity.UserMenu;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.AddCommonMenuDTO;

@@ -15,7 +15,7 @@ public interface CommonMenuApis {
      * @param query 查询常用菜单数据对象
      * @return 查询结果
      */
-    JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query) throws Exception;
+    JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query) ;
 
     /**
      * 查询所有菜单组-菜单名称

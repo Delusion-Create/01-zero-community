@@ -19,14 +19,14 @@ public interface ICommonMenuService extends IService<UserMenu> {
      * @return 查询结果
      * @throws Exception
      */
-    PageDTO<CommonMenuDTO> listAllCommonMenu(CommonMenuQuery query) throws Exception;
+    PageDTO<CommonMenuDTO> listAllCommonMenu(CommonMenuQuery query);
 
     /**
      * 根据菜单组id查询
      * @param
      * @return
      */
-    List<MixMenuDTO> listMixMenu() throws Exception;
+    List<MixMenuDTO> listMixMenu() ;
 
     /**
      * 根据mu_id将状态码设置为1（删除）
@@ -40,7 +40,7 @@ public interface ICommonMenuService extends IService<UserMenu> {
      * @param addCommonMenuDTO
      * @return
      */
-    String addMenu(AddCommonMenuDTO addCommonMenuDTO) throws Exception;
+    String addMenu(AddCommonMenuDTO addCommonMenuDTO);
 
 
 }

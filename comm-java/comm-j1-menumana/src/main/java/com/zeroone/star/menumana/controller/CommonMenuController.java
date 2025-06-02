@@ -1,7 +1,7 @@
 package com.zeroone.star.menumana.controller;
 
 import com.zeroone.star.menumana.service.ICommonMenuService;
-import com.zeroone.star.menumana.service.impl.MsCommonMenuMapper;
+import com.zeroone.star.menumana.mapper.MsCommonMenuMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.AddCommonMenuDTO;
 import com.zeroone.star.project.dto.j1.menumana.commonmenu.CommonMenuDTO;
@@ -33,35 +33,20 @@ public class CommonMenuController implements CommonMenuApis {
 
     @ApiOperation(value = "获取常用菜单列表（条件+分页）")
     @GetMapping("/queryall")
-    public JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query)  {
-        try {
-            return JsonVO.success(iCommonMenuService.listAllCommonMenu(query));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    public JsonVO<PageDTO<CommonMenuDTO>> queryCommonMenuList(CommonMenuQuery query) {
+        return JsonVO.success(iCommonMenuService.listAllCommonMenu(query));
     }
 
     @ApiOperation(value = "获取可选菜单下拉列表")
     @GetMapping("/queryname")
     public JsonVO<List<MixMenuDTO>> queryMixMenu() {
-        try {
-            List<MixMenuDTO> mixMenuDTOList = iCommonMenuService.listMixMenu();
-            return JsonVO.success(mixMenuDTOList);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return JsonVO.success(iCommonMenuService.listMixMenu());
     }
 
     @ApiOperation(value = "添加常用菜单")
     @PostMapping("/add")
     public JsonVO<String> addCommonMenu(@RequestBody AddCommonMenuDTO addCommonMenuDTO) {
-        try {
-            String status = iCommonMenuService.addMenu(addCommonMenuDTO);
-            return JsonVO.success(status);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
+        return JsonVO.success(iCommonMenuService.addMenu(addCommonMenuDTO));
     }
 
     @ApiOperation(value = "删除常用菜单")
