@@ -23,6 +23,9 @@ carpayment:
   pay_way: 必填，请选择支付
   description: 说明
   status: 状态
+  owe_id: 欠费主键
+  square_price: 单价
+  additional_amount: 附加费
 
  create:
   create_time: 必填,请填写建帐时间
