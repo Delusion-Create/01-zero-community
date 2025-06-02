@@ -49,15 +49,15 @@ class ExpeSumQuery :public PageQuery
 {
 	DTO_INIT(ExpeSumQuery, PageQuery);
 	//时间
-	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expe_sum.timebegin"));
-	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expe_sum.timeend"));
+	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expesum.timebegin"));
+	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expesum.timeend"));
 
 	//业主名字
-	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("expe_sum.ownerName"));
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("expesum.ownerName"));
 	//房屋编号	
-	API_DTO_FIELD_DEFAULT(String, buildNumber, ZH_WORDS_GETTER("expe_sum.buildNumber"));
+	API_DTO_FIELD_DEFAULT(String, buildNumber, ZH_WORDS_GETTER("expesum.buildNumber"));
 	//业主手机号
-	API_DTO_FIELD_DEFAULT(Float32, ownerPhone, ZH_WORDS_GETTER("expe_sum.ownerPhone"));
+	API_DTO_FIELD_DEFAULT(Float32, ownerPhone, ZH_WORDS_GETTER("expesum.ownerPhone"));
 
 };
 

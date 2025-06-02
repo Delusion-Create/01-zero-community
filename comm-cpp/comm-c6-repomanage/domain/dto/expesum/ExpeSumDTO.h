@@ -78,15 +78,15 @@ class ExpeSumDTO : public oatpp::DTO {
 
 	DTO_INIT(ExpeSumDTO, DTO);
 
-	API_DTO_FIELD_DEFAULT(String, timeBegin, "expe_sum.timebegin");
+	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expesum.timebegin"));
 
-	API_DTO_FIELD_DEFAULT(String, timeEnd, "expe_sum.timeend");
+	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expesum.timeend"));
 
-	API_DTO_FIELD_DEFAULT(String, ownerName, "expe_sum.ownerName");
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("expesum.ownerName"));
 
-	API_DTO_FIELD_DEFAULT(Int64, buildNumber, "expe_sum.buildNumber");
+	API_DTO_FIELD_DEFAULT(Int64, buildNumber, ZH_WORDS_GETTER("expesum.buildNumber"));
 
-	API_DTO_FIELD_DEFAULT(Int64, ownerPhone, "expe_sum.ownerPhone");
+	API_DTO_FIELD_DEFAULT(Int64, ownerPhone, ZH_WORDS_GETTER("expesum.ownerPhone"));
 
 };
 
@@ -95,11 +95,11 @@ class ExpeSumPageDTO : public oatpp::DTO {
 
 	DTO_INIT(ExpeSumPageDTO, DTO)
 
-		API_DTO_FIELD_DEFAULT(oatpp::List<oatpp::Object<ExpeSumDTO>>, records, "expe_sum.records")
-		API_DTO_FIELD_DEFAULT(Int32, pageIndex, "common.pageIndex")
-		API_DTO_FIELD_DEFAULT(Int32, pageSize, "common.pageSize")
-		API_DTO_FIELD_DEFAULT(Int32, totalPages, "common.totalPages")
-		API_DTO_FIELD_DEFAULT(Int64, totalRecords, "common.totalRecords")
+		API_DTO_FIELD_DEFAULT(oatpp::List<oatpp::Object<ExpeSumDTO>>, records, ZH_WORDS_GETTER("expesum.records"))
+		API_DTO_FIELD_DEFAULT(Int32, pageIndex, ZH_WORDS_GETTER("common.pageIndex"))
+		API_DTO_FIELD_DEFAULT(Int32, pageSize, ZH_WORDS_GETTER("common.pageSize"))
+		API_DTO_FIELD_DEFAULT(Int32, totalPages, ZH_WORDS_GETTER("common.totalPages"))
+		API_DTO_FIELD_DEFAULT(Int64, totalRecords, ZH_WORDS_GETTER("common.totalRecords"))
 };
 
 #include OATPP_CODEGEN_END(DTO)
