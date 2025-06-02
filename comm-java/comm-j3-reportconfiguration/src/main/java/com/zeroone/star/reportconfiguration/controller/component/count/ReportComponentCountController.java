@@ -36,9 +36,9 @@ public class ReportComponentCountController implements ReportComponentCountApis 
     @ApiOperation(value = "查询报表组件底层统计列表")
     @GetMapping("/query-count")
     @Override
-    public JsonVO<PageDTO<CountDTO>> queryCount(PageDTO pageDTO) {
+    public JsonVO<PageDTO<CountDTO>> queryCount(PageDTO pageDTO, String componentId) {
         // 调用Service层方法获取分页数据
-        PageDTO<RCCCFooter> footerPageDTO = countService.listCoountFooterList(pageDTO);
+        PageDTO<RCCCFooter> footerPageDTO = countService.listCoountFooterList(pageDTO, componentId);
         
         // 创建返回的DTO对象
         PageDTO<CountDTO> result = new PageDTO<>();
@@ -50,11 +50,11 @@ public class ReportComponentCountController implements ReportComponentCountApis 
         List<CountDTO> dtoList = new ArrayList<>();
         for (RCCCFooter footer : footerPageDTO.getRows()) {
             CountDTO dto = new CountDTO();
-            dto.setFooter_Id(footer.getFooterId());
-            dto.setComponent_Id(footer.getComponentId());
+            dto.setFooterId(footer.getFooterId());
+            dto.setComponentId(footer.getComponentId());
             dto.setName(footer.getName());
             dto.setQueryModel(footer.getQueryModel());
-            dto.setFooter_Description(footer.getRemark());
+            dto.setFooterDescription(footer.getRemark());
             dtoList.add(dto);
         }
         result.setRows(dtoList);
@@ -96,9 +96,9 @@ public class ReportComponentCountController implements ReportComponentCountApis 
     @ApiOperation(value = "删除报表组件底层统计")
     @DeleteMapping("/remove-count")
     @Override
-    public JsonVO<String> removeCount(String countID) {
+    public JsonVO<String> removeCount(String footerID) {
         // 调用Service层方法删除数据
-        boolean success = countService.deleteCondition(countID);
+        boolean success = countService.deleteCondition(footerID);
         
         // 根据操作结果返回
         if (success) {
