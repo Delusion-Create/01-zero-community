@@ -20,6 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "house/HouseController.h"
+#include "housefile/HouseFileController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -53,6 +54,7 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(HouseController);
+	ROUTER_SIMPLE_BIND(HouseFileController);
 }
 
 #ifdef HTTP_SERVER_DEMO
