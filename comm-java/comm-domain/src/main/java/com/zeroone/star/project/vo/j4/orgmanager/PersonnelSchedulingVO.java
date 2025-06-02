@@ -16,9 +16,6 @@ public class PersonnelSchedulingVO {
     @ApiModelProperty(value = "员工姓名", example = "张三")
     private String staffName;
 
-    @ApiModelProperty(value = "排班月份", example = "2025-06")
-    private String scheduleMonth;
-
     @ApiModelProperty(value = "排班详情（日期->排班信息映射）")
     private Map<String, String> scheduleDetails;
 
@@ -27,7 +24,4 @@ public class PersonnelSchedulingVO {
 
     @ApiModelProperty(value = "排班信息", example = "白班 09:00-18:00")
     private String scheduleTime;
-
-    @ApiModelProperty(value = "工作日类型", example = "工作日")
-    private String workdayType;
 }
