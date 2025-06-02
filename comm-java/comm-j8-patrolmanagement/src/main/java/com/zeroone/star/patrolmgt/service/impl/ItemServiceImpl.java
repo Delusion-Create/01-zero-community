@@ -1,9 +1,12 @@
 package com.zeroone.star.patrolmgt.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.patrolmgt.entity.RenYiFei_InspectionItem;
-import com.zeroone.star.patrolmgt.mapper.ItemMapper;
+import com.zeroone.star.patrolmgt.entity.RenYiFei_SCommunity;
+import com.zeroone.star.patrolmgt.mapper.CommunityMapper;
+import com.zeroone.star.patrolmgt.mapper.InspectionItemMapper;
 import com.zeroone.star.patrolmgt.service.ItemService;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.AddItemDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.ItemDTO;
@@ -14,18 +17,27 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 
 @Service
-public class ItemServiceImpl extends ServiceImpl<ItemMapper, RenYiFei_InspectionItem> implements ItemService{
+public class ItemServiceImpl extends ServiceImpl<InspectionItemMapper, RenYiFei_InspectionItem> implements ItemService{
     @Resource
-    private ItemMapper itemMapper;
-
+    private InspectionItemMapper inspectionItemMapper;
+    @Resource
+    private CommunityMapper communityMapper;
     @Override
     @Transactional//开启事务
     public JsonVO<String> saveItem(AddItemDTO addItemDTO) {
+        String communityId = addItemDTO.getCommunityId();
+        // 判断这个社区id是否在数据库中
+        LambdaQueryWrapper<RenYiFei_SCommunity> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RenYiFei_SCommunity::getCommunityId, communityId);
+        Long communityIdNum = communityMapper.selectCount(wrapper);
+        if(communityIdNum != 1){
+            return JsonVO.fail("失败");
+        }
         RenYiFei_InspectionItem inspectionItem = new RenYiFei_InspectionItem();
         BeanUtil.copyProperties(addItemDTO,inspectionItem,false);
-        int result = itemMapper.insert(inspectionItem);
+        int result = inspectionItemMapper.insert(inspectionItem);
         if(result !=1){
-            return JsonVO.fail("不知道什么原因添加巡检项目失败");
+            return JsonVO.fail("添加失败");
         }
         return JsonVO.success("添加成功");
     }
@@ -33,11 +45,19 @@ public class ItemServiceImpl extends ServiceImpl<ItemMapper, RenYiFei_Inspection
     @Override
     @Transactional
     public JsonVO<String> updateItem(ItemDTO itemDTO) {
+        String communityId = itemDTO.getCommunityId();
+        // 判断这个社区id是否在数据库中
+        LambdaQueryWrapper<RenYiFei_SCommunity> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RenYiFei_SCommunity::getCommunityId, communityId);
+        Long communityIdNum = communityMapper.selectCount(wrapper);
+        if(communityIdNum != 1){
+            return JsonVO.fail("失败");
+        }
         RenYiFei_InspectionItem inspectionItem = new RenYiFei_InspectionItem();
         BeanUtil.copyProperties(itemDTO,inspectionItem,false);
-        int result = itemMapper.updateById(inspectionItem);
+        int result = inspectionItemMapper.updateById(inspectionItem);
         if(result !=1){
-            return JsonVO.fail("不知道什么原因更新对象失败");
+            return JsonVO.fail("更新失败");
         }
         return JsonVO.success("更新成功");
     }
@@ -45,9 +65,9 @@ public class ItemServiceImpl extends ServiceImpl<ItemMapper, RenYiFei_Inspection
     @Override
     @Transactional
     public JsonVO<String> removeItem(String itemId) {
-        int result = itemMapper.deleteById(itemId);
+        int result = inspectionItemMapper.deleteById(itemId);
         if(result !=1){
-            return JsonVO.fail("不知道什么原因删除对象失败");
+            return JsonVO.fail("删除失败");
         }
         return JsonVO.success("删除成功");
     }

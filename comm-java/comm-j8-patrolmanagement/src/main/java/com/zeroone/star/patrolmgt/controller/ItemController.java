@@ -10,7 +10,6 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
-
 import javax.annotation.Resource;
 
 /**
@@ -35,8 +34,8 @@ public class ItemController implements ItemApis {
         if(addItemDTO==null){
             return JsonVO.fail("添加对象不能为空");
         }
-        if(addItemDTO.getCommunityId()==null || addItemDTO.getItemName()==null || addItemDTO.getRemark()==null
-                ||addItemDTO.getCommunityId().isEmpty() || addItemDTO.getItemName().isEmpty() || addItemDTO.getRemark().isEmpty()){
+        if(isNullOrEmpty(addItemDTO.getCommunityId()) || isNullOrEmpty(addItemDTO.getItemName())
+                || isNullOrEmpty(addItemDTO.getRemark())){
             return JsonVO.fail("添加对象时属性不能为null或者是空字符串");
         }
         return itemService.saveItem(addItemDTO);
@@ -54,6 +53,10 @@ public class ItemController implements ItemApis {
         if(itemDTO==null){
             return JsonVO.fail("修改对象不能为空");
         }
+        if(isNullOrEmpty(itemDTO.getCommunityId()) || isNullOrEmpty(itemDTO.getItemName())
+                || isNullOrEmpty(itemDTO.getRemark())|| isNullOrEmpty(itemDTO.getItemId())){
+            return JsonVO.fail("添加对象时属性不能为null或者是空字符串");
+        }
         return itemService.updateItem(itemDTO);
     }
 
@@ -68,8 +71,17 @@ public class ItemController implements ItemApis {
     @Override
     public JsonVO<String> removeItem(@PathVariable("itemId")String itemId) {
         if(StringUtils.isBlank(itemId)){
-            return JsonVO.fail("没有传输正确的主键");
+            return JsonVO.fail("没有传输正确的值");
         }
         return itemService.removeItem(itemId);
+    }
+
+    /**
+     * 判断前端传来的数据是否是null或者空字符串
+     * @param str
+     * @return
+     */
+    private boolean isNullOrEmpty(final CharSequence  str){
+        return str == null || str.length() == 0;
     }
 }
