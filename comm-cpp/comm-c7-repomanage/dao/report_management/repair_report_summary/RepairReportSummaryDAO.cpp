@@ -46,7 +46,7 @@ std::string RepairReportSummaryDAO::queryConditionBuilder(const RepairReportSumm
 std::list<RepairReportSummaryDO> RepairReportSummaryDAO::selectWithPage(const RepairReportSummaryQuery::Wrapper& query) {
 	SqlParams params;
 	
-	string sql = //"SET @row_num = 0; "   @row_num : = @row_num + 1 AS summaryId,  
+	string sql = ////"SET @row_num = 0; "   @row_num : = @row_num + 1 AS summaryId,  
 		" SELECT t.staffId, t.staffName, "
 		" t.deal, t.sendList, t.transferList, t.chargeback, t.returnVisit, t.finish, t.examineValue "
 		" FROM( "
@@ -86,3 +86,6 @@ uint64_t RepairReportSummaryDAO::count(const RepairReportSummaryQuery::Wrapper& 
 	// Ö´ÐÐ²éÑ¯
 	return sqlSession->executeQueryNumerical(sql, params);
 }
+
+
+
