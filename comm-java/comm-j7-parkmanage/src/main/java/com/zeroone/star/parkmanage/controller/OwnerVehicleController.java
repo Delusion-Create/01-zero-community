@@ -386,20 +386,32 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @DeleteMapping("/remove-owner-vehicle")
     public JsonVO<String> removeOwnerVehicle(String carId) {
-        return null;
+        String res = ownerVehicleService.removeVehicle(carId);
+        if(res.equals("删除车辆成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
 
     @ApiOperation(value = "释放车位")
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @PutMapping("/release-parking-space")
     public JsonVO<String> modifyOwnerVehicleByReleaseParkingSpace(String carId) {
-        return null;
+        String res = ownerVehicleService.updateOwnerVehicleByReleaseParkingSpace(carId);
+        if(res.equals("释放车位成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
 
     @ApiOperation(value = "续租车位")
     @PutMapping("/renew-parking-space-lease")
     public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(@RequestBody RenewParkingSpaceLeaseDTO dto) {
-        return null;
+        String res = ownerVehicleService.updateOwnerVehicleByRenewParkingSpaceLease(dto);
+        if(res.equals("续租车位成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
     @ApiOperation(value = "修改成员车辆")
     @PutMapping("modify-owner-vehicle")
