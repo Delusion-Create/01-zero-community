@@ -1,22 +1,4 @@
 #pragma once
-/*
- Copyright Zero One Star. All rights reserved.
-
- @Author: awei
- @Date: 2022/10/25 10:59:38
-
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
-
-	  https://www.apache.org/licenses/LICENSE-2.0
-
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
-*/
 #ifndef _REPAIR_REPORT_SUMMARY_DTO_
 #define _REPAIR_REPORT_SUMMARY_DTO_
 #include "../../GlobalInclude.h"
@@ -30,10 +12,10 @@ class RepairReportSummaryDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReportSummaryDTO, DTO);
 	//报修编号
-	DTO_FIELD(Int32, repairId);
-	DTO_FIELD_INFO(repairId) {
+	/*DTO_FIELD(Int32, summaryId);
+	DTO_FIELD_INFO(summaryId) {
 		info->description = ZH_WORDS_GETTER("repair.summary.id");
-	}
+	}*/
 	//员工ID
 	API_DTO_FIELD_DEFAULT(String, staffId, ZH_WORDS_GETTER("repair.staff.id"));
 	//员工姓名
@@ -51,7 +33,10 @@ class RepairReportSummaryDTO : public oatpp::DTO
 	//已完结(条)
 	API_DTO_FIELD_DEFAULT(Int32, finish, ZH_WORDS_GETTER("repair.list.finish"));
 	//员工评分
-	API_DTO_FIELD_DEFAULT(Int32, staffGrade, ZH_WORDS_GETTER("repair.staff.grade"));
+	API_DTO_FIELD_DEFAULT(String, examineValue, ZH_WORDS_GETTER("repair.staff.grade"));
+	//数据状态
+	//API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("repair.list.deal"));
+
 };
 
 /**

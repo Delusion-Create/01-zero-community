@@ -27,7 +27,9 @@ public:
 	uint64_t count(const RepairReportSummaryQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<RepairReportSummaryDO> selectWithPage(const RepairReportSummaryQuery::Wrapper& query);
-	
+	//导出所有数据
+	std::list<RepairReportSummaryDO> listAllDO();
+	/*
 	// 通过创建开始时间查询数据
 	PtrRepairReportSummaryDO selectByCreateBeginTime(std::string createBeginTime);
 	// 通过创建结束时间查询数据
@@ -42,6 +44,7 @@ public:
 	PtrRepairReportSummaryDO selectByStaffName(std::string staffName);
 	// 通过选择状态查询数据
 	PtrRepairReportSummaryDO selectByState(std::string state);
+	*/
 };
 #endif // !_REPAIR_REPORT_SUMMARY_DAO_
 
