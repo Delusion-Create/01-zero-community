@@ -12,9 +12,9 @@ public interface IInspectionPointService
 
     /**
      * 删除巡检点信息
-     * 
+     *
      * @param inspectionId 巡检点主键
      * @return 结果
      */
-    public String deleteInspectionPointByInspectionId(String inspectionId);
+    public int deleteInspectionPointByInspectionId(String inspectionId);
 }

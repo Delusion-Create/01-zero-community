@@ -107,7 +107,13 @@ public class PointController implements PointApis { // 类名修改为 PointCont
     @ApiImplicitParam(name = "inspectionId", value = "巡检点id", required = true, dataType = "String")
     @Override
     public JsonVO<String> removePoint(String inspectionId){
-        return JsonVO.success(inspectionPointService.deleteInspectionPointByInspectionId(inspectionId));
+        int success = inspectionPointService.deleteInspectionPointByInspectionId(inspectionId);
+        if (success == 1){
+            return JsonVO.success("删除检查点成功");
+        }else{
+            return JsonVO.fail("删除检查点失败");
+        }
+
     }
 
     @Resource
