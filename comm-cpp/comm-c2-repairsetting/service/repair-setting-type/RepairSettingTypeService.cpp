@@ -53,7 +53,7 @@ bool RepairSettingService::RepairSettingTypeModifyData(const RepairSettingModify
 {
 	// 组装DO数据
 	RepairSettingDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Remark, remark);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, SettingId, setting_id, RepairTypeName, repair_type_name, RepairSettingType, repair_setting_type, RepairWay, repair_way, PublicArea, public_area, IsShow, is_show, NotifyWay, notify_way, ReturnVisitFlag, return_visit_flag, Remark, remark);
 	// 执行数据修改
 	RepairSettingDAO dao;
 	return dao.RepairSettingTypeModify_r_repair_setting(data) == 1;

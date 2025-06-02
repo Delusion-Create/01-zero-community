@@ -22,6 +22,9 @@ public://定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义类型名称查询参数描述
+		
+		// 小区名称
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairsetting.repair-controller.coid"), ZH_WORDS_GETTER("repairsetting.repair-controller.cid"), true);
 		// 类型名称
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type_name", ZH_WORDS_GETTER("repairsetting.repair-controller.outtypename"), ZH_WORDS_GETTER("repairsetting.repair-controller.typename"), false);
 		// 派单方式 100 抢单 200 指派 300 轮训

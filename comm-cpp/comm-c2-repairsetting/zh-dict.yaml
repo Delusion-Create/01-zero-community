@@ -71,6 +71,8 @@ repairsetting:
     id: T 非房屋 F 房屋
     outvisit: 是否回访
     visit: 001 都不回访 002 已评价不回访 003 都回访
+    coid: 小区id
+    cid: 小区id 如 2024022154856948
   repair-worker-name:
     repair-type: 维修类型id 
     repair-type-name: 维修类型名称 
