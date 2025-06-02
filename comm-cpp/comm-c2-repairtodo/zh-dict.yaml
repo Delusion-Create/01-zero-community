@@ -53,26 +53,29 @@
     repair_type: 报修类型ID
 
     finish_context: 办结处理意见
-    res_id: 商品ID
+    res_id: 商品ID(先检查是否需要用料，如有需要，则给出用料ID)
     res_count: 商品数量
     is_material: 是否使用材料
     pay_type: 支付方式
     price: 价格
-    total_price: 总价
+    total_price: 总价(如果是房屋报修则需要房间ID，否则不需要)
 
 
     materials: 商品材料列表
     material_id: 商品材料ID
     material_name: 商品材料名称
     material_count: 商品材料数量
-    material_one_price: 商品材料单价
-    material_unit: 商品材料单位
+    material_unit: 商品材料单位 (如果是房屋报修则需要房间ID，否则不需要)
     material_specification: 商品材料规格
 
-    material_total_price: 材料总价
+    material_total_price: 材料总价(如果是房屋报修则需要，否则不需要)
     is_use_material: 是否使用材料
     repair_after_photo_path: 维修后照片路径
     repair_before_photo_path: 维修前照片路径
+    room_id: 房间ID (如果是房屋报修则需要房间ID，否则不需要)
+
+
+
 
     community_id_default: 需要传入账户id作为查询的参数，如：2025052665960005
     staff_id_default: 需要传入员工id作为查询的参数，如：302025052626190081
@@ -84,12 +87,11 @@
     state_default: 请输入报修状态（如：接单）
 
     res_id_default: 请输入资源ID（如：102025052701090065）
-    
-    res_id_example: 852025053098610026(先检查是否需要用料，如有需要，则给出用料ID)
+
     res_count_example: 1(用料数量)
     pay_type_example: 微信转账
 
-    total_price_example: 1000(总价)
+
 
     material_name_example: 电池
     material_unit_example: 个
@@ -99,9 +101,11 @@
     context_update_example: 我就要改单
     staff_name_example: 张三
 
+
   pay:
     type1: 现金
     type2: 微信转账
     type3: 微信公众号
     type4: 支付宝
-    
+    discribe1: 待支付
+    discribe2: 元

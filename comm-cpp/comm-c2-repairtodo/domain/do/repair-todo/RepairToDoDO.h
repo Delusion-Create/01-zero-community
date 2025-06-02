@@ -164,23 +164,7 @@ class RepairToDoDO
 
 	// 用户ID
 	CC_SYNTHESIZE(string, user_id, UserId);
-	//CREATE TABLE `resource_store_use_record` (
-	//	`rsur_id` varchar(30) NOT NULL COMMENT '使用记录id',
-	//	`repair_id` varchar(30) NOT NULL COMMENT '报修id',
-	//	`res_id` varchar(30) NOT NULL COMMENT '物品资源id',
-	//	`b_id` varchar(30) DEFAULT '-1' COMMENT '业务ID',
-	//	`community_id` varchar(30) NOT NULL COMMENT '小区id',
-	//	`store_id` varchar(30) NOT NULL COMMENT '商户id',
-	//	`quantity` varchar(100) NOT NULL COMMENT '数量',
-	//	`unit_price` decimal(10, 2) DEFAULT NULL COMMENT '单价',
-	//	`status_cd` varchar(12) NOT NULL DEFAULT '0' COMMENT '状态',
-	//	`create_user_id` varchar(30) NOT NULL COMMENT '创建用户的id',
-	//	`create_user_name` varchar(255) NOT NULL COMMENT '创建人',
-	//	`create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-	//	`remark` varchar(255) DEFAULT NULL COMMENT '备注',
-	//	`resource_store_name` varchar(255) DEFAULT NULL COMMENT '商品名称',
-	//	`state` varchar(30) DEFAULT NULL COMMENT '物品使用类型  1001 报废回收   2002 工单损耗   3003 公用损耗 '
-	//	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb3;
+
 	// 使用记录ID
 	CC_SYNTHESIZE(string, rsur_id, RsurId);
 	// 商户ID
@@ -200,7 +184,14 @@ class RepairToDoDO
 	// 物品使用类型
 	CC_SYNTHESIZE(string, record_state, RecordState);
 
+	//房间ID
+	CC_SYNTHESIZE(string, room_id, RoomId);
 
+	//业主ID
+	CC_SYNTHESIZE(string, owner_id, OwnerId);
+	//业主名称
+	CC_SYNTHESIZE(string, owner_name, OwnerName);
+	
 
 public:
 	RepairToDoDO() {

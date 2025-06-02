@@ -288,7 +288,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 	SnowFlake snowFlake(1, 1);
 	// 组装修改DO数据
 	RepairToDoDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairId, repair_id,PayType, pay_type, IsMaterial, is_material,TotalPrice, total_price, Context, context);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairId, repair_id,PayType, pay_type, IsMaterial, is_material,TotalPrice, total_price, Context, context,RoomId,room_id);
 	// 获取维修前照片路径列表
 	auto photoPaths = dto->repair_before_photo_path;
 	// 获取维修后照片路径列表
@@ -344,7 +344,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			string repair_materials, repair_fee;
 			for (const auto& item : materialList) {
 				repair_materials += item->material_name + "*" + to_string(item->material_count) + ";";
-				repair_fee += item->material_price + "*" + to_string(item->material_count) + ";";
+				repair_fee += to_string(item->material_price) + "*" + to_string(item->material_count) + ";";
 			}
 			data.setRepairMaterials(repair_materials);
 			data.setRepairFee(repair_fee);
@@ -417,6 +417,8 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		insert_data2.setPayType(select_repair_pool->getPayType());
 
 		dao.noroom_update_repair_user_finish(data);
+
+
 		if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type1")) {
 			data.setPayType("1");
 		}else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type2")) {
@@ -432,10 +434,31 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		dao.room_update_repair_pool_finish(data);
 		dao.noroom_insert_business_repair_user_finish(insert_data1);
 
+
+		insert_data1.setRuId(to_string(snowFlake.nextId()));
+
+		insert_data1.setBId(to_string(snowFlake.nextId()));
+		insert_data1.setRuState("10009");
+		string TotalPrice;
+		TotalPrice += ZH_WORDS_GETTER("repairtodo.pay.discribe1") + dto->total_price + ZH_WORDS_GETTER("repairtodo.pay.discribe2");
+
+		insert_data1.setContext(TotalPrice);
+		auto select_owner_id = dao.select_owner_id_by_room_id(data.getRoomId());
+		auto select_owner_name = dao.select_owner_name_by_owner_id(select_owner_id.getOwnerId());
+		insert_data1.setRuStaffId(select_owner_id.getOwnerId());
+		insert_data1.setRuStaffName(select_owner_name.getOwnerName());
+		insert_data1.setPreStaffId(select_data->getRuStaffId());
+		insert_data1.setPreStaffName(select_data->getRuStaffName());
+		insert_data1.setPreRuId(select_data->getRuId());
+		//insert_data1.setEndTime(nullptr);
+		dao.insert_repair_user_modify(insert_data1);
+
+		dao.noroom_insert_business_repair_user_finish(insert_data1);
+
 		dao.noroom_insert_business_repair_pool_finish(insert_data2);
-		insert_data2.setMaintenanceType(data.getAppointmentTime());
+		insert_data2.setMaintenanceType(data.getMaintenanceType());
 		insert_data2.setRepairMaterials(data.getRepairMaterials());
-		insert_data2.setState("1800");
+		insert_data2.setState("1400");
 		insert_data2.setOperate("ADD");
 		insert_data2.setPayType(data.getPayType());
 		insert_data2.setRepairFee(data.getRepairFee());

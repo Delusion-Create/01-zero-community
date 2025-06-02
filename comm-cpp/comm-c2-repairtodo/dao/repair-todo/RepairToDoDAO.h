@@ -57,13 +57,11 @@ public:
 
 
 	//°ì½á²Ù×÷
-
-
-
 	RepairToDoDO select_repair_obj_type_by_repair_id(const std::string RepairId);
 	RepairToDoDO select_resource_by_res_id_user_id(const std::string ResId, const std::string UserId);
+	RepairToDoDO select_owner_name_by_owner_id(const std::string OwnerId);
+	RepairToDoDO select_owner_id_by_room_id(const std::string RoomId);
 
-	
 	int noroom_update_repair_pool_finish(const RepairToDoDO& uObj);
 	int noroom_update_repair_user_finish(const RepairToDoDO& uObj);
 	int update_user_storehouse_finish(const RepairToDoDO& uObj);
@@ -73,7 +71,7 @@ public:
 
 	int insert_file_rel_finish(const RepairToDoDO& iObj);
 	int insert_resource_store_use_record_finish(const RepairToDoDO& iObj);
-
+	int room_insert_repair_user_finish(const RepairToDoDO& iObj);
 
 	int insert_resource_store_use_record2_finish(const RepairToDoDO& iObj);
 	int room_update_repair_pool_finish(const RepairToDoDO& uObj);

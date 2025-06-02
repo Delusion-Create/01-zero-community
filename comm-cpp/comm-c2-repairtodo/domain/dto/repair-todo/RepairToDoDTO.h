@@ -183,10 +183,7 @@ class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 			return v;
 		}());
 
-	// 支付方式
-	API_DTO_FIELD(String, pay_type, ZH_WORDS_GETTER("repairtodo.field.pay_type"), false, ZH_WORDS_GETTER("repairtodo.field.pay_type_example"));
-	// 商品总金额
-	API_DTO_FIELD(String, total_price, ZH_WORDS_GETTER("repairtodo.field.total_price"), false, ZH_WORDS_GETTER("repairtodo.field.total_price_example"));
+
 	// 处理意见
 	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.finish_context"), true, ZH_WORDS_GETTER("repairtodo.field.context_finish_example"));
 
@@ -208,6 +205,13 @@ class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 		list->push_back("D:\\computer practice\\imgs\\repair_after_3.jpg");
 		return list;
 	}());
+
+	// 房间ID
+	API_DTO_FIELD(String, room_id, ZH_WORDS_GETTER("repairtodo.field.room_id"), false, "102025052701090065");
+	// 支付方式
+	API_DTO_FIELD(String, pay_type, ZH_WORDS_GETTER("repairtodo.field.pay_type"), false, ZH_WORDS_GETTER("repairtodo.field.pay_type_example"));
+	// 商品总金额
+	API_DTO_FIELD(String, total_price, ZH_WORDS_GETTER("repairtodo.field.total_price"), false, "2");
 
 };
 

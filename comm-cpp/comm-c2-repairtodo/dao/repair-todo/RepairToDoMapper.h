@@ -213,6 +213,30 @@ public:
 	}
 };
 
+// 办结操作，查询房间业主
+class RepairToDoSelectOwnerIdByRoomIdMapper: public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setOwnerId(resultSet->getString(1));
+		return data;
+	}
+};
+
+// 办结操作，查询业主名称
+class RepairToDoSelectOwnerNameMapper: public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setOwnerName(resultSet->getString(1));
+		return data;
+	}
+};
+
 
 
 #endif // !_REPAIRTODO_MAPPER_

@@ -290,6 +290,20 @@ RepairToDoDO RepairToDoDAO::select_resource_by_res_id_user_id(const std::string 
 	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s%s", ResId, UserId);
 }
 
+RepairToDoDO RepairToDoDAO::select_owner_name_by_owner_id(const std::string OwnerId)
+{
+	string sql = "SELECT `app_user_name` FROM owner_app_user WHERE member_id= ? AND status_cd='0'";
+	RepairToDoSelectOwnerNameMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", OwnerId);
+}
+
+RepairToDoDO RepairToDoDAO::select_owner_id_by_room_id(const std::string RoomId)
+{
+	string sql = "SELECT `owner_id` FROM building_owner_room_rel WHERE room_id= ? AND status_cd='0'";
+	RepairToDoSelectOwnerIdByRoomIdMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", RoomId);
+}
+
 int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
 	string sql = "UPDATE `r_repair_pool` SET `state`='1800',maintenance_type = ?,repair_materials = ? WHERE `repair_id`=?";
@@ -298,7 +312,7 @@ int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
 
 int RepairToDoDAO::room_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
-	string sql = "UPDATE `r_repair_pool` SET `state`='1800',maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
+	string sql = "UPDATE `r_repair_pool` SET `state`='1400',maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s", uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
 }
 
@@ -382,6 +396,19 @@ int RepairToDoDAO::insert_resource_store_use_record_finish(const RepairToDoDO& i
 	);
 }
 
+int RepairToDoDAO::room_insert_repair_user_finish(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `r_repair_user` (`ru_id`, `repair_id`, `b_id`, `community_id`, "
+		"create_time, state,context, status_cd, staff_id, staff_name, pre_staff_id, "
+		"pre_staff_name, start_time, repair_event, pre_ru_id) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'payUser', ?)";
+
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
+		iObj.getCreateTime(), iObj.getRuState(),iObj.getContext(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
+		iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(),
+		iObj.getStartTime(), iObj.getPreRuId());
+}
 
 int RepairToDoDAO::insert_resource_store_use_record2_finish(const RepairToDoDO& iObj) {
 	string sql = "INSERT INTO `resource_store_use_record` "
