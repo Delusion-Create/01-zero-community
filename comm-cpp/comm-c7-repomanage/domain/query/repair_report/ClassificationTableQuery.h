@@ -25,6 +25,10 @@ class ClassificationTableQuery : public PageQuery
 	DTO_FIELD_INFO(type_count) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.num");
 	}
+	DTO_FIELD(String, community_id);
+	DTO_FIELD_INFO(community_id) {
+		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.community_id");
+	}
 	DTO_FIELD(String,start_date);
 	DTO_FIELD_INFO(start_date) {
 		info->description = ZH_WORDS_GETTER("repair_report.classificationtable.start_date");
