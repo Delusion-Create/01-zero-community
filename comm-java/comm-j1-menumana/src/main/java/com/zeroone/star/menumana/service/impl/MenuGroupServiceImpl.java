@@ -77,8 +77,7 @@ public class MenuGroupServiceImpl extends ServiceImpl<MenuGroupMapper, MenuGroup
     public boolean addMenuGroup(MenuGroupDTO menuGroupDTO) {
         MenuGroup menuGroup = new MenuGroup();
         BeanUtil.copyProperties(menuGroupDTO, menuGroup);
-        boolean save = save(menuGroup);
-        return save;
+        return save(menuGroup);
     }
 
     /**
@@ -92,8 +91,7 @@ public class MenuGroupServiceImpl extends ServiceImpl<MenuGroupMapper, MenuGroup
     public boolean updateMenuGroup(String gId, MenuGroupDTO menuGroupDTO) {
         MenuGroup menuGroup = new MenuGroup();
         BeanUtil.copyProperties(menuGroupDTO, menuGroup);
-        boolean update = update(menuGroup, new LambdaQueryWrapper<MenuGroup>().eq(MenuGroup::getGId, gId));
-        return update;
+        return update(menuGroup, new LambdaQueryWrapper<MenuGroup>().eq(MenuGroup::getGId, gId));
     }
 
     /**
@@ -104,7 +102,6 @@ public class MenuGroupServiceImpl extends ServiceImpl<MenuGroupMapper, MenuGroup
      */
     @Override
     public boolean deleteMenuGroupById(String gId) {
-        boolean b = removeById(gId);
-        return b;
+        return removeById(gId);
     }
 }
