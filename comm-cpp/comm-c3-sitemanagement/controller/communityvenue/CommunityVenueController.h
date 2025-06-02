@@ -62,6 +62,7 @@ public:
 
 private:
     CommunityVenuePageJsonVO::Wrapper execQueryVenue(const CommunityVenueQuery::Wrapper& query);
+    CommunityVenueJsonVO::Wrapper execQueryById(const String& id);
     StringJsonVO::Wrapper execAddVenue(const CommunityVenueAddDTO::Wrapper& dto, const PayloadDTO& payload);
     StringJsonVO::Wrapper execModifyVenue(const CommunityVenueModifyDTO::Wrapper& dto, const PayloadDTO& payload);
     ListJsonVO<String>::Wrapper execDeleteVenue(const List<String>& ids);

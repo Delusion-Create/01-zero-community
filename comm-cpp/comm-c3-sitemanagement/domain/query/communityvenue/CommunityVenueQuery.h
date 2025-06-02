@@ -10,12 +10,16 @@
 
 /**
  * 场馆分页查询对象
- * 当前页面只支持按名称模糊查询
+
  */
 class CommunityVenueQuery : public PageQuery {
 public:
     DTO_INIT(CommunityVenueQuery, PageQuery);
 
+    DTO_FIELD(String, id);
+    DTO_FIELD_INFO(id) {
+        info->description = ZH_WORDS_GETTER("venue.field.id");
+    }
     /* 场馆名称 */
     DTO_FIELD(String, name);
     DTO_FIELD_INFO(name) {
