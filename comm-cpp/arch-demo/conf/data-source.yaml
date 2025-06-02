@@ -1,14 +1,15 @@
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/test?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://192.168.182.130:3306/test?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
-    password: Yp15721806402
+    password: ttt050202@
     druid:
      max-active: 5
   redis:
-    host: 127.0.0.1
+<<<<<<< c1
+    host: 192.168.133.132
     port: 6379
     password: Yp15721806402
   data:
     mongodb:
-      uri: mongodb://awei:123456@192.168.220.128:27017/firstDb
+      uri: mongodb://awei:123456@192.168.20.130:27017/firstDb

@@ -84,7 +84,7 @@ public:
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, SampleQuery, queryParams);
 		// 呼叫执行函数响应结果
-		return execExportSample(userQuery);
+		return execExportSample(userQuery); 
 	}
 
 	
@@ -123,16 +123,17 @@ public:
 private:
 	// 3.3 演示分页查询数据
 	SamplePageJsonVO::Wrapper execQuerySample(const SampleQuery::Wrapper& query);
-	// 3.3 演示ID查询数据
-	SampleJsonVO::Wrapper execQueryById(const String& id);
-	// 3.3 演示导出数据
-	std::shared_ptr<OutgoingResponse> execExportSample(const SampleQuery::Wrapper& query);
 	// 3.3 演示新增数据
 	StringJsonVO::Wrapper execAddSample(const SampleAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.3 演示修改数据
 	StringJsonVO::Wrapper execModifySample(const SampleDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.3 演示删除数据
 	ListJsonVO<String>::Wrapper execRemoveSample(const List<String>& ids);
+
+	// 3.3 演示ID查询数据
+	SampleJsonVO::Wrapper execQueryById(const String& id);
+	// 3.3 演示导出数据
+	std::shared_ptr<OutgoingResponse> execExportSample(const SampleQuery::Wrapper& query);
 	// 3.3 测试声明式服务调用1
 	SampleJsonVO::Wrapper execQueryOne(const String& id, const PayloadDTO& payload);
 	// 3.3 测试声明式服务调用2
