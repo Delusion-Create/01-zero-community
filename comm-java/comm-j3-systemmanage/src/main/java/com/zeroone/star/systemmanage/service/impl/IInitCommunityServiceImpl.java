@@ -21,6 +21,7 @@ import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, SCommunityDO> implements IInitCommunityService {
@@ -107,8 +108,11 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             dto.setCommunityId(record.getCommunityId());
             dto.setName(record.getName());
             dto.setCityCode(record.getCityCode());
-            dto.setState(record.getState());
+            String state = record.getState();
+            dto.setState(state);
             dto.setNearbyLandmarks(record.getNearbyLandmarks());
+            dto.setStateText(state.equals("1100") ? InitializedCommunityDTO.REVIEW_COMPLETED :
+                    state.equals("1000") ? InitializedCommunityDTO.AWAITING_REVIEW : InitializedCommunityDTO.REVIEW_REJECTED);
             rows.add(dto);
         }
         pageDTO.setRows(rows);
@@ -149,7 +153,8 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             } else if (!user.getPassword().equals(md5Pwd)) {
                 return JsonVO.fail("初始化时输入的密码不正确，初始化失败！");
             } else {
-                stringRedisTemplate.opsForValue().set(userId+PASSWD_SALT, password);
+                //设置30分钟过期
+                stringRedisTemplate.opsForValue().set(userId+PASSWD_SALT, password,60 * 30, TimeUnit.SECONDS);
             }
             System.out.println("========未通过缓存==========");
         } else {
