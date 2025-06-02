@@ -153,7 +153,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 interface 业主车辆_列表查询_VO {
 	车牌号?: string;
 	车位编号?: string;
-	车位状态?: string; //必填？是否要去掉问号
+	车位状态?: string;
 	业主名称?: string;
 	联系方式?: string;
 	成员车牌号?: string;
@@ -283,13 +283,17 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	const testEditProps: OwnerVehicleFormProps = {
 		form: {
 			...defaultForm,
-			名称: "0011物业",
-			地址: "01星球",
-			电话: "12345667890",
-			公司法人: "东东哥",
-			成立日期: "2024-6-01",
-			地标: "C++大楼",
-			开通小区: "",
+			车牌号: "沪A88888",
+			汽车品牌: "小米SU7",
+			车类型: "家用小汽车",
+			颜色: "白色",
+			车牌类型: "内部车",
+			开始时间: "2025-06-01",
+			结束时间: "2025-06-03",
+			业主: "20250530业主",
+			车位: "56-12",
+			业主车辆: "是",
+			备注: "测试",
 		},
 		// @ts-ignore
 		defaultValues: cloneDeep(row),
