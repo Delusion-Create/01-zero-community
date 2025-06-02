@@ -1,5 +1,6 @@
 package com.zeroone.star.patrolmgt.controller;
 
+import com.zeroone.star.patrolmgt.service.IInspectionItemService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.ItemApis;
 import com.zeroone.star.project.j8.patrolmgt.item.query.ItemQuery;
@@ -32,19 +33,22 @@ import javax.annotation.Resource;
 @Api(tags = "巡检项目")
 public class ItemController implements ItemApis {
 
+    @Resource
+    IInspectionItemService service;
+    
     @Override
     @GetMapping("/query-item-name-list")
     @ApiOperation(value = "获取巡检项目名称列表")
     @ApiImplicitParam(name = "communityId", value = "小区编号", required = true, dataType = "String", paramType = "query")
     public JsonVO<PageDTO<ItemVO>> listItem(@RequestParam String communityId) {
-        return JsonVO.success(null);
+        return JsonVO.success(service.listItem(communityId));
     }
 
     @Override
     @GetMapping("/query-item-list")
     @ApiOperation(value = "获取巡检项目列表（条件＋分页）")
     public JsonVO<PageDTO<ItemVO>> queryItemList(ItemQuery query) {
-        return JsonVO.success(null);
+        return JsonVO.success(service.queryItemList(query));
     }
 
     @Resource

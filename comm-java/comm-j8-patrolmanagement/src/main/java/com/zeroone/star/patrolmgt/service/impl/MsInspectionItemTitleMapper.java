@@ -6,6 +6,10 @@ import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitle
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleDTO;
 import org.mapstruct.Mapper;
 
+import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
+import org.mapstruct.Mapper;
+
 @Mapper(componentModel = "spring")
 public interface MsInspectionItemTitleMapper {
     /**
@@ -39,4 +43,13 @@ public interface MsInspectionItemTitleMapper {
      * @return 转换结果
      */
     TangSenQuan_InspectionItemTitle dtoToDo(InspectionTitleDTO dto);
+
+    /**
+     * 将巡检题目实体类 InspectionItemTitle 转为 ItemVO
+     *
+     * @param itemTitle 巡检题目实体类
+     * @return 巡检题目VO
+     */
+    ItemTitleVO itemTitleToVO(InspectionItemTitle itemTitle);
+
 }
