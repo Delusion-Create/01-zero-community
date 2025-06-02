@@ -25,4 +25,9 @@ public interface IContractService extends IService<Contract> {
     PageDTO<ContractChangeListVO> listContractChanges(ContractChangeListQuery query);
 
 
+    boolean addContract(ContractDTO contractDTO);
+
+    boolean modifyContract(ContractDTO contractDTO);
+
+    boolean deleteContract(String contractId);
 }

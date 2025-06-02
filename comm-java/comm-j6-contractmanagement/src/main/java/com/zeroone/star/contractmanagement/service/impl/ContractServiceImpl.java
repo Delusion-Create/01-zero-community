@@ -67,6 +67,9 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @Resource
     private ContractFileMapper contractFileMapper;
 
+    @Resource
+    private MsContractRoomMapper msContractRoomMapper;
+
     private String getStoreIdFromHeader() {
         ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         if (attrs != null) {
@@ -439,4 +442,48 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
 
     }
 
+    @Override
+    public boolean addContract(ContractDTO contractDTO) {
+        //将dto转为do
+        Contract contract = msContractMapper.contractDTOtocontractDo(contractDTO);
+        //获取ContractRoomDTO数组
+        ContractRoomDTO[] contractRoomDTOs = contractDTO.getRooms();
+        //添加contract_room表的数据
+        for(int i = 0;i<contractRoomDTOs.length;i++){
+            ContractRoom contractRoom = msContractRoomMapper.ContractRoomDTOtoContractRoom(contractRoomDTOs[i]);
+            contractRoom.setContractId(contractDTO.getContractType());
+            //缺少storeId
+            contractRoom.setStoreId("102025051658480005");
+            int insert = contractRoomMapper.insert(contractRoom);
+            if(insert==0){
+                return false;
+            }
+            return true;
+        }
+        //添加数据
+        int insert = contractMapper.insert(contract);
+        if(insert==0){
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean modifyContract(ContractDTO contractDTO) {
+        //将dto转为do
+        Contract contract = msContractMapper.contractDTOtocontractDo(contractDTO);
+        //修改数据
+        int update = contractMapper.updateById(contract);
+        if(update == 0){
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean deleteContract(String  contractId) {
+        //删除数据
+        int delete = contractMapper.deleteById(contractId);
+        return delete!=0;
+    }
 }

@@ -70,7 +70,7 @@ public interface DraftContractApis {
     /**
      * 删除合同
      */
-    JsonVO<String> deleteContract(ContractDTO contractDTO);
+    JsonVO<String> deleteContract(String contractId);
 
 
 

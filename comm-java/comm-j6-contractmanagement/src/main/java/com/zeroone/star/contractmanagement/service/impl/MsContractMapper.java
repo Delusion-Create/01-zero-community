@@ -1,6 +1,7 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
 import com.zeroone.star.contractmanagement.entity.Contract;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeListVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractListVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractSelectVO;
@@ -22,4 +23,9 @@ public interface MsContractMapper {
     ContractListVO toContractVO(Contract contractlistVo);
 
     ContractChangeListVO toContractChangeListVO(Contract contractChangeListVO);
+
+    /**
+     * 将dto转为实体类
+     */
+    Contract contractDTOtocontractDo(ContractDTO contractDTO);
 }
