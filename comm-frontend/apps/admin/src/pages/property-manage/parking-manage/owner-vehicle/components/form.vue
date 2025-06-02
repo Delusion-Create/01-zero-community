@@ -90,6 +90,9 @@ const plusFormColumns = ref<PlusColumn[]>([
 			{ label: "免费车", value: "免费车" },
 		],
 		required: true,
+		colProps: {
+			span: 24,
+		},
 	},
 
 	// 开始时间
@@ -167,6 +170,11 @@ defineExpose({
 		:default-values="defaultValues"
 		:columns="plusFormColumnsComputed"
 		:rules="plusFormRules"
+		:row-props="{ gutter: 20 }"
+		:col-props="{
+			span: 12, //24/12=2列
+		}"
+		:label-width="100"
 	/>
 </template>
 
