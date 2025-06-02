@@ -51,7 +51,7 @@ public class UserHolder {
         JSONObject userJsonObject = new JSONObject(userStr);
         // DEBUG_CODE 在没有办法使用token时候可以修改这里的代码伪造用户信息，注意伪造用户代码不要提交到仓库中
         return UserDTO.builder()
-                .id(Convert.toStr(userJsonObject.get("id")))
+                .id(Convert.toInt(userJsonObject.get("id")))
                 .username(userJsonObject.getStr("user_name"))
                 .isEnabled(Convert.toByte(1))
                 .roles(Convert.toList(String.class, userJsonObject.get("authorities")))
