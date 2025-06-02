@@ -118,8 +118,6 @@ Unrepair:
  repairStartDate: 报修开始时间
  repairEndDate: 报修结束时间
  get:
-  summary: 报修未完成
-  export: 导出
   summary: 报修未完成分页查询
   export: 导出报修未完成
 
@@ -129,6 +127,8 @@ dissatisfied-repair:
   summary: 获取不满意报修列表（条件+分页）
  export:
   summary: 导出不满意报修
+  filename: 文件名
+  sheet: 不满意报修
  field: 
   repair-time: 报修时间
   repair-location: 报修位置
@@ -137,6 +137,8 @@ dissatisfied-repair:
   reason: 不满意原因
   start-date: 起始日期
   end-date: 终止日期
+ community_id: 小区名称
+
  
 
 # siyi
@@ -186,7 +188,6 @@ depositReport:
  group:
   number: 组编号
  option:
-  title: 选项标题
   title: 选项标题
  export:
     summary: 导出押金报表
