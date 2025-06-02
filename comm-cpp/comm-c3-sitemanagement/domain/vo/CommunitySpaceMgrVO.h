@@ -18,7 +18,7 @@ class CommunitySpaceMgrJsonVO : public JsonVO<CommunitySpaceMgrDTO::Wrapper> {
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
 class CommunitySpaceMgrPageJsonVO : public JsonVO<CommunitySpaceMgrPageDTO::Wrapper> {
-	DTO_INIT(CommunitySpaceMgrJsonVO, JsonVO<CommunitySpaceMgrPageDTO::Wrapper>);
+	DTO_INIT(CommunitySpaceMgrPageJsonVO, JsonVO<CommunitySpaceMgrPageDTO::Wrapper>);
 };
 
 
@@ -34,7 +34,8 @@ class CommunitySpaceTimeMgrJsonVO : public JsonVO<CommunitySpaceTimeMgrDTO::Wrap
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
 class CommunitySpaceTimeMgrPageJsonVO : public JsonVO<CommunitySpaceTimeMgrPageDTO::Wrapper> {
-	DTO_INIT(CommunitySpaceTimeMgrJsonVO, JsonVO<CommunitySpaceTimeMgrPageDTO::Wrapper>);
+	
+	DTO_INIT(CommunitySpaceTimeMgrPageJsonVO, JsonVO<CommunitySpaceTimeMgrPageDTO::Wrapper>);
 };
 
 
