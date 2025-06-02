@@ -15,9 +15,8 @@
     </resultMap>
 
     <select id="selectByRoleName" resultMap="BaseResultMap">
-        SELECT m.id,m.name,m.link_url,mg.icon,m.parent_menu_id
-        FROM menu m LEFT JOIN menu mg
-        ON m.parent_menu_id=mg.id
+        SELECT m.id,m.name,m.link_url,m.icon,m.parent_menu_id
+        FROM menu m
         WHERE m.link_url IS NOT NULL
         AND m.id IN
         (SELECT menu_id FROM role_menu WHERE role_id=(SELECT id FROM role WHERE keyword=#{roleName}))
