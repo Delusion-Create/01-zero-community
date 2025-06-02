@@ -16,10 +16,10 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractRoomDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
-import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -31,6 +31,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -49,7 +50,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @Resource
     private SStoreMapper sStoreMapper;
     @Resource
-    private MsDraftContractMapper msContractMapper;
+    private MsContractMapper msContractMapper;
 
     @Resource
     private ContractChangePlanMapper contractChangePlanMapper;
@@ -329,6 +330,113 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         }
 
         return newContract;
+    }
+
+    @Override
+    public PageDTO<ContractChangeListVO> listContractChanges(ContractChangeListQuery query) {
+        //从合同表中获取数据
+        LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(query.getContractName()!=null,Contract::getContractName,query.getContractName())
+                .eq(query.getContractCode()!=null,Contract::getContractCode,query.getContractCode())
+                .eq(query.getContractType()!=null, Contract::getContractType,query.getContractType())
+                .eq(Contract::getStoreId,"102025051658480005");
+        //TODO storeId缺失
+        //根据合同表显示数据
+        List<Contract> contracts = contractMapper.selectList(wrapper);
+
+        List<ContractChangeListVO> contractChangeListVOS = new ArrayList<>();
+        for(int i=0;i< contracts.size();i++){
+            ContractChangeListVO contractChangeListVO= msContractMapper.toContractChangeListVO(contracts.get(i));
+            contractChangeListVO.setChangePerson( contracts.get(i).getStartUserId());
+            //从store表获取数据
+            //TODO 缺少storeid
+            SStore sStore = sStoreMapper.selectById("102025051658480005");
+            contractChangeListVO.setChangePersonName(sStore.getName());
+            //从contractType表中那合同类型名
+            ContractType contractType = contractTypeMapper.selectById(contractChangeListVO.getContractType());
+            contractChangeListVO.setContractTypeName(contractType.getTypeName());
+            //从contract_change_plan表获取planId
+            LambdaQueryWrapper<ContractChangePlan> wrapper1 = new LambdaQueryWrapper<>();
+            wrapper1.eq(ContractChangePlan::getContractId,contractChangeListVO.getContractId());
+            //TODO 缺少storeid
+            wrapper1.eq(ContractChangePlan::getStoreId, "102025051658480005");
+            List<ContractChangePlan> contractChangePlans = contractChangePlanMapper.selectList(wrapper1);
+            //每一个合同表中多条变更数据
+            for(ContractChangePlan contractChangePlan:contractChangePlans){
+                ContractChangeListVO contractChangeListVO1 = new ContractChangeListVO();
+                //从contract_change_plan_detail表中获取数据
+                LambdaQueryWrapper<ContractChangePlanDetail> wrapper2 = new LambdaQueryWrapper<>();
+                //根据 planId和contractId查找变更数据
+                wrapper2.eq(ContractChangePlanDetail::getContractId,contractChangePlan.getContractId())
+                                .eq( ContractChangePlanDetail::getPlanId,contractChangePlan.getPlanId());
+                ContractChangePlanDetail contractChangePlanDetail = contractChangePlanDetailMapper.selectOne(wrapper2);
+                BeanUtils.copyProperties(contractChangeListVO,contractChangeListVO1);
+                BeanUtils.copyProperties(contractChangePlanDetail,contractChangeListVO1);
+
+                contractChangeListVO1.setPlanId(contractChangePlan.getPlanId());
+                contractChangeListVO1.setPlanType(contractChangePlan.getPlanType());
+                switch (contractChangePlan.getPlanType()){
+                    case "1001":
+                        contractChangeListVO1.setPlanTypeName("主体变更");
+                        break;
+                    case "2002":
+                        contractChangeListVO1.setPlanTypeName("租期调整");
+                        break;
+                    case "3003":
+                        contractChangeListVO1.setPlanTypeName("资金调整");
+                        break;
+                    case "4004":
+                        contractChangeListVO1.setPlanTypeName("费用标准调整");
+                        break;
+                    case "5005":
+                        contractChangeListVO1.setPlanTypeName("退约管理");
+                        break;
+                    case "6006":
+                        contractChangeListVO1.setPlanTypeName("续约管理");
+                        break;
+                }
+                contractChangeListVO1.setRemark( contractChangePlan.getRemark());
+                switch (contractChangePlan.getState()){
+                    case "11":
+                        contractChangeListVO1.setStateName("待审核");
+                        break;
+                    case "22":
+                        contractChangeListVO1.setStateName("审核通过");
+                        break;
+                    case "33":
+                        contractChangeListVO1.setStateName("审核失败");
+                        break;
+                }
+                contractChangeListVOS.add(contractChangeListVO1);
+            }
+        }
+        // 手动分页实现
+        PageDTO<ContractChangeListVO> pageDTO = new PageDTO<>();
+        // 获取总记录数
+                int total = contractChangeListVOS.size();
+                pageDTO.setTotal((long) total);
+        // 设置当前页码和每页大小（使用query中的参数）
+                long pageIndex =  query.getPageIndex() ;  // 默认第1页
+                long pageSize =  query.getPageSize() ;    // 默认每页10条
+                pageDTO.setPageIndex(pageIndex);
+                pageDTO.setPageSize(pageSize);
+        // 计算总页数
+                int pages = (int) Math.ceil((double) total / pageSize);
+                pageDTO.setPages((long) pages);
+        // 计算分页起始和结束位置
+                long fromIndex = (pageIndex - 1) * pageSize;
+                 long toIndex = Math.min(fromIndex + pageSize, total);
+        // 如果起始位置超出范围，返回空列表
+                if (fromIndex >= total) {
+                    pageDTO.setRows(Collections.emptyList());
+                    return pageDTO;
+                }
+        // 获取分页数据
+                List<ContractChangeListVO> pageList = contractChangeListVOS.subList((int)fromIndex, (int)toIndex);
+                pageDTO.setRows(pageList);
+        return pageDTO;
+
+
     }
 
 }

@@ -5,9 +5,10 @@ import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractModificationApis;
-import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeQuery;
+import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeListVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -30,8 +31,9 @@ public class ContractModificationController implements ContractModificationApis 
     @ApiOperation("获取合同变更列表（条件+分页）")
     @GetMapping("/get-contract-change")
     @Override
-    public JsonVO<PageDTO<ContractPrintVO>> listContractChanges(ContractPrintQuery query) {
-        return null;
+    public JsonVO<PageDTO<ContractChangeListVO>> listContractChanges(ContractChangeListQuery query) {
+        PageDTO<ContractChangeListVO>  contractPrintVOPageDTO=contractService.listContractChanges(query);
+        return JsonVO.success(contractPrintVOPageDTO);
     }
 
     @GetMapping("/get-change-detail")
