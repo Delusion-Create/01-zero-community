@@ -1,6 +1,8 @@
 package com.zeroone.star.parkmanage.service.impl;
 
 import com.zeroone.star.parkmanage.entity.MemberVehicle;
+import com.zeroone.star.parkmanage.entity.OwnerCar;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddMemberVehicleDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.MemberVehicleDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 import org.mapstruct.Mapper;

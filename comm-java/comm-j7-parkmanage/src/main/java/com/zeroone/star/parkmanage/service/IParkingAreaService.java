@@ -19,11 +19,11 @@ import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingL
 public interface IParkingAreaService extends IService<ParkingArea> {
 
 
-   PageDTO<GetParkingLotDTO> listParkingLots(GetParkingLotQuery query);
+    PageDTO<GetParkingLotDTO> listParkingLots(GetParkingLotQuery query);
 
     void insertParkingLot(InsertParkingLotDTO insertParkingLotDTO);
 
     void updateParkingLot(UpdateParkingLotDTO updateParkingLotDTO);
 
-
+    String getPaNum(String communityId,String bId);
 }
