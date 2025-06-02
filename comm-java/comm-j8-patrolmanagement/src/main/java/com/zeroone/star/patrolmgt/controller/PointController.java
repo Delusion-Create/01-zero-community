@@ -130,18 +130,23 @@ public class PointController implements PointApis { // 类名修改为 PointCont
         if(addPointDTO==null){
             return JsonVO.fail("添加对象不能为空");
         }
-        if(     addPointDTO.getInspectionName()==null||addPointDTO.getPointObjType()==null
-                ||addPointDTO.getPointObjName()==null||addPointDTO.getItemId()==null
-                ||addPointDTO.getNfcCode()==null||addPointDTO.getRemark()==null
-                ||addPointDTO.getCommunityId()==null||addPointDTO.getPointObjId()==null
-                ||addPointDTO.getInspectionName().isEmpty()||addPointDTO.getPointObjType().isEmpty()
-                ||addPointDTO.getPointObjName().isEmpty()||addPointDTO.getItemId().isEmpty()
-                ||addPointDTO.getCommunityId().isEmpty()||addPointDTO.getPointObjId().isEmpty()
+        if(
+                isNullOrEmpty(addPointDTO.getInspectionName())  || isNullOrEmpty(addPointDTO.getPointObjType())
+                || isNullOrEmpty(addPointDTO.getPointObjName()) || isNullOrEmpty(addPointDTO.getItemId())
+                || isNullOrEmpty(addPointDTO.getCommunityId())  || isNullOrEmpty(addPointDTO.getPointObjId())
            )
         {
             return JsonVO.fail("添加对象的属性不能为null或空字符串");
         }
         return pointService.savePoint(addPointDTO);
+    }
 
+    /**
+     * 判断前端传来的数据是否是null或者空字符串
+     * @param str
+     * @return
+     */
+    private boolean isNullOrEmpty(final CharSequence  str){
+        return str == null || str.length() == 0;
     }
 }
