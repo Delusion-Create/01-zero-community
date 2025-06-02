@@ -9,7 +9,7 @@
 /**
  * 示例表数据库操作实现
  */
-class SampleDAO : public BaseDAO
+class DepositReportDAO : public BaseDAO
 {
 private:
 	//************************************
@@ -23,6 +23,8 @@ private:
 	//************************************
 	inline std::string queryConditionBuilder(const DepositReportQuery::Wrapper& query, SqlParams& params);
 public:
+	// 统计数据条数
+	uint64_t count(const DepositReportQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<DepositReportDO> selectWithPage(const DepositReportQuery::Wrapper& query);
 	// 根据ID查询数据

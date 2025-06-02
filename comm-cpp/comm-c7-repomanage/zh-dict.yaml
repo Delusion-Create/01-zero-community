@@ -1,13 +1,21 @@
 depositReport:
- community:
-  id: 社区编号
  get:
   summary: 查询押金报表
- number: 报表编号
- id: 编号
- group:
-  number: 组编号
- option:
-  title: 选项标题
  export:
-    summary: 导出押金报表
+  summary: 导出押金报表
+ community:
+  id: 社区编号
+ location_obj_name: 房号
+ fee_id: 费用ID
+ fee_type_cd: 费用类型
+ pay_state: 付款状态
+ income_obj_id: 付费对象类型
+ start_time: 付费开始时间
+ end_time: 付费结束时间
+ return_state: 退费状态
+ create_time: 创建时间
+ payer_obj_id: 付费方ID
+ community_id: 小区ID
+ owner_name: 业主
+ config_name: 费用项
+ receivable_amount:	应收金额
