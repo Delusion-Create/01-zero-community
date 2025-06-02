@@ -40,7 +40,6 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
         Page<RCCCDO> page = new Page<RCCCDO>(query.getPageIndex(), query.getPageSize());
         //构建查询条件，根据seq进行排序
         QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
-        wrapper.orderBy(true, false, "seq");
 
         //查询数据
         Page<RCCCDO> resultPage = baseMapper.selectPage(page, wrapper);
@@ -79,6 +78,12 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
     @Override
     public void removeCondition(String id) {
 
+        //根据id查询condition_id
+        RCCCDO condition = baseMapper.selectOne(new QueryWrapper<RCCCDO>().eq("condition_id", id));
+        if( condition == null)
+        {
+            throw  new RuntimeException("条件不存在");
+        }
         baseMapper.delete(new QueryWrapper<RCCCDO>().in("condition_id", id));
 
     }
