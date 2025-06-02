@@ -20,7 +20,6 @@ import javax.annotation.Resource;
  * </p>
  *
  * @author panzhire
- * @since 2025-05-29
  */
 @Service
 public class InspectionItemTitleServiceImpl extends ServiceImpl<InspectionItemTitleMapper, InspectionItemTitle> implements IInspectionItemTitleService {
