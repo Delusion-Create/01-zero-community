@@ -31,24 +31,26 @@ public:
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ClassificationTableQuery, queryParams);
 		// 呼叫执行函数响应结果
-		API_HANDLER_RESP_VO(execQueryClassificationTable((userQuery), authObject->getPayload()));
+		API_HANDLER_RESP_VO(execQueryClassificationTable(userQuery));
 	}
 
 	/**
 	 * 导出报修分项报表接口
 	 */
 	ENDPOINT_INFO(exportExcelClassificationTable) {
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
 		API_DEF_ADD_COMMON(ZH_WORDS_GETTER("repair_report.classificationtable.export"), Void);
 		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("repair_report.classificationtable.filename"), "ClassificationTable.xlsx", true);
 	}
 	// 定义端点
-	ENDPOINT(API_M_GET, "/repair-report/classification-table/export", exportExcelClassificationTable, QUERY(String, filename)) {
+	ENDPOINT(API_M_GET, "/repair-report/classification-table/export", exportExcelClassificationTable, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return execExportExcel(filename);
 	};
 
 private:
 	
-	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query, const PayloadDTO& payload);
+	ClassificationTablePageJsonVO::Wrapper execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query);
 	// 执行文件导出处理
 	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportExcel(const String& filename);
 };

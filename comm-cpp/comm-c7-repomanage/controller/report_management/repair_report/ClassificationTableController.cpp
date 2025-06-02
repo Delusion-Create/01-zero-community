@@ -7,7 +7,7 @@
 #include "FastDfsClient.h"
 #include "SimpleDateTimeFormat.h"
 #include "ExcelComponent.h"
-ClassificationTablePageJsonVO::Wrapper ClassificationTableController::execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query, const PayloadDTO& payload)
+ClassificationTablePageJsonVO::Wrapper ClassificationTableController::execQueryClassificationTable(const ClassificationTableQuery::Wrapper& query)
 {
 	ClassificationTableService service;
 	auto result = service.listAll(query);
@@ -25,7 +25,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Classi
 		ZH_WORDS_GETTER("repair_report.classificationtable.public_area"),
 		ZH_WORDS_GETTER("repair_report.classificationtable.repair_type"),
 		ZH_WORDS_GETTER("repair_report.classificationtable.num") ,
-		});
+	});
 
 	for (auto& record : ClassificationTableList) {
 		std::vector<std::string> row;
