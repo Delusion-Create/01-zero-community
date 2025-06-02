@@ -3,10 +3,9 @@ package com.zeroone.star.project.j6.contractmanagement;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeDetailVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeListVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 
 import java.util.List;
 
@@ -25,7 +24,7 @@ public interface ContractModificationApis {
     /**
      * 查看变更明细
      */
-    public JsonVO<List<ContractPrintVO>> listChangeDetails(ContractPrintQuery query);
+    public JsonVO<List<ContractChangeDetailVO>> listChangeDetails(String planId);
 
 
 

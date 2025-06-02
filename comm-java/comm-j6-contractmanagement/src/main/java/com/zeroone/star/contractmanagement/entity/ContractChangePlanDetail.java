@@ -131,7 +131,7 @@ public class ContractChangePlanDetail implements Serializable {
     /**
      * 数据操作标识：ADD 添加，DEL 删除
      */
-    @TableLogic(value = "ADD",delval = "DEL")
+//    @TableLogic(value = "ADD",delval = "DEL")
     private String operate;
 
     /**

@@ -1,15 +1,15 @@
 package com.zeroone.star.contractmanagement.controller;
 
 import com.zeroone.star.contractmanagement.entity.Contract;
+import com.zeroone.star.contractmanagement.service.IContractChangePlanDetailService;
 import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.j6.contractmanagement.ContractModificationApis;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeDetailVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeListVO;
-import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractPrintVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +28,9 @@ import java.util.List;
 public class ContractModificationController implements ContractModificationApis {
     @Resource
     private IContractService contractService;
+
+    @Resource
+    private IContractChangePlanDetailService contractChangePlanDetailService;
     @ApiOperation("获取合同变更列表（条件+分页）")
     @GetMapping("/get-contract-change")
     @Override
@@ -39,8 +42,8 @@ public class ContractModificationController implements ContractModificationApis 
     @GetMapping("/get-change-detail")
     @ApiOperation("查看变更明细")
     @Override
-    public JsonVO<List<ContractPrintVO>> listChangeDetails(ContractPrintQuery query) {
-        return null;
+    public JsonVO<List<ContractChangeDetailVO>> listChangeDetails(String planId) {
+        return contractChangePlanDetailService.listChangeDetails(planId);
     }
 
     @PutMapping("/modify-asset-change")
