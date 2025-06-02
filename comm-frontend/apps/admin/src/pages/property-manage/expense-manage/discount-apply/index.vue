@@ -376,7 +376,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning" @click="openDialog({ mode: 'edit' })">{{
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">{{
 							transformI18n($t("common.buttons.edit"))
 						}}</ElButton>
 						<ElButton type="info">{{ transformI18n($t("common.buttons.info")) }}</ElButton>
