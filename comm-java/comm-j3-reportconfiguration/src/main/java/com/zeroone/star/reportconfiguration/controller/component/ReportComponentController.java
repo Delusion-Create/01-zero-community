@@ -3,6 +3,7 @@ package com.zeroone.star.reportconfiguration.controller.component;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDeleteDTO;
 import com.zeroone.star.project.j3.reportconfiguration.component.ReportComponentApis;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -87,8 +88,8 @@ public class ReportComponentController implements ReportComponentApis {
     @ApiOperation(value = "删除报表组件")
     @DeleteMapping("/delete")
     @Override
-    public JsonVO<String> removeComponent(@NotNull String componentId) {
-        String result=rccService.deleteRCC(componentId);
+    public JsonVO<String> removeComponent(@RequestBody RCCDeleteDTO rccDeleteDTO) {
+        String result=rccService.deleteRCC(rccDeleteDTO);
         if(result!=null&& result.matches("\\d+")){
             return JsonVO.success(result);
         }

@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDeleteDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCDO;
@@ -159,20 +160,20 @@ public class IReportCustomComponentServiceImpl extends ServiceImpl<RCCMapper, RC
      * @return
      */
     @Override
-    public String deleteRCC(String componentId) {
-        if (StringUtils.isBlank(componentId)) {
+    public String deleteRCC(RCCDeleteDTO rcc) {
+        if (StringUtils.isBlank(rcc.getComponentId())) {
             return "";
         }
 
         // 执行删除
         int deleted = rccMapper.delete(
                 Wrappers.<RCCDO>lambdaQuery()
-                        .eq(RCCDO::getComponentId, componentId));
+                        .eq(RCCDO::getComponentId, rcc.getComponentId()));
 
         if (deleted <= 0) {
             return "删除失败";
         }
 
-        return componentId;
+        return rcc.getComponentId();
     }
 }
