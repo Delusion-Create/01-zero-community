@@ -74,7 +74,6 @@ const columns = ref<TableColumnList>([
 		width: 200,
 	},
 	{
-		// label: transformI18n($t("table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
 		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 120,
@@ -195,7 +194,7 @@ async function handleSearch() {
 /** 打开弹框 参数 */
 interface OpenDialogParams {
 	mode: Mode;
-	row?: 费用项设置_列表数据;
+	row?: 折扣设置_列表数据;
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
@@ -214,7 +213,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
 
 	/** 弹框标题 */
-	const title = `${modeText.value}费用项设置`;
+	const title = `${modeText.value}折扣设置`;
 
 	/** 表单组件需要的props */
 	const formProps: DiscountSettingFormProps = {
