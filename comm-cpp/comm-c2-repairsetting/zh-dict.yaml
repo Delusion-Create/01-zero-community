@@ -1,43 +1,4 @@
-﻿repairsetting:
- # DTO等跟数据库相关需要的中文
- repair-mysql:
-  retypename: 类型名称
-  rway: 派单方式
-  parea: 是否为公共区域
-  retypesetting: 报修类型设置
-  cid: 社区id
-  ishow: 业主端是否展示  Y 是  N 否
-  nway: 通知方式  SMS 短信 WECHAT 微信
-  rvisitflag: 是否回访
-  remark: 填写说明
-  ctime: 数据创建时间
- # DTO等跟数据库相关需要的默认值（这里是add维修单的）
- repair-default:
-  rtname: 修水管(任意名称)
-  remark: 说明
-
- # controller接口需要的中文
- repair-controller:
-  get: 获取报修设置类型列表
-  add: 添加报修设置类型
-  modify: 修改报修设置类型
-  delete: 删除报修设置类型
- 
-  outtypename: 类型名称
-  typename: 修水管(任意名称)
-
-  outway: 派单方式
-  way: 100 抢单 200 指派 300 轮训
-  
-  outset: 报修类型设置
-  set: 100 保洁单 200 维修单
-  
-  outid: 区域
-  id: T 非房屋 F 房屋
-  
-  outvisit: 是否回访
-  visit: 001 都不回访 002 已评价不回访 003 都回访
-repairsettingtype:
+﻿repairsettingtype:
   delete:
     summary: 删除报修设置类型
   field:
@@ -92,22 +53,24 @@ repair-worker:
     ishow: 选填，说明
     nway: 必填，通知方式
     rvisitflag: 是否回访
+
 repairsetting: 
   # controller接口需要的中文
   repair-controller:
-    get: 获取报修设置类型
+    get: 获取报修设置类型列表
     add: 添加报修设置类型
     modify: 修改报修设置类型
+    delete: 删除报修设置类型
     outtypename: 类型名称
-    typename: 请输入类型名称
+    typename: 修水管(任意名称)
     outway: 派单方式
-    way: 请选择派单方式
+    way: 100 抢单 200 指派 300 轮训
     outset: 报修类型设置
-    set: 请选择报修类型设置
+    set: 100 保洁单 200 维修单
     outid: 区域
-    id: 请选择区域
+    id: T 非房屋 F 房屋
     outvisit: 是否回访
-    visit: 请选择是否回访
+    visit: 001 都不回访 002 已评价不回访 003 都回访
   repair-worker-name:
     repair-type: 维修类型id 
     repair-type-name: 维修类型名称 
@@ -140,3 +103,17 @@ repairsetting:
     default-remark: 生病
     org-name: 组织名称
     default-org-name: xx物业
+  repair-mysql:
+    retypename: 类型名称
+    rway: 派单方式
+    parea: 是否为公共区域
+    retypesetting: 报修类型设置
+    cid: 社区id
+    ishow: 业主端是否展示  Y 是  N 否
+    nway: 通知方式  SMS 短信 WECHAT 微信
+    rvisitflag: 是否回访
+    remark: 填写说明
+    ctime: 数据创建时间
+  repair-default:
+    rtname: 修水管(任意名称)
+    remark: 说明

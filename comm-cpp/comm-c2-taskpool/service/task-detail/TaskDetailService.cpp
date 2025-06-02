@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "TaskDetailService.h"
 #include "../../dao/task-detail/TaskDetailDAO.h"
-#include "id/UuidFacade.h"
+#include "id/SnowFlake.h"
 #include "SimpleDateTimeFormat.h"
 
 TaskDetailGetDTO::Wrapper TaskDetailService::getById(std::string id)

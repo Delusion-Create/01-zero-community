@@ -11,6 +11,8 @@
     start-time: 处理时间
     cost: 耗时
     user-context: 意见
+    default-repair-id: 如:822023080257540003
+    repair-id: 工单编号
   task-list:
     community-id: 小区编号（前端传入）
     repair-id: 工单编号
@@ -76,8 +78,3 @@ task-detail:
       state-txt: "状态文本" 
       context: "报修内容"
       create-time: "创建时间"
-taskpool: 
-  task-detail:
-    default-repair-id: 如:822023080257540003
-    repair-id: 工单编号
-    summary-query-by-id: 获取工单详情
