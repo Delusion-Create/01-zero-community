@@ -1,8 +1,5 @@
 package com.zeroone.star.datamanager.service.impl;
 
-
-import com.baomidou.dynamic.datasource.annotation.DS;
-import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.zeroone.star.datamanager.entity.SStore;
@@ -193,11 +190,8 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      * 批量更新小区功能
      * @param dto
      */
-    @DS("d2")
     @Transactional
     public void insertMenuGroupCommunity(CommunityMenuGroupDTO dto) {
-        // 打印当前的数据员
-        System.out.println("当前数据源:"+DynamicDataSourceContextHolder.peek());
         //  统一批量更新的当前时间
         LocalDateTime now = LocalDateTime.now();
         //dto转实体

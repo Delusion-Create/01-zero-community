@@ -36,19 +36,19 @@ public interface PropertyManagementMapper extends BaseMapper<MMenuGroupCommunity
             @Param("pageSize") Long pageSize,
             @Param("query")  JoinCommunityQuery query);
 
-    @Select("select name from hc_community.s_community left join hc_community.s_community_member on " +
+    @Select("select name from s_community left join s_community_member on " +
             "s_community_member.community_id = s_community.community_id " +
             "where s_community_member.community_member_id = #{query.communityMemberId}" +
             " and s_community.status_cd = '1'")
     List<String> queryNoJoinCommunityList(@Param("query") NoJoinCommunityQuery query);
 
-    @Update("update hc_community.s_community set status_cd = '0' " +
+    @Update("update s_community set status_cd = '0' " +
             "where community_id = #{communityId}")
     void updateJoinCommunity(String communityId);
 
 
 
-    @Update("update hc_community.s_community set status_cd = '1' " +
+    @Update("update s_community set status_cd = '1' " +
             "where community_id = #{communityId}")
     void updateQuitJoinCommunity(String communityId);
 

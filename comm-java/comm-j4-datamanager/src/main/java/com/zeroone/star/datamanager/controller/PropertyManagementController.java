@@ -90,7 +90,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("获取物业公司（条件+分页接口）")
     @GetMapping("/getCompanyList")
-    public JsonVO<PageDTO<CompanyVO>> getCompanyList(@RequestBody CompanyQuery query) {
+    public JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query) {
         PageDTO<CompanyVO> result = propertyManagementService.getCompanyList(query);
         return JsonVO.success(result);
     }

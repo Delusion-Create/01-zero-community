@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.annotation.Resource;
+
 
 /**
  * @Author: dashuai
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/orgmanager/schedulingTable")
 @Api(tags = "排班表接口")
 public class SchedulingTableController implements SchedulingTableApis {
+    @Resource
     private AssociatedPersonnelService associatedPersonnelService;
     @ApiOperation("获取人员排班列表（条件+分页）")
     @GetMapping("/getpagePersonnelSchedulingList")
