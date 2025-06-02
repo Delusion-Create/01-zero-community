@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDeleteDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
 import com.zeroone.star.reportconfiguration.entity.RCCDO;
@@ -37,14 +38,14 @@ public interface IReportCustomComponentService extends IService<RCCDO>{
     /**
      * 修改报表组件
      * @param rcc
-     * @return
+     * @returns
      */
     String updateRCC(RCCDTO rcc);
 
     /**
      * 删除报表组件
-     * @param id
+     * @param rccDeleteDTO
      * @return
      */
-    String deleteRCC(String id);
+    String deleteRCC(RCCDeleteDTO rccDeleteDTO);
 }
