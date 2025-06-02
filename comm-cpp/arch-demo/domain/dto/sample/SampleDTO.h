@@ -58,7 +58,7 @@ class SampleDTO : public SampleAddDTO
 	// ±àºÅ
 	DTO_FIELD(String, id);
 	DTO_FIELD_INFO(id) {
-		info->description = ZH_WORDS_GETTER("sample.field.id");
+		info->description = ZH_WORDS_GETTER("house.home.id");
 	}
 };
 
