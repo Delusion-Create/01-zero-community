@@ -86,19 +86,19 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
-    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(ModifyRecordQuery query) {
+    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(@Validated ModifyRecordQuery query) {
         return JsonVO.success(businessOwnerCarService.listModifyRecord(query));
     }
     @ApiOperation(value = "获取成员车辆列表（条件+分页）")
     @GetMapping("member-vehicle")
     @Override
-    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(MemberVehicleQuery query) {
+    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(@Validated MemberVehicleQuery query) {
         return JsonVO.success(ownerCarService.listMemberVehicle(query));
     }
     @ApiOperation(value = "添加成员车辆")
     @PostMapping("add-member-vehicle")
     @Override
-    public JsonVO<String> addMemberVehicle(AddMemberVehicleDTO addMemberVehicleDTO) {
+    public JsonVO<String> addMemberVehicle(@Validated AddMemberVehicleDTO addMemberVehicleDTO) {
         OwnerCar1 ownerCar = ownerCarService.saveAddToOwnerCar(addMemberVehicleDTO);
         if(ownerCarService.save(ownerCar)){
             return JsonVO.success(ownerCar.getMemberId());
