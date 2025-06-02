@@ -11,6 +11,10 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.validator.constraints.Length;
+
+import javax.validation.constraints.*;
+
 /**
  * RCCC数据传输对象（DTO）
  *
@@ -29,6 +33,7 @@ import lombok.Setter;
 @TableName("report_custom_component_condition")
 public class RCCCDTO implements Serializable {
 
+    @NotBlank( message = "条件名称不能为空")
     @ApiModelProperty(value = "条件名称", example = "开始时间", required = true)
     private String name;
 
@@ -36,6 +41,7 @@ public class RCCCDTO implements Serializable {
      * 提示文本
      * 用于在输入框中显示占位提示信息
      */
+     @NotBlank( message = "提示文本不能为空")
     @ApiModelProperty(value = "提示文本", example = "请填写开始时间YYYY-MM-DD格式", required = true)
     private String holdpace;
 
@@ -43,6 +49,7 @@ public class RCCCDTO implements Serializable {
      * 参数值
      * 保存条件对应的参数表达式或配置值
      */
+    @NotBlank(message = "类型不能为空")
     @ApiModelProperty(value = "参数", example = "startTime", required = true)
     private String param;
 
@@ -50,12 +57,17 @@ public class RCCCDTO implements Serializable {
      * 条件类型
      *
      */
+    @NotBlank(message = "类型不能为空")
+    @Pattern(regexp = "text|date", message = "类型必须为 text 或 date")
     @ApiModelProperty(value = "类型", example = "text", required = true, allowableValues = "text,date",notes = "只接受text和date两个值")
     private String type;
     /**
      * 排序字段
      * 控制前端展示顺序
      */
+    @NotNull(message = "排序不能为空")
+    @Min(1)
+    @Max(100)
     @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
 
@@ -69,8 +81,9 @@ public class RCCCDTO implements Serializable {
     /**
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
-     * 默认1
      */
+    @NotBlank(message = "组件ID不能为空")
+    @Length(min=18,max = 18,message = "组件ID长度为18位")
     @ApiModelProperty(value = "序号", example = "102023070480690007", required = true)
     private String componentId;
 
