@@ -6,7 +6,19 @@
 uint64_t DepositReportDAO::count(const DepositReportQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM sample ";
+	string sql = "SELECT COUNT(*)";
+	sql += "FROM ";
+	sql += "business_pay_fee bpf ";
+	sql += "LEFT JOIN ";
+	sql += "community_location cl ON bpf.community_id = cl.community_id ";
+	sql += "LEFT JOIN ";
+	sql += "building_owner bo ON bpf.payer_obj_id = bo.b_id ";
+	sql += "LEFT JOIN ";
+	sql += "report_owe_fee rof ON bpf.fee_id = rof.fee_id ";
+	sql += "LEFT JOIN ";
+	sql += "pay_fee_detail pfd ON bpf.fee_id = pfd.fee_id ";
+	sql += "LEFT JOIN ";
+	sql += "return_pay_fee rpf ON bpf.payer_obj_id = rpf.b_id ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -48,6 +60,7 @@ std::string DepositReportDAO::queryConditionBuilder(const DepositReportQuery::Wr
 		sqlCondition << " AND rpf.state=?";
 		SQLPARAMS_PUSH(params, "s", string, query->return_state.getValue(""));
 	}
+	// sqlCondition << ";";
 	return sqlCondition.str();
 }
 
@@ -80,11 +93,11 @@ std::list<DepositReportDO> DepositReportDAO::selectWithPage(const DepositReportQ
 	sql += "LEFT JOIN ";
 	sql += "pay_fee_detail pfd ON bpf.fee_id = pfd.fee_id ";
 	sql += "LEFT JOIN ";	
-	sql += "return_pay_fee rpf ON bpf.payer_obj_id = rpf.b_id; ";
+	sql += "return_pay_fee rpf ON bpf.payer_obj_id = rpf.b_id ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
-	sql += " ORDER BY `create_time` DESC";
+	sql += " ORDER BY bpf.create_time DESC";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
@@ -121,8 +134,8 @@ std::list<DepositReportDO> DepositReportDAO::selectByCommunityId(const oatpp::St
 	sql += "LEFT JOIN ";
 	sql += "pay_fee_detail pfd ON bpf.fee_id = pfd.fee_id ";
 	sql += "LEFT JOIN ";
-	sql += "return_pay_fee rpf ON bpf.payer_obj_id = rpf.b_id; ";
-	sql +="WHERE community_id=?";
+	sql += "return_pay_fee rpf ON bpf.payer_obj_id = rpf.b_id ";
+	sql +="WHERE bpf.community_id=?";
 	SqlParams params;
 	SQLPARAMS_PUSH(params, "s", std::string, community_id);
 	DepositReportMapper mapper;
