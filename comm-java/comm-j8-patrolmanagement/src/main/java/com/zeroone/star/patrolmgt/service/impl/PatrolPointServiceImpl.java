@@ -3,6 +3,7 @@ package com.zeroone.star.patrolmgt.service.impl; // 请根据你的实际包结�
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.patrolmgt.entity.InspectionItem;
 import com.zeroone.star.patrolmgt.entity.Susu_InspectionItem;
 import com.zeroone.star.patrolmgt.entity.Susu_InspectionPoint;
 import com.zeroone.star.patrolmgt.entity.Susu_TDict;
@@ -165,11 +166,11 @@ public class PatrolPointServiceImpl extends ServiceImpl<InspectionPointMapper, S
         }
 
         if (StringUtils.hasText(pointDto.getItemName())) {
-            QueryWrapper<Susu_InspectionItem> itemQuery = new QueryWrapper<Susu_InspectionItem>()
+            QueryWrapper<InspectionItem> itemQuery = new QueryWrapper<InspectionItem>()
                     .eq("item_name", pointDto.getItemName())
                     .eq("community_id", existingPoint.getCommunityId())
                     .select("item_id");
-            Susu_InspectionItem itemEntry = inspectionItemMapper.selectOne(itemQuery); // 使用注入的inspectionItemMapper
+            InspectionItem itemEntry = inspectionItemMapper.selectOne(itemQuery); // 使用注入的inspectionItemMapper
             if (itemEntry != null && StringUtils.hasText(itemEntry.getItemId())) {
                 existingPoint.setItemId(itemEntry.getItemId());
             } else {

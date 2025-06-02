@@ -7,7 +7,7 @@ import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+
 import com.zeroone.star.patrolmgt.mapper.InspectionItemTitleMapper;
 import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -40,23 +40,23 @@ public class InspectionItemTitleServiceImpl extends ServiceImpl<InspectionItemTi
     @Override
     public PageDTO<ItemTitleVO> queryItemTitleList(ItemTitleQuery query) {
         // 构建分页查询对象
-        Page<InspectionItemTitle> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        Page<TangSenQuan_InspectionItemTitle> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
         // 构建查询条件
-        LambdaQueryWrapper<InspectionItemTitle> wrapper = new LambdaQueryWrapper<>();
+        LambdaQueryWrapper<TangSenQuan_InspectionItemTitle> wrapper = new LambdaQueryWrapper<>();
 
-        wrapper.eq(InspectionItemTitle::getCommunityId, query.getCommunityId()) // 根据小区ID查询
-                .eq(InspectionItemTitle::getItemId, query.getItemId())          // 根据巡检项目ID查询
-                .eq(InspectionItemTitle::getStatusCd, "0")                 // 查询有效数据
+        wrapper.eq(TangSenQuan_InspectionItemTitle::getCommunityId, query.getCommunityId()) // 根据小区ID查询
+                .eq(TangSenQuan_InspectionItemTitle::getItemId, query.getItemId())          // 根据巡检项目ID查询
+                .eq(TangSenQuan_InspectionItemTitle::getStatusCd, "0")                 // 查询有效数据
                 // 根据可选参数查询
-                .eq(StringUtils.hasText(query.getTitleId()), InspectionItemTitle::getTitleId, query.getTitleId())
-                .like(StringUtils.hasText(query.getItemTitle()), InspectionItemTitle::getItemTitle, query.getItemTitle())
-                .eq(StringUtils.hasText(query.getTitleType()), InspectionItemTitle::getTitleType, query.getTitleType())
-                .orderByAsc(InspectionItemTitle::getSeq)
-                .orderByDesc(InspectionItemTitle::getCreateTime);
+                .eq(StringUtils.hasText(query.getTitleId()), TangSenQuan_InspectionItemTitle::getTitleId, query.getTitleId())
+                .like(StringUtils.hasText(query.getItemTitle()), TangSenQuan_InspectionItemTitle::getItemTitle, query.getItemTitle())
+                .eq(StringUtils.hasText(query.getTitleType()), TangSenQuan_InspectionItemTitle::getTitleType, query.getTitleType())
+                .orderByAsc(TangSenQuan_InspectionItemTitle::getSeq)
+                .orderByDesc(TangSenQuan_InspectionItemTitle::getCreateTime);
 
         // 执行查询
-        Page<InspectionItemTitle> pageResult = baseMapper.selectPage(page, wrapper);
+        Page<TangSenQuan_InspectionItemTitle> pageResult = baseMapper.selectPage(page, wrapper);
 
         // 转换返回
         return PageDTO.create(pageResult, itemTitle -> ms.itemTitleToVO(itemTitle));

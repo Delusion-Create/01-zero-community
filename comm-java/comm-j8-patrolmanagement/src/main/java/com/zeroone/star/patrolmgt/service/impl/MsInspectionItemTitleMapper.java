@@ -6,7 +6,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitle
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleDTO;
 import org.mapstruct.Mapper;
 
-import com.zeroone.star.patrolmgt.entity.InspectionItemTitle;
+
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
 import org.mapstruct.Mapper;
 
@@ -50,6 +50,6 @@ public interface MsInspectionItemTitleMapper {
      * @param itemTitle 巡检题目实体类
      * @return 巡检题目VO
      */
-    ItemTitleVO itemTitleToVO(InspectionItemTitle itemTitle);
+    ItemTitleVO itemTitleToVO(TangSenQuan_InspectionItemTitle itemTitle);
 
 }

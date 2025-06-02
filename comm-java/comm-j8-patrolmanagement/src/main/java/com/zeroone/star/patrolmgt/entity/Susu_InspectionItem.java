@@ -7,6 +7,8 @@ import java.time.LocalDateTime; // 根据你的数据库时间类型和项目规
 import java.io.Serializable; // 推荐实现 Serializable 接口
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>
@@ -19,6 +21,8 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
+@Getter
+@Setter
 @TableName("inspection_item") // 映射到数据库的 inspection_item 表
 public class Susu_InspectionItem implements Serializable {
 
