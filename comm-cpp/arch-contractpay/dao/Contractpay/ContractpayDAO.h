@@ -1,0 +1,25 @@
+#pragma once
+
+#ifndef _CONTRACTPAYDAO_H_
+#define _CONTRACTPAYDAO_H_
+
+
+#include "BaseDAO.h"
+#include "../../domain/do/Contractpay/ContractpayDO.h"
+#include "../../domain/query/contractpay/ContractpayQuery.h"
+
+// contract数据库操作实现
+class ContractpayDAO : public BaseDAO {
+	inline std::string queryConditionBuilder(const ContractpayQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const ContractpayQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<ContractpayDO> selectWithPage(const ContractpayQuery::Wrapper& query);
+	// 插入数据
+	int insert(const ContractpayDO& iObj);
+};
+
+
+
+#endif // !_CONTRACTPAYDAO_H_

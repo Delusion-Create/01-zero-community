@@ -27,6 +27,7 @@
   end_time: 结束时间
   square_price: 每平单价
   state: 状态
+  payer_obj_id: 付款方id，即合同id
 
  delete: 
   remove: 取消合同费用

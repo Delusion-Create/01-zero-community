@@ -2,18 +2,50 @@
 
 #include "stdafx.h"
 #include "ContractpayController.h"
+#include "../../service/contractpay/ContractpayService.h"
+#include "../../domain/dto/contractpay/ContractpayDTO.h"
 
 
-StringJsonVO::Wrapper ContractpayController::execQueryContractpay(const ContractpayQuery::Wrapper& query) {
-	//auto vo = ContractpayJsonVO::createShared();
-	//vo->success(String("contractpay query"));
-	//return vo;
-
-	return {};
+ContractpayPageJsonVO::Wrapper ContractpayController::execQueryContractpay(const ContractpayQuery::Wrapper& query) {
+	// 定义一个Service
+	ContractpayService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = ContractpayPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 StringJsonVO::Wrapper ContractpayController::execAddContractpay(const ContractpayAddDTO::Wrapper& dto, const PayloadDTO& payload) {
-	return {};
+	// 定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	// 非空校验
+	if (!dto->payer_obj_id || !dto->start_time || !dto->end_time) {
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 有效值校验
+	if ((dto->state != "2008001" && dto->state != "2007001" && dto->state != "2009001")) {
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	ContractpayService service;
+	// 执行数据新增
+	dto->setPayload(&payload);
+	std::string id = service.saveData(dto);
+	if (id != "") {
+		jvo->success(id);
+	}
+	else
+	{
+		jvo->fail("");
+	}
+	//响应结果
+	return jvo;
 }
 
 StringJsonVO::Wrapper ContractpayController::execModifyContractpay(const ChangeContractcostDTO::Wrapper& dto, const PayloadDTO& payload) {

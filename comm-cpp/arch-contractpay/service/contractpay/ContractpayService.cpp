@@ -1,0 +1,50 @@
+#include "stdafx.h"
+#include "ContractpayService.h"
+#include "../../dao/Contractpay/ContractpayDAO.h"
+#include "../../domain/do/Contractpay/ContractpayDO.h"
+#include "id/SnowFlake.h"
+
+ContractpayPageDTO::Wrapper ContractpayService::listAll(const ContractpayQuery::Wrapper& query) {
+	// 构建返回对象
+	auto pages = ContractpayPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	ContractpayDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0) {
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<ContractpayDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (ContractpayDO sub : result)
+	{
+		auto dto = ContractpayDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, fee_name, FeeName, fee_flag, FeeFlag, fee_type_cd, FeeTypeCd, additional_amount, AdditionalAmount, 
+			create_time, CreateTime, start_time, StartTime, end_time, EndTime, square_price, SquarePrice, state, State);
+		pages->addData(dto);
+	}
+	return pages;
+}
+
+std::string ContractpayService::saveData(const ContractpayAddDTO::Wrapper& dto) {
+	// 组装DO数据
+	ContractpayDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, PayerObjId, payer_obj_id, FeeName, fee_name, FeeFlag, fee_flag, FeeTypeCd, fee_type_cd, AdditionalAmount, additional_amount,
+		StartTime, start_time, EndTime, end_time, SquarePrice, square_price, State, state);
+
+	// 生成雪花ID
+	SnowFlake sf(1, 1);
+	data.setFeeId(std::to_string(sf.nextId()));
+	// 设置创建人
+	data.setUserId(dto->getPayload()->getUsername());
+
+	// 执行数据添加
+	ContractpayDAO dao;
+	return dao.insert(data) == 1 ? data.getFeeId() : "";
+}

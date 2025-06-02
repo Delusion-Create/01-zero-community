@@ -1,0 +1,19 @@
+#pragma once
+
+#ifndef _CONTRACTPAYSERVICE_H_
+#define _CONTRACTPAYSERVICE_H_
+
+
+#include "../../domain/dto/contractpay/ContractpayDTO.h"
+#include "../../domain/query/contractpay/ContractpayQuery.h"
+
+class ContractpayService {
+public:
+	// 分页查询所有数据
+	ContractpayPageDTO::Wrapper listAll(const ContractpayQuery::Wrapper& query);
+	// 保存数据
+	std::string saveData(const ContractpayAddDTO::Wrapper& dto);
+};
+
+
+#endif // !CONTRACTPAYSERVICE_H_

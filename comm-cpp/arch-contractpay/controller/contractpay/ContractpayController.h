@@ -23,17 +23,17 @@ public: // 定义接口
 	ENDPOINT_INFO(queryContractpay) {
 		// 接口描述
 		info->summary = ZH_WORDS_GETTER("contractpay.get.query");
+		// 添加安全认证
+		info->addSecurityRequirement("bearer_auth"); 
 		// 接口参数
 		API_DEF_ADD_PAGE_PARAMS();
 		// 接口返回参数
-		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(ContractpayPageJsonVO);
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "contractpay_code", ZH_WORDS_GETTER("contractpay.field.code"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "contractpay_name", ZH_WORDS_GETTER("contractpay.field.name"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "contractpay_type", ZH_WORDS_GETTER("contractpay.field.type"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_id", ZH_WORDS_GETTER("contractpay.newfield.payer_obj_id"), "", true);
 	}
 	// 查询接口端点
-	ENDPOINT(API_M_GET, "/contractpay/contractpay-query", queryContractpay, QUERIES(QueryParams, queryParams)) {
+	ENDPOINT(API_M_GET, "/contractpay/contractpay-query", queryContractpay, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数
 		API_HANDLER_QUERY_PARAM(query, ContractpayQuery, queryParams);
 		// 响应结果
@@ -45,8 +45,6 @@ public: // 定义接口
 		// 接口描述
 		info->summary = ZH_WORDS_GETTER("contractpay.post.add");
 		info->addSecurityRequirement("bearer_auth"); // 添加安全认证, 否则会报错
-		// 接口参数
-		API_DEF_ADD_PAGE_PARAMS();
 		// 接口返回参数
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
@@ -96,7 +94,7 @@ public: // 定义接口
 
 private: // 定义接口执行函数
 	// 1.获取合同费用列表
-	StringJsonVO::Wrapper execQueryContractpay(const ContractpayQuery::Wrapper& query);
+	ContractpayPageJsonVO::Wrapper execQueryContractpay(const ContractpayQuery::Wrapper& query);
 	// 2.创建合同费用
 	StringJsonVO::Wrapper execAddContractpay(const ContractpayAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	//3.变更合同费用

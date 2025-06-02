@@ -31,6 +31,8 @@ class ContractpayAddDTO : public oatpp::DTO {
 	*/
 	
 	// 合同费用字段
+	// 付款方id，即合同id
+	API_DTO_FIELD_DEFAULT(String, payer_obj_id, ZH_WORDS_GETTER("contractpay.newfield.payer_obj_id"));
 	// 费用项目
 	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("contractpay.newfield.fee_name"));
 	// 费用标志
@@ -38,7 +40,7 @@ class ContractpayAddDTO : public oatpp::DTO {
 	// 费用类型
 	API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("contractpay.newfield.fee_type_cd"));
 	// 应收金额（固定费用）
-	API_DTO_FIELD_DEFAULT(String, additional_amount, ZH_WORDS_GETTER("contractpay.newfield.additional_amount"));
+	API_DTO_FIELD_DEFAULT(Float64, additional_amount, ZH_WORDS_GETTER("contractpay.newfield.additional_amount"));
 	// 创建时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("contractpay.newfield.create_time"));
 	// 开始时间
@@ -46,9 +48,17 @@ class ContractpayAddDTO : public oatpp::DTO {
 	// 结束时间
 	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("contractpay.newfield.end_time"));
 	// 每平单价
-	API_DTO_FIELD_DEFAULT(String, square_price, ZH_WORDS_GETTER("contractpay.newfield.square_price"));
+	API_DTO_FIELD_DEFAULT(Float64, square_price, ZH_WORDS_GETTER("contractpay.newfield.square_price"));
 	// 状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("contractpay.newfield.state"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
+
+// 合同收费数据传输对象
+class ContractpayDTO : public ContractpayAddDTO {
+	DTO_INIT(ContractpayDTO, ContractpayAddDTO);
 };
 
 // 合同收费分页数据传输对象

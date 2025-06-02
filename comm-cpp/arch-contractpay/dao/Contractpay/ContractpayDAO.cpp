@@ -1,0 +1,63 @@
+#include "stdafx.h"
+#include "ContractpayDAO.h"
+#include "ContractpayMapper.h"
+#include "tool.h"
+
+inline std::string ContractpayDAO::queryConditionBuilder(const ContractpayQuery::Wrapper& query, SqlParams& params) {
+	stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1 ";
+	if (query->payer_obj_id) {
+		sqlCondition << "AND payer_obj_id = ?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->payer_obj_id.getValue(""));
+	}
+	return sqlCondition.str();
+}
+
+uint64_t ContractpayDAO::count(const ContractpayQuery::Wrapper& query) {
+	SqlParams params;
+	string sql = "SELECT COUNT(*) FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 执行查询
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<ContractpayDO> ContractpayDAO::selectWithPage(const ContractpayQuery::Wrapper& query) {
+	SqlParams params;
+	string sql = "SELECT pfc.fee_name, pf.fee_flag, pf.fee_type_cd, pfc.additional_amount, pf.create_time, pf.start_time, pf.end_time, pfc.square_price, pf.state FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 构建排序语句                             
+	sql += " ORDER BY pf.create_time DESC ";
+	// 构建分页条件
+	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+	// 执行查询
+	ContractpayMapper mapper;
+	return sqlSession->executeQuery<ContractpayDO>(sql, mapper, params);
+}
+
+int ContractpayDAO::insert(const ContractpayDO& iObj) {
+	string sql = "INSERT INTO pay_fee (fee_id, b_id, fee_type_cd, community_id, payer_obj_id, income_obj_id, start_time, end_time, amount, user_id, fee_flag, state, config_id, payer_obj_type, batch_id, status_cd) SELECT ? AS fee_id, pfc.b_id, pfc.fee_type_cd, pfc.community_id, ? AS payer_obj_id, ? AS income_obj_id, ? AS start_time, ? AS end_time, ? AS amount, ? AS user_id, pfc.fee_flag, ? AS state, pfc.config_id, ? AS payer_obj_type, ? AS batch_id, ? FROM pay_fee_config pfc WHERE pfc.config_id = (SELECT config_id FROM (SELECT config_id FROM pay_fee WHERE payer_obj_id = ? ORDER BY create_time DESC LIMIT 1) AS subq) ";
+
+	// 便于测试时查看sql是否异常
+	std::string formattedSql = formatSql(
+		sql,
+		"%s%s%s%s%s%f%s%s%s%s%s%s",
+		iObj.getFeeId().c_str(),
+		iObj.getPayerObjId().c_str(),
+		iObj.getIncomeObjId().c_str(),
+		iObj.getStartTime().c_str(),
+		iObj.getEndTime().c_str(),
+		iObj.getAmount(), 
+		iObj.getUserId().c_str(),
+		iObj.getState().c_str(),
+		iObj.getPayerObjType().c_str(),
+		iObj.getBatchId().c_str(),
+		iObj.getStatusCd().c_str(),
+		iObj.getPayerObjId().c_str()
+	);
+
+	return sqlSession->executeUpdate(formattedSql);
+
+}
