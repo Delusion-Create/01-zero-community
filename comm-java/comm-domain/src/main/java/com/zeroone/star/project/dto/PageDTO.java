@@ -2,6 +2,7 @@ package com.zeroone.star.project.dto;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -53,6 +54,7 @@ public class PageDTO<T> implements Serializable {//标记对象可被序列化�
      */
     @ApiModelProperty(value = "当前页数据列表")
     protected List<T> rows;
+
 
     /**
      * 静态构建方法，将分页插件的page对象转换成当前pageDto对象
