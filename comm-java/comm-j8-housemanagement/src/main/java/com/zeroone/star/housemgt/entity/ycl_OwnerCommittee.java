@@ -1,5 +1,6 @@
 package com.zeroone.star.housemgt.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -14,7 +15,7 @@ import java.sql.Timestamp;
 @TableName("owner_committee")
 public class ycl_OwnerCommittee {
 
-    @TableId(value = "oc_id") // 主键：编号
+    @TableId(value = "oc_id",type = IdType.ASSIGN_ID) // 主键：编号,用雪花ID
     private String ocId;
 
     private String name;
