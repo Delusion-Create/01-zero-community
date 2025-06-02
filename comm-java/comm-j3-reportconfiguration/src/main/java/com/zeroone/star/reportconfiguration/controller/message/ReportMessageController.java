@@ -86,6 +86,13 @@ public class ReportMessageController implements ReportMessageApis {
     @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
+        // 参数校验
+        if (messageDTO.getGroupId() == null || messageDTO.getGroupId().isEmpty()) {
+            return JsonVO.fail("groupId参数不能为空");
+        }
+        if (!(messageDTO.getGroupId().equals("102021111007300001") || messageDTO.getGroupId().equals("102022022795370086") || messageDTO.getGroupId().equals("102022051141350637"))){
+            return JsonVO.fail("groupId参数不存在");
+        }
         if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
             return JsonVO.success("修改报表信息成功");
         }
