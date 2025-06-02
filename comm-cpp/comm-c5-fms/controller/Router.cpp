@@ -22,7 +22,7 @@
 #include "../controller/arrears_information/OweInformationController.h"
 #include "../controller/arrears_reminders/PayRemainBuController.h"
 #include "../controller/refund_reviews/RefundReview.h"
-#include "payment_reviews/RefundAndAuditController.h"
+#include "controller/payment_reviews/RefundAndAuditController.h"
 #include "controller/fee_summary_report/SummfeeController.h"
 #include "controller/arrears_reminders/ExRmremindersController.h"
 #include "../controller/discount_types/YyycDisTypesController.h"
@@ -77,7 +77,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(PaymentAuditController);
 	ROUTER_SIMPLE_BIND(SummfeeController);
 	ROUTER_SIMPLE_BIND(RmremindersController);
-	//ROUTER_SIMPLE_BIND(RefundAndAuditController);
+	ROUTER_SIMPLE_BIND(RefundAndAuditController);
 	
 	/*
 	
