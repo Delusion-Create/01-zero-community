@@ -95,6 +95,7 @@ public class ParkingApplyController implements ParkingApplyApis {
     @PutMapping("review")
     @Override
     public JsonVO<String> reviewApplication(@RequestBody ReviewApplicationDTO reviewApplicationDTO) {
-        return null;
+        JsonVO<String> result = parkingApplyService.reviewApplication(reviewApplicationDTO);
+        return result;
     }
 }

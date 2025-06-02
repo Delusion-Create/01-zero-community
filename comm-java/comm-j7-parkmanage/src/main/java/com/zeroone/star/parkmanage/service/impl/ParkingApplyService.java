@@ -9,6 +9,8 @@ import com.zeroone.star.parkmanage.service.IParkingApplyService;
 import com.zeroone.star.parkmanage.service.IParkingSpaceApplyService;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
+import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ReviewApplicationDTO;
+import com.zeroone.star.project.vo.JsonVO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,5 +46,14 @@ public class ParkingApplyService extends ServiceImpl<ParkingSpaceApplyMapper, Pa
         int result=baseMapper.deleteById(applyId);
         return result;
 
+    }
+
+    @Override
+    public JsonVO<String> reviewApplication(ReviewApplicationDTO reviewApplicationDTO) {
+        int i = baseMapper.updateById(ms.dtoToDo(reviewApplicationDTO));
+        if (i > 0){
+            return JsonVO.success("审核成功");
+        }
+        return JsonVO.fail("审核失败");
     }
 }
