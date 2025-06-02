@@ -166,7 +166,7 @@ int main(int argc, char* argv[]) {
 	parseServerArgs(argc, argv);
 
 	//测试dfs
-	testDfs();
+	//testDfs();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接

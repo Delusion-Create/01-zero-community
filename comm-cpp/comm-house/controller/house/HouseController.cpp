@@ -44,8 +44,9 @@ StringJsonVO::Wrapper HouseController::execUploadOne(std::shared_ptr<IncomingReq
 		string filename = partfile->getFilename().getValue("");
 		OATPP_LOGD("Multipart", "file='%s'", filename.c_str());
 		/* 测试将文件保存到磁盘上面 */
-		//string fullPath = "public/static/file/" + filename;
-		//file.saveToFile(fullPath.c_str());
+		/*string fullPath = "public/static/file/" + filename;
+		file.saveToFile(fullPath.c_str());*/
+		
 
 		/* 测试上传到FastDFS */
 		ZO_CREATE_DFS_CLIENT_URL(dfs, urlPrefix);
