@@ -7,14 +7,13 @@ definePage({
 	},
 });
 
-import { ref, computed, watch, useTemplateRef } from "vue";
+import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
-import { type ExpenseItemSettingFormProps, defaultForm } from "./components/form";
-import ExpenseItemSettingForm from "./components/form.vue";
+import { type DiscountSettingFormProps, defaultForm } from "./components/form";
+import DiscountSettingForm from "./components/form.vue";
 
-// const expenseItemSettingFormInstance = useTemplateRef("expenseItemSettingFormRef");
-const expenseItemSettingFormInstance = ref<InstanceType<typeof ExpenseItemSettingForm> | null>(null);
+const DiscountSettingFormInstance = ref<InstanceType<typeof DiscountSettingForm> | null>(null);
 
 interface 折扣设置_列表数据 {
 	折扣ID: string;
@@ -195,21 +194,35 @@ async function handleSearch() {
 
 /** 打开弹框 参数 */
 interface OpenDialogParams {
-	mode: "add" | "edit" | "info";
+	mode: Mode;
+	row?: 费用项设置_列表数据;
 }
 
-const { mode, modeText, setMode, isAdd } = useMode();
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
-/** 表单组件需要的props */
-const formProps: ExpenseItemSettingFormProps = {
-	form: defaultForm,
-};
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
 
 /** 打开弹框 */
-function openDialog({ mode }: OpenDialogParams) {
+function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
 
-	const testEditProps: ExpenseItemSettingFormProps = {
+	/** 弹框标题 */
+	const title = `${modeText.value}费用项设置`;
+
+	/** 表单组件需要的props */
+	const formProps: DiscountSettingFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const testEditProps: DiscountSettingFormProps = {
 		form: {
 			...defaultForm,
 			折扣名称: "折扣名称",
@@ -217,51 +230,69 @@ function openDialog({ mode }: OpenDialogParams) {
 			规则: "规则名称",
 			描述: "描述",
 		},
+		// @ts-ignore
+		defaultValues: cloneDeep(row),
 	};
+
+	/** 弹框组件所需的变量 */
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = props.defaultValues;
 
 	addDialog({
 		...defaultAddDialogParams,
-		title: `${modeText.value}费用项设置`,
-		props: isAdd.value ? formProps : testEditProps,
+		title,
+		props,
 
 		contentRenderer: () =>
-			h(ExpenseItemSettingForm, {
-				ref: expenseItemSettingFormInstance,
+			h(DiscountSettingForm, {
+				ref: DiscountSettingFormInstance,
 				...formProps,
 			}),
 
+		async doBeforeClose({ options, index }) {
+			const formComputed = DiscountSettingFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
 		footerButtons: [
 			{
-				label: "取消",
+				label: transformI18n($t("common.buttons.cancel")),
 				type: "info",
-				btnClick: ({ dialog: { options, index }, button }) => {
-					console.log(options, index, button);
-					closeDialog(options, index);
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// console.log(options, index, button);
+					const formComputed = DiscountSettingFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
 				},
 			},
 
 			{
-				label: "重置",
+				label: transformI18n($t("common.buttons.reset")),
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
-					expenseItemSettingFormInstance.value.plusFormInstance.handleReset();
+					// 手动重置表单
+					DiscountSettingFormInstance.value.plusFormInstance.handleReset();
 				},
 			},
 
 			{
-				label: "确定",
+				label: transformI18n($t("common.buttons.submit")),
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
-					await expenseItemSettingFormInstance.value.plusFormInstance.handleSubmit().then((res) => {
-						if (res) {
-							// 提交成功
-							console.log("提交成功", res);
-							closeDialog(options, index);
-						} else {
-							// 提交失败
-							console.log("提交失败");
-						}
-					});
+					// 提交表单时 校验
+					const res = await DiscountSettingFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
 				},
 			},
 		],
@@ -292,7 +323,7 @@ function openDialog({ mode }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning" @click="openDialog({ mode: 'edit' })">
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
