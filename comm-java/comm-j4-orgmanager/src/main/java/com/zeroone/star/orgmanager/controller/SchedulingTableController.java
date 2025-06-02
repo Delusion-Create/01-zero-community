@@ -8,6 +8,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j4.orgmanager.PersonnelSchedulingVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @Author: dashuai
  * @Description: 排班表controller
  */
+@AllArgsConstructor
 @RestController
 @RequestMapping("/orgmanager/schedulingTable")
 @Api(tags = "排班表接口")

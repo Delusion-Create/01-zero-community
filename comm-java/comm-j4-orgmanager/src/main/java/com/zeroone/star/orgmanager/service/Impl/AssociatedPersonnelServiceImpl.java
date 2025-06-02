@@ -70,7 +70,6 @@ public class AssociatedPersonnelServiceImpl implements AssociatedPersonnelServic
         }
         // 计算当月天数
         YearMonth yearMonth = YearMonth.of(query.getYear(), query.getMonth());
-        query.setDaysInMonth(yearMonth.lengthOfMonth());
         // 创建 MyBatis-Plus 分页对象
         Page<PersonnelSchedulingVO> page = new Page<>(
                 query.getPageIndex(),  // 继承自 PageQuery
