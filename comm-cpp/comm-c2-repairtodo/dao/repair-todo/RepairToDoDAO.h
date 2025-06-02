@@ -35,7 +35,7 @@ public:
 	int insert_repair_user_modify(const RepairToDoDO& iObj);
 	int update_repair_pool_modify(const RepairToDoDO& uObj);
 	int update_repair_user_modify(const RepairToDoDO& uObj);
-	PtrRepairToDoDO selectStaffIdByStaffName(std::string staffName);
+	PtrRepairToDoDO selectStaffNameByStaffId(std::string staffId);
 	int insert_business_repair_user1_modify(const RepairToDoDO& iObj1);
 	int insert_business_repair_user2_modify(const RepairToDoDO& iObj);
 	PtrRepairToDoDO select_repair_pool_modify(const std::string RepairId);

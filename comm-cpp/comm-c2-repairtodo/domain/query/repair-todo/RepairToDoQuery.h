@@ -65,7 +65,6 @@ class RepairToDoQuery : public PageQuery
 
 };
 
-
 class RepairToDoRepairTypeQuery :public PageQuery {
 	DTO_INIT(RepairToDoRepairTypeQuery, PageQuery);
 

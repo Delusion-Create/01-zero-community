@@ -69,7 +69,7 @@ public:
 	//  定义报修待办改单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.modify"), modifyrepairtodo, StringJsonVO::Wrapper);
 	//  定义报修待办改单处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/modify", modifyrepairtodo, BODY_DTO(RepairToDoUpdateDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/modify", modifyrepairtodo, BODY_DTO(RepairToDoUpdateDTO::Wrapper, dto), execModify(dto));
 
 	// 定义报修待办退单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.delete"), removeRepairToDo, StringJsonVO::Wrapper);
@@ -95,7 +95,7 @@ private:
 	// 修改报修状态——》暂停
 	StringJsonVO::Wrapper executeModifyStateToSuspend(const RepairToDoUpdateToSuspendDTO::Wrapper& dto);
 	// 报修待办转单处理执行
-	StringJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execModify(const  RepairToDoUpdateDTO::Wrapper& dto);
 	//报修待办退单处理执行
 	StringJsonVO::Wrapper execRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto);
 

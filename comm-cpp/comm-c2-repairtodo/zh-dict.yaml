@@ -30,7 +30,7 @@
     finish: 报修待办--办结处理
     community_id: 小区ID
     staff_id: 维修师傅ID
-    repair_id: 报修id
+    repair_id: 报修单id
     repair_name: 报修人姓名
     tel: 电话
     type: 报修类型
@@ -59,7 +59,9 @@
     pay_type: 支付方式
     price: 价格
     total_price: 总价(如果是房屋报修则需要房间ID，否则不需要)
-
+    pre_staff_id: 上一级维修师傅ID
+    pre_staff_name: 上一级维修师傅姓名
+    
 
     materials: 商品材料列表
     material_id: 商品材料ID

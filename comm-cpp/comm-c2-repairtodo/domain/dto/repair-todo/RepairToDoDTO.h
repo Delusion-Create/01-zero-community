@@ -25,6 +25,8 @@ class RepairToDoAddDTO : public oatpp::DTO
 class RepairToDoQueryDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoQueryDTO, DTO);
+	// 维修单ID
+	API_DTO_FIELD_DEFAULT(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairtodo.field.repair_name"));
 	// 报修人电话
@@ -39,6 +41,10 @@ class RepairToDoQueryDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, appointment_time, ZH_WORDS_GETTER("repairtodo.field.appointment_time"));
 	// 状态明细
 	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairtodo.field.state_detail"));
+	// 上一级维修人id
+	API_DTO_FIELD_DEFAULT(String, pre_staff_id, ZH_WORDS_GETTER("repairtodo.field.pre_staff_id"));
+	// 上一级维修人姓名
+	API_DTO_FIELD_DEFAULT(String, pre_staff_name, ZH_WORDS_GETTER("repairtodo.field.pre_staff_name"));
 
 };
 
@@ -50,14 +56,20 @@ class RepairToDoQueryAllRepairTypeDTO : public oatpp::DTO
 	// 维修类型名称
 	API_DTO_FIELD_DEFAULT(String, repair_type_name, ZH_WORDS_GETTER("repairtodo.field.repair_type_name"));
 
+	//维修类型ID
+	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairtodo.field.repair_type"));
+
 };
 
 //定义一个查询所有维修师傅的DTO
 class RepairToDoQueryAllStaffDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairToDoQueryAllStaffDTO, DTO);
-	// 维修类型名称
+	// 维修师傅名称
 	API_DTO_FIELD_DEFAULT(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"));
+
+	// 维修师傅ID
+	API_DTO_FIELD_DEFAULT(String, staff_id, ZH_WORDS_GETTER("repairtodo.field.staff_id"));
 
 };
 
@@ -108,10 +120,9 @@ class RepairToDoUpdateDTO : public oatpp::DTO
 	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairtodo.field.repair_id"),true,"822024021727861281");
 	// 处理意见
 	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairtodo.field.context"),true,ZH_WORDS_GETTER("repairtodo.field.context_update_example"));
-	// 报修师傅
-	API_DTO_FIELD(String, staff_name, ZH_WORDS_GETTER("repairtodo.field.staff_name"),true,ZH_WORDS_GETTER("repairtodo.field.staff_name_example"));
-	// 关联一个PayloadDTO负载数据对象
-	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+	// 报修师傅ID
+	API_DTO_FIELD(String, staff_id, ZH_WORDS_GETTER("repairtodo.field.staff_id"), true, "302025052972240004");
+
 };
 
 //暂停操作：负载信息
@@ -169,7 +180,7 @@ class RepairToDoUpdateToFinishDTO : public oatpp::DTO
 	// 商品列表（核心修改点）
 	API_DTO_FIELD(oatpp::Vector<oatpp::Object<RepairMaterialItemDTO>>, materials,
 		ZH_WORDS_GETTER("repairtodo.field.materials"),
-		true,
+		false,
 		[]() {
 			auto v = oatpp::Vector<oatpp::Object<RepairMaterialItemDTO>>::createShared();
 			auto item = RepairMaterialItemDTO::createShared();

@@ -57,12 +57,12 @@ RepairToDoQueryAllStaffPageJsonVO::Wrapper RepairToDoController::execQueryAllSta
 	
 }
 // 转单处理
-StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO::Wrapper& dto)
 {
 	 /*定义返回数据对象*/
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (!dto->repair_id &&!dto->staff_name && !dto->context)
+	if (!dto->repair_id &&!dto->staff_id && !dto->context)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -70,7 +70,6 @@ StringJsonVO::Wrapper RepairToDoController::execModify(const RepairToDoUpdateDTO
 	// 定义一个Service
 	RepairToDoService service;
 	// 执行数据修改
-	dto->setPayload(&payload);
 	if (service.ModifyDataToTransferBill(dto)) {
 		jvo->success(dto->repair_id);
 	}

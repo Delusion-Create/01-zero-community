@@ -31,7 +31,7 @@ RepairToDoPageDTO::Wrapper RepairToDoService::listAll(const RepairToDoQuery::Wra
 	for (RepairToDoDO sub : result)
 	{
 		auto dto = RepairToDoQueryDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_obj_name, RepairObjName, repair_type_name, RepairTypeName, repair_name, RepairName, tel, Tel, appointment_time, AppointmentTime, state,State);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_id,RepairId,repair_obj_name, RepairObjName, repair_type_name, RepairTypeName, repair_name, RepairName, tel, Tel, appointment_time, AppointmentTime, state, State, pre_staff_id, PreStaffId, pre_staff_name, PreStaffName);		
 		if (sub.getState() == "1100") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1100");
 		else if (sub.getState() == "1200") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1200");
 		else if (sub.getState() == "1300") dto->state_detail = ZH_WORDS_GETTER("repairtodo.query.state-1300");
@@ -53,7 +53,7 @@ RepairToDoQueryAllRepairTypePageDTO::Wrapper RepairToDoService::listAllRepairTyp
 	for (RepairToDoDO sub : result)
 	{
 		auto dto = RepairToDoQueryAllRepairTypeDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_type_name, RepairTypeName);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, repair_type_name, RepairTypeName,repair_type,RepairType);
 		pages->addData(dto);
 	}
 	return pages;
@@ -69,7 +69,7 @@ RepairToDoQueryAllStaffPageDTO::Wrapper RepairToDoService::listAllStaffByStaffTy
 	for (RepairToDoDO sub : result)
 	{
 		auto dto = RepairToDoQueryAllStaffDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,staff_name,StaffName);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,staff_name,StaffName,staff_id,RuStaffId);
 		pages->addData(dto);
 	}
 	return pages;
@@ -81,17 +81,17 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 {
 	// 组装修改DO数据
 	RepairToDoDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Context, context, RuStaffName, staff_name,RepairId,repair_id);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Context, context, RuStaffId, staff_id,RepairId,repair_id);
 	// 执行数据查询和修改
 	RepairToDoDAO dao;
 	// 通过repair_id查询r_repair_user表中数据
 	auto select_data = dao.selectByRepairId(data.getRepairId());
 	// 通过staff_name查询staff_id
-	auto select_staff_id = dao.selectStaffIdByStaffName(data.getRuStaffName());
+	auto select_staff_name = dao.selectStaffNameByStaffId(data.getRuStaffId());
 
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
 
-	if (!select_data ||!select_staff_id ||!select_repair_pool)
+	if (!select_data ||!select_staff_name ||!select_repair_pool)
 		return nullptr;
 	data.setEndTime(SimpleDateTimeFormat::format());
 
@@ -111,8 +111,8 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	insert_data.setRepairId(data.getRepairId());
 	insert_data.setBId(to_string(snowFlake.nextId()));
 	insert_data.setRuStatusCd("0");
-	insert_data.setRuStaffId(select_staff_id->getRuStaffId());	    //还要再查询
-	insert_data.setRuStaffName(data.getRuStaffName());
+	insert_data.setRuStaffId(data.getRuStaffId());	    //还要再查询
+	insert_data.setRuStaffName(select_staff_name->getRuStaffName());
 	insert_data1.setRuId(select_data->getRuId());
 	insert_data1.setRepairId(data.getRepairId());
 	insert_data1.setBId(select_data->getBId());
@@ -151,8 +151,8 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	insert_data2.setState("1300");
 	insert_data2.setOperate("ADD");
 	insert_data1.setRuId(to_string(snowFlake.nextId()));
-
-	return 	dao.update_repair_pool_modify(data)==1 && dao.insert_business_repair_pool_modify(insert_data2)  &&dao.insert_business_repair_user2_modify(insert_data)==1  && dao.update_repair_user_modify(data) == 1 && dao.insert_repair_user_modify(insert_data) == 1;
+	dao.update_repair_pool_modify(data);
+	return dao.insert_business_repair_pool_modify(insert_data2)  &&dao.insert_business_repair_user2_modify(insert_data)==1  && dao.update_repair_user_modify(data) == 1 && dao.insert_repair_user_modify(insert_data) == 1;
 }
 
 //暂停操作
@@ -202,7 +202,6 @@ bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wr
 	// 通过repair_id查询r_repair_user表中数据
 	auto select_data = dao.selectRemoveData(data.getRepairId());
 	// 通过staff_name查询staff_id
-	auto select_staff_id = dao.selectStaffIdByStaffName(data.getRuStaffName());
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
 	if (!select_data || select_data->getPreStaffId() == "-1")
 		return nullptr;
@@ -262,7 +261,8 @@ bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wr
 	insert_data2.setRepairMaterials(select_repair_pool->getRepairMaterials());
 	insert_data2.setRepairFee(select_repair_pool->getRepairFee());
 	insert_data2.setPayType(select_repair_pool->getPayType());
-	if (dao.update_repair_pool_remove(data) != 1 || dao.update_repair_user_remove(data) != 1)return false;
+	dao.update_repair_pool_remove(data);
+	if(dao.update_repair_user_remove(data) != 1)return false;
 	dao.insert_business_repair_user_remove(insert_data1);
 	dao.insert_business_repair_pool_remove(insert_data2);
 
@@ -600,10 +600,6 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			data.setStatusCd("0");
 			dao.insert_file_rel_finish(data);
 		}
-
-
-
-
 		return true;
 	}
 	return false;
