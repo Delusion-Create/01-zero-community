@@ -1,16 +1,31 @@
-﻿
+﻿#bewater
 FeeMgr:
  query: 
-  summary: 分页查询折扣信息
+  summary: 查询折扣信息（条件+分页）
  query-by-fee_id: 
   summary: 折扣id查询详细折扣费用
+ 
  field: 
-  fee_id: 费用id
-  fee_name: 费用项目
+  discount_id: 打折id
+  discount_name: 打折名称
   fee_flag: 费用标识
-  fee_type: 费用类型
+  discount_type: 类型 1001优惠 2002折扣
   fee_pay: 应收金额
   status: 状态
+
+/FeeMgr/query:
+ get:
+  summary: 分页查询折扣
+/FeeMgr/insert:
+ post:
+  summary: 添加一条折扣
+/FeeMgr/modify:
+ put:
+  summary: 修改一条折扣
+/FeeMgr/delete:
+ delete:
+  summary: 删除一条折扣
+
 
 #34014
 feeMgr :
@@ -33,7 +48,7 @@ feeMgr :
   deduct_from: 是否支持账户抵扣
   itemList : 费用项列表
 
-
+#nybs
 /fee_itemlog/query:
  get:
   summary: 分页查询费用
