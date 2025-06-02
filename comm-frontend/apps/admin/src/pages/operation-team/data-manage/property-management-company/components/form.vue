@@ -76,7 +76,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		label: "成立日期",
 		prop: "成立日期",
 		valueType: "date-picker",
-    	required: true,
+		required: true,
 	},
 	// 地标
 	{
@@ -90,9 +90,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		label: "开通小区",
 		prop: "开通小区",
 		valueType: "select",
-		options: [
-			{ label: "零壹小区", value: "零壹小区" },
-		],
+		options: [{ label: "零壹小区", value: "零壹小区" }],
 	},
 ]);
 
