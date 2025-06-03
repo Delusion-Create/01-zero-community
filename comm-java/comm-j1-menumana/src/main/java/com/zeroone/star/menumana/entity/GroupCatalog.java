@@ -1,6 +1,7 @@
 package com.zeroone.star.menumana.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
@@ -16,6 +17,7 @@ public class GroupCatalog {
     /**
      * 菜单组目录编号
      */
+    @TableId
     @ApiModelProperty(value = "菜单组目录编号",example = "102022022662880029")
     private String gcId;
     /**

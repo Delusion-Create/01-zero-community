@@ -41,6 +41,10 @@ public class GroupCatalogServiceImpl implements IGroupCatalogService {
     @Transactional(rollbackFor = Exception.class)
     public GroupCatalogAddVO saveMenuCatalogGroup(GroupCatalogAddDTO groupCatalogAddDTO) {
         GroupCatalog groupCatalog = msGroupCatalogMapper.addDTO2DO(groupCatalogAddDTO);
+        if (groupCatalogMapper.existsByGIdStoreTypeCaId(
+                groupCatalogAddDTO.getGid(),groupCatalogAddDTO.getStoreType(),groupCatalogAddDTO.getCaId())){
+            return null;
+        }
         // 参数回填
         int affectedRows = groupCatalogMapper.insert(groupCatalog);
         GroupCatalogAddVO groupCatalogAddVO = new GroupCatalogAddVO();
