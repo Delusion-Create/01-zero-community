@@ -90,9 +90,12 @@ std::list<RepairStatisticsDO> RepairStatisticsDAO::getRepairStatistics(const Que
 		SqlParams params;
 		for (int i = 0; i < 9; i++)
 		{
+			// 添加日期条件参数
+			std::string start_time = query->start_time.getValue("");
+			std::string end_time = query->end_time.getValue("");
 			SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
-			SQLPARAMS_PUSH(params, "s", std::string, query->start_time.getValue(""));
-			SQLPARAMS_PUSH(params, "s", std::string, query->end_time.getValue(""));
+			SQLPARAMS_PUSH(params, "s", std::string, start_time.empty() ? "1-1-1" : start_time);
+			SQLPARAMS_PUSH(params, "s", std::string, end_time.empty() ? "9999-12-31" : end_time);
 		}
 
 		RepairStatisticsMapper mapper;
