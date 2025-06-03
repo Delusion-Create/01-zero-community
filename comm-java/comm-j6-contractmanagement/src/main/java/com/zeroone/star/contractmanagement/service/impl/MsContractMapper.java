@@ -2,6 +2,7 @@ package com.zeroone.star.contractmanagement.service.impl;
 
 import com.zeroone.star.contractmanagement.entity.Contract;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.expiredcontract.ExpiredContractDTO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangeListVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractListVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractSelectVO;
@@ -28,4 +29,20 @@ public interface MsContractMapper {
      * 将dto转为实体类
      */
     Contract contractDTOtocontractDo(ContractDTO contractDTO);
+
+
+    /**
+     * dto 转 实体类Contract
+     * @param dto
+     * @return
+     */
+    public Contract ExpiredContractDtoToContract(ExpiredContractDTO dto);
+
+    /**
+     * 实体类Contract 转 dto
+     * @param contract
+     * @return
+     */
+    public ExpiredContractDTO contractToExpiredContractDto(Contract contract);
+
 }

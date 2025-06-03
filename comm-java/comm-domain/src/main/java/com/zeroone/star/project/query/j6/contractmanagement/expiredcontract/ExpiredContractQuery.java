@@ -17,7 +17,7 @@ public class ExpiredContractQuery extends PageQuery {
     @ApiModelProperty("合同编号")
     private String contractCode;
     @ApiModelProperty("合同名称")
-    private String contractName;
+    private String contractNameLike;
     @ApiModelProperty("合同类型")
     private String contractType;
 

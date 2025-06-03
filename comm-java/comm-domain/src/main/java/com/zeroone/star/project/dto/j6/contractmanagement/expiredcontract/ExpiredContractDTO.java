@@ -2,9 +2,11 @@ package com.zeroone.star.project.dto.j6.contractmanagement.expiredcontract;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -56,12 +58,18 @@ public class ExpiredContractDTO {
     private String amount;
 
     @ApiModelProperty("开始时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime startTime;
 
     @ApiModelProperty("结束时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
 
     @ApiModelProperty("签订时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime signingTime;
     /**
      * 合同状态编号
@@ -72,6 +80,8 @@ public class ExpiredContractDTO {
      */
     @ApiModelProperty("合同状态编号")
     private String state;
+
+    @ApiModelProperty("审核意见")
     private String stateDesc;
 
     @ApiModelProperty("父合同编号")

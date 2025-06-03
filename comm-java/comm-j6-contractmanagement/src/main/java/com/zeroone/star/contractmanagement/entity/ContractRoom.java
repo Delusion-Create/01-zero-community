@@ -66,5 +66,6 @@ public class ContractRoom implements Serializable {
     /**
      * 数据状态：S 保存, 0 在用, 1 失效
      */
+    @TableLogic(value = "0", delval = "1")
     private String statusCd;
 }

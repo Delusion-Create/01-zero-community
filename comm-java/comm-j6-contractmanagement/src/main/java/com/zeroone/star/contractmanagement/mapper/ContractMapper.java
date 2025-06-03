@@ -8,6 +8,7 @@ import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.Contra
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractChangePlanVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractFileVo;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.ContractListVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -29,4 +30,7 @@ public interface ContractMapper extends BaseMapper<Contract> {
             "LEFT JOIN contract_file cf ON cf.contract_id = c.contract_id " +
             "${ew.customSqlSegment}")
     List<ContractListVO> selectContractInfo(@Param(Constants.WRAPPER) Wrapper<Contract> wrapper);
+
+    @Delete("delete  from contract where contract_id=#{contractId}")
+    int deleteId(String contractId);
 }

@@ -96,7 +96,7 @@ public class ContractDTO{
 
     @ApiModelProperty(value = "合同金额", required = true, example = "123.00")
     @NotBlank(message = "合同金额不能为空")
-    private BigDecimal amount;
+    private String amount;
 
     // 时间信息组
     @ApiModelProperty(value = "开始时间", required = true, example = "2025-05-13 00:00")
@@ -127,4 +127,7 @@ public class ContractDTO{
     private String staffName;
     @ApiModelProperty(value = "合同id",example = "812025060211780065")
     private String contractId;
+
+    @ApiModelProperty(value = "合同状态",example = "2002")
+    private String status;
 }

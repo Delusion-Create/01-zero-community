@@ -59,19 +59,19 @@ public class ContractRoomDTO {
     private String apartment;
 
     @ApiModelProperty(value = "建筑面积", example = "2.00")
-    private BigDecimal builtUpArea;
+    private String builtUpArea;
 
     @ApiModelProperty(value = "使用面积", example = "1.00")
-    private BigDecimal roomArea;
+    private String roomArea;
 
     @ApiModelProperty(value = "单位面积租金", example = "1.00")
-    private BigDecimal roomRent;
+    private String roomRent;
 
     @ApiModelProperty(value = "楼层总面积", example = "7200.00")
-    private BigDecimal floorArea;
+    private String floorArea;
 
     @ApiModelProperty(value = "租金系数", example = "1.00")
-    private BigDecimal feeCoefficient = BigDecimal.valueOf(1.00);
+    private String feeCoefficient = "1.00";
 
     @ApiModelProperty(value = "房间类型", example = "2020602")
     private String roomType;
@@ -100,9 +100,4 @@ public class ContractRoomDTO {
     @ApiModelProperty(value = "CR ID（可能用于扩展）", example = "282025052835970006")
     private String crId;
 
-    @ApiModelProperty(value = "用户ID", example = "-1")
-    private String userId = "-1";
-
-    @ApiModelProperty(value = "员工ID", example = "")
-    private String staffName;
 }

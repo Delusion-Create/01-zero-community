@@ -17,8 +17,10 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.C
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractRoomDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.expiredcontract.ExpiredContractDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
+import com.zeroone.star.project.query.j6.contractmanagement.expiredcontract.ExpiredContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
@@ -471,6 +473,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             return true;
         }
         //添加数据
+        contract.setStoreId("102025051658480005");
         int insert = contractMapper.insert(contract);
         if(insert==0){
             return false;
@@ -610,5 +613,119 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             contractTypeTemplateVOS.add(msContractTypeTemplateMapper.toContractTypeTemplateVO(contractTypeTemplate));
         }
         return contractTypeTemplateVOS;
+    }
+
+    @Override
+    public PageDTO<ContractListVO> listAllExpiredContract(ContractQuery query) {
+        // 构造条件
+        QueryWrapper<Contract> wrapper = new QueryWrapper<>();
+        //TODO 需要storeid
+        wrapper.eq("c.store_id","102025051658480005");
+
+        if(StringUtils.isNotEmpty(query.getContractId())){
+            wrapper.eq("c.contract_id",query.getContractId());
+        }
+
+        if (StringUtils.isNotEmpty(query.getContractName())) {
+            wrapper.like("Contract_name", query.getContractName());
+        }
+
+        if (StringUtils.isNotEmpty(query.getContractCode())) {
+            wrapper.like("Contract_code", query.getContractCode());
+        }
+
+        if (StringUtils.isNotEmpty(query.getContractType())) {
+            wrapper.eq("Contract_type", query.getContractType());
+        }
+        wrapper.lt("c.end_time", LocalDateTime.now());
+        //逻辑删除字段
+        wrapper.eq("c.status_cd", "0");
+        wrapper.eq("c.state","22");
+        // 全查（含 contract_type + contract_file 的一个 file_real_name、file_save_name）
+        List<ContractListVO> list = baseMapper.selectContractInfo(wrapper);
+
+        // 手动分页
+        int total = list.size();
+        int fromIndex = (int) Math.min((query.getPageIndex() - 1) * query.getPageSize(), total);
+        int toIndex = (int) Math.min(fromIndex + query.getPageSize(), total);
+        List<ContractListVO> pagedList = list.subList(fromIndex, toIndex);
+
+        // 查询附件信息（额外补充）
+        List<String> contractIds = pagedList.stream()
+                .map(ContractListVO::getContractId)
+                .filter(StringUtils::isNotBlank)
+                .distinct()
+                .collect(Collectors.toList());
+
+        List<ContractFile> fileList = contractFileMapper.selectFilesByContractIds(contractIds);
+
+        // 按 contract_id 分组
+        Map<String, List<AttrFileVO>> fileMap = fileList.stream()
+                .collect(Collectors.groupingBy(
+                        ContractFile::getContractId,
+                        Collectors.mapping(f -> {
+                            AttrFileVO vo = new AttrFileVO();
+                            vo.setFileRealName(f.getFileRealName());
+                            vo.setFileSaveName(f.getFileSaveName());
+                            return vo;
+                        }, Collectors.toList())
+                ));
+
+        // 回填 attrs 字段
+        for (ContractListVO vo : pagedList) {
+            vo.setAttrs(fileMap.getOrDefault(vo.getContractId(), new ArrayList<>()));
+        }
+
+        // 封装分页对象
+        PageDTO<ContractListVO> pageDTO = new PageDTO<>();
+        pageDTO.setRows(pagedList);
+        pageDTO.setTotal((long) total);
+        pageDTO.setPageIndex(query.getPageIndex());
+        pageDTO.setPageSize(query.getPageSize());
+        return pageDTO;
+    }
+
+    @Override
+    public boolean updateToEndExpiredContract(String contractId) {
+        Contract contract = contractMapper.selectById(contractId);
+        //44 表示合同结束
+        contract.setState("44");
+        return baseMapper.updateById(contract)==1;
+    }
+
+    @Override
+    public Boolean modifyToRenewExpiredContract( ContractDTO contractDTO){
+        //删除新的contract数据
+        contractMapper.deleteId(contractDTO.getContractId());
+        //删除旧的contract_room数据
+            contractRoomMapper.deleteByContractId(contractDTO.getContractId());
+        //将dto转为do
+        Contract contract = msContractMapper.contractDTOtocontractDo(contractDTO);
+        //获取ContractRoomDTO数组
+        ContractRoomDTO[] contractRoomDTOs = contractDTO.getRooms();
+        //添加数据
+        //TODO 缺少storeid
+        contract.setStoreId("102025051658480005");
+        contract.setState("22");
+        contract.setContractId(null);
+        int insert1 = contractMapper.insert(contract);
+        //添加contract_room表的数据
+        for(int i = 0;i<contractRoomDTOs.length;i++){
+            ContractRoom contractRoom = msContractRoomMapper.ContractRoomDTOtoContractRoom(contractRoomDTOs[i]);
+            contractRoom.setContractId(contractDTO.getContractType());
+            //缺少storeId
+            contractRoom.setStoreId("102025051658480005");
+            contractRoom.setContractId(contract.getContractId());
+            contractRoom.setCrId(null);
+            int insert = contractRoomMapper.insert(contractRoom);
+            if(insert==0){
+                return false;
+            }
+            return true;
+        }
+        if(insert1==0){
+            return false;
+        }
+        return true;
     }
 }
