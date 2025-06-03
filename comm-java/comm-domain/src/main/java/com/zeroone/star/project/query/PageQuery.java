@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 
 /**
@@ -24,6 +25,7 @@ public class PageQuery {
     @ApiModelProperty(value = "查询页码", example = "1",required = true)
     private long pageIndex;
     @Min(value = 1, message = "条数最小值为1")
+    @Max(value = 100, message = "每页数量不能超过100")
     @ApiModelProperty(value = "查询条数", example = "10",required = true)
     private long pageSize;
 }

@@ -40,7 +40,7 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
         Page<RCCCDO> page = new Page<RCCCDO>(query.getPageIndex(), query.getPageSize());
         //构建查询条件，根据seq进行排序
         QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
-
+        wrapper.eq("component_id", query.getComponentId());
         //查询数据
         Page<RCCCDO> resultPage = baseMapper.selectPage(page, wrapper);
         return PageDTO.create(resultPage, src -> ms.DO_VO(src));
@@ -52,6 +52,10 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
         RCCCDO rcccdo = ms.DTO_DO(condition);
         QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
         wrapper.eq("condition_id",rcccdo.getConditionId());
+         if(baseMapper.selectOne(wrapper)==null)
+        {
+            throw new RuntimeException("条件不存在");
+        }
         baseMapper.update(rcccdo, wrapper);
         return rcccdo.getConditionId();
     }
