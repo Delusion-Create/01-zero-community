@@ -15,6 +15,6 @@ public class BuildingStructureRoomDTO {
     @ApiModelProperty(value = "所属社区编号", example = "1")
     String communityId;
 
-    @ApiModelProperty(value = "所属社区楼栋信息", example = "1")
+    @ApiModelProperty(value = "所属社区楼栋信息")
     List<BusinessFloorDTO> businessFloorDTOList;
 }

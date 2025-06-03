@@ -27,6 +27,6 @@ public class BuildingUnitDTO {
     @NotBlank(message = "楼id不能为空")
     String floorId;
 
-    @ApiModelProperty(value = "房子", example = "1")
+    @ApiModelProperty(value = "房子")
     List<BuildingRoomVO> buildingRoomVOList;
 }

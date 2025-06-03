@@ -32,6 +32,6 @@ public class BusinessFloorDTO {
     @ApiModelProperty(value = "楼id", example = "1")
     String floorId;
 
-    @ApiModelProperty(value = "单元", example = "1")
+    @ApiModelProperty(value = "单元")
     List<BuildingUnitDTO> buildingUnitDTOList;
 }
