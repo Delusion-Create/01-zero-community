@@ -2,7 +2,7 @@
 #ifndef _REPAIRTODO_DAO_
 #define _REPAIRTODO_DAO_
 #include "BaseDAO.h"
-#include "../../domain/do/repair-todo/RepairTodoDO.h"
+#include "../../domain/do/repair-todo/RepairToDoDO.h"
 #include "../../domain/query/repair-todo/RepairToDoQuery.h"
 
 /**

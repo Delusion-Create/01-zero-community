@@ -101,7 +101,7 @@ private:
 
 
 	// 修改报修状态——》办结
-	StringJsonVO::Wrapper executeModifyStateToFinish(const const RepairToDoUpdateToFinishDTO::Wrapper& dto);
+	StringJsonVO::Wrapper executeModifyStateToFinish(const RepairToDoUpdateToFinishDTO::Wrapper& dto);
 
 };
 

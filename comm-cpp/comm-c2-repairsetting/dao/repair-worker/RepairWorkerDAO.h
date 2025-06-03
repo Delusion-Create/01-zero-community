@@ -27,7 +27,7 @@ public:
 	// 分页查询数据
 	std::list<RepairWorkerQueryDO> selectWithPage(const RepairWorkerQuery::Wrapper& query);
 	// 插入数据
-	int RepairWorkerDAO::insert(const RepairWorkerAddDO& uObj);
+	int insert(const RepairWorkerAddDO& uObj);
 	// 修改数据
 	int update(const RepairWorkerModifyDO& uObj);
 	// 通过ID删除数据

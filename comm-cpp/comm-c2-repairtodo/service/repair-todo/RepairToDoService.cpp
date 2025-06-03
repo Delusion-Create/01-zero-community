@@ -92,7 +92,7 @@ bool RepairToDoService::ModifyDataToTransferBill(const RepairToDoUpdateDTO::Wrap
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
 
 	if (!select_data ||!select_staff_name ||!select_repair_pool)
-		return nullptr;
+		return false;
 	data.setEndTime(SimpleDateTimeFormat::format());
 
 	//组装新增数据
@@ -166,7 +166,7 @@ bool RepairToDoService::ModifyDataToSuspend(const RepairToDoUpdateToSuspendDTO::
 	// 通过repair_id查询r_repair_user表中数据
 	auto select_data = dao.selectByRepairId(data.getRepairId());
 	if (!select_data)
-		return nullptr;
+		return false;
 	data.setEndTime(SimpleDateTimeFormat::format());
 
 	//组装新增数据
@@ -204,7 +204,7 @@ bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wr
 	// 通过staff_name查询staff_id
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
 	if (!select_data || select_data->getPreStaffId() == "-1")
-		return nullptr;
+		return false;
 	data.setEndTime(SimpleDateTimeFormat::format());
 
 	//组装新增数据
@@ -307,7 +307,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 	auto select_data = dao.selectRemoveData(data.getRepairId());
 	auto select_repair_pool = dao.select_repair_pool_modify(data.getRepairId());
 	if (!select_data || !select_repair_pool)
-		return nullptr;
+		return false;
 	data.setUserId(select_data->getRuStaffId());
 
 	auto& materialList = *dto->materials;

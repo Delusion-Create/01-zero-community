@@ -49,7 +49,7 @@ class TaskListDTO : public oatpp::DTO {
     // 维修类型
     API_DTO_FIELD(String, maintenance_type, ZH_WORDS_GETTER("taskpool.task-list.maintenance-type"), true, ZH_WORDS_GETTER("taskpool.task-list.default-maintenance-type"));
     // 维修类型中文映射
-    API_DTO_FIELD_DEFAULT(String, maintenance_type_txt, ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-txt"), true, ZH_WORDS_GETTER("taskpool.task-list.default-maintenance-type-txt"));
+    API_DTO_FIELD(String, maintenance_type_txt, ZH_WORDS_GETTER("taskpool.task-list.maintenance-type-txt"), true, ZH_WORDS_GETTER("taskpool.task-list.default-maintenance-type-txt"));
     // 报修人
     API_DTO_FIELD(String, repair_name, ZH_WORDS_GETTER("taskpool.task-list.repair-name"), true, ZH_WORDS_GETTER("taskpool.task-list.default-repair-name"));
     // 联系方式
@@ -61,7 +61,7 @@ class TaskListDTO : public oatpp::DTO {
     // 状态
     API_DTO_FIELD(String, state, ZH_WORDS_GETTER("taskpool.task-list.state"), true, ZH_WORDS_GETTER("taskpool.task-list.default-state"));
     // 状态中文映射
-    API_DTO_FIELD_DEFAULT(String, state_txt, ZH_WORDS_GETTER("taskpool.task-list.state-txt"),true, ZH_WORDS_GETTER("taskpool.task-list.default-state-txt"));
+    API_DTO_FIELD(String, state_txt, ZH_WORDS_GETTER("taskpool.task-list.state-txt"),true, ZH_WORDS_GETTER("taskpool.task-list.default-state-txt"));
 };
 
 /**
