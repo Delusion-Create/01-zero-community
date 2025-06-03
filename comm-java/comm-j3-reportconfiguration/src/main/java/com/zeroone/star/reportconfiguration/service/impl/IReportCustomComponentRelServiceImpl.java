@@ -70,7 +70,7 @@ public class IReportCustomComponentRelServiceImpl implements IReportCustomCompon
         if(!StringUtils.isEmpty(reportComponentRelDTO.getRelId())){
             queryWrapper.eq("rel_id",reportComponentRelDTO.getRelId());
         }else{
-            return JsonVO.fail("报表组件关系错误");
+            return JsonVO.fail("报表组件关系不存在");
         }
         if(!StringUtils.isEmpty(reportComponentRelDTO.getCustomId())){
             queryWrapper.eq("custom_id",reportComponentRelDTO.getCustomId());

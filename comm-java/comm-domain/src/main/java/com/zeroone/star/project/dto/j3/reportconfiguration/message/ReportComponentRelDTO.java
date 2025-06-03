@@ -20,6 +20,4 @@ public class ReportComponentRelDTO {
 
     @ApiModelProperty(value = "组件关系编号", example = "102025051509590009", required = true)
     private String relId;
-
-
 }
