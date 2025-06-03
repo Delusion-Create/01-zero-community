@@ -2,6 +2,7 @@ package com.zeroone.star.property.service.impl;
 import cn.hutool.core.lang.Snowflake;
 import cn.hutool.core.util.IdUtil;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
@@ -208,13 +209,13 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String checkPrr(String prrId,String state,String remark,String roomId) {
+    public String checkPrr(PropertyCheckDTO checkDTO) {
 
         //如果id不存在,则返回错误
-        if (propertyDetailQueryMapper.countById(prrId)==0) return "id不存在";
+        if (propertyDetailQueryMapper.countById(checkDTO.getPrrId())==0) return "id不存在";
         //存在,则进行审核,把prr和bprr表审核状态设置为1
-        remark = remark + " ";
-        if (propertyUpdateMapper.checkPrr(prrId, state, remark, roomId)==0) return "prrId和roomId不匹配";
+        checkDTO.setRemark(checkDTO.getRemark() + " ");
+        if (propertyUpdateMapper.checkPrr(checkDTO.getPrrId(), checkDTO.getState(), checkDTO.getRemark(), checkDTO.getRoomId())==0) return "prrId和roomId不匹配";
 /*        BusinessPropertyRightRegistration bprr=propertyUpdateMapper.selectBprr(prrId);
         bprr.setOperate(state);
         bprr.setRemark(remark);

@@ -1,6 +1,7 @@
 package com.zeroone.star.property.service;
 
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import io.swagger.annotations.ApiParam;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,7 +25,7 @@ public interface IPropertyUpdateService {
     String updateProperty(PropertyDTO propertyDTO);
 
     //审核产权登记
-    String checkPrr(String prrId,String state,String remark,String roomId);
+    String checkPrr(PropertyCheckDTO checkDTO);
 
     //修改附件项
     String updateFileRel(String prrdId,MultipartFile file);

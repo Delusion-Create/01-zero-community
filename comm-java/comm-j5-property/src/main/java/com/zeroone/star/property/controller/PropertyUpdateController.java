@@ -2,6 +2,7 @@ package com.zeroone.star.property.controller;
 
 import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
@@ -62,7 +63,7 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
     public JsonVO<String> removeProperty(
-            @ApiParam(value = "产权登记Id", required = true)String prrId) {
+            @RequestBody @ApiParam(value = "产权登记Id", required = true)String prrId) {
 
         String msg=propertyUpdateService.remove(prrId);
         if(msg==null)
@@ -84,7 +85,7 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
     public JsonVO<String> modifyFileRel(
-            @ApiParam(value = "产权登记Id", required = true)String prrdId
+           @RequestBody @ApiParam(value = "产权登记Id", required = true)String prrdId
             ,@ApiParam(value = "图片文件", required = true)MultipartFile file)
     {
         String msg=propertyUpdateService.updateFileRel(prrdId,file);
@@ -94,14 +95,10 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "审核房屋产权")
     @PostMapping("/check-property")
-    public JsonVO<String> checkProperty(
-            @ApiParam(value = "产权登记Id", example = "1928758838526349312", required = true)String prrId
-            ,@ApiParam(value = "审核状态", example = "1", required = true)String state
-            ,@ApiParam(value = "备注", example = "房屋产权")String remark
-            ,@ApiParam(value = "房屋Id",example = "2023052267100146", required = true)String roomId) {
+    public JsonVO<String> checkProperty(@RequestBody PropertyCheckDTO checkDTO) {
 
-        String msg=propertyUpdateService.checkPrr(prrId,state,remark,roomId);
-        if (msg==null) return JsonVO.success("审核成功,prrId为:"+prrId);
+        String msg=propertyUpdateService.checkPrr(checkDTO);
+        if (msg==null) return JsonVO.success("审核成功,prrId为:"+checkDTO.getPrrId());
         return JsonVO.fail(msg);
     }
 

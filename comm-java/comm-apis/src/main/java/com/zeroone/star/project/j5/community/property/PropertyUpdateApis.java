@@ -1,6 +1,7 @@
 package com.zeroone.star.project.j5.community.property;
 
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.ApiOperation;
@@ -43,9 +44,6 @@ public interface PropertyUpdateApis {
     /**
      * 审核房屋产权
      */
-    JsonVO<String> checkProperty(@ApiParam(value = "产权登记Id", required = true)String prrId
-            ,@ApiParam(value = "审核状态", required = true)String state
-            ,String remark
-            ,@ApiParam(value = "小区Id", required = true)String communityId);
+    JsonVO<String> checkProperty(PropertyCheckDTO checkDTO);
 
 }
