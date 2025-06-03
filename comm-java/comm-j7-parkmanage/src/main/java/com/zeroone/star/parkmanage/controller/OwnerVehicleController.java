@@ -2,14 +2,12 @@ package com.zeroone.star.parkmanage.controller;
 
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.entity.OwnerCar1;
 import com.zeroone.star.parkmanage.service.IBusinessOwnerCarService;
 import com.zeroone.star.parkmanage.service.IOwnerCarService;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.parkmanage.service.Impl.*;
-import com.netflix.ribbon.proxy.annotation.ResourceGroup;
 import com.zeroone.star.parkmanage.service.IMemberVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
 import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
@@ -19,7 +17,7 @@ import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQuery;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ModifyRecordQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
+import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import io.swagger.annotations.*;
 import lombok.extern.slf4j.Slf4j;
@@ -35,8 +33,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 
-import java.lang.reflect.Member;
-import java.util.List;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 
 import java.io.File;
@@ -351,7 +347,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
         }
 
         LambdaUpdateWrapper<OwnerCar> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.eq(OwnerCar::getCarId, carDTO.getCarId());
+        updateWrapper.eq(OwnerCar::getMemberId, carDTO.getMemberId());
 
         OwnerCar updateCar = new OwnerCar();
         // 更新字段值
@@ -381,10 +377,10 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @GetMapping("/query-all")
     @ApiOperation("获取车辆列表（条件+分页）")
     @Override
-    public JsonVO<PageDTO<OwnerVehicleInfo>> queryCarList(CarQuery carQuery) {
-
-        return JsonVO.success(null);
+    public JsonVO<PageDTO<OwnerCarInfoVO>> queryCarList(CarQuery carQuery) {
+        return JsonVO.success(ownerVehicleService.selectOwnerCarInfoByPage(carQuery));
     }
+
     @ApiOperation(value = "删除车辆")
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @DeleteMapping("/remove-owner-vehicle")

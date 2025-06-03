@@ -33,8 +33,8 @@ public class CarDTO {
     @Size(max = 12, message = "颜色长度超出限制")
     private String carColor;
 
-    @ApiModelProperty(value = "车牌类型", example = "H", required = true)
-    @NotBlank(message = "车牌类型不能为空")
+    @ApiModelProperty(value = "租赁类型", example = "H", required = true)
+    @NotBlank(message = "租赁类型不能为空")
     private String leaseType;
 
     @ApiModelProperty(value = "起租时间", example = "2025-05-20 00:00:00")
@@ -48,4 +48,10 @@ public class CarDTO {
     @ApiModelProperty(value = "备注", example = "测试")
     @Size(max = 200, message = "备注长度不能超过200字")
     private String remark;
+
+    @ApiModelProperty(value = "成员id", example = "802025052792160007", required = true)
+    private String memberId;
+
+    @ApiModelProperty(value = "社区id", example = "2024022643710121", required = true)
+    private String communityId;
 }

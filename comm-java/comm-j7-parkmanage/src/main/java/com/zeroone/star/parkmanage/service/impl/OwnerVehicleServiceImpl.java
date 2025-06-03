@@ -1,12 +1,13 @@
 package com.zeroone.star.parkmanage.service.Impl;
 
-import com.alibaba.excel.EasyExcel;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.parkmanage.entity.*;
 import com.zeroone.star.parkmanage.mapper.*;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +20,7 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
@@ -46,12 +48,25 @@ import org.apache.ibatis.annotations.Select;
 public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, OwnerCar> implements OwnerVehicleService {
 
     private static final Integer HEAD_ROWS = 2;
-    @Autowired
+    @Resource
     private OwnerVehicleMapper ownerVehicleMapper;
 
     @Override
     public String selectUserIdByOwnerId(String ownerId) {
         return ownerVehicleMapper.selectUserIdByOwnerId(ownerId);
+    }
+
+    @Override
+    public PageDTO<OwnerCarInfoVO> selectOwnerCarInfoByPage(CarQuery carQuery) {
+        // 创建分页对象
+        Page<OwnerCarInfoVO> page = Page.of(carQuery.getPageIndex(), carQuery.getPageSize());
+
+        // 执行分页查询
+        Page<OwnerCarInfoVO> resultPage = ownerVehicleMapper.selectOwnerCarInfoByPage(page, carQuery);
+
+        ownerVehicleMapper.selectOwnerCarInfoByPage(resultPage, carQuery);
+
+        return PageDTO.create(resultPage);
     }
 
     @Value("${spring.application.name}")

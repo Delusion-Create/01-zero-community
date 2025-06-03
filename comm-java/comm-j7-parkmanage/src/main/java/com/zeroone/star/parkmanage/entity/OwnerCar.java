@@ -104,6 +104,7 @@ public class OwnerCar implements Serializable {
     private String state;
 
     /**
+<<<<<<< HEAD
      * 1001 主车辆 1002 成员车辆
      */
     private String carTypeCd;
@@ -118,4 +119,12 @@ public class OwnerCar implements Serializable {
      */
     private String leaseType;
 
+    /*
+     * 设置成员id与汽车id一致
+     * @param carId
+     */
+    public void setCarId(String carId) {
+        this.carId = carId;
+        this.memberId = carId;
+    }
 }

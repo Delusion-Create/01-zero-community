@@ -6,11 +6,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Data
 @ApiModel("添加车辆模型")
@@ -24,9 +21,8 @@ public class AddCarDTO {
     @NotBlank(message = "车类型不能为空")
     private String carType;
 
-    @ApiModelProperty(value = "车牌类型", example = "H", required = true)
-    @Pattern(regexp = "^(H|S|I|NM)$", message = "租赁类型只能是月租车、出售车、内部车或免费车")
-    @NotBlank(message = "车牌类型不能为空")
+    @ApiModelProperty(value = "租赁类型", example = "H", required = true)
+    @NotBlank(message = "租赁类型不能为空")
     private String leaseType;
 
     @ApiModelProperty(value = "起租时间", example = "2025-05-20")

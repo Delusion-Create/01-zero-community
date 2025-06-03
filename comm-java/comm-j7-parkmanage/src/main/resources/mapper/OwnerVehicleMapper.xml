@@ -127,4 +127,70 @@
             #{bId}, DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:%s'), #{state}, #{leaseType}, #{userId}
         )
     </insert>
-</mapper> 
+    <!-- 获取车辆列表（条件+分页）-->
+    <resultMap id="selectOwnerCarInfoByPage" type="com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO">
+        <id property="areaNum" column="area_num"/>
+        <id property="spaceNum" column="space_num"/>
+        <id property="memberCarNum" column="member_car_num"/>
+    </resultMap>
+    <select id="selectOwnerCarInfoByPage" resultMap="selectOwnerCarInfoByPage">
+        SELECT
+        DISTINCT
+        oc.car_num, br.section, br.layer, br.room_num, oc.lease_type, oc.car_type, oc.car_color,
+        bo.name, bo.link, pa.num AS area_num, ps.num AS space_num, oc.start_time, oc.end_time, oc.create_time,
+        oc.state, oc.remark, oc.member_id, oc.community_id, oc.car_id, oc.owner_id,
+        (SELECT COUNT(member_car.car_id) -- 统计成员车辆数量
+        FROM owner_car member_car
+        WHERE member_car.car_id = oc.member_id
+        AND member_car.car_type_cd = '1002'
+        AND member_car.status_cd = '0') AS member_car_num
+        FROM owner_car oc
+        JOIN building_room br ON oc.user_id = br.user_id
+        JOIN building_owner bo ON oc.owner_id = bo.owner_id
+        JOIN parking_space ps ON oc.ps_id = ps.ps_id
+        JOIN parking_area pa ON ps.pa_id = pa.pa_id
+        <where>
+            oc.car_type_cd = #{carQuery.carTypeCd} -- 只查询主车辆
+            AND oc.status_cd = '0' -- 只查询在用的车辆
+            AND oc.community_id = #{carQuery.communityId} -- 只查询这个小区的车辆
+            <if test="carQuery.carNum != null and carQuery.carNum != ''">
+                AND oc.car_num LIKE CONCAT('%', #{carQuery.carNum}, '%')
+            </if>
+            <if test="carQuery.num != null and carQuery.num != ''">
+                AND ps.num = #{carQuery.num}
+            </if>
+            <if test="carQuery.valid != null and carQuery.valid != ''">
+                <choose>
+                    <!-- 当valid=1时，查询state=1001或2002而且时间没过期的记录 -->
+                    <when test="carQuery.valid == 1">
+                        AND (oc.state IN ('1001', '2002') AND oc.end_time > NOW())
+                    </when>
+                    <!-- 当valid=3时，查询state=3003或时间过期的记录 -->
+                    <when test="carQuery.valid == 3">
+                        AND (oc.state = '3003' OR oc.end_time &lt; NOW())
+                    </when>
+                    <otherwise>
+                        AND 1=0
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="carQuery.name != null and carQuery.name != ''">
+                AND bo.name LIKE CONCAT('%', #{carQuery.name}, '%')
+            </if>
+            <if test="carQuery.link != null and carQuery.link != ''">
+                AND bo.link = #{carQuery.link}
+            </if>
+            <if test="carQuery.memberCarNum != null and carQuery.memberCarNum != ''">
+                AND oc.car_id IN (
+                SELECT mc.car_id
+                FROM owner_car mc
+                WHERE mc.car_num LIKE CONCAT('%', #{carQuery.memberCarNum}, '%')
+                )
+            </if>
+            <if test="carQuery.leaseType != null and carQuery.leaseType != ''">
+                AND oc.lease_type = #{carQuery.leaseType}
+            </if>
+        </where>
+        ORDER BY oc.create_time DESC
+    </select>
+</mapper>
