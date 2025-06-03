@@ -30,8 +30,8 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("dissatisfied-repair.community_id"), "community_id", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "start-date", ZH_WORDS_GETTER("dissatisfied-repair.field.start-date"), "yyyy-mm-dd", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end-date", ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"), "yyyy-mm-dd", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_date", ZH_WORDS_GETTER("dissatisfied-repair.field.start-date"), "yyyy-mm-dd", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_date", ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"), "yyyy-mm-dd", false);
 	}
 	// 3.2 定义查询接口处理
 	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
