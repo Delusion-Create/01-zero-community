@@ -4,8 +4,7 @@ import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.io.Serializable;
 
@@ -17,14 +16,15 @@ import java.io.Serializable;
  * @author douya266
  * @since 2025-05-25
  */
-@Getter
-@Setter
+@Data
 @TableName("invoice_apply")
+@Builder
+@AllArgsConstructor
 public class Invoice implements Serializable {
     /**
      * ID
      */
-     @TableId(value = "apply_id")
+    @TableId(value = "apply_id", type = IdType.ASSIGN_ID)
     private String applyId;
 
     //雪花算法生成id

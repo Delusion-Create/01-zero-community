@@ -12,7 +12,7 @@
         insert into hc_file(
             file_id, community_id, file_name, suffix, create_time, status_cd, context
         ) values (
-                     #{fileId}, #{communityId}, #{fileName}, #{suffix}, #{createTime}, #{statusCd}, "invoice_photo"
+                     #{fileId}, #{communityId}, #{fileName}, #{suffix}, #{createTime}, #{statusCd}, #{context}
                  )
     </insert>
 </mapper>
