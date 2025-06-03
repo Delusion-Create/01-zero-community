@@ -1,5 +1,6 @@
 package com.zeroone.star.project.dto.j5.community.building;
 
+import com.zeroone.star.project.vo.j5.community.building.BuildingRoomVO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
@@ -7,6 +8,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 @Getter
 @Setter
@@ -24,4 +26,7 @@ public class BuildingUnitDTO {
     @ApiModelProperty(value = "楼id", example = "732023120568080332")
     @NotBlank(message = "楼id不能为空")
     String floorId;
+
+    @ApiModelProperty(value = "房子", example = "1")
+    List<BuildingRoomVO> buildingRoomVOList;
 }

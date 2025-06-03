@@ -25,7 +25,7 @@ public interface BuildingUnitMapper extends BaseMapper<BuildingUnit> {
     BuildingUnitDTO getUnitInfoByUnitId(String unitId);
 
      /**
-     * 根据 floor_id 获取 BuildingUnitDTO 数据
+     * 根据 floorId 获取 BuildingUnitDTO 数据
      * @param floorId 楼id
      * @return BuildingUnitDTO 列表
      */
