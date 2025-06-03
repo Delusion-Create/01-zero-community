@@ -4,6 +4,8 @@ houses:
   accountName: 账户名称
   idCard: 身份证号
   phone: 联系方式
+  unionId: 楼栋单元
+  type: 房屋类型
 
 # 场地管理
 field-management:
