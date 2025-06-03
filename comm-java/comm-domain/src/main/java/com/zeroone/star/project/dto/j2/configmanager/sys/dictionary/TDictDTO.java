@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+
 /**
  * <p>
  * 菜单目录数据传输模型
@@ -16,7 +17,7 @@ import lombok.Data;
 @ApiModel("菜单目录数据传输模型")
 public class TDictDTO extends AddTDictDTO{
     //id
-    @ApiModelProperty(value = "id", example = "1",required = true)
+    @ApiModelProperty(value = "id", example = "1")
     private Integer id;
 
     @ApiModelProperty(value = "表名称", example = "u_org_staff_rel")

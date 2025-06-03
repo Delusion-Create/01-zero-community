@@ -17,6 +17,11 @@ public interface TDictSpecMapper extends BaseMapper<TDictSpec> {
     //根据spec_name查询t_dict_spec表中的对应字段
     TDictSpec selectBySpecName(String specName);
 
+    //根据spec_id查询t_dict_spec表中的对应字段
+    TDictSpec selectBySpecId(String specId);
     //获取t_dict_spec表内的所有spec_name
     List<String> getAllSpecNames();
+
+    //获取t_dict_spec表内的所有spec_Id
+    List<String> getAllSpecIds();
 }

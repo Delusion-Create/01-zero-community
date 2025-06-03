@@ -1,14 +1,12 @@
 package com.zeroone.star.project.j2.configmanager.dict;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.AddDictionaryDTO;
-import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.AddTDictDTO;
-import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.DictionaryDTO;
+import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.*;
 
-import com.zeroone.star.project.dto.j2.configmanager.sys.dictionary.TDictDTO;
 import com.zeroone.star.project.query.j2.configmanager.sys.dictionary.DictionaryQuery;
 import com.zeroone.star.project.query.j2.configmanager.sys.dictionary.TDictQuery;
 import com.zeroone.star.project.vo.JsonVO;
+
 
 
 /**
@@ -29,7 +27,7 @@ public interface TDictApis {
      * @param query 查询参数
      * @return 菜单目录列表
      */
-    JsonVO<PageDTO<AddTDictDTO>> queryTDict(
+    JsonVO<PageDTO<AddTDictResDTO>> queryTDict(
             TDictQuery query);
 
     /**
@@ -47,7 +45,7 @@ public interface TDictApis {
      * @param tDictDTO 修改目录参数
      * @return 修改结果
      */
-    JsonVO<Boolean> modifyTDict(TDictDTO tDictDTO);
+    JsonVO<Boolean> modifyTDict(ModifyTDictDTO tDictDTO);
 
     /**
      * 删除目录

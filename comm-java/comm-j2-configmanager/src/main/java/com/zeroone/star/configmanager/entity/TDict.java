@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class TDict implements Serializable {
     private static final long serialVersionUID = 1L;
     //id
-    @TableId(value = "id",type = IdType.ASSIGN_ID)
+    @TableId(value = "id",type = IdType.AUTO)
     private Integer id;
 
     //表字段状态 取值

@@ -15,4 +15,10 @@
     <select id="getAllSpecNames" resultType="java.lang.String">
         SELECT DISTINCT spec_name FROM t_dict_spec
     </select>
+    <select id="getAllSpecIds" resultType="java.lang.String">
+        SELECT DISTINCT spec_id FROM t_dict_spec
+    </select>
+    <select id="selectBySpecId" resultType="com.zeroone.star.configmanager.entity.TDictSpec">
+        SELECT * FROM t_dict_spec WHERE spec_id = #{specId}
+    </select>
 </mapper>

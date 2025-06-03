@@ -5,6 +5,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+
 /**
  * <p>
  * 字典名称列表模型
@@ -19,7 +20,7 @@ import lombok.Data;
 public class DictionaryDTO extends AddDictionaryDTO{
     //id
     @TableId(value = "id")
-    @ApiModelProperty(value = "id", example = "25",
+    @ApiModelProperty(value = "编号", example = "25",
             required = true)
     private Integer id;
 }
