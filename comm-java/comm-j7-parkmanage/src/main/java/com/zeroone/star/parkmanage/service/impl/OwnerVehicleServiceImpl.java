@@ -606,6 +606,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         if(dto.getEndTime() != null){
             ownerCar.setEndTime(dto.getEndTime());
         }
+        ownerCar.setState("1001");
         int updateRes = ownerVehicleMapper.updateById(ownerCar);
         if(updateRes < 1)  {
             return "修改车辆信息时出现异常";
