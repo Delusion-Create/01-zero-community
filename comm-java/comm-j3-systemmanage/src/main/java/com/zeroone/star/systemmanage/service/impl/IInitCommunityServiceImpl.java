@@ -121,6 +121,12 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         pageDTO.setPages(pageList.getPages());
         pageDTO.setTotal(pageList.getTotal());
         //return PageDTO.create(pageList, src -> ms.SCommunityToDto(src));
+        //判断请求页码是否超过总页数
+        System.out.println(pageDTO.getPageIndex()+"==========="+pageDTO.getPages());
+        if (pageDTO.getPageIndex() < 1 || pageDTO.getPages() < pageDTO.getPageIndex()) {
+            return JsonVO.create(null,9999,"请求页码错误");
+        }
+
         return JsonVO.success(pageDTO);
     }
 
