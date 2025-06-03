@@ -30,7 +30,7 @@ public class PublicityDTO {
     @ApiModelProperty(value="发布人", example = "HC演示物业2",required = true)
     private  String createUserName;
 
-    @ApiModelProperty(value="创建时间", example = "2024-02-20 17:18:51",required = true)
+    @ApiModelProperty(value="公示时间", example = "2024-02-20 17:18:51",required = true)
     private  String createTime;
 
 }
