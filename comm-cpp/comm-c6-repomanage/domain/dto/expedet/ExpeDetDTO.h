@@ -12,69 +12,207 @@
 
 
 
-class CostStateQueryDTO : public oatpp::DTO
+
+/**
+ * 房屋明细数据传输对象
+ */
+class BuildingExpedetDTO : public oatpp::DTO
 {
-	DTO_INIT(CostStateQueryDTO, DTO);
+	DTO_INIT(BuildingExpedetDTO, DTO);
 
-	//起始时间
-	// 开始日期，格式：yyyy-MM-dd
-	DTO_FIELD(String, startTime);
-	DTO_FIELD_INFO(startTime) {
-		info->description = ZH_WORDS_GETTER("expedet.field.startTime");
-	}
+	//房屋
+	API_DTO_FIELD_DEFAULT(String, room_name, ZH_WORDS_GETTER("expedet.field.module1.house"));
+	//业主
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("expedet.field.module1.ow"));
+	//实收
+	API_DTO_FIELD_DEFAULT(Int32, shishou, ZH_WORDS_GETTER("expedet.field.module1.shishou"));
+	//欠费
+	API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("expedet.field.module1.qianfei"));
+	//物业费
+	API_DTO_FIELD_DEFAULT(Int32, wuye, ZH_WORDS_GETTER("expedet.field.module1.wuye"));
+	//押金
+	API_DTO_FIELD_DEFAULT(Int32, yajin, ZH_WORDS_GETTER("expedet.field.module1.yajin"));
+	//停车费
+	API_DTO_FIELD_DEFAULT(Int32, tingche, ZH_WORDS_GETTER("expedet.field.module1.tingche"));
+	//煤气费
+	API_DTO_FIELD_DEFAULT(Int32, meiqi, ZH_WORDS_GETTER("expedet.field.module1.meiqi"));
+	//取暖费
+	API_DTO_FIELD_DEFAULT(Int32, qunuan, ZH_WORDS_GETTER("expedet.field.module1.qunuan"));
+	//维修费
+	API_DTO_FIELD_DEFAULT(Int32, weixiu, ZH_WORDS_GETTER("expedet.field.module1.weixiu"));
+	//服务费
+	API_DTO_FIELD_DEFAULT(Int32, fuwu, ZH_WORDS_GETTER("expedet.field.module1.fuwu"));
+	//其他
+	API_DTO_FIELD_DEFAULT(Int32, qita, ZH_WORDS_GETTER("expedet.field.module1.qita"));
+	//水费
+	API_DTO_FIELD_DEFAULT(Int32, shuifei, ZH_WORDS_GETTER("expedet.field.module1.shuifei"));
+	//电费
+	API_DTO_FIELD_DEFAULT(Int32, dianfei, ZH_WORDS_GETTER("expedet.field.module1.dianfei"));
+	//租金
+	API_DTO_FIELD_DEFAULT(Int32, zujin, ZH_WORDS_GETTER("expedet.field.module1.zujin"));
+	//公摊费
+	API_DTO_FIELD_DEFAULT(Int32, gongtan, ZH_WORDS_GETTER("expedet.field.module1.gongtan"));
 
-	//结束时间
-	// 开始日期，格式：yyyy-MM-dd
-	DTO_FIELD(String, endTime);
-	DTO_FIELD_INFO(endTime) {
-		info->description = ZH_WORDS_GETTER("expedet.field.endTime");
-	}
-
-
-};
-
-//菜单目录数据传输模型（比较完整）
-class CostStateDTO : public CostStateQueryDTO
-{
-	DTO_INIT(CostStateDTO, DTO);
-
-	//根据房屋编号查询
-	DTO_FIELD(String, HourseID);
-	DTO_FIELD_INFO(HourseID) {
-		info->description = ZH_WORDS_GETTER("expedet.field.HourseID");
-	}
-
-	//根据合同名称查询
-	DTO_FIELD(String, ContractName);
-	DTO_FIELD_INFO(ContractName) {
-		info->description = ZH_WORDS_GETTER("expedet.field.ContractName");
-	}
-
-	//根据业主姓名查询
-	DTO_FIELD(String, ProprietorName);
-	DTO_FIELD_INFO(ProprietorName) {
-		info->description = ZH_WORDS_GETTER("expedet.field.ProprietorName");
-	}
-
-	//根据车牌号查询
-	DTO_FIELD(String, PlateNumber);
-	DTO_FIELD_INFO(PlateNumber) {
-		info->description = ZH_WORDS_GETTER("expedet.field.PlateNumber");
-	}
-
-	//根据业主手机号插叙
-	DTO_FIELD(String, PhoneNumber);
-	DTO_FIELD_INFO(PhoneNumber) {
-		info->description = ZH_WORDS_GETTER("expedet.field.PhoneNumber");
-	}
 };
 
 /**
- * 费用明细分页传输对象
+ * 房屋明细分页数据传输对象
  */
-class CostStatePageDTO : public PageDTO<CostStateQueryDTO::Wrapper>
+class BuildingExpedetPageDTO : public PageDTO<BuildingExpedetDTO::Wrapper>
 {
-	DTO_INIT(CostStatePageDTO, PageDTO<CostStateQueryDTO::Wrapper>);
+	DTO_INIT(BuildingExpedetPageDTO, PageDTO<BuildingExpedetDTO::Wrapper>);
+};
+
+
+/**
+ * 业主明细数据传输对象
+ */
+class OwnerExpedetDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerExpedetDTO, DTO);
+
+	//业主
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("expedet.field.module1.ow"));
+	//房屋
+	API_DTO_FIELD_DEFAULT(String, room_name, ZH_WORDS_GETTER("expedet.field.module1.house"));
+	//实收
+	API_DTO_FIELD_DEFAULT(Int32, shishou, ZH_WORDS_GETTER("expedet.field.module1.shishou"));
+	//欠费
+	API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("expedet.field.module1.qianfei"));
+	//物业费
+	API_DTO_FIELD_DEFAULT(Int32, wuye, ZH_WORDS_GETTER("expedet.field.module1.wuye"));
+	//押金
+	API_DTO_FIELD_DEFAULT(Int32, yajin, ZH_WORDS_GETTER("expedet.field.module1.yajin"));
+	//停车费
+	API_DTO_FIELD_DEFAULT(Int32, tingche, ZH_WORDS_GETTER("expedet.field.module1.tingche"));
+	//煤气费
+	API_DTO_FIELD_DEFAULT(Int32, meiqi, ZH_WORDS_GETTER("expedet.field.module1.meiqi"));
+	//取暖费
+	API_DTO_FIELD_DEFAULT(Int32, qunuan, ZH_WORDS_GETTER("expedet.field.module1.qunuan"));
+	//维修费
+	API_DTO_FIELD_DEFAULT(Int32, weixiu, ZH_WORDS_GETTER("expedet.field.module1.weixiu"));
+	//服务费
+	API_DTO_FIELD_DEFAULT(Int32, fuwu, ZH_WORDS_GETTER("expedet.field.module1.fuwu"));
+	//其他
+	API_DTO_FIELD_DEFAULT(Int32, qita, ZH_WORDS_GETTER("expedet.field.module1.qita"));
+	//水费
+	API_DTO_FIELD_DEFAULT(Int32, shuifei, ZH_WORDS_GETTER("expedet.field.module1.shuifei"));
+	//电费
+	API_DTO_FIELD_DEFAULT(Int32, dianfei, ZH_WORDS_GETTER("expedet.field.module1.dianfei"));
+	//租金
+	API_DTO_FIELD_DEFAULT(Int32, zujin, ZH_WORDS_GETTER("expedet.field.module1.zujin"));
+	//公摊费
+	API_DTO_FIELD_DEFAULT(Int32, gongtan, ZH_WORDS_GETTER("expedet.field.module1.gongtan"));
+
+};
+
+/**
+ * 业主明细分页数据传输对象
+ */
+class OwnerExpedetPageDTO : public PageDTO<OwnerExpedetDTO::Wrapper>
+{
+	DTO_INIT(OwnerExpedetPageDTO, PageDTO<OwnerExpedetDTO::Wrapper>);
+};
+
+/**
+ * 合同明细数据传输对象
+ */
+class ContractExpedetDTO : public oatpp::DTO
+{
+	DTO_INIT(ContractExpedetDTO, DTO);
+
+	//合同
+	API_DTO_FIELD_DEFAULT(String, contract_name, ZH_WORDS_GETTER("expedet.field.module1.hetong"));
+	//业主
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("expedet.field.module1.ow"));
+	//实收
+	API_DTO_FIELD_DEFAULT(Int32, shishou, ZH_WORDS_GETTER("expedet.field.module1.shishou"));
+	//欠费
+	API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("expedet.field.module1.qianfei"));
+	//物业费
+	API_DTO_FIELD_DEFAULT(Int32, wuye, ZH_WORDS_GETTER("expedet.field.module1.wuye"));
+	//押金
+	API_DTO_FIELD_DEFAULT(Int32, yajin, ZH_WORDS_GETTER("expedet.field.module1.yajin"));
+	//停车费
+	API_DTO_FIELD_DEFAULT(Int32, tingche, ZH_WORDS_GETTER("expedet.field.module1.tingche"));
+	//煤气费
+	API_DTO_FIELD_DEFAULT(Int32, meiqi, ZH_WORDS_GETTER("expedet.field.module1.meiqi"));
+	//取暖费
+	API_DTO_FIELD_DEFAULT(Int32, qunuan, ZH_WORDS_GETTER("expedet.field.module1.qunuan"));
+	//维修费
+	API_DTO_FIELD_DEFAULT(Int32, weixiu, ZH_WORDS_GETTER("expedet.field.module1.weixiu"));
+	//服务费
+	API_DTO_FIELD_DEFAULT(Int32, fuwu, ZH_WORDS_GETTER("expedet.field.module1.fuwu"));
+	//其他
+	API_DTO_FIELD_DEFAULT(Int32, qita, ZH_WORDS_GETTER("expedet.field.module1.qita"));
+	//水费
+	API_DTO_FIELD_DEFAULT(Int32, shuifei, ZH_WORDS_GETTER("expedet.field.module1.shuifei"));
+	//电费
+	API_DTO_FIELD_DEFAULT(Int32, dianfei, ZH_WORDS_GETTER("expedet.field.module1.dianfei"));
+	//租金
+	API_DTO_FIELD_DEFAULT(Int32, zujin, ZH_WORDS_GETTER("expedet.field.module1.zujin"));
+	//公摊费
+	API_DTO_FIELD_DEFAULT(Int32, gongtan, ZH_WORDS_GETTER("expedet.field.module1.gongtan"));
+
+};
+
+/**
+ * 合同明细分页数据传输对象
+ */
+class ContractExpedetPageDTO : public PageDTO<ContractExpedetDTO::Wrapper>
+{
+	DTO_INIT(ContractExpedetPageDTO, PageDTO<ContractExpedetDTO::Wrapper>);
+};
+
+
+/**
+ * 车辆明细数据传输对象
+ */
+class CarExpedetDTO : public oatpp::DTO
+{
+	DTO_INIT(CarExpedetDTO, DTO);
+
+	//车辆
+	API_DTO_FIELD_DEFAULT(String, car_num, ZH_WORDS_GETTER("expedet.field.module1.car"));
+	//业主
+	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("expedet.field.module1.house"));
+	//实收
+	API_DTO_FIELD_DEFAULT(Int32, shishou, ZH_WORDS_GETTER("expedet.field.module1.shishou"));
+	//欠费
+	API_DTO_FIELD_DEFAULT(Int32, qianfei, ZH_WORDS_GETTER("expedet.field.module1.qianfei"));
+	//物业费
+	API_DTO_FIELD_DEFAULT(Int32, wuye, ZH_WORDS_GETTER("expedet.field.module1.wuye"));
+	//押金
+	API_DTO_FIELD_DEFAULT(Int32, yajin, ZH_WORDS_GETTER("expedet.field.module1.yajin"));
+	//停车费
+	API_DTO_FIELD_DEFAULT(Int32, tingche, ZH_WORDS_GETTER("expedet.field.module1.tingche"));
+	//煤气费
+	API_DTO_FIELD_DEFAULT(Int32, meiqi, ZH_WORDS_GETTER("expedet.field.module1.meiqi"));
+	//取暖费
+	API_DTO_FIELD_DEFAULT(Int32, qunuan, ZH_WORDS_GETTER("expedet.field.module1.qunuan"));
+	//维修费
+	API_DTO_FIELD_DEFAULT(Int32, weixiu, ZH_WORDS_GETTER("expedet.field.module1.weixiu"));
+	//服务费
+	API_DTO_FIELD_DEFAULT(Int32, fuwu, ZH_WORDS_GETTER("expedet.field.module1.fuwu"));
+	//其他
+	API_DTO_FIELD_DEFAULT(Int32, qita, ZH_WORDS_GETTER("expedet.field.module1.qita"));
+	//水费
+	API_DTO_FIELD_DEFAULT(Int32, shuifei, ZH_WORDS_GETTER("expedet.field.module1.shuifei"));
+	//电费
+	API_DTO_FIELD_DEFAULT(Int32, dianfei, ZH_WORDS_GETTER("expedet.field.module1.dianfei"));
+	//租金
+	API_DTO_FIELD_DEFAULT(Int32, zujin, ZH_WORDS_GETTER("expedet.field.module1.zujin"));
+	//公摊费
+	API_DTO_FIELD_DEFAULT(Int32, gongtan, ZH_WORDS_GETTER("expedet.field.module1.gongtan"));
+
+};
+
+/**
+ * 车辆明细分页数据传输对象
+ */
+class CarExpedetPageDTO : public PageDTO<CarExpedetDTO::Wrapper>
+{
+	DTO_INIT(CarExpedetPageDTO, PageDTO<CarExpedetDTO::Wrapper>);
 };
 
 

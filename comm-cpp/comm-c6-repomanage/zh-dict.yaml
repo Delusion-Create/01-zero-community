@@ -240,35 +240,84 @@ datastat:
   summary4: 导出欠费统计
  building: 栋
 test:
- inf1: 楼栋收费率
- inf2: 费用项收费率
+ inf1: 楼栋收费率查询
+ inf2: 费用项收费率查询
+ manager: 物业费，管理费
 fee-summary:
- field:
-  buildingIds: 楼栋号
-  periodRange: 查询范围
-  aymentRate: 付费率
-  ownerName: 业主名字
-  ownerPhone: 业主手机号
-  communityIds: 小区号
-  feeTypes: 费用类型
-  roomIds: 房间号
-  totalAmount: 应收总金额
-  paidAmount: 实收总金额
-  reportTime: 数据生成时间
+ buildingIds: 楼栋号
+ periodRange: 查询范围
+ paymentRate: 付费率
+ ownerName: 业主名字
+ ownerPhone: 业主手机号
+ communityIds: 小区号
+ feeTypes: 费用类型
+ roomIds: 房间号
+ totalAmount: 应收总金额
+ paidAmount: 实收总金额
+ reportTime: 数据生成时间
 expedet:
- get: 
-  summary: 获取费用明细列表（条件+分页）
+ get:
+  buildingSummery: 房屋明细查询
+  ownerSummery: 业主明细查询
+  contractSummery: 合同明细查询
+  carSummery: 车辆明细查询
+ export:
+  page1: 导出房屋费用明细
+  page2: 导出业主费用明细
+  page3: 导出合同费用明细
+  page4: 导出车辆费用明细
  field:
-  startTime: 开始时间
-  endTime: 结束时间
-  HourseID: 房屋编号
-  ContractName: 合同名称
-  ProprietorName: 业主姓名
-  PlateNumber: 车牌号
-  PhoneNumber: 手机号
-  options: 房屋编号/合同名称/车牌号
- export: 
-  summary: 导出费用明细
+  query:
+   startTime: 开始时间
+   endTime: 结束时间
+   HourseID: 房屋编号
+   ContractName: 合同名称
+   ProprietorName: 业主姓名
+   PlateNumber: 车牌号
+   PhoneNumber: 手机号
+  module1:
+   house: 房屋
+   ow: 业主
+   shishou: 实收
+   qianfei: 欠费
+   wuye: 物业费
+   yajin: 押金
+   tingche: 停车费
+   meiqi: 煤气费
+   qunuan: 取暖
+   weixiu: 维修费
+   fuwu: 服务费
+   qita: 其他
+   shuifei: 水费
+   dianfei: 电费
+   zujin: 租金
+   gongtan: 公摊费
+   hetong: 合同
+   car: 车辆
+  module3:
+   module_name: 月实收明细
+   fee_name: 费用类型
+   building: 楼栋
+   start_time: 开始日期
+   end_time: 结束日期
+   house: 房屋
+   ow: 业主
+   final: 实收
+   name_fee: 费用名称
+   time_income: 实收时间段
+   cashier: 收银员
+   time_pay: 交费时间
+  module4:
+   module_name: 月欠费明细
+   fee_name: 费用类型
+   building: 楼栋
+   start_time: 开始日期
+   end_time: 结束日期
+   house: 房屋
+   ow: 业主
+   arrears_name: 费用名称
+   arrears_time: 欠费时间段
+   arrears_num: 欠费金额
 
 oerpaydet-catalog:
  get: 

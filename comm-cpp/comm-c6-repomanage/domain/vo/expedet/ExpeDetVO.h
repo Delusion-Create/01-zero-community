@@ -12,17 +12,70 @@
 
 
 /**
- * 缴费明细显示JsonVO，用于响应给客户端的Json对象
+ * 房屋费用明细VO对象
  */
-class CostStateJsonVO : public JsonVO<CostStateDTO::Wrapper> {
-	DTO_INIT(CostStateJsonVO, JsonVO<CostStateDTO::Wrapper>);
+class BuildingExpedetJsonVO : public JsonVO<BuildingExpedetDTO::Wrapper>
+{
+	DTO_INIT(BuildingExpedetJsonVO, JsonVO<BuildingExpedetDTO::Wrapper>);
 };
 
 /**
- *  缴费明细分页显示JsonVO，用于响应给客户端的Json对象
+ * 房屋费用明细分页显示JsonVO对象，用于响应给客户端
  */
-class CostStatePageJsonVO : public JsonVO<CostStatePageDTO::Wrapper> {
-	DTO_INIT(CostStatePageJsonVO, JsonVO<CostStatePageDTO::Wrapper>);
+class BuildingExpedetPageJsonVO : public JsonVO<BuildingExpedetPageDTO::Wrapper>
+{
+	DTO_INIT(BuildingExpedetJsonVO, JsonVO<BuildingExpedetDTO::Wrapper>);
+};
+
+
+/**
+ * 业主费用明细VO对象
+ */
+class OwnerExpedetJsonVO : public JsonVO<OwnerExpedetDTO::Wrapper>
+{
+	DTO_INIT(OwnerExpedetJsonVO, JsonVO<OwnerExpedetDTO::Wrapper>);
+};
+
+/**
+ * 业主费用明细分页显示JsonVO对象，用于响应给客户端
+ */
+class OwnerExpedetPageJsonVO : public JsonVO<OwnerExpedetPageDTO::Wrapper>
+{
+	DTO_INIT(OwnerExpedetJsonVO, JsonVO<OwnerExpedetDTO::Wrapper>);
+};
+
+
+/**
+ * 合同费用明细VO对象
+ */
+class ContractExpedetJsonVO : public JsonVO<ContractExpedetDTO::Wrapper>
+{
+	DTO_INIT(ContractExpedetJsonVO, JsonVO<ContractExpedetDTO::Wrapper>);
+};
+
+/**
+ * 合同费用明细分页显示JsonVO对象，用于响应给客户端
+ */
+class ContractExpedetPageJsonVO : public JsonVO<ContractExpedetPageDTO::Wrapper>
+{
+	DTO_INIT(ContractExpedetJsonVO, JsonVO<ContractExpedetDTO::Wrapper>);
+};
+
+
+/**
+ * 车辆费用明细VO对象
+ */
+class CarExpedetJsonVO : public JsonVO<CarExpedetDTO::Wrapper>
+{
+	DTO_INIT(CarExpedetJsonVO, JsonVO<CarExpedetDTO::Wrapper>);
+};
+
+/**
+ * 车辆费用明细分页显示JsonVO对象，用于响应给客户端
+ */
+class CarExpedetPageJsonVO : public JsonVO<CarExpedetPageDTO::Wrapper>
+{
+	DTO_INIT(CarExpedetJsonVO, JsonVO<CarExpedetDTO::Wrapper>);
 };
 
 

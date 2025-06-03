@@ -1,28 +1,19 @@
 #include"stdafx.h"
 #include "ExpesumController.h"
+#include "../../service/expesum/ExpeSumService.h"
 //============== 楼栋收费率分页查询实现 ==============
 BuildingRatePageJsonVO::Wrapper FeeRateController::execQueryBuildingRates(const BuildingRateQuery::Wrapper& query)
 {
-    // 创建服务实例
-    //BuildingRateService service;
 
-    //// 参数预处理（示例：拆分周期范围）
-    //auto [startPeriod, endPeriod] = parsePeriodRange(query->periodRange);
+    // 定义一个Service
+    BuildingRateService service;
+    // 查询数据
+    auto result = service.listByPage(query);
+    // 响应结果
+    auto jvo = BuildingRatePageJsonVO::createShared();
+    jvo->success(result);
+    return jvo;
 
-    //// 执行分页查询（带多楼栋筛选）
-    //auto result = service.listBuildingRates(
-    //    query->buildingIds,
-    //    startPeriod,
-    //    endPeriod,
-    //    query->minPaymentRate,
-    //    query->pageIndex,
-    //    query->pageSize
-    //);
-
-    //// 封装响应结果
-    //auto jvo = BuildingRatePageJsonVO::createShared();
-    //jvo->success(result);
-    return {};
 }
 
 //============== 费用项收费率分页查询实现 ==============

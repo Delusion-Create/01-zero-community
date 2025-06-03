@@ -15,14 +15,30 @@ class BuildingRateQuery : public PageQuery
 	// 楼栋ID（支持多选，格式："A1,B2,C3"）
 	API_DTO_FIELD_DEFAULT(String, buildingIds, ZH_WORDS_GETTER("fee-summary.field.buildingIds"));
 
-	// 统计周期（格式：YYYY-MM，支持范围查询）
-	API_DTO_FIELD_DEFAULT(String, periodRange, ZH_WORDS_GETTER("fee-summary.field.periodRange"));
+	// 统计时间（格式：YYYY-MM，支持范围查询）
+	//API_DTO_FIELD_DEFAULT(String, curMonthTime, ZH_WORDS_GETTER("fee-summary.field.startDate"));
 
-	// 收费率阈值（筛选大于等于该值的记录）
-	//API_DTO_FIELD(Float32, minPaymentRate, ZH_WORDS_GETTER("fee-summary.field.minRate"));
+	// 统计周期结束时间
+	API_DTO_FIELD_DEFAULT(String, endDate, ZH_WORDS_GETTER("fee-summary.field.endDate"));
 
-	// 排序方式（1：收费率降序，2：应收金额升序）
-	//API_DTO_FIELD(Int32, sortType, ZH_WORDS_GETTER("common.field.sortType"));
+	// 新增字段：业主名称（支持模糊匹配，格式："张*"或"王%"）
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.field.ownerName"));
+
+	// 手机号
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("fee-summary.field.link"));
+
+
+	// 新增字段：业主手机号（精确匹配）
+	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.field.ownerNumber"));
+
+	// 新增字段：小区ID（支持多选，格式："1001,1002"）
+	API_DTO_FIELD_DEFAULT(String, communityIds, ZH_WORDS_GETTER("fee-summary.field.communityIds"));
+
+	// 新增字段：费用类型（多选，格式："电费,燃气费,物业费"）
+	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.field.feeTypes"));
+
+	// 房间ID（支持多选，格式："A1,B2,C3"）
+	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("fee-summary.field.roomNum"));
 };
 
 //--------------- 费用项收费率查询条件 ---------------
@@ -33,14 +49,23 @@ class FeeItemRateQuery : public PageQuery
 	// 费用类型（可多选，如"物业费,水电费"）
 	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.field.feeTypes"));
 
-	// 统计维度（1：按住户数 2：按建筑面积）
-	//API_DTO_FIELD(Int32, dimensionType, ZH_WORDS_GETTER("fee-summary.field.dimensionType"));
+	// 楼栋ID（支持多选，格式："A1,B2,C3"）
+	API_DTO_FIELD_DEFAULT(String, buildingIds, ZH_WORDS_GETTER("fee-summary.field.buildingIds"));
 
-	// 是否包含历史欠费（0：否 1：是）
-	//API_DTO_FIELD(Int32, includeHistoryDebt, ZH_WORDS_GETTER("fee-summary.field.includeHistory"));
+	// 统计周期开始时间（格式：YYYY-MM，支持范围查询）
+	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("fee-summary.field.startDate"));
 
-	// 滞纳金比例区间（格式："0.1,0.5"）
-	API_DTO_FIELD_DEFAULT(String, overdueRatioRange, ZH_WORDS_GETTER("fee-summary.field.overdueRange"));
+	// 统计周期结束时间
+	API_DTO_FIELD_DEFAULT(String, endDate, ZH_WORDS_GETTER("fee-summary.field.endDate"));
+
+	// 新增字段：业主名称（支持模糊匹配，格式："张*"或"王%"）
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.field.ownerName"));
+
+	// 新增字段：业主手机号（精确匹配）
+	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.field.ownerNumber"));
+
+	// 新增字段：小区ID（支持多选，格式："1001,1002"）
+	API_DTO_FIELD_DEFAULT(String, communityIds, ZH_WORDS_GETTER("fee-summary.field.communityIds"));
 };
 
 /////////////
