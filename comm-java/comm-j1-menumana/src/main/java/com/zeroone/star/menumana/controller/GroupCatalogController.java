@@ -33,7 +33,7 @@ public class GroupCatalogController implements GroupCatalogApis {
     @Override
     @GetMapping("/query")
     @ApiOperation(value = "获取对应菜单组")
-    public JsonVO<PageDTO<GroupCatalogQueryVO>> queryGroupCatalog(@RequestBody @Valid GroupCatalogQuery groupCatalogQuery,BindingResult bindingResult) {
+    public JsonVO<PageDTO<GroupCatalogQueryVO>> queryGroupCatalog(@Valid GroupCatalogQuery groupCatalogQuery,BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
@@ -48,6 +48,7 @@ public class GroupCatalogController implements GroupCatalogApis {
         if (bindingResult.hasErrors()) {
             return JsonVO.create(null,ResultStatus.PARAMS_INVALID);
         }
+
         GroupCatalogAddVO groupCatalogAddVO = groupCatalogService.saveMenuCatalogGroup(groupCatalogAddDTO);
         if(groupCatalogAddVO != null) {
             return JsonVO.success(groupCatalogAddVO);
