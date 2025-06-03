@@ -54,6 +54,7 @@ inspection-report:
   deadline: 截止日期
   startdate: 开始日期
   state: 状态
+  staff: 员工
 
 # cat
 test:

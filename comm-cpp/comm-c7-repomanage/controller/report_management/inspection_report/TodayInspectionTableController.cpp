@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include<map>
 #include "ExcelComponent.h"
 #include "TodayInspectionTableController.h"
 #include "service/report_management/inspection_report/InspectionPointStatisticService.h"
@@ -39,30 +40,38 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>TodayIn
 	// 2. 生成Excel文件
 	auto buff = ExcelComponent().writeVectorToBuff("inspection_stats",
 		[exportData](ExcelComponent* ex) {
-			// 设置多语言表头
+			//<员工，放员工的行号>,<巡检点，放员工的列号>
+			unordered_map<string, int>mp_staff,mp_inspectionPoint;
+			
+			 //设置多语言表头
 			ex->addHeader({
-				ZH_WORDS_GETTER("inspection-report.field.point-id"),
-				ZH_WORDS_GETTER("inspection-report.field.master-name"),
-				ZH_WORDS_GETTER("inspection-report.field.master-inspected") + '/' + ZH_WORDS_GETTER("inspection-report.field.master-uninspection")
+				ZH_WORDS_GETTER("inspection-report.field.staff"),
 				});
 
-			// 动态列结构处理
-			int row = 2;
+			//初始行=2，初始列=1
+			int row = 2,col=2;
 			for (auto& point : *exportData) {
-				// 第一列：巡检点名称
-				ex->setCellValue(row, 1, point->inspectionPointName);
-
-				// 动态写入职工数据
-				int col = 2;
+				
+				string k1 = point->inspectionPointName;
+				if (mp_inspectionPoint[k1] == 0) 
+				{
+					ex->setCellValue(1, col, k1 
+						+ ZH_WORDS_GETTER("inspection-report.field.state"));
+					mp_inspectionPoint[k1] = col++;
+				}
 				for (auto& staff : *point->staffs) {
-					// 1. 职工姓名直接传递（已经是String类型）
-					ex->setCellValue(row, col++, staff->staffName);
-					// 2. 整数类型转换为字符串
+					string k2 = staff->staffName;
+					if (mp_staff[k2] == 0)
+					{
+						ex->setCellValue(row,1, k2);
+						mp_staff[k2] = row++;
+						ex->setRowProperties(row);
+					}
+
 					string vl = std::to_string(*staff->inspectEd) + '/' + std::to_string(*staff->unInspection);
-					ex->setCellValue(row, col++, vl);
+					ex->setCellValue(mp_staff[k2],mp_inspectionPoint[k1], vl);
 
 				}
-				ex->setRowProperties(row++);
 			}
 		});
 

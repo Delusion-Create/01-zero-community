@@ -24,18 +24,21 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 	InspectionPointStatisticService service;
 	auto exportData = service.listAllExport(query);
 
+	
 	// 2. 生成Excel文件
 	auto buff = ExcelComponent().writeVectorToBuff("inspection_stats",
 		[exportData](ExcelComponent* ex) {
+
 			// 设置多语言表头
 			ex->addHeader({
 				ZH_WORDS_GETTER("inspection-report.field.point-id"),
 				ZH_WORDS_GETTER("inspection-report.field.master-name"),
 				ZH_WORDS_GETTER("inspection-report.field.master-inspected")+'/' + ZH_WORDS_GETTER("inspection-report.field.master-uninspection")
 				});
-
 			// 动态列结构处理
-			int row = 2;
+			//设置最大列号
+			int max_col = 2;
+			int row = 2;//第二行开始
 			for (auto& point : *exportData) {
 				// 第一列：巡检点名称
 				ex->setCellValue(row, 1, point->inspectionPointName);
@@ -51,6 +54,20 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 					
 				}
 				ex->setRowProperties(row++);
+				max_col = max(max_col, col);
+				
+			}
+			//在第一行加入标题
+			//cout << "最大列号为:" << max_col << endl;
+			for (int i = 4; i <= max_col-2 ; )
+			{
+				ex->setCellValue(1, i++, 
+					ZH_WORDS_GETTER("inspection-report.field.master-name"));
+
+				ex->setCellValue(1, i++,
+					ZH_WORDS_GETTER("inspection-report.field.master-inspected") 
+					+ '/' 
+					+ ZH_WORDS_GETTER("inspection-report.field.master-uninspection"));
 			}
 		});
 
