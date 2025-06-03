@@ -1,124 +1,123 @@
 package com.zeroone.star.parkmanage.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
-
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
- * 业务车辆记录实体类
+ * <p>
+ * 
+ * </p>
+ *
+ * @author daimon
+ * @since 2025-06-02
  */
-@Data
+@Getter
+@Setter
 @TableName("business_owner_car")
-public class BusinessOwnerCar {
-    
+public class BusinessOwnerCar implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     /**
-     * 成员ID
+     * 汽车ID
      */
-    @TableField("member_id")
-    private String memberId;
-    
+    private String carId;
+
     /**
      * 业主ID
      */
-    @TableField("owner_id")
     private String ownerId;
-    
-    /**
-     * 车辆ID
-     */
-    @TableField("car_id")
-    private String carId;
 
-    @TableId("user_id")
-    private String userId;
-    
     /**
-     * 车位ID
+     * 业务Id
      */
-    @TableField("ps_id")
-    private String psId;
-    
+    private String bId;
+
     /**
      * 车牌号
      */
-    @TableField("car_num")
     private String carNum;
-    
+
     /**
-     * 车辆类型
+     * 汽车品牌
      */
-    @TableField("car_type")
-    private String carType;
-    
-    /**
-     * 车辆类型编码
-     */
-    @TableField("car_type_cd")
-    private String carTypeCd;
-    
-    /**
-     * 车辆品牌
-     */
-    @TableField("car_brand")
     private String carBrand;
-    
+
     /**
-     * 车辆颜色
+     * 9901 家用小汽车，9902 客车，9903 货车
      */
-    @TableField("car_color")
+    private String carType;
+
+    /**
+     * 颜色
+     */
     private String carColor;
-    
+
     /**
-     * 开始时间
+     * 车位ID
      */
-    @TableField("start_time")
-    private LocalDateTime startTime;
-    
+    private String psId;
+
     /**
-     * 结束时间
+     * 用户ID
      */
-    @TableField("end_time")
-    private LocalDateTime endTime;
-    
+    private String userId;
+
     /**
-     * 小区ID
+     * 备注
      */
-    @TableField("community_id")
-    private String communityId;
-    
-    /**
-     * 操作类型
-     */
-    @TableField("operate")
-    private String operate;
-    
-    /**
-     * 业务ID
-     */
-    @TableField("b_id")
-    private String bId;
-    
+    private String remark;
+
     /**
      * 创建时间
      */
-    @TableField("create_time")
+    @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
-    
+
     /**
-     * 状态
+     * 数据状态，添加ADD，修改MOD 删除DEL
      */
-    @TableField("state")
+    private String operate;
+
+    /**
+     * 小区ID
+     */
+    private String communityId;
+
+    /**
+     * 起租时间
+     */
+    private LocalDateTime startTime;
+
+    /**
+     * 结租时间
+     */
+    private LocalDateTime endTime;
+
+    /**
+     * 状态，1001 正常状态，2002 车位释放欠费状态  3003 车位释放
+     */
     private String state;
-    
+
     /**
-     * 租赁类型
+     * 1001 主车辆 1002 成员车辆
      */
-    @TableField("lease_type")
+    private String carTypeCd;
+
+    /**
+     * 成员ID
+     */
+    private String memberId;
+
+    /**
+     * 租赁类型，H 月租车 S 出售车 I 内部车 NM 免费车
+     */
     private String leaseType;
 
 
-
-} 
+}

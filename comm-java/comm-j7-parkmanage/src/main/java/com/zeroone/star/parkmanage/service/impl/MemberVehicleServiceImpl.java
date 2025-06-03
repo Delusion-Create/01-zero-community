@@ -1,4 +1,4 @@
-package com.zeroone.star.parkmanage.service.impl;
+package com.zeroone.star.parkmanage.service.Impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.parkmanage.entity.MemberVehicle;

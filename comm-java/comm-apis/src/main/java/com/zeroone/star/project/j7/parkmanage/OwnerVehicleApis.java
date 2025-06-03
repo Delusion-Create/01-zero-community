@@ -2,6 +2,8 @@ package com.zeroone.star.project.j7.parkmanage;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ModifyRecordQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
@@ -21,22 +23,22 @@ public interface OwnerVehicleApis {
 
     /**
      * 获取车辆修改信息列表（条件+分页）
-     * @param carId
+     * @param query
      * @return
      */
-    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId);
+    JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(ModifyRecordQuery query);
     /**
      * 获取成员车辆信息（条件+分页）
-     * @param carId
+     * @param query
      * @return
      */
-    JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId);
+    JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(MemberVehicleQuery query);
     /**
      * 添加成员车辆
      * @param memberVehicleDTO
      * @return
      */
-    JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO);
+    JsonVO<String> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO);
 
 
 

@@ -4,15 +4,20 @@ import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
+import com.zeroone.star.parkmanage.entity.OwnerCar1;
+import com.zeroone.star.parkmanage.service.IBusinessOwnerCarService;
+import com.zeroone.star.parkmanage.service.IOwnerCarService;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
-import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
+import com.zeroone.star.parkmanage.service.Impl.*;
 import com.netflix.ribbon.proxy.annotation.ResourceGroup;
 import com.zeroone.star.parkmanage.service.IMemberVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
-import com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper;
+import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ModifyRecordQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleInfo;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
@@ -52,7 +57,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
 
 
-import javax.annotation.Resource;
 
 /**
  * @author neko
@@ -70,34 +74,39 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Autowired
     private MsOwnerVehicleMapper ms;
 
-
-
-
+    @Autowired
+    private IOwnerCarService ownerCarService;
 
     @Resource
     IMemberVehicleService memberVehicleService;
+
+    @Resource
+    IBusinessOwnerCarService businessOwnerCarService;
 
     @Resource
     MsMemberVehicleMapper ms1;
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
-    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId) {
-        return null;
+    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(@Validated ModifyRecordQuery query) {
+        return JsonVO.success(businessOwnerCarService.listModifyRecord(query));
     }
     @ApiOperation(value = "获取成员车辆列表（条件+分页）")
     @GetMapping("member-vehicle")
     @Override
-    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId) {
-        return null;
+    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(@Validated MemberVehicleQuery query) {
+        return JsonVO.success(ownerCarService.listMemberVehicle(query));
     }
     @ApiOperation(value = "添加成员车辆")
     @PostMapping("add-member-vehicle")
     @Override
-    public JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO) {
-        return null;
+    public JsonVO<String> addMemberVehicle(@Validated AddMemberVehicleDTO addMemberVehicleDTO) {
+        OwnerCar1 ownerCar = ownerCarService.saveAddToOwnerCar(addMemberVehicleDTO);
+        if(ownerCarService.save(ownerCar)){
+            return JsonVO.success(ownerCar.getMemberId());
+        }
+        return JsonVO.fail("成员车辆保存失败");
     }
-
 
     /**
      * 获取车辆基础信息

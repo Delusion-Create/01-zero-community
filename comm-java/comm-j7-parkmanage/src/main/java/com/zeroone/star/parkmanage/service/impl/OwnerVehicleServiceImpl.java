@@ -1,12 +1,9 @@
-package com.zeroone.star.parkmanage.service.impl;
+package com.zeroone.star.parkmanage.service.Impl;
 
 import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.parkmanage.entity.*;
-import com.zeroone.star.parkmanage.mapper.BusinessOwnerCarMapper;
-import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
-import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
-import com.zeroone.star.parkmanage.mapper.VehicleStructMapper;
+import com.zeroone.star.parkmanage.mapper.*;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
@@ -632,7 +629,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
      * 创建业务车辆记录
      */
     private void createBusinessOwnerCar(OwnerCar car, String operate) {
-        BusinessOwnerCar businessOwnerCar = BusinessOwnerCarMapper.INSTANCE.toBusinessOwnerCar(car, operate);
+        BusinessOwnerCar businessOwnerCar = BusinessOwnerCarStruct.INSTANCE.toBusinessOwnerCar(car, operate);
         // 确保 user_id 被正确赋值
         businessOwnerCar.setUserId(car.getUserId());
         ownerVehicleMapper.insertBusinessOwnerCar(businessOwnerCar);

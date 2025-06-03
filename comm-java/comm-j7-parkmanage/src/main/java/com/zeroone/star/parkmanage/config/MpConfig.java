@@ -28,7 +28,7 @@ public class MpConfig {
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
 
                 // 设置memberId等于carId（OwnerCar的字段）
-                setFieldValByName("memberId", getFieldValByName("carId", metaObject), metaObject);
+//                setFieldValByName("memberId", getFieldValByName("carId", metaObject), metaObject);
             }
             @Override
             public void updateFill(MetaObject metaObject) {

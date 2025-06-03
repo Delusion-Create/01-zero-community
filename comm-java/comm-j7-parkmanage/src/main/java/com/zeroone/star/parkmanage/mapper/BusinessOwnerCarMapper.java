@@ -1,15 +1,20 @@
 package com.zeroone.star.parkmanage.mapper;
 
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.parkmanage.entity.BusinessOwnerCar;
-import com.zeroone.star.parkmanage.entity.OwnerCar;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
+import org.apache.ibatis.annotations.Mapper;
 
+/**
+ * <p>
+ *  Mapper 接口
+ * </p>
+ *
+ * @author daimon
+ * @since 2025-06-02
+ */
 @Mapper
-public interface BusinessOwnerCarMapper {
-    BusinessOwnerCarMapper INSTANCE = Mappers.getMapper(BusinessOwnerCarMapper.class);
+public interface BusinessOwnerCarMapper extends BaseMapper<BusinessOwnerCar> {
 
-    @Mapping(target = "operate", source = "operate")
-    BusinessOwnerCar toBusinessOwnerCar(OwnerCar car, String operate);
-} 
+}
+
