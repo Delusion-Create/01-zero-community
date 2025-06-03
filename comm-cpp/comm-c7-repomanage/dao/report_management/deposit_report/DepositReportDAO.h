@@ -3,8 +3,8 @@
 #ifndef _DEPOSIT_REPORT_DAO_
 #define _DEPOSIT_REPORT_DAO_
 #include "BaseDAO.h"
-#include "../../domain/do/deposit_report/DepositReportDO.h"
-#include "../../domain/query/deposit_report/DepositReportQuery.h"
+#include "domain/do/deposit_report/DepositReportDO.h"
+#include "domain/query/deposit_report/DepositReportQuery.h"
 
 /**
  * 示例表数据库操作实现

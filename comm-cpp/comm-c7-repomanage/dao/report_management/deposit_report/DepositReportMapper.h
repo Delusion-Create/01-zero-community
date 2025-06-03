@@ -4,7 +4,7 @@
 #define _DEPOSIT_REPORT_MAPPER_
 
 #include "Mapper.h"
-#include "../../domain/do/deposit_report/DepositReportDO.h"
+#include "domain/do/deposit_report/DepositReportDO.h"
 
 /**
  * Ñº½ð±¨±í×Ö¶ÎÆ¥ÅäÓ³Éä

@@ -1,9 +1,10 @@
 #include "stdafx.h"
 #include "DepositReportService.h"
-#include "dao/deposit_report/DepositReportDAO.h"
+#include "dao/report_management/deposit_report/DepositReportDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 #include "domain/dto/deposit_report/DepositReportDTO.h"
+#include "domain/do/deposit_report/DepositReportDO.h"
 DepositReportPageDTO::Wrapper DepositReportService::listAll(const DepositReportQuery::Wrapper& query)
 {
 	// 构建返回对象

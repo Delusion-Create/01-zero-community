@@ -3,7 +3,7 @@
 #include "domain/vo/deposit_report/DepositReportVO.h"
 #include "domain/query/deposit_report/DepositReportQuery.h"
 #include "domain/dto/deposit_report/DepositReportDTO.h"
-#include "./dao/deposit_report/DepositReportDAO.h"
+#include "dao/report_management/deposit_report/DepositReportDAO.h"
 
 /**
  * 押金报表服务实现，演示服务实现
