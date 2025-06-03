@@ -11,6 +11,8 @@ import com.zeroone.star.contractmanagement.entity.SStore;
 import com.zeroone.star.contractmanagement.mapper.ContractPartyaMapper;
 import com.zeroone.star.contractmanagement.mapper.SStoreMapper;
 import com.zeroone.star.contractmanagement.service.IContractPartyaService;
+import com.zeroone.star.project.components.user.UserDTO;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
@@ -22,6 +24,7 @@ import org.springframework.util.StringUtils;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -39,28 +42,53 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
 
     @Resource
     private ContractPartyaMapper contractPartyaMapper;
+
+    @Resource
+    UserHolder userHolder;
+
+
+
     @Override
-    public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) {
-        // 1 构建查询条件
+    public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) throws Exception {
+        // 构建查询条件
         LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
-        List<ContractPartya> contractPartyas = baseMapper.selectList(wrapper);
-        wrapper.eq(ContractPartya::getStoreId,conditions.getStoreId())
+        //TODO 缺少storeid
+        wrapper.eq(ContractPartya::getStoreId,"102025051658480005")
                 .eq(ContractPartya::getStatusCd, "0")     // 在用状态
                 .like(StringUtils.hasText(conditions.getPartyA()), ContractPartya::getPartyA, conditions.getPartyA())
                 .like(StringUtils.hasText(conditions.getAContacts()), ContractPartya::getAContacts, conditions.getAContacts())
                 .eq(StringUtils.hasText(conditions.getALink()), ContractPartya::getALink, conditions.getALink());
 
-        // 2 执行分页查询
+        // 执行分页查询
         Page<ContractPartya> page = new Page<>(conditions.getPageIndex(), conditions.getPageSize());
         Page<ContractPartya> resultPage = page(page, wrapper);
-
-        // 3 转换为 VO 分页对象
-        return PageDTO.create(resultPage, this::convertToVo);
+        // 转换为 VO 分页对象
+        return PageDTO.create(resultPage, ContractPartyaVO.class);
 
     }
 
     @Override
-    public String addContractPartya(ContractPartyaAddDTO addDTO) {
+    public List<ContractPartyaVO> getContractPartyaList() throws Exception {
+        // 构建查询条件
+        LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
+        //TODO 缺少storeid
+        wrapper.eq(ContractPartya::getStoreId, "102025051658480005")  // 当前商户
+                .eq(ContractPartya::getStatusCd, "0");     // 在用状态
+
+        // 执行查询
+        List<ContractPartya> contractPartyaList = contractPartyaMapper.selectList(wrapper);
+
+        // 将查询结果转换为ContractPartyaVO类型并返回
+        return contractPartyaList.stream()
+                .map(this::convertToVo)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public String addContractPartya(ContractPartyaAddDTO addDTO)  {
+        //缺少storeId
+        // 获取当前用户的 storeId
+        addDTO.setStoreId("102025051658480005");
         // DTO → 实体转换（忽略主键）
         ContractPartya entity = msContractPartyaMapper.addDtoToEntity(addDTO);
         int result = contractPartyaMapper.insert(entity);

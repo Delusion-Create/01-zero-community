@@ -8,6 +8,8 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.Contrac
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
 
+import java.util.List;
+
 /**
  * <p>
  *  服务类
@@ -22,7 +24,12 @@ public interface IContractPartyaService extends IService<ContractPartya> {
      * @param conditions
      * @return
      */
-    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions);
+    PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) throws Exception;
+
+    /**
+     * @return
+     */
+    List<ContractPartyaVO> getContractPartyaList() throws Exception;
 
     /**
      *

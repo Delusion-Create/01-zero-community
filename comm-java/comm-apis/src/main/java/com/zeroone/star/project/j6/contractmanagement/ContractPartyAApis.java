@@ -6,6 +6,8 @@ import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.Contract
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+import java.util.List;
+
 /*
  *描述 ：合同甲方接口
  *Author:28768
@@ -19,6 +21,11 @@ public interface ContractPartyAApis {
      */
     JsonVO<PageDTO<ContractPartyaVO>> queryAll(ContractPartyaQuery condition) throws Exception;
 
+    /**
+     * 获取合同甲方列表
+     * @return 查询结果
+     */
+    JsonVO<List<ContractPartyaVO>> listQuery() throws Exception;
 
     /**
      * 新增合同甲方
