@@ -1,14 +1,14 @@
 package com.zeroone.star.project.j8.patrolmgt.item.inspection;
 
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleAddDTO;
 import com.zeroone.star.project.j8.patrolmgt.item.dto.inspection.InspectionTitleDTO;
+import com.zeroone.star.project.j8.patrolmgt.item.query.ItemTitleQuery;
+import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 巡检题目接口定义
@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Api(tags = "巡检项目题目管理")
 @RequestMapping("/inspection-item-titles")
 public interface InspectionTitleApis {
+    @GetMapping("/query-inspection-item-list")
+    @ApiOperation(value = "获取巡检题目列表（条件＋分页")
+    JsonVO<PageDTO<ItemTitleVO>> queryItemTitleList(ItemTitleQuery query);
+
     /**
      * 巡检题目添加
      * @param addDTO 巡检题目新增数据

@@ -15,20 +15,10 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.List;
-import java.util.stream.Collectors;
 
-import com.zeroone.star.patrolmgt.service.IInspectionItemTitleService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.item.ItemTitleApis;
 import com.zeroone.star.project.j8.patrolmgt.item.query.ItemTitleQuery;
 import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
-import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.*;
-
-import javax.annotation.Resource;
 
 /**
  * <p>
@@ -52,9 +42,6 @@ public class InspectionItemTitleController implements InspectionTitleApis {
     public JsonVO<PageDTO<ItemTitleVO>> queryItemTitleList(ItemTitleQuery query) {
         return JsonVO.success(service.queryItemTitleList(query));
     }
-
-    @Resource
-    IInspectionItemTitleService service;
 
     @Resource
     MsInspectionItemTitleMapper ms;

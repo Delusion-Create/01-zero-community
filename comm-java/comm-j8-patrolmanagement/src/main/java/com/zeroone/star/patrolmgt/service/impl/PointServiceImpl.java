@@ -3,9 +3,7 @@ package com.zeroone.star.patrolmgt.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.patrolmgt.entity.RenYiFei_InspectionItem;
-import com.zeroone.star.patrolmgt.entity.RenYiFei_InspectionPoint;
-import com.zeroone.star.patrolmgt.entity.RenYiFei_SCommunity;
+import com.zeroone.star.patrolmgt.entity.*;
 import com.zeroone.star.patrolmgt.mapper.CommunityMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionItemMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPointMapper;
@@ -18,8 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 
+
 @Service
-public class PointServiceImpl extends ServiceImpl<InspectionPointMapper, RenYiFei_InspectionPoint> implements PointService{
+public class PointServiceImpl extends ServiceImpl<InspectionPointMapper, Susu_InspectionPoint> implements PointService{
     @Resource
     private InspectionPointMapper inspectionPointMapper;
     @Resource
@@ -41,8 +40,8 @@ public class PointServiceImpl extends ServiceImpl<InspectionPointMapper, RenYiFe
 
         //判断巡检项目是否存在（巡检项目和小区id共同作用）
         String itemId = addPointDTO.getItemId();
-        LambdaQueryWrapper<RenYiFei_InspectionItem> wrapperItem = new LambdaQueryWrapper<>();
-        wrapperItem.eq(RenYiFei_InspectionItem::getItemId,itemId).eq(RenYiFei_InspectionItem::getCommunityId,communityId);
+        LambdaQueryWrapper<InspectionItem> wrapperItem = new LambdaQueryWrapper<>();
+        wrapperItem.eq(InspectionItem::getItemId,itemId).eq(InspectionItem::getCommunityId,communityId);
         Long itemNum = inspectionItemMapper.selectCount(wrapperItem);
         if(itemNum!=1){
             return JsonVO.fail("失败");
@@ -55,7 +54,7 @@ public class PointServiceImpl extends ServiceImpl<InspectionPointMapper, RenYiFe
             return JsonVO.fail("失败");
         }
 
-        RenYiFei_InspectionPoint inspectionPoint = new RenYiFei_InspectionPoint();
+        Susu_InspectionPoint inspectionPoint = new Susu_InspectionPoint();
         BeanUtil.copyProperties(addPointDTO, inspectionPoint, false);
         int flag = inspectionPointMapper.insert(inspectionPoint);
         if(flag != 1){

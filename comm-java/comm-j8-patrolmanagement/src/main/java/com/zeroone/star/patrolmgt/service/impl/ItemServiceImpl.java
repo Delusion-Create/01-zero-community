@@ -3,6 +3,7 @@ package com.zeroone.star.patrolmgt.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.patrolmgt.entity.InspectionItem;
 import com.zeroone.star.patrolmgt.entity.RenYiFei_InspectionItem;
 import com.zeroone.star.patrolmgt.entity.RenYiFei_SCommunity;
 import com.zeroone.star.patrolmgt.mapper.CommunityMapper;
@@ -17,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 
 @Service
-public class ItemServiceImpl extends ServiceImpl<InspectionItemMapper, RenYiFei_InspectionItem> implements ItemService{
+public class ItemServiceImpl extends ServiceImpl<InspectionItemMapper, InspectionItem> implements ItemService{
     @Resource
     private InspectionItemMapper inspectionItemMapper;
     @Resource
@@ -33,7 +34,8 @@ public class ItemServiceImpl extends ServiceImpl<InspectionItemMapper, RenYiFei_
         if(communityIdNum != 1){
             return JsonVO.fail("失败");
         }
-        RenYiFei_InspectionItem inspectionItem = new RenYiFei_InspectionItem();
+
+        InspectionItem inspectionItem = new InspectionItem();
         BeanUtil.copyProperties(addItemDTO,inspectionItem,false);
         int result = inspectionItemMapper.insert(inspectionItem);
         if(result !=1){
@@ -53,7 +55,7 @@ public class ItemServiceImpl extends ServiceImpl<InspectionItemMapper, RenYiFei_
         if(communityIdNum != 1){
             return JsonVO.fail("失败");
         }
-        RenYiFei_InspectionItem inspectionItem = new RenYiFei_InspectionItem();
+        InspectionItem inspectionItem = new InspectionItem();
         BeanUtil.copyProperties(itemDTO,inspectionItem,false);
         int result = inspectionItemMapper.updateById(inspectionItem);
         if(result !=1){
