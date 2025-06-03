@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #ifndef _RAINDISTYPESQUERY_H_
 #define _RAINDISTYPESQUERY_H_
 
@@ -13,9 +12,9 @@
  */
 class RainDisTypesQuery : public PageQuery
 {
-	DTO_INIT(RainDisTypesQuery, DTO);
+	DTO_INIT(RainDisTypesQuery, PageQuery);
 	// 类型编码
-	API_DTO_FIELD_DEFAULT(String, type_id, ZH_WORDS_GETTER("discount-type.field.type_id"));
+	API_DTO_FIELD_DEFAULT(String, apply_type, ZH_WORDS_GETTER("discount-type.field.apply_type"));
 	// 类型名称
 	API_DTO_FIELD_DEFAULT(String, type_name, ZH_WORDS_GETTER("discount-type.field.type_name"));
 };
