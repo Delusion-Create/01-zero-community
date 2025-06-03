@@ -101,13 +101,12 @@ async function handleCurrentPageChange(currentPage: number) {
 	// 做异步接口请求
 }
 
-
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
-    pagination: pagination.value,
+	pagination: pagination.value,
 });
 
 /** 表格操作栏组件 配置  */
@@ -170,6 +169,13 @@ async function handleSearch() {
 
 		<!-- {{ plusSearchModel }} -->
 
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+			</template>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable
 					:="pureTableProps"
 					:columns="dynamicColumns"
@@ -177,13 +183,6 @@ async function handleSearch() {
 					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				>
-			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-			</template>
-
-			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
