@@ -189,12 +189,10 @@ export function getPluginsList(
 				"@vueuse/core",
 				"vue",
 				"pinia",
-				{
-					"@vueuse/integrations/useAxios": ["useAxios"],
-				},
-				{
-					"@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"],
-				},
+				{ "@vueuse/integrations/useAxios": ["useAxios"] },
+				{ "@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"] },
+				{ "@antfu/utils": ["sleep"] },
+				{ consola: ["consola"] },
 
 				{
 					from: "@ruan-cat/utils",
@@ -216,7 +214,33 @@ export function getPluginsList(
 					type: true,
 				},
 
-				// import { RequiredPick, PartialPick } from "type-plus";
+				// useAxios-for-01s 类型
+				{
+					type: true,
+					from: "@ruan-cat/utils/vueuse/useAxios-for-01s/index.ts",
+					imports: [
+						"ParamsPathKey",
+						"ParamsQueryKey",
+						"ParamsBodyKey",
+						"HttpParamWay",
+						"AxiosRequestConfigBaseKey",
+						"UseAxiosOptionsJsonVO",
+						"UseAxiosOptionsImmediate",
+						"JsonVO",
+						"PageDTO",
+					],
+				},
+
+				// useAxios-for-01s 函数与变量
+				{
+					"@ruan-cat/utils/vueuse/useAxios-for-01s/index.ts": [
+						"UpType",
+						"HttpCode",
+						"MapContentTypeUpType",
+						"useRequestIn01s",
+					],
+				},
+
 				{
 					from: "type-plus",
 					imports: ["RequiredPick", "PartialPick"],
@@ -246,6 +270,14 @@ export function getPluginsList(
 					type: true,
 				},
 
+				// 全局导入 框架自带的工具
+				{
+					"@pureadmin/utils": [
+						// https://pure-admin-utils.netlify.app/utils/device/device#devicedetection
+						"deviceDetection",
+					],
+				},
+
 				// 全局导入 表单组件类型
 				{
 					from: "plus-pro-components",
@@ -262,22 +294,15 @@ export function getPluginsList(
 			],
 			ignore: ["vue-router", "src/views/**/svg/**"],
 			dirs: [
-				{
-					glob: "src/**/*,!src/views/**/svg/**",
-					types: true,
-				},
+				{ glob: "src/**/*,!src/views/**/svg/**", types: true },
 				// 手动导入 插件
-				{
-					glob: "src/plugins/**/*",
-				},
-				// 手动导入 工具
-				{
-					glob: "src/utils/**/*",
-				},
-				// 手动导入 配置
-				{
-					glob: "src/config/**/*",
-				},
+				{ glob: "src/plugins/**/*" },
+				// 工具
+				{ glob: "src/utils/**/*" },
+				// 配置
+				{ glob: "src/config/**/*" },
+				// 组合式api
+				{ glob: "src/composables/**/*", types: true },
 				/**
 				 * 手动导入 组件内部对外暴露出来的类型
 				 * 只导入index.ts文件暴露出来的类型 避免出现重复识别

@@ -14,7 +14,7 @@ interface 房屋管理_列表数据 {
 	楼层: string;
 	业主: string;
 	类型: string;
-	住宅面积: string;
+	房屋面积: string;
 	租金: string;
 	房屋状态: string;
 	有效期: string;
@@ -26,7 +26,6 @@ interface 房屋管理_列表数据 {
 	房屋欠费: string;
 	业主欠费: string;
 	房屋合同: string;
-	备注: string;
 }
 
 const tableDataItem: 房屋管理_列表数据 = {
@@ -34,7 +33,7 @@ const tableDataItem: 房屋管理_列表数据 = {
 	楼层: "楼层",
 	业主: "业主",
 	类型: "类型",
-	住宅面积: "住宅面积",
+	房屋面积: "房屋面积",
 	租金: "租金",
 	房屋状态: "房屋状态",
 	有效期: "有效期",
@@ -46,8 +45,33 @@ const tableDataItem: 房屋管理_列表数据 = {
 	房屋欠费: "房屋欠费",
 	业主欠费: "业主欠费",
 	房屋合同: "房屋合同",
-	备注: "备注",
 };
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{ label: "房屋", prop: "房屋", width: 120, fixed: true },
+	{ label: "楼层", prop: "楼层", width: 100 },
+	{ label: "业主", prop: "业主", width: 120 },
+	{ label: "类型", prop: "类型", width: 100 },
+	{ label: "房屋面积", prop: "房屋面积", width: 120 },
+	{ label: "租金", prop: "租金", width: 100 },
+	{ label: "房屋状态", prop: "房屋状态", width: 100 },
+	{ label: "有效期", prop: "有效期", width: 120 },
+	{ label: "业主成员", prop: "业主成员", width: 100 },
+	{ label: "业主车辆", prop: "业主车辆", width: 100 },
+	{ label: "业主房屋", prop: "业主房屋", width: 100 },
+	{ label: "投诉", prop: "投诉", width: 100 },
+	{ label: "报修", prop: "报修", width: 100 },
+	{ label: "房屋欠费", prop: "房屋欠费", width: 100 },
+	{ label: "业主欠费", prop: "业主欠费", width: 100 },
+	{ label: "房屋合同", prop: "房屋合同", width: 120 },
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 180,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
 
 /** 表格数据 */
 const tableData = ref<房屋管理_列表数据[]>(
@@ -56,40 +80,31 @@ const tableData = ref<房屋管理_列表数据[]>(
 		.map(() => ({ ...tableDataItem })),
 );
 
-/** 表格列配置 */
-const columns = ref<TableColumnList>([
-	{ label: "房屋", prop: "房屋", width: 120, fixed: true },
-	{ label: "楼层", prop: "楼层", width: 120 },
-	{ label: "业主", prop: "业主", width: 120 },
-	{ label: "类型", prop: "类型", width: 120 },
-	{ label: "住宅面积", prop: "住宅面积", width: 120 },
-	{ label: "租金", prop: "租金", width: 120 },
-	{ label: "房屋状态", prop: "房屋状态", width: 120 },
-	{ label: "有效期", prop: "有效期", width: 120 },
-	{ label: "业主成员", prop: "业主成员", width: 120 },
-	{ label: "业主车辆", prop: "业主车辆", width: 120 },
-	{ label: "业主房屋", prop: "业主房屋", width: 120 },
-	{ label: "投诉", prop: "投诉", width: 120 },
-	{ label: "报修", prop: "报修", width: 120 },
-	{ label: "房屋欠费", prop: "房屋欠费", width: 120 },
-	{ label: "业主欠费", prop: "业主欠费", width: 120 },
-	{ label: "房屋合同", prop: "房屋合同", width: 120 },
-	{
-		label: transformI18n($t("common.table.operation")),
-		minWidth: 240,
-		fixed: "right",
-		slot: "operation",
-	},
-]);
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
 
-/** 表格配置 */
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
+	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
+	pagination: pagination.value,
 });
 
 /** 表格操作栏组件 配置  */
@@ -100,14 +115,9 @@ const pureTableBarProps = ref<PureTableBarProps>({
 
 interface 房屋管理_列表查询_VO {
 	房屋编号?: string;
-	联系人?: string;
-	联系电话?: string;
 	房屋状态?: string;
-	延期状态?: string;
-	装修时间?: string;
-	装修申请开始时间?: string;
-	装修申请结束时间?: string;
-	装修时间范围?: [string, string];
+	房屋类型?: string;
+	楼栋单元?: string;
 }
 
 /**
@@ -117,14 +127,9 @@ interface 房屋管理_列表查询_VO {
  */
 const plusSearchModelRef: FieldValues & 房屋管理_列表查询_VO = {
 	房屋编号: "",
-	联系人: "",
-	联系电话: "",
 	房屋状态: "",
-	延期状态: "",
-	装修时间: "",
-	装修申请开始时间: "",
-	装修申请结束时间: "",
-	装修时间范围: ["", ""],
+	房屋类型: "",
+	楼栋单元: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -145,20 +150,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		valueType: "input",
 	},
 
-	// 联系人
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
-		prop: "联系人",
-		valueType: "input",
-	},
-
-	// 联系电话
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
-		prop: "联系电话",
-		valueType: "input",
-	},
-
 	// 房屋状态
 	{
 		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseState")),
@@ -166,103 +157,85 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		valueType: "select",
 		options: [
 			{
-				label: "待审核",
-				value: "待审核",
+				label: "未销售",
+				value: "未销售",
 			},
 			{
-				label: "审核不通过",
-				value: "审核不通过",
+				label: "已入住",
+				value: "已入住",
+			},
+			{
+				label: "已交房",
+				value: "已交房",
+			},
+			{
+				label: "已装修",
+				value: "已装修",
+			},
+			{
+				label: "未入住",
+				value: "未入住",
+			},
+			{
+				label: "已出租",
+				value: "已出租",
+			},
+			{
+				label: "已出售",
+				value: "已出售",
+			},
+			{
+				label: "空闲",
+				value: "空闲",
 			},
 			{
 				label: "装修中",
 				value: "装修中",
 			},
-			{
-				label: "待验收",
-				value: "待验收",
-			},
-			{
-				label: "验收成功",
-				value: "验收成功",
-			},
-			{
-				label: "验收失败",
-				value: "验收失败",
-			},
 		],
 	},
 
-	// 延期状态
+	// 房屋类型
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.deferredStatus")),
-		prop: "延期状态",
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.type")),
+		prop: "房屋类型",
 		valueType: "select",
 		options: [
 			{
-				label: "是",
-				value: "是",
+				label: "住宅",
+				value: "住宅",
 			},
 			{
-				label: "否",
-				value: "否",
+				label: "办公室",
+				value: "办公室",
+			},
+			{
+				label: "宿舍",
+				value: "宿舍",
+			},
+			{
+				label: "储物间",
+				value: "储物间",
 			},
 		],
 	},
 
-	// 装修时间
+	// 楼栋单元
 	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.renovationTime")),
-		prop: "装修时间",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "datetime",
-			valueFormat: "YYYY-MM-DD HH:mm:ss",
-			format: "YYYY-MM-DD HH:mm:ss",
-		},
-	},
-
-	{
-		label: "装修时间范围",
-		prop: "装修时间范围",
-		valueType: "date-picker",
-		fieldProps: {
-			type: "daterange",
-			valueFormat: "YYYY-MM-DD",
-			format: "YYYY-MM-DD",
-			onChange(value: string[] | null) {
-				plusSearchModel.value.装修申请开始时间 = value?.[0] ?? "";
-				plusSearchModel.value.装修申请结束时间 = value?.[1] ?? "";
+		label: transformI18n($t("propertyManage_housePropertyManage.houses.unionId")),
+		prop: "楼栋单元",
+		valueType: "select",
+		options: [
+			{
+				label: "当前楼栋单元",
+				value: "当前楼栋单元",
 			},
-			onClear() {
-				plusSearchModel.value.装修申请开始时间 = "";
-				plusSearchModel.value.装修申请结束时间 = "";
+			{
+				label: "全部楼栋单元",
+				value: "全部楼栋单元",
 			},
-		},
+		],
 	},
-
-	// 装修申请开始时间
-	// {
-	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.startTimeForDecorationApplication")),
-	// 	prop: "装修申请开始时间",
-	// 	valueType: "date-picker",
-	// 	fieldProps: {
-	// 		type: "date",
-	// 		valueFormat: "YYYY-MM-DD",
-	// 		format: "YYYY-MM-DD",
-	// 	},
-	// },
-
-	// 装修申请结束时间
-	// {
-	// 	label: transformI18n($t("propertyManage_communityManage.house-decoration.endTimeForDecorationApplication")),
-	// 	prop: "装修申请结束时间",
-	// 	valueType: "date-picker",
-	// 	fieldProps: {
-	// 		type: "date",
-	// 		valueFormat: "YYYY-MM-DD",
-	// 		format: "YYYY-MM-DD",
-	// 	},
-	// },
 ]);
 
 /** 表格搜索栏组件 配置  */
@@ -271,7 +244,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",
-	showNumber: 3,
+	showNumber: 4,
 });
 
 function handleReSearch() {
@@ -306,9 +279,8 @@ async function handleSearch() {
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable :="pureTableProps" :columns="dynamicColumns" :size="size">
 					<template #operation="{ row }">
-						<ElButton type="default">
-							{{ transformI18n($t("propertyManage_housePropertyManage.houses.account")) }}
-						</ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>

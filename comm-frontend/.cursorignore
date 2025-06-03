@@ -46,8 +46,6 @@ locales
 public
 assets
 
-# 本次项目内 忽略样式文件夹 不考虑让AI索引并修改样式
-style
 # 忽略文档配置 不考虑让AI参与文档制作
 .vitepress
 

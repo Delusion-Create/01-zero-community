@@ -6,3 +6,11 @@ property-management-company:
   propertyManagementNumber: Property Management Number
   name: Name
   phone: Phone
+
+# 小区信息
+community-information:
+  communityID: communityID
+  communityName: communityName
+  province: province
+  city: city
+  district: district
