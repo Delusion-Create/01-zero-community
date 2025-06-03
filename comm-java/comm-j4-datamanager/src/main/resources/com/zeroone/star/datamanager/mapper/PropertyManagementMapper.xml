@@ -7,7 +7,7 @@
         from s_store
         where store_id = #{storeId}
     </delete>
-    
+
 
     <select id="selectCount" resultType="java.lang.Long">
         select

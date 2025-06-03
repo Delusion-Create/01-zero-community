@@ -3,10 +3,8 @@ package com.zeroone.star.datamanager.controller;
 import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
-import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
-import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -23,7 +21,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
-import java.util.Random;
 
 
 /**
