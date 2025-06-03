@@ -255,7 +255,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
 
             // 4. 构建并返回ResponseEntity
-            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.CREATED);
             log.info("成功构建导出响应，文件大小：{} 字节", excelBytes.length);
 
             // 5. 封装到 JsonVO 并返回
