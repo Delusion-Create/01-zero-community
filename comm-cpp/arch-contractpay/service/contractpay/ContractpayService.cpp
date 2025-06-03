@@ -86,3 +86,20 @@ bool ContractpayService::removeData(const oatpp::List<oatpp::String>& ids)
 	dao.getSqlSession()->rollbackTransaction();
 	return false;
 }
+
+//缴纳合同费用
+std::string ContractpayService::saveData(const ContractcostChargeDTO::Wrapper& dto) {
+	// 组装DO数据
+	ContractpayDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Remark, remark, Received, received, ChargeWay, chargeway);
+
+	// 生成雪花ID
+	SnowFlake sf(1, 1);
+	data.setFeeId(std::to_string(sf.nextId()));
+	// 设置创建人
+	data.setUserId(dto->getPayload()->getUsername());
+
+	// 执行数据添加
+	ContractpayDAO dao;
+	return dao.insertcharge(data) == 1 ? data.getFeeId() : "";
+}

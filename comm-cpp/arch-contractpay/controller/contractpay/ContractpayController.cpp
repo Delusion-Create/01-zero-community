@@ -98,7 +98,29 @@ ListJsonVO<String>::Wrapper ContractpayController::execRemoveContractpay(const L
 }
 
 StringJsonVO::Wrapper ContractpayController::execChargeContractpay(const ContractcostChargeDTO::Wrapper& dto, const PayloadDTO& payload) {
-	return {};
+	// 定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	// 参数校验
+	// 非空校验
+	if (!dto->remark || !dto->chargeway) {
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+
+	// 定义一个Service
+	ContractpayService service;
+	// 执行数据新增
+	dto->setPayload(&payload);
+	std::string id = service.saveData(dto);
+	if (id != "") {
+		jvo->success(id);
+	}
+	else
+	{
+		jvo->fail("");
+	}
+	//响应结果
+	return jvo;
 }
 
 ContractcostChargeRecordJsonVO::Wrapper ContractpayController::execQueryContractpayRecord(const ContractpayRecordQuery::Wrapper& query) {

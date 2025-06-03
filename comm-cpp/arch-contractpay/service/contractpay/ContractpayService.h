@@ -18,6 +18,8 @@ public:
 	bool updateData(const ChangeContractcostDTO::Wrapper& dto);
 	// 通过ID删除数据
 	bool removeData(const oatpp::List<oatpp::String>& ids);
+	// 保存数据
+	std::string saveData(const ContractcostChargeDTO::Wrapper& dto);
 };
 
 

@@ -78,3 +78,30 @@ int ContractpayDAO::deleteById(std::string id)
 	string sql = "DELETE FROM `pay_fee` WHERE `id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }
+
+//插入缴纳合同费用记录
+int ContractpayDAO::insertcharge(const ContractpayDO& iObj) {
+	string sql = "INSERT INTO pay_fee_detail (detail_id, b_id,fee_id, fee_type_cd, community_id, payer_obj_id, income_obj_id, start_time, end_time, amount, user_id, fee_flag, state, config_id, payer_obj_type, batch_id, status_cd) SELECT ? AS fee_id, pfc.b_id, pfc.fee_type_cd, pfc.community_id, ? AS payer_obj_id, ? AS income_obj_id, ? AS start_time, ? AS end_time, ? AS amount, ? AS user_id, pfc.fee_flag, ? AS state, pfc.config_id, ? AS payer_obj_type, ? AS batch_id, ? FROM pay_fee_config pfc WHERE pfc.config_id = (SELECT config_id FROM (SELECT config_id FROM pay_fee_detail WHERE payer_obj_id = ? ORDER BY create_time DESC LIMIT 1) AS subq) ";
+
+	// 便于测试时查看sql是否异常
+	std::string formattedSql = formatSql(
+		sql,
+		"%s%s%s%s%s%f%s%s%s%s%s%s",
+		iObj.getDetailId().c_str(),
+		iObj.getFeeId().c_str(),
+		iObj.getPayerObjId().c_str(),
+		iObj.getIncomeObjId().c_str(),
+		iObj.getStartTime().c_str(),
+		iObj.getEndTime().c_str(),
+		iObj.getAmount(),
+		iObj.getUserId().c_str(),
+		iObj.getState().c_str(),
+		iObj.getPayerObjType().c_str(),
+		iObj.getBatchId().c_str(),
+		iObj.getStatusCd().c_str(),
+		iObj.getPayerObjId().c_str()
+	);
+
+	return sqlSession->executeUpdate(formattedSql);
+
+}

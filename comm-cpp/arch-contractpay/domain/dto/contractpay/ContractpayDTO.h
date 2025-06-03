@@ -97,13 +97,13 @@ class ContractcostChargeDTO : public oatpp::DTO
 	//附加费
 	API_DTO_FIELD_DEFAULT(Int32, extra, ZH_WORDS_GETTER("contractcost.charge.extra"));
 	//应收款
-	API_DTO_FIELD_DEFAULT(Int32, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
+	API_DTO_FIELD_DEFAULT(String, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
 	//支付方式
 	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
 	//实收款
-	API_DTO_FIELD_DEFAULT(Int32, received, ZH_WORDS_GETTER("contractcost.charge.received"));
+	API_DTO_FIELD_DEFAULT(String, received, ZH_WORDS_GETTER("contractcost.charge.received"));
 	//应缴金额
-	API_DTO_FIELD_DEFAULT(Int32, payable, ZH_WORDS_GETTER("contractcost.charge.payable"));
+	API_DTO_FIELD_DEFAULT(String, payable, ZH_WORDS_GETTER("contractcost.charge.payable"));
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);

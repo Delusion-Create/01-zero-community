@@ -23,6 +23,8 @@ public:
 	int update(const ContractpayDO& uObj);
 	// 通过ID删除数据
 	int deleteById(std::string id);
+	// 增加缴纳合同费用记录
+	int insertcharge(const ContractpayDO& iObj);
 };
 
 

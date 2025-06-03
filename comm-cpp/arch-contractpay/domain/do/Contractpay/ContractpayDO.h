@@ -169,6 +169,17 @@ class ContractpayDO {
 	// 批次ID
 	CC_SYNTHESIZE(string, batch_id, BatchId);
 
+
+	//pay_fee_detail 表
+
+	// 支付方式
+	CC_SYNTHESIZE(string, chargeway, ChargeWay);
+	// 实收款
+	CC_SYNTHESIZE(string, received, Received);
+	// 备注
+	CC_SYNTHESIZE(string, remark, Remark);
+	//费用明细id
+	CC_SYNTHESIZE(string, detail_id, DetailId);
 public:
 	ContractpayDO() {
 		// pay_fee_config相关字段
