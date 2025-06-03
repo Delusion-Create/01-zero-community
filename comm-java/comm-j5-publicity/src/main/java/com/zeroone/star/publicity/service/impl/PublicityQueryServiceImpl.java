@@ -29,28 +29,20 @@ public class PublicityQueryServiceImpl  implements PublicityQueryService {
     private PublicityMapper publicityMapper;
     @Resource
     private msPublicityMapper msPublicityMapper;
+
     @Override
     public PageDTO<PublicityDTO> listPublicity(PublicityQuery query) {
-        // 构造分页对象
+
         Page<CommunityPublicity> page = new Page<>(query.getPageIndex(), query.getPageSize());
 
-        // 构造查询条件
-        QueryWrapper<CommunityPublicity> wrapper = new QueryWrapper<>();
-        wrapper.eq("status_cd", "0");
-        wrapper.like(!org.springframework.util.StringUtils.isEmpty(query.getTitle()), "title", query.getTitle());
-        wrapper.eq(!org.springframework.util.StringUtils.isEmpty(query.getPubType()), "pub_type", query.getPubType());
-        wrapper.eq(!org.springframework.util.StringUtils.isEmpty(query.getCommunityId()), "community_id", query.getCommunityId());
-        wrapper.orderByDesc("create_time");
-
-        // 分页查询
-        Page<CommunityPublicity> pageResult = publicityMapper.selectPage(page, wrapper);
-
-        return PageDTO.create(pageResult, src -> msPublicityMapper.publicityToDTO(src));
+        return PageDTO.create(
+                publicityMapper.listPublicity(page, query.getCommunityId(), query.getPubType(), query.getTitle())
+        );
     }
 
     @Override
-    public List<PublicityDetailDTO> listPublicityDetail(PublicityDetailQuery query)
+    public PublicityDetailDTO getPublicityDetail(PublicityDetailQuery query)
     {
-        return publicityMapper.listPublicityDetail();
+        return publicityMapper.getPublicityDetail(query.getPubId(), query.getCommunityId());
     }
 }
