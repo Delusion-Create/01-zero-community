@@ -534,7 +534,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         }
         String psId = ownerCar.getPsId();
         ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
-        if(parkingSpace.getState() != "F"){
+        if(!parkingSpace.getState().equals("F")){
             ParkingSpace newPs = new ParkingSpace();
             newPs.setState("F");
             newPs.setPsId(psId);
@@ -543,10 +543,9 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                 return "修改车位状态时出现异常";
             }
         }
-        OwnerCar newOC = new OwnerCar();
-        newOC.setStatusCd("1");
-        int delRes = ownerVehicleMapper.deleteById(carId);
-        if(delRes != 1){
+        ownerCar.setStatusCd("1");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes != 1){
              return "删除车辆时出现异常";
         }
         return "删除车辆成功";
