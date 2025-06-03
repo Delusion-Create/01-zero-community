@@ -31,18 +31,21 @@ const tableDataItem: 合同类型_列表数据 = {
 };
 
 
-/* 获取合同类型列表数据 */
-const getContractListApi = async () => {
-	const res = await getContractList();
-	tableDataItem =  res.data
-};
 
 /** 表格数据 */
 const tableData = ref<合同类型_列表数据[]>(
-	Array(35)
+	Array(10)
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
+
+/* 获取合同类型列表数据 */
+const getContractListApi = async () => {
+	const res = await getContractList();
+	// 获取表格类型
+	tableData.value = res.data.list
+};
+
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
@@ -74,6 +77,7 @@ const columns = ref<TableColumnList>([
 		slot: "operation",
 	},
 ]);
+
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
