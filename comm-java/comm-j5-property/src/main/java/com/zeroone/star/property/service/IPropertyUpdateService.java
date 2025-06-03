@@ -2,6 +2,7 @@ package com.zeroone.star.property.service;
 
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import io.swagger.annotations.ApiParam;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
@@ -15,7 +16,6 @@ import org.springframework.web.multipart.MultipartFile;
 public interface IPropertyUpdateService {
     String saveProperty(AddPropertyDTO dto);
 
-    void saveImage(MultipartFile file);
 
     //删除产权登记
     String remove(String prrId);
@@ -23,10 +23,10 @@ public interface IPropertyUpdateService {
     //修改产权登记
     String updateProperty(PropertyDTO propertyDTO);
 
-    //修改产权登记
-    boolean checkPrr(PropertyDTO propertyDTO);
+    //审核产权登记
+    String checkPrr(String prrId,String state,String remark,String roomId);
 
     //修改附件项
-    boolean updateFileRel(PropertyDTO propertyDTO);
+    String updateFileRel(String prrdId,MultipartFile file);
 
 }

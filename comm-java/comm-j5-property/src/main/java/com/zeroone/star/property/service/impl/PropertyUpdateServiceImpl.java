@@ -7,6 +7,7 @@ import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
+import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -139,10 +140,6 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
 
     }
 
-    @Override
-    public void saveImage(MultipartFile file) {
-
-    }
 
 
     /**
@@ -164,10 +161,6 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         bprr.setStatusCd("1");
 
         bprrd.setOperate("DEL");
-
-
-
-
 
         //首先获得bId
         try {
@@ -194,18 +187,15 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public String updateProperty(PropertyDTO propertyDTO) {
-        FFloor fFloor = ms.dtoToFFloor(propertyDTO);
-        BuildingUnit unit = ms.dtoToBuildingUnit(propertyDTO);
-        BuildingRoom room = ms.dtoToBuildingRoom(propertyDTO);
+        if (propertyDetailQueryMapper.countById(propertyDTO.getPrrId())==0) return "该Id不存在";
         PropertyRightRegistration prr = ms.dtoToPrr(propertyDTO);
 
+        String floorId=propertyUpdateMapper.selectFloorId(propertyDTO.getFloorName(),propertyDTO.getCommunityId());
+        String unitId=propertyUpdateMapper.selectUnitId(floorId,propertyDTO.getUnitNum());
+        String roomId=propertyUpdateMapper.selectRoomId(propertyDTO.getRoomNum(),unitId);
 
-        log.info("prrId:{}", prr.getPrrId());
         try {
-            propertyUpdateMapper.updateFloor(fFloor);
-            propertyUpdateMapper.updateUnit(unit);
-            propertyUpdateMapper.updateRoom(room);
-            propertyUpdateMapper.updatePrr(prr);
+            propertyUpdateMapper.updatePrr(prr,roomId);
             return null;
         } catch (Exception e) {
             log.info(String.valueOf(e));
@@ -213,22 +203,25 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
         }
     }
 
-
-
     /**
-     * 审核产
+     * 审核产权
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean checkPrr(PropertyDTO propertyDTO) {
+    public String checkPrr(String prrId,String state,String remark,String roomId) {
 
-        String prrId= propertyDTO.getPrrId();
         //如果id不存在,则返回错误
-        if (propertyDetailQueryMapper.countById(prrId)==0) return false;
+        if (propertyDetailQueryMapper.countById(prrId)==0) return "id不存在";
         //存在,则进行审核,把prr和bprr表审核状态设置为1
-        propertyUpdateMapper.checkPrr(prrId);
-        propertyUpdateMapper.checkBPrr(prrId);
-        return true;
+        remark = remark + " ";
+        if (propertyUpdateMapper.checkPrr(prrId, state, remark, roomId)==0) return "prrId和roomId不匹配";
+/*        BusinessPropertyRightRegistration bprr=propertyUpdateMapper.selectBprr(prrId);
+        bprr.setOperate(state);
+        bprr.setRemark(remark);
+        bprr.setOperate("MOD");
+        bprr.setCommunityId(communityId);
+        propertyUpdateMapper.insertBPrr(bprr);*/
+        return null;
     }
 
     /**
@@ -236,21 +229,9 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean updateFileRel(PropertyDTO propertyDTO)
+    public String  updateFileRel(String prrdId,MultipartFile file)
     {
-        String  bId= propertyDetailQueryMapper.selectBidById(propertyDTO.getPrrId());
-        if (bId!=null)
-        {
-            //转换为fileRel对象
-            FileRel fileRel= ms.dtoToFileRel(propertyDTO);
-
-            fileRel.setBId(bId);
-            log.info(fileRel.getRelTypeCd());
-            log.info(fileRel.getFileRealName());
-            propertyUpdateMapper.updateFileRel(fileRel);
-            return true;
-        }
-        return false;
+        return null;
     }
 
 

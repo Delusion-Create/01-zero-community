@@ -40,9 +40,9 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     PropertyUpdateServiceImpl propertyUpdateService;
 
     //fastdfs
-    private FastDfsClientComponent dfs;
+    FastDfsClientComponent dfs;
     @Value("${fastdfs.nginx-servers}")
-    private String serverUrl;
+    String serverUrl;
 
     @PostMapping("/add-property")
     @ApiOperation(value = "添加房屋产权")
@@ -61,7 +61,8 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
-    public JsonVO<String> removeProperty(String prrId) {
+    public JsonVO<String> removeProperty(
+            @ApiParam(value = "产权登记Id", required = true)String prrId) {
 
         String msg=propertyUpdateService.remove(prrId);
         if(msg==null)
@@ -72,7 +73,8 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "修改房屋产权")
     @PutMapping("/modify-property")
-    public JsonVO<String> modifyProperty(@Validated @RequestBody PropertyDTO propertyDto) {
+    public JsonVO<String> modifyProperty(
+            @Validated @RequestBody PropertyDTO propertyDto) {
         String msg=propertyUpdateService.updateProperty(propertyDto);
         if (msg==null)
             return JsonVO.success("修改成功,prrId为:"+propertyDto.getPrrId());
@@ -81,21 +83,26 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
-    public JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDTO propertyDto) {
-        if (propertyUpdateService.updateFileRel(propertyDto))
-            return JsonVO.success("修改成功,附件项prrId为:"+propertyDto.getPrrId());
-        return JsonVO.fail("修改失败");
+    public JsonVO<String> modifyFileRel(
+            @ApiParam(value = "产权登记Id", required = true)String prrdId
+            ,@ApiParam(value = "图片文件", required = true)MultipartFile file)
+    {
+        String msg=propertyUpdateService.updateFileRel(prrdId,file);
+        if (msg==null) return JsonVO.success("修改成功");
+        return JsonVO.fail(msg);
     }
 
     @ApiOperation(value = "审核房屋产权")
     @PostMapping("/check-property")
-    public JsonVO<String> checkProperty(@Validated @RequestBody PropertyDTO propertyDto) {
+    public JsonVO<String> checkProperty(
+            @ApiParam(value = "产权登记Id", example = "1928758838526349312", required = true)String prrId
+            ,@ApiParam(value = "审核状态", example = "1", required = true)String state
+            ,@ApiParam(value = "备注", example = "房屋产权")String remark
+            ,@ApiParam(value = "房屋Id",example = "2023052267100146", required = true)String roomId) {
 
-        String prrId=propertyDto.getPrrId();
-
-        if (propertyUpdateService.checkPrr(propertyDto))
-            return JsonVO.success("审核成功,prrId为:"+prrId);
-        return JsonVO.fail("审核失败");
+        String msg=propertyUpdateService.checkPrr(prrId,state,remark,roomId);
+        if (msg==null) return JsonVO.success("审核成功,prrId为:"+prrId);
+        return JsonVO.fail(msg);
     }
 
 }

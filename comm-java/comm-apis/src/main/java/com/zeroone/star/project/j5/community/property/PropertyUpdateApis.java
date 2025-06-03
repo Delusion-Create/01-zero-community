@@ -19,40 +19,33 @@ import org.springframework.web.multipart.MultipartFile;
  * @version 1.0.0
  */
 public interface PropertyUpdateApis {
+
     /**
      * 添加房屋产权
-     * @param addDto
-     * @return
      */
     public JsonVO<String> addProperty(AddPropertyDTO addDto);
 
     /**
      * 删除房屋产权
-     * @param
-     * @return
      */
     JsonVO<String> removeProperty(String prrId);
 
     /**
      * 修改房屋产权
-     * @param propertyDto
-     * @return
      */
     JsonVO<String> modifyProperty(PropertyDTO propertyDto);
 
-
     /**
      * 修改附件项
-     * @param propertyDto
-     * @return
      */
-    JsonVO<String> modifyFileRel(PropertyDTO propertyDto);
+    public JsonVO<String> modifyFileRel(String prrdId,MultipartFile file);
 
     /**
      * 审核房屋产权
-     * @param propertyDto
-     * @return
      */
-    JsonVO<String> checkProperty(PropertyDTO propertyDto);
+    JsonVO<String> checkProperty(@ApiParam(value = "产权登记Id", required = true)String prrId
+            ,@ApiParam(value = "审核状态", required = true)String state
+            ,String remark
+            ,@ApiParam(value = "小区Id", required = true)String communityId);
 
 }

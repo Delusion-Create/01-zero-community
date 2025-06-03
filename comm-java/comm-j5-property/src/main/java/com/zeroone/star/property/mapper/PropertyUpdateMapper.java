@@ -33,10 +33,16 @@ public interface PropertyUpdateMapper  {
     void insertPrrd(PropertyRightRegistrationDetail prrd);
 
 
+    /**
+    添加产权登记业务
+     */
     @Insert("insert into business_property_right_registration(prr_id,b_id,room_id,name,link,id_card,address,status_cd,community_id,create_user,operate,state)" +
             "values(#{prrId},#{bId},#{roomId},#{name},#{link},#{idCard},#{address},#{statusCd},#{communityId},#{createUser},#{operate},#{state})")
     void insertBPrr(BusinessPropertyRightRegistration bprr);
 
+    /**
+     * 添加业务详情
+     */
     @Insert("insert into business_property_right_registration_detail(prrd_id,prr_id,securities,create_user,operate,is_true)" +
             "values(#{prrdId},#{prrId},'001',#{createUser},#{operate},-1)," +
             "(#{prrdId},#{prrId},'002',#{createUser},#{operate},-1)," +
@@ -65,54 +71,27 @@ public interface PropertyUpdateMapper  {
 
 
 
-
-    @Delete(("delete from file_rel" +
-            " where b_id=#{bId}"))
-    void deleteFileRelBybId(String bId);
-
     /**
      * 审核产权
      */
     @Update("update property_right_registration" +
-            " set state=1 where prr_id=#{prrId}")
-    void checkPrr(String prrId);
+            " set state=#{state}," +
+            "remark=#{remark}" +
+            " where prr_id=#{prrId} and room_id=#{roomId}")
+    int checkPrr(String prrId, String state, String remark, String roomId);
 
-    @Update("update business_property_right_registration" +
-            " set state=1 where prr_id=#{prrId}")
-    void checkBPrr(String prrId);
 
 
     /**
      * 修改产权登记
      */
-    //修改楼栋
-    @Update("update f_floor set" +
-            " floor_num=#{floorNum}," +
-            " name=#{floorName}" +
-            " where floor_id=#{floorId}")
-    void updateFloor(FFloor fFloor);
-
-    //修改单元
-    @Update("update building_unit set" +
-            " unit_num=#{unitNum}" +
-            " where unit_id=#{unitId}")
-    void updateUnit(BuildingUnit unit);
-
-    //修改房屋
-    @Update("update building_room set " +
-            "room_num=#{roomNum}" +
-            " where room_id=#{roomId}")
-    void updateRoom(BuildingRoom buildingRoom);
-
-    //修改prr
     @Update("update property_right_registration set " +
-            "name=#{name}, " +
-            "link=#{link}, " +
-            "address=#{address}, " +
-            "id_card=#{idCard}" +
-            " where prr_id=#{prrId}")
-    void updatePrr(PropertyRightRegistration prr);
-
+            "name=#{prr.name}, " +
+            "link=#{prr.link}, " +
+            "address=#{prr.address}, " +
+            "id_card=#{prr.idCard}" +
+            " where prr_id=#{prr.prrId} and room_id=#{roomId}")
+    void updatePrr(PropertyRightRegistration prr,String roomId);
 
     /**
      * 修改附件项
@@ -144,6 +123,10 @@ public interface PropertyUpdateMapper  {
             " where room_num=#{roomNum} and unit_id=#{unitId}")
     String selectRoomId(String roomNum,String unitId);
 
+    @Select("select * from property_right_registration" +
+            " where prr_id=#{prrId} and community_id=#{communityId}")
+    PropertyRightRegistration selectPropertyById(String prrId,String communityId);
+
 
     //获取产权登记业务数据和业务详情数据
     @Select("select * from business_property_right_registration" +
@@ -152,5 +135,6 @@ public interface PropertyUpdateMapper  {
     @Select("select * from business_property_right_registration_detail" +
             " where prr_id =#{prrId}")
     BusinessPropertyRightRegistrationDetail selectBprrd(String prrId);
+
 
 }
