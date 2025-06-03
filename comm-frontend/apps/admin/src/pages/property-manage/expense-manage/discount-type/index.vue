@@ -29,44 +29,42 @@ const tableData = ref<优惠类型_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "折扣ID",
-			label: "折扣ID",
-			width: 120,
-		},
-		{
-			prop: "折扣名称",
-			label: "折扣名称",
-			width: 120,
-		},
-		{
-			prop: "折扣类型",
-			label: "折扣类型",
-			width: 120,
-		},
-		{
-			prop: "规则名称",
-			label: "规则名称",
-			width: 120,
-		},
-		{
-			prop: "规则",
-			label: "规则",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "折扣ID",
+		label: "折扣ID",
+		width: 120,
+	},
+	{
+		prop: "折扣名称",
+		label: "折扣名称",
+		width: 120,
+	},
+	{
+		prop: "折扣类型",
+		label: "折扣类型",
+		width: 120,
+	},
+	{
+		prop: "规则名称",
+		label: "规则名称",
+		width: 120,
+	},
+	{
+		prop: "规则",
+		label: "规则",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
 	...defaultPagination,
