@@ -28,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -254,6 +255,7 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
     public void addInvoiceItem(InvoiceItem invoiceItem) {
         invoiceMapper.insertInvoiceItem(invoiceItem);
     }
+
     @SneakyThrows
     @Override
     @Transactional
@@ -279,7 +281,6 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
             logger.error("更新发票申请状态失败失败");
             throw new RuntimeException("更新发票申请状态失败：未找到符合条件的记录");
         }
-
         // 3. 创建发票事件DO
         String eventId = String.valueOf(IdUtil.getSnowflake(1,1).nextId());
         InvoiceEventDO invoiceEventDO = InvoiceEventDO.builder()
@@ -303,6 +304,20 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
             throw new RuntimeException("保存发票登记事件失败");
         }
     }
+
+     /**
+     * 获取发票详情------查看发票下载地址
+     * @param  invoiceDetails
+     * @return fileSaveName
+     */
+    @Override
+    public List<QueryInvoiceImageDTO> listInvoiceImage(InvoiceDetailsQuery invoiceDetails) {
+        System.out.println(invoiceMapper.selectInvoiceImage(invoiceDetails));
+        return invoiceMapper.selectInvoiceImage(invoiceDetails);
+    }
+
+
+
 
     /**
      * 删除发票明细

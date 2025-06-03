@@ -2,10 +2,7 @@ package com.zeroone.star.propertymanage.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
@@ -14,6 +11,7 @@ import com.zeroone.star.propertymanage.entity.Invoice;
 import com.zeroone.star.propertymanage.entity.InvoiceItem;
 import com.zeroone.star.propertymanage.service.impl.InvoiceServiceImpl;
 import io.swagger.models.auth.In;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import com.zeroone.star.propertymanage.entity.Invoice;
 
@@ -71,4 +69,11 @@ public interface InvoiceService extends IService<Invoice>{
      * @return
      */
     void registerInvoiceApply(RegisterInvoiceQuery requestParam);
+    /**
+     * 获取发票详情----查看发票
+     * @param
+     * @return 查看发票
+     */
+    List<QueryInvoiceImageDTO> listInvoiceImage(InvoiceDetailsQuery invoiceDetails);
+
 }
