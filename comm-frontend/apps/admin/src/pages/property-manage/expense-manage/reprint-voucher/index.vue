@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 definePage({
 	meta: {
-		title: "补打凭据",
+		title: "补打收据",
 		icon: "f7:menu",
 	},
 });
@@ -102,6 +102,119 @@ const pureTableProps = ref<PureTableProps>({
 		},
 	],
 });
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
+/** 表格组件 配置 */
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps,
+	data: tableData.value,
+	columns: [],
+	pagination: pagination.value,
+});
+
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "补打收据",
+	columns: columns.value,
+});
+
+interface 补打收据_列表查询_VO {
+	收据编号?: string;
+	费用类型?: string;
+	费用项?: string;
+	房屋?: string;
+	业主?: string;
+	车位?: string;
+	缴费时间范围?: [string, string];
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+
+const plusSearchModelRef: FieldValues & 房屋装修_列表查询_VO = {
+	收据编号: "",
+	费用类型: "",
+	费用项: "",
+	房屋: "",
+	业主: "",
+	车位: "",
+	缴费时间范围: ["", ""],
+};
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//请输入收据ID
+	{
+		label: "收据ID",
+		prop: "收据ID",
+		valueType: "input",
+	},
+	//请输入房屋或车位信息，格式为楼栋-单元-房屋1-1-1
+	{
+		label: "房屋或车位",
+		prop: "房屋",
+		valueType: "input",
+	},
+	//请选择收费类型
+	{
+		label: "收费类型",
+		prop: "费用类型",
+		valueType: "select",
+		options: [
+			{
+				label: "房屋费",
+				value: "房屋费",
+			},
+			{
+				label: "车位费",
+				value: "车位费",
+			},
+		],
+	},
+]);
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>

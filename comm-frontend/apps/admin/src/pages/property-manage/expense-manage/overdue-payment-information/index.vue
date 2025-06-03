@@ -88,6 +88,105 @@ const pureTableProps = ref<PureTableProps>({
 		},
 	],
 });
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+/** 表格组件 配置 */
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps,
+	data: tableData.value,
+	columns: [],
+	pagination: pagination.value,
+});
+/** 表格操作栏组件 配置  */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "欠费信息",
+	columns: columns.value,
+});
+interface 欠费信息_列表查询_VO {
+	序号?: string;
+	收费对象?: string;
+	业主名称?: string;
+	手机号?: string;
+	开始时间?: string;
+	结束时间?: string;
+	合计?: string;
+	更新时间?: string;
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchDefaultValues = ref<Record<string, any>>({
+	序号: "",
+	收费对象: "",
+	业主名称: "",
+	手机号: "",
+	开始时间: "",
+	结束时间: "",
+	合计: "",
+	更新时间: "",
+});
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+const plusSearchFormProps = ref<PlusSearchFormProps>({
+	//楼栋
+	columns: [
+		{
+			prop: "请选择楼栋",
+			label: "请选择楼栋",
+			valueType: "input",
+		},
+		// 单元
+		{
+			prop: "请选择单元",
+			label: "请选择单元",
+			valueType: "select",
+			options: [
+				{ label: "单元1", value: "单元1" },
+				{ label: "单元2", value: "单元2" },
+			],
+		},
+		//房屋编号
+		{
+			prop: "请输入房屋编号",
+			label: "请输入房屋编号",
+			valueType: "input",
+		},
+	],
+});
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
