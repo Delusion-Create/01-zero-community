@@ -13,20 +13,45 @@
 class DepositReportQuery : public PageQuery
 {
 	DTO_INIT(DepositReportQuery, PageQuery);
-	// 姓名
-	DTO_FIELD(UInt32, depositReport_number);
-	DTO_FIELD_INFO(depositReport_number) {
-		info->description = ZH_WORDS_GETTER("depositReport.number");
+	// 房号
+	DTO_FIELD(String, location_obj_name);
+	DTO_FIELD_INFO(location_obj_name) {
+		info->description = ZH_WORDS_GETTER("depositReport.location_obj_name");
 	}
-	// 性别
-	DTO_FIELD(UInt32, depositReport_group_number);
-	DTO_FIELD_INFO(depositReport_group_number) {
-		info->description = ZH_WORDS_GETTER("depositReport.group.number");
+	// 费用ID
+	DTO_FIELD(String, fee_id);
+	DTO_FIELD_INFO(fee_id) {
+		info->description = ZH_WORDS_GETTER("depositReport.fee_id");
 	}
-	// 年龄
-	DTO_FIELD(String, depositReport_option_title);
-	DTO_FIELD_INFO(depositReport_option_title) {
-		info->description = ZH_WORDS_GETTER("depositReport.option.title");
+	// 费用类型
+	DTO_FIELD(String, fee_type_cd);
+	DTO_FIELD_INFO(fee_type_cd) {
+		info->description = ZH_WORDS_GETTER("depositReport.fee_type_cd");
+	}
+	// 付款状态
+	DTO_FIELD(String, pay_state);
+	DTO_FIELD_INFO(pay_state) {
+		info->description = ZH_WORDS_GETTER("depositReport.pay_state");
+	}
+	// 付费对象类型
+	DTO_FIELD(String, income_obj_id);
+	DTO_FIELD_INFO(income_obj_id) {
+		info->description = ZH_WORDS_GETTER("depositReport.income_obj_id");
+	}
+	// 付费开始时间
+	DTO_FIELD(String, start_time);
+	DTO_FIELD_INFO(start_time) {
+		info->description = ZH_WORDS_GETTER("depositReport.start_time");
+	}
+	// 付费结束时间
+	DTO_FIELD(String, end_time);
+	DTO_FIELD_INFO(end_time) {
+		info->description = ZH_WORDS_GETTER("depositReport.end_time");
+	}
+	// 退费状态
+	DTO_FIELD(String, return_state);
+	DTO_FIELD_INFO(return_state) {
+		info->description = ZH_WORDS_GETTER("depositReport.return_state");
 	}
 };
 
