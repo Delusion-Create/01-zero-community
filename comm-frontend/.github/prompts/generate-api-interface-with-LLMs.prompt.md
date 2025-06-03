@@ -1,9 +1,4 @@
----
-description: 
-globs: 
-alwaysApply: false
----
-# 根据特定的LLMs站点生成 API 文档
+# 根据特定的 LLMs 站点生成 API 文档
 
 在本次对话中，你的任务是生成 API 请求接口。请根据 API 文档，你将根据我提供给你的关键词，生成接口。
 
@@ -11,13 +6,13 @@ alwaysApply: false
 
 ## 全部核心资料的上下文
 
-- 全部的github实现代码： https://github.com/ruan-cat/monorepo/tree/main/packages/utils/src/vueuse/useAxios-for-01s
-- 文档：01s内封装好的 useAxios 函数： https://utils.ruan-cat.com/vueuse/useAxios-for-01s/
+- 全部的 github 实现代码： https://github.com/ruan-cat/monorepo/tree/main/packages/utils/src/vueuse/useAxios-for-01s
+- 文档：01s 内封装好的 useAxios 函数： https://utils.ruan-cat.com/vueuse/useAxios-for-01s/
 - 文档：使用 useRequestIn01s 函数：https://utils.ruan-cat.com/vueuse/useAxios-for-01s/use.html
 
-生成api接口的工具，以及工具如何使用，均在此文档内有详细讲述。
+生成 api 接口的工具，以及工具如何使用，均在此文档内有详细讲述。
 
-## 阅读LLM.txt文档
+## 阅读 LLM.txt 文档
 
 你应当主动的阅读以下文档：
 
@@ -42,7 +37,7 @@ alwaysApply: false
 
 1. 请根据 API 文档，生成 `获取XXX` 接口。
 2. 生成 `删除***` 接口
-3. 生成 【图标录入接口】 
+3. 生成 【图标录入接口】
 
 你的工作方式应该如下，举例如下：
 
@@ -84,7 +79,7 @@ export function sysManagerModifyUserDetail<T = string>(options: UseAxiosOptionsJ
    > `import { describe, it } from "vitest";`
 2. 使用相对路径的方式导入要测试的函数。
 
-### 测试用例的data变量，允许出现类型报错
+### 测试用例的 data 变量，允许出现类型报错
 
 不要去处理测试用例的 data 变量的类型报错。不要主动的添加 unknown 类型和 any 类型。
 
@@ -136,14 +131,13 @@ export function addColumn<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 }
 ```
 
-
 ## 边缘情况注意事项
 
 你在生成接口时，应该严格遵循的注意事项：
 
 1. 当目标接口的参数请求方式为 query 时，请不要添加多余的 params 参数。
 2. 当接口请求的返回参数含有 PageDTO 时，不要生成该类型。直接使用已经有的全局 PageDTO 类型即可。
-3. 生成的泛型T，不要包裹多余的 `JsonVO<T>` 泛型。
+3. 生成的泛型 T，不要包裹多余的 `JsonVO<T>` 泛型。
 4. 当你生成分页接口时，应该主动的使用 PageDTO 泛型来包裹返回值。
 
 ### 从正确的位置内导入 `useRequest` 接口请求工具
@@ -154,6 +148,6 @@ export function addColumn<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 
 一般来说，useRequest 函数是全局导入的，你直接使用即可。允许出现 useRequest 在使用时出现类型报错。
 
-#### 其次使用组合式api提供的文件导入
+#### 其次使用组合式 api 提供的文件导入
 
 如果你在类似的 `src/composables/use-request` 目录内，找到了 `useRequest` 函数的导入方式，你可以使用该导入方式。
