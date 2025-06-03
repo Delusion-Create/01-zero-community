@@ -8,7 +8,7 @@
 std::string InspectionPointStatisticDAO::queryConditionBuilder(const InspectionPointStatisticQuery::Wrapper& query, SqlParams& params)
 {
     //cout << "正在构建WHERE语句" << endl;
-    cout << "传入的条件：" << query->startDate.getValue("") << " " << query->deadline.getValue("") << "  " << query->community_id.getValue("") << endl;
+    //cout << "传入的条件：" << query->startDate.getValue("") << " " << query->deadline.getValue("") << "  " << query->community_id.getValue("") << endl;
 	std::stringstream sqlCondition;
 	sqlCondition << " AND 1=1 ";
 	if (query->startDate && query->deadline) {
@@ -92,7 +92,7 @@ std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPag
         << "LIMIT ?, ?"; // 参数化分页
 
     // 添加分页参数
-    int offset = (query->pageIndex - 1) * query->pageSize;
+    v_uint64 offset = (query->pageIndex - 1) * query->pageSize;
     SQLPARAMS_PUSH(params, "i", int, offset);
     SQLPARAMS_PUSH(params, "i", int, query->pageSize);
     //cout <<"params.size=" << params.size() << endl;
