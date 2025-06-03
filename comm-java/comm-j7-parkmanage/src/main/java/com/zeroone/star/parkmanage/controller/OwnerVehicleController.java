@@ -101,20 +101,20 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
     /**
      * 获取车辆基础信息
-     * @param query
+     * @param carId
      * @return
      */
     @ApiOperation("获取车辆基础信息")
-    @PostMapping("/query-vehicle-info")
+    @GetMapping("/query-vehicle-info")
     @Override
-    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
+    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestParam String carId) {
         // 1. 参数校验 (车牌号)
-        if (query == null || query.getCarId() == null || query.getCarId().trim().isEmpty()) {
+        if (carId==null) {
             return JsonVO.fail(null);
         }
 
         // 2. 调用服务层根据车牌号查询车辆信息
-        OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(query.getCarId());
+        OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(carId);
 
         // 3. 返回结果
          if (vehicleInfo == null) {
@@ -147,22 +147,16 @@ public class OwnerVehicleController implements OwnerVehicleApis {
             tempFilePath = saveTempFile(file);
             String result = ownerVehicleService.importVehicleData(tempFilePath);
 
-            switch (result) {
-                case "全部导入成功":
-                    return JsonVO.success("全部导入成功");
-                case "业主不存在":
-                    return JsonVO.fail("业主不存在");
-                case "数据为空":
-                     return JsonVO.fail("导入数据为空"); // 返回提示数据为空
-                case "数据存在异常请检查文件":
-                default:
-                    return JsonVO.fail("数据存在异常请检查文件");
+            // 根据返回结果判断导入状态
+            if ("全部导入成功".equals(result)) {
+                return JsonVO.success(result);
+            } else {
+                return JsonVO.fail(result);
             }
 
         } catch (Exception e) {
             log.error("导入车辆数据失败", e);
-            // 对于文件保存或其他未知异常，返回通用错误信息
-            return JsonVO.fail("导入过程中发生错误，请稍后重试或联系管理员。");
+            return JsonVO.fail("导入过程中发生错误：" + e.getMessage());
         } finally {
             // 删除临时文件
             if (tempFilePath != null) {
