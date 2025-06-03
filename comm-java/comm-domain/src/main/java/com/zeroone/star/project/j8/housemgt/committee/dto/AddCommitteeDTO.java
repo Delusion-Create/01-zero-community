@@ -64,8 +64,8 @@ public class AddCommitteeDTO {
     @ApiModelProperty(value = "备注", example = "无", required = false)
     private String remark;
 
-    //@ApiModelProperty(value = "所属社区", example = "2024022655510404", required = false)
-//    private String communityId;
+    @ApiModelProperty(value = "所属社区", example = "2024022655510404", required = false)
+    private String communityId;
 
     @ApiModelProperty(value = "紧急联系人列表", required = false)
     private List<CommitteeContactDTO> contacts;

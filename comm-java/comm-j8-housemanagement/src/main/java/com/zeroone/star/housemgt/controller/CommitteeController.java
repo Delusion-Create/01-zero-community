@@ -34,7 +34,13 @@ public class CommitteeController implements CommitteeApis {
     @ApiOperation("添加业委会")
     @PostMapping("/add-committee")
     public JsonVO<String> addCommittee(@RequestBody @Valid AddCommitteeDTO addCommitteeDTO) {
-        // 把请求委派给 Service 层
+        // 校验前端是否传了communityId
+        if (addCommitteeDTO.getCommunityId() == null || addCommitteeDTO.getCommunityId().trim().isEmpty()) {
+            //return JsonVO.fail(null);
+            return JsonVO.create(null, 400, "添加业委会时，必须提供 communityId");
+        }
+
+        // 把DTO交给Service层
         return committeeService.addCommittee(addCommitteeDTO);
     }
 
