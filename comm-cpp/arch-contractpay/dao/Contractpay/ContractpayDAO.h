@@ -21,6 +21,8 @@ public:
 
 	//更改合同
 	int update(const ContractpayDO& uObj);
+	// 通过ID删除数据
+	int deleteById(std::string id);
 };
 
 

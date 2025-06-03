@@ -16,6 +16,8 @@ public:
 
 	// 修改合同费用（建账时间，应开始和结束的时间）
 	bool updateData(const ChangeContractcostDTO::Wrapper& dto);
+	// 通过ID删除数据
+	bool removeData(const oatpp::List<oatpp::String>& ids);
 };
 
 

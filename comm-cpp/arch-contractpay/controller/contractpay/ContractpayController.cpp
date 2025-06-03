@@ -75,7 +75,26 @@ StringJsonVO::Wrapper ContractpayController::execModifyContractpay(const ChangeC
 }
 
 ListJsonVO<String>::Wrapper ContractpayController::execRemoveContractpay(const List<String>& remove) {
-	return {};
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (remove->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	ContractpayService service;
+	// 执行数据删除
+	if (service.removeData(remove)) {
+		jvo->success(remove);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+	// 响应结果
+	return jvo;
 }
 
 StringJsonVO::Wrapper ContractpayController::execChargeContractpay(const ContractcostChargeDTO::Wrapper& dto, const PayloadDTO& payload) {

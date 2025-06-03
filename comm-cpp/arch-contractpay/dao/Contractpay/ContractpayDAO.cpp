@@ -70,3 +70,11 @@ int ContractpayDAO::update(const ContractpayDO& uObj)
 	string sql = "UPDATE `pay_fee` SET `creat_time`=?, `start_time`=?, `end_time`=?, WHERE `fee_id`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s", uObj.getCreateTime(), uObj.getStartTime(), uObj.getEndTime(), uObj.getFeeId());
 }
+
+//通过id来删除合同费用
+// 通过ID删除数据
+int ContractpayDAO::deleteById(std::string id)
+{
+	string sql = "DELETE FROM `pay_fee` WHERE `id`=?";
+	return sqlSession->executeUpdate(sql, "%s", id);
+}
