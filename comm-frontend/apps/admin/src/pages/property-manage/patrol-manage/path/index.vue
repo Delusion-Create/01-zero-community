@@ -82,12 +82,32 @@ const columns = ref<TableColumnList>([
 		slot: "operation",
 	},
 ]);
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
 
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
+    pagination: pagination.value,
 });
 
 /** 表格操作栏组件 配置  */
@@ -150,7 +170,13 @@ async function handleSearch() {
 
 		<!-- {{ plusSearchModel }} -->
 
-		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
 			<template #buttons>
 				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
