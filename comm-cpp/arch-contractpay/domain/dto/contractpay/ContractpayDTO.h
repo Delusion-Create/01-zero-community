@@ -67,6 +67,8 @@ class ContractpayPageDTO : public PageDTO<ContractpayAddDTO::Wrapper>
 	DTO_INIT(ContractpayPageDTO, PageDTO<ContractpayAddDTO::Wrapper>);
 };
 
+
+
 /**
  * 缴纳合同费用数据传输对象
  */
@@ -111,24 +113,23 @@ class ContractcostChargeDTO : public oatpp::DTO
 /**
  * 定义一个变更合同费用数据传输模型
  */
-class ChangeContractcostDTO : public ContractcostChargeDTO
+class ChangeContractcostDTO : public ContractpayAddDTO
 {
 	// 定义初始化
 	DTO_INIT(ChangeContractcostDTO, DTO);
-	//建账时间
-	API_DTO_FIELD_DEFAULT(String, createtime, ZH_WORDS_GETTER("contractcost.change.createtime"));
-	//应收开始时间
-	API_DTO_FIELD_DEFAULT(String, needchargetime, ZH_WORDS_GETTER("contractcost.change.needchargetime"));
-
+	//费用id
+	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("contractcost.change.feeid"));
 };
 
 /**
  * 取消合同费用数据传输模型
  */
-class CancelContractcostDTO : public ContractcostChargeDTO
+class CancelContractcostDTO : public ContractpayAddDTO
 {
 	DTO_INIT(CancelContractcostDTO, DTO);
 };
+
+
 
 /**
  * 获取合同缴费记录详情

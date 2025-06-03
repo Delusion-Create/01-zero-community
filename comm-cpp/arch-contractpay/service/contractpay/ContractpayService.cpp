@@ -48,3 +48,18 @@ std::string ContractpayService::saveData(const ContractpayAddDTO::Wrapper& dto) 
 	ContractpayDAO dao;
 	return dao.insert(data) == 1 ? data.getFeeId() : "";
 }
+
+//变更合同费用
+bool ContractpayService::updateData(const ChangeContractcostDTO::Wrapper& dto)
+{
+	// 组装DO数据
+	ContractpayDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, CreateTime, create_time, StartTime, start_time, EndTime, end_time, FeeId, fee_id);
+	//// 设置修改人
+	//data.setUpdateBy(dto->getPayload()->getUsername());
+	//// 设置修改时间
+	//data.setUpdateTime(SimpleDateTimeFormat::format());
+	// 执行数据修改
+	ContractpayDAO dao;
+	return dao.update(data) == 1;
+}

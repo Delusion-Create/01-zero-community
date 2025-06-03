@@ -61,3 +61,12 @@ int ContractpayDAO::insert(const ContractpayDO& iObj) {
 	return sqlSession->executeUpdate(formattedSql);
 
 }
+
+//通过id来对合同费用进行更改
+int ContractpayDAO::update(const ContractpayDO& uObj)
+{
+	/*string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getSex(), uObj.getAge(), uObj.getUpdateBy(), uObj.getUpdateTime(), uObj.getId());*/
+	string sql = "UPDATE `pay_fee` SET `creat_time`=?, `start_time`=?, `end_time`=?, WHERE `fee_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s", uObj.getCreateTime(), uObj.getStartTime(), uObj.getEndTime(), uObj.getFeeId());
+}

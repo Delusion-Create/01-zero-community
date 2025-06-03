@@ -18,6 +18,9 @@ public:
 	std::list<ContractpayDO> selectWithPage(const ContractpayQuery::Wrapper& query);
 	// 插入数据
 	int insert(const ContractpayDO& iObj);
+
+	//更改合同
+	int update(const ContractpayDO& uObj);
 };
 
 

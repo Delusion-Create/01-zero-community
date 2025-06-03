@@ -49,7 +49,29 @@ StringJsonVO::Wrapper ContractpayController::execAddContractpay(const Contractpa
 }
 
 StringJsonVO::Wrapper ContractpayController::execModifyContractpay(const ChangeContractcostDTO::Wrapper& dto, const PayloadDTO& payload) {
-	return {};
+	// 定义返回数据对象
+	auto jvo = StringJsonVO::createShared();
+	//定义一个service
+	ContractpayService service;
+	//执行数据修改
+	dto->setPayload(&payload);
+	if (service.updateData(dto)) {
+		//建账时间修改
+		jvo->success(dto->create_time);
+		//应收开始时间修改
+		jvo->success(dto->start_time);
+		//应结束时间修改
+		jvo->success(dto->end_time);
+	}
+	else
+	{
+		jvo->fail(dto->create_time);
+		jvo->fail(dto->start_time);
+		jvo->fail(dto->end_time);
+
+	}
+	// 响应结果
+	return jvo;
 }
 
 ListJsonVO<String>::Wrapper ContractpayController::execRemoveContractpay(const List<String>& remove) {

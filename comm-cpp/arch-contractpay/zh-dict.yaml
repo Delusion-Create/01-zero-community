@@ -61,4 +61,5 @@ contractcost:
  change: 
   createtime: 建账时间
   needchargetime: 应收开始时间
+  feeid: 费用id
 cancel: 取消时间

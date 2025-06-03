@@ -13,6 +13,9 @@ public:
 	ContractpayPageDTO::Wrapper listAll(const ContractpayQuery::Wrapper& query);
 	// 保存数据
 	std::string saveData(const ContractpayAddDTO::Wrapper& dto);
+
+	// 修改合同费用（建账时间，应开始和结束的时间）
+	bool updateData(const ChangeContractcostDTO::Wrapper& dto);
 };
 
 
