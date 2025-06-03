@@ -27,6 +27,7 @@ public:
 		data.setReturnVisit(resultSet->getInt(9));
 		data.setFinish(resultSet->getInt(10));*/
 
+		data.setSummaryId(resultSet->getInt("summaryId"));
 		data.setStaffId(resultSet->getString("staffId"));
 		data.setStaffName(resultSet->getString("staffName"));
 		data.setDeal(resultSet->getInt("deal"));

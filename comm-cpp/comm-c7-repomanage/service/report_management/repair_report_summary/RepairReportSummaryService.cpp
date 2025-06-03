@@ -27,7 +27,7 @@ RepairReportSummaryPageDTO::Wrapper RepairReportSummaryService::listAll(const Re
 	for (RepairReportSummaryDO sub : result)
 	{
 		auto dto = RepairReportSummaryDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, staffId, StaffId, staffName, StaffName, deal, Deal, sendList, SendList);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, summaryId, SummaryId, staffId, StaffId, staffName, StaffName, deal, Deal, sendList, SendList);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, transferList, TransferList, chargeback, Chargeback, returnVisit, ReturnVisit, finish, Finish, examineValue, ExamineValue);
 		// statusCd, StatusCd,
 		pages->addData(dto);

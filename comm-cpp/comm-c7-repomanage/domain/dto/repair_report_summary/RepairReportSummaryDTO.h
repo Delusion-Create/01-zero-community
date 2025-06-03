@@ -12,10 +12,10 @@ class RepairReportSummaryDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReportSummaryDTO, DTO);
 	//报修编号
-	/*DTO_FIELD(Int32, summaryId);
+	DTO_FIELD(Int32, summaryId);
 	DTO_FIELD_INFO(summaryId) {
 		info->description = ZH_WORDS_GETTER("repair.summary.id");
-	}*/
+	}
 	//员工ID
 	API_DTO_FIELD_DEFAULT(String, staffId, ZH_WORDS_GETTER("repair.staff.id"));
 	//员工姓名
