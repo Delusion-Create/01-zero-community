@@ -6,7 +6,6 @@ import com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ReviewApplicationDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingApplyApis;
 import com.zeroone.star.project.query.j7.parkmanage.parkingapply.GetParkingApplyQuery;

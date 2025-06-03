@@ -2,7 +2,6 @@ package com.zeroone.star.parkmanage.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.zeroone.star.parkmanage.entity.BuildingRoom;
-import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.mapper.BuildingRoomMapper;
 import com.zeroone.star.parkmanage.service.IBuildingRoomService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;

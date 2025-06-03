@@ -22,9 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
 import org.springframework.web.bind.annotation.*;
-import com.zeroone.star.project.vo.*;
 
-import java.util.List;
 
 /**
  * @author neko
