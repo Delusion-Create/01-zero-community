@@ -31,6 +31,8 @@ import { VueRouterAutoImports } from "unplugin-vue-router";
 import Components from "../plugins/unplugin-vue-components/index";
 // 集中封装后的 全局自动导入组件插件
 import AutogenerationImportFile from "../plugins/vite-plugin-autogeneration-import-file/index";
+// 集中封装后的 别名插件
+import tsAlias from "../plugins/vite-plugin-ts-alias/index";
 
 // 开发调试插件
 import vueDevTools from "vite-plugin-vue-devtools";
