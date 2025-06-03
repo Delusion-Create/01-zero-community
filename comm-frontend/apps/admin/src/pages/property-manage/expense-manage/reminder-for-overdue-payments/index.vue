@@ -41,74 +41,72 @@ const tableData = ref<欠费催缴_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "编号",
-			label: "编号",
-			width: 120,
-		},
-		{
-			prop: "业主名称",
-			label: "业主名称",
-			width: 120,
-		},
-		{
-			prop: "付费对象",
-			label: "付费对象",
-			width: 120,
-		},
-		{
-			prop: "费用名称",
-			label: "费用名称",
-			width: 120,
-		},
-		{
-			prop: "催缴金额",
-			label: "催缴金额",
-			width: 120,
-		},
-		{
-			prop: "欠费时间段",
-			label: "欠费时间段",
-			width: 120,
-		},
-		{
-			prop: "催缴方式",
-			label: "催缴方式",
-			width: 120,
-		},
-		{
-			prop: "状态",
-			label: "状态",
-			width: 120,
-		},
-		{
-			prop: "说明",
-			label: "说明",
-			width: 120,
-		},
-		{
-			prop: "创建时间",
-			label: "创建时间",
-			width: 120,
-		},
-		{
-			prop: "操作",
-			label: "操作",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "编号",
+		label: "编号",
+		width: 120,
+	},
+	{
+		prop: "业主名称",
+		label: "业主名称",
+		width: 120,
+	},
+	{
+		prop: "付费对象",
+		label: "付费对象",
+		width: 120,
+	},
+	{
+		prop: "费用名称",
+		label: "费用名称",
+		width: 120,
+	},
+	{
+		prop: "催缴金额",
+		label: "催缴金额",
+		width: 120,
+	},
+	{
+		prop: "欠费时间段",
+		label: "欠费时间段",
+		width: 120,
+	},
+	{
+		prop: "催缴方式",
+		label: "催缴方式",
+		width: 120,
+	},
+	{
+		prop: "状态",
+		label: "状态",
+		width: 120,
+	},
+	{
+		prop: "说明",
+		label: "说明",
+		width: 120,
+	},
+	{
+		prop: "创建时间",
+		label: "创建时间",
+		width: 120,
+	},
+	{
+		prop: "操作",
+		label: "操作",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
 	...defaultPagination,

@@ -24,6 +24,8 @@ interface 缴费审核_列表数据 {
 	缴费备注: string;
 	详情: string;
 }
+
+// TODO: 重写你的代码 不要无脑的复制粘贴
 const tableDataItem: 取消费用_列表数据 = {
 	房屋: "房屋",
 	费用项目: "费用项目",
@@ -45,84 +47,81 @@ const tableData = ref<缴费审核_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "房屋",
-			label: "房屋",
-			width: 120,
-		},
-		{
-			prop: "费用项目",
-			label: "费用项目",
-			width: 120,
-		},
-		{
-			prop: "付费周期",
-			label: "付费周期",
-			width: 120,
-		},
-		{
-			prop: "缴费起始时间",
-			label: "缴费起始时间",
-			width: 120,
-		},
-		{
-			prop: "缴费结束时间",
-			label: "缴费结束时间",
-			width: 120,
-		},
-		{
-			prop: "应付金额",
-			label: "应付金额",
-			width: 120,
-		},
-		{
-			prop: "实付金额",
-			label: "实付金额",
-			width: 120,
-		},
-		{
-			prop: "操作员工",
-			label: "操作员工",
-			width: 120,
-		},
-		{
-			prop: "缴费时间",
-			label: "缴费时间",
-			width: 120,
-		},
-		{
-			prop: "审核状态",
-			label: "审核状态",
-			width: 120,
-		},
-		{
-			prop: "审核说明",
-			label: "审核说明",
-			width: 120,
-		},
-		{
-			prop: "缴费备注",
-			label: "缴费备注",
-			width: 120,
-		},
-		{
-			prop: "详情",
-			label: "详情",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "房屋",
+		label: "房屋",
+		width: 120,
+	},
+	{
+		prop: "费用项目",
+		label: "费用项目",
+		width: 120,
+	},
+	{
+		prop: "付费周期",
+		label: "付费周期",
+		width: 120,
+	},
+	{
+		prop: "缴费起始时间",
+		label: "缴费起始时间",
+		width: 120,
+	},
+	{
+		prop: "缴费结束时间",
+		label: "缴费结束时间",
+		width: 120,
+	},
+	{
+		prop: "应付金额",
+		label: "应付金额",
+		width: 120,
+	},
+	{
+		prop: "实付金额",
+		label: "实付金额",
+		width: 120,
+	},
+	{
+		prop: "操作员工",
+		label: "操作员工",
+		width: 120,
+	},
+	{
+		prop: "缴费时间",
+		label: "缴费时间",
+		width: 120,
+	},
+	{
+		prop: "审核状态",
+		label: "审核状态",
+		width: 120,
+	},
+	{
+		prop: "审核说明",
+		label: "审核说明",
+		width: 120,
+	},
+	{
+		prop: "缴费备注",
+		label: "缴费备注",
+		width: 120,
+	},
+	{
+		prop: "详情",
+		label: "详情",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
 
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
@@ -192,16 +191,20 @@ const searchForm = ref<缴费审核_列表查询_VO & { [key: string]: any }>({
 	缴费备注: "",
 	详情: "",
 });
-/** 表格搜索栏 重置功能用的默认数据 */
-const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
 
+// TODO: 重写你的代码 不要无脑的复制粘贴
+/** 表格搜索栏 重置功能用的默认数据 */
+// const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+// TODO: 重写你的代码 不要无脑的复制粘贴
 /** 表格搜索栏变量 双向绑定的变量 响应式数据 */
-const plusSearchModel = ref(plusSearchModelRef);
+// const plusSearchModel = ref(plusSearchModelRef);
 
 /**
  * 表格搜索栏组件 表单配置
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
+// TODO: 重写你的代码 不要无脑的复制粘贴 哪里来的 PlusSearchFormProps 类型？
 const plusSearchFormProps = ref<PlusSearchFormProps>({
 	// 选择付费对象
 	formItems: [
@@ -234,14 +237,16 @@ const plusSearchFormProps = ref<PlusSearchFormProps>({
 		},
 	],
 });
-/** 表格搜索栏组件 配置  */
-const plusSearchProps = ref<PlusSearchProps>({
-	defaultValues: plusSearchDefaultValues,
-	columns: [],
-	labelWidth: 140,
-	labelPosition: "right",
-	showNumber: 3,
-});
+
+// TODO: 重写你的代码 不要无脑的复制粘贴
+// /** 表格搜索栏组件 配置  */
+// const plusSearchProps = ref<PlusSearchProps>({
+// 	defaultValues: plusSearchDefaultValues,
+// 	columns: [],
+// 	labelWidth: 140,
+// 	labelPosition: "right",
+// 	showNumber: 3,
+// });
 
 async function handleReSearch() {
 	console.log("重新搜索");

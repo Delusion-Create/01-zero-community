@@ -35,59 +35,65 @@ const tableData = ref<欠费信息_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "序号",
-			label: "序号",
-			width: 120,
-		},
-		{
-			prop: "收费对象",
-			label: "收费对象",
-			width: 120,
-		},
-		{
-			prop: "业主名称",
-			label: "业主名称",
-			width: 120,
-		},
-		{
-			prop: "手机号",
-			label: "手机号",
-			width: 120,
-		},
-		{
-			prop: "开始时间",
-			label: "开始时间",
-			width: 120,
-		},
-		{
-			prop: "结束时间",
-			label: "结束时间",
-			width: 120,
-		},
-		{
-			prop: "合计",
-			label: "合计",
-			width: 120,
-		},
-		{
-			prop: "更新时间",
-			label: "更新时间",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "序号",
+		label: "序号",
+		width: 120,
+	},
+	{
+		prop: "收费对象",
+		label: "收费对象",
+		width: 120,
+	},
+	{
+		prop: "业主名称",
+		label: "业主名称",
+		width: 120,
+	},
+	{
+		prop: "手机号",
+		label: "手机号",
+		width: 120,
+	},
+	{
+		prop: "开始时间",
+		label: "开始时间",
+		width: 120,
+	},
+	{
+		prop: "结束时间",
+		label: "结束时间",
+		width: 120,
+	},
+	{
+		prop: "合计",
+		label: "合计",
+		width: 120,
+	},
+	{
+		prop: "更新时间",
+		label: "更新时间",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
 });
+
 /** 处理页数变化 */
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
@@ -105,6 +111,7 @@ const pureTableProps = ref<PureTableProps>({
 	columns: [],
 	pagination: pagination.value,
 });
+
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
 	title: "欠费信息",
@@ -135,16 +142,20 @@ const plusSearchDefaultValues = ref<Record<string, any>>({
 	合计: "",
 	更新时间: "",
 });
-/** 表格搜索栏 重置功能用的默认数据 */
-const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
 
+// TODO: 重写你的代码 不要无脑的复制粘贴
+/** 表格搜索栏 重置功能用的默认数据 */
+// const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+// TODO: 重写你的代码 不要无脑的复制粘贴
 /** 表格搜索栏变量 双向绑定的变量 响应式数据 */
-const plusSearchModel = ref(plusSearchModelRef);
+// const plusSearchModel = ref(plusSearchModelRef);
 
 /**
  * 表格搜索栏组件 表单配置
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
+// TODO: 重写你的代码 不要无脑的复制粘贴 哪里来的 PlusSearchFormProps 类型？
 const plusSearchFormProps = ref<PlusSearchFormProps>({
 	//楼栋
 	columns: [
@@ -173,7 +184,8 @@ const plusSearchFormProps = ref<PlusSearchFormProps>({
 });
 /** 表格搜索栏组件 配置  */
 const plusSearchProps = ref<PlusSearchProps>({
-	defaultValues: plusSearchDefaultValues,
+	// TODO: 重写你的代码 不要无脑的复制粘贴
+	// defaultValues: plusSearchDefaultValues,
 	columns: [],
 	labelWidth: 140,
 	labelPosition: "right",

@@ -29,44 +29,42 @@ const tableData = ref<费用汇总表_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "时间",
-			label: "时间",
-			width: 120,
-		},
-		{
-			prop: "费用项ID",
-			label: "费用项ID",
-			width: 120,
-		},
-		{
-			prop: "费用项名称",
-			label: "费用项名称",
-			width: 120,
-		},
-		{
-			prop: "应收金额",
-			label: "应收金额",
-			width: 120,
-		},
-		{
-			prop: "实收金额",
-			label: "实收金额",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "时间",
+		label: "时间",
+		width: 120,
+	},
+	{
+		prop: "费用项ID",
+		label: "费用项ID",
+		width: 120,
+	},
+	{
+		prop: "费用项名称",
+		label: "费用项名称",
+		width: 120,
+	},
+	{
+		prop: "应收金额",
+		label: "应收金额",
+		width: 120,
+	},
+	{
+		prop: "实收金额",
+		label: "实收金额",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
 	...defaultPagination,

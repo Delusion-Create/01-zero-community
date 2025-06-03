@@ -39,69 +39,67 @@ const tableData = ref<补打收据_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "收据ID",
-			label: "收据ID",
-			width: 120,
-		},
-		{
-			prop: "收据编号",
-			label: "收据编号",
-			width: 120,
-		},
-		{
-			prop: "费用类型",
-			label: "费用类型",
-			width: 120,
-		},
-		{
-			prop: "费用项",
-			label: "费用项",
-			width: 120,
-		},
-		{
-			prop: "房屋",
-			label: "房屋",
-			width: 120,
-		},
-		{
-			prop: "业主",
-			label: "业主",
-			width: 120,
-		},
-		{
-			prop: "车位",
-			label: "车位",
-			width: 120,
-		},
-		{
-			prop: "总金额",
-			label: "总金额",
-			width: 120,
-		},
-		{
-			prop: "缴费时间",
-			label: "缴费时间",
-			width: 120,
-		},
-		{
-			prop: "操作",
-			label: "操作",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "收据ID",
+		label: "收据ID",
+		width: 120,
+	},
+	{
+		prop: "收据编号",
+		label: "收据编号",
+		width: 120,
+	},
+	{
+		prop: "费用类型",
+		label: "费用类型",
+		width: 120,
+	},
+	{
+		prop: "费用项",
+		label: "费用项",
+		width: 120,
+	},
+	{
+		prop: "房屋",
+		label: "房屋",
+		width: 120,
+	},
+	{
+		prop: "业主",
+		label: "业主",
+		width: 120,
+	},
+	{
+		prop: "车位",
+		label: "车位",
+		width: 120,
+	},
+	{
+		prop: "总金额",
+		label: "总金额",
+		width: 120,
+	},
+	{
+		prop: "缴费时间",
+		label: "缴费时间",
+		width: 120,
+	},
+	{
+		prop: "操作",
+		label: "操作",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
 	...defaultPagination,
@@ -144,12 +142,14 @@ interface 补打收据_列表查询_VO {
 	车位?: string;
 	缴费时间范围?: [string, string];
 }
+
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
  * @description
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 
+// TODO: 重写你的代码 不要无脑的复制粘贴 把类型补全
 const plusSearchModelRef: FieldValues & 房屋装修_列表查询_VO = {
 	收据编号: "",
 	费用类型: "",

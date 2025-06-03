@@ -41,74 +41,71 @@ const tableData = ref<退费审核_列表数据[]>(
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
-/** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [
-		{
-			prop: "退费单号",
-			label: "退费单号",
-			width: 120,
-		},
-		{
-			prop: "缴费单号",
-			label: "缴费单号",
-			width: 120,
-		},
-		{
-			prop: "费用类型",
-			label: "费用类型",
-			width: 120,
-		},
-		{
-			prop: "付费对象",
-			label: "付费对象",
-			width: 120,
-		},
-		{
-			prop: "付费周期",
-			label: "付费周期",
-			width: 120,
-		},
-		{
-			prop: "应付金额实付金额",
-			label: "应付金额实付金额",
-			width: 120,
-		},
-		{
-			prop: "申请时间",
-			label: "申请时间",
-			width: 120,
-		},
-		{
-			prop: "退费原因",
-			label: "退费原因",
-			width: 120,
-		},
-		{
-			prop: "申请人",
-			label: "申请人",
-			width: 120,
-		},
-		{
-			prop: "审核状态",
-			label: "审核状态",
-			width: 120,
-		},
-		{
-			prop: "审核人",
-			label: "审核人",
-			width: 120,
-		},
-		{
-			label: transformI18n($t("common.table.operation")),
-			minWidth: 240,
-			fixed: "right",
-			slot: "operation",
-		},
-	],
-});
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		prop: "退费单号",
+		label: "退费单号",
+		width: 120,
+	},
+	{
+		prop: "缴费单号",
+		label: "缴费单号",
+		width: 120,
+	},
+	{
+		prop: "费用类型",
+		label: "费用类型",
+		width: 120,
+	},
+	{
+		prop: "付费对象",
+		label: "付费对象",
+		width: 120,
+	},
+	{
+		prop: "付费周期",
+		label: "付费周期",
+		width: 120,
+	},
+	{
+		prop: "应付金额实付金额",
+		label: "应付金额实付金额",
+		width: 120,
+	},
+	{
+		prop: "申请时间",
+		label: "申请时间",
+		width: 120,
+	},
+	{
+		prop: "退费原因",
+		label: "退费原因",
+		width: 120,
+	},
+	{
+		prop: "申请人",
+		label: "申请人",
+		width: 120,
+	},
+	{
+		prop: "审核状态",
+		label: "审核状态",
+		width: 120,
+	},
+	{
+		prop: "审核人",
+		label: "审核人",
+		width: 120,
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 240,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
 
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
@@ -216,7 +213,9 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 			{ label: "退款单", value: "退款单" },
 		],
 	},
-  /** 表格搜索栏组件 配置  */
+]);
+
+/** 表格搜索栏组件 配置  */
 const plusSearchProps = ref<PlusSearchProps>({
 	defaultValues: plusSearchDefaultValues,
 	columns: [],
