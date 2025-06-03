@@ -22,6 +22,8 @@ class FeeMgrAddDTO : public oatpp::DTO
     API_DTO_FIELD_DEFAULT(String, discount_type, ZH_WORDS_GETTER("FeeMgr.field.discount_type"));
     //״̬
     API_DTO_FIELD_DEFAULT(String, status, ZH_WORDS_GETTER("FeeMgr.field.status"));
+
+    CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 

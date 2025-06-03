@@ -18,13 +18,13 @@ FeeMgr:
   summary: 分页查询折扣
 /FeeMgr/insert:
  post:
-  summary: 添加一条折扣
+  summary: 添加折扣
 /FeeMgr/modify:
  put:
-  summary: 修改一条折扣
+  summary: 修改折扣
 /FeeMgr/delete:
  delete:
-  summary: 删除一条折扣
+  summary: 删除折扣
 
 
 #34014

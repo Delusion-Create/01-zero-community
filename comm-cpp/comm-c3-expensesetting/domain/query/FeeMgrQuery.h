@@ -11,11 +11,11 @@ class FeeMgrQuery :public PageQuery
 	DTO_INIT(FeeMgrQuery, PageQuery);
 
 	//费用Id
-	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("FeeMgr.field.fee_id"));
+	API_DTO_FIELD_DEFAULT(String, discount_id, ZH_WORDS_GETTER("FeeMgr.field.discount_id"));
 	//费用名称
-	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("FeeMgr.field.fee_name"));
+	API_DTO_FIELD_DEFAULT(String, discount_name, ZH_WORDS_GETTER("FeeMgr.field.discount_name"));
 	//费用类型
-	API_DTO_FIELD_DEFAULT(String, fee_type, ZH_WORDS_GETTER("FeeMgr.field.fee_type"));
+	API_DTO_FIELD_DEFAULT(String, discount_type, ZH_WORDS_GETTER("FeeMgr.field.discount_type"));
 };
 
 

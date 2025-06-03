@@ -51,16 +51,16 @@ public://定义接口
     // 3.1 定义新增接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/insert.post.summary"), additemlog, FeeMgrJsonVO::Wrapper);
     // 3.2 定义新增接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert-discount", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
 
     // 3.1 定义修改接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/modify.put.summary"), modifyitemlog, FeeMgrJsonVO::Wrapper);
     // 3.2 定义修改接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/expensesetting/modify-discount", modifyitemlog, BODY_DTO(FeeMgrDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/expensesetting/modify", modifyitemlog, BODY_DTO(FeeMgrDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
     // 3.1 定义删除接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/delete.delete.summary"), removeSample, FeeMgrJsonVO::Wrapper);
     // 3.2 定义删除接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete-discount", removeSample, BODY_DTO(FeeMgrDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete", removeSample, BODY_DTO(FeeMgrDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
 
 
 
