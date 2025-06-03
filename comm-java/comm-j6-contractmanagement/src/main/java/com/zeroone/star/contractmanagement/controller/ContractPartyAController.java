@@ -47,16 +47,17 @@ public class ContractPartyAController implements ContractPartyAApis {
         return null;
     }
 
-    @GetMapping("/query-contract-partya")
-    @ApiOperation(value = "查询合同甲方信息", notes = "根据分页参数和查询条件查询合同甲方信息")
+    @GetMapping("/list-contract-partya")
+    @ApiOperation(value = "获取合同甲方信息列表（条件+分页）")
     @Override
     public JsonVO<PageDTO<ContractPartyaVO>> queryAll(@Valid ContractPartyaQuery condition) throws Exception {
         PageDTO<ContractPartyaVO> contractPartyaVOPageDTO = contractPartyaService.getContractPartyaPageByConditions(condition);
         return JsonVO.success(contractPartyaVOPageDTO);
     }
 
-    @GetMapping("/list-contract-partya")
-    @ApiOperation(value = "获取合同甲方信息列表")
+
+    @GetMapping("/query-contract-partya")
+    @ApiOperation(value = "查询合同甲方信息", notes = "根据分页参数和查询条件查询合同甲方信息")
     @Override
     public JsonVO<List<ContractPartyaVO>> listQuery() throws Exception {
         return JsonVO.success(contractPartyaService.getContractPartyaList());

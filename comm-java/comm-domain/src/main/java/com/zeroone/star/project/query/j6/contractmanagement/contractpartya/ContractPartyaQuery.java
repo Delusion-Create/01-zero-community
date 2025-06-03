@@ -27,8 +27,6 @@ public class ContractPartyaQuery extends PageQuery {
     @ApiModelProperty(value = "合同甲方联系人名称", example = "张菲菲")
     private String aContacts;
 
-    @ApiModelProperty(value = "物业账号id",example = "1234567775")
-    private  String storeId;
 
     @ApiModelProperty(value = "联系人联系电话", example = "16732291923")
 //    @Pattern(regexp = "^1[3-9]\\d{9}$", message = "联系电话格式不正确")
