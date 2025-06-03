@@ -71,6 +71,9 @@ const pureTableProps = ref<PureTableProps>({
 	columns: [],
 });
 
+const tableRef = ref();
+
+
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
 	title: "合同类型",
@@ -80,10 +83,16 @@ const pureTableBarProps = ref<PureTableBarProps>({
 function handleReSearch() {
 	console.log("重新搜索");
 }
+
+function handlePageChange(page: number) {
+	console.log("当前页码:", page);
+}
+
 </script>
 
 <template>
 	<section class="index-root">
+
 
 		<!-- 创建查询条件等等 -->
 		
@@ -103,6 +112,7 @@ function handleReSearch() {
 				</PureTable>
 			</template>
 		</PureTableBar>
+		<pure-table :data="tableData" @page-change="handlePageChange"></pure-table>
 	</section>
 </template>
 
