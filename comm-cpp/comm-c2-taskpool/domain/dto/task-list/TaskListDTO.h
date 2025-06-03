@@ -19,7 +19,7 @@ class TaskListGetIdDTO : public oatpp::DTO {
 */
 class TaskListUpdateDTO : public oatpp::DTO {
     DTO_INIT(TaskListUpdateDTO, DTO);
-     //小区编号(前端传入)
+    //小区编号(前端传入)
     API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("taskpool.task-list.front-community-id"), true, "2023052267100146");
     // 工单编码（前端传入）
     API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("taskpool.task-list.front-repair-id"), true, "822025053099990009");
@@ -61,7 +61,7 @@ class TaskListDTO : public oatpp::DTO {
     // 状态
     API_DTO_FIELD(String, state, ZH_WORDS_GETTER("taskpool.task-list.state"), true, ZH_WORDS_GETTER("taskpool.task-list.default-state"));
     // 状态中文映射
-    API_DTO_FIELD(String, state_txt, ZH_WORDS_GETTER("taskpool.task-list.state-txt"),true, ZH_WORDS_GETTER("taskpool.task-list.default-state-txt"));
+    API_DTO_FIELD(String, state_txt, ZH_WORDS_GETTER("taskpool.task-list.state-txt"), true, ZH_WORDS_GETTER("taskpool.task-list.default-state-txt"));
 };
 
 /**
