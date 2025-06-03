@@ -26,7 +26,7 @@ class FeeItemAddDTO : public oatpp::DTO
     API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("fee-item.field.fee_flag"));
 
     // 缴费周期
-    API_DTO_FIELD_DEFAULT(String, payment_cycle, ZH_WORDS_GETTER("fee-item.field.payment_cycle"), true, 1);
+    API_DTO_FIELD(String, payment_cycle, ZH_WORDS_GETTER("fee-item.field.payment_cycle"), true, "1");
 
     // 收费项目
     API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee-item.field.fee_name"));
