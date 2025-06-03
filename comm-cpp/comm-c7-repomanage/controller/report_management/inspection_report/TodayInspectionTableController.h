@@ -31,7 +31,7 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "2023052267100146", false);
 
 	}
 	//  定义查询接口处理
@@ -52,7 +52,7 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "todayDate", ZH_WORDS_GETTER("inspection-report.field.today"), "2025-05-21", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("inspection-report.field.communityid"), "2023052267100146", false);
 
 	}
 	//  定义导出接口处理

@@ -31,8 +31,7 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 			ex->addHeader({
 				ZH_WORDS_GETTER("inspection-report.field.point-id"),
 				ZH_WORDS_GETTER("inspection-report.field.master-name"),
-				ZH_WORDS_GETTER("inspection-report.field.master-inspected"),
-				ZH_WORDS_GETTER("inspection-report.field.master-uninspection")
+				ZH_WORDS_GETTER("inspection-report.field.master-inspected")+'/' + ZH_WORDS_GETTER("inspection-report.field.master-uninspection")
 				});
 
 			// 动态列结构处理
@@ -47,10 +46,9 @@ InspectionReporStatisticsController::execExportInspectionStatisticsTable(const I
 					// 1. 职工姓名直接传递（已经是String类型）
 					ex->setCellValue(row, col++, staff->staffName);
 					// 2. 整数类型转换为字符串
-					ex->setCellValue(row, col++,
-						std::to_string(*staff->inspectEd));  
-					ex->setCellValue(row, col++,
-						std::to_string(*staff->unInspection)); 
+					string vl = std::to_string(*staff->inspectEd) + '/' + std::to_string(*staff->unInspection);
+					ex->setCellValue(row, col++,vl);  
+					
 				}
 				ex->setRowProperties(row++);
 			}

@@ -44,7 +44,7 @@ inspection-statistics-table:
 inspection-report:
  field:
   master-name: 小区巡检职工名
-  master-inspected: 已巡检个数
+  master-inspected: 已巡检
   master-uninspection: 未巡检个数
   point-id: 巡检点名称
   areas: 巡检点包括的巡检区域
@@ -53,6 +53,7 @@ inspection-report:
   today: 今天的日期
   deadline: 截止日期
   startdate: 开始日期
+  state: 状态
 
 # cat
 test:
