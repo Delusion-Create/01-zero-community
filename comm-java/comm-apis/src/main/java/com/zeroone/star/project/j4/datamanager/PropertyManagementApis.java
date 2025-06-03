@@ -107,7 +107,7 @@ public interface PropertyManagementApis {
      * @param dto
      * @return
      */
-    JsonVO<String> modifyCompany(CompanyDTO dto);
+    JsonVO<String> modifyCompany(String storeId, CompanyDTO dto);
     // 慢慢升空
 
     //叶落孤城

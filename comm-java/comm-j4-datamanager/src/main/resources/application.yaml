@@ -3,3 +3,11 @@ server:
 spring:
   application:
     name: ${sn.datamanager}
+
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+logging:
+  level:
+    com.zeroone.star.mapper: DEBUG

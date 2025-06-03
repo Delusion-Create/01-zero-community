@@ -1,8 +1,12 @@
 package com.zeroone.star.datamanager.controller;
 
+import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j4.datamanager.*;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityAttrDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
+import com.zeroone.star.project.dto.j4.datamanager.QuitJoinCommunityDTO;
+import com.zeroone.star.project.dto.j4.datamanager.ToJoinCommunityDTO;
 import com.zeroone.star.project.j4.datamanager.PropertyManagementApis;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -90,7 +94,7 @@ public class PropertyManagementController implements PropertyManagementApis {
     @Override
     @ApiOperation("获取物业公司（条件+分页接口）")
     @GetMapping("/getCompanyList")
-    public JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query) {
+    public JsonVO<PageDTO<CompanyVO>> getCompanyList(CompanyQuery query){
         PageDTO<CompanyVO> result = propertyManagementService.getCompanyList(query);
         return JsonVO.success(result);
     }
@@ -110,26 +114,13 @@ public class PropertyManagementController implements PropertyManagementApis {
 
     @Override
     @ApiOperation(value = "修改物业公司")
-    @PutMapping(value = "/modifyCompany")
-    public JsonVO<String> modifyCompany(@RequestBody CompanyDTO dto) {
+    @PutMapping(value = "/modifyCompany/{storeId}")
+    public JsonVO<String> modifyCompany(@PathVariable String storeId, @RequestBody CompanyDTO dto) {
         try {
-            if (dto.getStoreName() == null) {
-                return JsonVO.fail("名称不能为空");
-            } else if (dto.getAddress() == null) {
-                return JsonVO.fail("地址不能为空");
-            } else if (dto.getTel() == null) {
-                return JsonVO.fail("电话不能为空");
-            } else if (dto.getUserName() == null) {
-                return JsonVO.fail("公司法人不能为空");
-            } else if (dto.getCreateDate() == null) {
-                return JsonVO.fail("成立日期不能为空");
-            } else if (dto.getNearbyLandmarks() == null) {
-                return JsonVO.fail("地标不能为空");
-            }
-            propertyManagementService.modifyCompany(dto);
-            return JsonVO.success("修改成功");
+            SStore updatedStore = propertyManagementService.modifyCompany(dto, storeId);
+            return JsonVO.success(updatedStore.toString());
         } catch (Exception e) {
-            log.error("修改失败: {}", e.getMessage());
+            log.error("修改失败", e);
             return JsonVO.fail("修改失败");
         }
     }

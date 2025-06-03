@@ -7,33 +7,7 @@
         from s_store
         where store_id = #{storeId}
     </delete>
-
-
-    <select id="queryCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
-        select
-        s.store_id as storeId,
-        s.name as storeName,
-        s.address as address,
-        s.tel as administrator,
-        s.tel as tel,
-        u.name as userName,
-        s.create_time as createDate,
-        s.nearby_landmarks as nearbyLandmarks,
-        s.create_time as createTime
-        from
-        s_store s left join u_user u on s.tel = u.tel
-        <trim prefix="where" prefixOverrides="OR">
-            <if test="query.storeId != null">
-                OR s.store_id = #{query.storeId}
-            </if>
-            <if test="query.storeName != null and query.storeName != ''">
-                OR s.name = #{query.storeName}
-            </if>
-            <if test="query.tel != null and query.tel != ''">
-                OR s.tel = #{query.tel}
-            </if>
-        </trim>
-    </select>
+    
 
     <select id="selectCount" resultType="java.lang.Long">
         select
@@ -110,8 +84,80 @@
         where community_id = #{communityId}
           and create_time =
               (select max(create_time) from tt.m_menu_group_community where community_id = #{communityId})
-
     </select>
+
+    <sql id="commonConditions">
+        <trim prefix="WHERE" prefixOverrides="AND">
+            <if test="query.storeId != null and query.storeId != ''">
+                AND s.store_id = #{query.storeId}
+            </if>
+            <if test="query.storeName != null and query.storeName != ''">
+                AND s.name LIKE CONCAT('%', #{query.storeName}, '%')
+            </if>
+            <if test="query.tel != null and query.tel != ''">
+                AND s.tel = #{query.tel}
+            </if>
+        </trim>
+    </sql>
+
+    <select id="countCompanies" resultType="java.lang.Long">
+        SELECT COUNT(1) AS total
+        FROM s_store s
+        LEFT JOIN u_user u ON s.tel = u.tel
+        <include refid="commonConditions"/>
+    </select>
+
+    <select id="getCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        SELECT
+        s.store_id AS storeId,
+        s.name AS storeName,
+        s.address AS address,
+        s.tel AS administrator,
+        s.tel AS tel,
+        u.name AS userName,
+        s.create_time AS createDate,
+        IFNULL(s.nearby_landmarks, '') AS nearbyLandmarks,
+        s.create_time AS createTime
+        FROM s_store s
+        LEFT JOIN u_user u ON s.tel = u.tel
+        <include refid="commonConditions"/>
+        ORDER BY s.create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+
+    <select id="queryCompanyList" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        <choose>
+            <!-- 处理分页查询（返回具体数据） -->
+            <when test="offset != null and pageSize != null">
+                SELECT DISTINCT
+                s.store_id AS storeId,
+                s.name AS storeName,
+                s.address AS address,
+                s.tel AS administrator,
+                s.tel AS tel,
+                u.name AS userName,
+                s.create_time AS createDate,
+                IFNULL(s.nearby_landmarks, '') AS nearbyLandmarks,
+                s.create_time AS createTime
+                FROM s_store s
+                LEFT JOIN u_user u ON s.tel = u.tel
+                <include refid="commonConditions"/>
+                ORDER BY s.create_time DESC
+                LIMIT #{offset}, #{pageSize}
+            </when>
+            <!-- 处理计数查询（返回总记录数） -->
+            <otherwise>
+                SELECT COUNT(1) AS total
+                FROM s_store s
+                LEFT JOIN u_user u ON s.tel = u.tel
+                <include refid="commonConditions"/>
+            </otherwise>
+        </choose>
+    </select>
+
+
+
     <insert id="insert" parameterType="com.zeroone.star.datamanager.entity.SStore">
         INSERT INTO s_store (
             store_id,
@@ -148,21 +194,23 @@
                     (#{item.gcId}, #{item.gId}, #{item.name}, #{item.communityId}, #{item.communityName})
                 </foreach>
     </insert>
-
-    <update id="updateByStoreId" parameterType="com.zeroone.star.project.dto.j4.datamanager.CompanyDTO">
+    <update id="updateByStoreId">
         UPDATE u_user u
-        SET u.name = #{dto.userName}
-        WHERE u.user_id = (SELECT user_id
-                           FROM s_store
-                           WHERE store_id = #{dto.storeId});
+        SET u.name = #{userName}
+        WHERE u.user_id = (
+            SELECT user_id
+            FROM s_store
+            WHERE store_id = #{storeId}
+        );
 
         UPDATE s_store s
-        SET s.name             = #{dto.storeName},
-            s.address          = #{dto.address},
-            s.tel              = #{dto.tel},
-            s.create_time      = #{dto.createDate},
-            s.nearby_landmarks = #{dto.nearbyLandmarks}
-        WHERE s.store_id = #{dto.storeId};
+        SET
+            s.name = #{storeName},
+            s.address = #{address},
+            s.tel = #{tel},
+            s.create_time = #{createDate},
+            s.nearby_landmarks = #{nearbyLandmarks}
+        WHERE s.store_id = #{storeId};
     </update>
     <update id="resetCompanyPassword">
         UPDATE u_user u
@@ -175,5 +223,7 @@
         WHERE store_id = #{storeId};
     </update>
 
-
+    <select id="selectByStoreId" resultType="com.zeroone.star.datamanager.entity.SStore">
+        SELECT * FROM s_store WHERE store_id = #{storeId}
+    </select>
 </mapper>

@@ -1,6 +1,7 @@
 package com.zeroone.star.datamanager.service;
 
 
+import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
@@ -39,7 +40,7 @@ public interface PropertyManagementService {
      * @param dto
      * @return
      */
-    void modifyCompany(CompanyDTO dto) throws Exception;
+    SStore modifyCompany(CompanyDTO dto, String storeId) throws Exception;
 
     /**
      * 分页查询加入小区列表
