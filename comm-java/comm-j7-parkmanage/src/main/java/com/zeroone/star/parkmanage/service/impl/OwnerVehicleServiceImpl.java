@@ -527,6 +527,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
      * @param carId 车辆ID
      * @return 删除结果信息（成功/失败原因）
      */
+    @Transactional(rollbackFor = Exception.class)
     public String removeVehicle(String carId) {
         OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
         if(ownerCar == null){
@@ -556,6 +557,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
      * @param   carId 车辆ID
      * @return 释放车位结果信息（成功/失败原因）
      */
+    @Transactional(rollbackFor = Exception.class)
     public String updateOwnerVehicleByReleaseParkingSpace(String carId) {
         OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
         if(ownerCar == null){
@@ -581,6 +583,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
      * @param dto 续租车位参数
      * @return 续租车位结果信息（成功/失败原因）
      */
+    @Transactional(rollbackFor = Exception.class)
     public String updateOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto) {
         OwnerCar ownerCar = ownerVehicleMapper.selectById(dto.getCarId());
         if(ownerCar == null){
