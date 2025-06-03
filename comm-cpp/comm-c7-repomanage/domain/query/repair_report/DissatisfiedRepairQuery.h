@@ -16,7 +16,7 @@ class DissatisfiedRepairQuery : public PageQuery
 {
 	DTO_INIT(DissatisfiedRepairQuery, PageQuery);
 	// 小区名称 community_id
-	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("dissatisfied-repair.community_id"));
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("dissatisfied-repair.community-id"));
 	// 起始日期 start_date
 	API_DTO_FIELD_DEFAULT(String, start_date, ZH_WORDS_GETTER("dissatisfied-repair.field.start-date"));
 	// 终止日期 end_date

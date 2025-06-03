@@ -10,21 +10,22 @@ std::string DissatisfiedRepairDAO::queryConditionBuilder(const DissatisfiedRepai
     sqlCondition << " WHERE 1=1 ";
     cout << query->community_id.getValue("") << endl;
 
-    if (query->community_id && query->community_id) {
-        sqlCondition << " AND r.community_id = ? ";
+    if (query->community_id && !query->community_id->empty()) {
+        sqlCondition << " AND t.community_id = ? ";
         SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
     }
-    else if (query->start_date && query->end_date) {
-        sqlCondition << " AND r.create_time BETWEEN STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s') AND STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
+
+    if (query->start_date && query->end_date) {
+        sqlCondition << " AND t.create_time BETWEEN STR_TO_DATE(?, '%Y-%m-%d') AND STR_TO_DATE(?, '%Y-%m-%d')";
         SQLPARAMS_PUSH(params, "s", std::string, query->start_date.getValue(""));
         SQLPARAMS_PUSH(params, "s", std::string, query->end_date.getValue(""));
     }
     else if (query->start_date) {
-        sqlCondition << " AND r.create_time >= STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
+        sqlCondition << " AND t.create_time >= STR_TO_DATE(?, '%Y-%m-%d')";
         SQLPARAMS_PUSH(params, "s", std::string, query->start_date.getValue(""));
     }
     else if (query->end_date) {
-        sqlCondition << " AND r.create_time <= STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
+        sqlCondition << " AND t.create_time <= STR_TO_DATE(?, '%Y-%m-%d')";
         SQLPARAMS_PUSH(params, "s", std::string, query->end_date.getValue(""));
     }
     return sqlCondition.str();
@@ -33,7 +34,7 @@ std::list<DissatisfiedRepairDO> DissatisfiedRepairDAO::selectWithPage(const Diss
 {
     SqlParams params;
     string sql = "SELECT "
-        "DATE_FORMAT(t.create_time, '%Y-%m-%d %H:%i:%s') AS repair_time, "
+        "DATE_FORMAT(t.create_time, '%Y-%m-%d') AS repair_time, "
         "t.repair_obj_name AS repair_location, "
         "t.repair_id AS repair_id, "
         "td.name AS status, "
@@ -57,7 +58,7 @@ std::list<DissatisfiedRepairDO> DissatisfiedRepairDAO::selectWithPage(const Diss
 std::list<DissatisfiedRepairDO> DissatisfiedRepairDAO::listAllDO()
 {
     string sql = "SELECT "
-        "DATE_FORMAT(t.create_time, '%Y-%m-%d %H:%i:%s') AS repair_time, "
+        "DATE_FORMAT(t.create_time, '%Y-%m-%d') AS repair_time, "
         "t.repair_obj_name AS repair_location, "
         "t.repair_id AS repair_id, "
         "td.name AS status, "
