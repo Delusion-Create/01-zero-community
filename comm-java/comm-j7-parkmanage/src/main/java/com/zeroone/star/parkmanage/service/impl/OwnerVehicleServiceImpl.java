@@ -6,6 +6,7 @@ import com.zeroone.star.parkmanage.entity.*;
 import com.zeroone.star.parkmanage.mapper.*;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
 import lombok.extern.slf4j.Slf4j;
@@ -60,6 +61,9 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
     @Resource
     private OwnerVehicleExportMapper ownerVehicleExportMapper;
+
+    @Autowired
+    private ParkingSpaceMapper parkingSpaceMapper;
 
     /**
      * 导出车辆数据
@@ -551,8 +555,38 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             return "导入过程中发生异常：" + e.getMessage();
         }
     }
+    /**
+     * 删除车辆
+     * @param carId 车辆ID
+     * @return 删除结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String removeVehicle(String carId) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = ownerCar.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        if(!parkingSpace.getState().equals("F")){
+            ParkingSpace newPs = new ParkingSpace();
+            newPs.setState("F");
+            newPs.setPsId(psId);
+            int res = parkingSpaceMapper.updateById(newPs);
+            if(res != 1){
+                return "修改车位状态时出现异常";
+            }
+        }
+        ownerCar.setStatusCd("1");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes != 1){
+             return "删除车辆时出现异常";
+        }
+        return "删除车辆成功";
+    }
 
     /**
+<<<<<<< HEAD
      * 解析日期字符串，支持多种格式
      * @param dateStr 日期字符串
      * @return 解析后的LocalDate对象
@@ -732,5 +766,65 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         return true;
     }
 
+    /**
+     * 释放车位
+     * @param   carId 车辆ID
+     * @return 释放车位结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String updateOwnerVehicleByReleaseParkingSpace(String carId) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = ownerCar.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        parkingSpace.setState("F");
+        int res = parkingSpaceMapper.updateById(parkingSpace);
+        if(res < 1){
+            return  "修改车位状态时出现异常";
+        }
+        ownerCar.setState("3003");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes < 1){
+            return  "修改车辆状态时出现异常";
+        }
+        return "释放车位成功";
+    }
 
+    /**
+     * 续租车位
+     * @param dto 续租车位参数
+     * @return 续租车位结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String updateOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(dto.getCarId());
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = dto.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        if(!parkingSpace.getState().equals("F")){
+            return "车位不是空闲状态，不能续租";
+        }
+        parkingSpace.setState("H");
+        int res = parkingSpaceMapper.updateById(parkingSpace);
+        if(res < 1){
+            return "修改车位状态时出现异常";
+        }
+        ownerCar.setPsId(psId);
+        if(dto.getStartTime() != null ){
+            ownerCar.setStartTime(dto.getStartTime());
+        }
+        if(dto.getEndTime() != null){
+            ownerCar.setEndTime(dto.getEndTime());
+        }
+        ownerCar.setState("1001");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes < 1)  {
+            return "修改车辆信息时出现异常";
+        }
+        return "续租车位成功";
+    }
 }
