@@ -12,6 +12,9 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
+
 /**
  * 业委会管理 Controller
  */
@@ -30,7 +33,7 @@ public class CommitteeController implements CommitteeApis {
     @Override
     @ApiOperation("添加业委会")
     @PostMapping("/add-committee")
-    public JsonVO<String> addCommittee(@RequestBody AddCommitteeDTO addCommitteeDTO) {
+    public JsonVO<String> addCommittee(@RequestBody @Valid AddCommitteeDTO addCommitteeDTO) {
         // 把请求委派给 Service 层
         return committeeService.addCommittee(addCommitteeDTO);
     }
@@ -38,7 +41,7 @@ public class CommitteeController implements CommitteeApis {
     @Override
     @ApiOperation("修改业委会")
     @PutMapping("/modify-committee")
-    public JsonVO<String> modifyCommittee(@RequestBody CommitteeDTO committeeDTO) {
+    public JsonVO<String> modifyCommittee(@RequestBody @Valid CommitteeDTO committeeDTO) {
         return committeeService.modifyCommittee(committeeDTO);
     }
 
@@ -46,7 +49,7 @@ public class CommitteeController implements CommitteeApis {
     @ApiOperation("删除业委会")
     @ApiImplicitParam(name = "ocId", value = "业委会编号（oc_id）", required = true, dataType = "String", paramType = "query")
     @DeleteMapping("/remove-committee")
-    public JsonVO<String> removeCommittee(@RequestParam String ocId) {
+    public JsonVO<String> removeCommittee(@RequestParam @NotBlank(message = "请输入业委会编号") String ocId) {
         return committeeService.removeCommittee(ocId);
     }
 
