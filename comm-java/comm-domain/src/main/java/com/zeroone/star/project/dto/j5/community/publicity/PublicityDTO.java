@@ -16,7 +16,7 @@ import lombok.Data;
 @ApiModel("公示列表传输模型")
 @Data
 public class PublicityDTO {
-    @ApiModelProperty(value="公示图片地址",
+    @ApiModelProperty(value="头部照片",
             example = "https://java110.oss-cn-beijing.aliyuncs.com/hc/img/20230407/cce91692-430f-444c-8e8b-365f231ea090.jpg",
             required = true)
     private  String headerImg;
@@ -30,7 +30,7 @@ public class PublicityDTO {
     @ApiModelProperty(value="发布人", example = "HC演示物业2",required = true)
     private  String createUserName;
 
-    @ApiModelProperty(value="创建时间", example = "2024-02-20 17:18:51",required = true)
+    @ApiModelProperty(value="公示时间", example = "2024-02-20 17:18:51",required = true)
     private  String createTime;
 
 }
