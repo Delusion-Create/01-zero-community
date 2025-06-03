@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j7.parkmanage;
 
+import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.GetParkingSpaceDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkinginfo.ParkingSpaceDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -37,7 +38,7 @@ public interface ParkingInfoApis {
      * @param query 查询参数
      * @return 车位信息
      */
-    JsonVO<PageDTO<BatchAddParkingSpacesDTO>> queryParkingInfo(ParkingInfoQuery query);
+    JsonVO<PageDTO<GetParkingSpaceDTO>> queryParkingInfo(ParkingInfoQuery query);
 
     /**
      * 批量添加车位

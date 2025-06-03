@@ -66,9 +66,6 @@ public class ParkingArea implements Serializable {
      */
     private String statusCd;
 
-    /**
-     * 更新时间
-     */
-    private String updateTime;
+    
 
 }

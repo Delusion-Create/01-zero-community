@@ -50,7 +50,7 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     }
 
     @ApiOperation(value = "删除停车场")
-    @DeleteMapping
+    @DeleteMapping("/remove-parking-lot")
     @ApiImplicitParam(name = "paId", value = "停车场ID", required = true, example = "102023031146610004")
     @Override
     public JsonVO<String> removeParkingLot(String paId) {
