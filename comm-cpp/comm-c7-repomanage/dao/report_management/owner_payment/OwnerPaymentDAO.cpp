@@ -7,31 +7,31 @@
 std::string OwnerPaymentDAO::queryConditionBuilder(const OwnerPaymentQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
-	sqlCondition << " WHERE 1=1";
+	sqlCondition << " and 1=1 ";
 	if (query->ownerName) {
 
-		sqlCondition << " AND `ownerName`=?";
+		sqlCondition << " and pfa1.value=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
 	}
 	if (query->feeTypeCd) {
 
-		sqlCondition << " AND feeTypeCd=?";
+		sqlCondition << " and t.fee_type_cd=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeCd.getValue(""));
 	}
 	if (query->configId) {
 
-		sqlCondition << " AND configId=?";
+		sqlCondition << " and t.config_id=? ";
 		SQLPARAMS_PUSH(params, "i", int, query->configId.getValue(0));
 	}
 	if (query->pfYear) {
 
-		sqlCondition << " AND pfYear=?";
+		sqlCondition << " and pfdm.detail_year=? ";
 		SQLPARAMS_PUSH(params, "i", int, query->pfYear.getValue(0));
 	}
 	if (query->roomName) {
 
-		sqlCondition << " AND roomName=?";
-		SQLPARAMS_PUSH(params, "i", int, query->roomName.getValue(0));
+		sqlCondition << " and roomName=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->roomName.getValue(""));
 	}
 	return sqlCondition.str();
 }
@@ -39,7 +39,20 @@ std::string OwnerPaymentDAO::queryConditionBuilder(const OwnerPaymentQuery::Wrap
 uint64_t OwnerPaymentDAO::count(const OwnerPaymentQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM pay_fee";
+	string sql = "select count(1) count "
+		"from pay_fee t "
+		"inner join pay_fee_attrs pfa on t.fee_id = pfa.fee_id and pfa.community_id = t.community_id and pfa.spec_cd = '390007' and pfa.status_cd = '0' "
+		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "
+		"left join pay_fee_attrs pfa2 on t.fee_id = pfa2.fee_id and pfa2.community_id = t.community_id and pfa2.spec_cd = '390002' and pfa2.status_cd = '0' "
+		"inner join pay_fee_config pfc on t.config_id = pfc.config_id and pfc.community_id = t.community_id and pfc.status_cd = '0' "
+		"LEFT JOIN building_room br on t.payer_obj_id = br.room_id and t.payer_obj_type = '3333' and br.status_cd = '0' "
+		"LEFT JOIN building_unit bu on br.unit_id = bu.unit_id and bu.status_cd = '0' "
+		"LEFT JOIN f_floor ff on bu.floor_id = ff.floor_id and ff.status_cd = '0' "
+		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
+		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
+		"where 1 = 1 "
+		"and t.end_time > '2010-01-01' "
+		"and t.status_cd = '0' ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -49,15 +62,58 @@ uint64_t OwnerPaymentDAO::count(const OwnerPaymentQuery::Wrapper& query)
 std::list<OwnerPaymentDO> OwnerPaymentDAO::selectWithPage(const OwnerPaymentQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT feeTypeCd,configName,roomName,ownerName,pfYear FROM pay_fee";
+	string sql = "select t.community_id communityId,pfa.value ownerId, pfa1.value ownerName,pfc.fee_name feeName,pfa2.value importFeeName,t.config_id configId,t.fee_id feeId, "
+		"concat(ff.floor_num, '-', bu.unit_num, '-', br.room_num) roomName, t.payer_obj_type payerObjType, oc.car_num carNum,con.contract_code contractCode, "
+		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount,pfdm.detail_year detailYear, pfdm.detail_month detailMonth "
+		"from pay_fee t "
+		"inner join pay_fee_attrs pfa on t.fee_id = pfa.fee_id and pfa.community_id = t.community_id and pfa.spec_cd = '390007' and pfa.status_cd = '0' "
+		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "
+		"left join pay_fee_attrs pfa2 on t.fee_id = pfa2.fee_id and pfa2.community_id = t.community_id and pfa2.spec_cd = '390002' and pfa2.status_cd = '0' "
+		"inner join pay_fee_config pfc on t.config_id = pfc.config_id and pfc.community_id = t.community_id and pfc.status_cd = '0' "
+		"inner join pay_fee_detail pfd on t.fee_id = pfd.fee_id and pfd.community_id = t.community_id and pfd.status_cd = '0' "
+		"inner join pay_fee_detail_month pfdm on t.fee_id = pfdm.fee_id and pfdm.community_id = t.community_id and pfdm.status_cd = '0' and pfd.detail_id = pfdm.detail_id "
+		"left join building_room br on t.payer_obj_id = br.room_id and t.payer_obj_type = '3333' and br.status_cd = '0' "
+		"left join building_unit bu on br.unit_id = bu.unit_id and bu.status_cd = '0' "
+		"left join f_floor ff on bu.floor_id = ff.floor_id and ff.status_cd = '0' "
+		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
+		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
+		"where 1 = 1 "
+		"and t.end_time > '2010-01-01' "
+		"and t.status_cd = '0' ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
-	sql += " ORDER BY IFNULL(`update_time`, `create_time`) DESC, `id` DESC ";
+	sql += "order by t.create_time desc ";
 	// 构建分页条件
-	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
-
+	if (query->pageIndex > 0 && query->pageSize > 0) {
+		sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+	}
+	std::cout << " " + sql << std::endl;
 	// 执行查询
 	OwnerPaymentMapper mapper;
 	return sqlSession->executeQuery<OwnerPaymentDO>(sql, mapper, params);
+}
+
+std::list<OwnerPaymentDO> OwnerPaymentDAO::listAllDO()
+{
+	string sql = "select t.community_id communityId,pfa.value ownerId, pfa1.value ownerName,pfc.fee_name feeName,pfa2.value importFeeName,t.config_id configId,t.fee_id feeId, "
+		"concat(ff.floor_num, '-', bu.unit_num, '-', br.room_num) roomName, t.payer_obj_type payerObjType, oc.car_num carNum,con.contract_code contractCode, "
+		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount,pfdm.detail_year detailYear, pfdm.detail_month detailMonth "
+		"from pay_fee t "
+		"inner join pay_fee_attrs pfa on t.fee_id = pfa.fee_id and pfa.community_id = t.community_id and pfa.spec_cd = '390007' and pfa.status_cd = '0' "
+		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "
+		"left join pay_fee_attrs pfa2 on t.fee_id = pfa2.fee_id and pfa2.community_id = t.community_id and pfa2.spec_cd = '390002' and pfa2.status_cd = '0' "
+		"inner join pay_fee_config pfc on t.config_id = pfc.config_id and pfc.community_id = t.community_id and pfc.status_cd = '0' "
+		"inner join pay_fee_detail pfd on t.fee_id = pfd.fee_id and pfd.community_id = t.community_id and pfd.status_cd = '0' "
+		"inner join pay_fee_detail_month pfdm on t.fee_id = pfdm.fee_id and pfdm.community_id = t.community_id and pfdm.status_cd = '0' and pfd.detail_id = pfdm.detail_id "
+		"left join building_room br on t.payer_obj_id = br.room_id and t.payer_obj_type = '3333' and br.status_cd = '0' "
+		"left join building_unit bu on br.unit_id = bu.unit_id and bu.status_cd = '0' "
+		"left join f_floor ff on bu.floor_id = ff.floor_id and ff.status_cd = '0' "
+		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
+		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
+		"where 1=1 "
+		"and t.end_time > '2010-01-01' "
+		"and t.status_cd = '0' ";
+	OwnerPaymentMapper mapper;
+	return sqlSession->executeQuery<OwnerPaymentDO>(sql, mapper);
 }

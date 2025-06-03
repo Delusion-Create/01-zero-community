@@ -16,11 +16,25 @@ public:
 	OwnerPaymentDO mapper(ResultSet* resultSet) const override
 	{
 		OwnerPaymentDO data;
-		data.setFeeTypeCD(resultSet->getString(1));
-		data.setConfigId(resultSet->getInt(2));
-		data.setRoomName(resultSet->getString(3));
-		data.setOwnerName(resultSet->getString(4));
-		data.setPfYear(resultSet->getInt(4));
+		data.setFeeTypeCD(resultSet->getString(4));
+		data.setConfigId(resultSet->getInt(6));
+		data.setRoomName(resultSet->getString(8));
+		data.setOwnerName(resultSet->getString(3));
+		data.setTotalAmount(resultSet->getDouble(14));
+		data.setReceivableAmount(resultSet->getDouble(12));
+		data.setReceivedAmount(resultSet->getDouble(13));
+		//data.setPfMonth1(resultSet->getDouble(5));
+		//data.setPfMonth2(resultSet->getDouble(5));
+		//data.setPfMonth3(resultSet->getDouble(5));
+		//data.setPfMonth4(resultSet->getDouble(5));
+		//data.setPfMonth5(resultSet->getDouble(5));
+		//data.setPfMonth6(resultSet->getDouble(5));
+		//data.setPfMonth7(resultSet->getDouble(5));
+		//data.setPfMonth8(resultSet->getDouble(5));
+		//data.setPfMonth9(resultSet->getDouble(5));
+		//data.setPfMonth10(resultSet->getDouble(5));
+		//data.setPfMonth11(resultSet->getDouble(5));
+		//data.setPfMonth12(resultSet->getDouble(5));
 		return data;
 	}
 };
@@ -34,11 +48,26 @@ public:
 	PtrOwnerPaymentDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<OwnerPaymentDO>();
-		data->setFeeTypeCD(resultSet->getString(1));
-		data->setConfigId(resultSet->getInt(2));
-		data->setRoomName(resultSet->getString(3));
-		data->setOwnerName(resultSet->getString(4));
-		data->setPfYear(resultSet->getInt(4));
+		data->setFeeTypeCD(resultSet->getString(4));
+		data->setConfigId(resultSet->getInt(6));
+		data->setRoomName(resultSet->getString(8));
+		data->setOwnerName(resultSet->getString(3));
+		data->setTotalAmount(resultSet->getDouble(14));
+		data->setReceivableAmount(resultSet->getDouble(12));
+		data->setReceivedAmount(resultSet->getDouble(13));
+		//data->setPfYear(resultSet->getInt(4));
+		//data->setPfMonth1(resultSet->getDouble(5));
+		//data->setPfMonth2(resultSet->getDouble(5));
+		//data->setPfMonth3(resultSet->getDouble(5));
+		//data->setPfMonth4(resultSet->getDouble(5));
+		//data->setPfMonth5(resultSet->getDouble(5));
+		//data->setPfMonth6(resultSet->getDouble(5));
+		//data->setPfMonth7(resultSet->getDouble(5));
+		//data->setPfMonth8(resultSet->getDouble(5));
+		//data->setPfMonth9(resultSet->getDouble(5));
+		//data->setPfMonth10(resultSet->getDouble(5));
+		//data->setPfMonth11(resultSet->getDouble(5));
+		//data->setPfMonth12(resultSet->getDouble(5));
 		return data;
 	}
 };

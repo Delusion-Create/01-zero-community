@@ -21,7 +21,7 @@ class OwnerPaymentDetailDTO : public oatpp::DTO
 	// 费用项目
 	API_DTO_FIELD_DEFAULT(Int32, configId, ZH_WORDS_GETTER("owner-payment-detail.field.configId"));
 	// 不同月份费用
-	API_DTO_FIELD_DEFAULT(Vector<Float64>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
+	API_DTO_FIELD_DEFAULT(List<Float32>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
 	// 合计费用
 	API_DTO_FIELD_DEFAULT(Float32, totalAmount, ZH_WORDS_GETTER("owner-payment-detail.field.totalAmount"));
 	// 应收费用
@@ -50,7 +50,7 @@ class  OwnerPaymentPageDTO : public PageDTO<OwnerPaymentDetailDTO::Wrapper>
 
 
 /**
-* 业主缴费明细导出数据传输模型
+* 业主缴费明细导出数据传输模型(没写)
 **/
 class OwnerPaymentExportDTO : public oatpp::DTO
 {

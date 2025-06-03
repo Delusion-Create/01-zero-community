@@ -27,6 +27,7 @@ public:
 	uint64_t count(const OwnerPaymentQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<OwnerPaymentDO> selectWithPage(const OwnerPaymentQuery::Wrapper& query);
+	std::list<OwnerPaymentDO> listAllDO();
 
 };
 #endif // !_OWNERPAYMENT_DAO_
