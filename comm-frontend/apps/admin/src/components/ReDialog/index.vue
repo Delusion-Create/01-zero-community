@@ -80,6 +80,8 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 </script>
 
 <template>
+	<!-- @beforeClose="eventsCallBack('doBeforeClose', options, index)" -->
+
 	<el-dialog
 		v-for="(options, index) in dialogStore"
 		:key="index"
@@ -87,6 +89,11 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 		v-model="options.visible"
 		class="pure-dialog"
 		:fullscreen="fullscreen ? true : options?.fullscreen ? true : false"
+		:before-close="
+			() => {
+				eventsCallBack('doBeforeClose', options, index);
+			}
+		"
 		@closed="handleClose(options, index)"
 		@opened="eventsCallBack('open', options, index)"
 		@openAutoFocus="eventsCallBack('openAutoFocus', options, index)"
@@ -140,10 +147,12 @@ function handleClose(options: DialogOptions, index: number, args = { command: "c
 							<el-button v-bind="btn">{{ btn?.label }}</el-button>
 						</template>
 					</el-popconfirm>
+
+					<!-- loading增加逻辑 只要按钮有加载等待配置 就使用 -->
 					<el-button
 						v-else
 						v-bind="btn"
-						:loading="key === 1 && sureBtnMap[index]?.loading"
+						:loading="(key === 1 && sureBtnMap[index]?.loading) || btn?.loading"
 						@click="
 							btn.btnClick({
 								dialog: { options, index },

@@ -1,7 +1,7 @@
 import type { CSSProperties, VNode, Component } from "vue";
 
 type DoneFn = (cancel?: boolean) => void;
-type EventType = "open" | "close" | "openAutoFocus" | "closeAutoFocus" | "fullscreenCallBack";
+type EventType = "open" | "close" | "openAutoFocus" | "closeAutoFocus" | "fullscreenCallBack" | "doBeforeClose";
 type ArgsType = {
 	/** `cancel` 点击取消按钮、`sure` 点击确定按钮、`close` 点击右上角关闭按钮或空白页或按下了esc键 */
 	command: "cancel" | "sure" | "close";
@@ -176,6 +176,18 @@ interface DialogOptions extends DialogProps {
 	open?: ({ options, index }: { options: DialogOptions; index: number }) => void;
 	/** `Dialog` 关闭后的回调（只有点击右上角关闭按钮或空白页或按下了esc键关闭页面时才会触发） */
 	close?: ({ options, index }: { options: DialogOptions; index: number }) => void;
+
+	/**
+	 * before-close 回调
+	 * @description
+	 * 用于统一拦截弹框的关闭行为
+	 *
+	 * 为了避免重名覆盖 这里写成 doBeforeClose
+	 *
+	 * before-close 在 ElDialog 组件内 是一个属性，不是严格的事件
+	 */
+	doBeforeClose?: ({ options, index }: { options: DialogOptions; index: number }) => void;
+
 	/** `Dialog` 关闭后的回调。 `args` 返回的 `command` 值解析：`cancel` 点击取消按钮、`sure` 点击确定按钮、`close` 点击右上角关闭按钮或空白页或按下了esc键  */
 	closeCallBack?: ({ options, index, args }: { options: DialogOptions; index: number; args: any }) => void;
 	/** 点击全屏按钮时的回调 */

@@ -43,6 +43,12 @@
 	}
 }
 
+.el-overlay-dialog {
+	// 弹框的遮罩层 不提供滚动条
+	// 遮罩层不做任何高度处理 弹框的高度处理交由其他选择器完成
+	overflow: visible !important;
+}
+
 .pure-dialog {
 	.el-dialog__header.show-close {
 		padding-right: 16px;
@@ -59,8 +65,68 @@
 		color: var(--el-color-info);
 	}
 
+	// 在非全屏模式下的弹框
+	&.el-dialog:not(.is-fullscreen) {
+		display: flex;
+		flex-direction: column;
+
+		.el-dialog__body {
+			flex: 1;
+			overflow-y: auto;
+			/* 预留头部和底部空间 */
+			max-height: calc(100vh - 30vh);
+			padding-right: 8px;
+			box-sizing: content-box;
+		}
+	}
+
+	// 全屏模式下的弹框
+	&.el-dialog.is-fullscreen {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+
+		.el-dialog__headerbtn {
+			top: 0px;
+			right: 0px;
+		}
+
+		.el-dialog__header {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: var(--el-bg-color);
+			border-bottom: 1px solid var(--el-border-color-light);
+			flex-shrink: 0;
+
+			&.show-close {
+				// 全屏模式下增加间距
+				padding-right: 20px;
+			}
+		}
+
+		.el-dialog__body {
+			flex: 1;
+			overflow-y: auto;
+			box-sizing: content-box;
+
+			padding: 1rem 0;
+			padding-right: 8px;
+		}
+
+		.el-dialog__footer {
+			position: sticky;
+			bottom: 0;
+			z-index: 100;
+			background: var(--el-bg-color);
+			border-top: 1px solid var(--el-border-color-light);
+			flex-shrink: 0;
+		}
+	}
+
 	.el-dialog__footer {
-		padding-top: 0;
+		// 需要间距 否则显示效果不美观
+		// padding-top: 0;
 	}
 }
 
