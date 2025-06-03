@@ -49,11 +49,11 @@ public class ContractModificationController implements ContractModificationApis 
     @PutMapping("/modify-asset-change")
     @ApiOperation("主体变更--租期调整--资产变更")
     @Override
-    public JsonVO<String> modifyContractChangePlan(@RequestBody @Valid ContractChangePlanDTO dto)   {
+    public JsonVO<Boolean> modifyContractChangePlan(@RequestBody @Valid ContractChangePlanDTO dto)   {
         Contract contract = contractService.updateyContractChangePlan(dto);
         if (contract != null) {
-            return JsonVO.success("合同变更成功");
+            return JsonVO.success(true  );
         }
-        return JsonVO.fail(null);
+        return JsonVO.fail(false);
     }
 }

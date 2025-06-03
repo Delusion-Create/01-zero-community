@@ -71,34 +71,34 @@ public class DraftContractController  implements DraftContractApis {
     @PostMapping("/add-contract")
     @ApiOperation("起草合同")
     @Override
-    public JsonVO<String> addContract(@RequestBody ContractDTO contractDTO) {
+    public JsonVO<Boolean> addContract(@RequestBody ContractDTO contractDTO) {
         boolean b = contractService.addContract(contractDTO);
         if(b){
-            return JsonVO.success("起草成功");
+            return JsonVO.success(b);
         }
-        return JsonVO.fail("起草失败");
+        return JsonVO.fail(b);
     }
 
     @PutMapping("/modify-contract")
     @ApiOperation("修改合同")
     @Override
-    public JsonVO<String> modifyContract(@RequestBody ContractDTO contractDTO) {
+    public JsonVO<Boolean> modifyContract(@RequestBody ContractDTO contractDTO) {
         boolean b = contractService.modifyContract(contractDTO);
         if(b){
-            return JsonVO.success("修改成功");
+            return JsonVO.success(b);
         }
-        return JsonVO.fail("修改失败");
+        return JsonVO.fail(b);
     }
 
     @DeleteMapping("/delete-contract")
     @ApiOperation("删除合同")
     @Override
-    public JsonVO<String> deleteContract(String  contractId) {
+    public JsonVO<Boolean> deleteContract(String  contractId) {
         boolean b = contractService.deleteContract(contractId);
         if(b){
-            return JsonVO.success("删除成功");
+            return JsonVO.success(b);
         }
-        return JsonVO.fail("删除失败");
+        return JsonVO.fail(b);
     }
 
     @ApiOperation("打印合同")

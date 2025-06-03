@@ -2,14 +2,10 @@ package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
-import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
-
-import javax.validation.Valid;
-import java.util.List;
 
 /*
  *描述 ：起草合同接口
@@ -61,18 +57,18 @@ public interface DraftContractApis {
     /**
      * 起草合同
      */
-    JsonVO<String> addContract(ContractDTO contractDTO);
+    JsonVO<Boolean> addContract(ContractDTO contractDTO);
 
 
     /**
      * 修改合同
      */
-    JsonVO<String> modifyContract(ContractDTO contractDTO);
+    JsonVO<Boolean> modifyContract(ContractDTO contractDTO);
 
     /**
      * 删除合同
      */
-    JsonVO<String> deleteContract(String contractId);
+    JsonVO<Boolean> deleteContract(String contractId);
 
     /**
      * 打印合同

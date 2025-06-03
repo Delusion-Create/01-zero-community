@@ -31,8 +31,9 @@ public interface ContractModificationApis {
 
     /**
      * 资产变更 主体变更 租期调整
+     *
      * @param contractChangePlanDTO 修改数据
      * @return 修改结果
      */
-    JsonVO<String> modifyContractChangePlan(ContractChangePlanDTO contractChangePlanDTO);
+    JsonVO<Boolean> modifyContractChangePlan(ContractChangePlanDTO contractChangePlanDTO);
 }

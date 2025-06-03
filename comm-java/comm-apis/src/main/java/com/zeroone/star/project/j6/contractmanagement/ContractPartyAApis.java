@@ -29,24 +29,26 @@ public interface ContractPartyAApis {
 
     /**
      * 新增合同甲方
+     *
      * @param addDto 新增数据
      * @return 新增结果
      */
-    JsonVO<String> addContractPartya(ContractPartyaAddDTO addDto) throws Exception;
+    JsonVO<Boolean> addContractPartya(ContractPartyaAddDTO addDto) throws Exception;
 
 
     /**
      * 修改合同甲方
+     *
      * @param contractPartyDTO 修改的数据
      * @return 修改结果
      */
-    JsonVO<String> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
+    JsonVO<Boolean> updateContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
     /**
      * 删除合同甲方
      *
      * @param contractPartyDTO
      * @return 删除结果
      */
-    JsonVO<String> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
+    JsonVO<Boolean> deleteContractPartyDTO(ContractPartyaAddDTO contractPartyDTO);
 
 }

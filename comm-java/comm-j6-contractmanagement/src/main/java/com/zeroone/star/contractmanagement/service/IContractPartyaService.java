@@ -36,7 +36,7 @@ public interface IContractPartyaService extends IService<ContractPartya> {
      * @param addDTO
      * @return
      */
-    String addContractPartya(ContractPartyaAddDTO addDTO);
+    Boolean addContractPartya(ContractPartyaAddDTO addDTO);
 
 
     public boolean modifyContractPartya(ContractPartyaAddDTO contractpartyaaddDTO);

@@ -70,8 +70,8 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation(value = "删除合同类型扩展信息")
     @DeleteMapping("/delete-contract-type-extend")
     @Override
-    public JsonVO<String> deleteContractTypeExtend(@RequestBody ContractTypeSpecDTO contractTypeSpecDTO) {
-        return contractTypeSpecService.deleteSpec(contractTypeSpecDTO.getSpecCd()) ? JsonVO.success("删除成功") : JsonVO.fail("删除失败");
+    public JsonVO<Boolean> deleteContractTypeExtend(@RequestBody ContractTypeSpecDTO contractTypeSpecDTO) {
+        return contractTypeSpecService.deleteSpec(contractTypeSpecDTO.getSpecCd()) ? JsonVO.success(true) : JsonVO.fail(false);
     }
 
     @ApiOperation(value = "获取合同类型模板")
@@ -88,15 +88,11 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation(value = "修改合同类型模板")
     @PutMapping("/modify-template")
     @Override
-    public JsonVO<String> modifyContractTypeTemplate(@RequestBody ContractTypeTemplateDTO contractTypeTemplateDTO) {
-        if (contractTypeTemplateDTO == null) {
-            return JsonVO.fail("参数不能为空");
+    public JsonVO<Boolean> modifyContractTypeTemplate(@RequestBody ContractTypeTemplateDTO contractTypeTemplateDTO) {
+        if (contractTypeTemplateService.modifyContractTypeTemplate(contractTypeTemplateDTO)) {
+            return JsonVO.success(true);
         } else {
-            if (contractTypeTemplateService.modifyContractTypeTemplate(contractTypeTemplateDTO)) {
-                return JsonVO.success("修改成功");
-            } else {
-                return JsonVO.fail("修改失败");
-            }
+            return JsonVO.fail(false);
         }
     }
     @PostMapping("/add-contract-type")
@@ -141,14 +137,14 @@ public class ContractTypeController implements ContractTypeApis {
     @PutMapping("/modify-extend-info")
     @ApiOperation("修改合同扩展信息")
     @Override
-    public JsonVO<String> modifyContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
+    public JsonVO<Boolean> modifyContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
         ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
         contractTypeSpecService.modifyContractExtInfo(entity);
         if (entity.getSpecCd() == null) {
-            return JsonVO.fail("修改失败：缺少 specCd 参数");
+            return JsonVO.fail(false);
         }
         else
-            return JsonVO.success("保存成功");
+            return JsonVO.success(true);
     }
 
     @ApiOperation(value = "删除合同类型",notes = "需要传入合同类型数据")

@@ -85,7 +85,7 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
     }
 
     @Override
-    public String addContractPartya(ContractPartyaAddDTO addDTO)  {
+    public Boolean addContractPartya(ContractPartyaAddDTO addDTO)  {
         //缺少storeId
         // 获取当前用户的 storeId
         addDTO.setStoreId("102025051658480005");
@@ -93,11 +93,7 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
         ContractPartya entity = msContractPartyaMapper.addDtoToEntity(addDTO);
         int result = contractPartyaMapper.insert(entity);
         // 返回结果
-        if (result==1) {
-            return "合同甲方添加成功";
-        } else {
-            return "合同甲方添加失败";
-        }
+        return result==1;
     }
 
     private ContractPartyaVO convertToVo(ContractPartya entity) {
