@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 public class RenewParkingSpaceLeaseDTO {
     @ApiModelProperty(value = "车辆ID", example = "102024022034585148", required = true)
     private String carId;
-    @ApiModelProperty(value = "车位ID", example = "792024021869862263")
+    @ApiModelProperty(value = "车位ID", example = "792024021869862263", required = true)
     private String psId;
     @ApiModelProperty(value = "起租时间", example = "2025-01-01 00:00:00",required = true)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
