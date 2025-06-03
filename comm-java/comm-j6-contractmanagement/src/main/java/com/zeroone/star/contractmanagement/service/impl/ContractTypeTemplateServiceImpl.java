@@ -17,8 +17,8 @@ import javax.annotation.Resource;
  *  服务实现类
  * </p>
  *
- * @author qiuye
- * @since 2025-05-22
+ * @author kunge
+ * @since 2025-06-03
  */
 @Service
 public class ContractTypeTemplateServiceImpl extends ServiceImpl<ContractTypeTemplateMapper, ContractTypeTemplate> implements IContractTypeTemplateService {
@@ -42,9 +42,9 @@ public class ContractTypeTemplateServiceImpl extends ServiceImpl<ContractTypeTem
         LambdaQueryWrapper<ContractTypeTemplate> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(contractTypeId!=null,ContractTypeTemplate::getContractTypeId, contractTypeId);
         ContractTypeTemplate contractTypeTemplate = contractTypeTemplateMapper.selectOne(wrapper);
-       if(contractTypeTemplate==null){
-           return null;
-       }
-       return msContractTypeTemplateMapper.toContractTypeTemplateVO(contractTypeTemplate);
+        if(contractTypeTemplate==null){
+            return null;
+        }
+        return msContractTypeTemplateMapper.toContractTypeTemplateVO(contractTypeTemplate);
     }
 }

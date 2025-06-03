@@ -9,8 +9,8 @@ import org.apache.ibatis.annotations.Mapper;
  *  Mapper 接口
  * </p>
  *
- * @author qiuye
- * @since 2025-05-22
+ * @author kunge
+ * @since 2025-06-03
  */
 @Mapper
 public interface ContractTypeTemplateMapper extends BaseMapper<ContractTypeTemplate> {

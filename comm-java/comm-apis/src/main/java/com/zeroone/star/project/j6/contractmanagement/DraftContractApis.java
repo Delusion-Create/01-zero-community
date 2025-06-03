@@ -1,12 +1,14 @@
 package com.zeroone.star.project.j6.contractmanagement;
 
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractPrintQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 /*
@@ -72,17 +74,11 @@ public interface DraftContractApis {
      */
     JsonVO<String> deleteContract(String contractId);
 
-
-
     /**
      * 打印合同
-     */
-
-    /**
-     * 提交打印任务
-     * @param contractDTO
+     * @param dto
      * @return
      */
-    public ContractPrintVO createPrintTask(ContractDTO contractDTO);
+    public JsonVO<ContractPrintVO> createPrintTask( ContractPrintDTO dto);
 
 }

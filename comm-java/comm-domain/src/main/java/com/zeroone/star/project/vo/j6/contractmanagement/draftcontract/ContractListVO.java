@@ -86,6 +86,8 @@ public class ContractListVO {
     private String startUserId;
     @ApiModelProperty(value = "状态码", example = "22")
     private int state;
+    @ApiModelProperty(value = "商户ID", example = "402025052712520410")
+    private String storeId;
 
     //根据状态码转名称
     @ApiModelProperty(value = "状态名称", example = "审核中")

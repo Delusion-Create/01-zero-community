@@ -5,6 +5,7 @@ import com.zeroone.star.contractmanagement.entity.Contract;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -30,4 +31,6 @@ public interface IContractService extends IService<Contract> {
     boolean modifyContract(ContractDTO contractDTO);
 
     boolean deleteContract(String contractId);
+
+    ContractPrintVO createPrintTask(ContractPrintDTO contractPrintDTO);
 }

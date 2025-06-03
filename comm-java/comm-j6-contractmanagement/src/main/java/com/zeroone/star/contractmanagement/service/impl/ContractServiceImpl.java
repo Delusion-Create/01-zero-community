@@ -16,11 +16,15 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractRoomDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
+import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -70,14 +74,19 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @Resource
     private MsContractRoomMapper msContractRoomMapper;
 
-    private String getStoreIdFromHeader() {
-        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        if (attrs != null) {
-            HttpServletRequest request = attrs.getRequest();
-            return request.getHeader("store-id");
-        }
-        return null;
-    }
+    @Resource
+    private ContractTypeSpecMapper contractTypeSpecMapper;
+
+    @Resource
+    private MsContractTypeSpecMapper msContractTypeSpecMapper;
+    @Resource
+    private ContractTypeTemplateMapper contractTypeTemplateMapper;
+
+    @Resource
+    private MsContractTypeTemplateMapper msContractTypeTemplateMapper;
+
+
+
     @Override
     public JsonVO<PageDTO<ContractListVO>> listContract(ContractQuery cquery) {
         // 构造条件
@@ -85,20 +94,19 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         //TODO 需要storeid
         wrapper.eq("c.store_id","102025051658480005");
 
-        String storeId = getStoreIdFromHeader();
-        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(storeId)) {
-            wrapper.eq("c.store_id", storeId);
+        if(StringUtils.isNotEmpty(cquery.getContractId())){
+            wrapper.eq("c.contract_id",cquery.getContractId());
         }
 
-        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractName())) {
+        if (StringUtils.isNotEmpty(cquery.getContractName())) {
             wrapper.like("Contract_name", cquery.getContractName());
         }
 
-        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractCode())) {
+        if (StringUtils.isNotEmpty(cquery.getContractCode())) {
             wrapper.like("Contract_code", cquery.getContractCode());
         }
 
-        if (com.alibaba.cloud.commons.lang.StringUtils.isNotBlank(cquery.getContractType())) {
+        if (StringUtils.isNotEmpty(cquery.getContractType())) {
             wrapper.eq("Contract_type", cquery.getContractType());
         }
 
@@ -141,6 +149,8 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         PageDTO<ContractListVO> pageDTO = new PageDTO<>();
         pageDTO.setRows(pagedList);
         pageDTO.setTotal((long) total);
+        pageDTO.setPageIndex(cquery.getPageIndex());
+         pageDTO.setPageSize(cquery.getPageSize());
         return JsonVO.success(pageDTO);
 
     }
@@ -485,5 +495,120 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         //删除数据
         int delete = contractMapper.deleteById(contractId);
         return delete!=0;
+    }
+
+    @Override
+    public ContractPrintVO createPrintTask( ContractPrintDTO contractDTO) {
+        if(contractDTO.getContractId()==null)
+        {
+            return null;
+        }
+        // 2. 构建合同打印数据
+        ContractPrintVO contractPrintVO = buildFullContractPrintData(contractDTO.getContractId(),contractDTO.getContractTypeId());
+        return contractPrintVO;
+    }
+
+    /**
+     * 构建完整的合同打印数据结构
+     * @param contractId 合同ID
+     * @return 完整的合同打印VO
+     */
+    private ContractPrintVO buildFullContractPrintData( String contractId,String contractTypeId) {
+        ContractPrintVO contractPrintVO = new ContractPrintVO();
+        // 填充基础替换字段
+        contractPrintVO.setBaseRepalce(buildBaseReplaceItems());
+
+        //  填充合同信息
+        contractPrintVO.setContract(buildContractItems(contractId));
+
+        //  填充合同类型规格
+        contractPrintVO.setContractTypeSpec(buildContractTypeSpecItems(contractTypeId));
+
+        // 填充合同类型模板
+        contractPrintVO.setContractTypeTemplate(buildContractTypeTemplateItems(contractTypeId));
+
+        return contractPrintVO;
+    }
+
+    /**
+     * 构建基础替换字段项
+     */
+    private List<BaseReplaceItem> buildBaseReplaceItems() {
+        List<BaseReplaceItem> items = new ArrayList<>();
+        // 添加所有基础替换字段（实际应从配置服务获取）
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "partyA", "甲方", "partyA"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "partyB", "乙方", "partyB"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "contractName", "合同名称", "contractName"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "contractCode", "合同编号", "contractCode"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "aLink", "甲方联系电话", "aLink"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "bLink", "乙方联系电话", "bLink"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "aContacts", "甲方联系人", "aContacts"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "bContacts", "乙方联系人", "bContacts"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "operator", "经办人", "operator"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "operatorLink", "联系电话", "operatorLink"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "amount", "合同金额", "amount"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "startTime", "开始时间", "startTime"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "endTime", "结束时间", "endTime"));
+        items.add(createBaseReplaceItem("STORE.CONTRACT", "signingTime", "签订时间", "signingTime"));
+
+        return items;
+    }
+
+    private BaseReplaceItem createBaseReplaceItem(String domain, String key, String name, String value) {
+        BaseReplaceItem item = new BaseReplaceItem();
+        item.setDomain(domain);
+        item.setId(0L);
+        item.setKey(key);
+        item.setName(name);
+        item.setRemark("");
+        item.setValue(value);
+        return item;
+    }
+
+    /**
+     * 构建合同信息项
+     */
+    private List<ContractListVO> buildContractItems(String contractId) {
+        //TODO ContractListVO使用获取合同列表的实现代码
+        ContractQuery contractQuery = new ContractQuery();
+        contractQuery.setContractId( contractId);
+        contractQuery.setPageIndex(1);
+        contractQuery.setPageSize(99999999999l);
+        JsonVO<PageDTO<ContractListVO>> pageDTOJsonVO = listContract(contractQuery);
+        return pageDTOJsonVO.getData().getRows();
+    }
+
+    /**
+     * 构建合同类型规格项
+     */
+    private List<ContractTypeSpecVO> buildContractTypeSpecItems(String contractTypeId) {
+        //TODO contractTypeSepc表根据contractid和storeid查数据，组长写
+        LambdaQueryWrapper<ContractTypeSpec> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ContractTypeSpec::getContractTypeId, contractTypeId)
+                //TODO 缺失storeId
+                .eq(ContractTypeSpec::getStoreId, "102025051658480005");
+        List<ContractTypeSpec> contractTypeSpecs = contractTypeSpecMapper.selectList(wrapper);
+        List<ContractTypeSpecVO> contractTypeSpecVOS = new ArrayList<>();
+        for(ContractTypeSpec contractTypeSpec : contractTypeSpecs){
+            contractTypeSpecVOS.add(msContractTypeSpecMapper.toContractTypeSpecVO( contractTypeSpec))  ;
+        }
+        return contractTypeSpecVOS;
+    }
+
+    /**
+     * 构建合同类型模板项
+     */
+    private List< ContractTypeTemplateVO> buildContractTypeTemplateItems(String contractTypeId) {
+        //TODO ContractTypeTemplateItem根据contractid和storeid写，组长写
+        LambdaQueryWrapper<ContractTypeTemplate> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ContractTypeTemplate::getContractTypeId, contractTypeId)
+                //TODO 缺失storeid
+                .eq(ContractTypeTemplate::getStoreId, "102025051658480005");
+        List<ContractTypeTemplate> contractTypeTemplates = contractTypeTemplateMapper.selectList(wrapper);
+        List<ContractTypeTemplateVO> contractTypeTemplateVOS = new ArrayList<>();
+        for(ContractTypeTemplate contractTypeTemplate:contractTypeTemplates){
+            contractTypeTemplateVOS.add(msContractTypeTemplateMapper.toContractTypeTemplateVO(contractTypeTemplate));
+        }
+        return contractTypeTemplateVOS;
     }
 }

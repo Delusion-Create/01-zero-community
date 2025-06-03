@@ -2,6 +2,7 @@ package com.zeroone.star.contractmanagement.controller;
 
 import com.zeroone.star.contractmanagement.service.IContractService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
 import com.zeroone.star.project.j6.contractmanagement.DraftContractApis;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 
 /*
@@ -99,11 +101,12 @@ public class DraftContractController  implements DraftContractApis {
         return JsonVO.fail("删除失败");
     }
 
-    @GetMapping("/get-print-task")
     @ApiOperation("打印合同")
     @Override
-    public ContractPrintVO createPrintTask(ContractDTO contractDTO) {
-        return null;
+    @GetMapping("/print")
+    public JsonVO<ContractPrintVO> createPrintTask(@Valid ContractPrintDTO contractPrintDTO) {
+        ContractPrintVO printTask = contractService.createPrintTask(contractPrintDTO);
+        return JsonVO.success(printTask);
     }
 
 }
