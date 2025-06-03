@@ -1,6 +1,7 @@
 package com.zeroone.star.propertymanage.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
@@ -10,11 +11,14 @@ import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
+import com.zeroone.star.propertymanage.service.IInvoiceService;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -28,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Date;
 import java.util.List;
 
 import java.util.List;
@@ -45,6 +50,9 @@ public class InvoiceController implements InvoiceApis {
 
     @Autowired
     private InvoiceService invoiceService;
+
+
+    private final IInvoiceService iinvoiceService;
 
     /**
      * 获取发票列表
@@ -138,8 +146,21 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "申请发票")
     @PostMapping("/add-invoice")
     @Override
+    @Transactional
     public JsonVO<String> addInvoice(@RequestBody AddInvoiceDTO addInvoiceDTO) {
-        return null;
+        Invoice invoice = BeanUtil.copyProperties(addInvoiceDTO, Invoice.class);
+         invoice.setCreateTime( DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss"));
+        InvoiceItem invoiceItem = BeanUtil.copyProperties(addInvoiceDTO, InvoiceItem.class);
+        iinvoiceService.addInvoice(invoice);
+        invoiceItem.setApplyId(invoice.getApplyId());
+        invoiceItem.setItemAmount( invoice.getInvoiceAmount());
+        invoiceItem.setItemType( invoice.getInvoiceType());
+        invoiceItem.setCreateTime( invoice.getCreateTime());
+        invoiceItem.setStatusCd("0");
+        //获取当前时间
+        invoiceItem.setCreateTime( DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss"));
+        invoiceService.addInvoiceItem(invoiceItem);
+        return JsonVO .success("添加成功");
     }
 
     /**
@@ -152,7 +173,13 @@ public class InvoiceController implements InvoiceApis {
     @PutMapping("/update-invoice-status")
     @Override
     public JsonVO<String> auditInvoice(@RequestBody InvoiceDTO invoiceDTO) {
-        return null;
+        Invoice invoice = BeanUtil.copyProperties(invoiceDTO, Invoice.class);
+        iinvoiceService.getById(invoice.getApplyId());
+        String state = invoice.getState();
+        if (state.equals("U") || state.equals("F"))
+            invoice.setState(state);
+        iinvoiceService.updateById(invoice);
+        return JsonVO .success("审核成功");
     }
 
     /**
@@ -165,7 +192,9 @@ public class InvoiceController implements InvoiceApis {
     @DeleteMapping("/delete-invoice")
     @Override
     public JsonVO<String> deleteInvoice(String invoiceId) {
-        return null;
+        iinvoiceService.deleteInvoice( invoiceId);
+        invoiceService.deleteInvoiceItem(invoiceId);
+         return JsonVO.success("删除成功");
     }
 
 
