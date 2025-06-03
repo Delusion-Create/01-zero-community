@@ -24,12 +24,6 @@ public class PublicityDetailQuery extends PageQuery {
     @ApiModelProperty(value="公示ID", example = "102023040772260002",required = true)
     private  String pubId;
 
-    @ApiModelProperty(value="公示标题", example = "财务公开1",required = true)
-    private  String title;
-
-    @ApiModelProperty(value="公示类型 公共收益=100 规章制度=2000 政策相关=3000", example = "1000",required = true)
-    private  Integer pubType;
-
     @NotBlank
     @ApiModelProperty(value="小区id", example = "2023052267100146",required = true)
     private  String communityId;
