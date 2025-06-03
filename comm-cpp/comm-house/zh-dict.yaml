@@ -1,4 +1,4 @@
-﻿floor:
+floor:
     field:
         floor_id: 楼ID
         b_id: 业务ID
@@ -26,7 +26,7 @@ unit:
         summary: 获取单元
     query-community-unit:
         summary: 查询某小区的单元
-﻿user:
+user:
  query-all: 
   summary: 查询所有用户
  modify-user:
@@ -130,7 +130,7 @@ houseselect:
   floor_num: 楼栋号
   unit_num: 单元号
   layer_num: 楼层
-﻿car:
+car:
  query-by-cat_num:
   summary: 查询车辆信息
  get:
