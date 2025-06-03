@@ -8,6 +8,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.query.j5.community.property.PropertyDetailQuery;
 import com.zeroone.star.property.entity.PropertyRightRegistrationDetail;
+import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
 import com.zeroone.star.property.mapper.PropertyRightRegistrationDetailMapper;
 import com.zeroone.star.property.service.IPropertyDetailQueryService;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,8 @@ public class PropertyDetailQueryService extends ServiceImpl<PropertyRightRegistr
 
     @Resource
     MsPropertyMapper ms;
+    @Resource
+    PropertyDetailQueryMapper propertyDetailQueryMapper;
 
     /**
      * 获取房屋产权详情
@@ -45,11 +48,12 @@ public class PropertyDetailQueryService extends ServiceImpl<PropertyRightRegistr
         QueryWrapper<PropertyRightRegistrationDetail> wrapper=new QueryWrapper<>();
 
         //只有有效的才会被查询到
-        wrapper.eq("status_cd",0);
-        wrapper.eq("prr_id",query.getPrrId());
+        wrapper.eq("p.status_cd",0);
+        wrapper.eq("p.prr_id",query.getPrrId());
 
         //获得查询结果
-        Page<PropertyRightRegistrationDetail> result=baseMapper.selectPage(page,wrapper);
+//        Page<PropertyRightRegistrationDetail> result=baseMapper.selectPage(page,wrapper);
+         Page<PropertyRightRegistrationDetail> result= propertyDetailQueryMapper.selectById(page,wrapper);
         return  PageDTO.create(result, src -> ms.propertyRightRegistrationDetailToDTO(src));
     }
 }
