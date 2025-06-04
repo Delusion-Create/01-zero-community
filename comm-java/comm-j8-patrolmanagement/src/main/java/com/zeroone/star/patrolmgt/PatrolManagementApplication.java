@@ -17,3 +17,4 @@ public class PatrolManagementApplication {
         SpringApplication.run(PatrolManagementApplication.class, args);
     }
 }
+
