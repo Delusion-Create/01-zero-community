@@ -45,9 +45,9 @@
 /**
  * 示例传输对象
  */
-class preExpeRemDTO : public oatpp::DTO
+class ExpeRemDTO : public oatpp::DTO
 {
-	DTO_INIT(preExpeRemDTO, DTO);
+	DTO_INIT(ExpeRemDTO, DTO);
 	// 费用编号  1
 	API_DTO_FIELD_DEFAULT(String, feeId, ZH_WORDS_GETTER("experem.field.seq"));
 	// 房号/车辆/合同
@@ -63,11 +63,10 @@ class preExpeRemDTO : public oatpp::DTO
 /**
  * 示例分页传输对象
  */
-class preExpeRemPageDTO : public PageDTO<preExpeRemDTO::Wrapper>
+class ExpeRemPageDTO : public PageDTO<ExpeRemDTO::Wrapper>
 {
-	DTO_INIT(preExpeRemPageDTO, PageDTO<preExpeRemDTO::Wrapper>);
+	DTO_INIT(ExpeRemPageDTO, PageDTO<ExpeRemDTO::Wrapper>);
 };
-
 
 /**
  * 示例传输对象
@@ -111,6 +110,5 @@ class overExpeRemPageDTO : public PageDTO<overExpeRemDTO::Wrapper>
 {
 	DTO_INIT(overExpeRemPageDTO, PageDTO<overExpeRemDTO::Wrapper>);
 };
-
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_SAMPLE_DTO_

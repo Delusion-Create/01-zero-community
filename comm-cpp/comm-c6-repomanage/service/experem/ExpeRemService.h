@@ -24,11 +24,11 @@
 #include "domain/dto/experem/ExpeRemDTO.h"
 
 
-class preExpeRemService
+class ExpeRemService
 {
 public:
     // 分页查询经验移除相关数据
-    preExpeRemPageDTO::Wrapper listAll(const preExpeRemQuery::Wrapper& query);
+    ExpeRemPageDTO::Wrapper listAll(const ExpeRemQuery::Wrapper& query);
 
 };
 

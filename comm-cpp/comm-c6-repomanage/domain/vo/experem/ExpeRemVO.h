@@ -29,15 +29,15 @@
 /**
  * 示例显示JsonVO，用于响应给客户端的Json对象
  */
-class preExpeRemJsonVO : public JsonVO<preExpeRemDTO::Wrapper> {
-	DTO_INIT(preExpeRemJsonVO, JsonVO<preExpeRemDTO::Wrapper>);
+class ExpeRemJsonVO : public JsonVO<ExpeRemDTO::Wrapper> {
+	DTO_INIT(ExpeRemJsonVO, JsonVO<ExpeRemDTO::Wrapper>);
 };
 
 /**
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
-class preExpeRemPageJsonVO : public JsonVO<preExpeRemDTO::Wrapper> {
-	DTO_INIT(preExpeRemPageJsonVO, JsonVO<preExpeRemPageDTO::Wrapper>);
+class ExpeRemPageJsonVO : public JsonVO<ExpeRemPageDTO::Wrapper> {
+	DTO_INIT(ExpeRemPageJsonVO, JsonVO<ExpeRemPageDTO::Wrapper>);
 };
 
 

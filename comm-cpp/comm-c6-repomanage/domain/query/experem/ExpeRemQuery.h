@@ -28,9 +28,9 @@
 /**
  * 示例分页查询对象
  */
-class preExpeRemQuery : public PageQuery
+class ExpeRemQuery : public PageQuery
 {
-	DTO_INIT(preExpeRemQuery, PageQuery);
+	DTO_INIT(ExpeRemQuery, PageQuery);
 	// 房屋编号/合同名称
 	API_DTO_FIELD_DEFAULT(String, objName, ZH_WORDS_GETTER("experem.field.pId"));
 
@@ -47,8 +47,8 @@ class preExpeRemQuery : public PageQuery
 
 /*			费用提醒-2    */   
 /**
- * 示例分页查询对象
- */
+*示例分页查询对象
+*/
 class overExpeRemQuery : public PageQuery
 {
 	DTO_INIT(overExpeRemQuery, PageQuery);

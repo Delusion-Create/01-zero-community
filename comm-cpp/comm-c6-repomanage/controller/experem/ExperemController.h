@@ -8,16 +8,16 @@
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
-class preExperemController : public oatpp::web::server::api::ApiController
+class ExperemController : public oatpp::web::server::api::ApiController
 {
 	// 2 定义控制器访问入口
-	API_ACCESS_DECLARE(preExperemController);
+	API_ACCESS_DECLARE(ExperemController);
 	// 3 定义接口
 public:
 	// 3.1 定义查询接口描述
 	ENDPOINT_INFO(queryAll) {
 		// 定义接口描述和响应格式
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("experem.get.summary"), preExpeRemPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("experem.get.summary"), ExpeRemPageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
@@ -29,7 +29,7 @@ public:
 	// 3.2 定义查询接口处理
 	ENDPOINT(API_M_GET, "/reportmanage/experem/preExperemQuery", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(query, preExpeRemQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(query, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAll(query));
 	}
@@ -48,15 +48,15 @@ public:
 	// 3.2 定义导出接口处理
 	ENDPOINT(API_M_GET, "/reportmanage/experem/preExperemExport", exportAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
-		API_HANDLER_QUERY_PARAM(userQuery, preExpeRemQuery, queryParams);
+		API_HANDLER_QUERY_PARAM(userQuery, ExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果
 		return execExportAll(userQuery);
 	}
 private: 
 	// 3.3 演示分页查询数据
-	preExpeRemPageJsonVO::Wrapper execQueryAll(const preExpeRemQuery::Wrapper& query);
+	ExpeRemPageJsonVO::Wrapper execQueryAll(const ExpeRemQuery::Wrapper& query);
 	// 3.3 演示导出数据
-	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportAll(const preExpeRemQuery::Wrapper& query);
+	std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportAll(const ExpeRemQuery::Wrapper& query);
 
 };
 
@@ -117,7 +117,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "FileName", ZH_WORDS_GETTER("experem.field.FileName"), ZH_WORDS_GETTER("experem.query.FileNameExample"), true);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/reportmanage/experem/preExperemExport", export_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/experem/overExperemExport", export_experem, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, overExpeRemQuery, queryParams);
 		// 呼叫执行函数响应结果

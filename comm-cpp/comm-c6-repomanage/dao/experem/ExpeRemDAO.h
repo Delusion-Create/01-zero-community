@@ -26,7 +26,7 @@
 /**
  * 示例表数据库操作实现
  */
-class preExpeRemDAO : public BaseDAO
+class ExpeRemDAO : public BaseDAO
 {
 private:
 	//************************************
@@ -38,12 +38,12 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const preExpeRemQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder(const ExpeRemQuery::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数
-	uint64_t count(const preExpeRemQuery::Wrapper& query);
+	uint64_t count(const ExpeRemQuery::Wrapper& query);
 	// 分页查询费用提醒记录
-	std::list<preExpeRemDO> selectWithPage(const preExpeRemQuery::Wrapper& query);
+	std::list<ExpeRemDO> selectWithPage(const ExpeRemQuery::Wrapper& query);
 };
 
 

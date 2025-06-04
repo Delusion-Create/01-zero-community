@@ -63,7 +63,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(ExpeSumController);
 	ROUTER_SIMPLE_BIND(FeeRateController);
 	ROUTER_SIMPLE_BIND(ExpedetController);
-	ROUTER_SIMPLE_BIND(preExperemController);
+	ROUTER_SIMPLE_BIND(ExperemController);
 	ROUTER_SIMPLE_BIND(overExperemController);
 	ROUTER_SIMPLE_BIND(ArredetController);
 	ROUTER_SIMPLE_BIND(PaydetController);

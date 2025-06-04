@@ -22,15 +22,15 @@
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
-preExpeRemPageDTO::Wrapper preExpeRemService::listAll(const preExpeRemQuery::Wrapper& query)
+ExpeRemPageDTO::Wrapper ExpeRemService::listAll(const ExpeRemQuery::Wrapper& query)
 {
     // 构建返回对象
-    auto pages = preExpeRemPageDTO::createShared();
+    auto pages = ExpeRemPageDTO::createShared();
     pages->pageIndex = query->pageIndex;
     pages->pageSize = query->pageSize;
 
     // 查询数据总条数
-    preExpeRemDAO dao;
+    ExpeRemDAO dao;
     uint64_t count = dao.count(query);
     if (count <= 0)
     {
@@ -40,12 +40,12 @@ preExpeRemPageDTO::Wrapper preExpeRemService::listAll(const preExpeRemQuery::Wra
     // 分页查询数据
     pages->total = count;
     pages->calcPages();
-    std::list<preExpeRemDO> result = dao.selectWithPage(query);
+    std::list<ExpeRemDO> result = dao.selectWithPage(query);
 
     // 将DO转换成DTO
-    for (const preExpeRemDO& sub : result)
+    for (const ExpeRemDO& sub : result)
     {
-        auto dto = preExpeRemDTO::createShared();
+        auto dto = ExpeRemDTO::createShared();
         // 基础字段映射
         ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,
             feeName, FeeName,

@@ -3,7 +3,7 @@
 #ifndef _EXPEREM_DO_
 #define _EXPEREM_DO_
 #include "../DoInclude.h"
-class preExpeRemDO {
+class ExpeRemDO {
 private:
 
     // 房屋编号/合同名称
@@ -23,7 +23,7 @@ private:
     // 结束时间
     CC_SYNTHESIZE(int, endTime, EndTime);
 public:
-    preExpeRemDO() {
+    ExpeRemDO() {
         feeName = "";
         objName = "";
         link = "";
@@ -35,7 +35,7 @@ public:
     }
 };
 
-typedef std::shared_ptr<preExpeRemDO> PtrPreExpeRemDO;
+typedef std::shared_ptr<ExpeRemDO> PtrExpeRemDO;
 
 
 

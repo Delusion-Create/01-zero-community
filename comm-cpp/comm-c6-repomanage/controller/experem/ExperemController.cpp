@@ -31,21 +31,21 @@
 std::chrono::system_clock::time_point stringToTimePoint(const std::string& dateStr);
 long long daysDifference(const std::string& startDate);
 
-preExpeRemPageJsonVO::Wrapper preExperemController::execQueryAll(const preExpeRemQuery::Wrapper& query)
+ExpeRemPageJsonVO::Wrapper ExperemController::execQueryAll(const ExpeRemQuery::Wrapper& query)
 {
-    preExpeRemService service;
+    ExpeRemService service;
     auto result = service.listAll(query);
-    auto jvo = preExpeRemPageJsonVO::createShared();
+    auto jvo = ExpeRemPageJsonVO::createShared();
     jvo->success(result);
     return jvo;
 
     //return {};
 }
 
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> preExperemController::execExportAll(const preExpeRemQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ExperemController::execExportAll(const ExpeRemQuery::Wrapper& query)
 {
     // 定义一个Service
-    preExpeRemService service;
+    ExpeRemService service;
     // 查询数据
     auto result = service.listAll(query);
 

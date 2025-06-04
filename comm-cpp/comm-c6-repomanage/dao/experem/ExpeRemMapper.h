@@ -26,12 +26,12 @@
 /**
  * 费用提醒表字段匹配映射
  */
-class preExpeRemMapper : public Mapper<preExpeRemDO>
+class ExpeRemMapper : public Mapper<ExpeRemDO>
 {
 public:
-    preExpeRemDO mapper(ResultSet* resultSet) const override
+    ExpeRemDO mapper(ResultSet* resultSet) const override
     {
-        preExpeRemDO data;
+        ExpeRemDO data;
         data.setObjName(resultSet->getString("objName"));
         data.setLink(resultSet->getString("link"));
         data.setOwnerName(resultSet->getString("ownerName"));
@@ -43,12 +43,12 @@ public:
 /**
  * 费用提醒表字段匹配映射-创建智能指针对象
  */
-class PtrPreExpeRemMapper : public Mapper<PtrPreExpeRemDO>
+class PtrExpeRemMapper : public Mapper<PtrExpeRemDO>
 {
 public:
-    PtrPreExpeRemDO mapper(ResultSet* resultSet) const override
+    PtrExpeRemDO mapper(ResultSet* resultSet) const override
     {
-        auto data = std::make_shared<preExpeRemDO>();
+        auto data = std::make_shared<ExpeRemDO>();
         data->setObjName(resultSet->getString("objName"));
         data->setLink(resultSet->getString("link"));
         data->setOwnerName(resultSet->getString("ownerName"));

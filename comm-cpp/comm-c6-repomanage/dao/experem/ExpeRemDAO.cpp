@@ -27,7 +27,7 @@
  * @param params SQL参数集合
  * @return 拼接好的条件SQL（WHERE部分）
  */
-std::string preExpeRemDAO::queryConditionBuilder(const preExpeRemQuery::Wrapper& query, SqlParams& params)
+std::string ExpeRemDAO::queryConditionBuilder(const ExpeRemQuery::Wrapper& query, SqlParams& params)
 {
     std::stringstream sqlCondition;
     sqlCondition << " WHERE t.state = '2008001' AND t.status_cd = '0'";
@@ -60,7 +60,7 @@ std::string preExpeRemDAO::queryConditionBuilder(const preExpeRemQuery::Wrapper&
  * @param query 查询条件对象
  * @return 记录数量
  */
-uint64_t preExpeRemDAO::count(const preExpeRemQuery::Wrapper& query)
+uint64_t ExpeRemDAO::count(const ExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
     std::string sql =
@@ -87,7 +87,7 @@ uint64_t preExpeRemDAO::count(const preExpeRemQuery::Wrapper& query)
  * @param query 查询条件对象，包含分页信息
  * @return 费用提醒记录列表，以ExpeRemDO对象表示
  */
-std::list<preExpeRemDO> preExpeRemDAO::selectWithPage(const preExpeRemQuery::Wrapper& query)
+std::list<ExpeRemDO> ExpeRemDAO::selectWithPage(const ExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
     std::string sql =
@@ -111,8 +111,8 @@ std::list<preExpeRemDO> preExpeRemDAO::selectWithPage(const preExpeRemQuery::Wra
     sql += " LIMIT " + std::to_string((pageIndex - 1) * pageSize) + "," + std::to_string(pageSize);
 
     // 执行查询
-    preExpeRemMapper mapper;
-    return sqlSession->executeQuery<preExpeRemDO>(sql, mapper, params);
+    ExpeRemMapper mapper;
+    return sqlSession->executeQuery<ExpeRemDO>(sql, mapper, params);
 }
 
 
@@ -195,6 +195,6 @@ std::list<overExpeRemDO> overExpeRemDAO::selectWithPage(const overExpeRemQuery::
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
 	// 执行查询
-	overExpeRemMapper mapper;
+    overExpeRemMapper mapper;
 	return sqlSession->executeQuery<overExpeRemDO>(sql, mapper, params);
 }
