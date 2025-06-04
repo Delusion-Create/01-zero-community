@@ -25,7 +25,7 @@ public class AddRouteDTO {
     private String routeName;
 
     @NotBlank(message = "检查项数量不能为空且长度必须大于0")
-    @ApiModelProperty(value = "检查项的数量", example = "1", required = true)
+    @ApiModelProperty(value = "顺序", example = "1", required = true)
     private String seq;
 
     @NotBlank(message = "小区id不能为空且长度必须大于0")
