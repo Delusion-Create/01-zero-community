@@ -6,9 +6,7 @@ import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
 import com.zeroone.star.project.vo.JsonVO;
 
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteNameDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.zhangyvsen_RouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -53,7 +51,7 @@ public interface RouteApis {
      * @param query 查询对象 查询条件为空查询所有
      * @return 查询结果
      */
-    JsonVO<PageDTO<RouteDTO>> queryRouteList(RouteQuery query);
+    JsonVO<PageDTO<zhangyvsen_RouteDTO>> queryRouteList(RouteQuery query);
     /**
      *按照名称查询巡检路线
      * @param

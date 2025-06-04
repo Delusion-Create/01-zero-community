@@ -48,6 +48,5 @@ public class RouteDTO extends AddRouteDTO{
     @ApiModelProperty(value = "备注", example = "无")
     private String remark;
 
-    //@ApiModelProperty(value = "Route_ID", example = "502024021607110704", required = true)
-    //private String inspectionRouteId;
+
 }
