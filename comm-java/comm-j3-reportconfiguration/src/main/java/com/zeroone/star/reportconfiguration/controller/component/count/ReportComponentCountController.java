@@ -94,9 +94,9 @@ public class ReportComponentCountController implements ReportComponentCountApis 
     }
     
     @ApiOperation(value = "删除报表组件底层统计")
-    @DeleteMapping("/remove-count")
+    @DeleteMapping("/remove-count/{footerID}")
     @Override
-    public JsonVO<String> removeCount(String footerID) {
+    public JsonVO<String> removeCount(@PathVariable String footerID) {
         // 调用Service层方法删除数据
         boolean success = countService.deleteCondition(footerID);
         
