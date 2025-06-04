@@ -336,7 +336,10 @@ function openEditDialog({ mode, row }: OpenDialogParams) {
 	};
 
 	/** 弹框组件所需的变量 */
-	const props = editFormProps;
+	const props = {
+		form: isEdit.value ? testEditProps.form : cloneDeep(row),
+		defaultValues: cloneDeep(row),
+	};
 
 	/** 重置对象 */
 	const defaultValues = props.defaultValues;
