@@ -7,11 +7,359 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
+import { transformI18n } from "@/plugins/i18n";
+import { title } from "process";
+
+interface 报表管理_数据统计 {
+	房屋: string;
+	业主: string;
+	欠费: string;
+	实收: string;
+	物业费: string;
+	押金: string;
+	停车费: string;
+	煤气费: string;
+	取暖费: string;
+	维修费: string;
+	服务费: string;
+	其他: string;
+	水费: string;
+	电费: string;
+	租金: string;
+	公摊费: string;
+}
+
+const tableDataItem: 报表管理_数据统计 = {
+	房屋: "20250530-112725-101",
+	业主: "20250530业主(13555555555)",
+	欠费: "1000",
+	实收: "0",
+	物业费: "111.00",
+	押金: "0",
+	停车费: "0",
+	煤气费: "0",
+	取暖费: "0",
+	维修费: "0",
+	服务费: "0",
+	其他: "0",
+	水费: "0",
+	电费: "0",
+	租金: "0",
+	公摊费: "0",
+};
+
+/** 表格数据 */
+const tableData = ref<报表管理_数据统计[]>(
+	Array(35)
+		.fill(null)
+		.map(() => ({ ...tableDataItem })),
+);
+// 表格列配置
+const columns = ref<TableColumnList>([
+	{
+		label: "房屋",
+		prop: "房屋",
+		width: 60,
+		fixed: true,
+	},
+	{
+		label: "业主",
+		prop: "业主",
+		width: 120,
+	},
+	{
+		label: "欠费",
+		prop: "欠费",
+		width: 160,
+	},
+	{
+		label: "实收",
+		prop: "实收",
+		width: 120,
+	},
+	{
+		label: "物业费",
+		prop: "物业费",
+		width: 180,
+	},
+	{
+		label: "押金",
+		prop: "押金",
+		width: 180,
+	},
+	{
+		label: "停车费",
+		prop: "停车费",
+		width: 100,
+	},
+	{
+		label: "煤气费",
+		prop: "结束时间",
+		width: 80,
+	},
+	{
+		label: "取暖费",
+		prop: "取暖费",
+		width: 80,
+	},
+	{
+		label: "服务费",
+		prop: "服务费",
+		width: 80,
+	},
+	{
+		label: "其他",
+		prop: "其他费",
+		width: 80,
+	},
+	{
+		label: "水费",
+		prop: "水费",
+		width: 80,
+	},
+	{
+		label: "电费",
+		prop: "电费",
+		width: 80,
+	},
+	{
+		label: "租金",
+		prop: "租金",
+		width: 80,
+	},
+	{
+		label: "公摊费",
+		prop: "公摊费",
+		width: 80,
+	},
+	// {
+	// 	label: transformI18n($t("table.operation")),
+	// 	minWidth: 240,
+	// 	fixed: "right",
+	// 	slot: "operation",
+	// },
+]);
+
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
+/** 表格配置 */
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps,
+	data: tableData.value,
+	columns: [],
+	pagination: pagination.value,
+});
+
+// 表格操作栏组件配置
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "欠费明细表",
+	columns: columns.value,
+});
+
+interface 报表管理_费用明细表_VO {
+	费用大类?: string;
+	填写房屋编号?: string;
+	开始事件?: string;
+	结束时间?: string;
+	小区?: string;
+	填写业主名称?: string;
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报表管理_费用明细表_VO = {
+	费用大类: "",
+	填写房屋编号: "",
+	开始事件: "",
+	结束时间: "",
+	小区: "",
+	填写业主名称: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//费用大类
+	{
+		label: transformI18n($t("费用大类")),
+		prop: "费用大类",
+		valueType: "select",
+		options: [
+			{
+				label: "物业费",
+				value: "物业费",
+			},
+			{
+				label: "押金",
+				value: "押金",
+			},
+			{
+				label: "停车费",
+				value: "停车费",
+			},
+			{
+				label: "煤气费",
+				value: "煤气费",
+			},
+			{
+				label: "服务费",
+				value: "服务费",
+			},
+			{
+				label: "其他",
+				value: "其他",
+			},
+			{
+				label: "水费",
+				value: "水费",
+			},
+			{
+				label: "电费",
+				value: "电费",
+			},
+			{
+				label: "公摊费",
+				value: "公摊费",
+			},
+			{
+				label: "系统费用",
+				value: "系统费用",
+			},
+			{
+				label: "租金",
+				value: "租金",
+			},
+		],
+	},
+	//房屋编号
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		prop: "填写房屋编号",
+		valueType: "input",
+	},
+	// 开始时间
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.startTime")),
+		prop: "开始时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+	// 结束时间
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.endTime")),
+		prop: "结束时间",
+		valueType: "date-picker",
+		fieldProps: {
+			type: "datetime",
+			valueFormat: "YYYY-MM-DD HH:mm:ss",
+			format: "YYYY-MM-DD HH:mm:ss",
+		},
+	},
+	//小区
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.cell")),
+		prop: "小区",
+		valueType: "select",
+		options: [
+			{
+				label: "小区1",
+				value: "小区1",
+			},
+			{
+				label: "小区2",
+				value: "小区2",
+			},
+			{
+				label: "小区3",
+				value: "小区3",
+			},
+		],
+	},
+	//业主名称
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
+		prop: "填写业主名称",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+async function handleSearch() {
+	console.log("搜索");
+}
 </script>
 
 <template>
 	<section class="index-root">
-		<h2>数据统计</h2>
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleReSearch" />
+
+		<!-- {{ plusSearchModel }} -->
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
+			</template>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
+					<template #operation="{}">
+						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 
