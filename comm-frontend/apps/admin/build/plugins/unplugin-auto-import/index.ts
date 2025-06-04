@@ -122,7 +122,8 @@ export default AutoImport({
 		// 配置
 		{ glob: "src/config/**/*" },
 		// 组合式api
-		{ glob: "src/composables/**/*", types: true },
+		// 警告 这里手动忽略 use-request/useRequestIn01s 目录下的文件 避免出现重复导入
+		{ glob: "src/composables/**/*,!src/composables/use-request/useRequestIn01s/**/*", types: true },
 		/**
 		 * 手动导入 组件内部对外暴露出来的类型
 		 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
