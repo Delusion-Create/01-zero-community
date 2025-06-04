@@ -106,8 +106,8 @@ public class RouteController implements RouteApis {
     @ApiOperation( value = "获取巡检路线名称列表")
     @GetMapping("/query-name-rout")
     @Override
-    public JsonVO<List<String>> queryRouteNameList(String communityId) {
+    public JsonVO<List<String>> queryRouteNameList(RouteNameQuery query) {
 
-        return JsonVO.success(queryRouteService.listRouteName(new RouteNameQuery(communityId)));
+        return JsonVO.success(queryRouteService.listRouteName(query));
     }
 }
