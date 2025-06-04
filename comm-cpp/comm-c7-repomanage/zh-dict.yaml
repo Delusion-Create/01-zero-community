@@ -61,7 +61,7 @@ owner-payment-detail:
  field:
   ownerName: 业主
   roomName: 房屋编号
-  configId: 费用项目
+  configName: 费用项目
   pfMonth: 不同月份费用
   totalAmount: 合计费用
   receivableAmount: 应收费用
@@ -73,12 +73,8 @@ owner-payment-export:
  export:
   summary: 导出业主缴费明细
  field:
-  fileName: 文件名称
-  fileType: 文件类型
-  downloadUserName: 下载人
-  createTime: 下载时间
-  statusCd: 状态
-  remark: 备注
+  month: 月
+  sheet: 业主缴费明细表
 
 # cba
 analysis-arrears:
@@ -121,6 +117,8 @@ Unrepair:
  get:
   summary: 报修未完成
   export: 导出
+  summary: 报修未完成分页查询
+  export: 导出报修未完成
 
 # hjjrepair_report:
 dissatisfied-repair:
@@ -186,6 +184,22 @@ depositReport:
   number: 组编号
  option:
   title: 选项标题
+  title: 选项标题
+ export:
+    summary: 导出押金报表
+
+ #kiki30
+repair-report-fee:
+ get:
+  summary: 获取报修收费分页列表
+ export: 
+  summary: 导出报修收费列表
+ field:
+  date: 报修日期
+  name: 报修人
+  phone: 报修人电话
+  location: 报修地点
+  repairId: 报修单号
 
 alex:
  community:

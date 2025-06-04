@@ -18,10 +18,10 @@ std::string OwnerPaymentDAO::queryConditionBuilder(const OwnerPaymentQuery::Wrap
 		sqlCondition << " and t.fee_type_cd=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeCd.getValue(""));
 	}
-	if (query->configId) {
+	if (query->configName) {
 
-		sqlCondition << " and t.config_id=? ";
-		SQLPARAMS_PUSH(params, "i", int, query->configId.getValue(0));
+		sqlCondition << " and pfc.fee_name=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->configName.getValue(""));
 	}
 	if (query->pfYear) {
 
@@ -30,7 +30,7 @@ std::string OwnerPaymentDAO::queryConditionBuilder(const OwnerPaymentQuery::Wrap
 	}
 	if (query->roomName) {
 
-		sqlCondition << " and roomName=? ";
+		sqlCondition << " and concat(ff.floor_num, '-', bu.unit_num, '-', br.room_num)=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->roomName.getValue(""));
 	}
 	return sqlCondition.str();
@@ -45,6 +45,8 @@ uint64_t OwnerPaymentDAO::count(const OwnerPaymentQuery::Wrapper& query)
 		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "
 		"left join pay_fee_attrs pfa2 on t.fee_id = pfa2.fee_id and pfa2.community_id = t.community_id and pfa2.spec_cd = '390002' and pfa2.status_cd = '0' "
 		"inner join pay_fee_config pfc on t.config_id = pfc.config_id and pfc.community_id = t.community_id and pfc.status_cd = '0' "
+		"inner join pay_fee_detail pfd on t.fee_id = pfd.fee_id and pfd.community_id = t.community_id and pfd.status_cd = '0' "
+		"inner join pay_fee_detail_month pfdm on t.fee_id = pfdm.fee_id and pfdm.community_id = t.community_id and pfdm.status_cd = '0' and pfd.detail_id = pfdm.detail_id "
 		"LEFT JOIN building_room br on t.payer_obj_id = br.room_id and t.payer_obj_type = '3333' and br.status_cd = '0' "
 		"LEFT JOIN building_unit bu on br.unit_id = bu.unit_id and bu.status_cd = '0' "
 		"LEFT JOIN f_floor ff on bu.floor_id = ff.floor_id and ff.status_cd = '0' "
@@ -64,7 +66,7 @@ std::list<OwnerPaymentDO> OwnerPaymentDAO::selectWithPage(const OwnerPaymentQuer
 	SqlParams params;
 	string sql = "select t.community_id communityId,pfa.value ownerId, pfa1.value ownerName,pfc.fee_name feeName,pfa2.value importFeeName,t.config_id configId,t.fee_id feeId, "
 		"concat(ff.floor_num, '-', bu.unit_num, '-', br.room_num) roomName, t.payer_obj_type payerObjType, oc.car_num carNum,con.contract_code contractCode, "
-		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount,pfdm.detail_year detailYear, pfdm.detail_month detailMonth "
+		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount, pfdm.detail_year detailYear, pfdm.detail_month detailMonth,t.fee_type_cd feeType_Cd "
 		"from pay_fee t "
 		"inner join pay_fee_attrs pfa on t.fee_id = pfa.fee_id and pfa.community_id = t.community_id and pfa.spec_cd = '390007' and pfa.status_cd = '0' "
 		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "
@@ -98,7 +100,7 @@ std::list<OwnerPaymentDO> OwnerPaymentDAO::listAllDO()
 {
 	string sql = "select t.community_id communityId,pfa.value ownerId, pfa1.value ownerName,pfc.fee_name feeName,pfa2.value importFeeName,t.config_id configId,t.fee_id feeId, "
 		"concat(ff.floor_num, '-', bu.unit_num, '-', br.room_num) roomName, t.payer_obj_type payerObjType, oc.car_num carNum,con.contract_code contractCode, "
-		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount,pfdm.detail_year detailYear, pfdm.detail_month detailMonth "
+		"pfd.receivable_amount receivableAmount, pfd.received_amount receivedAmount, pfd.payable_amount payableAmount,pfdm.detail_year detailYear, pfdm.detail_month detailMonth,t.fee_type_cd feeType_Cd  "
 		"from pay_fee t "
 		"inner join pay_fee_attrs pfa on t.fee_id = pfa.fee_id and pfa.community_id = t.community_id and pfa.spec_cd = '390007' and pfa.status_cd = '0' "
 		"inner join pay_fee_attrs pfa1 on t.fee_id = pfa1.fee_id and pfa1.community_id = t.community_id and pfa1.spec_cd = '390008' and pfa1.status_cd = '0' "

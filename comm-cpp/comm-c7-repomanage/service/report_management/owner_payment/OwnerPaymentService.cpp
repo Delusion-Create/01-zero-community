@@ -26,22 +26,23 @@ OwnerPaymentPageDTO::Wrapper OwnerPaymentService::listOwnerPayment(const OwnerPa
 		for (OwnerPaymentDO sub : result)
 		{
 			auto dto = OwnerPaymentDetailDTO::createShared(); 
-			ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, ownerName, OwnerName, roomName, RoomName, configId, ConfigId,
+			ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, ownerName, OwnerName, roomName, RoomName, configName, ConfigName,
 				 totalAmount, TotalAmount, receivableAmount, ReceivableAmount, receivedAmount, ReceivedAmount);
-			dto->pfMonth = [&sub]() -> oatpp::List<oatpp::data::mapping::type::Float32> {
-				auto result = oatpp::List<oatpp::data::mapping::type::Float32>::createShared();
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth1()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth2()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth3()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth4()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth5()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth6()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth7()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth8()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth9()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth10()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth11()));
-				result->push_back(oatpp::data::mapping::type::Float32(sub.getPfMonth12()));
+			dto->pfMonth = [&sub]() -> oatpp::List<oatpp::Float32> {
+				auto result = oatpp::List<oatpp::Float32>::createShared();
+				//result->push_back(sub.getPfMonth1() ? oatpp::Float32(sub.getPfMonth1()) : oatpp::Float32(0.0f));
+				result->push_back(oatpp::Float32(sub.getPfMonth1()));
+				result->push_back(oatpp::Float32(sub.getPfMonth2()));
+				result->push_back(oatpp::Float32(sub.getPfMonth3()));
+				result->push_back(oatpp::Float32(sub.getPfMonth4()));
+				result->push_back(oatpp::Float32(sub.getPfMonth5()));
+				result->push_back(oatpp::Float32(sub.getPfMonth6()));
+				result->push_back(oatpp::Float32(sub.getPfMonth7()));
+				result->push_back(oatpp::Float32(sub.getPfMonth8()));
+				result->push_back(oatpp::Float32(sub.getPfMonth9()));
+				result->push_back(oatpp::Float32(sub.getPfMonth10()));
+				result->push_back(oatpp::Float32(sub.getPfMonth11()));
+				result->push_back(oatpp::Float32(sub.getPfMonth12()));
 				return result;
 				}();
 			pages->addData(dto);
