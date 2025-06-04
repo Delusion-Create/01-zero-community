@@ -107,6 +107,7 @@ defineExpose({
 </script>
 
 <template>
+	<!-- 为了占四个字符以上的label好看点，配置label宽度 :label-width="90" -->
 	<PlusForm
 		ref="plusFormRef"
 		v-model="form"
@@ -115,6 +116,7 @@ defineExpose({
 		:default-values="defaultValues"
 		:columns="plusFormColumnsComputed"
 		:rules="plusFormRules"
+		:label-width="90"
 	/>
 </template>
 
