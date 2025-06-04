@@ -22,3 +22,12 @@ blue:
   submit: 缴费方式
   submittime: 缴费时间
   beginsubmittime: 缴费起始时间
+  applicant: 申请人
+  Reviewers: 审核人
+  Housenumber: 房屋编号
+  Applicationstarttime: 申请开始时间
+  Applicatioendtime: 申请结束时间
+  Expense_object: 费用对象
+  Amount_Due: 应付金额
+  Refund_status: 退款情况
+  operatedd: 操作

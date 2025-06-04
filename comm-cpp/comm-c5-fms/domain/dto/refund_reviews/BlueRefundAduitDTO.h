@@ -33,14 +33,26 @@ class ReviewDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, detail_id, ZH_WORDS_GETTER("blue.refundauditlist.detail_id"));
 	// 费用类型
 	API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("blue.refundauditlist.fee_type_cd"));
+	// 费用对象
+	API_DTO_FIELD_DEFAULT(String, Expense_object, ZH_WORDS_GETTER("blue.refundauditlist.Expense_object"));
 	// 付费周期
 	API_DTO_FIELD_DEFAULT(Int64, cycles, ZH_WORDS_GETTER("blue.refundauditlist.cycles"));
+	// 应付金额
+	API_DTO_FIELD_DEFAULT(String, Amount_Due, ZH_WORDS_GETTER("blue.refundauditlist.Amount_Due"));
 	//申请时间
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("blue.refundauditlist.create_time"));
 	//退费原因
 	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("blue.refundauditlist.reason"));
+	//申请人
+	API_DTO_FIELD_DEFAULT(String, applicant, ZH_WORDS_GETTER("blue.refundauditlist.applicant"));
 	//审核状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("blue.refundauditlist.state"));
+	//审核人
+	API_DTO_FIELD_DEFAULT(String, Reviewers, ZH_WORDS_GETTER("blue.refundauditlist.Reviewers"));
+	//退款情况
+	API_DTO_FIELD_DEFAULT(String, Refund_status, ZH_WORDS_GETTER("blue.refundauditlist.Refund_status"));
+	//操作
+	API_DTO_FIELD_DEFAULT(String, operatedd, ZH_WORDS_GETTER("blue.refundauditlist.operatedd"));
 };
 class ReviewPageDTO : public PageDTO<ReviewDTO::Wrapper>
 {

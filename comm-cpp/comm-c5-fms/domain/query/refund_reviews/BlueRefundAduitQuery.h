@@ -46,6 +46,31 @@ class FeeReviewQuery : public PageQuery
 	DTO_FIELD_INFO(status) {
 		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.status");
 	}
+	// 申请人
+	DTO_FIELD(String, applicant);
+	DTO_FIELD_INFO(applicant) {
+		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.applicant");
+	}
+	// 审核人
+	DTO_FIELD(String, Reviewers);
+	DTO_FIELD_INFO(Reviewers) {
+		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.Reviewers");
+	}
+	// 房屋编号
+	DTO_FIELD(String, Housenumber);
+	DTO_FIELD_INFO(Housenumber) {
+		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.Housenumber");
+	}
+	// 申请开始时间
+	DTO_FIELD(String, Applicationstarttime);
+	DTO_FIELD_INFO(Applicationstarttime) {
+		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.Applicationstarttime");
+	}
+	// 申请结束时间
+	DTO_FIELD(String, Applicatioendtime);
+	DTO_FIELD_INFO(Applicatioendtime) {
+		info->description = ZH_WORDS_GETTER("blue.refundaduitlist.Applicatioendtime");
+	}
 };
 //获取缴费历史列表
 class FeeHistoryQuery : public PageQuery
