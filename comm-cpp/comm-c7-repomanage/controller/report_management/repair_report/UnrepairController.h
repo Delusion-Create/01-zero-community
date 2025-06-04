@@ -16,15 +16,16 @@ public:
 	// 3.1 定义分页查询接口描述
 	ENDPOINT_INFO(queryAll) {
 		//定义接口描述和响应格式
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Unrepair.get.summary"),UnrepairPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("Unrepair.get.query"), UnrepairPageJsonVO::Wrapper);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "N", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), NULL, true);
+		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), NULL, false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/repair-report/unrepair-summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-management/repair-report/unrepair-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -38,12 +39,13 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "repairStartDate", ZH_WORDS_GETTER("Unrepair.repairStartDate"), "N", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "repairEndDate", ZH_WORDS_GETTER("Unrepair.repairEndDate"), "N", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), NULL, true);
+		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), NULL, false);
 	}
 
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/repair-report/unreport-export", exportUnrepair, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/repair-management//repair-report/unrepair-export", exportUnrepair, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(UserQuery, UnrepairQuery, queryParams);
 		// 呼叫执行函数响应结果

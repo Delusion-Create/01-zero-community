@@ -116,21 +116,18 @@ repair_report:
 
 # qiu
 Unrepair:
+ communityId: 小区ID
  repairId: 订单号
- StartDate: 报修开始日期
+ createTime: 报修开始日期
  repairName: 报修人
- repairTel: 报修电话
- repairLocated: 报修位置
- NowRepairName: 当前处理人
- endDate: 结单时间
+ tel: 报修电话
+ repairObjName: 报修位置
+ staffName: 当前处理人
+ endTime: 结单时间
  state: 订单状态
- repairStartDate: 报修开始时间
- repairEndDate: 报修结束时间
  get:
-  summary: 报修未完成分页查询
+  query: 报修未完成分页查询
   export: 导出报修未完成
-
-
 # hjjrepair_report:
 dissatisfied-repair:
  get: 
