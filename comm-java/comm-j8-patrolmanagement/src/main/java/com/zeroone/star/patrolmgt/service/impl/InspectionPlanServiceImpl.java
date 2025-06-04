@@ -33,8 +33,9 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     }
 
     @Override
-    public void updateInspectionPlan(InspectionPlanDTO inspectionPlanDTO) {
+    public void updateInspectionPlan(String inspectionPlanId, InspectionPlanDTO inspectionPlanDTO) {
         InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlan.class);
+        plan.setInspectionPlanId(inspectionPlanId);
         inspectionPlanMapper.updateById(plan);
         InspectionPlanStaff staff = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlanStaff.class);
         LambdaQueryWrapper<InspectionPlanStaff> wrapper = new LambdaQueryWrapper<InspectionPlanStaff>()
@@ -46,17 +47,17 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     }
 
     @Override
-    public void removeInspectionPlan(String id) {
-        inspectionPlanMapper.deleteById(id);
+    public void removeInspectionPlan(String inspectionPlanId) {
+        inspectionPlanMapper.deleteById(inspectionPlanId);
         LambdaQueryWrapper<InspectionPlanStaff> wrapper = new LambdaQueryWrapper<InspectionPlanStaff>()
-                .eq(InspectionPlanStaff::getInspectionPlanId, id);
+                .eq(InspectionPlanStaff::getInspectionPlanId, inspectionPlanId);
         inspectionPlanStaffMapper.delete(wrapper);
     }
 
     @Override
-    public void updateInspectionPlanState(String id, String state) {
+    public void updateInspectionPlanState(String inspectionPlanId, String state) {
         LambdaUpdateWrapper<InspectionPlan> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(InspectionPlan::getInspectionPlanId, id)
+        wrapper.eq(InspectionPlan::getInspectionPlanId, inspectionPlanId)
                 .set(InspectionPlan::getState, state);
         inspectionPlanMapper.update(null, wrapper);
     }
