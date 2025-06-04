@@ -20,7 +20,7 @@ public://定义接口
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "batchId", ZH_WORDS_GETTER("cancellationfee.field.batchId"), "122025051547630128", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("cancellationfee.field.state"), "2006001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("cancellationfee.field.state"), ZH_WORDS_GETTER("cancellationfee.state.2006001"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "createUserName", ZH_WORDS_GETTER("cancellationfee.field.createUserName"), "wuwx", false);
 	}
 	//定义查询接口处理

@@ -301,19 +301,25 @@ cancellationfee:
   apply: 申请取消
   apply_state: 待审核
   audit: 审核取消
+  audit_approve: 同意
   audit_refuse: 拒绝
  put:
   summary: 修改一条示例数据
+ state:
+  2006001: 正常
+  2007001: 申请取消
+  2008001: 审核通过
+  2009001: 审核失败
  field:
-  batchId: 批次id
+  batchId: 批次号
   communityId: 小区id
   createUserId: 创建人id
-  createUserName: 创建人姓名
-  createTime: 创建时间
+  createUserName: 创建员工
+  createTime: 时间
   statusCd: 数据状态
-  state: 当前状态(2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败)
-  msg: 审核说明
-  remark: 备注
+  state: 审核状态
+  msg: 取消原因
+  remark: 审核意见
 
 payremind:
  get:
