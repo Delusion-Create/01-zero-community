@@ -20,6 +20,14 @@ inline std::string SupRecepitDAO::queryConditionBuilder(const SupRecepitQuery::W
 		sqlCondition << " AND fr.obj_type =?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeDetail.getValue({}));
 	}
+	if (query->startTime) {
+		sqlCondition << " AND frd.start_time >=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->startTime.getValue({}));
+	}
+	if (query->endTime) {
+		sqlCondition << " AND frd.end_time <=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->endTime.getValue({}));
+	}
 	return sqlCondition.str();
 }
 

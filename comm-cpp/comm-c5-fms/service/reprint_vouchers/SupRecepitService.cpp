@@ -3,6 +3,7 @@
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 #include"dao/reprint_vouchers/SupRecepitDAO.h"
+#include"../comm-c5-fms//controller/reprint_vouchers//SupRecepitController.h"
 
 std::string SupRecepitService::roomName(list<SupRecepitForRoomDO> roomlist) {
 	std::string result("");
