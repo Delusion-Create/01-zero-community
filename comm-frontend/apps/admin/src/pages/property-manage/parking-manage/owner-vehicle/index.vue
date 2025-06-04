@@ -8,8 +8,8 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type OwnerVehicleFormProps, defaultForm } from "./components/form";
-import OwnerVehicleForm from "./components/form.vue"; //？
+import { type OwnerVehicleFormProps, defaultForm } from "./components/editForm";
+import OwnerVehicleForm from "./components/editForm.vue";
 const OwnerVehicleFormInstance = ref<InstanceType<typeof OwnerVehicleForm> | null>(null);
 
 interface 业主车辆_列表数据 {
@@ -288,11 +288,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			车类型: "家用小汽车",
 			颜色: "白色",
 			车牌类型: "内部车",
-			开始时间: "2025-06-01",
-			结束时间: "2025-06-03",
-			业主: "20250530业主",
-			车位: "56-12",
-			业主车辆: "是",
+			起租时间: "2025-06-01",
+			结租时间: "2025-06-03",
 			备注: "测试",
 		},
 		// @ts-ignore
@@ -373,7 +370,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+				<ElButton type="primary">
 					{{ transformI18n($t("common.buttons.add")) }}
 				</ElButton>
 				<ElButton type="primary">
