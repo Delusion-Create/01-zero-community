@@ -93,7 +93,7 @@ supplementrecepit:
   receviableamount: 总金额
   starttime: 开始时间
   createtime: 创建时间
-  endtimr: 截止时间
+  endtime: 截止时间
   needpay: 应收金额
   pay: 实收金额
   recepitPayId: 支付订单id

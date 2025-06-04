@@ -24,6 +24,16 @@ class SupRecepitQuery : public PageQuery {
 	DTO_FIELD_INFO(feeTypeDetail) {
 		info->description = ZH_WORDS_GETTER("supplementrecepit.field.feetypedetail");
 	}
+	//开始时间
+	DTO_FIELD(String, startTime);
+	DTO_FIELD_INFO(startTime) {
+		info->description = ZH_WORDS_GETTER("supplementrecepit.field.starttime");
+	}
+	//结束时间
+	DTO_FIELD(String, endTime);
+	DTO_FIELD_INFO(endTime) {
+		info->description = ZH_WORDS_GETTER("supplementrecepit.field.endtime");
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)

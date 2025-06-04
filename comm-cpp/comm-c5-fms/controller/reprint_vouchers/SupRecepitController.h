@@ -27,6 +27,8 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		API_DEF_ADD_QUERY_PARAMS(String, "recepitId", ZH_WORDS_GETTER("supplementrecepit.filed.recepitid"), "832025051582830021", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "message", ZH_WORDS_GETTER("supplementrecepit.filed.message"), "001-1-101", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeDetail", ZH_WORDS_GETTER("supplementrecepit.filed.feetype"), ZH_WORDS_GETTER("supplementrecepit.filed.feetypedetail"), false);
+		API_DEF_ADD_QUERY_PARAMS(String, "startTime", ZH_WORDS_GETTER("supplementrecepit.filed.starttime"), "2025-06-04", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("supplementrecepit.filed.endtime"), "2025-06-04", false);
 	}
 	// 定义查询补打收据接口处理
 	ENDPOINT(API_M_GET, "/reprint/get-reprintlist", querySupRecepit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -59,6 +61,7 @@ class SupRecepitController : public oatpp::web::server::api::ApiController {
 		// 呼叫执行函数响应结果
 		return execExportSupRecepit2(recepitId);
 	}
+
 private:
 	SupRecepitPageJsonVO::Wrapper execQuerySupRecepit(const SupRecepitQuery::Wrapper& query);
 	std::shared_ptr<OutgoingResponse> execExportSupRecepit(const String& id);
