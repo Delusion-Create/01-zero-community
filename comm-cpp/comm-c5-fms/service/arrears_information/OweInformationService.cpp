@@ -25,7 +25,7 @@ OweInformationPageDTO::Wrapper OweInformationService::listAll(const OweInformati
 		auto dto = OweInformationDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owe_id, Owe_Id);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, payer_obj_name, Payer_Obj_Name);
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_id, Owner_Id);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_name, Owner_Name);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_tel, Owner_Tel);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, create_time, Create_Time);
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, deadline_time, Deadline_Time);
@@ -54,7 +54,7 @@ std::list<OweInformationDTO::Wrapper> OweInformationService::getTtoData()
 		auto dto = OweInformationDTO::createShared();
 		dto->owe_id = doo.getOwe_Id();
 		dto->payer_obj_name = doo.getPayer_Obj_Name();
-		dto->owner_id = doo.getOwner_Id();
+		dto->owner_name = doo.getOwner_Name();
 		dto->owner_tel = doo.getOwner_Tel();
 		dto->create_time = doo.getCreate_Time();
 		dto->deadline_time = doo.getDeadline_Time();

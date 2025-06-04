@@ -243,14 +243,14 @@ owe:
   lou: 101楼栋
   uu: 1单元
   rr: 101-1房间
-  owe_id: 欠费编号
+  owe_id: 编号
   payer_obj_name: 收费对象
-  owner_id: 业主编号
+  owner_id: 业主名称
   owner_tel: 手机号
   create_time: 开始时间
   deadline_time: 结束时间
   bill_amount_owed: 合计
-  fee_end_time: 跟新时间
+  fee_end_time: 更新时间
   DTOList: 欠费列表
   total: 总数
   building: 楼栋

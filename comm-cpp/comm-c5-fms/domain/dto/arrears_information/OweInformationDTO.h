@@ -16,7 +16,7 @@ class OweInformationDTO : public oatpp::DTO
 	// 收费对象
 	API_DTO_FIELD_DEFAULT(String, payer_obj_name, ZH_WORDS_GETTER("owe.payer_obj_name"));
 	// 业主id
-	API_DTO_FIELD_DEFAULT(Int64, owner_id, ZH_WORDS_GETTER("owe.owner_id"));
+	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owe.owner_name"));
 	// 手机号
 	API_DTO_FIELD_DEFAULT(String, owner_tel, ZH_WORDS_GETTER("owe.owner_tel"));
 	// 开始时间

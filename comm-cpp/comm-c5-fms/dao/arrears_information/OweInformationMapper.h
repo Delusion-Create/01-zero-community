@@ -11,7 +11,7 @@ public:
 		OweInformationDo data;
 		data.setOwe_Id(res->getInt(1));
 		data.setPayer_Obj_Name(res->getString(2));
-		data.setOwner_Id(res->getInt(3));
+		data.setOwner_Name(res->getString(3));
 		data.setOwner_Tel(res->getString(4));
 		data.setCreate_Time(res->getString(5));
 		data.setDeadline_Time(res->getString(6));

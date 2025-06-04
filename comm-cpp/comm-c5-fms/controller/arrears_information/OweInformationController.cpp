@@ -38,7 +38,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> OweInf
 		std::vector<std::string> row;
 		row.push_back(std::to_string(dto->owe_id));
 		row.push_back(dto->payer_obj_name);
-		row.push_back(std::to_string(dto->owner_id));
+		row.push_back(dto->owner_name);
 		row.push_back(dto->owner_tel);
 		row.push_back(dto->create_time);
 		row.push_back(dto->deadline_time);
