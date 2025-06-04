@@ -1,9 +1,6 @@
 package com.zeroone.star.property.service.impl;
 
-import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyPageDTO;
+import com.zeroone.star.project.dto.j5.community.property.*;
 import com.zeroone.star.property.entity.*;
 import org.mapstruct.Mapper;
 
@@ -60,5 +57,6 @@ public interface MsPropertyMapper {
     BuildingRoom dtoToBuildingRoom(PropertyDTO dto);
     PropertyRightRegistration dtoToPrr(PropertyDTO dto);
 
-    
+
+    PropertyRightRegistrationDetail PrrddtoToDo(PropertyDetailDTO propertyDetailDTO);
 }

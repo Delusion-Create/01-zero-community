@@ -2,16 +2,16 @@ package com.zeroone.star.property.service.impl;
 import cn.hutool.core.lang.Snowflake;
 import cn.hutool.core.util.IdUtil;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.property.entity.*;
 import com.zeroone.star.property.mapper.PropertyDetailQueryMapper;
 import com.zeroone.star.property.mapper.PropertyUpdateMapper;
 import com.zeroone.star.property.service.IPropertyUpdateService;
-import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
@@ -49,16 +49,10 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
     {
         try {
 
-            /*
-              使用对象转换
-             */
             PropertyRightRegistration prr =ms.addPropertyDtoToPrr(addDto);
             PropertyRightRegistrationDetail prrd=ms.addPropertyDtoToPrrd(addDto);
             BusinessPropertyRightRegistration bprr=ms.addPropertyDtoToBprr(addDto);
             BusinessPropertyRightRegistrationDetail bprrd=ms.addPropertyDtoToBprrd(addDto);
-/*            FileRel frontIdCard=new FileRel();
-            FileRel backIdCard=new FileRel();
-            FileRel contractImages[]=new FileRel[10];*/
 
 
             String floorId=propertyUpdateMapper.selectFloorId(addDto.getFloorName(),addDto.getCommunityId());
@@ -208,32 +202,39 @@ public class PropertyUpdateServiceImpl  implements IPropertyUpdateService {
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String checkPrr(String prrId,String state,String remark,String roomId) {
+    public String checkPrr(PropertyCheckDTO checkDTO) {
 
         //如果id不存在,则返回错误
-        if (propertyDetailQueryMapper.countById(prrId)==0) return "id不存在";
+        if (propertyDetailQueryMapper.countById(checkDTO.getPrrId())==0) return "id不存在";
         //存在,则进行审核,把prr和bprr表审核状态设置为1
-        remark = remark + " ";
-        if (propertyUpdateMapper.checkPrr(prrId, state, remark, roomId)==0) return "prrId和roomId不匹配";
-/*        BusinessPropertyRightRegistration bprr=propertyUpdateMapper.selectBprr(prrId);
-        bprr.setOperate(state);
-        bprr.setRemark(remark);
-        bprr.setOperate("MOD");
-        bprr.setCommunityId(communityId);
-        propertyUpdateMapper.insertBPrr(bprr);*/
-        return null;
+        try
+        {
+            checkDTO.setRemark(checkDTO.getRemark() + " ");
+            if (propertyUpdateMapper.checkPrr(checkDTO.getPrrId(), checkDTO.getState(), checkDTO.getRemark())==0) return "prrId和roomId不匹配";
+            return null;
+        }
+        catch (Exception e)
+        {
+            log.error(String.valueOf(e));
+            throw e;
+        }
+
     }
+
+
 
     /**
      * 修改附件项
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String  updateFileRel(String prrdId,MultipartFile file)
+    public String  updatePrrd(PropertyDetailDTO propertyDetailDTO)
     {
-        return null;
+        PropertyRightRegistrationDetail prrd = ms.PrrddtoToDo(propertyDetailDTO);
+        prrd.setIsTrue(propertyDetailDTO.getIsTrue());
+        int result = propertyUpdateMapper.updateprrd(prrd);
+        if (result == 1) return null;
+        else return "未修改,数据传输错误";
+
     }
-
-
-
 }

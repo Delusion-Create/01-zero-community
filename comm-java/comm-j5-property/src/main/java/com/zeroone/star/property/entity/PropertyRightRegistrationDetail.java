@@ -46,8 +46,9 @@ public class PropertyRightRegistrationDetail implements Serializable {
 
     private String taxIsPaid;
 
+    private String isTrue;
 
-    private String fileRealName;
+
     /**
      * 创建时间
      */

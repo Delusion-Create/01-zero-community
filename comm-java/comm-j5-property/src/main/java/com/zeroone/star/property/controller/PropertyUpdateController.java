@@ -1,7 +1,7 @@
 package com.zeroone.star.property.controller;
 
-import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
-import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
+import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
@@ -12,10 +12,8 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
@@ -39,11 +37,6 @@ public class PropertyUpdateController implements PropertyUpdateApis {
     @Resource
     PropertyUpdateServiceImpl propertyUpdateService;
 
-    //fastdfs
-    FastDfsClientComponent dfs;
-    @Value("${fastdfs.nginx-servers}")
-    String serverUrl;
-
     @PostMapping("/add-property")
     @ApiOperation(value = "添加房屋产权")
     public JsonVO<String> addProperty(@Validated  @RequestBody AddPropertyDTO addDto) {
@@ -61,8 +54,8 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
-    public JsonVO<String> removeProperty(
-            @ApiParam(value = "产权登记Id", required = true)String prrId) {
+    public JsonVO<String> removeProperty(@Validated @RequestBody @ApiParam(value = "产权登记Id",example = "1928681637822992384", required = true)String prrId)
+    {
 
         String msg=propertyUpdateService.remove(prrId);
         if(msg==null)
@@ -73,35 +66,27 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "修改房屋产权")
     @PutMapping("/modify-property")
-    public JsonVO<String> modifyProperty(
-            @Validated @RequestBody PropertyDTO propertyDto) {
+    public JsonVO<String> modifyProperty(@Validated @RequestBody PropertyDTO propertyDto) {
         String msg=propertyUpdateService.updateProperty(propertyDto);
-        if (msg==null)
-            return JsonVO.success("修改成功,prrId为:"+propertyDto.getPrrId());
+        if (msg==null) return JsonVO.success("修改成功,prrId为:"+propertyDto.getPrrId());
         return JsonVO.fail(msg);
     }
 
     @ApiOperation(value = "修改附件项" )
     @PutMapping("/modify-file-rel")
-    public JsonVO<String> modifyFileRel(
-            @ApiParam(value = "产权登记Id", required = true)String prrdId
-            ,@ApiParam(value = "图片文件", required = true)MultipartFile file)
+    public JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDetailDTO propertyDetailDTO)
     {
-        String msg=propertyUpdateService.updateFileRel(prrdId,file);
+        String msg=propertyUpdateService.updatePrrd(propertyDetailDTO);
         if (msg==null) return JsonVO.success("修改成功");
         return JsonVO.fail(msg);
     }
 
     @ApiOperation(value = "审核房屋产权")
     @PostMapping("/check-property")
-    public JsonVO<String> checkProperty(
-            @ApiParam(value = "产权登记Id", example = "1928758838526349312", required = true)String prrId
-            ,@ApiParam(value = "审核状态", example = "1", required = true)String state
-            ,@ApiParam(value = "备注", example = "房屋产权")String remark
-            ,@ApiParam(value = "房屋Id",example = "2023052267100146", required = true)String roomId) {
+    public JsonVO<String> checkProperty(@Validated @RequestBody PropertyCheckDTO checkDTO) {
 
-        String msg=propertyUpdateService.checkPrr(prrId,state,remark,roomId);
-        if (msg==null) return JsonVO.success("审核成功,prrId为:"+prrId);
+        String msg=propertyUpdateService.checkPrr(checkDTO);
+        if (msg==null) return JsonVO.success("审核成功,prrId为:"+checkDTO.getPrrId());
         return JsonVO.fail(msg);
     }
 
