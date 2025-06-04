@@ -5,13 +5,13 @@
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
 
-import { PropertyManagementCompanyFormProps, 物业公司表单_VO, defaultForm } from "./form";
+import { addForPropertyManagementCompanyAddFormPropsm, 物业公司添加表单_VO, addForm } from "./addForm";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<PropertyManagementCompanyFormProps>();
+const props = defineProps<addForPropertyManagementCompanyAddFormPropsm>();
 
 /** 默认的表单重置变量 */
-const defaultValues = props.defaultValues as FieldValues & 物业公司表单_VO;
+const defaultValues = props.defaultValues as FieldValues & 物业公司添加表单_VO;
 
 /** 表单组件实例 要求对外直接导出本表单实例 */
 const plusFormInstance = useTemplateRef("plusFormRef");
@@ -25,7 +25,7 @@ usePlusFormReset(plusFormInstance);
  *
  * 保守写法 重新克隆一个对象 避免直接修改外部传递的值
  */
-const toRefForm = cloneDeep(props.form) as FieldValues & 物业公司表单_VO;
+const toRefForm = cloneDeep(props.form) as FieldValues & 物业公司添加表单_VO;
 
 /**
  * 表单对象

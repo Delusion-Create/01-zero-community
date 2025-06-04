@@ -8,8 +8,8 @@ definePage({
 
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type PropertyManagementCompanyFormProps, defaultForm } from "./components/form";
-import PropertyManagementCompanyForm from "./components/form.vue"; //？
+import { type addForPropertyManagementCompanyAddFormPropsm, addForm } from "./components/addForm";
+import PropertyManagementCompanyForm from "./components/addForm.vue"; //？
 const PropertyManagementCompanyFormInstance = ref<InstanceType<typeof PropertyManagementCompanyForm> | null>(null);
 
 interface 物业公司_列表数据 {
@@ -221,14 +221,14 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	const title = `${modeText.value}物业公司`;
 
 	/** 表单组件需要的props */
-	const formProps: PropertyManagementCompanyFormProps = {
-		form: cloneDeep(defaultForm),
-		defaultValues: cloneDeep(defaultForm),
+	const formProps: addForPropertyManagementCompanyAddFormPropsm = {
+		form: cloneDeep(addForm),
+		defaultValues: cloneDeep(addForm),
 	};
 	// 模拟情况：从外部获得值
-	const testEditProps: PropertyManagementCompanyFormProps = {
+	const testEditProps: addForPropertyManagementCompanyAddFormPropsm = {
 		form: {
-			...defaultForm,
+			...addForm,
 			名称: "0011物业",
 			地址: "01星球",
 			电话: "12345667890",
