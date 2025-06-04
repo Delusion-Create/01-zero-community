@@ -20,6 +20,12 @@ class QueryRepairStatisticsQuery : public PageQuery
 		info->description = ZH_WORDS_GETTER("jiusui.repair.public_count");
 	}
 	//上用原方式，下用宏
+	// 小区ID
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("jiusui.community.id"));
+	// 开始时间
+	API_DTO_FIELD_DEFAULT(String, start_time, ZH_WORDS_GETTER("jiusui.repair.start_time"));
+	// 结束时间
+	API_DTO_FIELD_DEFAULT(String, end_time, ZH_WORDS_GETTER("jiusui.repair.end_time"));
 	//非公共区总数量
 	API_DTO_FIELD_DEFAULT(String, private_count, ZH_WORDS_GETTER("jiusui.repair.private_count"));
 	//已派单数
