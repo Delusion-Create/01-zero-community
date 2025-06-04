@@ -68,7 +68,6 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (query.getMId() == null) {
             throw new IllegalArgumentException("mId不能为空");
         }
-
         String cacheKey = generateCacheKey(query);
         Map<Object, Object> cacheMap = redisTemplate.opsForHash().entries(cacheKey);
 
@@ -76,7 +75,6 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (!cacheMap.isEmpty()) {
             return buildPageDTOFromCache(cacheMap, query);
         }
-
         // 缓存不存在，查询数据库
         QueryWrapper<Privilege> wrapper = new QueryWrapper<>();
         wrapper.eq("m_id", query.getMId())

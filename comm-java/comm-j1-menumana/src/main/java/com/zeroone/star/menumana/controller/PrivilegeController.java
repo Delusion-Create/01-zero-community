@@ -74,9 +74,10 @@ public class PrivilegeController implements PrivilegeApis {
     }
 
     @Override
-    @DeleteMapping("/delete-privilege/{id}")
+    @DeleteMapping("/delete-privilege")
     @ApiOperation(value = "删除权限")
-    public JsonVO<String> deletePrivilege(@PathVariable String id) {
+    public JsonVO<String> deletePrivilege(@RequestBody PrivilegeDTO privilegeDTO) {
+        String id = privilegeDTO.getPId();
         boolean result = service.deletePrivilege(id);
         return result ? JsonVO.success("删除成功") : JsonVO.fail("删除失败，ID不存在");
     }
