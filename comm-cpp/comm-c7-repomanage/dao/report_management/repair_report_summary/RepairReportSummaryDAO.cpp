@@ -6,36 +6,35 @@
 
 std::string RepairReportSummaryDAO::queryConditionBuilder(const RepairReportSummaryQuery::Wrapper& query, SqlParams& params)
 {
-	stringstream sqlCondition;
-
-	//sqlCondition << " WHERE 1=1 ";
+	std::stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1 ";
 	//查询条件
 	if (query->createStartTime) {
-		sqlCondition << " AND createStartTime >= STR_TO_DATE(?, '%Y-%m-%d') ";
+		sqlCondition << " AND DATE(r.create_time) >= DATE(STR_TO_DATE(?, '%Y-%m-%d')) ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->createStartTime.getValue(""));
 	}
 	if (query->createEndTime) {
-		sqlCondition << " AND createEndTime <= STR_TO_DATE(?, '%Y-%m-%d') ";
+		sqlCondition << " AND DATE(r.create_time) <= DATE(STR_TO_DATE(?, '%Y-%m-%d')) ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->createEndTime.getValue(""));
 	}
 	if (query->finishStartTime) {
-		sqlCondition << " AND finishStartTime >= STR_TO_DATE(?, '%Y-%m-%d') ";
+		sqlCondition << " AND DATE(r.end_time) >= DATE(STR_TO_DATE(?, '%Y-%m-%d')) ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->finishStartTime.getValue(""));
 	}
 	if (query->finishEndTime) {
-		sqlCondition << " AND finishEndTime <= STR_TO_DATE(?, '%Y-%m-%d') ";
+		sqlCondition << " AND DATE(r.end_time) <= DATE(STR_TO_DATE(?, '%Y-%m-%d')) ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->finishEndTime.getValue(""));
 	}
 	if (query->communityName) {
-		sqlCondition << " AND communityName=? ";
+		sqlCondition << " AND sc.name=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->communityName.getValue(""));
 	}
 	if (query->staffName) {
-		sqlCondition << " AND staffName=? ";
+		sqlCondition << " AND u.name=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->staffName.getValue(""));
 	}
 	if (query->state) {
-		sqlCondition << " AND state=? ";
+		sqlCondition << " AND status_cd=? ";
 		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
 	}
 	
@@ -46,27 +45,25 @@ std::string RepairReportSummaryDAO::queryConditionBuilder(const RepairReportSumm
 std::list<RepairReportSummaryDO> RepairReportSummaryDAO::selectWithPage(const RepairReportSummaryQuery::Wrapper& query) {
 	SqlParams params;
 	
-
-	string sql = " SELECT (@row_num := @row_num + 1) AS summaryId, result.*  FROM( "
-		" SELECT t.staffId, t.staffName, t.deal, t.sendList, t.transferList, t.chargeback, t.returnVisit, t.finish, t.examineValue "
-		" FROM( "
-		" SELECT r.staff_id AS staffId, u.name AS staffName, "
+	string sql = " SELECT (@row_num := @row_num + 1) AS summaryId, r.staff_id AS staffId, u.name AS staffName,  "
 		" SUM(CASE WHEN r.state = '10001' THEN 1 ELSE 0 END) AS deal, "
 		" SUM(CASE WHEN r.state = '10006' THEN 1 ELSE 0 END) AS sendList, "
 		" SUM(CASE WHEN r.state = '10004' THEN 1 ELSE 0 END) AS transferList, "
 		" SUM(CASE WHEN r.state = '10003' THEN 1 ELSE 0 END) AS chargeback, "
 		" SUM(CASE WHEN r.state = '10008' THEN 1 ELSE 0 END) AS returnVisit, "
 		" SUM(CASE WHEN r.state = '10002' THEN 1 ELSE 0 END) AS finish, "
-		" COALESCE(u.score, '未评分') AS examineValue "
+		" COALESCE(u.score, '0') AS examineValue "
 		" FROM r_repair_user r "
 		" INNER JOIN u_user u ON u.user_id = r.staff_id AND u.status_cd = '0' "
-		" WHERE r.status_cd = '0' AND r.staff_id != '-1' "
-		" GROUP BY r.staff_id, u.name, u.score "
-		" ) t ) result, (SELECT @row_num := 0) r ";
+		" left join t_dict td on r.state = td.status_cd and td.table_name = 'r_repair_user' "
+		" and td.table_columns = 'state' "
+		" left join s_community sc on r.community_id = sc.community_id ,(SELECT @row_num := 0) AS init ";
+		
 		
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
+	sql += " GROUP BY r.staff_id, u.name, u.score ";
 	sql += " ORDER BY staffId ASC ";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
@@ -79,9 +76,15 @@ std::list<RepairReportSummaryDO> RepairReportSummaryDAO::selectWithPage(const Re
 
 uint64_t RepairReportSummaryDAO::count(const RepairReportSummaryQuery::Wrapper& query) {
 	SqlParams params;
-	string sql = "SELECT COUNT(DISTINCT r.staff_id) AS totalCount FROM r_repair_user r "
-		"INNER JOIN u_user u ON u.user_id = r.staff_id AND u.status_cd = '0' "
-		"WHERE r.status_cd = '0' AND r.staff_id != '-1' AND r.repair_event NOT IN('payUser', 'startUser');   ";
+	string sql = "SELECT count(*) total"
+		" FROM r_repair_user r "
+		" INNER JOIN u_user u ON u.user_id = r.staff_id AND u.status_cd = '0' "
+		" left join t_dict td on r.state = td.status_cd and td.table_name = 'r_repair_user' "
+		" and td.table_columns = 'state' "
+		" left join s_community sc on r.community_id = sc.community_id ";
+	/*string sql = "SELECT COUNT(DISTINCT r.staff_id) AS totalCount FROM r_repair_user r "
+		"INNER JOIN u_user u ON u.user_id = r.staff_id AND u.status_cd = '0' ";*/
+		/*"WHERE r.status_cd = '0' AND r.staff_id != '-1'; ";*/
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
