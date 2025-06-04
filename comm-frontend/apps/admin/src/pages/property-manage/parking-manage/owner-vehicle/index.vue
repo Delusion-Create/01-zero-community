@@ -37,7 +37,7 @@ const tableDataItem: 业主车辆_列表数据 = {
 	业主: "业主",
 	车位: "车位",
 	有效期: "有效期",
-	状态: "状态",
+	状态: "正常",
 	备注: "备注",
 	操作: "操作",
 };
@@ -392,9 +392,13 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				>
 					<template #operation="{ row }">
 						<!-- 根据状态续租或释放 -->
-						<ElButton type="info">
+						<ElButton v-if="row.状态 == '正常'" type="info">
+							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
+						</ElButton>
+						<ElButton v-else-if="row.状态 == '到期'" type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
 						</ElButton>
+						<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
 						<ElButton type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
 						</ElButton>
