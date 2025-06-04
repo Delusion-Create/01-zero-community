@@ -25,7 +25,7 @@ class DissatisfiedRepairDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, status, ZH_WORDS_GETTER("dissatisfied-repair.field.status"));
 
 	// 不满意原因 reason
-	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("repair_report.dissatisfiedrepair.reason"));
+	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("dissatisfied-repair.field.reason"));
 };
 
 /**

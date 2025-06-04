@@ -35,25 +35,21 @@ today-inspection-table:
  get:
   summary: 获取今日巡检列表（条件+分页）
  export:
-  summary: 导出巡检点统计
   summary: 导出今日巡检
 inspection-statistics-table:
  get:
   summary: 获取巡检点统计列表（条件+分页）
  export:
-  summary: 导出今日巡检
   summary: 导出巡检点统计
 inspection-report:
  field:
   area-name: 区域名称
   area-status: 区域状态
-  master-name: 维修师傅姓名
   mater-status: 维修师傅状态
   point-id: 巡检点
   master-name: 小区巡检职工名
   master-inspected: 已巡检
   master-uninspection: 未巡检个数
-  point-id: 巡检点名称
   areas: 巡检点包括的巡检区域
   masters: 巡检点包括的小区巡检职工及状态
   communityid: 小区编号
@@ -134,6 +130,8 @@ dissatisfied-repair:
   summary: 获取不满意报修列表（条件+分页）
  export:
   summary: 导出不满意报修
+  filename: 文件名
+  sheet: 不满意报修
  field: 
   repair-time: 报修时间
   repair-location: 报修位置
@@ -142,7 +140,7 @@ dissatisfied-repair:
   reason: 不满意原因
   start-date: 起始日期
   end-date: 终止日期
- 
+ community-id: 小区名称 
 
 # siyi
 unpaid-house:
