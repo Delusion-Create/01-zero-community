@@ -130,4 +130,7 @@ public class ContractDTO{
 
     @ApiModelProperty(value = "合同状态",example = "2002")
     private String status;
+
+    @ApiModelProperty(value = "合同状态码",example = "0")
+    private String statusCd;
 }

@@ -11,11 +11,6 @@ import javax.validation.constraints.NotNull;
 @ApiModel("合同扩展信息参数")
 public class ContractExtMetaDTO {
     /**
-     * 社区ID
-     */
-    @ApiModelProperty(value = "社区ID", example = "102025040775320034")
-    private String communityId;
-    /**
      * 合同类型ID
      */
     @ApiModelProperty(value = "合同类型ID", example = "812025051612450095", required = true)
