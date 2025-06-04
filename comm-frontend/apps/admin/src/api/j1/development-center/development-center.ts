@@ -15,7 +15,7 @@ export interface CommonMenuInfo {
 }
 
 /**
- * 获取常用功能菜单
+ * 常用功能
  * @description
  * 获取常用菜单信息列表
  */
