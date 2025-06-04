@@ -11,7 +11,6 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface MSTDictMapper {
-    @Mapping(source = "name", target = "specName")
     TDictDTO tDictToDto(TDict tdo);
 
     TDict addDtoToDo(AddTDictDTO dto);

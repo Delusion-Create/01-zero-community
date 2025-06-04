@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.util.List;
 
+
 /**
  * <p>
  * 描述：用户数据
@@ -33,4 +34,9 @@ public class UserDTO {
      * 用户拥有角色列表
      */
     private List<String> roles;
+
+    /**
+     * 小区id(新增参数)
+     */
+    private String storeId;
 }

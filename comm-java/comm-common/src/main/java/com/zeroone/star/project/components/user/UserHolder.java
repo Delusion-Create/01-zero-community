@@ -12,6 +12,7 @@ import org.yaml.snakeyaml.util.UriEncoder;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
+
 /**
  * <p>
  * 描述：获取登录用户信息
@@ -50,11 +51,19 @@ public class UserHolder {
         }
         JSONObject userJsonObject = new JSONObject(userStr);
         // DEBUG_CODE 在没有办法使用token时候可以修改这里的代码伪造用户信息，注意伪造用户代码不要提交到仓库中
+//        JSONObject userJsonObject = new JSONObject();
+//        userJsonObject.putOnce("id", 1);
+//        userJsonObject.putOnce("user_name", "王麻子");
+//        ArrayList<Object> roles = new ArrayList<>();
+//        roles.add("ROLE_ADMIN");
+//        userJsonObject.putOnce("authorities", roles);
+//        userJsonObject.putOnce("store_id","400000000000000001");
         return UserDTO.builder()
                 .id(Convert.toInt(userJsonObject.get("id")))
                 .username(userJsonObject.getStr("user_name"))
                 .isEnabled(Convert.toByte(1))
                 .roles(Convert.toList(String.class, userJsonObject.get("authorities")))
+                .storeId(userJsonObject.getStr("store_id"))
                 .build();
     }
 

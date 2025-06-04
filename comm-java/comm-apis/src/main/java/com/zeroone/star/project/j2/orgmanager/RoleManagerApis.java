@@ -15,12 +15,12 @@ public interface RoleManagerApis {
      * 根据商户id查询角色列表（每个小区或商户可分配的角色不同）
      * @return 查询结果
      */
-    JsonVO<List<RoleDTO>> queryAllRole(String store_id);
+    JsonVO<List<RoleDTO>> queryAllRole();
 
     /**
      * 添加角色
      */
-    JsonVO<String> addRole(RoleAddDTO addDTO,String store_id);
+    JsonVO<String> addRole(RoleAddDTO addDTO);
 
     /**
      * 修改角色

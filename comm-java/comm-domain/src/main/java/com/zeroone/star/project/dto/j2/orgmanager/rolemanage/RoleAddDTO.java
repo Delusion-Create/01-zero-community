@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+
 /**
  * <p>
  * 描述：添加角色数据传输模型
@@ -14,7 +15,7 @@ import lombok.Data;
  * @version 1.0.0
  */
 
-@ApiModel("添加角色权限组")
+@ApiModel("添加角色")
 @Data
 public class RoleAddDTO {
 

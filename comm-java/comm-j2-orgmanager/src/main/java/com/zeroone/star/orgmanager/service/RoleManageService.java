@@ -17,9 +17,9 @@ import java.util.List;
  */
 public interface RoleManageService extends IService<PPrivilegeGroup> {
 
-    List<RoleDTO> listAllRoles(String storeId);
+    List<RoleDTO> listAllRoles();
 
-    String saveRole(RoleAddDTO roleAddDTO , String storeId);
+    String saveRole(RoleAddDTO roleAddDTO);
 
     String updateRole(RoleDTO roleDTO);
 

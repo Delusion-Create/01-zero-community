@@ -8,6 +8,7 @@ import com.zeroone.star.project.dto.j2.orgmanager.rolemanage.RoleDTO;
 import com.zeroone.star.project.j2.orgmanager.RoleManagerApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -33,8 +34,8 @@ public class RoleManagerController implements RoleManagerApis {
     @ApiOperation(value = "获取角色列表")
     @GetMapping("/query")
     @Override
-    public JsonVO<List<RoleDTO>> queryAllRole(String store_id) {
-        return JsonVO.success(roleManageService.listAllRoles(store_id));
+    public JsonVO<List<RoleDTO>> queryAllRole() {
+        return JsonVO.success(roleManageService.listAllRoles());
     }
 
     /**
@@ -44,8 +45,8 @@ public class RoleManagerController implements RoleManagerApis {
     @ApiOperation(value = "添加角色")
     @PostMapping("/add")
     @Override
-    public JsonVO<String> addRole(@Validated @RequestBody RoleAddDTO addDTO,String store_id) {
-        if(roleManageService.saveRole(addDTO,store_id).equals("0")) return JsonVO.success("添加角色成功");
+    public JsonVO<String> addRole(@Validated @RequestBody RoleAddDTO addDTO) {
+        if(roleManageService.saveRole(addDTO).equals("0")) return JsonVO.success("添加角色成功");
         else return JsonVO.fail("添加角色失败");
     }
 
@@ -66,6 +67,7 @@ public class RoleManagerController implements RoleManagerApis {
      * @param pg_id 角色id
      */
     @ApiOperation(value = "删除角色")
+    @ApiImplicitParam(name = "pg_id",value = "角色id",example = "6002025051438010007",required = true)
     @DeleteMapping("/delete")
     @Override
     public JsonVO<String> deleteRole(String pg_id) {

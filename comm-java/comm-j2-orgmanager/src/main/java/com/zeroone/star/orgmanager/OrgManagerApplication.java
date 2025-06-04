@@ -4,6 +4,7 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.context.annotation.ComponentScan;
 
 /**
  * <p>
@@ -15,6 +16,10 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * @author 阿伟学长
  * @version 1.0.0
  */
+@ComponentScan({
+        "com.zeroone.star.project.components.jwt",
+        "com.zeroone.star.project.components.user"
+})
 @EnableDiscoveryClient
 @SpringBootApplication
 public class OrgManagerApplication {
