@@ -112,25 +112,34 @@ export default AutoImport({
 			type: true,
 		},
 	],
-	ignore: ["vue-router", "src/views/**/svg/**"],
+
+	ignore: ["vue-router"],
+
+	/**
+	 * @see https://github.com/unplugin/unplugin-auto-import/issues/475#issuecomment-2296845313
+	 */
 	dirs: [
-		{ glob: "src/**/*,!src/views/**/svg/**", types: true },
+		"!src/views/**/svg/**",
+		// 警告 不要写太大的匹配范围 会导致一大堆的冗余导入
+		// { glob: "src/**/*", types: true },
 		// 手动导入 插件
 		{ glob: "src/plugins/**/*" },
 		// 工具
 		{ glob: "src/utils/**/*" },
 		// 配置
 		{ glob: "src/config/**/*" },
-		// api接口 不匹配测试用例代码
-		{ glob: "src/api/**/*.ts,!src/api/**/*.test.ts" },
+		// api接口
+		{ glob: "src/api/**/*.ts" },
+		// 不匹配测试用例代码
+		"!src/api/**/*.test.ts",
 		// 组合式api
+		{ glob: "src/composables/**/*", types: true },
 		// 警告 这里手动忽略 use-request/useRequestIn01s 目录下的文件 避免出现重复导入
-		{ glob: "src/composables/**/*,!src/composables/use-request/useRequestIn01s/**/*", types: true },
+		"!src/composables/use-request/useRequestIn01s/**/*",
 		/**
 		 * 手动导入 组件内部对外暴露出来的类型
 		 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
 		 */
-		// src/components/{RePureTableBar,ReDialog}/**/index.ts
 		{
 			glob: "src/components/{RePureTableBar,ReDialog}/**/index.ts",
 			types: true,
