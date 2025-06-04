@@ -45,6 +45,7 @@ public class ToRepairServiceImpl extends ServiceImpl<ToRepairMapper , RepairPool
         target.setStatusCd(String.valueOf(0));
         target.setState(String.valueOf(1000));
         target.setCreateTime(LocalDateTime.now());
+        target.setRepairObjType("004");
         // TODO 其余四个字段为空
 
         // 2.执行SQL
