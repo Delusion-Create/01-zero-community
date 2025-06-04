@@ -16,9 +16,9 @@ import java.time.LocalDateTime;
 public class AddMenuCatalogDTO {
 
     /**
-     * 组名称
+     * 菜单组名称
      */
-    @ApiModelProperty(value = "组名称", example = "设置", required = true)
+    @ApiModelProperty(value = "菜单组名称", example = "设置", required = true)
     private String name;
 
     /**
@@ -36,7 +36,7 @@ public class AddMenuCatalogDTO {
     /**
      * 商户类型
      */
-    @ApiModelProperty(value = "商户类型", example = "运营团队", required = true)
+    @ApiModelProperty(value = "商户类型", example = "800900000000", required = true)
     private String storeType;
 
     /**

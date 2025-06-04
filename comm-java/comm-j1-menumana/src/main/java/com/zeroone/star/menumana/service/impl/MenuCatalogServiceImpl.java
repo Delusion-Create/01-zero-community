@@ -21,8 +21,7 @@ public class MenuCatalogServiceImpl extends ServiceImpl<IMenuCatalogMapper, Menu
     MsMenuCatalogMapper ms;
 
     @Override
-    public PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) throws Exception{
-        Page<MenuCatalog> page = new Page<>(query.getPageIndex(), query.getPageSize());
+    public PageDTO<MenuCatalogDTO> listMenuCatalogPage(Page<MenuCatalog> page,MenuCatalogQuery query) throws Exception{
         QueryWrapper<MenuCatalog> wrapper = new QueryWrapper<>();
 
         wrapper.lambda()

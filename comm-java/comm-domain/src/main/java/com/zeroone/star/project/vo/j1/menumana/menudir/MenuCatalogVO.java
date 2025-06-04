@@ -15,9 +15,9 @@ public class MenuCatalogVO {
     private String caId;
 
     /**
-     * 组名称
+     * 菜单组名称
      */
-    @ApiModelProperty(value = "组名称", example = "设置", required = true)
+    @ApiModelProperty(value = "菜单组名称", example = "设置", required = true)
     private String name;
 
     /**
