@@ -181,10 +181,11 @@ paymentaudit:
  field:
   payer_obj_type: 付费对象类型
   value: 房屋
+  obj_name: 房屋
   fee_name: 费用项目
   cycles: 付费周期
-  start_time: 开始时间 
-  end_time:  结束时间
+  start_time: 缴费起始时间 
+  end_time:  缴费结束时间
   receivable_amount: 应付金额(单位:元)
   received_amount: 实付金额(单位:元)
   cashier_name: 操作员工
