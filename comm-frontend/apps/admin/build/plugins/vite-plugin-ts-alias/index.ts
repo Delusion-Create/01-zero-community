@@ -6,5 +6,5 @@ export default tsAlias({
 	 * tsconfig name, optional.
 	 * @default 'tsconfig.json'
 	 */
-	tsConfigName: "tsconfig.app.json",
+	tsConfigName: "tsconfig.json",
 });
