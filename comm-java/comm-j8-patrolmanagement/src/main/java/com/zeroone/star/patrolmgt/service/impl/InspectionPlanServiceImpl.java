@@ -59,7 +59,7 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
         return mapper.getPlanDetail(planId);
     }
 
-    @Autowired
+
     private InspectionPlanMapper inspectionPlanMapper;
 
     private final InspectionPlanStaffMapper inspectionPlanStaffMapper;
