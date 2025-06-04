@@ -2,6 +2,7 @@ package com.zeroone.star.project.j8.patrolmgt.route;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.dto.zhangyvsen_RouteDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -23,5 +24,5 @@ public interface RouteApis {
      * @return 查询结果
      */
 
-    JsonVO<List<String>> queryRouteNameList(String communityId);
+    JsonVO<List<String>> queryRouteNameList(RouteNameQuery query);
 }
