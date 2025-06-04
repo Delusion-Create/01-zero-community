@@ -28,30 +28,26 @@ public interface SchedulingMapper {
     @Select("select * from schedule_classes where schedule_id=#{dId}")
     ScheduleClasses selectScheduleById(String dId);
 
-     //TODO 补充
-     @Update("update schedule_classes set status_cd=1 where shcedule_id=#{scheduleId}")
-     void schedulingDelete(long scheduleId);
+    @Update("update schedule_classes set status_cd=1 where schedule_id=#{scheduleId}")
+    void schedulingDelete(long scheduleId);
 
-     //TODO 补充,查询状态
-     @Select("select schedule_type from schedule_classes where schedule_id=#{scheduleId}")
-     int selectSchedulingState(long scheduleId);
+    @Select("select state from schedule_classes where schedule_id=#{scheduleId}")
+    int selectSchedulingState(long scheduleId);
 
-     //TODO 根据状态修改信息
-     @Update("update schedule_classes set schedule_type=#{i} where schedule_id=#{scheduleId}")
-     void schedulingState(int i, long scheduleId);
+    @Update("update schedule_classes set state=#{i} where schedule_id=#{scheduleId}")
+    void schedulingState(int i, long scheduleId);
 
-     //TODO 查询基本信息
-     @Select("select name,schedule_type,schedule_cycle from schedule_classes where schedule_id=#{scheduleId}")
-     ScheduleClassChangeVO schedulingChange(long scheduleId);
+    @Select("select name,schedule_type,schedule_cycle from schedule_classes where schedule_id=#{scheduleId}")
+    ScheduleClassChangeVO schedulingChange(long scheduleId);
 
-     //TODO 查找工作日期
-     @Select("select day_id,workday,status_cd from schedule_classes_day where schedule_id=#{scheduleId} and status_cd != 1 and week_flag=#{weekFlag} and day=#{day}")
-     SchedulingServiceImpl.DayToTime selectWorkDay(long scheduleId, int weekFlag, int day);
+    @Select("select day_id,workday from schedule_classes_day where schedule_id=#{scheduleId} and status_cd = 0 and week_flag=#{weekFlag} and day=#{day}")
+    SchedulingServiceImpl.DayToTime selectWorkDay(long scheduleId, int weekFlag, int day);
 
-     //TODO 根据日期查询工作时间
-     @Select("select start_time,end_time from schedule_classes_time where day_id=#{dayId}")
-     List<SchedulingServiceImpl.WorkTime> selectWorkTime(long dayId);
+    @Select("select start_time,end_time from schedule_classes_time where day_id=#{dayId}")
+    List<SchedulingServiceImpl.WorkTime> selectWorkTime(long dayId);
 
      @Select("SELECT schedule_id, staffId, staff_name,create_time FROM schedule_staff WHERE schedule_id = #{scheduleId}")
      List<ScheduleClassStaffVO> selectStaff(long scheduleId);
+
+     Long countTotal(ScheduleQuery query);
 }

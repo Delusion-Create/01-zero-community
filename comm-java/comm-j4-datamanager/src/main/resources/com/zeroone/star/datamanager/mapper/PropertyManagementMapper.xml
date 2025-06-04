@@ -2,6 +2,89 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.zeroone.star.datamanager.mapper.PropertyManagementMapper">
+    <delete id="deleteByStoreId" parameterType="java.lang.String">
+        delete
+        from s_store
+        where store_id = #{storeId}
+    </delete>
+
+
+    <select id="selectCount" resultType="java.lang.Long">
+        select
+        count(1)
+        from
+        s_store s left join u_user u on s.tel = u.tel
+        <where>
+            <if test="query.storeId != null and query.storeId != ''">
+                AND s.store_id = #{query.storeId}
+            </if>
+            <if test="query.storeName != null and query.storeName != ''">
+                AND s.name = #{query.storeName}
+            </if>
+            <if test="query.tel != null and query.tel != ''">
+                AND s.tel = #{query.tel}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectPage" resultType="com.zeroone.star.project.vo.j4.datamanager.CompanyVO">
+        select
+        s.store_id as storeId,
+        s.name as storeName,
+        s.address as address,
+        s.tel as administrator,
+        s.tel as tel,
+        u.name as userName,
+        s.create_time as createDate,
+        IFNULL(s.nearby_landmarks, '') as nearbyLandmarks,
+        s.create_time as createTime
+        from
+        s_store s left join u_user u on s.tel = u.tel
+        <where>
+            <if test="query.storeId != null and query.storeId != ''">
+                AND s.store_id = #{query.storeId}
+            </if>
+            <if test="query.storeName != null and query.storeName != ''">
+                AND s.name = #{query.storeName}
+            </if>
+            <if test="query.tel != null and query.tel != ''">
+                AND s.tel = #{query.tel}
+            </if>
+        </where>
+        order by s.create_time desc
+        limit #{offset}, #{pageSize}
+    </select>
+    <select id="queryJoinCommunityList"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO">
+        select s_community.community_id as communityId,
+               name as communityName,
+               address as communityAddress,
+               city_code as cityCode,
+               state
+        from s_community left join s_community_member
+            on s_community.community_id = s_community_member.community_id
+       <where>
+           and s_community_member.community_member_id = #{query.communityMemberId}
+           <if test="query.communityId != null and query.communityId != ''">
+                and s_community.community_id = #{query.communityId}
+           </if>
+           <if test="query.communityName != null and query.communityName != ''">
+                and s_community.name like concat('%',#{query.communityName},'%')
+           </if>
+               and s_community.status_cd = '0'
+       </where>
+        limit #{pageIndex}, #{pageSize}
+    </select>
+    <select id="selectCommunityMenuGroup"
+            resultType="com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup">
+        select name as communityName,
+               g_id as gId,
+               status_cd as statusCd
+        from tt.m_menu_group_community
+        where community_id = #{communityId}
+          and create_time =
+              (select max(create_time) from tt.m_menu_group_community where community_id = #{communityId})
+    </select>
 
     <sql id="commonConditions">
         <trim prefix="WHERE" prefixOverrides="AND">
@@ -74,6 +157,7 @@
     </select>
 
 
+
     <insert id="insert" parameterType="com.zeroone.star.datamanager.entity.SStore">
         INSERT INTO s_store (
             store_id,
@@ -102,6 +186,14 @@
                  )
     </insert>
 
+    <insert id="insertMenuGroupCommunity">
+        insert into tt.m_menu_group_community (
+            gc_id, g_id, name, community_id, community_name
+        ) VALUES
+                <foreach collection="mMenuGroupCommunityList" item="item" separator=",">
+                    (#{item.gcId}, #{item.gId}, #{item.name}, #{item.communityId}, #{item.communityName})
+                </foreach>
+    </insert>
     <update id="updateByStoreId">
         UPDATE u_user u
         SET u.name = #{userName}
@@ -119,6 +211,16 @@
             s.create_time = #{createDate},
             s.nearby_landmarks = #{nearbyLandmarks}
         WHERE s.store_id = #{storeId};
+    </update>
+    <update id="resetCompanyPassword">
+        UPDATE u_user u
+        SET u.password = #{password}
+        WHERE u.user_id = (select s.user_id from s_store s where s.store_id = #{storeId});
+    </update>
+    <update id="limitCompanyLogin">
+        UPDATE s_store
+        SET status_cd = #{operate}
+        WHERE store_id = #{storeId};
     </update>
 
     <select id="selectByStoreId" resultType="com.zeroone.star.datamanager.entity.SStore">

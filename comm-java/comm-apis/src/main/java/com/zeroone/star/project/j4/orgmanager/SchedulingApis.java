@@ -139,5 +139,5 @@ public interface SchedulingApis {
     *@param 工作人员id
     *@return ture or false
      */
-    JsonVO deleteAssociatedPersonnel(String user_id);
+    JsonVO deleteAssociatedPersonnel(String staff_id,String scheduleId);
 }

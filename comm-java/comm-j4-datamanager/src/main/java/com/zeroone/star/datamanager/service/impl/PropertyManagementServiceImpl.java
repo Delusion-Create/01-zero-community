@@ -1,22 +1,32 @@
 package com.zeroone.star.datamanager.service.impl;
 
-
+import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.zeroone.star.datamanager.entity.SStore;
+import cn.hutool.crypto.digest.BCrypt;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j4.datamanager.CommunityMenuGroupDTO;
 import com.zeroone.star.project.dto.j4.datamanager.CompanyDTO;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
+import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
+import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import cn.hutool.core.util.IdUtil; // 导入Hutool的IdUtil
+import java.util.Random;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -30,17 +40,18 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     @Resource
     private PropertyManagementMapper propertyManagementMapper;
+    @Autowired
+    private PropertyManagementServiceImpl self; // 注入自身的代理
 
     /**
      * 获取物业公司（条件+分页接口）
+     *
      * @param query
      * @return
      */
     @Override
     public PageDTO<CompanyVO> getCompanyList(CompanyQuery query) {
-        // 查询总记录数
         Long total = propertyManagementMapper.countCompanies(query);
-
         query.setPageIndex(1);
         query.setPageSize(10);
 
@@ -60,6 +71,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 添加物业公司
+     *
      * @param dto
      * @return
      */
@@ -87,6 +99,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     /**
      * 修改物业公司
+     *
      * @param dto
      * @return
      */
@@ -115,15 +128,151 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         // 查询并返回更新后的完整记录
         return propertyManagementMapper.selectByStoreId(storeId);
     }
-
-
     /**
      * 分页查询加入小区列表
+     *
      * @param query
      * @return
      */
     @Override
-    public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageNum, Long pageSize, JoinCommunityQuery query) {
-        return null;
+    public PageDTO<JoinCommunityVO> queryJoinCommunityList(Long pageIndex, Long pageSize, JoinCommunityQuery query) {
+        // 分页查询
+        List<JoinCommunityVO> list = propertyManagementMapper.queryJoinCommunityList(pageIndex-1, pageSize, query);
+        PageDTO<JoinCommunityVO> pageResult = new PageDTO<>();
+        //当前页码
+        pageResult.setPageIndex(pageIndex);
+        //每页显示最大数据条数
+        pageResult.setPageSize(pageSize);
+        //数据
+        pageResult.setRows(list);
+        return pageResult;
+    }
+
+    /**
+     * 查询未加入小区列表
+     * @param query
+     * @return
+     */
+    @Override
+    public List<String> queryNoJoinCommunityList(NoJoinCommunityQuery query) {
+        // 查询
+        return propertyManagementMapper.queryNoJoinCommunityList(query);
+    }
+
+    /**
+     * 加入小区
+     * @param dto
+     */
+    @Override
+    @Transactional
+    public void becomeJoinCommunity(CommunityMenuGroupDTO dto) {
+        // 加入小区
+        propertyManagementMapper.updateJoinCommunity(dto.getCommunityId());
+        // 更新小区功能
+        self.insertMenuGroupCommunity(dto);
+    }
+
+
+    /**
+     * 退出小区
+     *
+     * @param communityId
+     */
+    @Override
+    @Transactional
+    public void quitJoinCommunity(String communityId) {
+        propertyManagementMapper.updateQuitJoinCommunity(communityId);
+    }
+
+    /**
+     * 获取小区功能
+     * @param query
+     * @return
+     */
+    @Override
+    public List<CommunityMenuGroup> getCommunityMenuGroup(String query) {
+        return propertyManagementMapper.selectCommunityMenuGroup(query);
+
+    }
+
+    /**
+     * 修改小区功能
+     * @param dto
+     */
+    @Override
+    @Transactional
+    public void updateCommunityMenuGroup(CommunityMenuGroupDTO dto) {
+        self.insertMenuGroupCommunity(dto);
+    }
+
+    /**
+     * 批量更新小区功能
+     * @param dto
+     */
+    @Transactional
+    public void insertMenuGroupCommunity(CommunityMenuGroupDTO dto) {
+        //  统一批量更新的当前时间
+        LocalDateTime now = LocalDateTime.now();
+        //dto转实体
+        List<MMenuGroupCommunity> mMenuGroupCommunityList = new ArrayList<>();
+        //遍历dto
+        for (CommunityMenuGroupDTO.MenuGroup menuGroup : dto.getMenuGroups()) {
+            MMenuGroupCommunity mMenuGroupCommunity = new MMenuGroupCommunity();
+            // 关键：手动生成雪花ID字符串并赋值给 gcId
+            mMenuGroupCommunity.setGcId(IdUtil.getSnowflakeNextIdStr());
+            mMenuGroupCommunity.setCommunityId(dto.getCommunityId());
+            mMenuGroupCommunity.setGId(menuGroup.getGId());
+            mMenuGroupCommunity.setStatusCd(menuGroup.getStatusCd());
+            mMenuGroupCommunity.setName(menuGroup.getName());
+            mMenuGroupCommunity.setCommunityName(dto.getCommunityName());
+            mMenuGroupCommunity.setCreateTime(now);
+            mMenuGroupCommunityList.add(mMenuGroupCommunity);
+        }
+        /**
+         * 玺朽 叹气，唉。。。
+         *  这里我放弃使用saveBatch，在d2数据源下会报错，
+         *  MyBatis-Plus 初始化 TableInfoCache 时，可能因为某些原因（比如默认数据源 d1 的问题
+         *  ，或者动态数据源配置与MP初始化时序问题）没有成功为 MMenuGroupCommunity 构建缓存
+         *  虽然 @DS("d2") 在运行时切换数据源，但 TableInfoCache 通常在启动时或首次访问实体时构建。
+         */
+//        saveBatch(mMenuGroupCommunityList);
+        // 改用手动插入
+        propertyManagementMapper.insertMenuGroupCommunity(mMenuGroupCommunityList);
+    }
+
+    /**
+     * 删除物业公司
+     *
+     * @param storeId
+     */
+    @Override
+    public void deleteCompany(String storeId) {
+        propertyManagementMapper.deleteByStoreId(storeId);
+    }
+
+    /**
+     * 限制物业登录
+     *
+     * @param storeId
+     */
+    @Override
+    public void limitCompanyLogin(String storeId, String operate) {
+        propertyManagementMapper.limitCompanyLogin(storeId, operate);
+    }
+
+    /**
+     * 重置物业公司密码
+     *
+     * @param storeId
+     * @return
+     */
+    @Override
+    public String resetCompanyPassword(String storeId) {
+        Random random = new Random();
+        int ranPassword = random.nextInt(900000) + 100000;
+        String newPassword = Integer.toString(ranPassword);
+        String password = BCrypt.hashpw(newPassword);
+        propertyManagementMapper.resetCompanyPassword(storeId, password);
+        return newPassword;
     }
 }

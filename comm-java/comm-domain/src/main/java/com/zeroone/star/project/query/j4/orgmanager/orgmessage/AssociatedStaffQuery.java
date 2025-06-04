@@ -24,7 +24,7 @@ import lombok.ToString;
 @ApiModel("关联员工查询对象")
 public class AssociatedStaffQuery extends PageQuery {
     //添加value信息 Altolia
-    @ApiModelProperty(value = "组织ID,传入根组织id就行",example = "102022072555770001",required = true)
+    @ApiModelProperty(value = "组织ID,不是先点击组织再点击关联员工吗,组织ID就是一开始点击组织的ID",example = "102024022150736935",required = true)
     private String orgId;
     //就把value改成员工名称了 Altolia
     @ApiModelProperty(value = "员工名称",example = "维修工人")

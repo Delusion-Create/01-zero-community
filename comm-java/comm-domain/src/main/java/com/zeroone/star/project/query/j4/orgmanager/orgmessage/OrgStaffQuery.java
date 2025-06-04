@@ -25,7 +25,7 @@ import lombok.ToString;
 @ApiModel("组织员工信息查询对象")
 public class OrgStaffQuery extends PageQuery {
 
-    @ApiModelProperty(value = "组织ID",example = "102022072555770001",required = true)
+    @ApiModelProperty(value = "组织ID",example = "84202305221014333415000178",required = true)
     private String orgId;
 
     @ApiModelProperty(value = "用户名称",example = "阿姨")

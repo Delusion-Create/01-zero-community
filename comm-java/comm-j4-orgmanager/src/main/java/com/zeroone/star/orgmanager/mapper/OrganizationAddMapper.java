@@ -18,7 +18,7 @@ public interface OrganizationAddMapper {
      * @param description 描述
      * @return 插入结果，1表示成功，0表示失败
      */
-    @Insert("INSERT INTO t_dict (org_name, pid, description) VALUES(#{orgName}, #{parentOrgId}, #{description})")
+    @Insert("INSERT INTO u_org (org_name, parent_org_id, description) VALUES(#{orgName}, #{parentOrgId}, #{description})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int addOrganization(@Param("orgName") String orgName, @Param("parentOrgId") String parentOrgId, @Param("description") String description);
 

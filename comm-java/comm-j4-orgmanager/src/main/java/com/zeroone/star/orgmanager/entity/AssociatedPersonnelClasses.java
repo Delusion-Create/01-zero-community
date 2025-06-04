@@ -12,9 +12,9 @@ import java.util.Date;
 @TableName("attendance_classes_staff")
 public class AssociatedPersonnelClasses{
     // 排班员工ID（主键）
-    private String csId;
+    private String scsId;
     // 班次ID
-    private String classesId;
+    private String scheduleId;
     // 员工ID
     private String staffId;
     // 员工姓名
@@ -25,5 +25,4 @@ public class AssociatedPersonnelClasses{
     private Date createTime;
     // 状态（0-无效，1-有效）
     private Integer statusCd;
-
 }

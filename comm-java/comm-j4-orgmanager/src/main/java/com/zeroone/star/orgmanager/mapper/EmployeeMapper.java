@@ -60,4 +60,8 @@ public interface EmployeeMapper extends BaseMapper<UUser> {
      * 服了兄弟们PageHelp和mybatisplus的分页冲突，mybatisplus的分页用不了！
      */
     List<EmployeeListVO> selectEmployeeList(@Param("q") EmployeeQuery query);
+
+    String getRelCdByName(String job);
+
+    String updateRelCd(String relCd,String userId);
 }

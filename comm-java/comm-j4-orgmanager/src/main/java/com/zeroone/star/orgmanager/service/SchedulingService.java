@@ -37,7 +37,7 @@ public interface SchedulingService {
     boolean updateSchedule(SaveScheduleDTO saveScheduleDTO);
 
 
-    JsonVO scheduleDelete(long schedule_id);
+    void scheduleDelete(long schedule_id);
 
     void scheduleStatus(long scheduleId);
 

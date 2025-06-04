@@ -13,10 +13,10 @@ public interface AssociatedPersonnelService {
     void addAssociatedPersonnel(AddAssociatedPersonnelDTO associatedPersonnelDTO);
     /**
      * 删除关联人员设置
-     * @param user_id
+     * @param staffId,scheduleId
      * @return
      */
-    boolean deleteAssociatedPersonnel(String user_id);
+    boolean deleteAssociatedPersonnel(String staffId, String scheduleId);
     /**
      * 获取人员排班列表（条件+分页）
      * @return

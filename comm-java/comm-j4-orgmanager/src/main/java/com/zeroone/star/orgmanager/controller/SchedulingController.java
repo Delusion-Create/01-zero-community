@@ -54,7 +54,7 @@ public class SchedulingController implements SchedulingApis {
      * @return
      */
     @ApiOperation("获取排版设置列表（条件+分页）")
-    @PostMapping("/listSchedule")
+    @GetMapping("/listSchedule")
     @Override
     public JsonVO<PageDTO<ScheduleVO>> querySchedule(@ModelAttribute ScheduleQuery query) {
        PageDTO<ScheduleVO> list=schedulingService.listSchedule(query);
@@ -90,7 +90,8 @@ public class SchedulingController implements SchedulingApis {
     @DeleteMapping("/delete/{scheduleId}")
     public JsonVO scheduleDelete(@PathVariable long scheduleId) {
 
-        return schedulingService.scheduleDelete(scheduleId);
+       schedulingService.scheduleDelete(scheduleId);
+        return JsonVO.success("success");
     }
 
     @Override
@@ -118,7 +119,7 @@ public class SchedulingController implements SchedulingApis {
                                                                 @RequestParam long scheduleId)
     {
         PageDTO<ScheduleClassStaffVO> pageDTO=schedulingService.schedulePeople(pageIndex,pageSize,scheduleId);
-        return null;
+        return JsonVO.success(pageDTO);
     }
 
     @ApiOperation("添加排班关联人员")
@@ -126,16 +127,16 @@ public class SchedulingController implements SchedulingApis {
     @Override
     public JsonVO<String> addAssociatedPersonnel(@RequestBody AddAssociatedPersonnelDTO addAssociatedPersonnelDTO) {
         associatedPersonnelService.addAssociatedPersonnel(addAssociatedPersonnelDTO);
-        return JsonVO.success("success");
+        return JsonVO.success("添加成功");
     }
 
     @ApiOperation("删除排班关联人员")
-    @DeleteMapping("/delete-Associated-Personnel/{userID}")
+    @DeleteMapping("/delete-Associated-Personnel/{staffId}/{scheduleId}")
     @Override
-    public JsonVO deleteAssociatedPersonnel(@PathVariable String userID) {
-        if(associatedPersonnelService.deleteAssociatedPersonnel(userID)){
-            return JsonVO.success("success");
+    public JsonVO<String> deleteAssociatedPersonnel(@PathVariable String staffId, @PathVariable String scheduleId) {
+        if (associatedPersonnelService.deleteAssociatedPersonnel(staffId, scheduleId)) {
+            return JsonVO.success("删除成功");
         }
-        return JsonVO.success("false");
+        return JsonVO.fail("删除失败");
     }
 }

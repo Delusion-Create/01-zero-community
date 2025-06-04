@@ -5,10 +5,10 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 成为加入小区
+ * 加入小区
  * @author: 玺朽
  */
-@ApiModel("成为加入小区")
+@ApiModel("加入小区")
 @Data
 public class ToJoinCommunityDTO {
     @ApiModelProperty(value = "小区id", example = "2023052267100146", required = true)
