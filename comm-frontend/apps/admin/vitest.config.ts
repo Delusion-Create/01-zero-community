@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
-import AutoImport from "unplugin-auto-import/vite";
-import tsAlias from "vite-plugin-ts-alias";
+import tsAlias from "./build/plugins/vite-plugin-ts-alias";
+import AutoImport from "./build/plugins/unplugin-auto-import";
 
 import { configDefaults, defineConfig } from "vitest/config";
 
@@ -14,14 +14,10 @@ const testConfig = defineConfig({
 	},
 
 	plugins: [
-		//
-		tsAlias({
-			/**
-			 * tsconfig name, optional.
-			 * @default 'tsconfig.json'
-			 */
-			tsConfigName: "tsconfig.app.json",
-		}),
+		// 自动导入插件
+		AutoImport,
+		// 路径别名插件
+		tsAlias,
 	],
 });
 

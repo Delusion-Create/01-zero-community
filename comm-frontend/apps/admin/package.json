@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "turbo vite:dev",
     "build": "rimraf dist && pnpm vite:build && generate-version-file",
+    "test": "vitest --ui --watch --api.port=4000",
     "vite:dev": "NODE_OPTIONS=--max-old-space-size=4096 vite --configLoader runner",
     "vite:build": "NODE_OPTIONS=--max-old-space-size=8192 vite build --configLoader runner",
     "vite:preview": "vite preview --configLoader runner",
