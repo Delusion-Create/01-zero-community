@@ -12,7 +12,6 @@ import com.zeroone.star.project.dto.j4.orgmanager.OrgStaffDTO;
 import com.zeroone.star.project.j4.orgmanager.OrganizationApis;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.AssociatedStaffQuery;
 import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrgStaffQuery;
-import com.zeroone.star.project.query.j4.orgmanager.orgmessage.OrganizationQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
@@ -49,9 +48,8 @@ public class OrganizationController implements OrganizationApis {
     @GetMapping("/get")
     @ApiOperation(value = "获取组织名称树")
     @Override
-    public JsonVO<List<ClassOrganizationVO>> getOrganizationTree(OrganizationQuery query) {
-        String orgId = query.getOrgId();
-        List<ClassOrganizationVO> organizationTree = organizationInfoService.getOrganizationTree(orgId);
+    public JsonVO<List<ClassOrganizationVO>> getOrganizationTree() throws Exception {
+        List<ClassOrganizationVO> organizationTree = organizationInfoService.getOrganizationTree();
         if (organizationTree == null || organizationTree.isEmpty()) {
             return JsonVO.create(null, ResultStatus.FAIL);
         }

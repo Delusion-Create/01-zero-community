@@ -30,10 +30,9 @@ import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
 
 public interface OrganizationApis {
     /**
-     * @param query 获取组织的树形结构信息
      * @return 包括组织ID、层级和父组织ID的DTO列表
      */
-    JsonVO<List<ClassOrganizationVO>> getOrganizationTree(OrganizationQuery query);
+    JsonVO<List<ClassOrganizationVO>> getOrganizationTree() throws Exception;
 
 
     /**
