@@ -22,6 +22,7 @@ import java.util.Date;
  * @author Niu
  * @version 1.0.0
  */
+
 @ApiModel("巡检路线数据传输模型")
 @AllArgsConstructor
 @NoArgsConstructor
