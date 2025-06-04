@@ -37,10 +37,18 @@ const tableDataItem: 业主车辆_列表数据 = {
 	业主: "业主",
 	车位: "车位",
 	有效期: "有效期",
-	状态: "正常",
+	状态: "到期",
 	备注: "备注",
 	操作: "操作",
 };
+
+// 试图实现行根据状态是否到期显示不同颜色
+/** @see https://pure-admin.github.io/vue-pure-admin/#/table/index?username=sso */
+// const tableRowClassName = ({ 状态 }: 业主车辆_列表数据) => {
+// 	if (状态 === "到期") {
+// 		return "pure-warning-row";
+// 	} else return "";
+// };
 
 /** 表格数据 */
 const tableData = ref<业主车辆_列表数据[]>(
@@ -392,10 +400,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				>
 					<template #operation="{ row }">
 						<!-- 根据状态续租或释放 -->
-						<ElButton v-if="row.状态 == '正常'" type="info">
+						<ElButton v-if="row.状态 === '正常'" type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
 						</ElButton>
-						<ElButton v-else-if="row.状态 == '到期'" type="info">
+						<ElButton v-else-if="row.状态 === '到期'" type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
 						</ElButton>
 						<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
