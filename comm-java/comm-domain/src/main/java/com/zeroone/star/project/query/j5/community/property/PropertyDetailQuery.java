@@ -17,11 +17,6 @@ import javax.validation.constraints.Pattern;
 @ApiModel("查询房屋产权详情")
 @Data
 public class PropertyDetailQuery extends PageQuery {
-    @ApiModelProperty(value = "查询页码", example = "1",required = true)
-    private long pageIndex;
-
-    @ApiModelProperty(value = "查询条数", example = "10",required = true)
-    private long pageSize;
     @ApiModelProperty(value="小区ID", example = "2021080494780158",required = true)
     private  String communityId;
     @ApiModelProperty(value="产权登记ID", example = "102024022019845984",required = true)
