@@ -77,7 +77,7 @@ class ContractcostChargeDTO : public oatpp::DTO
 	//定义初始化
 	DTO_INIT(ContractcostChargeDTO, DTO);
 	//费用id
-	API_DTO_FIELD_DEFAULT(Int32, costid, ZH_WORDS_GETTER("contractcost.charge.costid"));
+	API_DTO_FIELD_DEFAULT(String, costid, ZH_WORDS_GETTER("contractcost.charge.costid"));
 	// 费用项目
 	API_DTO_FIELD_DEFAULT(String, costobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
 	// 费用类型
@@ -134,9 +134,9 @@ class CancelContractcostDTO : public ContractpayAddDTO
 /**
  * 获取合同缴费记录详情
  */
-class ContractcostChargeRecordDTO : public ChangeContractcostDTO
+class ContractcostChargeRecordDTO : public ContractcostChargeDTO
 {
-	DTO_INIT(ContractcostChargeRecordDTO, DTO);
+	DTO_INIT(ContractcostChargeRecordDTO, ContractcostChargeDTO);
 	//请选择开始时间
 	API_DTO_FIELD_DEFAULT(String, choosestarttime, ZH_WORDS_GETTER("contractcost.charge.choosestarttime"));
 	//请选择结束时间

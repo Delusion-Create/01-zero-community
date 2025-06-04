@@ -20,6 +20,9 @@ public:
 	bool removeData(const oatpp::List<oatpp::String>& ids);
 	// 保存数据
 	std::string saveData(const ContractcostChargeDTO::Wrapper& dto);
+	//合同缴费分页查询所有数据
+	GetContractcostChargeRecordPageDTO::Wrapper listAll(const ContractpayRecordQuery::Wrapper& query);
+	//
 };
 
 

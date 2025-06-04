@@ -123,8 +123,15 @@ StringJsonVO::Wrapper ContractpayController::execChargeContractpay(const Contrac
 	return jvo;
 }
 
-ContractcostChargeRecordJsonVO::Wrapper ContractpayController::execQueryContractpayRecord(const ContractpayRecordQuery::Wrapper& query) {
-	return {};
+GetContractcostChargeRecordPageJsonVO::Wrapper ContractpayController::execQueryContractpayRecord(const ContractpayRecordQuery::Wrapper& query) {
+	// 定义一个Service
+	ContractpayService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = GetContractcostChargeRecordPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 ContractcostChargeRecordJsonVO::Wrapper ContractpayController::execQueryContractpayRecordDetail(const String& id) {
 	return {};

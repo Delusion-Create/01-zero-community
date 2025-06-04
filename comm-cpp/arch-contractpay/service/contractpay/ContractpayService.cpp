@@ -103,3 +103,31 @@ std::string ContractpayService::saveData(const ContractcostChargeDTO::Wrapper& d
 	ContractpayDAO dao;
 	return dao.insertcharge(data) == 1 ? data.getFeeId() : "";
 }
+
+//合同缴纳费用记录
+GetContractcostChargeRecordPageDTO::Wrapper ContractpayService::listAll(const ContractpayRecordQuery::Wrapper& query) {
+	// 构建返回对象
+	auto pages = GetContractcostChargeRecordPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	// 查询数据总条数
+	ContractpayDAO dao;
+	uint64_t count = dao.count(query);
+	if (count <= 0) {
+		return pages;
+	}
+
+	// 分页查询数据
+	pages->total = count;
+	pages->calcPages();
+	list<ContractpayDO> result = dao.selectWithPage(query);
+	// 将DO转换成DTO
+	for (ContractpayDO sub : result)
+	{
+		auto dto = ContractcostChargeRecordDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, costid,FeeId);
+		pages->addData(dto);
+	}
+	return pages;
+}

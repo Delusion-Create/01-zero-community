@@ -13,6 +13,16 @@ inline std::string ContractpayDAO::queryConditionBuilder(const ContractpayQuery:
 	return sqlCondition.str();
 }
 
+inline std::string ContractpayDAO::queryConditionBuilder(const ContractpayRecordQuery::Wrapper& query, SqlParams& params) {
+	stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1 ";
+	if (query->costid) {
+		sqlCondition << "AND fee_id = ?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->costid.getValue(""));
+	}
+	return sqlCondition.str();
+}
+
 uint64_t ContractpayDAO::count(const ContractpayQuery::Wrapper& query) {
 	SqlParams params;
 	string sql = "SELECT COUNT(*) FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
@@ -104,4 +114,28 @@ int ContractpayDAO::insertcharge(const ContractpayDO& iObj) {
 
 	return sqlSession->executeUpdate(formattedSql);
 
+}
+
+uint64_t ContractpayDAO::count(const ContractpayRecordQuery::Wrapper& query) {
+	SqlParams params;
+	string sql = "SELECT COUNT(*) FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 执行查询
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<ContractpayDO> ContractpayDAO::selectWithPage(const ContractpayRecordQuery::Wrapper& query) {
+	SqlParams params;
+	string sql = "SELECT pfc.fee_name, pf.fee_flag, pf.fee_type_cd, pfc.additional_amount, pf.create_time, pf.start_time, pf.end_time, pfc.square_price, pf.state FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 构建排序语句                             
+	sql += " ORDER BY pf.create_time DESC ";
+	// 构建分页条件
+	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+	// 执行查询
+	ContractpayMapper mapper;
+	return sqlSession->executeQuery<ContractpayDO>(sql, mapper, params);
 }

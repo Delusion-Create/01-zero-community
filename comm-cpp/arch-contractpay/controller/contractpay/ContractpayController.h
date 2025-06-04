@@ -69,18 +69,40 @@ public: // 定义接口
 	// 5.2 定义缴纳合同费用接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/contractpay/contractpay-charge", chargeContractpay, BODY_DTO(ContractcostChargeDTO::Wrapper, dto), execChargeContractpay(dto, authObject->getPayload()));
 
-	// 6.1定义获取合同缴费记录描述（条件+ 分页）
+	//// 6.1定义获取合同缴费记录描述（条件+ 分页）
+	//ENDPOINT_INFO(queryContractpayRecord) {
+	//	// 定义接口通用信息
+	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.queryRecordPage"), GetContractcostChargeRecordPageJsonVO::Wrapper);
+	//	// 定义分页查询参数描述
+	//	API_DEF_ADD_PAGE_PARAMS();
+	//	// 定义其他查询参数描述
+	//	API_DEF_ADD_QUERY_PARAMS(String, "start-time", ZH_WORDS_GETTER("contractpay.get.start"), "", false);
+	//	API_DEF_ADD_QUERY_PARAMS(String, "end-time", ZH_WORDS_GETTER("contractpay.get.end"), "", false);
+	//}
+	//// 6.2定义分页合同缴费记录接口处理
+	//API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/contractpay/contractpay-query-page", queryContractpayRecord, ContractpayRecordQuery, execQueryContractpayRecord(query));
+
+	// 6.1查询接口描述
 	ENDPOINT_INFO(queryContractpayRecord) {
-		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.queryRecordPage"), ContractcostChargeRecordJsonVO::Wrapper);
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("contractpay.get.queryRecordPage"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(GetContractcostChargeRecordPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "start-time", ZH_WORDS_GETTER("contractpay.get.start"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "end-time", ZH_WORDS_GETTER("contractpay.get.end"), "", false);
 	}
-	// 6.2定义分页合同缴费记录接口处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/contractpay/contractpay-query-page", queryContractpayRecord, ContractpayRecordQuery, execQueryContractpayRecord(query));
+	// 6.2查询接口端点
+	ENDPOINT(API_M_GET, "/contractpay/contractpay-query-page", queryContractpayRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数
+		API_HANDLER_QUERY_PARAM(query, ContractpayRecordQuery, queryParams);
+		// 响应结果
+		API_HANDLER_RESP_VO(execQueryContractpayRecord(query));
+	}
 
 	// 7.1 定义获取缴费记录详情接口描述
 	ENDPOINT_INFO(queryContractpayRecordDetail) {
@@ -104,7 +126,7 @@ private: // 定义接口执行函数
 	//5.缴纳合同费用
 	StringJsonVO::Wrapper execChargeContractpay(const ContractcostChargeDTO::Wrapper& dto, const PayloadDTO& payload);
 	//6.获取缴费记录分页查询
-	ContractcostChargeRecordJsonVO::Wrapper execQueryContractpayRecord(const ContractpayRecordQuery::Wrapper& query);
+	GetContractcostChargeRecordPageJsonVO::Wrapper execQueryContractpayRecord(const ContractpayRecordQuery::Wrapper& query);
 	//7.获取缴费记录详情
 	ContractcostChargeRecordJsonVO::Wrapper execQueryContractpayRecordDetail(const String &id);
 };
