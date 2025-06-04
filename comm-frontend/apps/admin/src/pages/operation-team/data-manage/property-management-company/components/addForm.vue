@@ -1,6 +1,6 @@
 <!--
-  费用项设置表单
-  用于新增 修改费用项设置
+  物业公司表单
+  用于新增 物业公司
 -->
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
