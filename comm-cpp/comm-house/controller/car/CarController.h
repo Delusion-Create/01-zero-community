@@ -16,7 +16,7 @@ class CarController :public oatpp::web::server::api::ApiController
 public:
 	ENDPOINT_INFO(queryCar) {
 		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("car.get.summary"), CarPageJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("car.query-by-cat_num.summary"), CarPageJsonVO::Wrapper);
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(CarPageJsonVO);
 		// 定义分页查询参数描述

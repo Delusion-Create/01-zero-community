@@ -26,7 +26,7 @@ unit:
         summary: 获取单元
     query-community-unit:
         summary: 查询某小区的单元
-﻿user:
+user:
  query-all: 
   summary: 查询所有用户
  modify-user:
@@ -130,7 +130,8 @@ houseselect:
   floor_num: 楼栋号
   unit_num: 单元号
   layer_num: 楼层
-﻿car:
+
+car:
  query-by-cat_num:
   summary: 查询车辆信息
  get:
@@ -148,6 +149,7 @@ houseselect:
   valid_time: 有效时间
   state: 状态
   remark: 备注
+
 owner:
  field:
   id: 业主id
@@ -170,5 +172,3 @@ owner:
   amount_owed: 欠费
  get:
   summary: 获取业主列表
-
-
