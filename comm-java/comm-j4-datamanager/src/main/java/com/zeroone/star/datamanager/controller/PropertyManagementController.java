@@ -26,7 +26,7 @@ import javax.annotation.Resource;
 
 
 /**
- * @Author: dashuai
+ * @author: dashuai
  * @Description: 物业公司controller层
  */
 @Api(tags = "物业公司接口")

@@ -78,7 +78,7 @@
                     <!-- Docker 远程管理地址-->
                     <dockerHost>https://192.168.241.128:2375</dockerHost>
                     <!-- CA 证书位置 -->
-                    <certPath>/home/docker-ca</certPath>
+                    <certPath>/home/dockerca</certPath>
                     <!-- 镜像设置 -->
                     <images>
                         <image>
@@ -126,7 +126,7 @@
                     <!-- 数据库连接信息配置 -->
                     <dbConfig>
                         <!-- 数据库主机地址 -->
-                        <host>192.168.80.129</host>
+                        <host>192.168.241.128</host>
                         <!-- 数据库端口 -->
                         <port>3306</port>
                         <!-- 数据库名称 -->

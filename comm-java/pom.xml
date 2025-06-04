@@ -42,6 +42,7 @@
         <module>comm-j4-orgmanager</module>
     </modules>
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- 打包的时候忽略测试案例调用 -->
         <skipTests>true</skipTests>
         <!-- 项目版本号 -->

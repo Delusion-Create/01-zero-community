@@ -47,7 +47,7 @@
                     <!-- Docker 远程管理地址-->
                     <dockerHost>https://192.168.241.128:2375</dockerHost>
                     <!-- CA 证书位置 -->
-                    <certPath>/home/docker-ca</certPath>
+                    <certPath>/home/dockerca</certPath>
                     <!-- 镜像设置 -->
                     <images>
                         <image>
