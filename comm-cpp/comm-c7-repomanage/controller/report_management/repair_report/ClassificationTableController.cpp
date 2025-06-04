@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "ClassificationTableController.h"
 #include "../../ApiDeclarativeServicesHelper.h"
-#include "../comm-c7-repomanage/service/repair_report/ClassificationTableService.h"
+//#include "../comm-c7-repomanage/service/repair_report/ClassificationTableService.h"
 #include "ServerInfo.h"
 #include "NacosClient.h"
 #include "FastDfsClient.h"

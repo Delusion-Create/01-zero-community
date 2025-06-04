@@ -6,7 +6,9 @@
 #include "report_management/owner_payment_mgr/payment_detail/OwnerPayController.h"
 #include "report_management/owner_payment_mgr/payment_export/OwnerPayExpController.h"
 #include "report_management/analysis_arrears/AnalysisArrearsController.h"
-#include"report_management/inspection_report/InspectionReportController.h"
+#include"report_management/inspection_report/InspectionPointStatisticController.h"
+
+#include"report_management/inspection_report/TodayInspectionTableController.h"
 #include "report_management/deposit_report/DepositReportController.h"
 #include "report_management/repair_report_summary/RepairReportSummaryController.h"
 
@@ -51,7 +53,7 @@ void Router::initRouter()
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(RepairReportSummaryController);
 	ROUTER_SIMPLE_BIND(InspectionReporStatisticsController);
-	ROUTER_SIMPLE_BIND(todayInspectionTableController);
+	ROUTER_SIMPLE_BIND(TodayInspectionTableController);
 	ROUTER_SIMPLE_BIND(ClassificationTableController);
 	ROUTER_SIMPLE_BIND(RepairReportFeeController);
 	ROUTER_SIMPLE_BIND(AnalysisArrearsController);
