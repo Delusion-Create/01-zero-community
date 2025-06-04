@@ -49,6 +49,11 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("blue.refundauditlist.id"), "0", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "range", ZH_WORDS_GETTER("blue.refundauditlist.range"), "0", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "status", ZH_WORDS_GETTER("blue.refundauditlist.status"), "0", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "applicant", ZH_WORDS_GETTER("blue.refundauditlist.applicant"), "0", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "Reviewers", ZH_WORDS_GETTER("blue.refundauditlist.Reviewers"), "0", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "Housenumber", ZH_WORDS_GETTER("blue.refundauditlist.Housenumber"), "0", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "Applicationstarttime", ZH_WORDS_GETTER("blue.refundauditlist.Applicationstarttime"), "0", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "Applicatioendtime", ZH_WORDS_GETTER("blue.refundauditlist.Applicatioendtime"), "0", false);
 	}
 	//定义获取退费审核列表接口处理
 	ENDPOINT(API_M_GET, "/refund/get-list", FeeReview, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
