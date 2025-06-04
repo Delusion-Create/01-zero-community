@@ -15,31 +15,31 @@ class BuildingRateDTO : public oatpp::DTO
 {
 	DTO_INIT(BuildingRateDTO, DTO);
 	// 费用类型（可扩展为枚举：物业费=1, 车位费=2...）
-	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.field.feeTypes"));
+	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.feeTypes"));
 
 	// 业主名字（可扩展为枚举：物业费=1, 车位费=2...）
-	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.field.ownerName"));
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.ownerName"));
 
 	// 业主电话
-	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.field.ownerNumber"));
+	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.ownerNumber"));
 
 	// 楼栋唯一标识（关联物业管理系统楼栋ID）
-	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("fee-summary.field.buildingIds"));
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("fee-summary.buildingIds"));
 
 	// 收费率（百分比，如98.5表示98.5%）
-	API_DTO_FIELD_DEFAULT(Float32, rateValue, ZH_WORDS_GETTER("fee-summary.field.paymentRate"));
+	API_DTO_FIELD_DEFAULT(Float32, rateValue, ZH_WORDS_GETTER("fee-summary.paymentRate"));
 
 	// 房间号
-	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("fee-summary.field.roomNum"));
+	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("fee-summary.roomNum"));
 
 	// 统计周期（格式：YYYY-MM）rateValue
 	//API_DTO_FIELD_DEFAULT(String, period, ZH_WORDS_GETTER("fee-summary.field.periodRange"));
 
 	// 应收总金额（单位：元）
-	API_DTO_FIELD_DEFAULT(Float32, curReceivableFee, ZH_WORDS_GETTER("fee-summary.field.curReceivableFee"));
+	API_DTO_FIELD_DEFAULT(Float32, curReceivableFee, ZH_WORDS_GETTER("fee-summary.curReceivableFee"));
 
 	// 实收总金额（单位：元） 
-	API_DTO_FIELD_DEFAULT(Float32, curReceivedFee, ZH_WORDS_GETTER("fee-summary.field.curReceivedFee"));
+	API_DTO_FIELD_DEFAULT(Float32, curReceivedFee, ZH_WORDS_GETTER("fee-summary.fiecurReceivedFee"));
 
 	// 数据生成时间（ISO8601格式）
 	//API_DTO_FIELD_DEFAULT(String, reportTime, ZH_WORDS_GETTER("common.field.reportTime"));
@@ -61,26 +61,31 @@ class FeeItemRateDTO : public oatpp::DTO
 	DTO_INIT(FeeItemRateDTO, DTO);
 
 	// 费用类型（可扩展为枚举：物业费=1, 车位费=2...）
-	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.field.feeTypes"));
+	API_DTO_FIELD_DEFAULT(String, feeTypes, ZH_WORDS_GETTER("fee-summary.feeTypes"));
+
+	// 业主名字（可扩展为枚举：物业费=1, 车位费=2...）
+	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.ownerName"));
+
+	// 业主电话
+	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.ownerNumber"));
 
 	// 楼栋唯一标识（关联物业管理系统楼栋ID）
-	API_DTO_FIELD_DEFAULT(String, buildingIds, ZH_WORDS_GETTER("fee-summary.field.buildingIds"));
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("fee-summary.buildingIds"));
 
 	// 收费率（百分比，如98.5表示98.5%）
-	API_DTO_FIELD_DEFAULT(Float32, paymentRate, ZH_WORDS_GETTER("fee-summary.field.paymentRate"));
+	API_DTO_FIELD_DEFAULT(Float32, itemRate, ZH_WORDS_GETTER("fee-summary.itemRate"));
 
-	// 统计周期（格式：YYYY-MM）
-	API_DTO_FIELD_DEFAULT(String, period, ZH_WORDS_GETTER("fee-summary.field.periodRange"));
+	// 房间号
+	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("fee-summary.roomNum"));
+
+	// 统计周期（格式：YYYY-MM）rateValue
+	//API_DTO_FIELD_DEFAULT(String, period, ZH_WORDS_GETTER("fee-summary.field.periodRange"));
 
 	// 应收总金额（单位：元）
-	API_DTO_FIELD_DEFAULT(Float32, totalAmount, ZH_WORDS_GETTER("fee-summary.field.totalAmount"));
+	API_DTO_FIELD_DEFAULT(Float32, curReceivableFee, ZH_WORDS_GETTER("fee-summary.curReceivableFee"));
 
 	// 实收总金额（单位：元） 
-	API_DTO_FIELD_DEFAULT(Float32, paidAmount, ZH_WORDS_GETTER("fee-summary.field.paidAmount"));
-
-	// 数据生成时间（ISO8601格式）
-	API_DTO_FIELD_DEFAULT(String, reportTime, ZH_WORDS_GETTER("common.field.reportTime"));
-
+	API_DTO_FIELD_DEFAULT(Float32, curReceivedFee, ZH_WORDS_GETTER("fee-summary.curReceivedFee"));
 };
 
 /**
@@ -90,6 +95,7 @@ class FeeItemRatePageDTO : public PageDTO<FeeItemRateDTO::Wrapper>
 {
 	DTO_INIT(FeeItemRatePageDTO, PageDTO<FeeItemRateDTO::Wrapper>);
 };
+
 
 /////////////
 // ==================== 费用汇总记录 DTO ====================

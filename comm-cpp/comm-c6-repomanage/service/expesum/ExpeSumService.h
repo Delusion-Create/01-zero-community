@@ -25,21 +25,20 @@ public:
     //oatpp::Boolean removeBuildingRates(const oatpp::List<oatpp::String>& buildingIds);
 
 };
-//class FeeItemRateService {
-//public:
-//    // 费用项费率分页查询（支持多维度钻取分析^[9]^）
-//    FeeItemRatePageDTO::Wrapper listFeeItemRates(const FeeItemRateQuery::Wrapper& query);
-//
-//    // 按ID获取费用项费率详情
-//    FeeItemRateDTO::Wrapper getFeeItemRateById(oatpp::String itemId);
-//
-//    // 批量更新费用项费率（含分层统计维度验证^[4]^）
-//    oatpp::Boolean updateFeeItems(const List<FeeItemRateDTO::Wrapper>& dtos);
-//
-//    // 复合条件删除费用项费率
-//    oatpp::Boolean removeFeeItems(const FeeItemRateQuery::Wrapper& query);
-//};
+class FeeItemRateService {
+public:
+    // 费用项费率分页查询（支持多维度钻取分析^[9]^）
+    FeeItemRatePageDTO::Wrapper listByPage(const FeeItemRateQuery::Wrapper& query);
 
+    //// 按ID获取费用项费率详情
+    //FeeItemRateDTO::Wrapper getFeeItemRateById(oatpp::String itemId);
+
+    //// 批量更新费用项费率（含分层统计维度验证^[4]^）
+    //oatpp::Boolean updateFeeItems(const List<FeeItemRateDTO::Wrapper>& dtos);
+
+    //// 复合条件删除费用项费率
+    //oatpp::Boolean removeFeeItems(const FeeItemRateQuery::Wrapper& query);
+};
 
 
 

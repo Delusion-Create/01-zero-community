@@ -53,20 +53,73 @@ std::list<BuildingRateDO> BuildingRateDAO::selectByPage(
     const BuildingRateQuery::Wrapper& query)
 {
     SqlParams params;
-    string sql = " SELECT "
-        " bu.unit_id, "
-        " IFNULL(SUM(CASE WHEN t.detail_id = '-1' THEN 0 ELSE t.receivable_amount END), 0.0) AS curReceivedFee, "  // 已收金额（排除无效明细）
-        " IFNULL(SUM(t.receivable_amount), 0.0) AS curReceivableFee, "  // 应收金额
-        " ROUND(IFNULL(SUM(CASE WHEN t.detail_id = '-1' THEN 0 ELSE t.receivable_amount END) / NULLIF(SUM(t.receivable_amount), 0), 0) * 100, 2) AS chargeRate "  // 收费率公式
-        " FROM pay_fee_detail_month t FORCE INDEX(i_fc_pay_fee_detail_month) "  // 强制索引优化
-        " INNER JOIN building_room br ON t.room_id = br.room_id AND br.status_cd = '0' "  // 关联有效房间
-        " INNER JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' "  // 关联单元
-        " AND t.status_cd = '0' "  // 
-        //" AND t.community_id = ? "  // 动态参数：社区ID
-        //" AND t.cur_month_time BETWEEN ? AND ? "  // 时间范围优化（BETWEEN替代>=/<）
-        " AND t.fee_type_cd IN (SELECT status_cd FROM t_dict WHERE table_name='pay_fee_config') "  // 有效费用类型过滤
-        " GROUP BY bu.unit_id "  // 按楼栋分组统计
-        " ORDER BY chargeRate DESC ";  // 按收费率降序
+    string sql = "SELECT "
+        " t.name, "
+        " t.curReceivableFee, "
+        " t.curReceivedFee, "
+        " t.oweRoomCount, "
+        " t.feeRoomCount, "
+        " CASE "
+        "   WHEN t.feeRoomCount = 0 THEN 0.0 "
+        "   ELSE (t.oweRoomCount * 1.0) / t.feeRoomCount "
+        " END AS rate_value "
+        "FROM ("
+        " SELECT "
+        "   a.name, "
+        "   ("
+        "     SELECT IFNULL(SUM(t_inner.receivable_amount), 0.0) "
+        "     FROM pay_fee_detail_month t_inner FORCE INDEX(i_fc_pay_fee_detail_month) "
+        "     WHERE t_inner.status_cd = '0' "
+        //  "       AND t_inner.community_id = ? "
+        //  "       AND t_inner.cur_month_time >= ? "
+        //  "       AND t_inner.cur_month_time < ? "
+        "       AND t_inner.fee_type_cd = a.status_cd "
+        "   ) AS curReceivableFee, "
+        "   ("
+        "     SELECT IFNULL(SUM(t_inner.receivable_amount), 0.0) "
+        "     FROM pay_fee_detail_month t_inner FORCE INDEX(i_fc_pay_fee_detail_month) "
+        "     WHERE t_inner.status_cd = '0' "
+        //  "       AND t_inner.community_id = ? "
+        //  "       AND t_inner.cur_month_time >= ? "
+        //  "       AND t_inner.cur_month_time < ? "
+        "       AND t_inner.detail_id != '-1' "
+        "       AND t_inner.fee_type_cd = a.status_cd "
+        "   ) AS curReceivedFee, "
+        "   ("
+        "     SELECT COUNT(1) "
+        "     FROM ("
+        "       SELECT pfc.fee_type_cd, t_owe.payer_obj_id "
+        "       FROM report_owe_fee t_owe "
+        "       INNER JOIN building_room br ON t_owe.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "       LEFT JOIN pay_fee_config pfc ON t_owe.config_id = pfc.config_id AND pfc.status_cd = '0' "
+        "       WHERE t_owe.payer_obj_type = '3333' "
+        //  "         AND t_owe.community_id = ? "
+        //  "         AND t_owe.end_time <= ? "
+        "         AND t_owe.amount_owed != 0 "
+        "       GROUP BY pfc.fee_type_cd, t_owe.payer_obj_id "
+        "     ) b "
+        "     WHERE b.fee_type_cd = a.status_cd "
+        "   ) AS oweRoomCount, "
+        "   ("
+        "     SELECT COUNT(1) "
+        "     FROM ("
+        "       SELECT pf.fee_type_cd, t_fee.payer_obj_id "
+        "       FROM report_owe_fee t_fee "
+        "       INNER JOIN pay_fee pf ON t_fee.fee_id = pf.fee_id AND pf.status_cd = '0' AND pf.state = '2008001' "
+        "       INNER JOIN building_room br ON t_fee.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "       WHERE t_fee.payer_obj_type = '3333' "
+        //  "         AND t_fee.community_id = ? "
+        //  "         AND pf.community_id = ? "
+        //  "         AND t_fee.end_time <= ? "
+        "       GROUP BY pf.fee_type_cd, t_fee.payer_obj_id "
+        "     ) b "
+        "     WHERE b.fee_type_cd = a.status_cd "
+        "   ) AS feeRoomCount "
+        " FROM t_dict a "
+        " WHERE a.table_name = 'pay_fee_config' "
+        "   AND a.table_columns = 'fee_type_cd' "
+        ") t;";
+
 
     // 动态条件拼接（示例：楼栋名称模糊查询）
     sql += buildCondition(query, params);
@@ -85,64 +138,124 @@ std::list<BuildingRateDO> BuildingRateDAO::selectByPage(
 
 
 //费用项收费率
-// 动态条件构建（支持多参数组合查询）
-//void FeeItemRateDAO::FeeCondition(stringstream& sql,
-//    const FeeItemRateQuery::Wrapper& query)
-//{
-//    // 楼栋ID精确匹配（参考网页8的银行收费查询逻辑^[8]^）
-//    if (query->buildingIds) {
-//        sql << " AND building_id = '" << *query->buildingIds << "'";
-//    }
-//
-//    // 业主信息模糊查询（参考网页10的年费管理系统^[10]^）
-//    if (query->ownerName) {
-//        sql << " AND owner_name LIKE '%" << *query->ownerName << "%'";
-//    }
-//    if (query->ownerNumber) {
-//        sql << " AND owner_phone LIKE '%" << *query->ownerNumber << "%'";
-//    }
-//
-//    // 小区ID精确匹配（网页10的多项目筛选思路^[10]^）
-//    if (query->communityId) {
-//        sql << " AND community_id = '" << *query->communityId << "'";
-//    }
-//
-//    // 时间范围查询（参考网页9的日期筛选方案^[9]^）
-//    if (query->startDate && query->endDate) {
-//        sql << " AND report_time BETWEEN '" << *query->startDate
-//            << "' AND '" << *query->endDate << "'";
-//    }
-//
-//    // 多费用类型过滤（参考网页15的IN条件实现^[15]^）
-//    if (!query->feeTypes.empty()) {
-//        sql << " AND fee_type IN (";
-//        for (size_t i = 0; i < query->feeTypes.size(); ++i) {
-//            sql << (i > 0 ? "," : "") << *query->feeTypes[i];
-//        }
-//        sql << ")";
-//    }
-//}
-//
+std::string FeeItemRateDAO::buildCondition(const FeeItemRateQuery::Wrapper& query, SqlParams& params) {
+    stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    if (query->ownerName) {
+
+        sqlCondition << " AND t.owner_name like concat('%',?,'%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+    if (query->ownerNumber) {
+
+        sqlCondition << " AND t.owner_tel like concat('%',?,'%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerNumber.getValue(""));
+    }
+    if (query->link) {
+
+        sqlCondition << " AND bo.link = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
+    }
+    if (query->feeTypes) {
+
+        sqlCondition << " AND t.fee_type_cd = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->feeTypes.getValue(""));
+    }
+    if (query->communityIds) {
+
+        sqlCondition << " AND t.community_id = ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->communityIds.getValue(""));
+    }
+    if (query->roomNum) {
+
+        sqlCondition << " AND t.room_num like concat('%',?,'%') ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->roomNum.getValue(""));
+    }
+    if (query->endDate) {
+
+        sqlCondition << " AND t.cur_month_time <= ? ";
+        SQLPARAMS_PUSH(params, "s", std::string, query->roomNum.getValue(""));
+    }
+    return sqlCondition.str();
+}
 //// 分页查询主方法（支持动态条件）
-//list<FeeItemRateDO> FeeItemRateDAO::selectByPage(const FeeItemRateQuery::Wrapper& query)
-//{
-//    stringstream sql;
-//    sql << "SELECT * FROM fee_item_rate WHERE 1=1";
-//    FeeCondition(sql, query);  // 注入动态条件
-//
-//    // 分页处理（参考网页12的Excel分页逻辑^[12]^）
-//    sql << " ORDER BY report_time DESC"
-//        << " LIMIT " << query->pageSize
-//        << " OFFSET " << (query->pageIndex - 1) * query->pageSize;
-//
-//    // 执行参数化查询（网页14的安全查询方案^[14]^）
-//    try {
-//        auto stmt = sqlSession->prepareStatement(sql.str());
-//        // 参数绑定逻辑需根据实际参数顺序实现
-//        return sqlSession->executeQuery<FeeItemRateDO>(stmt);
-//    }
-//    catch (const SQLException& e) {
-//        OATPP_LOGE("FeeItemRateDAO", "查询失败: %s", e.what());
-//        return list<FeeItemRateDO>();
-//    }
-//}
+std::list<FeeItemRateDO> FeeItemRateDAO::selectByPage(
+    const FeeItemRateQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql = "SELECT "
+        " t.name, "
+        " t.curReceivableFee, "
+        " t.curReceivedFee, "
+        " t.oweRoomCount, "
+        " t.feeRoomCount, "
+        " CASE "
+        "   WHEN t.curReceivableFee = 0 THEN 0.0 "
+        "   ELSE ROUND(t.curReceivedFee / t.curReceivableFee, 4) "
+        " END AS itemRate "
+        "FROM ("
+        " SELECT "
+        "   a.name, "
+        "   ("
+        "     SELECT IFNULL(SUM(t.receivable_amount), 0.0) "
+        "     FROM pay_fee_detail_month t_inner FORCE INDEX(i_fc_pay_fee_detail_month) "
+        "     WHERE t.status_cd = '0' "
+        "       AND t.fee_type_cd = a.status_cd "
+        "   ) AS curReceivableFee, "
+        "   ("
+        "     SELECT IFNULL(SUM(t.receivable_amount), 0.0) "
+        "     FROM pay_fee_detail_month t_inner FORCE INDEX(i_fc_pay_fee_detail_month) "
+        "     WHERE t.status_cd = '0' "
+        "       AND t.detail_id != '-1' "
+        "       AND t.fee_type_cd = a.status_cd "
+        "   ) AS curReceivedFee, "
+        "   ("
+        "     SELECT COUNT(1) "
+        "     FROM ("
+        "       SELECT pfc.fee_type_cd, t.payer_obj_id "
+        "       FROM report_owe_fee t "
+        "       INNER JOIN building_room br ON t.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "       LEFT JOIN pay_fee_config pfc ON t.config_id = pfc.config_id AND pfc.status_cd = '0' "
+        "       WHERE t.payer_obj_type = '3333' "
+        "         AND t.amount_owed != 0 "
+        "       GROUP BY pfc.fee_type_cd, t.payer_obj_id "
+        "     ) b "
+        "     WHERE b.fee_type_cd = a.status_cd "
+        "   ) AS oweRoomCount, "
+        "   ("
+        "     SELECT COUNT(1) "
+        "     FROM ("
+        "       SELECT pf.fee_type_cd, t.payer_obj_id "
+        "       FROM report_owe_fee t "
+        "       INNER JOIN pay_fee pf ON t_fee.fee_id = pf.fee_id AND pf.status_cd = '0' AND pf.state = '2008001' "
+        "       INNER JOIN building_room br ON t_fee.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "       WHERE t_fee.payer_obj_type = '3333' "
+        "       GROUP BY pf.fee_type_cd, t.payer_obj_id "
+        "     ) b "
+        "     WHERE b.fee_type_cd = a.status_cd "
+        "   ) AS feeRoomCount "
+        " FROM t_dict a "
+        " WHERE a.table_name = 'pay_fee_config' "
+        "   AND a.table_columns = 'fee_type_cd' "
+        ") t;";
+
+    // 动态条件拼接（示例：楼栋名称模糊查询）
+    sql += buildCondition(query, params);
+
+    // 分页参数绑定（若需要）
+    sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+    // 参数绑定（社区ID、时间范围）
+    /*params.push_back(query->communityId);
+        .add(query->startTime)
+        .add(query->endTime);*/
+
+    FeeItemRateMapper mapper;
+    return sqlSession->executeQuery<FeeItemRateDO>(sql, mapper, params);
+}
+
+
+
+
+
+/*           费用汇总-2         */

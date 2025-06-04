@@ -23,11 +23,14 @@ public:
 
 
 
-//class FeeItemRateDAO : public BaseDAO {
-//public:
-//    std::list<FeeItemRateDO> selectByPage(const FeeItemRateQuery::Wrapper& query);
-//private:
-//    // 动态构建WHERE条件（复用代码）
-//    void FeeCondition(std::stringstream& sql, const FeeItemRateQuery::Wrapper& query);
-//};
+class FeeItemRateDAO : public BaseDAO {
+public:
+    std::list<FeeItemRateDO> selectByPage(const FeeItemRateQuery::Wrapper& query);
+    // 动态构建WHERE条件（复用代码）
+    std::string buildCondition(const FeeItemRateQuery::Wrapper& query, SqlParams& params);
+};
+
+
+
+/*           费用汇总-2         */
 #endif

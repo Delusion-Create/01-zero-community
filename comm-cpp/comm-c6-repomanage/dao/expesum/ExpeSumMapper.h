@@ -8,19 +8,21 @@ class BuildingRateMapper : public Mapper<BuildingRateDO> {
 public:
     BuildingRateDO mapper(ResultSet* resultSet) const override {
         BuildingRateDO data;
-        data.setBuildingIds(resultSet->getString("floorId"));  // 数据库字段名映射
-        data.setBuildingName(resultSet->getString("floorName"));
-        data.setBuildingNum(resultSet->getString("floorNum"));
+        //data.setBuildingIds(resultSet->getString("floorId"));  // 数据库字段名映射
+        //data.setBuildingName(resultSet->getString("floorName"));
+        //data.setBuildingNum(resultSet->getString("floorNum"));
         data.setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
         data.setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
         data.setRateValue(resultSet->getDouble("rate_value"));
-        data.setStartDate(resultSet->getString("start_date"));
-        data.setEndDate(resultSet->getString("end_date"));
-        data.setOwnerName(resultSet->getString("owner_name"));
-        data.setOwnerNumber(resultSet->getString("owner_tel"));
-        data.setCommunityId(resultSet->getString("community_id"));
-        data.setFeeTypes(resultSet->getString("fee_type_cd"));
-        data.setRoomNum(resultSet->getString("room_num"));
+        data.setFeeTypes(resultSet->getString("name"));
+        data.setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
+        data.setOweRoomCount(resultSet->getDouble("oweRoomCount"));
+        /* data.setStartDate(resultSet->getString("start_date"));
+         data.setEndDate(resultSet->getString("end_date"));
+         data.setOwnerName(resultSet->getString("owner_name"));
+         data.setOwnerNumber(resultSet->getString("owner_tel"));
+         data.setCommunityId(resultSet->getString("community_id"));
+         data.setRoomNum(resultSet->getString("room_num"));*/
         return data;
     }
 };
@@ -31,7 +33,12 @@ public:
     PtrBuildingRateDO mapper(ResultSet* resultSet) const override {
         auto data = std::make_shared<BuildingRateDO>();
         //data->setBuildingId(resultSet->getString("floorId"));  // 数据库字段名映射
+        data->setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
+        data->setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
         data->setRateValue(resultSet->getDouble("rate_value"));
+        data->setFeeTypes(resultSet->getString("name"));
+        data->setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
+        data->setOweRoomCount(resultSet->getDouble("oweRoomCount"));
         /*data->setFeeTypes(resultSet->getString("rate_type"));
         data->setStartDate(resultSet->getString("start_date"));
         data->setEndDate(resultSet->getString("end_date"));*/
@@ -43,33 +50,49 @@ public:
 
 
 // 费用项费率子映射器
-//class FeeItemRateMapper : public Mapper<FeeItemRateDO> {
-//public:
-//    FeeItemRateDO mapper(ResultSet* resultSet) const override {
-//        FeeItemRateDO data;
-//        data.setBuildingId(resultSet->getString("building_id"));  // 数据库字段名映射
-//        data.setFeeTypes(resultSet->getString("building_name"));
-//        data.getRateValue(resultSet->getDouble("rate_value"));
-//        data.setStartDate(resultSet->getString("start_date"));
-//        data.setEndDate(resultSet->getString("end_date"));
-//        data.setOwnerName(resultSet->getString("OwnerName"));
-//        data.setOwnerNumber(resultSet->getString("OwnerNumber"));
-//        data.setCommunityId(resultSet->getString("CommunityId"));
-//        return data;
-//    }
-//};
+class FeeItemRateMapper : public Mapper<FeeItemRateDO> {
+public:
+    FeeItemRateDO mapper(ResultSet* resultSet) const override {
+        FeeItemRateDO data;
+        data.setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
+        data.setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
+        data.setItemRate(resultSet->getDouble("itemRate"));
+        data.setFeeTypes(resultSet->getString("name"));
+        data.setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
+        data.setOweRoomCount(resultSet->getDouble("oweRoomCount"));
+        //        data.setBuildingId(resultSet->getString("building_id"));  // 数据库字段名映射
+        //        data.setFeeTypes(resultSet->getString("building_name"));
+        //        data.getRateValue(resultSet->getDouble("rate_value"));
+        //        data.setStartDate(resultSet->getString("start_date"));
+        //        data.setEndDate(resultSet->getString("end_date"));
+        //        data.setOwnerName(resultSet->getString("OwnerName"));
+        //        data.setOwnerNumber(resultSet->getString("OwnerNumber"));
+        //        data.setCommunityId(resultSet->getString("CommunityId"));
+        return data;
+    }
+};
 //
-//class PtrFeeItemRateMapper : public Mapper<PtrFeeItemRateDO> {
-//public:
-//    PtrFeeItemRateDO mapper(ResultSet* resultSet) const override {
-//        auto data = std::make_shared<FeeItemRateDO>();
-//        data->setBuildingId(resultSet->getString("building_id"));  // 数据库字段名映射
-//        data->getRateValue(resultSet->getDouble("rate_value"));
-//        data->setFeeTypes(resultSet->getString("rate_type"));
-//        data->setStartDate(resultSet->getString("start_date"));
-//        data->setEndDate(resultSet->getString("end_date"));
-//        return data;
-//    }
-//};
+class PtrFeeItemRateMapper : public Mapper<PtrFeeItemRateDO> {
+public:
+    PtrFeeItemRateDO mapper(ResultSet* resultSet) const override {
+        auto data = std::make_shared<FeeItemRateDO>();
+        data->setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
+        data->setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
+        data->setItemRate(resultSet->getDouble("itemRate"));
+        data->setFeeTypes(resultSet->getString("name"));
+        data->setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
+        data->setOweRoomCount(resultSet->getDouble("oweRoomCount"));
+        //data->setBuildingId(resultSet->getString("building_id"));  // 数据库字段名映射
+        //data->getRateValue(resultSet->getDouble("rate_value"));
+        //data->setFeeTypes(resultSet->getString("rate_type"));
+        //data->setStartDate(resultSet->getString("start_date"));
+        //data->setEndDate(resultSet->getString("end_date"));
+        return data;
+    }
+};
+
+
+
+/*           费用汇总-2         */
 
 #endif

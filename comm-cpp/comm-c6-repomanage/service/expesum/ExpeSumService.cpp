@@ -84,32 +84,35 @@ BuildingRatePageDTO::Wrapper BuildingRateService::listByPage(
 //    }
 //}
 //
-////------------------------ 费用项费率服务实现 ------------------------
-//FeeItemRatePageDTO::Wrapper FeeItemRateService::listFeeItemRates(
-//    const FeeItemRateQuery::Wrapper& query)
-//{
-//    auto pages = FeeItemRatePageDTO::createShared();
-//    FeeItemRateDAO dao;
-//
-//    // 多维度查询（网页9的HTTP服务模式）
-//    auto result = dao.selectByCondition(query);
-//    pages->total = result.size();
-//    pages->calcPages();
-//
-//    // 内存分页（网页10的PageWrapper思想）
-//    auto start = (query->pageIndex - 1) * query->pageSize;
-//    auto end = std::min(start + query->pageSize, pages->total);
-//
-//    for (size_t i = start; i < end; ++i) {
-//        auto dto = FeeItemRateDTO::createShared();
-//        ZO_STAR_DOMAIN_DO_TO_DTO(dto, result[i],
-//            feeType, FeeType,
-//            paymentRate, PaymentRate);
-//        pages->addData(dto);
-//    }
-//    return pages;
-//}
-//
+//------------------------ 费用项费率服务实现 ------------------------
+FeeItemRatePageDTO::Wrapper FeeItemRateService::listByPage(
+    const FeeItemRateQuery::Wrapper& query)
+{
+    // 构建返回对象
+    auto pages = FeeItemRatePageDTO::createShared();
+    pages->pageIndex = query->pageIndex;
+    pages->pageSize = query->pageSize;
+
+    // 查询数据总条数
+    FeeItemRateDAO dao;
+
+
+    pages->calcPages();
+    list<FeeItemRateDO> result = dao.selectByPage(query);
+    // 将DO转换成DTO
+    for (FeeItemRateDO sub : result)
+    {
+        auto dto = FeeItemRateDTO::createShared();
+        ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, curReceivableFee, CurReceivableFee, curReceivedFee, CurReceivedFee, itemRate, ItemRate);
+
+
+        // ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, qunuan, Qunuan, weixiu, Weixiu, fuwu, Fuwu, qita, Qita, shuifei, Shuifei, dianfei, Dianfei, zujin, Zujin, gongtan, Gongtan);
+
+        pages->addData(dto);
+    }
+    return pages;
+}
+
 //oatpp::Boolean FeeItemRateService::updateFeeItems(
 //    const List<FeeItemRateDTO::Wrapper>& dtos)
 //{
@@ -140,7 +143,6 @@ BuildingRatePageDTO::Wrapper BuildingRateService::listByPage(
 //    FeeItemRateDAO dao;
 //    return dao.deleteByCondition(query);
 //}
-
 
 
 /*          费用汇总-2          */

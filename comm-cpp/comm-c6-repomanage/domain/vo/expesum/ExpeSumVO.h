@@ -40,6 +40,9 @@ class FeeItemRatePageJsonVO : public JsonVO<FeeItemRatePageDTO::Wrapper> {
     DTO_INIT(FeeItemRatePageJsonVO, JsonVO<FeeItemRatePageDTO::Wrapper>);
 };
 
+
+
+
 ////////////////
 /**
 * 费用汇总显示 JsonVO，用于响应给客户端的单个记录对象

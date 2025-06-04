@@ -13,7 +13,7 @@
 /**
  * 房屋费用明细服务实现
  */
-class ExpedetBuildiingFeeDetailService
+class ExpedetBuildingFeeDetailService
 {
 public:
 	// 分页查询所有数据
@@ -27,7 +27,7 @@ class ExpedetOwnerFeeDetailService
 {
 public:
 	// 分页查询所有数据
-	OwnerExpedetDTO::Wrapper listAll(const ExpedetOwnerFeeDetailQuery::Wrapper& query);
+	OwnerExpedetPageDTO::Wrapper listAll(const ExpedetOwnerFeeDetailQuery::Wrapper& query);
 };
 
 /**
@@ -37,7 +37,7 @@ class ExpedetContractFeeDetailService
 {
 public:
 	// 分页查询所有数据
-	ContractExpedetDTO::Wrapper listAll(const ExpedetContractFeeDetailQuery::Wrapper& query);
+	ContractExpedetPageDTO::Wrapper listAll(const ExpedetContractFeeDetailQuery::Wrapper& query);
 };
 
 /**
@@ -47,7 +47,7 @@ class ExpedetCarFeeDetailService
 {
 public:
 	// 分页查询所有数据
-	CarExpedetDTO::Wrapper listAll(const ExpedetCarFeeDetailQuery::Wrapper& query);
+	CarExpedetPageDTO::Wrapper listAll(const ExpedetCarFeeDetailQuery::Wrapper& query);
 };
 
 

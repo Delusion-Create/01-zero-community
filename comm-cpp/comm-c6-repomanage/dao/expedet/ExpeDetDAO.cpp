@@ -37,7 +37,7 @@ std::string ExpedetBuildingFeeDetailDAO::queryConditionBuilder(const ExpedetBuil
 uint64_t ExpedetBuildingFeeDetailDAO::count(const ExpedetBuildingFeeDetailQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = /*"select count(1) count "
+	string sql = "select count(1) count "
 		" from "
 		" (select t.room_id "
 		" from building_room t "
@@ -45,14 +45,14 @@ uint64_t ExpedetBuildingFeeDetailDAO::count(const ExpedetBuildingFeeDetailQuery:
 		" inner join f_floor f on bu.floor_id = f.floor_id and f.status_cd = '0' "
 		" left join building_owner_room_rel borr on t.room_id = borr.room_id and borr.status_cd = '0' "
 		" left join building_owner bo on borr.owner_id = bo.member_id and bo.status_cd = '0' "
-		" inner join report_owe_fee rof on t.room_id = rof.payer_obj_id and rof.payer_obj_type = '3333' ";*/
+		" inner join report_owe_fee rof on t.room_id = rof.payer_obj_id and rof.payer_obj_type = '3333' ";
 
 
 
 
 
-		// 构建查询条件
-		sql += queryConditionBuilder(query, params);
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
 	// 补全sql
 	sql += " group by t.room_id ) a ";
 
@@ -62,7 +62,7 @@ uint64_t ExpedetBuildingFeeDetailDAO::count(const ExpedetBuildingFeeDetailQuery:
 std::list<ExpedetBuildingFeeDetailDO> ExpedetBuildingFeeDetailDAO::selectWithPage(const ExpedetBuildingFeeDetailQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = /*" SELECT "
+	string sql = " SELECT "
 		" t.room_num, "
 		" bo.name, "
 		" rof.amount_owed "
@@ -74,9 +74,9 @@ std::list<ExpedetBuildingFeeDetailDO> ExpedetBuildingFeeDetailDAO::selectWithPag
 		" INNER JOIN report_owe_fee rof "
 		" ON t.room_id = rof.payer_obj_id "
 		" AND rof.payer_obj_type = '3333' "
-		" AND rof.amount_owed > 0 ";*/
-		// 构建查询条件
-		sql += queryConditionBuilder(query, params);
+		" AND rof.amount_owed > 0 ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
 
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
