@@ -9,6 +9,13 @@ import { ChartBar, ChartLine, ChartRound } from "./components/charts";
 import Segmented, { type OptionsType } from "@/components/ReSegmented";
 import { chartData, barChartData, progressData, latestNewsData } from "./data";
 
+// 测试接口
+const { execute, data } = getCenterCommonMenu({});
+onMounted(async () => {
+	await execute();
+	console.log(" 查看返回结构： ", data.value.data);
+});
+
 defineOptions({
 	name: "Welcome",
 });

@@ -22,3 +22,7 @@ repairs:
   endTime: 结束时间
   repairStatus: 报修状态
   returnStatus: 回访状态
+  transferOrder: 转单
+  returnOrder: 退单
+  completed: 办结
+  pause: 暂停

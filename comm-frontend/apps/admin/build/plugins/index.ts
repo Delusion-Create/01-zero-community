@@ -23,14 +23,14 @@ import { getRouteName } from "@ruan-cat/utils/unplugin-vue-router";
 // 布局插件
 import MetaLayouts from "vite-plugin-vue-meta-layouts";
 
-// 自动导入插件
-import AutoImport from "unplugin-auto-import/vite";
-import { VueRouterAutoImports } from "unplugin-vue-router";
-
+// 集中封装后的 全局自动导入插件
+import AutoImport from "../plugins/unplugin-auto-import/index";
 // 集中封装后的 全局自动导入组件插件
 import Components from "../plugins/unplugin-vue-components/index";
 // 集中封装后的 全局自动导入组件插件
 import AutogenerationImportFile from "../plugins/vite-plugin-autogeneration-import-file/index";
+// 集中封装后的 别名插件
+import tsAlias from "../plugins/vite-plugin-ts-alias/index";
 
 // 开发调试插件
 import vueDevTools from "vite-plugin-vue-devtools";
@@ -183,116 +183,7 @@ export function getPluginsList(
 		vueDevTools(),
 
 		/** 自动导入插件 */
-		AutoImport({
-			imports: [
-				VueRouterAutoImports,
-				"@vueuse/core",
-				"vue",
-				"pinia",
-				{ "@vueuse/integrations/useAxios": ["useAxios"] },
-				{ "@ruan-cat/utils": ["isConditionsEvery", "isConditionsSome"] },
-				{ "@antfu/utils": ["sleep"] },
-				{ consola: ["consola"] },
-
-				{
-					from: "@ruan-cat/utils",
-					imports: ["Prettify", "ToNumberLike"],
-					type: true,
-				},
-
-				// 导入二次封装时使用的vueuse类型
-				{
-					from: "@ruan-cat/utils/vueuse",
-					imports: [
-						"KeyHelper",
-						"UseAxiosOptions",
-						"UseAxiosWrapperParams",
-						"KeyAxiosRequestConfig",
-						"RemoveUrlMethod",
-						"CreateAxiosRequestConfig",
-					],
-					type: true,
-				},
-
-				// import { RequiredPick, PartialPick } from "type-plus";
-				{
-					from: "type-plus",
-					imports: ["RequiredPick", "PartialPick"],
-					type: true,
-				},
-
-				{
-					"lodash-es": ["isUndefined", "isEmpty", "cloneDeep", "merge", "uniqueId"],
-				},
-
-				// 全局导入 表格组件
-				{
-					"@pureadmin/table": ["PureTable"],
-				},
-				// 全局导入 表格组件类型
-				{
-					from: "@pureadmin/table",
-					// TODO: 后续逐步补充表格组件所需要的类型
-					imports: [
-						// 表格列每一项的表列配置
-						"TableColumns",
-						// 表格组件整体的props配置
-						"PureTableProps",
-						// 表格组件 分页配置
-						"PaginationProps",
-					],
-					type: true,
-				},
-
-				// 全局导入 框架自带的工具
-				{
-					"@pureadmin/utils": [
-						// https://pure-admin-utils.netlify.app/utils/device/device#devicedetection
-						"deviceDetection",
-					],
-				},
-
-				// 全局导入 表单组件类型
-				{
-					from: "plus-pro-components",
-					imports: [
-						// 通用的整体表单值的类型 用于拓展变量为满足表单交互的类型
-						"FieldValues",
-						// 表单每一项的表列配置
-						"PlusColumn",
-						// 搜索栏 组件类型
-						"PlusSearchProps",
-					],
-					type: true,
-				},
-			],
-			ignore: ["vue-router", "src/views/**/svg/**"],
-			dirs: [
-				{ glob: "src/**/*,!src/views/**/svg/**", types: true },
-				// 手动导入 插件
-				{ glob: "src/plugins/**/*" },
-				// 工具
-				{ glob: "src/utils/**/*" },
-				// 配置
-				{ glob: "src/config/**/*" },
-				// 组合式api
-				{ glob: "src/composables/**/*", types: true },
-				/**
-				 * 手动导入 组件内部对外暴露出来的类型
-				 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
-				 */
-				// src/components/{RePureTableBar,ReDialog}/**/index.ts
-				{
-					glob: "src/components/{RePureTableBar,ReDialog}/**/index.ts",
-					types: true,
-				},
-			],
-
-			dts: "./types/auto-imports.d.ts",
-
-			// 警告 不需要补充安装element-plus 本框架已经手写实现了全局导入
-			// resolvers: [ElementPlusResolver()],
-		}),
+		AutoImport,
 
 		// 自动导入插件
 		AutogenerationImportFile,
@@ -342,5 +233,8 @@ export function getPluginsList(
 		removeConsole({ external: ["src/assets/iconfont/iconfont.js"] }),
 		// 打包分析
 		lifecycle === "report" ? visualizer({ open: true, brotliSize: true, filename: "report.html" }) : (null as any),
+
+		// 路径别名插件
+		tsAlias,
 	];
 }

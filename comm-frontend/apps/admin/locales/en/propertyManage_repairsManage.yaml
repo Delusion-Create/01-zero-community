@@ -22,3 +22,7 @@ repairs:
   endTime: EndTime
   repairStatus: RepairStatus
   returnStatus: ReturnStatus
+  transferOrder: TransferOrder
+  returnOrder: ReturnOrder
+  completed: Completed
+  pause: Pause
