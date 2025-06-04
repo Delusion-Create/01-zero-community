@@ -39,8 +39,8 @@ public class ChangeToRepairDTO  {
     @ApiModelProperty(value = "内容描述", example = "====" , required = true)
     private String context;
 
-    @ApiModelProperty(value = "报修对象类型 001 小区 002 楼栋 003 单元 004 房屋", example = "004" , required = true)
-    private String repairObjType;
+    /*@ApiModelProperty(value = "报修对象类型 001 小区 002 楼栋 003 单元 004 房屋", example = "004" , required = true)
+    private String repairObjType;*/
 
     @ApiModelProperty(value = "报修房间ID", example = "752024021954542993" , required = true)
     @NotBlank(message = "报修房间ID不能为空")
