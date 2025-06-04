@@ -58,6 +58,7 @@ interface WheelEvent {
 	path?: EventTarget[];
 }
 
+// 环境变量的拓展 在 env.shim.d.ts 文件内实现
 interface ImportMetaEnv extends ViteEnv {
 	__: unknown;
 }
