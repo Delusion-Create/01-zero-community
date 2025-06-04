@@ -1,14 +1,12 @@
 package com.zeroone.star.property.controller;
 
-import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
+import com.zeroone.star.project.dto.j5.community.property.*;
 import com.zeroone.star.project.j5.community.property.PropertyUpdateApis;
-import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.property.service.impl.MsPropertyMapper;
 import com.zeroone.star.property.service.impl.PropertyUpdateServiceImpl;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
@@ -54,12 +52,12 @@ public class PropertyUpdateController implements PropertyUpdateApis {
 
     @ApiOperation(value = "删除房屋产权")
     @DeleteMapping("/delete-by-prrId")
-    public JsonVO<String> removeProperty(@Validated @RequestBody @ApiParam(value = "产权登记Id",example = "1928681637822992384", required = true)String prrId)
+    public JsonVO<String> removeProperty(@Validated  @RequestBody PropertyDeleteDTO propertyDeleteDTO)
     {
 
-        String msg=propertyUpdateService.remove(prrId);
+        String msg=propertyUpdateService.remove(propertyDeleteDTO.getPrrId());
         if(msg==null)
-            return JsonVO.success("删除成功,prrId为:"+prrId);
+            return JsonVO.success("删除成功,prrId为:"+propertyDeleteDTO.getPrrId());
         return JsonVO.fail(msg);
     }
 

@@ -1,10 +1,11 @@
 package com.zeroone.star.project.j5.community.property;
 
-import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
-import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
+import com.zeroone.star.project.dto.j5.community.property.*;
 import com.zeroone.star.project.vo.JsonVO;
+import io.swagger.annotations.ApiModelProperty;
+import io.swagger.annotations.ApiParam;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * <p>
@@ -19,12 +20,12 @@ public interface PropertyUpdateApis {
     /**
      * 添加房屋产权
      */
-    public JsonVO<String> addProperty(AddPropertyDTO addDto);
+    JsonVO<String> addProperty(AddPropertyDTO addDto);
 
     /**
      * 删除房屋产权
      */
-    JsonVO<String> removeProperty(String prrId);
+    JsonVO<String> removeProperty(PropertyDeleteDTO propertyDeleteDTO);
 
     /**
      * 修改房屋产权
@@ -34,11 +35,11 @@ public interface PropertyUpdateApis {
     /**
      * 修改附件项
      */
-    public JsonVO<String> modifyFileRel(PropertyDetailDTO propertyDetailDTO);
+    JsonVO<String> modifyFileRel(@Validated @RequestBody PropertyDetailDTO propertyDetailDTO);
 
     /**
      * 审核房屋产权
      */
-    JsonVO<String> checkProperty(PropertyCheckDTO checkDTO);
+    JsonVO<String> checkProperty(@Validated @RequestBody PropertyCheckDTO checkDTO);
 
 }
