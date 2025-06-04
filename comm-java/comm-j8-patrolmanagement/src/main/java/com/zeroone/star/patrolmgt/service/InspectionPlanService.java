@@ -14,18 +14,17 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.patrolmgt.entity.InspectionPlan;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
 
+
 public interface InspectionPlanService extends IService<InspectionPlan> {
-
-
     IPage<PlanDTO> queryPlanList(Page<InspectionPlan> page, PlanQuery query);
 
     PlanHeadDetailDTO getPlanDetail(String planId);
 
     void addInspectionPlan(InspectionPlanDTO inspectionPlanDTO);
 
-    void updateInspectionPlan(InspectionPlanDTO inspectionPlanDTO);
+    void updateInspectionPlan(String inspectionPlanId,InspectionPlanDTO inspectionPlanDTO);
 
-    void updateInspectionPlanState(String id, String state);
+    void updateInspectionPlanState(String inspectionPlanId, String state);
 
-    void removeInspectionPlan(String id);
+    void removeInspectionPlan(String inspectionPlanId);
 }

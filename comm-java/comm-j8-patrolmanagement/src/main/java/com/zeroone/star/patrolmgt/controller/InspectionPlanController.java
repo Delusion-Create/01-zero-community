@@ -7,7 +7,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -32,6 +31,11 @@ import org.springframework.web.bind.annotation.RestController;
 @Api(tags = "巡检计划")
 public class InspectionPlanController implements InspectionPlanApis {
 
+    private final InspectionPlanService inspectionPlanService;
+
+    public InspectionPlanController(InspectionPlanService inspectionPlanService) {
+        this.inspectionPlanService = inspectionPlanService;
+    }
     @Autowired
     private InspectionPlanService planService;
 
@@ -62,9 +66,6 @@ public class InspectionPlanController implements InspectionPlanApis {
         return JsonVO.success(detail);
     }
 
-    @Autowired
-    private InspectionPlanService inspectionPlanService;
-
     @ApiOperation(value = "添加巡检计划")
     @PostMapping("/add-inspection-plan")
     @Override
@@ -74,26 +75,26 @@ public class InspectionPlanController implements InspectionPlanApis {
     }
 
     @ApiOperation(value = "修改巡检计划")
-    @PutMapping("/modify-inspection-plan")
+    @PutMapping("/modify-inspection-plan/{inspectionPlanId}")
     @Override
-    public JsonVO<ResultStatus> modifyInspectionPlan(@RequestBody InspectionPlanDTO inspectionPlanDTO) {
-        inspectionPlanService.updateInspectionPlan(inspectionPlanDTO);
+    public JsonVO<ResultStatus> modifyInspectionPlan(@PathVariable String inspectionPlanId,@RequestBody InspectionPlanDTO inspectionPlanDTO) {
+        inspectionPlanService.updateInspectionPlan(inspectionPlanId, inspectionPlanDTO);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
 
     @ApiOperation(value = "删除巡检计划")
-    @DeleteMapping("/remove-inspection-plan/{id}")
+    @DeleteMapping("/remove-inspection-plan/{inspectionPlanId}")
     @Override
-    public JsonVO<ResultStatus> removeInspectionPlan(@PathVariable String id) {
-        inspectionPlanService.removeInspectionPlan(id);
+    public JsonVO<ResultStatus> removeInspectionPlan(@PathVariable String inspectionPlanId) {
+        inspectionPlanService.removeInspectionPlan(inspectionPlanId);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
 
     @ApiOperation(value = "停用巡检计划")
     @GetMapping("/modify-inspection-plan-state/{state}")
     @Override
-    public JsonVO<ResultStatus> modifyInspectionPlanState(@RequestParam String id, @PathVariable String state) {
-        inspectionPlanService.updateInspectionPlanState(id,state);
+    public JsonVO<ResultStatus> modifyInspectionPlanState(@RequestParam String inspectionPlanId, @PathVariable String state) {
+        inspectionPlanService.updateInspectionPlanState(inspectionPlanId,state);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
 }

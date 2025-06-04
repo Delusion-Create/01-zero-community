@@ -64,7 +64,7 @@ public class InspectionPlanStaff implements Serializable {
     @Length(max= 30,message="编码长度不能超过30")
     private String communityId;
     /**
-    * 巡检人
+    * 巡检人ID
     */
     @NotBlank(message="[巡检人]不能为空")
     @Size(max= 30,message="编码长度不能超过30")

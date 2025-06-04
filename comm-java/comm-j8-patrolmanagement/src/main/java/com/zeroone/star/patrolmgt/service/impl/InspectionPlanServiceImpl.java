@@ -11,7 +11,6 @@ import com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPlanStaffMapper;
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -41,7 +40,6 @@ import javax.annotation.Resource;
 @Service
 public class InspectionPlanServiceImpl implements InspectionPlanService {
 
-
     @Autowired
     private InspectionPlanMapper mapper;
     @Override
@@ -64,8 +62,12 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     @Autowired
     private InspectionPlanMapper inspectionPlanMapper;
 
-    @Autowired
-    private InspectionPlanStaffMapper inspectionPlanStaffMapper;
+    private final InspectionPlanStaffMapper inspectionPlanStaffMapper;
+
+    public InspectionPlanServiceImpl(InspectionPlanMapper inspectionPlanMapper, InspectionPlanStaffMapper inspectionPlanStaffMapper) {
+        this.inspectionPlanMapper = inspectionPlanMapper;
+        this.inspectionPlanStaffMapper = inspectionPlanStaffMapper;
+    }
 
 
     @Override
@@ -81,8 +83,9 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
 
 
     @Override
-    public void updateInspectionPlan(InspectionPlanDTO inspectionPlanDTO) {
+    public void updateInspectionPlan(String inspectionPlanId, InspectionPlanDTO inspectionPlanDTO) {
         InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlan.class);
+        plan.setInspectionPlanId(inspectionPlanId);
         inspectionPlanMapper.updateById(plan);
         InspectionPlanStaff staff = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlanStaff.class);
         LambdaQueryWrapper<InspectionPlanStaff> wrapper = new LambdaQueryWrapper<InspectionPlanStaff>()
@@ -94,17 +97,17 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     }
 
     @Override
-    public void removeInspectionPlan(String id) {
-        inspectionPlanMapper.deleteById(id);
+    public void removeInspectionPlan(String inspectionPlanId) {
+        inspectionPlanMapper.deleteById(inspectionPlanId);
         LambdaQueryWrapper<InspectionPlanStaff> wrapper = new LambdaQueryWrapper<InspectionPlanStaff>()
-                .eq(InspectionPlanStaff::getInspectionPlanId, id);
+                .eq(InspectionPlanStaff::getInspectionPlanId, inspectionPlanId);
         inspectionPlanStaffMapper.delete(wrapper);
     }
 
     @Override
-    public void updateInspectionPlanState(String id, String state) {
+    public void updateInspectionPlanState(String inspectionPlanId, String state) {
         LambdaUpdateWrapper<InspectionPlan> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(InspectionPlan::getInspectionPlanId, id)
+        wrapper.eq(InspectionPlan::getInspectionPlanId, inspectionPlanId)
                 .set(InspectionPlan::getState, state);
         inspectionPlanMapper.update(null, wrapper);
     }
