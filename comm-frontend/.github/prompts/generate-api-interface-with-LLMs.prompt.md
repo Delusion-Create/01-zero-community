@@ -16,7 +16,7 @@
 
 你应当主动的阅读以下文档：
 
-- https://01s-10wms-clone.apifox.cn/llms.txt
+- https://01s-11.apifox.cn/llms.txt
 
 我要求生成的全部接口信息，都在上述文档内。
 
