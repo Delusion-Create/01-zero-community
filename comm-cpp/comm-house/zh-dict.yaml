@@ -1,4 +1,4 @@
-﻿floor:
+floor:
     field:
         floor_id: 楼ID
         b_id: 业务ID
@@ -131,6 +131,7 @@ houseselect:
   unit_num: 单元号
   layer_num: 楼层
 
+
 car:
  query-by-cat_num:
   summary: 查询车辆信息
@@ -149,7 +150,6 @@ car:
   valid_time: 有效时间
   state: 状态
   remark: 备注
-
 owner:
  field:
   id: 业主id
@@ -172,3 +172,5 @@ owner:
   amount_owed: 欠费
  get:
   summary: 获取业主列表
+
+
