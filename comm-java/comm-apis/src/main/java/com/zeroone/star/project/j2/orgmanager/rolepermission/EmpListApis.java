@@ -5,6 +5,8 @@ import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
 import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
+import java.util.List;
+
 /**
  * 员工关联接口
  */
@@ -18,11 +20,9 @@ public interface EmpListApis {
 
     /**
      * 新增关联
-     * @param pId
-     * @param pgId
      * @return
      */
-    JsonVO<Boolean> addEmpList(String pId, String pgId);
+    JsonVO<Boolean> addEmpList(List<String> userIds, String pgId);
 
     /**
      * 删除关联

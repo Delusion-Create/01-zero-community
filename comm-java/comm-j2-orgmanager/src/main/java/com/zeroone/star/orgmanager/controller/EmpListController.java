@@ -10,10 +10,12 @@ import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 员工关联控制器
@@ -34,15 +36,14 @@ public class EmpListController implements EmpListApis {
     @ApiOperation(value = "新增关联", notes = "根据ID新增关联")
     @PostMapping("/emplist")
     @Override
-    public JsonVO<Boolean> addEmpList(String pId, String pgId) {
-        ResultStatus result=empListService.saveEmpList(pId,pgId);
+    public JsonVO<Boolean> addEmpList(@ApiParam(value = "用户ID列表",required = true) List<String> userIds,@ApiParam(value = "权限组ID",required = true) String pgId) {
+        ResultStatus result=empListService.saveEmpList(userIds,pgId);
         return JsonVO.create(result.getCode()==10000,result);
     }
-    @ApiImplicitParam(name = "userId", value = "用户ID", required = true)
     @ApiOperation(value = "删除关联",notes = "根据ID删除关联")
     @Override
     @DeleteMapping("/emplist")
-    public JsonVO<String> removeEmpList(String pId, String pgId) {
+    public JsonVO<String> removeEmpList(@ApiParam(value = "权限ID",required = true) String pId,@ApiParam(value = "权限组ID",required = true) String pgId) {
         int result=empListService.removeEmpList(pId,pgId);
         return result>0? JsonVO.success("删除成功"):JsonVO.fail("删除失败");
     }

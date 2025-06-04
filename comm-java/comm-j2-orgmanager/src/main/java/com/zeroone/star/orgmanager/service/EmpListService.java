@@ -7,6 +7,8 @@ import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
 import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
 import com.zeroone.star.project.vo.ResultStatus;
 
+import java.util.List;
+
 /**
  * 服务类
  */
@@ -15,5 +17,5 @@ public interface EmpListService extends IService<UUserDO> {
 
     int removeEmpList(String pId, String pgId);
 
-    ResultStatus saveEmpList(String pId, String pgId);
+    ResultStatus saveEmpList(List<String> userIds, String pgId);
 }

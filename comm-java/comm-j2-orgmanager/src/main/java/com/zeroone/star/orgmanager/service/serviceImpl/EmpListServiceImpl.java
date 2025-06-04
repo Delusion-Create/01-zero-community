@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 实现类
@@ -41,18 +42,14 @@ public class EmpListServiceImpl extends ServiceImpl<EmpListMapper, UUserDO> impl
     }
 
     @Override
-    public ResultStatus saveEmpList(String pId, String pgId) {
-        PPrivilegeRel relDO = new PPrivilegeRel();
-        // 权限ID
-        relDO.setPId(pId);
-        // 权限组ID
-        relDO.setPgId(pgId);
-        // 默认启用状态
-        relDO.setStatusCd("0");
-        // 插入数据库
-        int result= pPrivilegeRelMapper.insert(relDO);
-        // 返回结果
-        return result>0 ? ResultStatus.SUCCESS:ResultStatus.FAIL;
+    public ResultStatus saveEmpList(List<String> userIds,String pgId) {
+        // 根据用户ID列表获取对应的权限ID列表
+        List<String> pIdList = pPrivilegeRelMapper.selectByPgId(userIds);
+
+        // 批量插入新的权限关系
+        int count = pPrivilegeRelMapper.InsertPrivilegeRel(pIdList, pgId);
+
+        return count>0?ResultStatus.SUCCESS:ResultStatus.FAIL;
     }
 
     @Override
