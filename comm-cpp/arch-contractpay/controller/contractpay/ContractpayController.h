@@ -69,19 +69,6 @@ public: // 定义接口
 	// 5.2 定义缴纳合同费用接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/contractpay/contractpay-charge", chargeContractpay, BODY_DTO(ContractcostChargeDTO::Wrapper, dto), execChargeContractpay(dto, authObject->getPayload()));
 
-	//// 6.1定义获取合同缴费记录描述（条件+ 分页）
-	//ENDPOINT_INFO(queryContractpayRecord) {
-	//	// 定义接口通用信息
-	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.queryRecordPage"), GetContractcostChargeRecordPageJsonVO::Wrapper);
-	//	// 定义分页查询参数描述
-	//	API_DEF_ADD_PAGE_PARAMS();
-	//	// 定义其他查询参数描述
-	//	API_DEF_ADD_QUERY_PARAMS(String, "start-time", ZH_WORDS_GETTER("contractpay.get.start"), "", false);
-	//	API_DEF_ADD_QUERY_PARAMS(String, "end-time", ZH_WORDS_GETTER("contractpay.get.end"), "", false);
-	//}
-	//// 6.2定义分页合同缴费记录接口处理
-	//API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/contractpay/contractpay-query-page", queryContractpayRecord, ContractpayRecordQuery, execQueryContractpayRecord(query));
-
 	// 6.1查询接口描述
 	ENDPOINT_INFO(queryContractpayRecord) {
 		// 定义接口标题
@@ -104,14 +91,24 @@ public: // 定义接口
 		API_HANDLER_RESP_VO(execQueryContractpayRecord(query));
 	}
 
-	// 7.1 定义获取缴费记录详情接口描述
+	//// 7.1 定义获取缴费记录详情接口描述
+	//ENDPOINT_INFO(queryContractpayRecordDetail) {
+	//	// 定义通用描述
+	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.queryRecordDetailPage"), ContractcostChargeRecordJsonVO::Wrapper);
+	//	// 定义参数描述
+	//	API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("contractpay.get.id"), "", false);
+	//}
+	//// 7.2 定义获取缴费记录详情接口处理
+	//API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/contractpay/contractpay-contract-record", queryContractpayRecordDetail, QUERY(String, id), execQueryContractpayRecordDetail(id));
+
+	// 7.1 定义ID查询接口描述
 	ENDPOINT_INFO(queryContractpayRecordDetail) {
 		// 定义通用描述
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.queryRecordDetailPage"), ContractcostChargeRecordJsonVO::Wrapper);
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("contractpay.get.id"), ContractcostChargeRecordJsonVO::Wrapper);
 		// 定义参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("contractpay.get.id"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "cost-id", ZH_WORDS_GETTER("sample.charge.costid"), "", false);
 	}
-	// 7.2 定义获取缴费记录详情接口处理
+	// 7.2 定义ID查询接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/contractpay/contractpay-contract-record", queryContractpayRecordDetail, QUERY(String, id), execQueryContractpayRecordDetail(id));
 
 private: // 定义接口执行函数

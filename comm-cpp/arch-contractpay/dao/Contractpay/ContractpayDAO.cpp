@@ -139,3 +139,10 @@ std::list<ContractpayDO> ContractpayDAO::selectWithPage(const ContractpayRecordQ
 	ContractpayMapper mapper;
 	return sqlSession->executeQuery<ContractpayDO>(sql, mapper, params);
 }
+
+PtrContractpayDO ContractpayDAO::selectById(std::string id)
+{
+	string sql = "SELECT config_id FROM pay_fee_config WHERE `id`=?";
+	PtrContractpayMapper mapper;
+	return sqlSession->executeQueryOne<PtrContractpayDO>(sql, mapper, "%s", id);
+}

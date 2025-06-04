@@ -30,6 +30,9 @@ public:
 	uint64_t count(const ContractpayRecordQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<ContractpayDO> selectWithPage(const ContractpayRecordQuery::Wrapper& query);
+	//通过id来查询缴纳合同费用详情数据
+	// 通过ID查询数据
+	PtrContractpayDO selectById(std::string id);
 };
 
 

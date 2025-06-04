@@ -131,3 +131,19 @@ GetContractcostChargeRecordPageDTO::Wrapper ContractpayService::listAll(const Co
 	}
 	return pages;
 }
+//通过id来查询缴纳合同费用详情
+ContractcostChargeRecordDTO::Wrapper ContractpayService::getById(std::string id)
+{
+	// 查询数据
+	ContractpayDAO dao;
+	auto res = dao.selectById(id);
+
+	// 没有查询到数据
+	if (!res)
+		return nullptr;
+
+	// 查询到数据转换成DTO
+	auto dto = ContractcostChargeRecordDTO::createShared();
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, costid, FeeId);
+	return dto;
+}

@@ -22,7 +22,8 @@ public:
 	std::string saveData(const ContractcostChargeDTO::Wrapper& dto);
 	//合同缴费分页查询所有数据
 	GetContractcostChargeRecordPageDTO::Wrapper listAll(const ContractpayRecordQuery::Wrapper& query);
-	//
+	//通过id来查询合同缴费纪律详情数据
+	ContractcostChargeRecordDTO::Wrapper getById(std::string id);
 };
 
 
