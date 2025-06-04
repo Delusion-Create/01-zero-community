@@ -150,6 +150,7 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
         dto.setState(stateName);
         dto.setIsViolation(isViolationName);
         dto.setIsPostpone(isPostponeName);
+        dto.setCreateTime(entity.getCreateTime());
 
         return dto;
     }

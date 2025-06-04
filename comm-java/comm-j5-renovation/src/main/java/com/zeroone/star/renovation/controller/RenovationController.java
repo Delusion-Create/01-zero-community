@@ -81,12 +81,12 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParams({
             @ApiImplicitParam(
                     name = "rId",
-                    value = "主键id",
+                    value = "主键id,装修编号",
                     required = true
             ),
             @ApiImplicitParam(
                     name = "state",
-                    value = "状态",
+                    value = "审核通过 审核不通过",
                     required = true
             ),
             @ApiImplicitParam(
