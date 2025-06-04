@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 import java.time.LocalDateTime; // 或者使用 java.util.Date
 
@@ -22,7 +23,8 @@ public class PointDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "巡检点ID", example = "132025051426620008")
+    @NotBlank(message = "巡检点ID不能为空") // 1. 添加 Bean Validation 注解，表示该字段不能为空白
+    @ApiModelProperty(value = "巡检点ID", example = "132025051426620008", required = true) // 2. 设置 required = true
     private String inspectionId; // 对应 inspection_point.inspection_id
 
     @ApiModelProperty(value = "巡检点名称", example = "库房")
