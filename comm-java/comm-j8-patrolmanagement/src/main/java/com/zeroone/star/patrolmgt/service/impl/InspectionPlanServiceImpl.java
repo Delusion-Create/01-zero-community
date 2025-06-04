@@ -9,17 +9,19 @@ import com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPlanStaffMapper;
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class InspectionPlanServiceImpl implements InspectionPlanService {
 
-    @Autowired
-    private InspectionPlanMapper inspectionPlanMapper;
+    private final InspectionPlanMapper inspectionPlanMapper;
 
-    @Autowired
-    private InspectionPlanStaffMapper inspectionPlanStaffMapper;
+    private final InspectionPlanStaffMapper inspectionPlanStaffMapper;
+
+    public InspectionPlanServiceImpl(InspectionPlanMapper inspectionPlanMapper, InspectionPlanStaffMapper inspectionPlanStaffMapper) {
+        this.inspectionPlanMapper = inspectionPlanMapper;
+        this.inspectionPlanStaffMapper = inspectionPlanStaffMapper;
+    }
 
     @Override
     public void addInspectionPlan(InspectionPlanDTO inspectionPlanDTO) {

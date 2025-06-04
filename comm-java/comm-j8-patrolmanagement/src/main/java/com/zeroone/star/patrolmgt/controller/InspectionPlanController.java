@@ -7,7 +7,6 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,8 +14,11 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "巡检计划")
 public class InspectionPlanController implements InspectionPlanApis {
 
-    @Autowired
-    private InspectionPlanService inspectionPlanService;
+    private final InspectionPlanService inspectionPlanService;
+
+    public InspectionPlanController(InspectionPlanService inspectionPlanService) {
+        this.inspectionPlanService = inspectionPlanService;
+    }
 
     @ApiOperation(value = "添加巡检计划")
     @PostMapping("/add-inspection-plan")
