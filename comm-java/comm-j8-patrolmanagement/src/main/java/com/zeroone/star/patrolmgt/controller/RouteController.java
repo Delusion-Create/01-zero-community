@@ -3,8 +3,7 @@ package com.zeroone.star.patrolmgt.controller;
 import com.zeroone.star.patrolmgt.service.QueryRouteService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.RouteApis;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteNameDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.zhangyvsen_RouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -27,7 +26,7 @@ public class RouteController implements RouteApis {
     @ApiOperation(value = "获取巡检路线列表（条件+分页）")
     @GetMapping("/query-rout-list")
     @Override
-    public JsonVO<PageDTO<RouteDTO>> queryRouteList(RouteQuery query) {
+    public JsonVO<PageDTO<zhangyvsen_RouteDTO>> queryRouteList(RouteQuery query) {
 
         return JsonVO.success(queryRouteService.listAll(query));
     }

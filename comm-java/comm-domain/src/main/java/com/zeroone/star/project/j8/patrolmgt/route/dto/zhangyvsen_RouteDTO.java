@@ -18,7 +18,8 @@ import java.util.Date;
  * @author: zhangyvsen
  *
  */
-public class RouteDTO {
+public class zhangyvsen_RouteDTO {
+
 
     // 线路ID
     @ApiModelProperty(value = "路线id", example = "502025051446110007")

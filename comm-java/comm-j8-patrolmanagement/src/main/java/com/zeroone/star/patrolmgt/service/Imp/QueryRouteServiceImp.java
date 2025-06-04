@@ -8,7 +8,7 @@ import com.zeroone.star.patrolmgt.entity.zhangyvsen_InspectionRoute;
 import com.zeroone.star.patrolmgt.mapper.RouteMapper;
 import com.zeroone.star.patrolmgt.service.QueryRouteService;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.j8.patrolmgt.route.dto.RouteDTO;
+import com.zeroone.star.project.j8.patrolmgt.route.dto.zhangyvsen_RouteDTO;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteNameQuery;
 import com.zeroone.star.project.j8.patrolmgt.route.query.RouteQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +22,7 @@ public class QueryRouteServiceImp extends ServiceImpl<RouteMapper, zhangyvsen_In
     MsInspectionRouteMapper msInspectionRouteMapper;
 
     @Override
-    public PageDTO<RouteDTO> listAll(RouteQuery query) {
+    public PageDTO<zhangyvsen_RouteDTO> listAll(RouteQuery query) {
         //构建分页查询对象
         Page<zhangyvsen_InspectionRoute> page = new Page<zhangyvsen_InspectionRoute>(query.getPageIndex(),query.getPageSize());
         QueryWrapper<zhangyvsen_InspectionRoute> wrapper = new QueryWrapper<zhangyvsen_InspectionRoute>();
