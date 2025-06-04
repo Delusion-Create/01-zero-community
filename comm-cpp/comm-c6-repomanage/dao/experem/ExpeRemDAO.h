@@ -26,7 +26,7 @@
 /**
  * 示例表数据库操作实现
  */
-class ExpeRemDAO : public BaseDAO
+class preExpeRemDAO : public BaseDAO
 {
 private:
 	//************************************
@@ -38,11 +38,36 @@ private:
 	// Parameter:   SqlParams& params 存放查询数据的参数对象
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
-	inline std::string queryConditionBuilder(const ExpeRemQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder(const preExpeRemQuery::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数
-	uint64_t count(const ExpeRemQuery::Wrapper& query);
+	uint64_t count(const preExpeRemQuery::Wrapper& query);
 	// 分页查询费用提醒记录
-	std::list<ExpeRemDO> selectWithPage(const ExpeRemQuery::Wrapper& query);
+	std::list<preExpeRemDO> selectWithPage(const preExpeRemQuery::Wrapper& query);
+};
+
+
+
+/*
+费用提醒DAO
+*/
+class overExpeRemDAO :public BaseDAO
+{
+private:
+	//************************************
+	// Method:      queryConditionBuilder
+	// FullName:    SampleDAO::queryConditionBuilder
+	// Access:      private 
+	// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+	// Parameter:   const overExpeRemQuery::Wrapper& query 查询数据对象
+	// Parameter:   SqlParams& params 存放查询数据的参数对象
+	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+	//************************************
+	inline std::string queryConditionBuilder(const overExpeRemQuery::Wrapper& query, SqlParams& params);
+public:
+	// 统计数据条数
+	uint64_t count(const overExpeRemQuery::Wrapper& query);
+	// 分页查询数据
+	std::list<overExpeRemDO> selectWithPage(const overExpeRemQuery::Wrapper& query);
 };
 #endif // !_ExpeRem_DAO_

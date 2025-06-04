@@ -24,12 +24,23 @@
 #include "domain/dto/experem/ExpeRemDTO.h"
 
 
-class ExpeRemService
+class preExpeRemService
 {
 public:
     // 分页查询经验移除相关数据
-    ExpeRemPageDTO::Wrapper listAll(const ExpeRemQuery::Wrapper& query);
+    preExpeRemPageDTO::Wrapper listAll(const preExpeRemQuery::Wrapper& query);
 
+};
+
+
+/**
+ * 示例服务实现，演示基础的示例服务实现
+ */
+class overExpeRemService
+{
+public:
+    // 分页查询所有数据
+    overExpeRemPageDTO::Wrapper listAll(const overExpeRemQuery::Wrapper& query);
 };
 
 #endif // !_EXPEREM_SERVICE_

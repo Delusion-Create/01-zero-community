@@ -27,7 +27,7 @@
  * @param params SQL参数集合
  * @return 拼接好的条件SQL（WHERE部分）
  */
-std::string ExpeRemDAO::queryConditionBuilder(const ExpeRemQuery::Wrapper& query, SqlParams& params)
+std::string preExpeRemDAO::queryConditionBuilder(const preExpeRemQuery::Wrapper& query, SqlParams& params)
 {
     std::stringstream sqlCondition;
     sqlCondition << " WHERE t.state = '2008001' AND t.status_cd = '0'";
@@ -60,7 +60,7 @@ std::string ExpeRemDAO::queryConditionBuilder(const ExpeRemQuery::Wrapper& query
  * @param query 查询条件对象
  * @return 记录数量
  */
-uint64_t ExpeRemDAO::count(const ExpeRemQuery::Wrapper& query)
+uint64_t preExpeRemDAO::count(const preExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
     std::string sql =
@@ -87,7 +87,7 @@ uint64_t ExpeRemDAO::count(const ExpeRemQuery::Wrapper& query)
  * @param query 查询条件对象，包含分页信息
  * @return 费用提醒记录列表，以ExpeRemDO对象表示
  */
-std::list<ExpeRemDO> ExpeRemDAO::selectWithPage(const ExpeRemQuery::Wrapper& query)
+std::list<preExpeRemDO> preExpeRemDAO::selectWithPage(const preExpeRemQuery::Wrapper& query)
 {
     SqlParams params;
     std::string sql =
@@ -111,6 +111,90 @@ std::list<ExpeRemDO> ExpeRemDAO::selectWithPage(const ExpeRemQuery::Wrapper& que
     sql += " LIMIT " + std::to_string((pageIndex - 1) * pageSize) + "," + std::to_string(pageSize);
 
     // 执行查询
-    ExpeRemMapper mapper;
-    return sqlSession->executeQuery<ExpeRemDO>(sql, mapper, params);
+    preExpeRemMapper mapper;
+    return sqlSession->executeQuery<preExpeRemDO>(sql, mapper, params);
+}
+
+
+/*
+
+费用提醒-2
+
+*/
+//************************************
+// Method:      queryConditionBuilder
+// FullName:    SampleDAO::queryConditionBuilder
+// Access:      private 
+// Returns:     std::string 返回条件SQL语句，即WHERE部分的语句
+// Parameter:   const overExpeRemQuery::Wrapper& query 查询数据对象
+// Parameter:   SqlParams& params 存放查询数据的参数对象
+// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
+//************************************
+std::string overExpeRemDAO::queryConditionBuilder(const overExpeRemQuery::Wrapper& query, SqlParams& params)
+{
+	stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1";
+	if (query->BuildingNo)
+	{
+		sqlCondition << " AND t.obj_name=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->BuildingNo.getValue(""));
+	}
+	if (query->Name)
+	{
+		sqlCondition << " AND t.owner_name=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->Name.getValue(""));
+	}
+	if (query->Telephone)
+	{
+		sqlCondition << " AND t.link=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->Telephone.getValue(""));
+	}
+	if (query->Expenses)
+	{
+		sqlCondition << " AND t.fee_name=? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->Expenses.getValue(""));
+	}
+	sqlCondition << " AND TIMESTAMPDIFF(DAY,now(),t.deadline_time)>=0 \
+					AND TIMESTAMPDIFF(DAY,now(),t.deadline_time)<= 7";
+	return sqlCondition.str();
+}
+
+uint64_t overExpeRemDAO::count(const overExpeRemQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "select count(1) \
+		 FROM \
+	 	 pay_fee_detail_month t \
+		 INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id \
+		 AND pf.status_cd = '0' \
+		";
+	sql += queryConditionBuilder(query, params);
+
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+
+std::list<overExpeRemDO> overExpeRemDAO::selectWithPage(const overExpeRemQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT \
+		t.fee_id AS feeid, \
+		t.obj_name AS buildno, \
+		t.fee_name AS expense, \
+		t.deadline_time AS endtime, \
+		TIMESTAMPDIFF(DAY, now(), t.deadline_time) AS remainingtime \
+		FROM \
+		pay_fee_detail_month AS t \
+		INNER JOIN pay_fee AS pf ON t.fee_id = pf.fee_id \
+		AND pf.status_cd = '0' ";
+	// 构建查询条件
+	sql += queryConditionBuilder(query, params);
+	// 构建排序语句
+	//sql += " ORDER BY TIMESTAMPDIFF(DAY, t.deadline_time, now()) ASC, t.fee_id ASC ";
+	sql += " ORDER BY remainingtime ASC, t.fee_id ASC ";
+	// 构建分页条件
+	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+
+	// 执行查询
+	overExpeRemMapper mapper;
+	return sqlSession->executeQuery<overExpeRemDO>(sql, mapper, params);
 }

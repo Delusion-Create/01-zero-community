@@ -45,9 +45,9 @@
 /**
  * 示例传输对象
  */
-class ExpeRemDTO : public oatpp::DTO
+class preExpeRemDTO : public oatpp::DTO
 {
-	DTO_INIT(ExpeRemDTO, DTO);
+	DTO_INIT(preExpeRemDTO, DTO);
 	// 费用编号  1
 	API_DTO_FIELD_DEFAULT(String, feeId, ZH_WORDS_GETTER("experem.field.seq"));
 	// 房号/车辆/合同
@@ -58,25 +58,47 @@ class ExpeRemDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, startTime, ZH_WORDS_GETTER("experem.field.createTime"));
 	// 距离费用开始时间（天）
 	API_DTO_FIELD_DEFAULT(Int32, endTime, ZH_WORDS_GETTER("experem.field.daysToStart"));
+};
+
+/**
+ * 示例分页传输对象
+ */
+class preExpeRemPageDTO : public PageDTO<preExpeRemDTO::Wrapper>
+{
+	DTO_INIT(preExpeRemPageDTO, PageDTO<preExpeRemDTO::Wrapper>);
+};
+
+
+/**
+ * 示例传输对象
+ */
+class overExpeRemDTO : public oatpp::DTO
+{
+	DTO_INIT(overExpeRemDTO, DTO);
+
+	DTO_FIELD(String, Feeid);
+	DTO_FIELD_INFO(Feeid) {
+		info->description = ZH_WORDS_GETTER("experem.field.Feeid");
+	}
 
 	DTO_FIELD(String, BuildingNo);
 	DTO_FIELD_INFO(BuildingNo) {
 		info->description = ZH_WORDS_GETTER("experem.field.BuildingNo");
 	}
 
-	DTO_FIELD(String, Name);
-	DTO_FIELD_INFO(Name) {
-		info->description = ZH_WORDS_GETTER("experem.field.Name");
-	}
-
-	DTO_FIELD(String, Telephone);
-	DTO_FIELD_INFO(Telephone) {
-		info->description = ZH_WORDS_GETTER("experem.field.Telephone");
-	}
-
 	DTO_FIELD(String, Expenses);
 	DTO_FIELD_INFO(Expenses) {
 		info->description = ZH_WORDS_GETTER("experem.field.Expenses");
+	}
+
+	DTO_FIELD(String, EndTime);
+	DTO_FIELD_INFO(EndTime) {
+		info->description = ZH_WORDS_GETTER("experem.field.EndTime");
+	}
+
+	DTO_FIELD(String, RemainingTime);
+	DTO_FIELD_INFO(RemainingTime) {
+		info->description = ZH_WORDS_GETTER("experem.field.RemainingTime");
 	}
 
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -85,11 +107,10 @@ class ExpeRemDTO : public oatpp::DTO
 /**
  * 示例分页传输对象
  */
-class ExpeRemPageDTO : public PageDTO<ExpeRemDTO::Wrapper>
+class overExpeRemPageDTO : public PageDTO<overExpeRemDTO::Wrapper>
 {
-	DTO_INIT(ExpeRemPageDTO, PageDTO<ExpeRemDTO::Wrapper>);
+	DTO_INIT(overExpeRemPageDTO, PageDTO<overExpeRemDTO::Wrapper>);
 };
-
 
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_SAMPLE_DTO_

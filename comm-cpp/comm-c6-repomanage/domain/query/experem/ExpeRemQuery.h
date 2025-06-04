@@ -28,9 +28,9 @@
 /**
  * 示例分页查询对象
  */
-class ExpeRemQuery : public PageQuery
+class preExpeRemQuery : public PageQuery
 {
-	DTO_INIT(ExpeRemQuery, PageQuery);
+	DTO_INIT(preExpeRemQuery, PageQuery);
 	// 房屋编号/合同名称
 	API_DTO_FIELD_DEFAULT(String, objName, ZH_WORDS_GETTER("experem.field.pId"));
 
@@ -43,9 +43,16 @@ class ExpeRemQuery : public PageQuery
 	// 费用项
 	API_DTO_FIELD_DEFAULT(String, feeName, ZH_WORDS_GETTER("experem.field.logColumn"));
 
+};
 
+/*			费用提醒-2    */   
+/**
+ * 示例分页查询对象
+ */
+class overExpeRemQuery : public PageQuery
+{
+	DTO_INIT(overExpeRemQuery, PageQuery);
 
-	///////////
 	DTO_FIELD(String, BuildingNo);
 	DTO_FIELD_INFO(BuildingNo) {
 		info->description = ZH_WORDS_GETTER("experem.field.BuildingNo");
@@ -66,6 +73,10 @@ class ExpeRemQuery : public PageQuery
 		info->description = ZH_WORDS_GETTER("experem.field.Expenses");
 	}
 
+	DTO_FIELD(String, FileName);
+	DTO_FIELD_INFO(FileName) {
+		info->description = ZH_WORDS_GETTER("experem.field.FileName");
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)

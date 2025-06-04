@@ -29,18 +29,34 @@
 /**
  * 示例显示JsonVO，用于响应给客户端的Json对象
  */
-class ExpeRemJsonVO : public JsonVO<ExpeRemDTO::Wrapper> {
-	DTO_INIT(ExpeRemJsonVO, JsonVO<ExpeRemDTO::Wrapper>);
+class preExpeRemJsonVO : public JsonVO<preExpeRemDTO::Wrapper> {
+	DTO_INIT(preExpeRemJsonVO, JsonVO<preExpeRemDTO::Wrapper>);
 };
 
 /**
  * 示例分页显示JsonVO，用于响应给客户端的Json对象
  */
-class ExpeRemPageJsonVO : public JsonVO<ExpeRemPageDTO::Wrapper> {
-	DTO_INIT(ExpeRemPageJsonVO, JsonVO<ExpeRemPageDTO::Wrapper>);
+class preExpeRemPageJsonVO : public JsonVO<preExpeRemDTO::Wrapper> {
+	DTO_INIT(preExpeRemPageJsonVO, JsonVO<preExpeRemPageDTO::Wrapper>);
 };
 
+
+
+
 ///////////
+/**
+ * 示例显示JsonVO，用于响应给客户端的Json对象
+ */
+class overExpeRemJsonVO : public JsonVO<overExpeRemDTO::Wrapper> {
+	DTO_INIT(overExpeRemJsonVO, JsonVO<overExpeRemDTO::Wrapper>);
+};
+
+/**
+ * 示例分页显示JsonVO，用于响应给客户端的Json对象
+ */
+class overExpeRemPageJsonVO : public JsonVO<overExpeRemPageDTO::Wrapper> {
+	DTO_INIT(overExpeRemPageJsonVO, JsonVO<overExpeRemPageDTO::Wrapper>);
+};
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_EXPEREM_VO_

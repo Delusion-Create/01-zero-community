@@ -26,12 +26,12 @@
 /**
  * 费用提醒表字段匹配映射
  */
-class ExpeRemMapper : public Mapper<ExpeRemDO>
+class preExpeRemMapper : public Mapper<preExpeRemDO>
 {
 public:
-    ExpeRemDO mapper(ResultSet* resultSet) const override
+    preExpeRemDO mapper(ResultSet* resultSet) const override
     {
-        ExpeRemDO data;
+        preExpeRemDO data;
         data.setObjName(resultSet->getString("objName"));
         data.setLink(resultSet->getString("link"));
         data.setOwnerName(resultSet->getString("ownerName"));
@@ -43,12 +43,12 @@ public:
 /**
  * 费用提醒表字段匹配映射-创建智能指针对象
  */
-class PtrExpeRemMapper : public Mapper<PtrExpeRemDO>
+class PtrPreExpeRemMapper : public Mapper<PtrPreExpeRemDO>
 {
 public:
-    PtrExpeRemDO mapper(ResultSet* resultSet) const override
+    PtrPreExpeRemDO mapper(ResultSet* resultSet) const override
     {
-        auto data = std::make_shared<ExpeRemDO>();
+        auto data = std::make_shared<preExpeRemDO>();
         data->setObjName(resultSet->getString("objName"));
         data->setLink(resultSet->getString("link"));
         data->setOwnerName(resultSet->getString("ownerName"));
@@ -56,5 +56,45 @@ public:
         return data;
     }
 };
+
+
+/////////////
+/**
+ * 示例表字段匹配映射
+ */
+class overExpeRemMapper : public Mapper<overExpeRemDO>
+{
+public:
+	overExpeRemDO mapper(ResultSet* resultSet) const override
+	{
+		overExpeRemDO data;
+		data.setFeeid(resultSet->getString(1));
+		data.setBuildno(resultSet->getString(2));
+		data.setExpense(resultSet->getString(3));
+		data.setEndtime(resultSet->getString(4));
+		data.setRemainingtime(resultSet->getString(5));
+		return data;
+	}
+};
+
+/**
+ * 示例表字段匹配映射-创建智能指针对象
+ */
+class PtrOverExpeRemMapper : public Mapper<PtroverExpeRemDO>
+{
+public:
+	PtroverExpeRemDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<overExpeRemDO>();
+		data->setFeeid(resultSet->getString(1));
+		data->setBuildno(resultSet->getString(2));
+		data->setExpense(resultSet->getString(3));
+		data->setEndtime(resultSet->getString(4));
+		data->setRemainingtime(resultSet->getString(5));
+		return data;
+	}
+};
+
+
 
 #endif // !_PAY_FEE_MAPPER_

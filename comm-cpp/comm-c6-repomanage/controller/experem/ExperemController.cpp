@@ -31,24 +31,21 @@
 std::chrono::system_clock::time_point stringToTimePoint(const std::string& dateStr);
 long long daysDifference(const std::string& startDate);
 
-ExpeRemPageJsonVO::Wrapper ExperemController::execQueryAll(const ExpeRemQuery::Wrapper& query)
+preExpeRemPageJsonVO::Wrapper preExperemController::execQueryAll(const preExpeRemQuery::Wrapper& query)
 {
-    // 定义一个Service
-    ExpeRemService service;
-    // 查询数据
+    preExpeRemService service;
     auto result = service.listAll(query);
-    // 响应结果
-    auto jvo = ExpeRemPageJsonVO::createShared();
+    auto jvo = preExpeRemPageJsonVO::createShared();
     jvo->success(result);
     return jvo;
 
     //return {};
 }
 
-std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> ExperemController::execExportAll(const ExpeRemQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> preExperemController::execExportAll(const preExpeRemQuery::Wrapper& query)
 {
     // 定义一个Service
-    ExpeRemService service;
+    preExpeRemService service;
     // 查询数据
     auto result = service.listAll(query);
 
@@ -153,22 +150,62 @@ long long daysDifference(const std::string& startDate) {
     }
 }
 
-///////////////////////
 
-ExpeRemPageJsonVO::Wrapper ExperemController::execQuery(const ExpeRemQuery::Wrapper& query)
+
+//////////////////////
+overExpeRemPageJsonVO::Wrapper overExperemController::execQuery(const overExpeRemQuery::Wrapper& query)
 {
-	ExpeRemPageJsonVO::Wrapper test;
-	return test;
+    overExpeRemService service;
+    auto result = service.listAll(query);
+    auto jvo = overExpeRemPageJsonVO::createShared();
+    jvo->success(result);
+    return jvo;
 }
 
-//std::shared_ptr<OutgoingResponse> ExperemController::execExportExperem(const ExpeRemQuery::Wrapper& query)
-//{
-//	return nullptr;
-//}
-
-std::shared_ptr<oatpp::web::protocol::http::outgoing::Response> ExperemController::execExportExperem(const ExpeRemQuery::Wrapper& query)
+std::shared_ptr<oatpp::web::protocol::http::outgoing::Response> overExperemController::execExportExperem(const overExpeRemQuery::Wrapper& query)
 {
-	return nullptr;
+    // 定义一个Service
+    overExpeRemService service;
+    // 查询数据
+    auto result = service.listAll(query);
+    // 将数据写入到Excel中
+    auto buff = ExcelComponent().writeVectorToBuff("sample",
+        [result](ExcelComponent* ex) {
+            // 写入表头
+            ex->addHeader({
+                ZH_WORDS_GETTER("experem.field.Feeid") ,
+                ZH_WORDS_GETTER("experem.field.BuildingNo") ,
+                ZH_WORDS_GETTER("experem.field.Expenses") ,
+                ZH_WORDS_GETTER("experem.field.EndTime") ,
+                ZH_WORDS_GETTER("experem.field.RemainingTime") ,
+                });
+            // 写入数据
+            int row = 2;
+            int col = 1;
+            for (auto item : *(result->rows.get())) {
+                col = 1;
+                ex->setCellValue(row, col++, item->Feeid);
+                ex->setCellValue(row, col++, item->BuildingNo);
+                ex->setCellValue(row, col++, item->Expenses);
+                ex->setCellValue(row, col++, item->EndTime);
+                ex->setCellValue(row, col, item->RemainingTime);
+                ex->setRowProperties(row++);
+            }
+        });
+    // 组装下发数据
+    const char* charData = reinterpret_cast<const char*>(buff.data());
+    auto fstring = String(charData, buff.size());
+
+    // 创建响应头
+    auto response = createResponse(Status::CODE_200, fstring);
+
+    // 设置响应头信息
+    std::string filename = query->FileName + ".xlsx";
+    response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+    response->putHeader(Header::CONTENT_TYPE, " application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+    // 影响成功结果
+    return response;
 }
 
 
