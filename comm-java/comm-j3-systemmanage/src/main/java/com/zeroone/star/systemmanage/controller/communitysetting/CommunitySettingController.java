@@ -25,31 +25,50 @@ public class CommunitySettingController implements CommunitySettingApis {
     @Resource
     private CommunitySettingService communitySettingService;
 
+    /**
+     * 获取配置项列表
+     * @param communityId 小区ID（必填）
+     * @return
+     */
     @ApiOperation(value = "获取配置项列表")
     @GetMapping("/query-communitysettingkey")
     @Override
     public JsonVO<List<CommunitySettingKeyVo>> queryCommunitySettingKeyList(
-            @ApiParam(value = "小区ID", required = true) @RequestParam String communityId,
-            @ApiParam(value = "设置键名") @RequestParam(required = false) String settingKey) {
-        List<CommunitySettingKeyVo> data = communitySettingKeyService.queryCommunitySettingKeyList(communityId, settingKey);
+            @ApiParam(value = "小区ID", required = true, example = "2023052267100146") @RequestParam String communityId) {
+        List<CommunitySettingKeyVo> data = communitySettingKeyService.queryCommunitySettingKeyList(communityId);
         return JsonVO.success(data);
     }
 
+    /**
+     * 获取配置项数据
+     * @param communityId 小区ID（必填）
+     * @param settingType 设置类型，用于筛选特定类别的配置项。
+     * @return
+     */
     @ApiOperation(value = "获取配置项数据")
     @GetMapping("/query-communitysetting")
     @Override
     public JsonVO<List<CommunitySettingVo>> queryCommunitySettingList(
-            @ApiParam(value = "小区ID", required = true) @RequestParam String communityId,
-            @ApiParam(value = "设置类型", required = true) @RequestParam String settingType) {
+            @ApiParam(value = "小区ID", required = true, example = "2023052267100146") @RequestParam String communityId,
+            @ApiParam(value = "设置类型，用于筛选特定类别的配置项。例如：2002表示费用相关的配置项数据", required = true, example = "2002") @RequestParam String settingType) {
+
         List<CommunitySettingVo> result = communitySettingService.queryCommunitySettingList(communityId, settingType);
         return JsonVO.success(result);
     }
 
+    /**
+     * 提交配置项修改
+     * @param updateCommunitySettingDTO 更新参数
+     * @return
+     */
     @ApiOperation(value = "提交配置项修改")
     @PutMapping("/modify-communitysetting")
     @Override
-    public JsonVO<String> modifyCommunitySetting(@RequestBody List<UpdateCommunitySettingDTO> updateCommunitySettingDTO) {
-        boolean success = communitySettingService.updateCommunitySetting(updateCommunitySettingDTO);
-        return success ? JsonVO.success("修改成功") : JsonVO.fail("修改失败");
+    public JsonVO<String> modifyCommunitySetting(@RequestBody UpdateCommunitySettingDTO updateCommunitySettingDTO) {
+        if (updateCommunitySettingDTO == null || updateCommunitySettingDTO.getSettingItems() == null || updateCommunitySettingDTO.getSettingItems().isEmpty()) {
+            return JsonVO.fail("修改参数不能为空");
+        }
+        String result = communitySettingService.updateCommunitySetting(updateCommunitySettingDTO.getSettingItems());
+        return "success".equals(result) ? JsonVO.success("修改成功") : JsonVO.fail(result);
     }
 }

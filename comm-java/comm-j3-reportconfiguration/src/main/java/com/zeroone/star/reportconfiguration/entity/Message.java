@@ -25,7 +25,7 @@ public class Message implements Serializable {
     /**
      * 报表编号
      */
-    @TableId(value = "custom_id", type = IdType.ASSIGN_UUID)
+    @TableId(value = "custom_id", type = IdType.ASSIGN_ID)
     private String customId;
     /**
      * 组编号

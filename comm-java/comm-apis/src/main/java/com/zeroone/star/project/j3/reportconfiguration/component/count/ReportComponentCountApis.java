@@ -19,9 +19,11 @@ public interface ReportComponentCountApis {
     
     /**
      * 底层统计查询
+     * @param pageDTO 分页参数
+     * @param componentId 组件ID
      * @return 底部统计列表
      */
-    JsonVO<PageDTO<CountDTO>> queryCount(PageDTO pageDTO);
+    JsonVO<PageDTO<CountDTO>> queryCount(PageDTO pageDTO, String componentId);
     
     /**
      * 底层统计新增
@@ -42,6 +44,6 @@ public interface ReportComponentCountApis {
      * @param countID 删除数据
      * @return 修改结果
      */
-    JsonVO<String> removeCount(String countID);
+    JsonVO<String> removeCount(String footerID);
     
 }

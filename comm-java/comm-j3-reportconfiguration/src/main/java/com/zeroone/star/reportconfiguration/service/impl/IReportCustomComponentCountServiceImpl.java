@@ -30,11 +30,15 @@ public class IReportCustomComponentCountServiceImpl implements IReportCustomComp
     private RCCCFooterMapper rcccFooterMapper;
     
     @Override
-    public PageDTO<RCCCFooter> listCoountFooterList(PageDTO pageDTO) {
+    public PageDTO<RCCCFooter> listCoountFooterList(PageDTO pageDTO, String componentId) {
         // 创建分页对象
         Page<RCCCFooter> page = new Page<>(pageDTO.getPageIndex(), pageDTO.getPageSize());
         // 构建查询条件
         LambdaQueryWrapper<RCCCFooter> queryWrapper = new LambdaQueryWrapper<>();
+        // 如果组件ID不为空，则添加组件ID筛选条件
+        if (componentId != null && !componentId.isEmpty()) {
+            queryWrapper.eq(RCCCFooter::getComponentId, componentId);
+        }
         // 按创建时间降序排序
         queryWrapper.orderByDesc(RCCCFooter::getCreateTime);
         // 执行分页查询
@@ -53,12 +57,12 @@ public class IReportCustomComponentCountServiceImpl implements IReportCustomComp
         // 创建实体对象
         RCCCFooter footer = new RCCCFooter();
         // 设置ID
-        footer.setFooterId(updateCount.getFooter_Id());
-        footer.setComponentId(updateCount.getComponent_Id());
+        footer.setFooterId(updateCount.getFooterId());
+        footer.setComponentId(updateCount.getComponentId());
         // 复制属性
         footer.setName(updateCount.getName());
         footer.setQueryModel(updateCount.getQueryModel());
-        footer.setRemark(updateCount.getFooter_Description());
+        footer.setRemark(updateCount.getFooterDescription());
         // 执行更新操作
         return rcccFooterMapper.updateById(footer) > 0;
     }
@@ -74,11 +78,11 @@ public class IReportCustomComponentCountServiceImpl implements IReportCustomComp
         // 设置ID
         footer.setFooterId("10" + System.currentTimeMillis()+randomStr);
         // 设置组件ID
-        footer.setComponentId(saveCount.getComponent_Id());
+        footer.setComponentId(saveCount.getComponentId());
         // 复制属性
         footer.setName(saveCount.getName());
         footer.setQueryModel(saveCount.getQueryModel());
-        footer.setRemark(saveCount.getFooter_Description());
+        footer.setRemark(saveCount.getFooterDescription());
         // 设置创建时间
         footer.setCreateTime(LocalDateTime.now());
         // 设置状态

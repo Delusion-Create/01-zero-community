@@ -14,18 +14,11 @@ import javax.validation.constraints.Min;
 @ApiModel("关联组件查询条件")
 @Data
 @AllArgsConstructor
-public class ReportComponentRelQuery {
+public class ReportComponentRelQuery extends PageQuery{
 
     @ApiModelProperty(value = "组件关系编号", example = "102025051509590009")
     private String relId;
 
     @ApiModelProperty(value = "报表编号")
     private String customId;
-
-    @Min(value = 1, message = "页码最小值为1")
-    @ApiModelProperty(value = "查询页码", example = "1")
-    private long pageIndex;
-    @Min(value = 1, message = "条数最小值为1")
-    @ApiModelProperty(value = "查询条数", example = "10")
-    private long pageSize;
 }

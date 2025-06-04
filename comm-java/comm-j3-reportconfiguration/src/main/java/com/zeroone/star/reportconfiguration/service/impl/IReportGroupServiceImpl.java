@@ -34,7 +34,7 @@ public class IReportGroupServiceImpl implements IReportGroupService {
         Page<ReportGroupDO> page = new Page<ReportGroupDO>(query.getPageIndex(), query.getPageSize());
         //构建查询条件
         QueryWrapper<ReportGroupDO> wrapper=new QueryWrapper<>();
-        wrapper.eq(query.getGroup_id()!=null&&!query.getGroup_id().isEmpty(),"group_id",query.getGroup_id());
+        wrapper.eq(query.getGroupId()!=null&&!query.getGroupId().isEmpty(),"group_id",query.getGroupId());
         wrapper.eq(query.getUrl()!=null&&!query.getUrl().isEmpty(),"url",query.getUrl());
         wrapper.eq(query.getName()!=null&&!query.getName().isEmpty(),"name",query.getName());
         Page<ReportGroupDO> resultPage=reportGroupMapper.selectPage(page,wrapper);
@@ -50,27 +50,28 @@ public class IReportGroupServiceImpl implements IReportGroupService {
     }
 
     @Override
-    public void saveGroup(AddGroupDTO addGroupDTO) {
+    public String saveGroup(AddGroupDTO addGroupDTO) {
         ReportGroupDO reportGroupDO = new ReportGroupDO();
         BeanUtil.copyProperties(addGroupDTO, reportGroupDO);
         reportGroupMapper.insert(reportGroupDO);
+        return reportGroupDO.getGroupId();
     }
 
     @Override
-    public void removeGroup(String groupId) {
-        reportGroupMapper.deleteById(groupId);
+    public Integer removeGroup(String groupId) {
+        return reportGroupMapper.deleteById(groupId);
     }
 
     @Override
-    public void updateGroup(GroupDTO groupDTO) {
+    public Integer updateGroup(GroupDTO groupDTO) {
         String id = groupDTO.getGroupId();
         ReportGroupDO dbGroup = reportGroupMapper.selectById(id);
         if(BeanUtil.isEmpty(dbGroup)) {
-            throw new RuntimeException("更新失败");
+            return 0;
         }
         ReportGroupDO reportGroupDO = new ReportGroupDO();
-        reportGroupDO.setGroup_id(id);
+        reportGroupDO.setGroupId(id);
         BeanUtil.copyProperties(groupDTO, reportGroupDO);
-        reportGroupMapper.updateById(reportGroupDO);
+        return reportGroupMapper.updateById(reportGroupDO);
     }
 }

@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
 
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 /**
@@ -24,6 +25,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@Data
 @TableName("report_custom_component_condition")
 public class RCCCDTO implements Serializable {
 
@@ -46,10 +48,16 @@ public class RCCCDTO implements Serializable {
 
     /**
      * 条件类型
-     * 如 input 输入框、select 下拉选择等，用于控制前端渲染方式
+     *
      */
-    @ApiModelProperty(value = "类型", example = "日期", required = true)
+    @ApiModelProperty(value = "类型", example = "text", required = true, allowableValues = "text,date",notes = "只接受text和date两个值")
     private String type;
+    /**
+     * 排序字段
+     * 控制前端展示顺序
+     */
+    @ApiModelProperty(value = "排序字段", example = "1", required = true)
+    private Integer seq;
 
     /**
      * 描述信息
@@ -59,19 +67,14 @@ public class RCCCDTO implements Serializable {
     private String remark;
 
     /**
-     * 排序字段
-     * 控制前端展示顺序
-     */
-    @ApiModelProperty(value = "排序字段", example = "1", required = true)
-    private Integer seq;
-
-    /**
      * 组件ID
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      * 默认1
      */
-    @ApiModelProperty(value = "组件ID", example = "1", required = true)
+    @ApiModelProperty(value = "序号", example = "102023070480690007", required = true)
     private String componentId;
+
+
 }
 
 

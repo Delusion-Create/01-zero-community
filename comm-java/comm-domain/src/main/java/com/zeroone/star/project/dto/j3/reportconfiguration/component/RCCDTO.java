@@ -1,10 +1,6 @@
 package com.zeroone.star.project.dto.j3.reportconfiguration.component;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.zeroone.star.project.query.PageQuery;
+
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -26,24 +22,29 @@ public class RCCDTO {
     /*
      * 组件组 C是普通组件 Q 查询条件组件
      */
+
+    @NotNull
+    @ApiModelProperty(value = "组件组",example = "组件组 C是普通组件 Q 查询条件组件")
     private String componentGroup;
 
     /*
      * 组件类型
      * */
-    @ApiModelProperty(value = "组件类型",example = "表格")
+    @NotNull
+    @ApiModelProperty(value = "组件类型",example = "组件类型,组件组 为C时 1001 表格，2002 饼状图 等等 组件组为Q 3003 input 4004 select 5005 日期 等等")
     private String componentType;
 
     /*
      * 查询方式
      * */
     @ApiModelProperty(value = "查询方式",example =  "1 sql" +
-                                                  "2 java")
+            "2 java")
     private String queryModel;
 
     /*
      * 组件名称
      * */
+    @NotNull
     @ApiModelProperty(value = "组件名称",example = "房屋入驻报表")
     private String name;
 
@@ -51,7 +52,7 @@ public class RCCDTO {
     /*
      * 描述
      * */
-    @ApiModelProperty(value = "描述",example = "1")
+    @ApiModelProperty(value = "描述",example = "无")
     private String remark;
 
     /**
@@ -64,18 +65,19 @@ public class RCCDTO {
      * 数据状态
      * S 表示已保存，0 表示在用，1 表示失效
      */
-    @ApiModelProperty(value = "数据状态",example = "1")
+    @NotNull
+    @ApiModelProperty(value = "数据状态",example = "数据状态，详细参考c_status表，S 保存，0, 在用 1失效")
     private String statusCd;
 
     /**
      * 执行sql
      */
-    @ApiModelProperty(value = "执行sql",example = "1")
+    @ApiModelProperty(value = "执行sql",example = "SELECT * FROM house_report WHERE status = 'occupied'")
     private String componentSql;
 
     /**
      * 执行java
      */
-    @ApiModelProperty(value = "执行java",example = "1")
+    @ApiModelProperty(value = "执行java",example = "HouseReportService.generateOccupancyReport()")
     private String javaScript;
 }

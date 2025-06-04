@@ -1,9 +1,11 @@
 package com.zeroone.star.systemmanage.service.impl;
 
 
-import com.zeroone.star.project.dto.j3.systemmanage.communitysetting.CommunitySettingKeyDTO;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zeroone.star.project.vo.j3.systemmanage.communitysetting.CommunitySettingKeyVo;
+import com.zeroone.star.systemmanage.entity.CommunitySetting;
 import com.zeroone.star.systemmanage.mapper.CommunitySettingKeyMapper;
+import com.zeroone.star.systemmanage.mapper.CommunitySettingMapper;
 import com.zeroone.star.systemmanage.service.CommunitySettingKeyService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,11 +24,15 @@ import java.util.stream.Collectors;
  * 获取配置项列表
  */
 @Service
-public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyService{
+public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyService {
 
+    private static final Logger log = LoggerFactory.getLogger(CommunitySettingKeyServiceImpl.class);
 
     @Resource
     private CommunitySettingKeyMapper communitySettingKeyMapper;
+    
+    @Resource
+    private CommunitySettingMapper communitySettingMapper;
     
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
@@ -38,10 +44,10 @@ public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyServic
     long COMMUNITY_SETTING_KEY_EXPIRE = 5;
 
     @Override
-    public List<CommunitySettingKeyVo> queryCommunitySettingKeyList(String communityId, String settingKey) {
+    public List<CommunitySettingKeyVo> queryCommunitySettingKeyList(String communityId) {
         // 参数校验
         if (!StringUtils.hasText(communityId)) {
-            return new ArrayList<>();
+            throw new IllegalArgumentException("小区ID不能为空");
         }
         
         // 构建缓存键
@@ -50,52 +56,41 @@ public class CommunitySettingKeyServiceImpl implements CommunitySettingKeyServic
         // 先从Redis缓存中查询
         Map<Object, Object> cacheMap = redisTemplate.opsForHash().entries(cacheKey);
         
-        // 如果缓存不为空且没有指定settingKey，则直接返回所有缓存数据
-        if (!cacheMap.isEmpty() && !StringUtils.hasText(settingKey)) {
+        // 如果缓存不为空，则直接返回所有缓存数据
+        if (!cacheMap.isEmpty()) {
             return cacheMap.values().stream()
                     .map(obj -> (CommunitySettingKeyVo) obj)
                     .collect(Collectors.toList());
         }
         
-        // 如果缓存不为空但指定了settingKey，则从缓存中过滤
-        if (!cacheMap.isEmpty() && StringUtils.hasText(settingKey)) {
-            CommunitySettingKeyVo dto = (CommunitySettingKeyVo) cacheMap.get(settingKey);
-            if (dto != null) {
-                List<CommunitySettingKeyVo> result = new ArrayList<>();
-                result.add(dto);
-                return result;
-            }
+        // 缓存未命中，首先校验community_id是否合法
+        // 使用MyBatisPlus的LambdaQueryWrapper来查询
+        LambdaQueryWrapper<CommunitySetting> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(CommunitySetting::getCommunityId, communityId)
+                   .eq(CommunitySetting::getStatusCd, "0")
+                   .last("LIMIT 1"); // 只需要确认是否存在，使用LIMIT 1提高查询效率
+        
+        CommunitySetting communitySetting = communitySettingMapper.selectOne(queryWrapper);
+        if (communitySetting == null) {
+            throw new IllegalArgumentException("小区ID不存在或已失效");
         }
         
-        // 缓存未命中，使用Mapper直接执行SQL查询
-        List<CommunitySettingKeyDTO> communitySettings = communitySettingKeyMapper.queryDictSettings();
+        // 查询符合条件的数据
+        List<CommunitySettingKeyVo> communitySettings = communitySettingKeyMapper.queryDictSettings();
         
         if (communitySettings.isEmpty()) {
             return new ArrayList<>();
         }
         
-        // 转换为DTO，增加settingType字段
-        List<CommunitySettingKeyVo> dtoList = communitySettings.stream().map(settings -> {
-            CommunitySettingKeyVo dto = new CommunitySettingKeyVo();
-            dto.setName(settings.getName());
-            dto.setStatusCd(settings.getStatusCd());
-            return dto;
-        }).collect(Collectors.toList());
-        
         // 更新缓存
-        for (CommunitySettingKeyDTO dict : communitySettings) {
-            CommunitySettingKeyVo dto = new CommunitySettingKeyVo();
-            // 设置字典表中的name
-            dto.setName(dict.getName());
-            // 设置字典表中的status_cd作为statusCd
-            dto.setStatusCd(dict.getStatusCd());
+        for (CommunitySettingKeyVo settingKey : communitySettings) {
             // 使用setting_type作为缓存键
-            redisTemplate.opsForHash().put(cacheKey, dict.getSettingType(), dto);
+            redisTemplate.opsForHash().put(cacheKey, settingKey.getStatusCd(), settingKey);
         }
         
         // 设置缓存过期时间
         redisTemplate.expire(cacheKey, COMMUNITY_SETTING_KEY_EXPIRE, TimeUnit.SECONDS);
         
-        return dtoList;
+        return communitySettings;
     }
 }

@@ -24,77 +24,63 @@ import java.time.LocalDateTime;
  */
 @Getter
 @Setter
-@TableName("report_custom_component_condition")
 @ApiModel("报表自定义组件条件DO")
 public class RCCCUpdateDTO implements Serializable {
-    private static final long serialVersionUID = 1L;
     /**
      * 条件唯一标识符
      * 用于标识每一条条件记录的唯一ID
      */
-    @ApiModelProperty(value = "条件唯一标识符", example = "102021111302592101")
-    @TableId(value = "condition_id", type = IdType.ASSIGN_UUID)
+    @ApiModelProperty(value = "条件唯一标识符", example = "102021111302592101",required = true)
     private String conditionId;
-    /**
-     * 组件ID
-     * 关联的组件唯一标识，用于区分不同组件的条件配置
-     * 默认1
-     */
-    @ApiModelProperty(value = "序号", example = "1")
-    private String componentId="1";
 
     /**
      * 条件名称
      * 显示在前端的条件字段名或标签
      */
-    @ApiModelProperty(value = "条件名称", example = "开始时间")
+    @ApiModelProperty(value = "条件名称", example = "开始时间",required = true)
     private String name;
 
     /**
      * 提示文本
      * 输入框中显示的占位符说明文字
      */
-    @ApiModelProperty(value = "提示文本", example = "请输入开始时间YYYY-MM-DD格式")
+    @ApiModelProperty(value = "提示文本", example = "请输入开始时间YYYY-MM-DD格式",required = true)
     private String holdpace;
 
     /**
      * 参数值
      * 保存条件对应的参数表达式或配置值
      */
-    @ApiModelProperty(value = "参数值", example = "startTime")
+    @ApiModelProperty(value = "参数值", example = "startTime",required = true)
     private String param;
 
     /**
      * 条件类型
      * 如 input 输入框、select 下拉选择等，用于控制前端渲染方式
      */
-    @ApiModelProperty(value = "类型", example = "日期")
+    @ApiModelProperty(value = "类型", example = "date",required = true, allowableValues = "text,date")
     private String type;
 
     /**
      * 描述信息
      * 对当前条件的详细说明，可为空
      */
-    @ApiModelProperty(value = "描述信息", example = "用于筛选特定用户的数据")
+    @ApiModelProperty(value = "描述信息", example = "用于筛选特定用户的数据",required = true)
     private String remark;
-
-    /**
-     * 创建时间
-     * 记录该条数据的创建时间
-     */
-    @TableField(fill = FieldFill.INSERT)
-    @ApiModelProperty(value = "创建时间", example = "2025-05-19T10:00:00")
-    private LocalDateTime createTime;
-
-
-    private String statusCd;
 
     /**
      * 排序字段
      * 控制前端展示顺序，默认值为1，
      */
-    @ApiModelProperty(value = "排序字段", example = "1")
+    @ApiModelProperty(value = "排序字段", example = "1",required = true)
     private Integer seq = 1;
+    /**
+     * 组件ID
+     * 关联的组件唯一标识，用于区分不同组件的条件配置
+     * 默认1
+     */
+    @ApiModelProperty(value = "序号", example = "102023070480690007",required = true)
+    private String componentId;
 
 
 

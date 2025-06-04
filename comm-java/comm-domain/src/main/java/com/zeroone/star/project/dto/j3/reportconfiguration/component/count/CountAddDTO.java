@@ -16,7 +16,7 @@ import javax.validation.constraints.Pattern;
 public class CountAddDTO {
     @ApiModelProperty(value = "当前底层统计所属的组件编号", example = "102023070480690007",required = true)
     @NotBlank(message = "组件编号不能为空")
-    private String component_Id;
+    private String componentId;
     
     @ApiModelProperty(value = "名称", example = "报表统计测试-1",required = true)
     @NotBlank(message = "必填，请填写名称")
@@ -28,6 +28,6 @@ public class CountAddDTO {
     private String queryModel;
     
     @ApiModelProperty(value = "描述", example = "这是一个测试...")
-    private String footer_Description;
+    private String footerDescription;
     
 }

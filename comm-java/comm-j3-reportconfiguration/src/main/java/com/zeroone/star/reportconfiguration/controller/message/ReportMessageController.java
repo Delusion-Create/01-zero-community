@@ -39,10 +39,13 @@ public class ReportMessageController implements ReportMessageApis {
     @Override
     public JsonVO<PageDTO<MessageVo>> queryReportMessage(@Validated MessageQuery query) {
         PageDTO<MessageVo> voPageDTO = reportMessageService.listAll(query);
+        if (voPageDTO.getRows().isEmpty()) {
+            return JsonVO.fail(null);
+        }
         return JsonVO.success(voPageDTO);
     }
 
-    @PostMapping("/add-reportmessage")
+    @PostMapping("/add-report-message")
     @ApiOperation(value = "新增报表信息")
     @Override
     public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
@@ -53,12 +56,10 @@ public class ReportMessageController implements ReportMessageApis {
         }
         return JsonVO.fail(null);
     }
-
-
     @GetMapping("/component-rel/pageList")
     @ApiOperation("分页获取关联组件列表")
     @Override
-    public PageDTO<ReportComponentRelVo> queryComponentRelPageList(ReportComponentRelQuery query) {
+    public PageDTO<ReportComponentRelVo> queryComponentRelPageList(@Validated ReportComponentRelQuery query) {
 
         PageDTO<ReportComponentRelVo> reportComponentRelVoPageDTO = reportCustomComponentRel.ComponentRelPageList(query);
 
@@ -85,6 +86,13 @@ public class ReportMessageController implements ReportMessageApis {
     @PutMapping("/modify-report-message")
     @Override
     public JsonVO<String> modifyReportMessage(@RequestBody MessageDTO messageDTO) {
+        // 参数校验
+        if (messageDTO.getGroupId() == null || messageDTO.getGroupId().isEmpty()) {
+            return JsonVO.fail("groupId参数不能为空");
+        }
+        if (!(messageDTO.getGroupId().equals("102021111007300001") || messageDTO.getGroupId().equals("102022022795370086") || messageDTO.getGroupId().equals("102022051141350637"))){
+            return JsonVO.fail("groupId参数不存在");
+        }
         if (reportMessageService.updateById(ms.dtoToDo(messageDTO))){
             return JsonVO.success("修改报表信息成功");
         }

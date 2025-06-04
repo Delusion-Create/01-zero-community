@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.PageDTO;
 
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
-import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDeleteDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.condition.RCCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
@@ -13,7 +12,6 @@ import com.zeroone.star.reportconfiguration.entity.RCCCDO;
 import com.zeroone.star.reportconfiguration.mapper.ReportCustomComponentConditionMapper;
 import com.zeroone.star.reportconfiguration.service.IReportCustomComponentConditionService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -42,7 +40,6 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
         Page<RCCCDO> page = new Page<RCCCDO>(query.getPageIndex(), query.getPageSize());
         //构建查询条件，根据seq进行排序
         QueryWrapper<RCCCDO> wrapper = new QueryWrapper<>();
-        wrapper.orderBy(true, false, "seq");
 
         //查询数据
         Page<RCCCDO> resultPage = baseMapper.selectPage(page, wrapper);
@@ -79,9 +76,15 @@ public class IReportCustomComponentConditionServiceImpl implements IReportCustom
     }
 
     @Override
-    public void removeCondition(RCCCDeleteDTO ids) {
+    public void removeCondition(String id) {
 
-        baseMapper.delete(new QueryWrapper<RCCCDO>().in("condition_id",ids.getIds()));
+        //根据id查询condition_id
+        RCCCDO condition = baseMapper.selectOne(new QueryWrapper<RCCCDO>().eq("condition_id", id));
+        if( condition == null)
+        {
+            throw  new RuntimeException("条件不存在");
+        }
+        baseMapper.delete(new QueryWrapper<RCCCDO>().in("condition_id", id));
 
     }
 
