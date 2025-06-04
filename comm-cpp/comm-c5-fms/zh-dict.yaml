@@ -353,24 +353,24 @@ Bupayremind:
   post2:
     summary: 新增催缴
   field:
-    ofc_id: 催缴编号
+    ofc_id: 编号
     community_id: 社区编号
     owner_name: 业主名称
     owner_id: 业主编号
-    payer_obj_name: 付费对象名称
+    payer_obj_name: 付费对象
     payer_obj_id: 付费对象编号
     config_id: 费用配置编号
     fee_id: 费用项编号
     fee_name: 费用名称
     payer_obj_type: 付费对象类型
     amountd_owed: 催缴金额
-    start_time: 欠费开始时间
+    start_time: 欠费时间段
     end_time: 欠费结束时间
-    callable_way: 催收方式
+    callable_way: 催缴方式
     staff_id: 催缴人编号
     staff_name: 催缴人
-    state: 催缴状态
-    remark: 催缴说明
+    state: 状态
+    remark: 说明
     create_time: 创建时间
     status_cd: 状态码
     DTOList: 催缴列表
