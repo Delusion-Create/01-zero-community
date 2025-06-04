@@ -1,6 +1,7 @@
 #ifndef _CANCELLATIONFEE_DO_
 #define _CANCELLATIONFEE_DO_
 #include "../DoInclude.h"
+#include "domain/dto/fee_cancellations/CancellationFeeDTO.h"
 /**
  * pay_fee_batch数据库实体类
  */
@@ -18,9 +19,9 @@ class CancellationFeeDO
 	CC_SYNTHESIZE(string, createTime, CreateTime);
 	//数据状态:'S'保存，'0'在用，'1'失效
 	CC_SYNTHESIZE(string, statusCd, StatusCd);
-	//当前状态:2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败
+	//审核状态:STATE_NORMAL 正常 STATE_APPLY 待审核 STATE_SUCCESS 审核通过 STATE_FAIL 审核失败
 	CC_SYNTHESIZE(string, state, State);
-	//审核说明
+	//取消原因
 	CC_SYNTHESIZE(string, msg, Msg);
 	//审核意见
 	CC_SYNTHESIZE(string, remark, Remark);

@@ -3,6 +3,12 @@
 #include"CancellationFeeMapper.h"
 #include <sstream>
 
+inline const std::string CancellationFeeDAO::stateMapper(const std::string& state)
+{
+	auto it = STATE_MAP.find(state);
+	return (it != STATE_MAP.end()) ? it->second : "";
+}
+
 inline std::string CancellationFeeDAO::queryConditionBuilder(const CancellationFeeQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
@@ -13,9 +19,10 @@ inline std::string CancellationFeeDAO::queryConditionBuilder(const CancellationF
 		SQLPARAMS_PUSH(params, "s", std::string, query->batchId.getValue(""));
 	}
 	if (query->state) {
-
+		//½øÐÐÓ³Éä
+		std::string state = stateMapper(query->state.getValue(""));
 		sqlCondition << " AND state=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
+		SQLPARAMS_PUSH(params, "s", std::string, state);
 	}
 	if (query->createUserName) {
 
@@ -24,6 +31,7 @@ inline std::string CancellationFeeDAO::queryConditionBuilder(const CancellationF
 	}
 	return sqlCondition.str();
 }
+
 
 uint64_t CancellationFeeDAO::count(const CancellationFeeQuery::Wrapper& query)
 {

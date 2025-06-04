@@ -9,6 +9,9 @@
 #include"dao/fee_cancellations/CancellationFeeMapper.h"
 class CancellationFeeService
 {
+	private:
+	//将状态从状态码映射为中文描述
+		inline std::string mapperState(const std::string& state);
 	public:
 	//分页查询所有数据
 		CancellationFeePageDTO::Wrapper listAll(const CancellationFeeQuery::Wrapper& query);

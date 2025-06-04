@@ -2,7 +2,7 @@
 #define _CANCELLATIONFEE_DAO_
 #include "BaseDAO.h"
 #include "../../domain/query/fee_cancellations/CancellationFeeQuery.h"
-#include"..//../domain/do/fee_cancellations/CancellationFeeDO.h"
+#include"../../domain/do/fee_cancellations/CancellationFeeDO.h"
 /*
 ** pay_fee_batch数据库操作实现
 */
@@ -19,6 +19,8 @@ private:
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
 	inline std::string queryConditionBuilder(const CancellationFeeQuery::Wrapper& query, SqlParams& params);
+	//将前端传来的状态映射为常量字符串
+	inline const std::string stateMapper(const std::string& state);
 public:
 	// 统计数据条数
 	uint64_t count(const CancellationFeeQuery::Wrapper& query);

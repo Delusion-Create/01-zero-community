@@ -4,6 +4,19 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
+const std::string STATE_NORMAL = "2006001";//正常
+const std::string STATE_APPLY = "2007001";//申请取消
+const std::string STATE_SUCCESS = "2008001";//审核通过
+const std::string STATE_FAIL = "2009001";//审核失败
+
+//映射表
+const std::unordered_map<std::string, const std::string>STATE_MAP = {
+	{"正常",STATE_NORMAL},
+	{"申请取消",STATE_APPLY},
+	{"审核通过",STATE_SUCCESS},
+	{"审核失败",STATE_FAIL}
+};
+
 /**
  * 分页传输对象
  */
@@ -28,15 +41,14 @@ class CancellationFeeDTO :public oatpp::DTO
 	////数据状态:'S'保存，'0'在用，'1'失效
 	//API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("cancellationfee.field.statusCd"));
 
-	//审核说明
+	//取消原因
 	API_DTO_FIELD_DEFAULT(String, msg, ZH_WORDS_GETTER("cancellationfee.field.msg"));
 
-	//当前状态:2006001正常 2007001待审核 2008001 审核通过 2009001 审核失败
+	//审核状态:STATE_NORMAL 正常 STATE_APPLY 待审核 STATE_SUCCESS 审核通过 STATE_FAIL 审核失败
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
 
-	//备注
+	//审核意见
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("cancellationfee.field.remark"));
-
 };
 
 /*
@@ -47,7 +59,6 @@ class CancellationFeePageDTO : public PageDTO<CancellationFeeDTO::Wrapper>
 	DTO_INIT(CancellationFeePageDTO, PageDTO<CancellationFeeDTO::Wrapper>);
 
 };
-
 
 /*
 *	申请取消传输对象
@@ -74,7 +85,7 @@ class CancellationFeeAuditDTO : public oatpp::DTO
 	// 批次id
 	API_DTO_FIELD_DEFAULT(String, batchId, ZH_WORDS_GETTER("cancellationfee.field.batchId"));
 
-	//审核状态:2008001 审核通过 2009001 审核失败
+	//审核状态:STATE_SUCCESS 审核通过  STATE_FAIL 审核失败
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("cancellationfee.field.state"));
 
 	//审核意见
