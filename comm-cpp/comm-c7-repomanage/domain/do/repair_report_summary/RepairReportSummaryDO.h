@@ -46,12 +46,7 @@ public:
 		examineValue = "";
 		statusCd = "";
 	}
-	/*RepairReportSummaryDO(string staffId, string staffName, string statusCd, string examineValue) {
-		this->staffId = staffId;
-		this->staffName = staffName;
-		this->statusCd = statusCd;
-		this->examineValue = examineValue;
-	}*/
+	
 };
 
 // 给RepairReportSummaryDO智能指针设定一个别名方便使用
