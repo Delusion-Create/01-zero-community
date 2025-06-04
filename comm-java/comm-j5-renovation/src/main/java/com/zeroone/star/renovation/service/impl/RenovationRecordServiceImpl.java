@@ -162,14 +162,12 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
         roomRenovationRecord.setCreateTime(LocalDateTime.now());
         roomRenovationRecord.setIsTrue(dto.getIsViolation());
         roomRenovationRecord.setRId(dto.getRenovationId());
-/*  TODO 伪造jwt令牌      try {
+      try {
             roomRenovationRecord.setStaffId(String.valueOf(userHolder.getCurrentUser().getId()));
             roomRenovationRecord.setStaffName(userHolder.getCurrentUser().getUsername());
         } catch (Exception e) {
             e.printStackTrace();
-        }*/
-        roomRenovationRecord.setStaffId("30202305221014327189000174");
-        roomRenovationRecord.setStaffName("HC演示物业2");
+        }
         Boolean result =renovationRecordMapper.insert(roomRenovationRecord)>0;
         //构建文件关系对象
         String recordId = roomRenovationRecord.getRecordId();
@@ -177,12 +175,11 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
             fileRel.setFileRelId(recordId);
             fileRel.setBId("-1");
             fileRel.setSaveWay("fastdfs");
-/*  TODO          try {
+         try {
                 fileRel.setObjId(String.valueOf(userHolder.getCurrentUser().getId()));
             } catch (Exception e) {
                 e.printStackTrace();
-            }*/
-            fileRel.setObjId("30202305221014327189000174");
+            }
             fileRel.setStatusCd("0");
             fileRel.setCreateTime(LocalDateTime.now());
         if (dto.getImgUrls()!=null){
