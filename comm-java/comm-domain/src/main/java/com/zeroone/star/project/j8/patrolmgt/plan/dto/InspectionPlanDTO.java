@@ -25,12 +25,12 @@ import java.util.Date;
 public class InspectionPlanDTO implements Serializable {
 
     /**
-    * 业务ID
-    */
+     * 巡检计划ID
+     */
     @Size(max= 30,message="编码长度不能超过30")
-    @ApiModelProperty(value = "业务ID")
+    @ApiModelProperty("巡检计划ID")
     @Length(max= 30,message="编码长度不能超过30")
-    private String bId;
+    private String inspectionPlanId;
 
     /**
     * 巡检计划名称
