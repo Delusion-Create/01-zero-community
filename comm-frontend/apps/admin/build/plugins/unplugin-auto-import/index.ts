@@ -121,6 +121,8 @@ export default AutoImport({
 		{ glob: "src/utils/**/*" },
 		// 配置
 		{ glob: "src/config/**/*" },
+		// api接口 不匹配测试用例代码
+		{ glob: "src/api/**/*.ts,!src/api/**/*.test.ts" },
 		// 组合式api
 		// 警告 这里手动忽略 use-request/useRequestIn01s 目录下的文件 避免出现重复导入
 		{ glob: "src/composables/**/*,!src/composables/use-request/useRequestIn01s/**/*", types: true },
