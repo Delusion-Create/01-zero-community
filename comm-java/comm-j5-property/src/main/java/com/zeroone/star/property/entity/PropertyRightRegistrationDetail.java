@@ -45,6 +45,9 @@ public class PropertyRightRegistrationDetail implements Serializable {
 
     private String taxIsPaid;
 
+    private String isTrue;
+
+
     /**
      * 创建时间
      */

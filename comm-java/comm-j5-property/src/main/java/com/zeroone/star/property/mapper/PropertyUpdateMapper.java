@@ -76,9 +76,9 @@ public interface PropertyUpdateMapper  {
      */
     @Update("update property_right_registration" +
             " set state=#{state}," +
-            "remark=#{remark}" +
-            " where prr_id=#{prrId} and room_id=#{roomId}")
-    int checkPrr(String prrId, String state, String remark, String roomId);
+            " remark=#{remark}" +
+            " where prr_id=#{prrId}")
+    int checkPrr(String prrId, String state, String remark);
 
 
 
@@ -95,15 +95,15 @@ public interface PropertyUpdateMapper  {
 
     /**
      * 修改附件项
+     *
+     * @return
      */
-    @Update("update file_rel set " +
-            "rel_type_cd =#{relTypeCd}," +
-            "save_way=#{saveWay}," +
-            "file_real_name=#{fileRealName}," +
-            "file_save_name=#{fileSaveName}," +
-            "status_cd=#{statusCd}" +
-            " where b_id=#{bId}")
-    void updateFileRel(FileRel fileRel);
+    @Update("update property_right_registration_detail set " +
+            "is_true=#{isTrue}" +
+            " where prrd_id=#{prrdId} and securities=#{securities}")
+    int updateprrd(PropertyRightRegistrationDetail prrd);
+
+
 
 
     /**

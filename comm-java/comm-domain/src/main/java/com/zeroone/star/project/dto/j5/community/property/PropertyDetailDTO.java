@@ -16,24 +16,18 @@ import javax.validation.constraints.Pattern;
 @ApiModel("房屋产权详情模型")
 @Data
 public class PropertyDetailDTO  {
-    @ApiModelProperty(value="产权登记Id", example = "112022122438600864",required = true)
+    @ApiModelProperty(value="产权登记详情Id", example = "1929925019366985729",required = true)
     private  String prrdId;
-
+    @ApiModelProperty(value="产权登记Id", example = "1929925019366985728",required = true)
+    private  String prrId;
     @Pattern(regexp = "001|002|003|004", message = " 材料状态只能为这些值:001身份证   002购房合同   003维修基金   004契税")
-    @ApiModelProperty(value = "材料类型",example = "001",required = true)
+    @ApiModelProperty(value = "材料类型",example = "003",required = true)
     private String securities;
-
     @Pattern(regexp = "是|否", message = "是否缴费  ture 是   false 否")
     @ApiModelProperty(value="是否缴费", example = "是",required = true)
     private  String isTrue;
-
-
     @Pattern(regexp = "0|1", message = "状态只能是0(有效的，在用的)|1(无效的，不在用的)")
     @ApiModelProperty(value = "数据状态",example = "0",required = true)
     private String statusCd;
-
-    @ApiModelProperty(value="创建时间", example = "2022-12-24 16:16:45",required = true)
-    private  String createTime;
-
 
 }

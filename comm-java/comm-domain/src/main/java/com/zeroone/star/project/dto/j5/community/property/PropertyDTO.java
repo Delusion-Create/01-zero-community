@@ -19,7 +19,7 @@ import javax.validation.constraints.Pattern;
 @Data
 public class PropertyDTO{
 
-    @ApiModelProperty(value="房屋产权ID", example = "1928667430155063296",required = true)
+    @ApiModelProperty(value="房屋产权ID", example = "1929925019366985728",required = true)
     private  String prrId;
 
     @ApiModelProperty(value = "姓名",example = "Jungle",required = true)

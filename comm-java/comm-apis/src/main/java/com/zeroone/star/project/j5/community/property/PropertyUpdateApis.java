@@ -3,13 +3,8 @@ package com.zeroone.star.project.j5.community.property;
 import com.zeroone.star.project.dto.j5.community.property.AddPropertyDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyCheckDTO;
 import com.zeroone.star.project.dto.j5.community.property.PropertyDTO;
+import com.zeroone.star.project.dto.j5.community.property.PropertyDetailDTO;
 import com.zeroone.star.project.vo.JsonVO;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.multipart.MultipartFile;
 
 /**
  * <p>
@@ -39,7 +34,7 @@ public interface PropertyUpdateApis {
     /**
      * 修改附件项
      */
-    public JsonVO<String> modifyFileRel(String prrdId,MultipartFile file);
+    public JsonVO<String> modifyFileRel(PropertyDetailDTO propertyDetailDTO);
 
     /**
      * 审核房屋产权
