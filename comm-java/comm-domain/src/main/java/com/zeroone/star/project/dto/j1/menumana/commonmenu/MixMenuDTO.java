@@ -11,4 +11,7 @@ import lombok.Setter;
 public class MixMenuDTO {
     @ApiModelProperty(value = "模块-菜单名称",example = "小区-我的小区")
     private String mixName;
+
+    @ApiModelProperty(value = "菜单id",example = "700201904008")
+    private String mid;
 }

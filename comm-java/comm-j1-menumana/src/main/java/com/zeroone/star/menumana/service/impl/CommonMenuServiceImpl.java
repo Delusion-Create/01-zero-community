@@ -76,6 +76,7 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
             String mixName = groupName+"-"+easyMenu.getName();
             MixMenuDTO mixMenuDTO = new MixMenuDTO();
             mixMenuDTO.setMixName(mixName);
+            mixMenuDTO.setMid(easyMenu.getMId());
             mixNameList.add(mixMenuDTO);
         }
         return mixNameList;
@@ -86,9 +87,7 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
     public String addMenu(@RequestBody AddCommonMenuDTO addCommonMenuDTO) {
         UserDTO currentUser = userHolder.getCurrentUser();
         String userId = currentUser.getId();
-        String mixName = addCommonMenuDTO.getMixName();
-        String[] splitName = mixName.split("-");
-        String name = splitName[1];
+        String mId = addCommonMenuDTO.getMid();
 
         String prefix = "10";
         // 2. 获取当前日期（格式：yyyyMMdd）
@@ -101,8 +100,8 @@ public class CommonMenuServiceImpl extends ServiceImpl<ICommonMenuMapper, UserMe
         // 4. 拼接最终ID
         String muId = prefix + datePart + randomPart;
 
-        String mId = iCommonMenuMapper.selectMId(name);
-        String url = iCommonMenuMapper.selectUrl(name);
+        String name = iCommonMenuMapper.selectName(mId);
+        String url = iCommonMenuMapper.selectUrl(mId);
         UserMenu userMenu = new UserMenu();
         userMenu.setMuId(muId);
         userMenu.setMId(mId);

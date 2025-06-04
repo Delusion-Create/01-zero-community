@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @ApiModel("添加常用菜单")
 public class AddCommonMenuDTO {
 
-    @ApiModelProperty(value = "模块-菜单名称",example = "小区-我的小区",required = true)
-    private String mixName;
+    @ApiModelProperty(value = "菜单id",example = "700201904008",required = true)
+    private String mid;
 
     @ApiModelProperty(value = "图标id",example = "fa fa-female",required = true)
     private String icon;
