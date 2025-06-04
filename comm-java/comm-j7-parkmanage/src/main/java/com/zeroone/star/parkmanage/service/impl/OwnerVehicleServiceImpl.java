@@ -580,13 +580,15 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             newPs.setPsId(psId);
             int res = parkingSpaceMapper.updateById(newPs);
             if(res != 1){
-                return "修改车位状态时出现异常";
+                throw new RuntimeException("修改车位状态时出现异常");
+                //return "修改车位状态时出现异常";
             }
         }
         ownerCar.setStatusCd("1");
         int updateRes = ownerVehicleMapper.updateById(ownerCar);
         if(updateRes != 1){
-             return "删除车辆时出现异常";
+            throw new RuntimeException("删除车辆时出现异常");
+             //return "删除车辆时出现异常";
         }
         return "删除车辆成功";
     }
@@ -771,7 +773,6 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         // 如果所有字段都是null或空字符串，则是空行
         return true;
     }
-
     /**
      * 释放车位
      * @param   carId 车辆ID
@@ -788,12 +789,14 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         parkingSpace.setState("F");
         int res = parkingSpaceMapper.updateById(parkingSpace);
         if(res < 1){
-            return  "修改车位状态时出现异常";
+            throw new RuntimeException("修改车位状态时出现异常");
+            //return  "修改车位状态时出现异常";
         }
         ownerCar.setState("3003");
         int updateRes = ownerVehicleMapper.updateById(ownerCar);
         if(updateRes < 1){
-            return  "修改车辆状态时出现异常";
+            throw new RuntimeException("修改车辆状态时出现异常");
+            //return  "修改车辆状态时出现异常";
         }
         return "释放车位成功";
     }
@@ -817,7 +820,8 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         parkingSpace.setState("H");
         int res = parkingSpaceMapper.updateById(parkingSpace);
         if(res < 1){
-            return "修改车位状态时出现异常";
+            throw new RuntimeException("修改车位状态时出现异常");
+            //return "修改车位状态时出现异常";
         }
         ownerCar.setPsId(psId);
         if(dto.getStartTime() != null ){
@@ -829,7 +833,8 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         ownerCar.setState("1001");
         int updateRes = ownerVehicleMapper.updateById(ownerCar);
         if(updateRes < 1)  {
-            return "修改车辆信息时出现异常";
+            throw new RuntimeException("修改车辆信息时出现异常");
+            //return "修改车辆信息时出现异常";
         }
         return "续租车位成功";
     }
