@@ -10,15 +10,15 @@
 /**
  * 报修收费显示JsonVO，用于响应给客户端的Json对象
  */
-class RepairReportJsonVO : public JsonVO<RepairReportDTO::Wrapper> {
-	DTO_INIT(RepairReportJsonVO, JsonVO<RepairReportDTO::Wrapper>);
+class RepairReportFeeJsonVO : public JsonVO<RepairReportFeeDTO::Wrapper> {
+	DTO_INIT(RepairReportFeeJsonVO, JsonVO<RepairReportFeeDTO::Wrapper>);
 };
 
 /**
  * 报修分页显示JsonVO，用于响应给客户端的Json对象
  */
-class RepairReportPageJsonVO : public JsonVO<RepairReportPageDTO::Wrapper> {
-	DTO_INIT(RepairReportPageJsonVO, JsonVO<RepairReportPageDTO::Wrapper>);
+class RepairReportFeePageJsonVO : public JsonVO<RepairReportFeePageDTO::Wrapper> {
+	DTO_INIT(RepairReportFeePageJsonVO, JsonVO<RepairReportFeePageDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
