@@ -19,9 +19,9 @@
 */
 #ifndef _SAMPLE_SERVICE_
 #define _SAMPLE_SERVICE_
-#include "domain/vo/sample/SampleVO.h"
-#include "domain/query/sample/SampleQuery.h"
-#include "domain/dto/sample/SampleDTO.h"
+#include "../../../arch-demo/domain/vo/sample/SampleVO.h"
+#include "../../../arch-demo/domain/query/sample/SampleQuery.h"
+#include "../../../arch-demo/domain/dto/sample/SampleDTO.h"
 
 /**
  * 示例服务实现，演示基础的示例服务实现

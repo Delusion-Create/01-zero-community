@@ -1,7 +1,6 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-#include "controller/analysis_arrears/AnalysisArrearsController.h"
 
 #include "report_management/unpaid_house/UnpaidHouseController.h"
 #include "report_management/owner_payment_mgr/payment_detail/OwnerPayController.h"
@@ -15,7 +14,7 @@
 
 #include "report_management/repair_report/UnrepairController.h"
 #include "report_management/repair_report/ClassificationTableController.h"
-#include "report_management/repair_report/RepairReportController.h"
+#include "report_management/repair_report/RepairReportFeeController.h"
 #include "report_management/repair_report/RepairStatisticsController.h"
 #include "report_management/repair_report/DissatisfiedRepairController.h"
 #include "report_management/repair_report/RepairDetailsController.h"
@@ -56,7 +55,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(InspectionReporStatisticsController);
 	ROUTER_SIMPLE_BIND(TodayInspectionTableController);
 	ROUTER_SIMPLE_BIND(ClassificationTableController);
-	ROUTER_SIMPLE_BIND(RepairReportController);
+	ROUTER_SIMPLE_BIND(RepairReportFeeController);
 	ROUTER_SIMPLE_BIND(AnalysisArrearsController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentController);
 	ROUTER_SIMPLE_BIND(OwnerPaymentExpController);
