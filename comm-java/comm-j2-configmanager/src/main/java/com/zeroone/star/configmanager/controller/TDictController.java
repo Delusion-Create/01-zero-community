@@ -23,7 +23,7 @@ import javax.annotation.Resource;
  * 菜单目录控制器
  */
 @RestController
-@RequestMapping("/configmanager/sys")
+@RequestMapping("/j2-configmanager/sys")
 @Api(tags = "配置管理-字典")
 public class TDictController implements TDictApis {
     @Resource

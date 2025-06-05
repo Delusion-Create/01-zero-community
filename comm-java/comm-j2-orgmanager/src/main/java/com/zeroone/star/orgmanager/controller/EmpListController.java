@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Api(tags = "组织管理-角色权限-员工关联")
 @RestController
-@RequestMapping("/orgmanager/group/role")
+@RequestMapping("/j2-orgmanager/group/role")
 public class EmpListController implements EmpListApis {
     @Resource
     private EmpListService empListService;

@@ -28,7 +28,7 @@ import java.util.List;
  * @since 2025-05-19
  */
 @RestController
-@RequestMapping("/configmanager/dict-spec")
+@RequestMapping("/j2-configmanager/dict-spec")
 @Api(tags = "配置管理-字典类型")
 @Validated
 public class DictSpecController implements DictSpecApis {

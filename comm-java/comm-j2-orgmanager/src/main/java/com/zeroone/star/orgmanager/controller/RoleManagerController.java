@@ -18,7 +18,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/orgmanager/role-manage")
+@RequestMapping("/j2-orgmanager/role-manage")
 @Api(tags = "组织管理-角色权限-角色基础信息")
 @Validated
 public class RoleManagerController implements RoleManagerApis {

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Api(tags = "组织管理-数据权限-关联单元")
 @RestController
-@RequestMapping("/orgmanager/data/unit")
+@RequestMapping("/j2-orgmanager/data/unit")
 public class RelatedUnitController implements RelatedUnitApis {
     @Autowired
     private RelatedUnitService relatedUnitService;

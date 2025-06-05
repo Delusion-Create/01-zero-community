@@ -25,7 +25,7 @@ import java.util.List;
  * @since 2025-05-19
  */
 @RestController
-@RequestMapping("/orgmanager/data")
+@RequestMapping("/j2-orgmanager/data")
 @Api(tags = "组织管理-数据权限")
 public class DataPrivilegeController implements DataPrivilegeApis {
 

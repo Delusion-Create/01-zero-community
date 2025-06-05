@@ -28,7 +28,7 @@ import java.util.List;
  */
 @Api(tags = "配置管理-配置项")
 @RestController
-@RequestMapping("/configmanager/c-mapping-domain")
+@RequestMapping("/j2-configmanager/c-mapping-domain")
 public class CMappingDomainController implements MappingDomainApis {
     @Autowired
     private ICMappingDomainService service;

@@ -19,7 +19,7 @@ import javax.annotation.Resource;
  * 配置中心 控制器
  */
 @RestController
-@RequestMapping("/configmanager/config")
+@RequestMapping("/j2-configmanager/config")
 @Api(tags = "配置管理-配置中心")
 @Validated
 public class ConfigManagerController implements ConfigManagerApis {

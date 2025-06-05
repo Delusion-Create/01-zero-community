@@ -17,7 +17,7 @@ import java.util.List;
 
 @Api(tags = "组织管理-角色权限-功能授权")
 @RestController
-@RequestMapping("/orgmanager/role/func")
+@RequestMapping("/j2-orgmanager/role/func")
 public class FunctionAuthController implements FunctionAuthApis {
     @Autowired
     private MenuService menuService;

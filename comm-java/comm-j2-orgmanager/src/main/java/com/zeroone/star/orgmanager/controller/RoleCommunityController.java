@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/orgmanager/role/community")
+@RequestMapping("/j2-orgmanager/role/community")
 @Api(tags = "组织管理-角色权限-小区授权")
 public class RoleCommunityController implements CommunityAuthApis {
 
