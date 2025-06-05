@@ -111,7 +111,7 @@ export interface RemoveDataParams {
  */
 export function modifyCommunitySetting<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, ModifyCommunitySettingParams>({
-		url: "/communitysetting/modify-communitysetting",
+		url: "/j3-system/communitysetting/modify-communitysetting",
 		options,
 		httpParamWay: "body",
 		upType: UpType.json,
@@ -131,7 +131,7 @@ export function modifyCommunitySetting<T = string>(options: UseAxiosOptionsJsonV
  */
 export function queryCommunitySettingList<T = CommunitySetting[]>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsQueryKey, T, QueryCommunitySettingParams>({
-		url: "/communitysetting/query-communitysetting",
+		url: "/j3-system/communitysetting/query-communitysetting",
 		options,
 		httpParamWay: "query",
 		config: {
@@ -151,7 +151,7 @@ export function queryCommunitySettingList<T = CommunitySetting[]>(options: UseAx
  */
 export function modifyStaffPwd<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, ModifyStaffPwdParams>({
-		url: "/password/modify-staff-pwd",
+		url: "/j3-system/password/modify-staff-pwd",
 		options,
 		httpParamWay: "body",
 		upType: UpType.json,
@@ -173,7 +173,7 @@ export function modifyStaffPwd<T = string>(options: UseAxiosOptionsJsonVO<T>) {
  */
 export function updateRegisterProtocol<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, UpdateRegisterProtocolParams>({
-		url: "/register/update-register-protocol",
+		url: "/j3-system/register/update-register-protocol",
 		options,
 		httpParamWay: "body",
 		upType: UpType.json,
@@ -195,7 +195,7 @@ export function updateRegisterProtocol<T = string>(options: UseAxiosOptionsJsonV
  */
 export function updateSystemInfo<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, UpdateSystemInfoParams>({
-		url: "/system-config/update-system-info",
+		url: "/j3-system/system-config/update-system-info",
 		options,
 		httpParamWay: "body",
 		upType: UpType.json,
@@ -225,7 +225,7 @@ export function updateSystemInfo<T = string>(options: UseAxiosOptionsJsonVO<T>) 
  */
 export function removeData<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsQueryKey, T, RemoveDataParams>({
-		url: "/systemmanage/remove-data",
+		url: "/j3-system/systemmanage/remove-data",
 		options,
 		httpParamWay: "query",
 		config: {

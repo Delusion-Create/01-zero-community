@@ -7,7 +7,7 @@ import {
 	updateRegisterProtocol,
 	updateSystemInfo,
 	removeData,
-} from "./system-management";
+} from "./j3-system";
 
 describe("系统管理接口测试", () => {
 	it("提交配置项修改", async () => {
