@@ -3,6 +3,7 @@ package com.zeroone.star.datamanagement.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.datamanagement.entity.Template;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j6.datamanagement.importtemplate.TemplatePageQuery;
 import com.zeroone.star.project.vo.JsonVO;
 
@@ -26,28 +27,29 @@ public interface ITemplateService extends IService<Template> {
      * @param templatePageQuery 分页查询条件
      * @return 模板数据集合
      */
-    TemplatePageResult<TemplateVO> pageQuery(TemplatePageQuery templatePageQuery);
+    PageDTO<TemplateVO> pageQuery(TemplatePageQuery templatePageQuery);
 
     /**
      * 添加模板
      * @param file 模板文件
      * @return 模板id
      */
-    JsonVO<String> saveTemplate(MultipartFile file);
+    JsonVO<Boolean> saveTemplate(MultipartFile file);
 
     /**
      * 修改模板
+     *
      * @param file 文件数据
-     * @param id 原文件id
+     * @param id   原文件id
      * @return 文件id
      */
-    JsonVO<String> updateTemplate(MultipartFile file,String id);
+    JsonVO<Boolean> updateTemplate(MultipartFile file, String id);
 
     /**
      * 删除模板信息
      * @param id 模板id
      * @return 模板id
      */
-    JsonVO<String> removeTemplate(String id);
+    JsonVO<Boolean> removeTemplate(String id);
 
 }

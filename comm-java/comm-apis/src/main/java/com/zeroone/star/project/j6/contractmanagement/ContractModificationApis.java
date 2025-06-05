@@ -27,8 +27,6 @@ public interface ContractModificationApis {
     public JsonVO<List<ContractChangeDetailVO>> listChangeDetails(String planId);
 
 
-
-
     /**
      * 资产变更 主体变更 租期调整
      *

@@ -33,7 +33,7 @@ import java.util.List;
  *Author:28768
  */
 @RestController
-@RequestMapping("/contract/type")
+@RequestMapping("/j6-contract/type")
 @Api(tags = "合同类型")
 public class ContractTypeController implements ContractTypeApis {
 

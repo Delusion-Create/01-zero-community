@@ -1,7 +1,7 @@
 package com.zeroone.star.datamanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -19,7 +19,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-
+@TableName("template")
 public class Template implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -27,6 +27,7 @@ public class Template implements Serializable {
     /**
      * 文件md5值
      */
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
     private String id;
 
     /**

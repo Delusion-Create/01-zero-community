@@ -3,6 +3,7 @@ package com.zeroone.star.datamanagement.controller;
 
 import com.zeroone.star.datamanagement.entity.Template;
 import com.zeroone.star.datamanagement.service.ITemplateService;
+import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.j6.datamanagement.ImportTemplateApis;
 import com.zeroone.star.project.query.j6.datamanagement.importtemplate.TemplatePageQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -40,12 +41,10 @@ public class TemplateController implements ImportTemplateApis {
     @Override
     @GetMapping("/query-page")
     @ApiOperation("分页条件查询模板")
-    public JsonVO<TemplatePageResult<TemplateVO>> pageQuery(@Validated TemplatePageQuery templatePageQuery) {
-       TemplatePageResult<TemplateVO> result =  templateService.pageQuery(templatePageQuery);
+    public JsonVO<PageDTO<TemplateVO>> pageQuery(@Validated TemplatePageQuery templatePageQuery) {
+       PageDTO<TemplateVO> result =  templateService.pageQuery(templatePageQuery);
         return JsonVO.success(result);
     }
-
-
 
     /**
      * 根据id查询模板
@@ -71,8 +70,7 @@ public class TemplateController implements ImportTemplateApis {
     @PostMapping("/add")
     @ApiOperation("添加模板")
     @ApiImplicitParam(name = "file", value = "模板文件", required = true)
-    public JsonVO<String> addTemplate(@RequestBody MultipartFile file) {
-
+    public JsonVO<Boolean> addTemplate(@RequestBody MultipartFile file) {
       return templateService.saveTemplate(file);
     }
 
@@ -87,8 +85,7 @@ public class TemplateController implements ImportTemplateApis {
     @PutMapping("/modify")
     @ApiImplicitParam(name = "file", value = "模板文件", required = true)
     @ApiOperation("修改模板")
-    public JsonVO<String> modifyTemplate(MultipartFile file,String id) {
-
+    public JsonVO<Boolean> modifyTemplate(MultipartFile file, String id) {
         return templateService.updateTemplate(file,id);
     }
 
@@ -101,7 +98,7 @@ public class TemplateController implements ImportTemplateApis {
     @Override
     @ApiOperation("删除模板")
     @DeleteMapping("/delete-by-id/{id}")
-    public JsonVO<String> removeTemplate(@PathVariable("id") String id) {
+    public JsonVO<Boolean> removeTemplate(@PathVariable("id") String id) {
         return templateService.removeTemplate(id);
     }
 }

@@ -50,15 +50,11 @@ public class ContractTypeServiceImpl extends ServiceImpl<ContractTypeMapper, Con
     @SneakyThrows
     @Override
     public PageDTO<ContractTypeVO> listContractTypes(ContractTypeQuery query) {
-        //TODO 需要在请求头添加UserId
-        UserDTO currentUser = userHolder.getCurrentUser();
-        String userId = currentUser.getId().toString();
-        SStore sStore = sStoreMapper.selectByUserId(userId);
-
+        //TODO 缺少storeid
         LambdaQueryWrapper<ContractType> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getTypeName()!=null&&query.getTypeName()!="",ContractType::getTypeName,query.getTypeName())
                 .eq(query.getAudit()!=null&&query.getAudit()!="",ContractType::getAudit,query.getAudit())
-                .eq(ContractType::getStoreId,sStore.getStoreId());
+                .eq(ContractType::getStoreId,"102025051658480005");
         //设置分页条件
         Page<ContractType> contractTypePage = new Page<>(query.getPageIndex(),query.getPageSize());
         //根据分页条件和条件查询出数据
