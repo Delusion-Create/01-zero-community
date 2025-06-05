@@ -9,10 +9,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.renovation.entity.RoomRenovation;
 import com.zeroone.star.renovation.service.IRenovationService;
 import com.zeroone.star.renovation.service.impl.MsRenovationMapper;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,6 +36,12 @@ public class RenovationController implements RenovationApis {
     MsRenovationMapper ms;
 
     @ApiOperation(value = "获取装修列表(条件+分页)")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "查询成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 401, message = "暂未登录或TOKEN已经过期"),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @GetMapping("/query")
     @Override
     public JsonVO<PageDTO<RenovationDTO>> queryRenovation(@Validated RenovationQuery query, String communityId) {
@@ -46,6 +49,14 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "添加装修")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "添加成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 401, message = "暂未登录或TOKEN已经过期"),
+            @ApiResponse(code = 403, message = "没有相关权限"),
+            @ApiResponse(code = 409, message = "装修申请冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @PostMapping("/add")
     @Override
     public JsonVO<String> addRenovation(@Validated @RequestBody RenovationAddDTO addDto) {
@@ -57,6 +68,13 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "修改装修")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "修改成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 403, message = "禁止修改", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @PutMapping("/modify")
     @Override
     public JsonVO<String> modifyRenovation(@Validated @RequestBody RenovationDTO modifyDto) {
@@ -67,6 +85,13 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "删除装修")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "删除成功"),
+            @ApiResponse(code = 400, message = "rId参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 403, message = "禁止删除", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @DeleteMapping("/delete-by-id")
     @Override
@@ -78,6 +103,13 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "审核装修")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "审核成功"),
+            @ApiResponse(code = 400, message = "必填参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 409, message = "状态冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @ApiImplicitParams({
             @ApiImplicitParam(
                     name = "rId",
@@ -105,6 +137,13 @@ public class RenovationController implements RenovationApis {
     }
 
     @ApiOperation(value = "完成装修")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "操作成功"),
+            @ApiResponse(code = 400, message = "rId参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 409, message = "状态冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @GetMapping("/modify-by-id")
     @Override
