@@ -3,7 +3,7 @@
 #define _FEE_ITEM_GET_MAPPER_
 
 #include "Mapper.h"
-#include "../../domain/do/FeeItem/FeeItemDO.h"
+#include "../../domain/do/FeeItem/FeeItemDo.h"
 
 /**
  * ·ÑÓÃÏî±í×Ö¶ÎÆ¥ÅäÓ³Éä
@@ -30,7 +30,9 @@ public:
         data.setDecimal_place(resultSet->getInt(14));
         data.setOperate(resultSet->getString(15));
         data.setCommunity_id(resultSet->getString(16));
-        //data.setCreateTime(resultSet->getString(17));
+        data.setCreate_Time(resultSet->getString(17));
+        data.setUser_Id(resultSet->getString(18));
+        data.setName(resultSet->getString(19));
         return data;
     }
 };
@@ -60,7 +62,8 @@ public:
         data->setDecimal_place(resultSet->getInt(14));
         data->setOperate(resultSet->getString(15));
         data->setCommunity_id(resultSet->getString(16));
-        //data->setCreateTime(resultSet->getString(17));
+        data->setCreate_Time(resultSet->getString(17));
+        data->setUser_Id(resultSet->getString(18));
         return data;
     }
 };

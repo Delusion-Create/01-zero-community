@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _REMITFEECONTROLLER_H_
 #define _REMITFEECONTROLLER_H_
-#include "domain/dto/dtos/RemitFeeDTO.h"
-#include "domain/query/querys/RemitFeeQuery.h"
-#include "domain/vo/vos/RemitFeeVO.h"
+#include "../../../domain/dto/dtos/RemitFeeDTO.h"
+#include "../../../domain/query/querys/RemitFeeQuery.h"
+#include "../../../domain/vo/vos/RemitFeeVO.h"
 #include "domain/vo/BaseJsonVO.h"
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
@@ -11,58 +11,68 @@
 class RemitFeeController :public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(RemitFeeController);
-public://¶¨Òå½Ó¿Ú
+public://å®šä¹‰æ¥å£
 	ENDPOINT_INFO(queryRecord) {
 
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("menu-catalog.record.summary"), RemitFeePageJsonVO::Wrapper);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		API_DEF_ADD_QUERY_PARAMS(String, "detail_id", ZH_WORDS_GETTER("record.get.detail_id"), "912025053026800053", false);
 
 
-		//  receipt_id: ·ÑÓÃÏî
-		API_DEF_ADD_QUERY_PARAMS(String, "receipt_id", ZH_WORDS_GETTER("record.get.receipt_id"), "0", false);
-		//pay_obj: ÊÕ·Ñ¶ÔÏó
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_obj", ZH_WORDS_GETTER("record.get.pay_obj"), "1", false);
-		//cycle : ÖÜÆÚ
-		API_DEF_ADD_QUERY_PARAMS(String, "cycle", ZH_WORDS_GETTER("record.get.cycle"), "1.0", false);
-		//receivable_amount : Ó¦ÊÕ·ÑÓÃ
-		API_DEF_ADD_QUERY_PARAMS(String, "receivable_amount", ZH_WORDS_GETTER("record.get.receivable_amount"), "Y", false);
-		//amount : ÊµÊÕ·ÑÓÃ
-		API_DEF_ADD_QUERY_PARAMS(String, "amount", ZH_WORDS_GETTER("record.get.amount"), "Y", false);
-		//pay_path : ½É·Ñ·½Ê½
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_path", ZH_WORDS_GETTER("record.get.pay_path"), "Y", false);
-		//pay_period : ½É·Ñ½×¶Î
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_period", ZH_WORDS_GETTER("record.get.pay_period"), "Y", false);
-		//pay_time : ½É·ÑÊ±¼ä
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_time", ZH_WORDS_GETTER("record.get.pay_time"), "Y", false);
-		//receive_id : ÊÕÒøÔ±
-		API_DEF_ADD_QUERY_PARAMS(String, "receive_id", ZH_WORDS_GETTER("record.get.receive_id"), "Y", false);
-		//status_cd : ×´Ì¬
-		API_DEF_ADD_QUERY_PARAMS(String, "status_cd", ZH_WORDS_GETTER("record.get.status_cd"), "Y", false);
-		//remark : ±¸×¢
-		API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("record.get.remark"), "Y", false);
-		//opt : ²Ù×÷
+		//  receipt_id: è´¹ç”¨é¡¹
+		API_DEF_ADD_QUERY_PARAMS(String, "receipt_id", ZH_WORDS_GETTER("record.get.receipt_id"), "ç§Ÿæˆ¿", false);
+		//pay_obj: æ”¶è´¹å¯¹è±¡
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_obj", ZH_WORDS_GETTER("record.get.pay_obj"), "1-1-101", false);
+		//cycle : å‘¨æœŸ
+		API_DEF_ADD_QUERY_PARAMS(Float64, "cycle", ZH_WORDS_GETTER("record.get.cycle"), 1.00 , false);
+		//receivable_amount : åº”æ”¶è´¹ç”¨
+		//API_DEF_ADD_QUERY_PARAMS(Float64, "receivable_amount", ZH_WORDS_GETTER("record.get.receivable_amount"), 2650.0, false);	//amount : å®æ”¶è´¹ç”¨
+		//API_DEF_ADD_QUERY_PARAMS(Float64, "amount", ZH_WORDS_GETTER("record.get.amount"), 2650.0,false);
+		API_DEF_ADD_QUERY_PARAMS(String, "receive_received", ZH_WORDS_GETTER("record.get.receive_received"), "ç°é‡‘", false);
+
+		//pay_path : ç¼´è´¹æ–¹å¼
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_path", ZH_WORDS_GETTER("record.get.pay_path"), "ç°é‡‘", false);
+		//pay_period : ç¼´è´¹é˜¶æ®µ
+// 		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("record.get.start_time"), "2025-05-23 00:00:00", false);
+// 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("record.get.end_time"), "2025-06-23 00:00:00", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_period", ZH_WORDS_GETTER("record.get.pay_period"), "ç°é‡‘", false);
+
+		//pay_time : ç¼´è´¹æ—¶é—´
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_time", ZH_WORDS_GETTER("record.get.pay_time"), "2025-05-30 08:42:39", false);
+		//receive_id : æ”¶é“¶å‘˜
+		API_DEF_ADD_QUERY_PARAMS(String, "receive_id", ZH_WORDS_GETTER("record.get.receive_id"), "YFç‰©ä¸š", false);
+		//status_cd : çŠ¶æ€
+		API_DEF_ADD_QUERY_PARAMS(String, "status_cd", ZH_WORDS_GETTER("record.get.status_cd"), "0", false);
+		//remark : å¤‡æ³¨
+		API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("record.get.remark"), "", false);
+		//opt : æ“ä½œ
 		API_DEF_ADD_QUERY_PARAMS(String, "opt", ZH_WORDS_GETTER("record.get.opt"), "Y", false);
 
 
 
 	}
-	// 3.2 ¶¨Òå²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰æŸ¥è¯¢æ¥å£å¤„ç†
 	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.record"), queryRecord, StringJsonVO::Wrapper);
-	ENDPOINT(API_M_GET, "housefee/paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+	//ENDPOINT(API_M_GET, "/record", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	//	// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
+	//	API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
+	//	// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
+	//	API_HANDLER_RESP_VO(execQueryRecord(query));
+	//}
+	ENDPOINT(API_M_GET, "/housefee/query-paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	{
 		API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
 		API_HANDLER_RESP_VO(execQueryRecord(query));
 	}
+	//API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/record", queryRecord, execQueryRecord(QUERY, authObject->getPayload());
 
 
-
-private://¶¨Òå½Ó¿ÚÖ´ĞĞº¯Êı
-	// 3.3 ÑİÊ¾·ÖÒ³²éÑ¯Êı¾İ
-	RemitFeeJsonVO::Wrapper execQueryRecord(const RemitFeeQuery::Wrapper& query);
-
+private://å®šä¹‰æ¥å£æ‰§è¡Œå‡½æ•°
+	// 3.3 æ¼”ç¤ºåˆ†é¡µæŸ¥è¯¢æ•°æ®
+	RemitFeePageJsonVO::Wrapper execQueryRecord(const RemitFeeQuery::Wrapper& query);
+	
 
 };
 

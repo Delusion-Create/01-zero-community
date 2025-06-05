@@ -20,11 +20,10 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
 
         API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("VenueReservationMgr.get.summary"), VenueReservationMgrPageJsonVO::Wrapper);
         API_DEF_ADD_PAGE_PARAMS();
-        API_DEF_ADD_QUERY_PARAMS(String, "venueName", ZH_WORDS_GETTER("VenueReservationMgr.field.venueName"), "Stadium 1", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "reservationStatus", ZH_WORDS_GETTER("VenueReservationMgr.field.reservationStatus"), "Confirmed", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "appointmentTime", ZH_WORDS_GETTER("VenueReservationMgr.field.appointmentTime"), "Y", false);
         API_DEF_ADD_RSP_JSON_WRAPPER(VenueReservationMgrPageJsonVO);
     }
-    ENDPOINT(API_M_GET, "/VenueReservationMgr/query", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/venuereservations/query-page", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, VenueReservationMgrQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAllReservations(query));
     }
@@ -38,8 +37,16 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
         API_DEF_ADD_AUTH();
         // 定义响应参数格式
         API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
-    }
-    ENDPOINT(API_M_POST, "/VenueReservationMgr/add", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
+        API_DEF_ADD_QUERY_PARAMS(String, "personName", ZH_WORDS_GETTER("VenueReservationMgr.field.personName"), "123", true);
+        API_DEF_ADD_QUERY_PARAMS(String, "personTel", ZH_WORDS_GETTER("VenueReservationMgr.field.fee_type"), "13258925253", true);
+        API_DEF_ADD_QUERY_PARAMS(Int64, "receivableAmount", ZH_WORDS_GETTER("VenueReservationMgr.field.receivableAmount"), 1, false);
+        API_DEF_ADD_QUERY_PARAMS(Int64, "receivedAmount", ZH_WORDS_GETTER("VenueReservationMgr.field.receivedAmount"), 1, false);
+        API_DEF_ADD_QUERY_PARAMS(String, "payWay", ZH_WORDS_GETTER("VenueReservationMgr.field.payWay"), "1", true);
+        API_DEF_ADD_QUERY_PARAMS(String, "appointmentTime", ZH_WORDS_GETTER("VenueReservationMgr.field.appointmentTime"), "12", true);
+        API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("VenueReservationMgr.field.remark"), "666", true);
+    }   
+
+    ENDPOINT(API_M_POST, "/venuereservations/add", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) 
     {
         API_HANDLER_RESP_VO(execAddReservation(dto, authObject->getPayload()));
     }

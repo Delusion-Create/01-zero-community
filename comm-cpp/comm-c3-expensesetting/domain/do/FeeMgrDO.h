@@ -36,7 +36,7 @@ class FeeMgrDO
 	CC_SYNTHESIZE(string, discount_type, Discount_type);
 	// 折扣状态
 	CC_SYNTHESIZE(string, status, Fee_status);
-	// 购房时间
+	// 折扣时间
 	CC_SYNTHESIZE(string, createTime, CreateTime);
 
 public:

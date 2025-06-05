@@ -17,6 +17,15 @@ public :
 	CC_SYNTHESIZE(double, room_area,RoomArea);
 };
 
+class FindCommunityDO
+{
+public :
+	CC_SYNTHESIZE(string, community,Community);
+	CC_SYNTHESIZE(string, fee_type_cd, FeeTypeCd);
+	CC_SYNTHESIZE(string, fee_flag, FeeFlag);
+
+};
+
 class CalcHouseFeeDO
 {
 public : 

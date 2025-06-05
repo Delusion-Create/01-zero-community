@@ -20,7 +20,7 @@ std::string HouseFeeMgrDAO::queryConditionBuilder(const HouseFeeMgrQuery::Wrappe
 		SQLPARAMS_PUSH(params, "s", std::string, query->roomNum.getValue(""));
 	}
 	if (query->status) {
-
+	
 		//sqlCondition << " AND `pay_fee`.`state`=?";
 		sqlCondition << " AND `pay_fee`.`state`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->status.getValue(""));
@@ -33,6 +33,25 @@ std::string HouseFeeMgrDAO::queryConditionBuilder(const HouseFeeMgrQuery::Wrappe
 	}
 	return sqlCondition.str();
 }
+std::string HouseFeeMgrDAO::queryConditionBuilder2(const HouseFeeMgrQueryByRoom::Wrapper& query, SqlParams& params)
+{
+	stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1";
+	if (query->communityId) {
+
+		//sqlCondition << " AND `report_owe_fee`.`community_id`=?";
+		sqlCondition << " AND `pay_fee`.`community_id`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	}
+	if (query->roomNum) {
+
+		sqlCondition << " AND `report_owe_fee`.`payer_obj_name`=?";
+		//sqlCondition << " AND `payer_obj_name`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->roomNum.getValue(""));
+	}
+	return sqlCondition.str();
+}
+
 	// 统计数据条数
 uint64_t HouseFeeMgrDAO::count(const HouseFeeMgrQuery::Wrapper& query)
 {
@@ -40,6 +59,15 @@ uint64_t HouseFeeMgrDAO::count(const HouseFeeMgrQuery::Wrapper& query)
 	string sql = "SELECT COUNT(*) FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id`";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
+	// 执行查询
+	return sqlSession->executeQueryNumerical(sql, params);
+}
+uint64_t HouseFeeMgrDAO::count2(const HouseFeeMgrQueryByRoom::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT COUNT(*) FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id`";
+	// 构建查询条件
+	sql += queryConditionBuilder2(query, params);
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
@@ -61,14 +89,14 @@ std::list<HouseFeeMgrDO> HouseFeeMgrDAO::selectWithPage(const HouseFeeMgrQuery::
 `report_owe_fee`.`owner_tel`,\
 `report_owe_fee`.`owner_name`,\
 `report_owe_fee`.`owner_id` \
- FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id`";
+ FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id` AND `pay_fee`.`state`='2008001'";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句
 	sql += " ORDER BY `report_owe_fee`.`owe_id` DESC ";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
-	std::cout << "DEBUG SQL: " << sql << std::endl;
+	//std::cout << "DEBUG SQL: " << sql << std::endl;
 	// 执行查询
 	HouseFeeMgrMapper mapper;
 	return sqlSession->executeQuery<HouseFeeMgrDO>(sql, mapper, params);
@@ -95,8 +123,9 @@ PtrHouseFeeMgrDO HouseFeeMgrDAO::selectById(std::string id)
 	return sqlSession->executeQueryOne<PtrHouseFeeMgrDO>(sql, mapper, "%s", id);
 }
 	// 通过房屋号查询数据
-PtrHouseFeeMgrDO HouseFeeMgrDAO::selectByOwnerNum(std::string id)
+std::list<HouseFeeMgrDO> HouseFeeMgrDAO::selectByOwnerNum(const HouseFeeMgrQueryByRoom::Wrapper& query)
 {
+	SqlParams params;
 	string sql = "SELECT \
 `report_owe_fee`.`fee_id`,\
 `pay_fee`.`fee_flag`,\
@@ -111,7 +140,15 @@ PtrHouseFeeMgrDO HouseFeeMgrDAO::selectByOwnerNum(std::string id)
 `report_owe_fee`.`owner_tel`,\
 `report_owe_fee`.`owner_name`,\
 `report_owe_fee`.`owner_id` \
- FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id` WHERE `pay_fee`.`state`='2008001' AND `report_owe_fee`.`payer_obj_name`= ? ";
-	PtrHouseFeeMgrMapper mapper;
-	return sqlSession->executeQueryOne<PtrHouseFeeMgrDO>(sql, mapper, "%s", id);
+ FROM `report_owe_fee` JOIN `pay_fee` ON `report_owe_fee`.`fee_id` = `pay_fee`.`fee_id` AND `pay_fee`.`state`='2008001' ";
+	// 构建查询条件
+	sql += queryConditionBuilder2(query, params);
+	// 构建排序语句
+	sql += " ORDER BY `report_owe_fee`.`owe_id` DESC ";
+	// 构建分页条件
+	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
+	//std::cout << "DEBUG SQL: " << sql << std::endl;
+	// 执行查询
+	HouseFeeMgrMapper mapper;
+	return sqlSession->executeQuery<HouseFeeMgrDO>(sql, mapper, params);
 }

@@ -12,7 +12,7 @@ public:
 	// 分页查询所有费用项
 	PayFeePageDTO::Wrapper listAll(const PayFeeQuery::Wrapper& query);
 	// 通过费用类型查询所有费用项目
-	ChargeItemListDTO::Wrapper listChargeItem(std::string payType);
+	ChargeItemListDTO::Wrapper listChargeItem(std::string community_id, std::string payType);
 };
 
 

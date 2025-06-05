@@ -8,35 +8,35 @@
 std::string VenueReservationMgrDAO::queryVenueReservationMgrConditionBuilder(const VenueReservationMgrQuery::Wrapper& query, SqlParams& params)
 {
 	stringstream sqlCondition;
-    sqlCondition << " WHERE csp.status_cd = '0'";
+    sqlCondition << " WHERE community_space_person.status_cd = '0'";
 
     if (query->venueId) {
-        sqlCondition << " AND space.venue_id = ?";
+        sqlCondition << " AND community_venue.venue_id = ?";
         SQLPARAMS_PUSH(params, "s", std::string, query->venueId.getValue(""));
     }
 
     if (query->spaceId) {
-        sqlCondition << " AND csp.space_id = ?";
+        sqlCondition << " AND community_space_person.space_id = ?";
         SQLPARAMS_PUSH(params, "s", std::string, query->spaceId.getValue(""));
     }
 
     if (query->personName) {
-        sqlCondition << " AND csp.person_name LIKE CONCAT('%',?,'%')";
+        sqlCondition << " AND community_space_person.person_name LIKE CONCAT('%',?,'%')";
         SQLPARAMS_PUSH(params, "s", std::string, query->personName.getValue(""));
     }
 
     if (query->personTel) {
-        sqlCondition << " AND csp.person_tel LIKE CONCAT('%',?,'%')";
+        sqlCondition << " AND community_space_person.person_tel LIKE CONCAT('%',?,'%')";
         SQLPARAMS_PUSH(params, "s", std::string, query->personTel.getValue(""));
     }
 
     if (query->reservationStatus) {
-        sqlCondition << " AND csp.reservationStatus = ?";
+        sqlCondition << " AND community_space_person.reservationStatus = ?";
         SQLPARAMS_PUSH(params, "s", std::string, query->reservationStatus.getValue(""));
     }
 
     if (query->appointmentDate) {
-        sqlCondition << " AND DATE(csp.appointment_time) = ?";
+        sqlCondition << " AND DATE(community_space_person.appointment_time) = ?";
         SQLPARAMS_PUSH(params, "s", std::string, query->appointmentDate.getValue(""));
     }
 
@@ -48,17 +48,10 @@ std::list<VenueReservationMgrDO> VenueReservationMgrDAO::selectWithPage(const Ve
 	SqlParams params;
 
 	// 核心变化：通过 JOIN 联表查询
-	string sql = R"(
-        csp.csp_id, csp.space_id, csp.person_name, csp.person_tel,
-            DATE(csp.appointment_time) AS appointment_date,
-            TIME(csp.appointment_time) AS appointment_time,
-            csp.receivable_amount, csp.received_amount, csp.pay_way, 
-            csp.state, csp.remark, csp.order_id, csp.create_time,
-            venue.name AS venue_name, space.name AS space_name
-        FROM community_space_person csp
-        JOIN community_space space ON csp.space_id = space.space_id
-        JOIN community_venue venue ON space.venue_id = venue.venue_id
-    )";
+	string sql =
+        "SELECT community_space_person.csp_id, community_space_person.space_id, community_space_person.person_name, community_space_person.person_tel FROM community_space_person" ;
+        
+    
 
 	// 添加条件
 	sql += queryVenueReservationMgrConditionBuilder(query, params);
@@ -78,15 +71,15 @@ int VenueReservationMgrDAO::cancelReservation(const string& cspId) {
 }
 
 
-//int VenueReservationMgrDAO::insert(const VenueReservationMgrDO& iObj)
-//{
-//    // 组装SQL语句
-//    // 注意：这里的字段名需要和数据库表中的字段名一致
-//    // 如果是MySQL数据库，字段名需要加上``
-//    // 如果是Oracle数据库，字段名需要加上""
-//    // 如果是SQL Server数据库，字段名需要加上[]
-//
-//    string sql = "INSERT INTO `community_space_confirm_order` (`order_id`, `csp_id`, `space_id`,`remark`, `status_cd`,`create_time`) VALUES ('132025051652540020',?,?,?,?,?,?)";
-//    return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s", iObj.getOrderId(), iObj.getVenueId(), iObj.getSpaceId(), iObj.getRemark(),  iObj.getReservationStatus(), iObj.getCreateTime()); 
-//}
+int VenueReservationMgrDAO::insert(const VenueReservationMgrDO& iObj)
+{
+    // 组装SQL语句
+    // 注意：这里的字段名需要和数据库表中的字段名一致
+    // 如果是MySQL数据库，字段名需要加上``
+    // 如果是Oracle数据库，字段名需要加上""
+    // 如果是SQL Server数据库，字段名需要加上[]
+
+    string sql = "INSERT INTO `community_space_confirm_order` (`order_id`, `csp_id`, `space_id`,`remark`, `status_cd`,`create_time`) VALUES ('132025051652540020',?,?,?,?,?,?)";
+    return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s", iObj.getOrderId(), iObj.getVenueId(), iObj.getSpaceId(), iObj.getRemark(),  iObj.getReservationStatus(), iObj.getCreateTime()); 
+}
 

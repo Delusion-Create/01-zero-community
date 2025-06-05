@@ -28,7 +28,7 @@ public:
 	std::list<PayFeeDO> selectWithPage(const PayFeeQuery::Wrapper& query);
 
 	// 通过费用类型查询费用项目
-	std::list<ChargeItemDO> selectByType(std::string feeType);
+	std::list<ChargeItemDO> selectByType(std::string community_id, std::string feeType);
 
 };
 

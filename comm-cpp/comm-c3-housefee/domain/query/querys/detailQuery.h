@@ -6,7 +6,7 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 class detailQuery :public PageQuery {
-	DTO_INIT(detailQuery, DTO);
+	DTO_INIT(detailQuery, PageQuery);
 	//fee_id: 缴费ID
 	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("detail.get.fee_id"));
 	//cycle : 周期(单位 : 月)

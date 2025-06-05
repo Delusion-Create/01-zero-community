@@ -13,7 +13,7 @@ public:
 	// 通过ID查询单个数据
 	HouseFeeMgrDTO::Wrapper getById(std::string id);
 	// 通过房屋号查询单个数据
-	HouseFeeMgrDTO::Wrapper getByRoomNum(std::string id);
+	HouseFeeMgrPageDTO::Wrapper listByRoomNum(const HouseFeeMgrQueryByRoom::Wrapper& query);
 };
 
 #endif // !_HOUSEFEEMGRSERVICE_H_

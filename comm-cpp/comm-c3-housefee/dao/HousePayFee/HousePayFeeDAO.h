@@ -12,6 +12,7 @@ public:
 
 	// 增加房屋缴费信息
 	HouseInfoDO searchHouseInfo(const std::string & floor_num,const std::string & unit_num,const std::string & room_num,const std::string & community_id);
+	FindCommunityDO findCommunityId(const string& config_id);
 	DoubleJsonVO::Wrapper calcHouseFee(const CalcHousePayDTO::Wrapper& detail);
 	CalcHouseFeeDO getHouseFeeCalcInfo(const std::string& community_id,const std::string& config_id,const std::string& fee_type);
 	FeeTypeIdDO getFeeTypeCd(const std::string type);

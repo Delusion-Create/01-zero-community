@@ -12,11 +12,11 @@
 class ChargeItemDTO : public oatpp::DTO
 {
 	DTO_INIT(ChargeItemDTO, DTO);
-
+	
 	// ID
 	API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("feeMgr.field.config_id"));
 
-	// 费用类型
+// 费用类型
 	API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"));
 
 	// 名称
@@ -34,7 +34,7 @@ class ChargeItemListDTO : public oatpp::DTO
 
 class PayFeeDTO : public oatpp::DTO
 {
-	DTO_INIT(PayFeeDTO, DTO);
+    DTO_INIT(PayFeeDTO, DTO);
 
 	// 主键 ID
 	API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("feeMgr.field.config_id"));
@@ -71,7 +71,7 @@ class PayFeeDTO : public oatpp::DTO
 
 	// 固定费用
 	API_DTO_FIELD_DEFAULT(String, additional_amount, ZH_WORDS_GETTER("feeMgr.field.additional_amount"));
-
+	
 	// 是否支持账户抵扣
 	API_DTO_FIELD_DEFAULT(String, deduct_from, ZH_WORDS_GETTER("feeMgr.field.deduct_from"));
 

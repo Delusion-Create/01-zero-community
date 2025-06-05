@@ -1,12 +1,17 @@
-﻿record:
+﻿#熬易废
+record:
  get: 
+  detail_id: 编号
   receipt_id: 费用项
   pay_obj: 收费对象
-  cycle: 周期
+  cycle: 周期(单位:月)
+  receive_received: 应收/实收(单位:元)
   receivable_amount: 应收费用
   amount: 实收费用 
   pay_path: 缴费方式
-  pay_period: 缴费阶段
+  pay_period: 缴费起始段
+  start_time: 开始时间
+  end_time: 结束时间
   pay_time: 缴费时间
   receive_id: 收银员
   status_cd: 状态
@@ -17,7 +22,7 @@ detail:
   fee_id: 缴费ID
   cycle: 周期(单位:月)
   pay_path: 缴费方式
-  receiveable_amount: 应收金额
+  receivable_amount: 应收金额
   amount: 实收金额
   pay_time: 缴费时间
   start_time: 缴费开始
@@ -28,19 +33,12 @@ detail:
   opt: 操作
 modify:
  get:
-  fee_type: 费用类型
-  fee_project: 收费项目
-  fee_mark: 费用标识
-  pay_for_type: 催缴类型
-  pay_type: 付费类型
-  cycle: 缴费周期
-  useful_period: 有效期
-  fee_unit: 计费单价
-  fee_add: 附加费用
-  deduction: 账户抵扣
-  pay_mobile: 收集缴费
-  carring_method: 进位方式
-  decimal_points: 保留小数
+  fee_id: 费用类型
+  fee_name: 费用名字
+  fee_pro: 费用项
+  obj_name: 收费对象
+  pay_start: 建账时间
+  pay_end: 计费起始时间
   actions: 动作
   oporator: 操作人
   opt_time: 操作时间
@@ -52,6 +50,7 @@ menu-catalog:
  modify: 
   summary: 获取费用修改记录（条件+分页）
 
+#z
 house_fee: 
  add: 
   fee_type: 费用类型
@@ -59,26 +58,30 @@ house_fee:
   start_time: 开始时间
   end_time: 结束时间
   house_id: 房屋号
-  amount: 进入
+  amount: 金额
   community_id: 社区id
-  title: 创建房屋费用
+  title: 增加房屋费用
+  config_id: 配置id
  modify:
   fee_id : 费用id
   create_time: 建账时间
   start_time: 应收开始时间
   end_time: 应收结束时间
-  title: 变更房屋费用
+  title: 修正房屋费用
  pay:
    pay_fee_time: 缴费时间
    cycle: 缴费周期
+   real_cycle: 实际缴费周期
    amount: 实收款
+   amount_due: 应缴金额
+   pay_amount: 应收款
    remark: 备注
    pay_fee_start_time: 收费开始时间
    pay_fee_end_time: 收费截至时间
-   title: 缴纳房屋费用
+   title: 支付房屋费用
+   flag: 是否选择账户
  reduce:
   title: 取消房屋费用
-
 account:
  info:
   type: 账户类型
@@ -91,9 +94,9 @@ HouseFeeMgr:
  query: 
   summary: 获取房屋费用列表（条件+分页）
  query-by-fee_id: 
-  summary: 费用id查询详细房屋费用
+  summary: 获取房屋费用详情
  query-by-roomNum: 
-  summary: 房屋号查询业主和订单(用于电话申请优惠)
+  summary: 获取房屋费用项信息
  field: 
   fee_id: 费用id
   fee_name: 费用项目

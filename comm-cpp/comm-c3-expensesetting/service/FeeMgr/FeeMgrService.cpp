@@ -40,7 +40,7 @@ FeeMgrDTO::Wrapper FeeMgrService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = FeeMgrDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, discount_id, Discount_id, discount_name, Discount_name, fee_flag, Fee_flag, discount_type, Discount_type, status, Fee_status);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, discount_id, Discount_id, discount_name, Discount_name, discount_type, Discount_type);
 	return dto;
 }
 
@@ -49,7 +49,7 @@ std::string FeeMgrService::saveData(const FeeMgrAddDTO::Wrapper& dto)
 	// 组装DO数据
 	FeeMgrDO data;
 
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Discount_name, discount_name, Fee_flag, fee_flag, Discount_type, discount_type, Fee_status, status);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Discount_name, discount_name, Discount_type, discount_type);
 	// 生成ID
 	UuidFacade uf;
 	//auto raw = uf.genUuid();

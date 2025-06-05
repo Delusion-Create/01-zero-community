@@ -26,7 +26,7 @@ class FeeItemAddDTO : public oatpp::DTO
     API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("fee-item.field.fee_flag"));
 
     // 缴费周期
-    API_DTO_FIELD(String, payment_cycle, ZH_WORDS_GETTER("fee-item.field.payment_cycle"), true, "1");
+    API_DTO_FIELD_DEFAULT(String, payment_cycle, ZH_WORDS_GETTER("fee-item.field.payment_cycle"));
 
     // 收费项目
     API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee-item.field.fee_name"));
@@ -70,6 +70,13 @@ class FeeItemAddDTO : public oatpp::DTO
     // 社区 ID
     API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("fee-item.field.community_id"));
 
+    ////  新字段：前端看到的是 operationTime
+    //API_DTO_FIELD_DEFAULT(String, operationTime, ZH_WORDS_GETTER("fee-item.field.operation_time"));
+    //// 用户ID
+    //API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("fee-item.field.user_id"));
+
+
+
     CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
@@ -83,6 +90,11 @@ class FeeItemDTO : public FeeItemAddDTO
 
     // 主键 ID
     API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("fee-itemlog.field.caId"));
+    //  新字段：前端看到的是 operationTime
+    API_DTO_FIELD_DEFAULT(String, operation_Time, ZH_WORDS_GETTER("fee-item.field.operation_time"));
+    //API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("fee-item.field.user_id"));
+    API_DTO_FIELD_DEFAULT(String, user_name, ZH_WORDS_GETTER("fee-item.field.user_name"));// 显示用户名
+
 };
 
 
@@ -103,6 +115,7 @@ class FeeItemModifyDTO : public FeeItemAddDTO
 
     // 主键 ID
     API_DTO_FIELD_DEFAULT(String, config_id, ZH_WORDS_GETTER("fee-itemlog.field.caId"));
+    //API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("fee-item.field.user_id"));
 };
 class FeeItemDeleteDTO : public oatpp::DTO {
 

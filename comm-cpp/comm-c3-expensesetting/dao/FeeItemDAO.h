@@ -9,7 +9,7 @@
 #define _FEE_ITEM_DAO_
 
 #include "BaseDAO.h"
-#include "../domain/do/feeitem/FeeItemDO.h"
+#include "../domain/do/FeeItem/FeeItemDo.h"
 #include "../domain/query/FeeItemQuery.h"
 
 /**

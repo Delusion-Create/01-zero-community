@@ -12,6 +12,10 @@ class PayFeeQuery : public PageQuery
 {
 	DTO_INIT(PayFeeQuery, PageQuery);
 
+	API_DTO_FIELD_DEFAULT(String, community_id, ZH_WORDS_GETTER("feeMgr.field.community_id"));
+
+	API_DTO_FIELD_DEFAULT(String, fee_type_cd, ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"));
+
 	// Ö÷¼üID 
 	API_DTO_FIELD_DEFAULT(String, feeId, ZH_WORDS_GETTER("feeMgr.field.config_id"));
 

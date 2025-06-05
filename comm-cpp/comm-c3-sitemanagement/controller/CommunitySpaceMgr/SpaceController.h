@@ -33,7 +33,7 @@ public:
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/communityspacemgr", queryList, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/communityspacemgr/query-space-page", queryList, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, CommunitySpaceMgrPageQuery, params);
 		// 呼叫执行函数响应结果
@@ -51,7 +51,7 @@ public:
 		//接口返回参数
 		API_DEF_ADD_RSP_JSON_WRAPPER(CommunitySpaceTimeMgrPageJsonVO);
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "space_id", ZH_WORDS_GETTER("sample.field.space_id"), "102025052134500010", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "space_id", ZH_WORDS_GETTER("CommunitySpaceMgr.field.space_id"), "102025052134500010", true);
 
 	}
 	// 3.2 定义查询接口处理

@@ -14,12 +14,12 @@ PayFeePageJsonVO::Wrapper PayFeeController::execQueryAll(const PayFeeQuery::Wrap
 	return {};
 }
 
-ChargeItemListJsonVO::Wrapper PayFeeController::execQueryChargeItem(const String& feeType)
+ChargeItemListJsonVO::Wrapper PayFeeController::execQueryChargeItem(const String& community_id, const String& feeType)
 {
 	// 定义返回数据对象
 	auto jvo = ChargeItemListJsonVO::createShared();
 	PayFeeService service;
-	auto res = service.listChargeItem(feeType.getValue({}));
+	auto res = service.listChargeItem(community_id.getValue({}), feeType.getValue({}));
 	jvo->success(res);
 	//响应结果
 	return jvo;

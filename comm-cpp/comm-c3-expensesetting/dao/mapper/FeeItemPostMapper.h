@@ -21,7 +21,7 @@
 #define _FEE_ITEM_MAPPER_
     
 #include "Mapper.h"
-#include "../../domain/do/FeeItem/FeeItemDO.h"
+#include "../../domain/do/FeeItem/FeeItemDo.h"
 
 /**
  * 费用项表字段匹配映射
@@ -55,6 +55,7 @@ public:
         data.setScale(resultSet->getString(22));            // scale
         data.setPay_online(resultSet->getString(23));       // pay_online
         data.setPrepayment_period(resultSet->getString(24));// prepayment_period
+        data.setUser_Id(resultSet->getString(25));        // create_by
         return data;
         //data.setConfig_id(resultSet->getString(1));
         //data.setFee_type_cd(resultSet->getString(2));

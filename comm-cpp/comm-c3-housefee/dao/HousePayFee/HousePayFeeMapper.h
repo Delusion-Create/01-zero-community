@@ -4,7 +4,18 @@
 #define _HOUSE_APY_FEE_MAPPER_H_
 #include "Mapper.h"
 #include "../../domain/do/house_pay_fee/HousePayFeeDO.h"
-
+class FindCommunityDOMapper : public Mapper<FindCommunityDO>
+{
+public:
+	FindCommunityDO mapper(ResultSet* resultSet) const override
+	{
+		FindCommunityDO data;
+		data.setCommunity(resultSet->getString(1));
+		data.setFeeTypeCd(resultSet->getString(2));
+		data.setFeeFlag(resultSet->getString(3));
+		return data;
+	}
+};
 class HouseInfoDOMapper :public Mapper<HouseInfoDO>
 {
 public : 

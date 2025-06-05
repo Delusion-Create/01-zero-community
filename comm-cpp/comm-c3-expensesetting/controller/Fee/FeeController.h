@@ -22,9 +22,15 @@ public://定义接口
         API_DEF_ADD_PAGE_PARAMS();
 
         // 定义其他查询参数描述
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("FeeMgr.field.fee_id"), "132025051652540020", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("FeeMgr.field.fee_name"), "testBewater", false);
-        API_DEF_ADD_QUERY_PARAMS(String, "fee_type", ZH_WORDS_GETTER("FeeMgr.field.fee_type"), "weiyue", false);
+       // API_DEF_ADD_QUERY_PARAMS(String, "discount_id", ZH_WORDS_GETTER("FeeMgr.field.discount_id"), "132025051652540020", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "discount_name", ZH_WORDS_GETTER("FeeMgr.field.discount_name"), "testBewater", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "discount_rule", ZH_WORDS_GETTER("FeeMgr.field.discount_rule"), "test", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "discount_type", ZH_WORDS_GETTER("FeeMgr.field.discount_type"), "weiyue", false);
+
+        API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("FeeMgr.field.start_time"), "2024.1", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("FeeMgr.field.end_time"), "2025.2", false);
+        API_DEF_ADD_QUERY_PARAMS(String, "discount_end_time", ZH_WORDS_GETTER("FeeMgr.field.discount_end_time"), "2025.3", false);
+
     }
     // 3.2 定义分页查询接口处理
     ENDPOINT(API_M_GET, "/expensesetting/query-discount-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -34,33 +40,24 @@ public://定义接口
         API_HANDLER_RESP_VO(execQueryAll(query));
     }
 
-    // 3.1 定义id查询接口描述
-    //ENDPOINT_INFO(queryByFeeId)
-    //{
-    //    // 定义通用描述
-    //    API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("FeeMgr.query-by-fee_id.summary"), FeeMgrJsonVO::Wrapper);
-    //    // 定义参数描述
-    //    API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("FeeMgr.field.fee_id"), "132025051652540020", false);
-    //}
-    // 3.2 定义ID查询接口处理
-    //API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/feemgr/query-by-fee_id", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
-
+    
 
 
 
     // 3.1 定义新增接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/insert.post.summary"), additemlog, FeeMgrJsonVO::Wrapper);
     // 3.2 定义新增接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert-discount", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
 
-    // 3.1 定义修改接口描述
-    API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/modify.put.summary"), modifyitemlog, FeeMgrJsonVO::Wrapper);
-    // 3.2 定义修改接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/expensesetting/modify", modifyitemlog, BODY_DTO(FeeMgrDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
     // 3.1 定义删除接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/delete.delete.summary"), removeSample, FeeMgrJsonVO::Wrapper);
     // 3.2 定义删除接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete", removeSample, BODY_DTO(FeeMgrDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete-discount", removeSample, BODY_DTO(FeeMgrDeleteDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
+
+    //test:定义获取费用项基础信息接口描述
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/getFeeItemInfo.get.summary"), getFeeItemInfo, FeeMgrJsonVO::Wrapper);
+	//test:定义获取费用项基础信息接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/expensesetting/query-feeiteminfo", getFeeItemInfo, BODY_DTO(FeeMgrGetDTO::Wrapper, dto), execGetFeeItemInfo(dto, authObject->getPayload()));
 
 
 
@@ -74,10 +71,12 @@ private://定义接口执行函数
 
     // 3.3 新增数据
     FeeMgrJsonVO::Wrapper execAdditemlog(const FeeMgrAddDTO::Wrapper& dto, const PayloadDTO& payload);
-    // 3.3 修改数据
-    FeeMgrJsonVO::Wrapper execModifyitemlog(const FeeMgrDTO::Wrapper& dto, const PayloadDTO& payload);
+    
     // 3.3 演示删除数据
-    FeeMgrJsonVO::Wrapper execRemoveitem(const FeeMgrDTO::Wrapper& dto, const PayloadDTO& payload);
+    FeeMgrJsonVO::Wrapper execRemoveitem(const FeeMgrDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
+
+	//test:演示获取费用项基础信息
+	FeeMgrJsonVO::Wrapper execGetFeeItemInfo(const FeeMgrGetDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 

@@ -26,4 +26,23 @@ VenueReservationMgrPageDTO::Wrapper VenueReservationMgrService::listAll(const Ve
 	return pages;
 }
 
-
+std::string VenueReservationMgrService::saveData(const VenueReservationMgrDTO::Wrapper& dto)
+{
+	// 组装DO数据
+	VenueReservationMgrDO data;
+	data.setPersonName(dto->personName.getValue({}));
+	data.setPersonTel(dto->personTel.getValue({}));
+	data.setReceivableAmount(dto->receivableAmount.getValue({}));
+	data.setReceivedAmount(dto->receivedAmount.getValue({}));;
+	data.setPayWay(dto->payWay.getValue({}));
+	data.setAppointmentTime(dto->appointmentTime.getValue({}));
+	data.setRemark(dto->remark.getValue({}));
+	// 生成ID
+	SnowFlake sf(1, 1);
+	data.setOrderId(std::to_string(sf.nextId()));
+	// 设置创建时间
+	data.setCreateTime(SimpleDateTimeFormat::format());
+	// 执行数据添加
+	VenueReservationMgrDAO dao;
+	return dao.insert(data) == 1 ? data.getOrderId() : "";
+}

@@ -9,14 +9,23 @@
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**
- * 场地预约订单分页传输对象
+ * 场地预约订单id
  */
-class OrderDTO : public oatpp::DTO
+class OrderIdDTO : public oatpp::DTO
 {
-	DTO_INIT(OrderDTO, oatpp::DTO);
+	DTO_INIT(OrderIdDTO, oatpp::DTO);
 
 	// 订单编号
 	API_DTO_FIELD_DEFAULT(String, cspId, ZH_WORDS_GETTER("venue-reservation.field.cspId"));
+};
+
+/**
+ * 场地预约订单分页传输对象
+ */
+class OrderDTO : public OrderIdDTO
+{
+	DTO_INIT(OrderDTO, OrderIdDTO);
+
 	// 场馆
 	API_DTO_FIELD_DEFAULT(String, venueName, ZH_WORDS_GETTER("venue-reservation.field.venueName"));
 	// 场地

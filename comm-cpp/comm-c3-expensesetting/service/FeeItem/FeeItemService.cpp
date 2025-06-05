@@ -58,6 +58,8 @@ FeeItemPageDTO::Wrapper FeeItemService::listAll(const FeeItemQuery::Wrapper& que
 		dto->square_price = sub.getSquare_price();
 		dto->additional_amount = sub.getAdditional_amount();
 		dto->community_id = sub.getCommunity_id();
+		dto->operation_Time = sub.getCreate_Time();  // 用 DO 中 createTime 填充 DTO 中 operationTime
+		dto->user_name = sub.getName();
 		// 这里你可以打印下每条数据的主要字段
 		std::cout << "[Service] Mapping DO to DTO config_id=" << dto->config_id->c_str() << std::endl;
 
@@ -80,6 +82,9 @@ std::string FeeItemService::saveData(const FeeItemAddDTO::Wrapper& dto) {
 
 	// 2. 创建并填充 DO 对象
 	FeeItemDO data;
+	// 生成ID
+	//UuidFacade uf;
+	//data.setUser_Id(uf.genUuid());
 	data.setConfig_id(configId);
 	data.setB_id(bId);
 	data.setFee_type_cd(dto->fee_type_cd.getValue(""));
@@ -99,7 +104,8 @@ std::string FeeItemService::saveData(const FeeItemAddDTO::Wrapper& dto) {
 	data.setSquare_price(dto->square_price.getValue(""));
 	data.setAdditional_amount(dto->additional_amount.getValue(""));
 	data.setCommunity_id(dto->community_id.getValue(""));
-
+	// 设置创建人
+	data.setUser_Id(dto->getPayload()->getId());
 	// 3. 日志输出
 	OATPP_LOGD("FeeItemService", "准备插入数据 config_id=%s, b_id=%s, community_id=%s",
 		configId.c_str(), bId.c_str(), data.getCommunity_id().c_str());
@@ -115,7 +121,7 @@ std::string FeeItemService::saveData(const FeeItemAddDTO::Wrapper& dto) {
 	return configId;
 }
 
-bool FeeItemService::updateData(const FeeItemDTO::Wrapper& dto)
+bool FeeItemService::updateData(const FeeItemModifyDTO::Wrapper& dto)
 {
 	FeeItemDO data;
 	data.setConfig_id(dto->config_id.getValue({}));
@@ -135,7 +141,7 @@ bool FeeItemService::updateData(const FeeItemDTO::Wrapper& dto)
 	data.setComputing_formula(dto->computing_formula.getValue({}));
 	data.setSquare_price(dto->square_price.getValue({}));
 	data.setAdditional_amount(dto->additional_amount.getValue({}));
-
+	data.setUser_Id(dto->getPayload()->getId());
 
 	FeeItemDAO dao;
 	bool res = dao.update(data) == 1;
@@ -154,7 +160,7 @@ bool FeeItemService::removeData(const FeeItemDeleteDTO::Wrapper& dto)
 
 	// 先执行 modifyBusiness，插入 DEL 记录（但不插入 ADD）
 	dao.deleteBusiness(data); // 只插入 DEL，ADD 可以省略或在里面判断是否是删除操作
-
+	//data.setUser_Id(dto->getPayload()->getId());
 	// 然后执行真正的删除
 	return dao.deleteById(data) == 1;
 }

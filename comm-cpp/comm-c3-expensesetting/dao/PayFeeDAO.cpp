@@ -7,29 +7,39 @@ std::string PayFeeDAO::queryConditionBuilder(const PayFeeQuery::Wrapper& query, 
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
+	if (query->community_id) {
+
+		sqlCondition << " AND `community_id`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+	}
+	if (query->fee_type_cd) {
+
+		sqlCondition << " AND `fee_type_cd`=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->fee_type_cd.getValue(""));
+	}
 	if (query->feeId) {
 
-		sqlCondition << " AND `feeId`=?";
+		sqlCondition << " AND `config_id`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->feeId.getValue(""));
 	}
 	if (query->chargeItem) {
 
-		sqlCondition << " AND chargeItem=?";
+		sqlCondition << " AND fee_name=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->chargeItem.getValue(""));
 	}
 	if (query->fee_flag) {
 
-		sqlCondition << " AND payType=?";
+		sqlCondition << " AND fee_flag=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->fee_flag.getValue(""));
 	}
 	if (query->payment_cd) {
 
-		sqlCondition << " AND feeIcon=?";
+		sqlCondition << " AND payment_cd=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->payment_cd.getValue(""));
 	}
 	if (query->deduct_from) {
 
-		sqlCondition << " AND accountDeductible=?";
+		sqlCondition << " AND deduct_from=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->deduct_from.getValue(""));
 	}
 	return sqlCondition.str();
@@ -64,10 +74,13 @@ std::list<PayFeeDO> PayFeeDAO::selectWithPage(const PayFeeQuery::Wrapper& query)
 	return sqlSession->executeQuery<PayFeeDO>(sql, mapper, params);
 }
 
-std::list<ChargeItemDO> PayFeeDAO::selectByType(std::string feeType)
+std::list<ChargeItemDO> PayFeeDAO::selectByType(std::string community_id, std::string feeType)
 {
-	string sql = "SELECT config_id, fee_type_cd, fee_name FROM pay_fee_config WHERE fee_type_cd=?";
+	string sql = "SELECT config_id, fee_type_cd, fee_name FROM pay_fee_config WHERE community_id=? AND fee_type_cd=?";
+	SqlParams params;
+	SQLPARAMS_PUSH(params, "s", std::string, community_id);
+	SQLPARAMS_PUSH(params, "s", std::string, feeType);
 	ChargeItemMapper mapper;
-	return sqlSession->executeQuery<ChargeItemDO>(sql, mapper, "%s", feeType);
+	return sqlSession->executeQuery<ChargeItemDO>(sql, mapper, params);
 
 }

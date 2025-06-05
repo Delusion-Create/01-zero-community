@@ -63,14 +63,14 @@ PayFeePageDTO::Wrapper PayFeeService::listAll(const PayFeeQuery::Wrapper& query)
 }
 
 
-ChargeItemListDTO::Wrapper PayFeeService::listChargeItem(std::string payType)
+ChargeItemListDTO::Wrapper PayFeeService::listChargeItem(std::string community_id, std::string payType)
 {
 	// 构建返回对象
 	auto itemLists = ChargeItemListDTO::createShared();
 	itemLists->chargeItemList = oatpp::List<oatpp::Object<ChargeItemDTO>>::createShared();
 	// 查询数据
 	PayFeeDAO dao;
-	list<ChargeItemDO> result = dao.selectByType(payType);
+	list<ChargeItemDO> result = dao.selectByType(community_id, payType);
 
 	for (ChargeItemDO sub : result)
 	{

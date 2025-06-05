@@ -7,16 +7,16 @@ OrderPageJsonVO::Wrapper OrderController::execQueryOrder(const OrderQuery::Wrapp
 		"communityId: %s, spaceId: %s, state: %s, personName: %s, personTel: %s, appointmentTime: %s",
 		query->communityId, query->spaceId, query->state, query->personName, query->personTel, query->appointmentTime);*/
 	OrderService service;
-	auto result = service.listAll(query);
+	auto result =  service.listAll(query);
 	auto jvo = OrderPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
 }
 
-StringJsonVO::Wrapper OrderController::execRemoveOrder(const String& cspId) {
+StringJsonVO::Wrapper OrderController::execRemoveOrder(const OrderIdDTO::Wrapper& dto) {
 	auto jvo = StringJsonVO::createShared();
 	OrderService service;
-	if (service.removeData(cspId))
+	if (service.removeData(dto->cspId))
 	{
 		jvo->success("success");
 	}

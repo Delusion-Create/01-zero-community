@@ -5,28 +5,28 @@
 #include "SimpleDateTimeFormat.h"
 VenueReservationMgrPageJsonVO::Wrapper VenueReservationController::execQueryAllReservations(const VenueReservationMgrQuery::Wrapper& query)
 {
-	// ¶¨ÒåÒ»¸öService
+	// å®šä¹‰ä¸€ä¸ªService
 	VenueReservationMgrService service;
-	// ²éÑ¯Êı¾İ
+	// æŸ¥è¯¢æ•°æ®
 	auto result = service.listAll(query);
-	// ÏìÓ¦½á¹û
+	// å“åº”ç»“æœ
 	auto jvo = VenueReservationMgrPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
 }
 
-StringJsonVO::Wrapper VenueReservationController::execAddReservation(const VenueReservationMgrDTO::Wrapper& dto, const PayloadDTO& payload) {
-	// ¶¨Òå·µ»ØÊı¾İ¶ÔÏó
+StringJsonVO::Wrapper VenueReservationController::execAddReservation(const VenueReservationMgrDTO::Wrapper& dto,const PayloadDTO& payload) {
+	// å®šä¹‰è¿”å›æ•°æ®å¯¹è±¡
 	auto jvo = StringJsonVO::createShared();
-	// ²ÎÊıĞ£Ñé
-	// ·Ç¿ÕĞ£Ñé
-	if (!dto->customerName || !dto->venueName)
+	// å‚æ•°æ ¡éªŒ
+	// éç©ºæ ¡éªŒ
+	if (!dto->personName || !dto->venueName)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	// ÓĞĞ§ÖµĞ£Ñé
-	if (dto->customerName->empty() || dto->venueName->empty())
+	// æœ‰æ•ˆå€¼æ ¡éªŒ
+	if ( dto->personName->empty() || dto->venueName->empty())
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -34,8 +34,8 @@ StringJsonVO::Wrapper VenueReservationController::execAddReservation(const Venue
 
 	String newId = "generated-venue_reservation-id";
 	jvo->success(newId);
-	//ÏìÓ¦½á¹û
+	//å“åº”ç»“æœ
 	return jvo;
-
+	
 
 }

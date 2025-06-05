@@ -18,15 +18,17 @@ private:
 	// Description: 查询条件构建器，根据SampleQuery对象动态构建查询条件相关参数
 	//************************************
 	inline std::string queryConditionBuilder(const HouseFeeMgrQuery::Wrapper& query, SqlParams& params);
+	inline std::string queryConditionBuilder2(const HouseFeeMgrQueryByRoom::Wrapper& query, SqlParams& params);
 public:
 	// 统计数据条数
 	uint64_t count(const HouseFeeMgrQuery::Wrapper& query);
+	uint64_t count2(const HouseFeeMgrQueryByRoom::Wrapper& query);
 	// 分页查询数据
 	std::list<HouseFeeMgrDO> selectWithPage(const HouseFeeMgrQuery::Wrapper& query);
 	// 通过费用id查询数据
 	PtrHouseFeeMgrDO selectById(std::string id);
 	// 通过房屋号查询数据
-	PtrHouseFeeMgrDO selectByOwnerNum(std::string id);
+	std::list<HouseFeeMgrDO> selectByOwnerNum(const HouseFeeMgrQueryByRoom::Wrapper& query);
 };
 
 

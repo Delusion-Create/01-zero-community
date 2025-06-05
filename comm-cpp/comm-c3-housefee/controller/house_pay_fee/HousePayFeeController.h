@@ -32,14 +32,13 @@ public:
 		////增加注释
 		API_DEF_ADD_QUERY_PARAMS(String, "house_id", ZH_WORDS_GETTER("house_fee.add.house_id"), "001-001-01", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_type", ZH_WORDS_GETTER("house_fee.add.fee_type"), u8"物业费", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "charge_project", ZH_WORDS_GETTER("house_fee.add.charge_project"), u8"房屋管理费", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "charge_project", ZH_WORDS_GETTER("house_fee.add.charge_project"), u8"房屋管理费", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("house_fee.add.start_time"), "2025-01-12", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("house_fee.add.end_time"), "2025-01-12", true);
 		API_DEF_ADD_QUERY_PARAMS(Float64, "amount", ZH_WORDS_GETTER("house_fee.add.amount"), 100.0, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("house_fee.add.community_id"), "752023063035460053", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "config_id", ZH_WORDS_GETTER("house_fee.add.config_id"), "752023063035460053", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "config_id", ZH_WORDS_GETTER("house_fee.add.config_id"), "92202305221013595234000152", true);
 	}
-
+	/*eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpdGllcyI6WyJTVVBFUl9BRE1JTiJdLCJleHAiOjE3NDkxOTYyMjYsImlkIjoiMSIsInVzZXJfbmFtZSI6InJvdW1pb3UifQ.jSt8mooUq2LRukoGaAxq2bNXqQQJf6myBAo_yeLewbeYxXGOxhsG1ae-2nxDBed4TKHnGLB5W_-hQMe1rIdwpu_lrUFK1lAjzYSNYqr_EzSxDQYPCom8mKOiIwtLNv7UFtMRk91jHWXO7tNt4LzE3Hes6CGF0V9gOVS1T0H7F2FWOiG7_7o_5zaJ4EDK8L3hBeycwYTLqUAf8qFQ60-uDVRvwlt7w4MG69uJitRWt6O92KvKaOnnswmILN0QKU33160XZy9uGCCOCzX_x-_wvHCYL5K1VdHQji8K2vPxuMUSZYlgaZ0pA8PI4jxH9LFc7IhwkTtUI83sZ4n2W6Pohg*/
 	ENDPOINT(API_M_POST, "/housefee/add-housefee", addHouseFee, BODY_DTO(AddHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
 	{
 		auto vo = Int32JsonVO::createShared();
@@ -56,7 +55,7 @@ public:
 		}
 
 
-
+		
 		if (flag)
 		{
 			execAddHouseFee(dto, payload);
@@ -64,7 +63,7 @@ public:
 		}
 		API_HANDLER_RESP_VO(vo);
 	}
-	/*eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpdGllcyI6WyJTVVBFUl9BRE1JTiJdLCJleHAiOjE3NDg4NjAwMDQsImlkIjoiMSIsInVzZXJfbmFtZSI6InJvdW1pb3UifQ.pLitMyQ6VowwrcKsLbKd_4qevBFtG7io7RwuwYkriiUEkTQjrmeS7Mc73_4q2Hcmp-HnbRWGR8yfNGTacb-2CwQp_ZrTH9khBn47wYaYYDFdldeG8D4YbrxoWZtPK9GuYnXfwOL-FXtw0hvyrGzYQEmkWY3NsQRLihmNAi2bItw8pI_wZ_2xiEmPk598EnFb-FBrP1GDv9DIAubNLJ-A6RD2SM3vAR1KSLeRLhYilQ6jYBVKWRESfTc42TMgO7gTsMKskbPr0qqCvAc00czQKE28IJX9QeilGS2bClsFED5YhgppresIyH1vuAM6NGSdyqO8oiVb3aH4eJEW1dmKqA*/
+	
 	ENDPOINT_INFO(modifyHouseFee)
 	{
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("house_fee.modify.title"));
@@ -73,16 +72,16 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(Int32JsonVO);
 
 		//
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee. modify. fee_id"), "12238832129789792256", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("house_fee. modify. create_time"), "2025-05-21 00:00:00", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("hosue_fee. modify. start_time"), "2025-05-21 0 23:59:55", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee.modify.fee_id"), "12238832129789792256", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("house_fee.modify.create_time"), "2025-05-21 00:00:00", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("hosue_fee.modify.start_time"), "2025-05-21 0 23:59:55", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("house_fee.modify.end_time"), "2025-05-21 0 23:59:59", true);
 
 	}
-	ENDPOINT(API_M_POST, "housefee/modify-housefee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/housefee/modify-housefee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		auto payload = std::make_shared<PayloadDTO>(authObject->getPayload());
-		API_HANDLER_RESP_VO(execModifyHouseFee(dto, payload));
+		API_HANDLER_RESP_VO(execModifyHouseFee(dto,payload));
 	}
 
 
@@ -93,9 +92,9 @@ public:
 		//定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(Int32JsonVO);
 
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee. modify. fee_id"), "902025052181251299", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee.modify.fee_id"), "902025052181251299", true);
 	}
-	ENDPOINT(API_M_DEL, "housefee/delete-housefee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_DEL, "/housefee/delete-housefee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		vo->fail(0);
 		// 传入一个fee_id --> 不需要数据校验
@@ -106,7 +105,7 @@ public:
 		//权限校验
 		for (const auto& i : payload->getAuthorities())
 		{
-			if (i == "SUPER_ADMIN")
+			if (i == "SUPER_ADMIN") 
 				flag = true;
 		}
 		if (flag)
@@ -126,20 +125,23 @@ public:
 		//定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(Int32JsonVO);
 
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee. modify. fee_id"), "902025052181251299", true);
-		API_DEF_ADD_QUERY_PARAMS(Int32, "cycle", ZH_WORDS_GETTER("house_fee. pay. cycle"), 1, true);
-		API_DEF_ADD_QUERY_PARAMS(Int32, "real_cycle", ZH_WORDS_GETTER("house_fee. pay. real_cycle"), 101, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_fee_start_time", ZH_WORDS_GETTER("house_fee. pay. pay_fee_start_tim"), "2025-02-21", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "pay_fee_end_time", ZH_WORDS_GETTER("house_fee. pay. pay_fee_end_time"), "2025-02-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee.modify.fee_id"), "902025052181251299", true);
+		API_DEF_ADD_QUERY_PARAMS(Int32, "cycle", ZH_WORDS_GETTER("house_fee.pay.cycle"), 1, true);
+		API_DEF_ADD_QUERY_PARAMS(Int32, "real_cycle", ZH_WORDS_GETTER("house_fee.pay.real_cycle"), 101, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_fee_start_time", ZH_WORDS_GETTER("house_fee.pay.pay_fee_start_tim"), "2025-02-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "pay_fee_end_time", ZH_WORDS_GETTER("house_fee.pay.pay_fee_end_time"), "2025-02-21", false);
 		API_DEF_ADD_QUERY_PARAMS(Float32, "amount_due", ZH_WORDS_GETTER("house_fee.pay.amount_due"), 110.0, true);
-		API_DEF_ADD_QUERY_PARAMS(Float32, "pay_amount", ZH_WORDS_GETTER("house_fee. pay. pay_amount"), 110.0, true);
+		API_DEF_ADD_QUERY_PARAMS(Float32, "pay_amount", ZH_WORDS_GETTER("house_fee.pay.pay_amount"), 110.0, true);
 		API_DEF_ADD_QUERY_PARAMS(Float32, "amount", ZH_WORDS_GETTER("house_fee.pay.amount"), 110.0, true);
-		API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("house_fee. pay. remark"), u8"这是一条备注", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("house_fee.pay.remark"), u8"这是一条备注", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("house_fee.add.community_id"), "752023063035460053", true);
 		API_DEF_ADD_QUERY_PARAMS(Boolean, "flag", ZH_WORDS_GETTER("house_fee.pay.flag"), false, true);
+		API_DEF_ADD_QUERY_PARAMS(String, "account_type", ZH_WORDS_GETTER("account.info.type"), "752023063035460053", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "account_name", ZH_WORDS_GETTER("account.info.name"), "752023063035460053", false);
+		API_DEF_ADD_QUERY_PARAMS(Float32, "account_amount", ZH_WORDS_GETTER("account.info.amount"), 110.0, false);
 	}
-	ENDPOINT(API_M_POST, "housefee/pay-housefee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
-
+	ENDPOINT(API_M_POST, "/housefee/pay-fee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		
 		auto vo = Int32JsonVO::createShared();
 		vo->fail(0);
 		// 传入一个fee_id --> 不需要数据校验

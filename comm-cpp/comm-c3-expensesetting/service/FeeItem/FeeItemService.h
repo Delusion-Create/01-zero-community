@@ -19,7 +19,7 @@ public:
 	std::string saveData(const FeeItemAddDTO::Wrapper& dto);
 
 	//// 修改数据
-	bool updateData(const FeeItemDTO::Wrapper& dto);
+	bool updateData(const FeeItemModifyDTO::Wrapper& dto);
 
 	//// 通过 ID 删除数据
 	bool removeData(const FeeItemDeleteDTO::Wrapper& dto);

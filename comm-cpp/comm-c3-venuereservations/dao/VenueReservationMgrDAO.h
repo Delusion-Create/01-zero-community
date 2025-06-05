@@ -29,7 +29,7 @@ public:
 	// 取消预约
 	int cancelReservation(const string& cspId);
 	// 插入数据
-	//int insert(const VenueReservationMgrDO& iObj);
+	int insert(const VenueReservationMgrDO& iObj);
 	
 	
 };

@@ -5,11 +5,18 @@
 
 Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wrapper& houseFee, const std::shared_ptr<PayloadDTO> payload)
 {
+	HousePayFeeDAO dao;
 	//开启一个事务
-	cout << "In :: DAO :: addHousePayFee" << endl;
+	auto configId = houseFee->config_id.getValue({""});
+	// 查询community_id
+	cout << "In Find" << endl;
+	auto xxx = dao.findCommunityId(houseFee->config_id.getValue({ "" }));
+	
+	cout << xxx.getCommunity() << endl;
+	cout << xxx.getFeeTypeCd() << endl;
 	auto resp = Int32JsonVO::createShared();
 	std::string house_id = houseFee->house_id.getValue({ "" });
-	HousePayFeeDAO dao;
+	
 	std::vector<std::string> num(3);
 	int idx = 0;
 	//分割 house_id
@@ -22,24 +29,30 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 			idx++;
 			sub_string.clear();
 		}
-		sub_string += i;
+		else
+			sub_string += i;
 	}
-
+	num[2] = sub_string;
+	cout << num[0] << " " << num[1] << " " << num[2] << endl;
 	std::string floor_num, unit_num, room_num;
 	//查询房屋id 和 建筑面积等信息
-	auto houseInfo = dao.searchHouseInfo(num[0], num[1], num[2], houseFee->community_id);
+	cout << "In HouseInfo" << endl;
+	auto houseInfo = dao.searchHouseInfo(num[0], num[1], num[2], xxx.getCommunity());
+	cout << houseInfo.getRoomId() << endl;
+	
 	//计算金额 传入community_id 和 config_id
 	auto detail = CalcHousePayDTO::createShared();
-
+	
 	detail->charge_project = houseFee->charge_project;
-	detail->community_id = houseFee->community_id;
-	detail->config_id = houseFee->config_id;
-	detail->end_time = houseFee->end_time;
-	detail->start_time = houseFee->start_time;
 	detail->room_area = houseInfo.getRoomArea();
 	detail->built_up_area = houseInfo.getBuiltUpArea();
+	detail->fee_type = xxx.getFeeTypeCd();
+	detail->start_time = houseFee->start_time;
+	detail->end_time = houseFee->end_time;
 
+	cout << "In calcFee" << endl;
 	auto amount = dao.calcHouseFee(detail);
+	cout << "Out calcFee" << endl;
 	//拼接数据
 	auto payFeeDO = std::make_shared<AddPayFeeDO>();
 	auto payFeeBatch = std::make_shared<AddPayFeeConfigDO>();
@@ -47,7 +60,7 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 	AddPayFeeDO x;
 
 	SnowFlake sf(1, 1);
-	payFeeDO->setCommunityCd(houseFee->community_id.getValue({""}));
+	payFeeDO->setCommunityCd(xxx.getCommunity());
 	std::string id = std::to_string(sf.nextId());
 
 	payFeeDO->setFeeId(id);
@@ -59,10 +72,8 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 	//生成batch_id
 	payFeeBatch->setBatchId(id);
 	payFeeDO->setBatchId(id);
-	
-	string xx = dao.getFeeTypeCd(detail->fee_type.getValue({ "" })).getFeeTypeCd();
 
-	payFeeDO->setFeeTypeCd(xx);
+	payFeeDO->setFeeTypeCd(xxx.getFeeTypeCd());
 	payFeeDO->setPayerObjId(houseInfo.getRoomId());
 
 	payFeeDO->setIncomeObjId(payload->getId());
@@ -74,8 +85,8 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 	//设置status_cd
 	payFeeDO->setStatusCd("1");
 	payFeeBatch->setStatusCd("1");
-	auto kk = (houseFee->fee_type == "租金" ? "2006012" : "1003006");
-	payFeeDO->setFeeFlag(kk);
+
+	payFeeDO->setFeeFlag(xxx.getFeeFlag());
 	payFeeDO->setUserId(payload->getId());
 	payFeeDO->setConfigId(houseFee->config_id.getValue({ "" }));
 
@@ -103,7 +114,7 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 	payFeeDO->setPayerObjId(payload->getId());
 
 	//=======payFeeConfig
-	payFeeBatch->setCommunityId(houseFee->community_id.getValue({""}));
+	payFeeBatch->setCommunityId(xxx.getCommunity());
 	payFeeBatch->setCreateUserId(payload->getId());
 	payFeeBatch->setCreateUserName(payload->getUsername());
 	payFeeBatch->setMsg("NULL");
@@ -122,6 +133,7 @@ Int32JsonVO::Wrapper HousePayFeeService::addHousePayFee(const AddHouseFeeDTO::Wr
 	payFeeBatch->setCreateTime(std::string(buffer));
 	payFeeDO->setCreateTime(std::string(buffer));
 	// 插入数据库
+	cout << "In HouseFee" << endl;
 	resp = dao.insertHouseFee(*payFeeDO, *payFeeBatch);
 
 	//关闭事务                                                                                                                                                                              

@@ -3,6 +3,15 @@
 
 #include <iostream>
 
+FindCommunityDO HousePayFeeDAO::findCommunityId(const string& config_id)
+{
+	string sql = "SELECT  community_id,fee_type_cd,fee_flag\
+		FROM pay_fee_config \
+		WHERE config_id = ?\
+		AND status_cd = 1";
+	auto mapper = std::make_shared<FindCommunityDOMapper>();
+	return sqlSession->executeQueryOne<FindCommunityDO>(sql, *mapper, "%s", config_id);
+}
 HouseInfoDO HousePayFeeDAO::searchHouseInfo(const std::string& floor_num, const std::string& unit_num, const std::string& room_num, const std::string& community_id)
 {
 	std::string sql = "SELECT r.room_id, r.built_up_area, r.room_area \
@@ -63,11 +72,12 @@ DoubleJsonVO::Wrapper HousePayFeeDAO::calcHouseFee(const CalcHousePayDTO::Wrappe
 	//计算无折扣的金额
 	//计算费用类型
 	//detail->fee_type
-	auto fee_type_cd = this->getFeeTypeCd(detail->fee_type.getValue({""}));
-	cout << fee_type_cd.getFeeTypeCd() << endl;
+	auto fee_type_cd = detail->fee_type;
 	//得到费用数据
-	auto data = this->getHouseFeeCalcInfo(detail->community_id, detail->config_id, fee_type_cd.getFeeTypeCd());
+	cout << "In GetCalcInfo" << endl;
+	auto data = this->getHouseFeeCalcInfo(detail->community_id.getValue({ "" }), detail->config_id.getValue({""}), fee_type_cd);
 	cout << data.getAdditionalAmount() << endl;
+	cout << "Out GetCalcInfo" << endl;
 	auto amount = DoubleJsonVO::createShared();
 
 	//拆解公式 
@@ -77,7 +87,7 @@ DoubleJsonVO::Wrapper HousePayFeeDAO::calcHouseFee(const CalcHousePayDTO::Wrappe
 	
 	auto start_time = detail->start_time.getValue({ "" });
 	auto end_time = detail->end_time.getValue({ "" });
-
+	cout << start_time << " " << end_time << endl;
 	double time = calcTimeDiff(start_time,end_time);
 	amount->data = data.getAdditionalAmount() + data.getSquarePrice() * (detail->built_up_area) *(time);
 	

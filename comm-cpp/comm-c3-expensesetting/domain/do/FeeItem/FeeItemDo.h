@@ -81,11 +81,12 @@ class FeeItemDO
     // 固定费用
     CC_SYNTHESIZE(std::string, additional_amount, Additional_amount);
 
+
     // 创建人
     //CC_SYNTHESIZE(std::string, createBy, CreateBy);
 
     // 创建时间
-    //CC_SYNTHESIZE(std::string, createTime, CreateTime);
+    CC_SYNTHESIZE(std::string, create_Time, Create_Time);
 
     //// 修改人
     //CC_SYNTHESIZE(std::string, updateBy, UpdateBy);
@@ -111,10 +112,14 @@ class FeeItemDO
     //自定义公示内容
     CC_SYNTHESIZE(std::string, computing_formula_text, Computing_formula_text);
 
+
+
     //数据状态
     CC_SYNTHESIZE(std::string, status_cd, Status_cd);
-
-
+    // 用户ID
+    CC_SYNTHESIZE(std::string, user_Id, User_Id);  // 生成 getUserId() / setUserId()
+    // 用户name
+    CC_SYNTHESIZE(std::string, name, Name);
 public:
     FeeItemDO() {
         config_id = "";
@@ -146,6 +151,7 @@ public:
         bill_type = "004";
         computing_formula_text = "NULL";
         status_cd = "0";
+        user_Id = "";
     }
 };
 

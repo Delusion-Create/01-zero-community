@@ -8,7 +8,7 @@
  you may not use this file except in compliance with the License.
  You may obtain a copy of the License at
 
-      https://www.apache.org/licenses/LICENSE-2.0
+	  https://www.apache.org/licenses/LICENSE-2.0
 
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,67 +25,68 @@
 #include OATPP_CODEGEN_BEGIN(ApiController) 
 FeeItemPageJsonVO::Wrapper FeeItemController::execQueryAll(const FeeItemQuery::Wrapper& query)
 {
-    // 定义一个Service
+	// 定义一个Service
     FeeItemService service;
-    // 查询数据
-    auto result = service.listAll(query);
-    // 响应结果
-    auto jvo = FeeItemPageJsonVO::createShared();
-    jvo->success(result);
-    return jvo;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = FeeItemPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 StringJsonVO::Wrapper FeeItemController::execAdditemlog(const FeeItemAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-    auto jvo = StringJsonVO::createShared();
-
-    // 非空校验（你可以视需要再扩展）
-    //别忘了拓展
-    if (!dto->fee_type_cd || dto->fee_type_cd->empty() ||
-        !dto->fee_name || dto->fee_name->empty() ||
-        !dto->payment_cd || dto->payment_cd->empty() ||
-        !dto->start_time || dto->start_time->empty() ||
-        !dto->end_time || dto->end_time->empty())
-    {
-        jvo->init(nullptr, RS_PARAMS_INVALID);
-        return jvo;
-    }
-
-    // 执行新增
-    FeeItemService service;
-    dto->setPayload(&payload);
-    std::string id = service.saveData(dto);
-
-    if (!id.empty()) {
-        jvo->success(id);
-    }
-    else {
-        jvo->fail("");
-    }
-
-    return jvo;
+    	auto jvo = StringJsonVO::createShared();
+    
+    	// 非空校验（你可以视需要再扩展）
+        //别忘了拓展
+    	if (!dto->fee_type_cd || dto->fee_type_cd->empty() ||
+    		!dto->fee_name || dto->fee_name->empty() ||
+    		!dto->payment_cd || dto->payment_cd->empty() ||
+    		!dto->start_time || dto->start_time->empty() ||
+    		!dto->end_time || dto->end_time->empty())
+    	{
+    		jvo->init(nullptr, RS_PARAMS_INVALID);
+    		return jvo;
+    	}
+    
+    	// 执行新增
+    	FeeItemService service;
+    	dto->setPayload(&payload);
+    	std::string id = service.saveData(dto);
+    
+    	if (!id.empty()) {
+    		jvo->success(id);
+    	}
+    	else {
+    		jvo->fail("");
+    	}
+    
+    	return jvo;
 }
-StringJsonVO::Wrapper FeeItemController::execModifyitemlog(const FeeItemDTO::Wrapper& dto, const PayloadDTO& payload)
+StringJsonVO::Wrapper FeeItemController::execModifyitemlog(const FeeItemModifyDTO::Wrapper& dto, const PayloadDTO& payload)
 {
     OATPP_LOGD("ModifyItem", "Got modify request");
-    auto jvo = StringJsonVO::createShared();
+    	auto jvo = StringJsonVO::createShared();
+    
+    	if (!dto->config_id || dto->config_id->empty()) {
+    		jvo->init(nullptr, RS_PARAMS_INVALID);
+    		return jvo;
+    	}
+    
+    	FeeItemService service;
+    	dto->setPayload(&payload);
+        //dto->user_id = payload.id;
 
-    if (!dto->config_id || dto->config_id->empty()) {
-        jvo->init(nullptr, RS_PARAMS_INVALID);
-        return jvo;
-    }
-
-    FeeItemService service;
-    dto->setPayload(&payload);
-
-    if (service.updateData(dto)) {
-        jvo->success(dto->config_id);
-    }
-    else {
-        jvo->fail(dto->config_id);
-    }
-
-    return jvo;
+    	if (service.updateData(dto)) {
+    		jvo->success(dto->config_id);
+    	}
+    	else {
+    		jvo->fail(dto->config_id);
+    	}
+    
+    	return jvo;
 }
 StringJsonVO::Wrapper FeeItemController::execRemoveitemlog(const FeeItemDeleteDTO::Wrapper& dto, const PayloadDTO& payload) {
     auto jvo = StringJsonVO::createShared();
