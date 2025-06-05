@@ -48,6 +48,9 @@ class ApplyDiscountRecordDTO : public oatpp::DTO
 	DTO_FIELD_INFO(remark) {
 		info->description = ZH_WORDS_GETTER("apply-discount.record.remark");
 	}
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**
