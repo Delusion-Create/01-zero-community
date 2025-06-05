@@ -41,7 +41,14 @@ const tableData = ref<合同类型_列表数据[]>(
 
 /* 获取合同类型列表数据 */
 const getContractListApi = async () => {
-	const res = await getContractList();
+	
+	const query = {
+		audit: null,
+		pageIndex: 1,
+		pageSize: 10,
+		typeName: null,
+	};
+	const res = await getContractList(query);
 	// 获取表格类型
 	tableData.value = res.data.list
 };
