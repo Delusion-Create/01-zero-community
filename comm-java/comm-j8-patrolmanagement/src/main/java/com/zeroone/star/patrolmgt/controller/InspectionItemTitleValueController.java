@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * @since 2025-05-16
  */
 @RestController
-@RequestMapping("/inspectionTitle/inspection-item-title-value")
+@RequestMapping("j8-patrolmgt/inspectionTitle/inspection-item-title-value")
 public class InspectionItemTitleValueController implements InspectionTitleValueApis {
     @Resource
     private IInspectionItemTitleValueService inspectionItemTitleValueService;

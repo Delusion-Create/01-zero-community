@@ -36,7 +36,7 @@ import com.zeroone.star.project.j8.patrolmgt.item.vo.ItemTitleVO;
  * @since 2025-05-16
  */
 @RestController
-@RequestMapping("patrolmgt/item")
+@RequestMapping("j8-patrolmgt/item")
 @Api(tags = "巡检项目")
 public class InspectionItemTitleController implements InspectionTitleApis {
 

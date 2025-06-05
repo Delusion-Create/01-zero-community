@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/patrolmgt/plan")
+@RequestMapping("/j8-patrolmgt/plan")
 @Api(tags = "巡检计划")
 public class InspectionPlanController implements InspectionPlanApis {
 

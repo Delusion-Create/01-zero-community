@@ -41,7 +41,7 @@ import javax.validation.Valid;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/patrolmgt/route")
+@RequestMapping("/j8-patrolmgt/route")
 @Api(tags = "巡检路线")
 public class RouteController implements RouteApis {
     @Autowired

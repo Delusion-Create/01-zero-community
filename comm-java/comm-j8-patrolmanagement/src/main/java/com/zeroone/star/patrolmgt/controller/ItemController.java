@@ -28,7 +28,7 @@ import javax.annotation.Resource;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("patrolmgt/item")
+@RequestMapping("j8-patrolmgt/item")
 @Api(tags = "巡检项目")
 public class ItemController implements ItemApis {
 

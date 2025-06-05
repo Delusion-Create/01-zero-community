@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  */
 
 @RestController
-@RequestMapping("/patrolmgt/task")
+@RequestMapping("/j8-patrolmgt/task")
 @Api(tags = "巡检任务")
 public class TaskController implements TaskApi {
     @Resource

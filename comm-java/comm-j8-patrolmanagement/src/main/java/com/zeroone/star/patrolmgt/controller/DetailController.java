@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 
 @RestController
-@RequestMapping("patrolmgt/detail")
+@RequestMapping("j8-patrolmgt/detail")
 @Api(tags = "巡检明细")
 public class DetailController implements DetailApis {
 

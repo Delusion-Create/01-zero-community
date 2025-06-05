@@ -16,7 +16,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/patrolmgt/route")
+@RequestMapping("/j8-patrolmgt/route")
 @Api(tags="巡检路线巡检点")
 public class RoutePointRelController implements RoutePointRelApis {
 
