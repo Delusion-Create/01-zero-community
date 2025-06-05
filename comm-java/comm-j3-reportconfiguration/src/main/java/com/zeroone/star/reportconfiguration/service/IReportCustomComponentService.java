@@ -2,6 +2,7 @@ package com.zeroone.star.reportconfiguration.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCAddDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.RCCDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.component.RCCQuery;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.RCCVO;
@@ -31,7 +32,7 @@ public interface IReportCustomComponentService extends IService<RCCDO>{
      * @param rcc
      * @return
      */
-    String saveRCC(RCCDTO rcc);
+    String saveRCC(RCCAddDTO rcc);
 
     /**
      * 修改报表组件

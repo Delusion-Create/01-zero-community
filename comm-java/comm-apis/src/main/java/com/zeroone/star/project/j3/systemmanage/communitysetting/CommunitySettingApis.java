@@ -11,10 +11,9 @@ public interface CommunitySettingApis {
     /**
      * 获取配置项列表
      * @param communityId 小区ID（必填）
-     * @param settingKey 配置项名称（可选）
      * @return 配置项列表
      */
-    JsonVO<List<CommunitySettingKeyVo>> queryCommunitySettingKeyList(String communityId, String settingKey);
+    JsonVO<List<CommunitySettingKeyVo>> queryCommunitySettingKeyList(String communityId);
 
     /**
      * 获取配置项数据
@@ -27,7 +26,7 @@ public interface CommunitySettingApis {
     /**
      * 提交配置项修改
      * @param updateCommunitySettingDTO 更新参数
-     * @return 处理结果
+     * @return 处理结果，成功返回修改成功，失败返回错误信息
      */
-    JsonVO<String> modifyCommunitySetting(List<UpdateCommunitySettingDTO> updateCommunitySettingDTO);
+    JsonVO<String> modifyCommunitySetting(UpdateCommunitySettingDTO updateCommunitySettingDTO);
 }

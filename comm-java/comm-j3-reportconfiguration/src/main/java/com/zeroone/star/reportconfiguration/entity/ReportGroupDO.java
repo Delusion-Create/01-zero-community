@@ -21,7 +21,7 @@ public class ReportGroupDO implements Serializable {
 
     @ApiModelProperty(value = "组ID",example = "102021111007300001")
     @TableId
-    private String group_id;
+    private String groupId;
 
     @ApiModelProperty(value = "组名称",example = "报修报表")
     private String name;
@@ -34,17 +34,17 @@ public class ReportGroupDO implements Serializable {
 
 //    @TableField(fill = FieldFill.INSERT)
     @ApiModelProperty(value = "创表时间",example = "2021-11-10 00:52:57")
-    private String create_time;
+    private String createTime;
 
     /**
      * 数据状态
      * 详细参考c_status表，S 保存，0, 在用 1失效
      */
     @ApiModelProperty(value = "数据状态",example = "0")
-    private String status_cd;
+    private String statusCd;
 
     public ReportGroupDO(GroupDTO dto){
-        this.group_id=dto.getGroupId();
+        this.groupId=dto.getGroupId();
         this.name=dto.getName();
         this.url=dto.getUrl();
         this.remark=dto.getRemark();

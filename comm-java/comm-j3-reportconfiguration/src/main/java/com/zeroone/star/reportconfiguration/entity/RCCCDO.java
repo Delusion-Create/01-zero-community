@@ -42,7 +42,7 @@ public class RCCCDO implements Serializable {
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      * 默认1
      */
-    @ApiModelProperty(value = "序号", example = "1")
+    @ApiModelProperty(value = "序号", example = "102023070480690007")
     private String componentId;
 
     /**

@@ -26,9 +26,10 @@ public interface IReportCustomComponentCountService {
      * 根据传入的查询参数 PageDTO 获取对应的分页数据，并将结果封装为 PageDTO<RCCCFooter> 返回。
      *
      * @param pageDTO 包含查询参数的分页对象
+     * @param componentId 组件ID，用于筛选特定组件的统计数据
      * @return 返回封装后的分页视图对象 PageDTO<RCCCFooter>
      */
-    PageDTO<RCCCFooter> listCoountFooterList(PageDTO pageDTO);
+    PageDTO<RCCCFooter> listCoountFooterList(PageDTO pageDTO, String componentId);
     
     /**
      * <p>

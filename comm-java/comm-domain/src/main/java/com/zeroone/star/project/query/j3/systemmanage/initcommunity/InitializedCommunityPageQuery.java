@@ -12,9 +12,9 @@ import lombok.Data;
 @Data
 public class InitializedCommunityPageQuery extends PageQuery {
 
-    @ApiModelProperty(value = "小区id" , example = "20230522671001462023052267100146")
+    @ApiModelProperty(value = "小区id" , example = "2024021911282483")
     private String communityId;
 
-    @ApiModelProperty(value = "小区名称", example = "HC演示小区3")
+    @ApiModelProperty(value = "小区名称", example = "万科森林公园")
     private String name;
 }

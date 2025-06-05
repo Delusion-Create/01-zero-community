@@ -25,7 +25,7 @@ public interface ReportComponentConditionApis {
      * 该方法用于添加新的 RCCC 条目，接收一个 RCCCDTO 对象作为请求体。
      *
      * @param condition 包含新增数据信息的对象
-     * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
+     * @return 返回一个 JsonVO 对象，表示操作结果，组件id,数据部分为 String 类型，
      */
     public JsonVO<String> addCondition(@RequestBody RCCCDTO condition);
 
@@ -35,26 +35,10 @@ public interface ReportComponentConditionApis {
      * 该方法用于更新已有的 RCCC 条目，接收一个 RCCCDTO 对象作为请求体。
      *
      * @param rcccdto 包含更新数据信息的对象
-     * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
+     * @return 返回一个 JsonVO 对象，表示操作结果，组件id，数据部分为 String 类型，通常用于返回成功或错误信息
      */
     public JsonVO<String> modifyCondition(@RequestBody RCCCUpdateDTO rcccdto);
-    /**
-     * 根据 ID 查询单条记录
-     *
-     * 该方法用于根据指定的 ID 查询一条 RCCC 记录，并返回对应的视图对象 RCCCVO。
-     *
-     * @param id 要查询的记录的唯一标识符
-     * @return 返回一个 JsonVO 对象，其中包含查询到的 RCCCVO 数据
-     */
-    //public JsonVO<RCCCVO> queryId(@PathVariable(value = "id", required = true) String id);
 
-    /**
-     * 删除多条条件
-     *
-     * 该方法用于根据传入的 ID 列表批量删除 RCCC 记录。
-     *
-     * @param id 需要删除的记录的 ID 列表
-     * @return 返回一个 JsonVO 对象，表示操作结果，数据部分为 String 类型，通常用于返回成功或错误信息
-     */
+    // 删除条件
     public JsonVO<String> removeCondition(String id);
 }
