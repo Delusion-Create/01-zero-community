@@ -125,6 +125,7 @@ repair_report:
   end_date: 终止日期
   filename: 测试文件名
   sheet: 报修分项表
+  community_id: 小区分片ID
 
 # qiu
 Unrepair:
