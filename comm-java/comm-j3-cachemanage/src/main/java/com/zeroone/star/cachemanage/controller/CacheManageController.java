@@ -13,7 +13,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/cache-manage")
+@RequestMapping("j3-cache/cache-manage")
 @Api(tags = "缓存管理")
 public class CacheManageController implements CacheManageApis {
     /**

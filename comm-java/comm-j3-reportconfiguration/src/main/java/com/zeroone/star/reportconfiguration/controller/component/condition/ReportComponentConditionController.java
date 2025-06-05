@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
  */
 @Validated
 @RestController
-@RequestMapping("/reportcomponent/condition")
+@RequestMapping("j3-report/report-component/condition")
 @Api(tags ="报表组件")
 @Slf4j
 public class ReportComponentConditionController implements ReportComponentConditionApis {

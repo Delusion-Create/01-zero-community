@@ -16,7 +16,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/password")
+@RequestMapping("j3-system/password")
 @Api(tags="修改密码")
 @Slf4j
 public class PasswordController implements PasswordApis {

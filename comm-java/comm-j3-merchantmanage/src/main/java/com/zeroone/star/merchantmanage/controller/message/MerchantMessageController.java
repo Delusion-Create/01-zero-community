@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/merchantmessage")
+@RequestMapping("j3-merchant/merchant-message")
 @Api(tags = "商户信息管理")
 public class MerchantMessageController implements MerchantMessageApis {
     @Autowired

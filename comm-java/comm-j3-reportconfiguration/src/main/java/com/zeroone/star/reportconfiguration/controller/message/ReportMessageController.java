@@ -24,7 +24,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/reportmessage")
+@RequestMapping("j3-report/report-message")
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
     @Resource

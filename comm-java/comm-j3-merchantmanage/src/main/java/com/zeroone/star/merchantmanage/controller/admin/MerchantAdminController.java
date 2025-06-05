@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Objects;
 
 @RestController
-@RequestMapping("/merchantadmin")
+@RequestMapping("j3-merchant/merchant-admin")
 @Api(tags = "商户管理员管理")
 public class MerchantAdminController implements MerchantAdminApis {
     @Autowired

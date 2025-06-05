@@ -30,7 +30,7 @@ import javax.validation.constraints.NotNull;
 
 
 @RestController
-@RequestMapping("/reportcomponent")
+@RequestMapping("j3-report/report-component")
 @Api(tags = "报表组件")
 public class ReportComponentController implements ReportComponentApis {
 

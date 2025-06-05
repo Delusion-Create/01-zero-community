@@ -15,7 +15,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/systemmanage")
+@RequestMapping("j3-system/init-community")
 @Api(tags = "初始化小区")
 @Validated
 public class InitCommunityController implements InitCommunityApis {
