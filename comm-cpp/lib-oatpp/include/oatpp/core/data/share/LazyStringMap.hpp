@@ -121,6 +121,7 @@ public:
   void put(const Key& key, const StringKeyLabel& value) {
 
     std::lock_guard<concurrency::SpinLock> lock(m_lock);
+
     m_map.insert({key, value});
     m_fullyInitialized = false;
 

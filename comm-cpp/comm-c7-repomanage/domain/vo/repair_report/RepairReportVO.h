@@ -4,7 +4,7 @@
 #define _REPAIRREPORTVO_H_
 
 #include "../../GlobalInclude.h"
-#include"../../dto/repair_report/RepairReportFeeDTO.h"
+#include"../../dto/repair_report/RepairReportDTO.h"
 #include OATPP_CODEGEN_BEGIN(DTO)
 
 /**

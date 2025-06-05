@@ -17,11 +17,11 @@ class OwnerPaymentQuery : public PageQuery
 	// 收费项
 	API_DTO_FIELD_DEFAULT(String, configName, ZH_WORDS_GETTER("owner-payment-detail.field.configName"));
 	// 房屋编号
-	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("owner-payment-detail.field.roomNum"));
+	API_DTO_FIELD_DEFAULT(String, roomName, ZH_WORDS_GETTER("owner-payment-detail.field.roomName"));
 	// 业主名称
 	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("owner-payment-detail.field.ownerName"));
 	// 年份
-	API_DTO_FIELD_DEFAULT(Int32, pfYear, ZH_WORDS_GETTER("owner-payment-detail.field.pfYear")); //Int32
+	API_DTO_FIELD_DEFAULT(Int32, pfYear, ZH_WORDS_GETTER("owner-payment-detail.field.pfYear")); 
 
 };
 

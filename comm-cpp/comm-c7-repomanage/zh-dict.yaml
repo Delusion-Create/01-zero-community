@@ -65,7 +65,7 @@ owner-payment-detail:
   summary: 获取业主缴费明细列表（条件+分页）
  field:
   ownerName: 业主
-  roomNum: 房屋编号
+  roomName: 房屋编号
   configName: 费用项目
   pfMonth: 不同月份费用
   totalAmount: 合计费用
@@ -73,16 +73,13 @@ owner-payment-detail:
   receivedAmount: 预收费用
   feeTypeCd: 收费大类
   pfYear: 年份
+  communityId: 小区ID
 owner-payment-export:
  export:
   summary: 导出业主缴费明细
  field:
-  fileName: 文件名称
-  fileType: 文件类型
-  downloadUserName: 下载人
-  createTime: 下载时间
-  statusCd: 状态
-  remark: 备注
+  month: 月
+  sheet: 业主缴费明细表
 
 # cba
 analysis-arrears:
