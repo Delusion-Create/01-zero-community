@@ -35,9 +35,10 @@ public:
 		data.setId(resultSet->getString("house_id"));
 		data.setName(resultSet->getString("house_name"));
 		//data.setAddress(resultSet->getString("address"));
-		data.setArea(resultSet->getString("house_area"));
+		data.setHouseArea(resultSet->getString("house_area"));
 		data.setDoorNumber(resultSet->getString("house_num"));
-		data.setPhoneNumber(resultSet->getString("house_phone"));
+		
+		//data.setPhoneNumber(resultSet->getString("house_phone"));
 		return data;
 	}
 };
@@ -54,9 +55,9 @@ public:
 		data->setId(resultSet->getString("house_id"));
 		data->setName(resultSet->getString("house_name"));
 		//data.setAddress(resultSet->getString("address"));
-		data->setArea(resultSet->getString("house_area"));
+		data->setHouseArea(resultSet->getString("house_area"));
 		data->setDoorNumber(resultSet->getString("house_num"));
-		data->setPhoneNumber(resultSet->getString("house_phone"));
+		//data->setPhoneNumber(resultSet->getString("house_phone"));
 		return data;
 	}
 };
