@@ -22,19 +22,19 @@ class OwnerPaymentPageJsonVO : public JsonVO<OwnerPaymentPageDTO::Wrapper> {
 	DTO_INIT(OwnerPaymentPageJsonVO, JsonVO<OwnerPaymentPageDTO::Wrapper>);
 };
 
-/**
- * 业主缴费明细导出显示JsonVO
- */
-class OwnerPaymentExportJsonVO : public JsonVO<OwnerPaymentExportDTO::Wrapper> {
-	DTO_INIT(OwnerPaymentExportJsonVO, JsonVO<OwnerPaymentExportDTO::Wrapper>);
-};
-
-/**
- * 业主缴费明细导出显示JsonVO
- */
-class OwnerPaymentExportPageJsonVO : public JsonVO<OwnerPaymentExportDTOPageDTO::Wrapper> {
-	DTO_INIT(OwnerPaymentExportPageJsonVO, JsonVO<OwnerPaymentExportDTOPageDTO::Wrapper>);
-};
+///**
+// * 业主缴费明细导出显示JsonVO
+// */
+//class OwnerPaymentExportJsonVO : public JsonVO<OwnerPaymentExportDTO::Wrapper> {
+//	DTO_INIT(OwnerPaymentExportJsonVO, JsonVO<OwnerPaymentExportDTO::Wrapper>);
+//};
+//
+///**
+// * 业主缴费明细导出显示JsonVO
+// */
+//class OwnerPaymentExportPageJsonVO : public JsonVO<OwnerPaymentExportDTOPageDTO::Wrapper> {
+//	DTO_INIT(OwnerPaymentExportPageJsonVO, JsonVO<OwnerPaymentExportDTOPageDTO::Wrapper>);
+//};
 
 
 #include OATPP_CODEGEN_END(DTO)

@@ -22,11 +22,11 @@ public: // 定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "feeTypeCd", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "configName", ZH_WORDS_GETTER("owner-payment-detail.field.configName"), "configName", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "roomNum", ZH_WORDS_GETTER("owner-payment-detail.field.roomNum"), "001-1-2905", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("owner-payment-detail.field.ownerName"), "name", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "pfYear", ZH_WORDS_GETTER("owner-payment-detail.field.pfYear"), "2025", false); // Int32
+		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "configName", ZH_WORDS_GETTER("owner-payment-detail.field.configName"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "roomName", ZH_WORDS_GETTER("owner-payment-detail.field.roomName"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("owner-payment-detail.field.ownerName"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "pfYear", ZH_WORDS_GETTER("owner-payment-detail.field.pfYear"), "", false);
 	}
 	// 3.2 定义分页查询接口处理
 	ENDPOINT(API_M_GET, "report_management/owner-payment-detail", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
