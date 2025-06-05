@@ -1,6 +1,6 @@
 #ifndef _REMITFEEDO_H_
 #define _REMITFEEDO_H_
-#include "./DoInclude.h";
+#include "./DoInclude.h"
 class RemitFeeDO {
 	CC_SYNTHESIZE(string, detail_id,DETAIL_ID);
 	CC_SYNTHESIZE(string,receipt_id, RECEIPT_ID);

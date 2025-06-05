@@ -32,7 +32,7 @@ public:
 
 	//½É·Ñ
 	StatusTimeDO searchFeeState(const string& fee_id);
-	std::list<DiscountInfoDO> HousePayFeeDAO::searchFeeDiscount(const string& config_id);
+	std::list<DiscountInfoDO> searchFeeDiscount(const string& config_id);
 	Int32JsonVO::Wrapper insertPayFee(const  PaymentInfoDO & pay);
 
 };

@@ -1,5 +1,3 @@
-
-#pragma once
 #include "stdafx.h"
 #include "../../service/house_pay_fee/HousePayFeeService.h"
 #include "HousePayFeeController.h"
