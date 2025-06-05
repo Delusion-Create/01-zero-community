@@ -80,9 +80,15 @@ public class RoutePointRelServiceImpl extends ServiceImpl<RoutePointRelMapper, y
               }else {
                     yuxixia_DO yuxixiaDoRel=new yuxixia_DO();
                     yuxixiaDoRel=routePointRelMapper.selectRoutePoint(addRoutePointRel);
-                    yuxixiaDoRel.setStatusCd("1");
-                    routePointRelMapper.updateById(yuxixiaDoRel);
+                    yuxixiaDoRel.setStatusCd("0");
+                  int mark=routePointRelMapper.updateById(yuxixiaDoRel);
                     resultList.add(yuxixiaDoRel.getInspectionId());
+                    if(mark==0)
+                    {
+                        List errorList=new ArrayList();
+                        errorList.add("数据库当中没能查到对应的数据，数据routeId,RoutePointId有问题");
+                        return JsonVO.fail(errorList);
+                    }
                 }
 
            }
