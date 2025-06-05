@@ -186,3 +186,7 @@ export function addColumn<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 - ParamsPathKey
 
 我不希望在定义接口时，出现缺少字段的类型错误。
+
+### 无参数的请求，请补全一个空对象
+
+比如无参数 GET 请求，在生成接口时， 使用 `{}` 空对象。以便满足上述的类型校验要求。
