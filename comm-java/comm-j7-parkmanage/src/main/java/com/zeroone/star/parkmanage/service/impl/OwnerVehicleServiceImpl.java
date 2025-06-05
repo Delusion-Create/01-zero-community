@@ -831,6 +831,9 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             ownerCar.setEndTime(dto.getEndTime());
         }
         ownerCar.setState("1001");
+        if(dto.getRemark() != null){
+            ownerCar.setRemark(dto.getRemark());
+        }
         int updateRes = ownerVehicleMapper.updateById(ownerCar);
         if(updateRes < 1)  {
             throw new RuntimeException("修改车辆信息时出现异常");
