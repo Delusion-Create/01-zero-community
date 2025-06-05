@@ -87,14 +87,33 @@ owner-payment-export:
 # cba
 analysis-arrears:
   summary:
-    query-basic: "获取未收情况列表"
-    query-detail: "获取未收明细列表"
-    query-month: "获取当月收费情况列表"
+    query-basic: 获取未收情况列表
+    query-detail: 获取未收明细列表
+    query-month: 获取当月收费情况列表
+    query-fee-type: 获取费用类型列表
+    query-building-num: 获取楼栋编号列表
   field:
-    fee-type: "收费类型"
-    building-id: "楼栋"
-  field-example:
-    electricity-fee: "电费"  
+    fee-type: 收费类型编号
+    fee-type-name: 收费类型名称
+    fee-type-list: 收费类型列表
+    building-num: 楼栋号
+    building-id: 楼栋id
+    building-num-list: 楼栋号列表
+    community-id: 小区ID
+    room-id: 房号
+    total-arrear: 总未收金额
+    this-year-total-arrear: 今年未收金额
+    before-total-arrear: 之前未收金额
+    room-area: 面积
+    fee-name: 费用名称
+    fee-start-time: 费用开始时间
+    fee-end-time: 费用结束时间
+    every-month-arrear: 每月应收金额
+    this-month-collect: 本月实收金额
+    this-month-collect-for-this-year: 本月实收中属于之前月部分
+    this-month-collect-for-this-month: 本月实收中属于本月部分
+    this-month-collect-for-next-month: 本月实收中属于下个月部分
+    this-month-collect-for-before: 本月实收中属于之前年部分
 
 # oo
 repair_report: 

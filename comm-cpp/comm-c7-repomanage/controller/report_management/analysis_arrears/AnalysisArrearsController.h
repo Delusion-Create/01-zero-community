@@ -19,6 +19,38 @@ class AnalysisArrearsController : public oatpp::web::server::api::ApiController
 	// 定义控制器访问入口
 	API_ACCESS_DECLARE(AnalysisArrearsController);
 public:
+	// 获取收费类型列表
+	ENDPOINT_INFO(queryAnalysisArrearsFeeType) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("analysis-arrears.summary.query-fee-type"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsFeeTypeListJsonVO);
+	}
+	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-fee-type", queryAnalysisArrearsFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryAnalysisArrearsFeeType());
+	}
+
+	// 获取楼栋编号列表
+	ENDPOINT_INFO(queryAnalysisArrearsBuildingNum) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("analysis-arrears.summary.query-building-num"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsBuildingNumListJsonVO);
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
+	}
+	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-building-num", queryAnalysisArrearsBuildingNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuerySimple, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryAnalysisArrearsBuildingNum(userQuery));
+	}
+
 	// 获取未收情况列表
 	ENDPOINT_INFO(queryAnalysisArrearsBasic) {
 		// 定义接口标题
@@ -26,9 +58,14 @@ public:
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsPageJsonVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsBasicPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		// feeType中数字与store_fee_type表中的fee_type_cd对应
+		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), "8001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-basic", queryAnalysisArrearsBasic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -44,12 +81,14 @@ public:
 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsPageJsonVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsDetailPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), ZH_WORDS_GETTER("analysis-arrears.field-example.electricity-fee"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "buildingId", ZH_WORDS_GETTER("analysis-arrears.field.building-id"), "1", false);
+		// feeType中数字与store_fee_type表中的fee_type_cd对应
+		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), "8001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-detail", queryAnalysisArrearsDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -65,12 +104,14 @@ public:
 		// 定义默认授权参数
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
-		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsPageJsonVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsMonthPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), ZH_WORDS_GETTER("analysis-arrears.field-example.electricity-fee"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "buildingId", ZH_WORDS_GETTER("analysis-arrears.field.building-id"), "1", false);
+		// feeType中数字与store_fee_type表中的fee_type_cd对应
+		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("analysis-arrears.field.fee-type"), "8001", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
 	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-month", queryAnalysisArrearsMonth, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -81,9 +122,11 @@ public:
 
 private:
 	// 执行文件导出处理
-	AnalysisArrearsPageJsonVO::Wrapper execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query);
-	AnalysisArrearsPageJsonVO::Wrapper execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query);
-	AnalysisArrearsPageJsonVO::Wrapper execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsBasicPageJsonVO::Wrapper execQueryAnalysisArrearsBasic(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsDetailPageJsonVO::Wrapper execQueryAnalysisArrearsDetail(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsMonthPageJsonVO::Wrapper execQueryAnalysisArrearsMonth(const AnalysisArrearsQuery::Wrapper& query);
+	AnalysisArrearsFeeTypeListJsonVO::Wrapper execQueryAnalysisArrearsFeeType(void);
+	AnalysisArrearsBuildingNumListJsonVO::Wrapper execQueryAnalysisArrearsBuildingNum(const AnalysisArrearsQuerySimple::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
