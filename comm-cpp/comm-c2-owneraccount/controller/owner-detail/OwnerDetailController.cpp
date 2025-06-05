@@ -91,7 +91,7 @@ StringJsonVO::Wrapper OwnerDetailController::execUndoOwnerDetail(const OwnerDeta
 	// 备注长度限制
 	if (dto->remark && ((string)(dto->remark)).length() > 512)
 	{
-		jvo->init(nullptr, ResultStatus(u8"字数超出限制", 9993));
+		jvo->init(nullptr, ResultStatus(u8"字数超出限制", 400));
 		return jvo;
 	}
 
