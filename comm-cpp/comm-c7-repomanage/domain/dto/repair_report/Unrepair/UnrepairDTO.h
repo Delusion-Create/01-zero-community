@@ -1,10 +1,9 @@
-#pragma once
 #ifndef _UNREPAIRDTO_H_
 #define _UNREPAIRDTO_H_
 
 #include "../../../GlobalInclude.h"
 
-#include OATPP_CODEGEN_BEGIN(DTO);
+#include OATPP_CODEGEN_BEGIN(DTO)
 
 /*
 * 报修未完成的数据类型
@@ -45,5 +44,5 @@ class UnrepairPageDTO :public PageDTO<UnrepairDTO::Wrapper>
 	DTO_INIT(UnrepairPageDTO,PageDTO<UnrepairDTO::Wrapper>);
 };
 
-#include OATPP_CODEGEN_END(DTO);
+#include OATPP_CODEGEN_END(DTO)
 #endif

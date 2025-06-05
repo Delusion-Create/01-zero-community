@@ -1,4 +1,3 @@
-#pragma once
 #ifndef _UNREPAIRDO_DO_
 #define _UNREPAIRDO_DO_
 #include "../DoInclude.h"
