@@ -8,7 +8,7 @@ import { ref, computed, watch, useTemplateRef } from "vue";
 import { PropertyManagementCompanyFormProps, 物业公司表单_VO, defaultForm } from "./form";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<PropertyManagementCompanyFormProps>();
+const props = defineProps<PropertyManagementCompanyFormProps & { mode: "add" | "edit" | "info" }>();
 
 /** 默认的表单重置变量 */
 const defaultValues = props.defaultValues as FieldValues & 物业公司表单_VO;
@@ -39,60 +39,66 @@ const formComputed = computed(() => {
 });
 
 /** 表单项配置 */
-const plusFormColumns = ref<PlusColumn[]>([
-	// 名称
-	{
-		label: "名称",
-		prop: "名称",
-		valueType: "input",
-		required: true,
-	},
+// 修改表单项配置为计算属性
+const plusFormColumns = computed<PlusColumn[]>(() => {
+	// 基础表单项（编辑和新增都需要的）
+	const baseColumns: PlusColumn[] = [
+		// 名称
+		{
+			label: "名称",
+			prop: "名称",
+			valueType: "input",
+			required: true,
+		},
+		// 地址
+		{
+			label: "地址",
+			prop: "地址",
+			valueType: "input",
+			required: true,
+		},
+		// 电话
+		{
+			label: "电话",
+			prop: "电话",
+			valueType: "input",
+			required: true,
+		},
+		// 公司法人
+		{
+			label: "公司法人",
+			prop: "公司法人",
+			valueType: "input",
+			required: true,
+		},
+		// 成立日期
+		{
+			label: "成立日期",
+			prop: "成立日期",
+			valueType: "date-picker",
+			required: true,
+		},
+		// 地标
+		{
+			label: "地标",
+			prop: "地标",
+			valueType: "input",
+			required: true,
+		},
+	];
 
-	// 地址
-	{
-		label: "地址",
-		prop: "地址",
-		valueType: "input",
-		required: true,
-	},
+	// 只在新增模式下显示的表单项
+	if (props.mode === "add") {
+		baseColumns.push({
+			label: "开通小区",
+			prop: "开通小区",
+			valueType: "select",
+			options: [{ label: "零壹小区", value: "零壹小区" }],
+		});
+	}
 
-	// 电话
-	{
-		label: "电话",
-		prop: "电话",
-		valueType: "input",
-		required: true,
-	},
-
-	// 公司法人
-	{
-		label: "公司法人",
-		prop: "公司法人",
-		valueType: "input",
-		required: true,
-	},
-	// 成立日期
-	{
-		label: "成立日期",
-		prop: "成立日期",
-		valueType: "date-picker",
-		required: true,
-	},
-	// 地标
-	{
-		label: "地标",
-		prop: "地标",
-		valueType: "input",
-		required: true,
-	},
-	// 开通小区
-	{
-		label: "开通小区",
-		prop: "开通小区",
-		valueType: "select",
-		options: [{ label: "零壹小区", value: "零壹小区" }],
-	},
-]);
+	return baseColumns;
+});
 
 /** 表单项配置 动态计算 只读 */
 const plusFormColumnsComputed = computed(() => plusFormColumns.value);

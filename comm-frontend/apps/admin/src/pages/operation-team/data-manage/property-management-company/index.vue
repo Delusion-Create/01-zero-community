@@ -261,6 +261,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			h(PropertyManagementCompanyForm, {
 				ref: PropertyManagementCompanyFormInstance,
 				...formProps, //不生效：避免类型报错
+				mode: mode, // 传入当前模式
 			}),
 
 		async doBeforeClose({ options, index }) {
