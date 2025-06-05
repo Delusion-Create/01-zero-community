@@ -9,6 +9,11 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 
+import { type RepairsSettingFormProps, defaultForm } from "./components/form";
+import RepairsSettingForm from "./components/form.vue";
+
+const repairsSettingFormInstance = ref<InstanceType<typeof RepairsSettingForm> | null>(null);
+
 interface 报修设置_列表数据 {
 	类型名称: string;
 	报修设置类型: string;
@@ -248,18 +253,129 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: Mode;
+	row?: 报修设置_列表数据;
+}
+
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
+
+/** 打开弹框 */
+function openDialog({ mode, row }: OpenDialogParams) {
+	setMode(mode);
+
+	/** 弹框标题 */
+	const title = `${modeText.value}费用项设置`;
+
+	/** 表单组件需要的props */
+	const formProps: RepairsSettingFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const testEditProps: RepairsSettingFormProps = {
+		form: {
+			...defaultForm,
+			类型名称: "45",
+			设置类型: "维修单",
+			派单方式: "指派",
+			公共区域: "房屋",
+			业主端展示: "是",
+			通知方式: "微信",
+			回访设置: "回访",
+			说明: "",
+		},
+		// @ts-ignore
+		defaultValues: cloneDeep(row),
+	};
+
+	/** 弹框组件所需的变量 */
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = props.defaultValues;
+
+	addDialog({
+		...defaultAddDialogParams,
+		title,
+		props,
+
+		contentRenderer: () =>
+			h(RepairsSettingForm, {
+				ref: repairsSettingFormInstance,
+				...formProps,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = repairsSettingFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// console.log(options, index, button);
+					const formComputed = repairsSettingFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
+					repairsSettingFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await repairsSettingFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
 	<section class="index-root">
 		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
-		<!-- {{ plusSearchModel }} -->
-
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
 				<ElButton type="default"> {{ transformI18n($t("propertyManage_repairsManage.repairs.doc")) }} </ElButton>
-				<ElButton type="primary"> {{ transformI18n($t("propertyManage_repairsManage.repairs.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("propertyManage_repairsManage.repairs.add")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
@@ -272,7 +388,9 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="default">
 							{{ transformI18n($t("propertyManage_repairsManage.repairs.binding")) }}
 						</ElButton>

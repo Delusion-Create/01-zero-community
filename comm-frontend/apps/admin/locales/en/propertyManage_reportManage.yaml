@@ -9,3 +9,6 @@ report:
   payMethod: payMethod
   payState: payState
   houseNumberCarNumber: houseNumberCarNumber
+  paymentItem: paymentItem
+  employerPhone: employerPhone
+  derived: derived

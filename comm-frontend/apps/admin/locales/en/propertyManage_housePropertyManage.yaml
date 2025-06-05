@@ -4,6 +4,8 @@ houses:
   accountName: AccountName
   idCard: IDCard
   phone: Phone
+  unionId: BuildingUnit
+  type: HouseType
 
 # 场地管理
 field-management:
