@@ -49,34 +49,27 @@ class  OwnerPaymentPageDTO : public PageDTO<OwnerPaymentDetailDTO::Wrapper>
 };
 
 
-///**
-//* 业主缴费明细导出数据传输模型(没写)
-//**/
-//class OwnerPaymentExportDTO : public oatpp::DTO
-//{
-//	DTO_INIT(OwnerPaymentExportDTO, DTO);
-//
-//	// 文件名称
-//	API_DTO_FIELD_DEFAULT(String, fileName, ZH_WORDS_GETTER("owner-payment-export.field.fileName"));
-//	// 文件类型
-//	API_DTO_FIELD_DEFAULT(String, fileType, ZH_WORDS_GETTER("owner-payment-export.field.fileType"));
-//	// 下载人
-//	API_DTO_FIELD_DEFAULT(String, downloadUserName, ZH_WORDS_GETTER("owner-payment-export.field.downloadUserName"));
-//	// 下载时间
-//	API_DTO_FIELD_DEFAULT(String, createTime, ZH_WORDS_GETTER("owner-payment-export.field.createTime"));
-//	// 状态
-//	API_DTO_FIELD_DEFAULT(String, statusCd, ZH_WORDS_GETTER("owner-payment-export.field.statusCd"));
-//	// 备注
-//	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("owner-payment-export.field.remark"));
-//};
-//
-///**
-// * 业主缴费明细导出分页传输对象
-// */
-//class  OwnerPaymentExportDTOPageDTO : public PageDTO<OwnerPaymentExportDTO::Wrapper>
-//{
-//	DTO_INIT(OwnerPaymentExportDTOPageDTO, PageDTO<OwnerPaymentExportDTO::Wrapper>);
-//};
+/**
+* 费用大类列表传输模型
+**/
+class OwnerPaymentFeeTypeDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerPaymentFeeTypeDTO, DTO);
+
+	// 文件名称
+	API_DTO_FIELD_DEFAULT(List<String>, feeTypeList, ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCdList"));
+};
+
+/**
+* 费用名称列表传输模型
+**/
+class OwnerPaymentConfigNameDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerPaymentConfigNameDTO, DTO);
+
+	// 文件名称
+	API_DTO_FIELD_DEFAULT(List<String>, configNameList, ZH_WORDS_GETTER("owner-payment-detail.field.configNameList"));
+};
 
 
 #include OATPP_CODEGEN_END(DTO)

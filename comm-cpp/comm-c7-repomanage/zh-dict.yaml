@@ -63,6 +63,8 @@ inspection-report:
 owner-payment-detail:
  get:
   summary: 获取业主缴费明细列表（条件+分页）
+  feeTypeList: 收费大类列表
+  configNameList: 费用项目列表
  field:
   ownerName: 业主
   roomName: 房屋编号
@@ -74,6 +76,8 @@ owner-payment-detail:
   feeTypeCd: 收费大类
   pfYear: 年份
   communityId: 小区ID
+  feeTypeCdList: 收费大类列表
+  configNameList: 费用项目列表
 owner-payment-export:
  export:
   summary: 导出业主缴费明细

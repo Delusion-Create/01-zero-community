@@ -3,7 +3,7 @@
 #ifndef _OWNERPAYMENT_DAO_
 #define _OWNERPAYMENT_DAO_
 #include "BaseDAO.h"
-#include "../../../domain/do/owner_payment/ownerPaymentDO.h"
+#include "../../../domain/do/owner_payment/OwnerPaymentDO.h"
 #include "../../../domain/query/owner_payment/OwnerPaymentQuery.h"
 
 /**

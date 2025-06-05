@@ -15,3 +15,15 @@ OwnerPaymentPageJsonVO::Wrapper OwnerPaymentController::execQueryAll(const Owner
 	return jvo;
 	//return OwnerPaymentPageJsonVO::Wrapper();
 }
+
+OwnerPaymentFeeTypeJsonVO::Wrapper OwnerPaymentController::execQueryOwnerPaymentFeeType(const OwnerPaymentListQuery::Wrapper& query)
+{
+
+	return OwnerPaymentFeeTypeJsonVO::Wrapper();
+}
+
+OwnerPaymentConfigNameJsonVO::Wrapper OwnerPaymentController::execQueryOwnerPaymentConfigName(const OwnerPaymentListQuery::Wrapper& query)
+{
+
+	return OwnerPaymentConfigNameJsonVO::Wrapper();
+}

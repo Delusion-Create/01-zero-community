@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "OwnerPaymentService.h"
-#include "../../../domain/do/owner_payment/ownerPaymentDO.h"
+#include "../../../domain/do/owner_payment/OwnerPaymentDO.h"
 #include "../../../dao/report_management/owner_payment/OwnerPaymentDAO.h"
 
 

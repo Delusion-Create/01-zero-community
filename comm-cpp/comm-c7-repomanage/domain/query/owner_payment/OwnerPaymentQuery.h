@@ -25,6 +25,17 @@ class OwnerPaymentQuery : public PageQuery
 
 };
 
+/**
+ * 简单查询对象
+ * 用于查询收费类型和楼栋编号列表
+ */
+class OwnerPaymentListQuery : public PageQuery
+{
+	DTO_INIT(OwnerPaymentListQuery, PageQuery);
+	// 小区id communityId
+	DTO_FIELD(String, communityId);
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_OWNERPAYMENTQUERY_H_
