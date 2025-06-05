@@ -28,6 +28,48 @@
       "@/*": [
         "src/*"
       ],
+      "api/*": [
+        "src/api/*"
+      ],
+      "assets/*": [
+        "src/assets/*"
+      ],
+      "components/*": [
+        "src/components/*"
+      ],
+      "composables/*": [
+        "src/composables/*"
+      ],
+      "config/*": [
+        "src/config/*"
+      ],
+      "directives/*": [
+        "src/directives/*"
+      ],
+      "layout/*": [
+        "src/layout/*"
+      ],
+      "pages/*": [
+        "src/pages/*"
+      ],
+      "plugins/*": [
+        "src/plugins/*"
+      ],
+      "router/*": [
+        "src/router/*"
+      ],
+      "store/*": [
+        "src/store/*"
+      ],
+      "utils/*": [
+        "src/utils/*"
+      ],
+      "tools/*": [
+        "src/tools/*"
+      ],
+      "views/*": [
+        "src/views/*"
+      ],
       "@build/*": [
         "build/*"
       ]

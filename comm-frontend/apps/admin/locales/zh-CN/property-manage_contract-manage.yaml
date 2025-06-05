@@ -1,0 +1,15 @@
+# 合同类型
+contract-type:
+  title: 合同类型
+  add: 添加合同类型
+  edit: 编辑合同类型
+  delete: 删除合同类型
+  name: 合同类型名称
+  description: 合同类型描述
+  status: 状态
+  addpeople: 设置审核人员
+  addpeopleplaceholder: 请选择审核
+  contracttypename: 合同类型名称
+  button:
+    extent: 扩展信息
+    template: 合同模板

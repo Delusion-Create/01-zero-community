@@ -8,8 +8,8 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type OwnerVehicleFormProps, defaultForm } from "./components/form";
-import OwnerVehicleForm from "./components/form.vue"; //？
+import { type OwnerVehicleFormProps, defaultForm } from "./components/editForm";
+import OwnerVehicleForm from "./components/editForm.vue";
 const OwnerVehicleFormInstance = ref<InstanceType<typeof OwnerVehicleForm> | null>(null);
 
 interface 业主车辆_列表数据 {
@@ -37,10 +37,18 @@ const tableDataItem: 业主车辆_列表数据 = {
 	业主: "业主",
 	车位: "车位",
 	有效期: "有效期",
-	状态: "状态",
+	状态: "到期",
 	备注: "备注",
 	操作: "操作",
 };
+
+// 试图实现行根据状态是否到期显示不同颜色
+/** @see https://pure-admin.github.io/vue-pure-admin/#/table/index?username=sso */
+// const tableRowClassName = ({ 状态 }: 业主车辆_列表数据) => {
+// 	if (状态 === "到期") {
+// 		return "pure-warning-row";
+// 	} else return "";
+// };
 
 /** 表格数据 */
 const tableData = ref<业主车辆_列表数据[]>(
@@ -288,11 +296,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			车类型: "家用小汽车",
 			颜色: "白色",
 			车牌类型: "内部车",
-			开始时间: "2025-06-01",
-			结束时间: "2025-06-03",
-			业主: "20250530业主",
-			车位: "56-12",
-			业主车辆: "是",
+			起租时间: "2025-06-01",
+			结租时间: "2025-06-03",
 			备注: "测试",
 		},
 		// @ts-ignore
@@ -373,7 +378,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+				<ElButton type="primary">
 					{{ transformI18n($t("common.buttons.add")) }}
 				</ElButton>
 				<ElButton type="primary">
@@ -395,9 +400,13 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				>
 					<template #operation="{ row }">
 						<!-- 根据状态续租或释放 -->
-						<ElButton type="info">
+						<ElButton v-if="row.状态 === '正常'" type="info">
+							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
+						</ElButton>
+						<ElButton v-else-if="row.状态 === '到期'" type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
 						</ElButton>
+						<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
 						<ElButton type="info">
 							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
 						</ElButton>
