@@ -19,7 +19,7 @@ public interface CommunitySettingKeyMapper extends BaseMapper<CommunitySettingKe
      *
      * @return 字典设置数据列表
      */
-    @Select("SELECT distinct t_dict.status_cd, csk.setting_type, t_dict.name " +
+    @Select("SELECT distinct csk.status_cd, csk.setting_type, t_dict.name " +
             "FROM t_dict " +
             "INNER JOIN community_setting_key csk " +
             "ON t_dict.status_cd = csk.setting_type " +
