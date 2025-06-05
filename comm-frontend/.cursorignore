@@ -42,9 +42,10 @@ examples/**/.github
 .husky
 .vscode
 dist
-locales
 public
 assets
+# 暂时地允许AI读取 i18n 文件
+# locales
 
 # 忽略文档配置 不考虑让AI参与文档制作
 .vitepress

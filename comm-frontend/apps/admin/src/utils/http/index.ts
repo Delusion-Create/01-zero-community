@@ -6,9 +6,19 @@ import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
 import { ElMessage } from "element-plus";
 
+const VITE_IS_REVERSE_PROXY = import.meta.env?.VITE_IS_REVERSE_PROXY;
+const VITE_PROXY_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
+const VITE_BASE_URL = import.meta.env.VITE_BASE_URL;
+/**
+ * 根据是否需要反向代理，配置请求地址
+ */
+const baseURL = VITE_IS_REVERSE_PROXY === "true" ? VITE_PROXY_PREFIX : VITE_BASE_URL;
+
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
-	// 请求超时时间
+	baseURL,
+
+	/** 请求超时时间 */
 	timeout: 10000,
 	headers: {
 		Accept: "application/json, text/plain, */*",
@@ -38,7 +48,7 @@ export class PureHttp {
 	private static initConfig: PureHttpRequestConfig = {};
 
 	/** 保存当前`Axios`实例对象 */
-	private static axiosInstance: AxiosInstance = Axios.create(defaultConfig);
+	private axiosInstance: AxiosInstance = Axios.create(defaultConfig);
 
 	/**
 	 * 当前请求实例 是否是 useAxios 函数专用版？
@@ -59,8 +69,7 @@ export class PureHttp {
 
 	/** 请求拦截 */
 	private httpInterceptorsRequest(): void {
-		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
-		PureHttp.axiosInstance.interceptors.request.use(
+		this.axiosInstance.interceptors.request.use(
 			async function onFulfilled(config: PureHttpRequestConfig): Promise<any> {
 				// 开启进度条动画
 				NProgress.start();
@@ -128,8 +137,10 @@ export class PureHttp {
 
 	/** 响应拦截 */
 	private httpInterceptorsResponse(): void {
+		// consola.log(" httpInterceptorsResponse 初始化了几次？ this.isUseAxios=  ", this.isUseAxios);
+
 		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
-		const instance = PureHttp.axiosInstance;
+		const instance = this.axiosInstance;
 
 		instance.interceptors.response.use(
 			/**
@@ -138,6 +149,9 @@ export class PureHttp {
 			 * 因为要使用实例专属的字段 使用this
 			 */
 			async (response: PureHttpResponse) => {
+				// consola.log(" ?  this.isUseAxios ", this.isUseAxios);
+				// consola.warn(" ?  response  ", response);
+
 				const $config = response.config;
 
 				// 关闭进度条动画
@@ -186,6 +200,7 @@ export class PureHttp {
 					if (response.status === 200) {
 						if ("code" in response.data) {
 							if (code === HttpCode.SUCCESS) {
+								// consola.log(" ?  是否运行到相应正常了？  ", _nowrapData);
 								// 将数据继续传递下去
 								return Promise.resolve(_nowrapData);
 							}
@@ -269,7 +284,7 @@ export class PureHttp {
 
 		// 单独处理自定义请求/响应回调
 		return new Promise((resolve, reject) => {
-			PureHttp.axiosInstance
+			this.axiosInstance
 				.request(config)
 				.then((response: undefined) => {
 					resolve(response);
@@ -296,7 +311,7 @@ export class PureHttp {
 	 * 其他请求工具需要使用该示例
 	 */
 	public getInstance() {
-		return PureHttp.axiosInstance;
+		return this.axiosInstance;
 	}
 }
 

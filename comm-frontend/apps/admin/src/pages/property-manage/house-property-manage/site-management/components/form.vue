@@ -39,112 +39,32 @@ const formComputed = computed(() => {
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
-	// 费用类型
+	// 名称
 	{
-		label: "费用类型",
-		prop: "费用类型",
-	},
-
-	// 收费项目
-	{
-		label: "收费项目",
-		prop: "收费项目",
-		valueType: "input",
+		label: "名称",
+		prop: "名称",
 		required: true,
 	},
 
-	// 费用标识
+	// 每小时费用
 	{
-		label: "费用标识",
-		prop: "费用标识",
-		valueType: "select",
-		options: [
-			{ label: "周期性费用", value: "周期性费用" },
-			{ label: "一次性费用", value: "一次性费用" },
-		],
+		label: "每小时费用",
+		prop: "每小时费用",
+		valueType: "input",
 		required: true,
 	},
 
-	// 付费类型
+	// 管理员
 	{
-		label: "付费类型",
-		prop: "付费类型",
-		valueType: "select",
-		options: [
-			{ label: "预付费", value: "预付费" },
-			{ label: "后付费", value: "后付费" },
-		],
+		label: "管理员",
+		prop: "管理员",
 		required: true,
 	},
-	// 缴费周期
+
+	// 管理员电话
 	{
-		label: "缴费周期(单位:月)",
-		prop: "缴费周期(单位:月)",
-		valueType: "input",
-		required: true,
-		hidden: (form) => form.费用类型 === "押金",
-	},
-	// 预付期
-	{
-		label: "预付期(单位:天)",
-		prop: "预付期(单位:天)",
-		valueType: "input",
-		required: true,
-		hidden: (form) => form.费用类型 === "煤气费",
-	},
-	// 单位
-	{
-		label: "单位",
-		prop: "单位",
-		valueType: "input",
-		required: true,
-	},
-	// 账户抵扣
-	{
-		label: "账户抵扣",
-		prop: "账户抵扣",
-		valueType: "select",
-		options: [
-			{ label: "是", value: "是" },
-			{ label: "否", value: "否" },
-		],
-		required: true,
-	},
-	// 手机缴费
-	{
-		label: "手机缴费",
-		prop: "手机缴费",
-		valueType: "select",
-		options: [
-			{ label: "是", value: "是" },
-			{ label: "否", value: "否" },
-		],
-		required: true,
-	},
-	// 进位方式
-	{
-		label: "进位方式",
-		prop: "进位方式",
-		valueType: "select",
-		options: [
-			{ label: "四舍五入", value: "四舍五入" },
-			{ label: "向上取整", value: "向上取整" },
-			{ label: "向下取整", value: "向下取整" },
-		],
-		required: true,
-	},
-	// 保留小数位
-	{
-		label: "保留小数位",
-		prop: "保留小数位",
-		valueType: "select",
-		options: [
-			{ label: "取整", value: "取整" },
-			{ label: "1位", value: "1位" },
-			{ label: "2位", value: "2位" },
-			{ label: "3位", value: "3位" },
-			{ label: "4位", value: "4位" },
-		],
+		label: "管理员电话",
+		prop: "管理员电话",
 		required: true,
 	},
 	// 状态
@@ -153,30 +73,9 @@ const plusFormColumns = ref<PlusColumn[]>([
 		prop: "状态",
 		valueType: "select",
 		options: [
-			{ label: "启用", value: "启用" },
-			{ label: "禁用", value: "禁用" },
+			{ label: "可预约", value: "可预约" },
+			{ label: "不可预约", value: "不可预约" },
 		],
-		required: true,
-	},
-	// 计算公式
-	{
-		label: "计算公式",
-		prop: "计算公式",
-		valueType: "input",
-		required: true,
-	},
-	// 计费单价
-	{
-		label: "计费单价",
-		prop: "计费单价",
-		valueType: "input",
-		required: true,
-	},
-	// 固定费用
-	{
-		label: "固定费用",
-		prop: "固定费用",
-		valueType: "input",
 		required: true,
 	},
 ]);
