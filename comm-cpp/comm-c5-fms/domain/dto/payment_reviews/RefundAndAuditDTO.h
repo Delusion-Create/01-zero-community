@@ -30,7 +30,7 @@
 */
 class ApplyRefundDTO : public oatpp::DTO
 {
-	DTO_INIT(ApplyRefundDTO, DTO);
+	DTO_INIT(ApplyRefundDTO, DTO)
 	// 缴费ID
 	API_DTO_FIELD_DEFAULT(String, caid, ZH_WORDS_GETTER("RefundAndAudit.field.caid"));
 	// 周期(单位月)
@@ -50,7 +50,7 @@ class ApplyRefundDTO : public oatpp::DTO
 */
 class BatchAuditDTO : public oatpp::DTO
 {
-	DTO_INIT(BatchAuditDTO, DTO);
+	DTO_INIT(BatchAuditDTO, DTO)
 	// 选中的记录ID列表
 	API_DTO_FIELD_DEFAULT(List<String>, record_ids, ZH_WORDS_GETTER("RefundAndAudit.field.record_ids"));
 	// 审核状态
@@ -64,7 +64,7 @@ class BatchAuditDTO : public oatpp::DTO
 */
 class AuditFeeDTO : public oatpp::DTO
 {
-	DTO_INIT(AuditFeeDTO, DTO);
+	DTO_INIT(AuditFeeDTO, DTO)
 	// 记录ID
 	API_DTO_FIELD_DEFAULT(String, record_id, ZH_WORDS_GETTER("RefundAndAudit.field.record_id"));
 	// 审核状态
