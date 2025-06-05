@@ -4,7 +4,7 @@
 #define _OWNEROAYMENT_MAPPER_
 
 #include "Mapper.h"
-#include "../../../domain/do/owner_payment/ownerPaymentDO.h"
+#include "../../../domain/do/owner_payment/OwnerPaymentDO.h"
 
 
 /**
