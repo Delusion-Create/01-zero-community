@@ -111,7 +111,7 @@ export interface RemoveDataParams {
  */
 export function modifyCommunitySetting<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, ModifyCommunitySettingParams>({
-		url: "/j3-system/communitysetting/modify-communitysetting",
+		url: "/j3-system/community-setting/modify-communitysetting",
 		options,
 		httpParamWay: "body",
 		upType: UpType.json,
@@ -131,7 +131,7 @@ export function modifyCommunitySetting<T = string>(options: UseAxiosOptionsJsonV
  */
 export function queryCommunitySettingList<T = CommunitySetting[]>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsQueryKey, T, QueryCommunitySettingParams>({
-		url: "/j3-system/communitysetting/query-communitysetting",
+		url: "/j3-system/community-setting/query-communitysetting",
 		options,
 		httpParamWay: "query",
 		config: {
@@ -225,7 +225,7 @@ export function updateSystemInfo<T = string>(options: UseAxiosOptionsJsonVO<T>) 
  */
 export function removeData<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsQueryKey, T, RemoveDataParams>({
-		url: "/j3-system/systemmanage/remove-data",
+		url: "/j3-system/init-community/remove-data",
 		options,
 		httpParamWay: "query",
 		config: {
