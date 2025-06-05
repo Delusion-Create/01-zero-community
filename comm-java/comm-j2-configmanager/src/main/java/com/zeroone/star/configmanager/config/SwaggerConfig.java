@@ -20,7 +20,7 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
 @EnableSwagger2WebMvc
 public class SwaggerConfig {
     @Bean
-    Docket sampleApi(){
+    Docket configApi(){
         return SwaggerCore.defaultDocketBuilder("配置管理模块", "com.zeroone.star.configmanager.controller", "configmanager");
     }
 }

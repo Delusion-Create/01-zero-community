@@ -1,5 +1,5 @@
 server:
-  port: ${sp.sample}
+  port: 8999
 spring:
   application:
-    name: ${sn.sample}
+    name: SAMPLE
