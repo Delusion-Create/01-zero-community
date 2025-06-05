@@ -1,9 +1,11 @@
 #include "stdafx.h"
-#include<map>
-#include "ExcelComponent.h"
+
+
 #include "TodayInspectionTableController.h"
 #include "service/report_management/inspection_report/InspectionPointStatisticService.h"
 #include <SimpleDateTimeFormat.h>
+#include "ExcelComponent.h"
+#include<map>
 
 InspectionPointStatisticPageJsonVO::Wrapper TodayInspectionTableController::execQueryAll
 (const TodayInspectionTableQuery::Wrapper& query)
