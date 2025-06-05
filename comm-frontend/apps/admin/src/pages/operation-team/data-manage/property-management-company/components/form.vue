@@ -121,6 +121,7 @@ defineExpose({
 		:default-values="defaultValues"
 		:columns="plusFormColumnsComputed"
 		:rules="plusFormRules"
+		:label-width="90"
 	/>
 </template>
 
