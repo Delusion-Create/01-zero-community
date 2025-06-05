@@ -6,6 +6,9 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
+
 /*
 * 分页查询条件 菜单项名称 id
 * */
@@ -13,8 +16,10 @@ import lombok.EqualsAndHashCode;
 @Data
 @ApiModel("菜单项查询对象")
 public class MenuItemQuery extends PageQuery {
-    @ApiModelProperty(value = "菜单项ID", example = "700201904001")
-    private String mid;
+    @NotBlank(message = "菜单id不能为空")
+    @ApiModelProperty(value = "组ID", example = "700201904001")
+    private String gid;
+    @NotBlank(message = "菜单项名称不能为空")
     @ApiModelProperty(value = "菜单项名称", example = "员工信息")
     private String name;
 }

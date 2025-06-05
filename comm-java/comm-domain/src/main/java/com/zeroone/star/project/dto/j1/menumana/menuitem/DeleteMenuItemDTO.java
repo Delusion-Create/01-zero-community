@@ -18,8 +18,8 @@ import java.util.List;
 @Data
 @ApiModel("删除菜单项数据传输对象")
 public class DeleteMenuItemDTO implements Serializable {
-    @NotEmpty(message = "菜单项ID列表不能为空")
+    @NotBlank(message = "菜单项ID不能为空")
     //@Pattern(regexp = "^[1-9]+$", message = "菜单项ID必须为正整数")
     @ApiModelProperty(value = "菜单项ID", example = "1",required = true)
-    private List<@NotBlank(message = "菜单项id不能为空") String> mid;
+    private String mid;
 }

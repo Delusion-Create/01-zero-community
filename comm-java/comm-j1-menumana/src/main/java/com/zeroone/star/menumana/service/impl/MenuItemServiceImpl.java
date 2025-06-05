@@ -40,11 +40,11 @@ public class MenuItemServiceImpl  implements IMenuItemService {
         Page<MenuItem> page = new Page<>(query.getPageIndex(), query.getPageSize());
         //构造查询
         QueryWrapper<MenuItem> wrapper = new QueryWrapper<>();
-        //如果姓名不为空，根据姓名查询（模糊查询）
+        //如果姓名不为空，根据姓名查询（支持模糊查询）
         wrapper.like(!StringUtils.isEmpty(query.getName()),"name",query.getName());
-        wrapper.like(!StringUtils.isEmpty(query.getMid()),"m_id",query.getMid());
+        wrapper.like(!StringUtils.isEmpty(query.getGid()),"g_id",query.getGid());
         //排序
-        wrapper.orderBy(true,false,"m_id");
+        wrapper.orderBy(true,false,"g_id");
         //执行查询
         Page<MenuItem> pageResult = mapper.selectPage(page, wrapper);
         return PageDTO.create(pageResult, src -> ms.doToDTO(src));
@@ -67,16 +67,18 @@ public class MenuItemServiceImpl  implements IMenuItemService {
     }
 
     @Override
-    public JsonVO<String> deleteMenuItems(DeleteMenuItemDTO deleteMenuItemDTO) {
-        //获取ids
-       List<String> ids =deleteMenuItemDTO.getMid();
-         //如果有菜单项ID，则批量删除
-        if (ids.isEmpty()) {
-            return JsonVO.fail("没有找到要删除的菜单项");
+    public JsonVO<String> deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO) {
+        //单个删除
+        //获得要删除的菜单项的id
+        String id = deleteMenuItemDTO.getMid();
+        //判断是否存在
+        MenuItem exist = mapper.selectById(id);
+        if (exist == null) {
+            return JsonVO.fail("该菜单项不存在");
         }
-        //执行删除
-        int rows = mapper.deleteBatchIds(ids);
-        return rows > 0 ? JsonVO.success("删除成功"):JsonVO.fail("删除失败");
+         //如果有菜单项ID，删除
+        int row = mapper.deleteById(id);
+        return row > 0 ? JsonVO.success("删除成功"):JsonVO.fail("删除失败");
     }
 
     @Override

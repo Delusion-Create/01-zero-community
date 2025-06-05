@@ -40,7 +40,7 @@ public interface IMenuItemService {
     * @Author eu
     * @Date
     */
-    JsonVO<String> deleteMenuItems(DeleteMenuItemDTO deleteMenuItemDTO);
+    JsonVO<String> deleteMenuItem(DeleteMenuItemDTO deleteMenuItemDTO);
     /**
     * @Description   修改菜单项
     * @param
