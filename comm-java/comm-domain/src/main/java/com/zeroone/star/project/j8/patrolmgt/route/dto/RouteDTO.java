@@ -23,6 +23,7 @@ import java.util.Date;
  * @version 1.0.0
  */
 
+
 @ApiModel("巡检路线数据传输模型")
 @Data
 public class RouteDTO {
