@@ -9,6 +9,10 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
+import feeclass from "./components/class/feeclass.vue";
+import orderclass from "./components/class/orderclass.vue";
+import entryoutclass from "./components/class/entryoutclass.vue";
+import otherclass from "./components/class/otherclass.vue";
 
 interface 报表管理_数据统计 {
 	房屋: string;
@@ -169,7 +173,7 @@ const pureTableProps = ref<PureTableProps>({
 
 // 表格操作栏组件配置
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "欠费明细表",
+	title: "数据统计",
 	columns: columns.value,
 });
 
@@ -335,7 +339,13 @@ async function handleSearch() {
 <template>
 	<section class="index-root">
 		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleReSearch" />
-
+		<!-- 横向排列的容器 -->
+		<div class="module-container">
+			<feeclass />
+			<orderclass />
+			<entryoutclass />
+			<otherclass />
+		</div>
 		<!-- {{ plusSearchModel }} -->
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
@@ -365,5 +375,19 @@ async function handleSearch() {
 
 <style lang="scss" scoped>
 .index-root {
+}
+/* 横向排列的容器 */
+.module-container {
+	display: flex; /* 启用 Flex 布局 */
+	gap: 20px; /* 组件之间的间隔 */
+
+	justify-content: space-between; /* 左右对齐，中间均匀分布 */
+	margin-bottom: 20px; /* 下方留出空间 */
+}
+
+/* 可选：统一设置每个模块的宽度 */
+.module-container > * {
+	flex: 1 1 22%; /* 每个模块最小宽度 22%，自动扩展 */
+	min-width: 100px; /* 最小宽度限制 */
 }
 </style>

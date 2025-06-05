@@ -10,6 +10,8 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
 import type { TabsPaneContext } from "element-plus";
+import ExpirationReminders from "./components/Expiration-reminders.vue";
+import PrepaymentReminders from "./components/Prepayment-reminders.vue";
 
 //elmentplus分页
 const activeName = ref("first");
@@ -18,159 +20,13 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 	console.log(tab, event);
 };
 
-interface 报表管理_预缴费提醒 {
-	费用编号: string;
-	房号车辆合同: string;
-	费用项: string;
-	费用开始时间: string;
-	距离费用开始时间: string;
-}
-interface 报表管理_到期提醒 {
-	费用编号: string;
-	房号车辆合同: string;
-	费用项: string;
-	费用开始时间: string;
-	距离费用开始时间: string;
-}
 
-const tableDataItem1: 报表管理_预缴费提醒 = {
-	费用编号: "1",
-	房号车辆合同: "1-0-1",
-	费用项: "物业费",
-	费用开始时间: "2025-05-25 00：00：00",
-	距离费用开始时间: "4",
-};
-const tableDataItem2: 报表管理_到期提醒 = {
-	费用编号: "1",
-	房号车辆合同: "1-0-1",
-	费用项: "物业费",
-	费用开始时间: "2025-05-25 00：00：00",
-	距离费用开始时间: "4",
-};
 
-/** 表格数据 */
-const tableData1 = ref<报表管理_预缴费提醒[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem1 })),
-);
-const tableData2 = ref<报表管理_预缴费提醒[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem1 })),
-);
-// 表格列配置
-const columns = ref<TableColumnList>([
-	{
-		label: "费用编号",
-		prop: "费用编号",
-		width: 160,
-		fixed: true,
-	},
-	{
-		label: "房号/车辆/合同",
-		prop: "房号车辆合同",
-		width: 300,
-	},
-	{
-		label: "费用项",
-		prop: "费用项",
-		width: 300,
-	},
-	{
-		label: "费用开始时间",
-		prop: "费用开始时间",
-		width: 300,
-	},
-	{
-		label: "距离费用开始时间(天)",
-		prop: "距离费用开始时间",
-		width: 180,
-	},
-	// {
-	// 	label: transformI18n($t("table.operation")),
-	// 	minWidth: 160,
-	// 	fixed: "right",
-	// 	slot: "operation",
-	// },
-]);
-const columns2 = ref<TableColumnList>([
-	{
-		label: "费用编号",
-		prop: "费用编号",
-		width: 160,
-		fixed: true,
-	},
-	{
-		label: "房号/车辆/合同",
-		prop: "房号车辆合同",
-		width: 300,
-	},
-	{
-		label: "费用项",
-		prop: "费用项",
-		width: 300,
-	},
-	{
-		label: "费用开始时间",
-		prop: "费用开始时间",
-		width: 300,
-	},
-	{
-		label: "距离费用开始时间(天)",
-		prop: "距离费用开始时间",
-		width: 180,
-	},
-]);
 
-/** 分页配置 */
-const pagination = ref<PaginationProps>({
-	...defaultPagination,
-	pageSize: 10,
-	currentPage: 1,
-	total: 1000,
-});
 
-/** 处理页数变化 */
-async function handlePageSizeChange(pageSize: number) {
-	pagination.value.pageSize = pageSize;
-	// 做异步接口请求
-}
-/** 处理页码变化 即后端的 pageIndex */
-async function handleCurrentPageChange(currentPage: number) {
-	pagination.value.currentPage = currentPage;
-	// 做异步接口请求
-}
 
-/** 表格配置 */
-const pureTableProps1 = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
-	data: tableData1.value,
-	columns: [],
-  pagination: pagination.value,
-});
-const pureTableProps2 = ref<PureTableProps>({
-	border: true,
-	stripe: true,
-	adaptive: true,
-	highlightCurrentRow: true,
-	data: tableData1.value,
-	columns: [],
-  pagination: pagination.value,
-});
 
-// 表格操作栏组件配置
-const pureTableBarProps1 = ref<PureTableBarProps>({
-	title: "预缴费提醒",
-	columns: columns.value,
-});
-const pureTableBarProps2 = ref<PureTableBarProps>({
-	title: "到期提醒",
-	columns: columns.value,
-});
+
 
 interface 报表管理_费用提醒_VO {
 	房屋编号合同名称?: string;
@@ -321,31 +177,11 @@ async function handleSearch() {
 
 		<el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
 			<el-tab-pane label="预缴费提醒" name="first">
-				<PureTableBar :="pureTableBarProps1" @refresh="handleReSearch">
-            <template #buttons>
-              <ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
-            </template>
-
-            <template #default="{ size, dynamicColumns }">
-              <!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-              <PureTable :="pureTableProps1" :columns="dynamicColumns" :size="size" @page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"/>
-            </template>
-          </PureTableBar>
-        </el-tab-pane>
+				<ExpirationReminders/>
+			</el-tab-pane>
 			<el-tab-pane label="到期提醒" name="second">
-        <PureTableBar :="pureTableBarProps2" @refresh="handleReSearch">
-            <template #buttons>
-              <ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
-            </template>
-
-            <template #default="{ size, dynamicColumns }">
-              <!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-              <PureTable :="pureTableProps2" :columns="dynamicColumns" :size="size" @page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"/>
-            </template>
-          </PureTableBar>
-      </el-tab-pane>
+        <PrepaymentReminders/>
+			</el-tab-pane>
 		</el-tabs>
 	</section>
 </template>
