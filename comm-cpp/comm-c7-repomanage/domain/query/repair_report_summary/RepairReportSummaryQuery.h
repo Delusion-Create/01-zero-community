@@ -48,6 +48,7 @@ class RepairReportSummaryQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER("repair.select.staffname"));
 	//Ñ¡Ôñ×´Ì¬
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repair.select.state"));
+
 };
 
 #include OATPP_CODEGEN_END(DTO)
