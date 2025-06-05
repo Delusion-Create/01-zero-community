@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "ExcelComponent.h"
-#include "FastDfsClient.h"
+
 #include "InspectionPointStatisticController.h"
 #include "service/report_management/inspection_report/InspectionPointStatisticService.h"
 #include <SimpleDateTimeFormat.h>
-
+#include "ExcelComponent.h"
+#include "FastDfsClient.h"
 InspectionPointStatisticPageJsonVO::Wrapper InspectionReporStatisticsController::execQueryAll(const InspectionPointStatisticQuery::Wrapper& query)
 {
 	// 定义一个Service
