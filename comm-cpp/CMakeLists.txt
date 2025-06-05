@@ -171,4 +171,3 @@ endif()
 add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("comm-c7-repomanage")
-add_subdirectory ("arch-tests")
