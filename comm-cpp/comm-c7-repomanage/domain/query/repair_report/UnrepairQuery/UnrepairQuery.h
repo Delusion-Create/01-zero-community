@@ -1,4 +1,3 @@
-#pragma once
 #ifndef _UNREPAIRQUERY_H_
 #define _UNREPAIRQUERY_H_
 
@@ -6,7 +5,7 @@
 #include "../../../dto/repair_report/Unrepair/UnrepairDTO.h"
 #include "domain/query/PageQuery.h"
 
-#include OATPP_CODEGEN_BEGIN(DTO);
+#include OATPP_CODEGEN_BEGIN(DTO)
 
 class UnrepairQuery :public PageQuery
 {
@@ -59,5 +58,5 @@ class UnrepairQuery :public PageQuery
 
 };
 
-#include OATPP_CODEGEN_END(DTO);
+#include OATPP_CODEGEN_END(DTO)
 #endif

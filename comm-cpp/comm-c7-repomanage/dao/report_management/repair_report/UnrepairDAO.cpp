@@ -2,7 +2,7 @@
 #include "UnrepairDAO.h"
 #include "UnrepairMapper.h"
 #include <sstream>
-#include <service/report_management/repair_report/UnrepairService.h>
+//#include <service/report_management/repair_report/UnrepairService.h>
 std::string UnrepairDAO::queryConditionBuilder(const UnrepairQuery::Wrapper& query, SqlParams& params)
 {
 	std::stringstream sqlCondition;

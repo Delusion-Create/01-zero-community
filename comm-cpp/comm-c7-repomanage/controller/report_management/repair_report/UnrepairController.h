@@ -1,4 +1,3 @@
-#pragma once
 #ifndef _UNREPAIRCONTROLLER_H_
 #define _UNREPAIRCONTROLLER_H_
 
@@ -20,9 +19,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), NULL, true);
-		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), NULL, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), "1", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), "2021-2-1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), "2025-2-1", false);
 	}
 	// 3.2 定义分页查询接口处理
 	ENDPOINT(API_M_GET, "/repair-management/repair-report/unrepair-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -39,9 +38,9 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), NULL, true);
-		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), NULL, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("Unrepair.communityId"), "1", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "createTime", ZH_WORDS_GETTER("Unrepair.createTime"), "2021-2-1", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "endTime", ZH_WORDS_GETTER("Unrepair.endTime"), "2025-2-1", false);
 	}
 
 	// 3.2 定义导出接口处理

@@ -1,7 +1,6 @@
-#pragma once
 #ifndef _UNREPAIR_SERVICE_
 #define _UNREPAIR_SERVICE_
-#include <list>
+//#include <list>  
 #include "../../../domain/vo/repair_report/UnrepairVO/UnrepairVO.h"
 #include "../../../domain/query/repair_report/UnrepairQuery/UnrepairQuery.h"
 #include "../../../domain/dto/repair_report/Unrepair/UnrepairDTO.h"
