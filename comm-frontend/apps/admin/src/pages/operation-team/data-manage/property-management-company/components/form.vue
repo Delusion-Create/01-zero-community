@@ -1,19 +1,17 @@
-<!-- 本文件内容大致与addForm.vue相同，只有减少一个表单项的区别：耦合度极高
- 优化方向：addForm.vue复用此文件-->
 <!--
-  物业公司表单
-  用于修改 物业公司
+  费用项设置表单
+  用于新增 修改费用项设置
 -->
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
 
-import { addForPropertyManagementCompanyEditFormPropsm, 物业公司修改表单_VO, editForm } from "./editForm";
+import { PropertyManagementCompanyFormProps, 物业公司表单_VO, defaultForm } from "./form";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<addForPropertyManagementCompanyEditFormPropsm>();
+const props = defineProps<PropertyManagementCompanyFormProps>();
 
 /** 默认的表单重置变量 */
-const defaultValues = props.defaultValues as FieldValues & 物业公司修改表单_VO;
+const defaultValues = props.defaultValues as FieldValues & 物业公司表单_VO;
 
 /** 表单组件实例 要求对外直接导出本表单实例 */
 const plusFormInstance = useTemplateRef("plusFormRef");
@@ -27,7 +25,7 @@ usePlusFormReset(plusFormInstance);
  *
  * 保守写法 重新克隆一个对象 避免直接修改外部传递的值
  */
-const toRefForm = cloneDeep(props.form) as FieldValues & 物业公司修改表单_VO;
+const toRefForm = cloneDeep(props.form) as FieldValues & 物业公司表单_VO;
 
 /**
  * 表单对象
@@ -87,6 +85,13 @@ const plusFormColumns = ref<PlusColumn[]>([
 		valueType: "input",
 		required: true,
 	},
+	// 开通小区
+	{
+		label: "开通小区",
+		prop: "开通小区",
+		valueType: "select",
+		options: [{ label: "零壹小区", value: "零壹小区" }],
+	},
 ]);
 
 /** 表单项配置 动态计算 只读 */
@@ -102,7 +107,6 @@ defineExpose({
 </script>
 
 <template>
-	<!-- 为了占四个字符以上的label好看点，配置label宽度 :label-width="90" -->
 	<PlusForm
 		ref="plusFormRef"
 		v-model="form"
@@ -111,7 +115,6 @@ defineExpose({
 		:default-values="defaultValues"
 		:columns="plusFormColumnsComputed"
 		:rules="plusFormRules"
-		:label-width="90"
 	/>
 </template>
 

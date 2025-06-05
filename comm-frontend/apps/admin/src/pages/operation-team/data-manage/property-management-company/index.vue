@@ -8,16 +8,9 @@ definePage({
 
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type addForPropertyManagementCompanyAddFormPropsm, addForm } from "./components/addForm";
-import PropertyManagementCompanyAddForm from "./components/addForm.vue";
-const PropertyManagementCompanyAddFormInstance = ref<InstanceType<typeof PropertyManagementCompanyAddForm> | null>(
-	null,
-);
-import { type addForPropertyManagementCompanyEditFormPropsm, editForm } from "./components/editForm";
-import PropertyManagementCompanyEditForm from "./components/editForm.vue";
-const PropertyManagementCompanyEditFormInstance = ref<InstanceType<typeof PropertyManagementCompanyEditForm> | null>(
-	null,
-);
+import { type PropertyManagementCompanyFormProps, defaultForm } from "./components/form";
+import PropertyManagementCompanyForm from "./components/form.vue"; //？
+const PropertyManagementCompanyFormInstance = ref<InstanceType<typeof PropertyManagementCompanyForm> | null>(null);
 
 interface 物业公司_列表数据 {
 	编号: string;
@@ -220,22 +213,22 @@ interface OpenDialogParams {
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
 
-/** 打开添加弹框 */
-function openAddDialog({ mode, row }: OpenDialogParams) {
+/** 打开弹框 */
+function openDialog({ mode, row }: OpenDialogParams) {
 	setMode(mode);
 
 	/** 弹框标题 */
-	const title = `添加物业公司`;
+	const title = `${modeText.value}物业公司`;
 
 	/** 表单组件需要的props */
-	const addFormProps: addForPropertyManagementCompanyAddFormPropsm = {
-		form: cloneDeep(addForm),
-		defaultValues: cloneDeep(addForm),
+	const formProps: PropertyManagementCompanyFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
 	};
 	// 模拟情况：从外部获得值
-	const testEditProps: addForPropertyManagementCompanyAddFormPropsm = {
+	const testEditProps: PropertyManagementCompanyFormProps = {
 		form: {
-			...addForm,
+			...defaultForm,
 			名称: "0011物业",
 			地址: "01星球",
 			电话: "12345667890",
@@ -249,9 +242,14 @@ function openAddDialog({ mode, row }: OpenDialogParams) {
 	};
 
 	/** 弹框组件所需的变量 */
-	const props = addFormProps;
+	const props = isAdd.value //不要照抄，根据业务情况具体分析
+		? formProps
+		: {
+				form: isEdit.value ? testEditProps.form : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
 
-	/** 重置对象 */
+	/** 根据不同模式下 变化的表单默认重置对象 */
 	const defaultValues = props.defaultValues;
 
 	addDialog({
@@ -260,13 +258,13 @@ function openAddDialog({ mode, row }: OpenDialogParams) {
 		props,
 
 		contentRenderer: () =>
-			h(PropertyManagementCompanyAddForm, {
-				ref: PropertyManagementCompanyAddFormInstance,
-				...addFormProps, //不生效：避免类型报错
+			h(PropertyManagementCompanyForm, {
+				ref: PropertyManagementCompanyFormInstance,
+				...formProps, //不生效：避免类型报错
 			}),
 
 		async doBeforeClose({ options, index }) {
-			const formComputed = PropertyManagementCompanyAddFormInstance.value.formComputed;
+			const formComputed = PropertyManagementCompanyFormInstance.value.formComputed;
 			await useDoBeforeClose({ defaultValues, formComputed, index, options });
 		},
 
@@ -276,7 +274,7 @@ function openAddDialog({ mode, row }: OpenDialogParams) {
 				type: "info",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
-					const formComputed = PropertyManagementCompanyAddFormInstance.value.formComputed;
+					const formComputed = PropertyManagementCompanyFormInstance.value.formComputed;
 					await useDoBeforeClose({ defaultValues, formComputed, index, options });
 				},
 			},
@@ -286,7 +284,7 @@ function openAddDialog({ mode, row }: OpenDialogParams) {
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
 					// 手动重置表单
-					PropertyManagementCompanyAddFormInstance.value.plusFormInstance.handleReset();
+					PropertyManagementCompanyFormInstance.value.plusFormInstance.handleReset();
 				},
 			},
 
@@ -295,97 +293,7 @@ function openAddDialog({ mode, row }: OpenDialogParams) {
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// 提交表单时 校验
-					const res = await PropertyManagementCompanyAddFormInstance.value.plusFormInstance.handleSubmit();
-					if (res) {
-						button.btn.loading = true; //加载
-						await testAsync(); //异步函数
-						button.btn.loading = false; //不加载
-						closeDialog(options, index);
-					}
-				},
-			},
-		],
-	});
-}
-
-/** 打开修改弹框 */
-function openEditDialog({ mode, row }: OpenDialogParams) {
-	setMode(mode);
-
-	/** 弹框标题 */
-	const title = `修改物业公司`;
-
-	/** 表单组件需要的props */
-	const editFormProps: addForPropertyManagementCompanyEditFormPropsm = {
-		form: cloneDeep(editForm),
-		defaultValues: cloneDeep(editForm),
-	};
-	// 模拟情况：从外部获得值
-	const testEditProps: addForPropertyManagementCompanyEditFormPropsm = {
-		form: {
-			...editForm,
-			名称: "0011物业",
-			地址: "01星球",
-			电话: "12345667890",
-			公司法人: "东东哥",
-			成立日期: "2024-6-01",
-			地标: "C++大楼",
-		},
-		// @ts-ignore
-		defaultValues: cloneDeep(row),
-	};
-
-	/** 弹框组件所需的变量 */
-	const props = {
-		form: isEdit.value ? testEditProps.form : cloneDeep(row),
-		defaultValues: cloneDeep(row),
-	};
-
-	/** 重置对象 */
-	const defaultValues = props.defaultValues;
-
-	addDialog({
-		...defaultAddDialogParams,
-		title,
-		props,
-
-		contentRenderer: () =>
-			h(PropertyManagementCompanyEditForm, {
-				ref: PropertyManagementCompanyEditFormInstance,
-				...editFormProps, //不生效：避免类型报错
-			}),
-
-		async doBeforeClose({ options, index }) {
-			const formComputed = PropertyManagementCompanyEditFormInstance.value.formComputed;
-			await useDoBeforeClose({ defaultValues, formComputed, index, options });
-		},
-
-		footerButtons: [
-			{
-				label: transformI18n($t("common.buttons.cancel")),
-				type: "info",
-				btnClick: async ({ dialog: { options, index }, button }) => {
-					// console.log(options, index, button);
-					const formComputed = PropertyManagementCompanyEditFormInstance.value.formComputed;
-					await useDoBeforeClose({ defaultValues, formComputed, index, options });
-				},
-			},
-
-			{
-				label: transformI18n($t("common.buttons.reset")),
-				type: "warning",
-				btnClick: ({ dialog: { options, index }, button }) => {
-					// 手动重置表单
-					PropertyManagementCompanyEditFormInstance.value.plusFormInstance.handleReset();
-				},
-			},
-
-			{
-				label: transformI18n($t("common.buttons.submit")),
-				type: "success",
-				btnClick: async ({ dialog: { options, index }, button }) => {
-					// 提交表单时 校验
-					const res = await PropertyManagementCompanyEditFormInstance.value.plusFormInstance.handleSubmit();
+					const res = await PropertyManagementCompanyFormInstance.value.plusFormInstance.handleSubmit();
 					if (res) {
 						button.btn.loading = true; //加载
 						await testAsync(); //异步函数
@@ -407,7 +315,7 @@ function openEditDialog({ mode, row }: OpenDialogParams) {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="openAddDialog({ mode: 'add' })">
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
 					{{ transformI18n($t("common.buttons.add")) }}
 				</ElButton>
 			</template>
@@ -422,7 +330,7 @@ function openEditDialog({ mode, row }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning" @click="openEditDialog({ mode: 'edit', row })">
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
