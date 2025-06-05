@@ -6,6 +6,7 @@ import {
 	modifyStaffPwd,
 	updateRegisterProtocol,
 	updateSystemInfo,
+	removeData,
 } from "./system-management";
 
 describe("系统管理接口测试", () => {
@@ -113,6 +114,25 @@ describe("系统管理接口测试", () => {
 				subSystemTitle: "智慧物业系统",
 				systemSimpleTitle: "HC",
 				systemTitle: "HC小区管理系统",
+			},
+		});
+
+		console.warn("查看简单的 data.value ", printFormat(data.value));
+	});
+
+	it("格式化数据", async () => {
+		const { execute, data } = removeData({
+			onSuccess(data) {
+				console.warn("格式化数据成功", printFormat(data));
+			},
+			onError(error) {},
+		});
+
+		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
+		await execute({
+			data: {
+				communityId: "2024021911282483",
+				password: "admin",
 			},
 		});
 

@@ -95,6 +95,16 @@ export interface UpdateSystemInfoParams {
 }
 
 /**
+ * 格式化数据查询参数
+ */
+export interface RemoveDataParams {
+	/** 小区ID */
+	communityId: string;
+	/** 用户密码 */
+	password: string;
+}
+
+/**
  * 提交配置项修改接口
  * @description
  * 修改小区相关设置项配置
@@ -203,6 +213,26 @@ export function updateSystemInfo<T = string>(options: UseAxiosOptionsJsonVO<T>) 
 				subSystemTitle: "",
 				systemSimpleTitle: "",
 				systemTitle: "",
+			},
+		},
+	});
+}
+
+/**
+ * 格式化数据接口
+ * @description
+ * 格式化指定小区的数据
+ */
+export function removeData<T = string>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsQueryKey, T, RemoveDataParams>({
+		url: "/systemmanage/remove-data",
+		options,
+		httpParamWay: "query",
+		config: {
+			method: "DELETE",
+			data: {
+				communityId: "",
+				password: "",
 			},
 		},
 	});
