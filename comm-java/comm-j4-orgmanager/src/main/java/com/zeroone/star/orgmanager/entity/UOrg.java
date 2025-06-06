@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,8 +18,7 @@ import lombok.Setter;
  * @author zhangdashuai
  * @since 2025-05-21
  */
-@Getter
-@Setter
+@Data
 @TableName("u_org")
 public class UOrg implements Serializable {
 
