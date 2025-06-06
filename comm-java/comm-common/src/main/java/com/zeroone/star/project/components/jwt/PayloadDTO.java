@@ -34,4 +34,9 @@ public class PayloadDTO {
      * 用户拥有的权限
      */
     private List<String> authorities;
+
+    /**
+     * 用户关联的商店ID列表
+     */
+    private List<String> storeIds;
 }

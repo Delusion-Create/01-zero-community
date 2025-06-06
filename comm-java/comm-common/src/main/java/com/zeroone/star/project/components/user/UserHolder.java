@@ -76,6 +76,7 @@ public class UserHolder {
                 .username(userJsonObject.getStr("user_name"))
                 .isEnabled(Convert.toByte(1))
                 .roles(Convert.toList(String.class, userJsonObject.get("authorities")))
+                .storeIds(Convert.toList(String.class, userJsonObject.get("storeIds")))
                 .build();
     }
 

@@ -39,4 +39,9 @@ public class UserDTO {
      */
     private List<String> roles;
 
+    /**
+     * 用户关联的所有商店ID列表（从JWT中获取）
+     */
+    private List<String> storeIds;
+
 }
