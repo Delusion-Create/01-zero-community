@@ -65,4 +65,32 @@ public:
 	}
 };
 
+/**
+ * 业主名称表字段匹配映射
+ */
+class OwnerDetailAcountNameMapper : public Mapper<OwnerDetailDO>
+{
+public:
+	OwnerDetailDO mapper(ResultSet* resultSet) const override
+	{
+		OwnerDetailDO data;
+		data.setOwnerName(resultSet->getString(1));
+		return data;
+	}
+};
+
+/**
+ * 业主名称表字段匹配映射-创建智能指针对象
+ */
+class PtrOwnerDetailAcountNameMapper : public Mapper<PtrOwnerDetailDO>
+{
+public:
+	PtrOwnerDetailDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<OwnerDetailDO>();
+		data->setOwnerName(resultSet->getString(1));
+		return data;
+	}
+};
+
 #endif // !_OWNERDETAILMAPPER_H_

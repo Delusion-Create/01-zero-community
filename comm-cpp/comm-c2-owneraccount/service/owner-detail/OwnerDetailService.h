@@ -33,6 +33,8 @@ public:
 	OwnerDetailPageDTO::Wrapper OwnerDetail_listAll(const OwnerDetailQuery::Wrapper& query);
 	// 保存数据
 	std::string OwnerDetail_add_saveData(const OwnerDetailAddDTO::Wrapper& dto);
+	// 预存-分页查询业主名称
+	OwnerDetailPageDTO::Wrapper OwnerDetail_AccountName_listAll(const OwnerDetailQuery::Wrapper& query);
 	// 撤销
 	std::string OwnerDetail_undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto);
 };

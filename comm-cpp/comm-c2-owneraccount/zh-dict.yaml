@@ -51,6 +51,7 @@
     default-link: 如13111011002
     default-community-id: 如2024022647620054
     summary-query-all: 获取业主账户列表（分页+查询）
+    summary-account-name-query-all: 预存-根据手机号获取业主名称
     mapping-acct-type-2003: 现金账户
     mapping-acct-type-2004: 积分账户
     mapping-acct-type-2005: 优惠券账户

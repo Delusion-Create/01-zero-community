@@ -19,6 +19,18 @@ class OwnerDetailQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, acct_id, ZH_WORDS_GETTER("owneraccount.owner-detail.acct-id"));
 };
 
+/**
+ * 查询业主名称数据传输模型
+ */
+class OwnerDetailAccountNameQuery : public PageQuery
+{
+	// 定义初始化
+	DTO_INIT(OwnerDetailAccountNameQuery, PageQuery);
+
+	// 账户名称
+	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
+};
+
 
 #include OATPP_CODEGEN_END(DTO)
 

@@ -82,6 +82,21 @@ StringJsonVO::Wrapper OwnerDetailController::execAddOwnerDetail(const OwnerDetai
 	return jvo;
 }
 
+OwnerDetailPageJsonVO::Wrapper OwnerDetailController::OwnerDetail_AccountName_execQueryAll(const OwnerDetailQuery::Wrapper& query)
+{
+	// 定义返回数据对象
+	auto jvo = OwnerDetailPageJsonVO::createShared();
+
+	// 定义一个Service
+	OwnerDetailService service;
+	// 查询数据
+	auto result = service.OwnerDetail_listAll(query);
+	// 响应结果
+	jvo->success(result);
+
+	return jvo;
+}
+
 StringJsonVO::Wrapper OwnerDetailController::execUndoOwnerDetail(const OwnerDetailUndoDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 

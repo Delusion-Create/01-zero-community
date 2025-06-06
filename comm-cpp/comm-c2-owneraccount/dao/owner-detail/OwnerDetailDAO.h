@@ -52,6 +52,8 @@ public:
 	int OwnerDetail_add_insert_account_receipt(const OwnerDetailDO& iObj);
 	// 预存操作-在account表中修改数据
 	int OwnerDetail_add_update_account(const OwnerDetailDO& uObj);
+	// 预存操作-查询符合手机号的账户名称
+	int OwnerDetail_add_get_account(const OwnerDetailDO& uObj);
 	// 撤销操作-在account表中修改数据
 	int OwnerDetail_undo_update_account(const OwnerDetailDO& uObj);
 	// 撤销操作-在account_detail表中修改原预存的数据（3003）
