@@ -11,12 +11,16 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Api(tags = "组织管理-数据权限-关联单元")
 @RestController
-@RequestMapping("/j2-orgmanager/data/unit")
+@RequestMapping("/orgmanager/data/unit")
 public class RelatedUnitController implements RelatedUnitApis {
     @Autowired
     private RelatedUnitService relatedUnitService;
@@ -38,16 +42,18 @@ public class RelatedUnitController implements RelatedUnitApis {
         Page<RelatedUnitVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
         return JsonVO.success(relatedUnitService.queryNoRelatedUnitList(page,query));
     }
-    @ApiOperation(value = "添加关联单元",notes = "根据单元id来添加关联单元")
+    @ApiOperation(value = "添加关联单元",notes = "根据数据权限id和单元和楼栋编号来添加关联单元")
     @Override
     @PutMapping("/add-related-unit")
-    public JsonVO<String> addRelatedUnit(RelatedUnitAddDTO RelatedUnitAddDTO) {
-        return JsonVO.success(relatedUnitService.addRelatedUnit(RelatedUnitAddDTO));
+    public JsonVO<String> addRelatedUnit(List<RelatedUnitAddDTO> relatedUnitAddDTOList ) {
+        return JsonVO.success(relatedUnitService.addRelatedUnit(relatedUnitAddDTOList));
     }
-    @ApiOperation(value = "删除关联单元",notes = "根据单元id来删除关联单元")
+    @ApiOperation(value = "删除关联单元",notes = "根据主键id来删除关联单元")
     @Override
     @DeleteMapping("/remove-related-unit")
-    public JsonVO<String> removeRelatedUnit(String dpUnitId) {
+    public JsonVO<String> removeRelatedUnit(
+            @ApiParam(value = "主键ID",required = true, example = "1928087619657793536")
+            String dpUnitId) {
         return JsonVO.success(relatedUnitService.removeRelatedUnit(dpUnitId));
     }
 }

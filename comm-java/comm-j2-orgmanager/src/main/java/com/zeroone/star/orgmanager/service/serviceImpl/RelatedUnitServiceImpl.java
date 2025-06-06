@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Service
 public class RelatedUnitServiceImpl implements RelatedUnitService {
@@ -37,23 +38,26 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     }
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String addRelatedUnit(RelatedUnitAddDTO relatedUnitAddDTO) {
-        LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        String createTimeStr = now.format(formatter);
+    public String addRelatedUnit(List<RelatedUnitAddDTO> relatedUnitAddDTOList) {
+        for (RelatedUnitAddDTO relatedUnitAddDTO : relatedUnitAddDTOList) {
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            String createTimeStr = now.format(formatter);
 
-        relatedUnitAddDTO.setStatusCd("0");
-        relatedUnitAddDTO.setBId("-1");
-        relatedUnitAddDTO.setCreateTime(createTimeStr);
-        String statusCd = "0";
-        String  communityId = relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd);
-        relatedUnitAddDTO.setCommunityId(communityId);
-        String  unitNum = relatedUnitAddDTO.getUnitNum();
-        String  floorNum = relatedUnitAddDTO.getFloorNum();
-        relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum,communityId));
-        relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum,communityId));
-        relatedUnitAddDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
-        relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
+            relatedUnitAddDTO.setStatusCd("0");
+            relatedUnitAddDTO.setBId("-1");
+            relatedUnitAddDTO.setCreateTime(createTimeStr);
+            String statusCd = "0";
+            String  communityId = relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd);
+            relatedUnitAddDTO.setCommunityId(communityId);
+            String  unitNum = relatedUnitAddDTO.getUnitNum();
+            String  floorNum = relatedUnitAddDTO.getFloorNum();
+            relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum,communityId));
+            relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum,communityId));
+            relatedUnitAddDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
+            relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
+        }
+
         return "";
     }
     @Transactional(rollbackFor = Exception.class)

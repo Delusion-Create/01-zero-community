@@ -7,12 +7,14 @@ import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.NoRelatedUnitQ
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQuery;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 
+import java.util.List;
+
 public interface RelatedUnitService {
     PageDTO<RelatedUnitVO> queryRelatedUnitList(Page<RelatedUnitVO> page, RelatedUnitQuery query);
 
     PageDTO<RelatedUnitVO> queryNoRelatedUnitList(Page<RelatedUnitVO> page,NoRelatedUnitQuery query);
 
-    String addRelatedUnit(RelatedUnitAddDTO relatedUnitAddDTO);
+    String addRelatedUnit(List<RelatedUnitAddDTO> relatedUnitAddDTOList);
 
     String removeRelatedUnit(String dpUnitId);
 }

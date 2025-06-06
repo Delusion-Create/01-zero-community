@@ -10,6 +10,8 @@ import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import java.util.List;
+
 /**
  * 关联单元接口
  * @author 噤玥
@@ -33,11 +35,11 @@ public interface RelatedUnitApis {
     /**
      * 添加关联单元
      *
-     * @param  RelatedUnitAddDTO 添加数据对象
+     * @param  RelatedUnitAddDTOList 添加数据对象
      * @return 添加结果
      */
 
-    JsonVO<String> addRelatedUnit(RelatedUnitAddDTO RelatedUnitAddDTO);
+    JsonVO<String> addRelatedUnit(List<RelatedUnitAddDTO> RelatedUnitAddDTOList);
 
     /**
      * 删除关联单元
