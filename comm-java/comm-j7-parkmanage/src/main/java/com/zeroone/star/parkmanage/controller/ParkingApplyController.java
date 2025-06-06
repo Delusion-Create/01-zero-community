@@ -24,7 +24,7 @@ import javax.annotation.Resource;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/parking-apply")
+@RequestMapping("/j7-park/park-manage/parking-apply")
 @Api(tags = "车位申请")
 public class ParkingApplyController implements ParkingApplyApis {
     @Resource
