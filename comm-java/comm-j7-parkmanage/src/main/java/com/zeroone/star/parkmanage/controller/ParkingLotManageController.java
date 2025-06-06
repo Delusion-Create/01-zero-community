@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/parking-lot-manage")
+@RequestMapping("/j7-park/park-manage/parking-lot-manage")
 @Api(tags = "停车场管理")
 @RequiredArgsConstructor
 public class ParkingLotManageController implements ParkingLotManageApis {

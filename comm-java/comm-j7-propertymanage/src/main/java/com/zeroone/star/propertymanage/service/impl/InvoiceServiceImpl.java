@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.components.fastdfs.FastDfsFileInfo;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -189,11 +190,11 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                         .applyId(invoicePhotoUploadDTO.getApplyId())
                         .eventType(InvoiceEventCreateDTO.STATE_UPLOAD)
                         .remark("上传发票")
-                        //Todo:生产环境开发时去掉注释
-                        //.createUserId(new UserHolder().getCurrentUser().getId().toString())
-                        //.createUserName(new UserHolder().getCurrentUser().getUsername())
-                        .createUserId("111")
-                        .createUserName("UserName")
+                        //生产环境开发时通过上下文获取Id和Name
+                        .createUserId(new UserHolder().getCurrentUser().getId().toString())
+                        .createUserName(new UserHolder().getCurrentUser().getUsername())
+                        //.createUserId("111")
+                        //.createUserName("UserName")
                         .communityId(invoicePhotoUploadDTO.getCommunityId())
                         .createTime(new Date())
                         .statusCd("0")
@@ -286,11 +287,11 @@ public class InvoiceServiceImpl extends ServiceImpl<InvoiceMapper, Invoice> impl
                 .remark(requestParam.getRemark())
                 .eventType(requestParam.getEventType())
                 .communityId(requestParam.getCommunityId())
-                //Todo:生产环境开发时去掉注释
-                //.createUserId(new UserHolder().getCurrentUser().getId().toString())
-                //.createUserName(new UserHolder().getCurrentUser().getUsername())
-                .createUserId("111")
-                .createUserName("UserName")
+                //生产环境开发时通过上下文获取Id和Name
+                .createUserId(new UserHolder().getCurrentUser().getId().toString())
+                .createUserName(new UserHolder().getCurrentUser().getUsername())
+                //.createUserId("111")
+                //.createUserName("UserName")
                 .createTime(new Date())
                 .statusCd("0")
                 .build();

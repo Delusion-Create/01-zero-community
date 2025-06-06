@@ -58,7 +58,7 @@ import java.time.format.DateTimeFormatter;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/owner-vehicle")
+@RequestMapping("/j7-park/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 @Slf4j
 public class OwnerVehicleController implements OwnerVehicleApis {

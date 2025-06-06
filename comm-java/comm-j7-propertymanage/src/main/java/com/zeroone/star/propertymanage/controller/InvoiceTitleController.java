@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/property-manage/invoice-title")
+@RequestMapping("/j7-property/property-manage/invoice-title")
 @Api(tags = "发票抬头")
 public class InvoiceTitleController implements InvoiceTitleApis {
     @Autowired
