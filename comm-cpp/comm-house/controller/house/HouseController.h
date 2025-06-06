@@ -55,7 +55,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 3.2 定义新增接口处理
-	ENDPOINT(API_M_POST, "/addhouse", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/add-house", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));
 	}
@@ -63,13 +63,13 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.controller.update.summary"), modifyHouse, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/modifyHouse", modifyHouse, BODY_DTO(HouseDTO::Wrapper, dto), execModifyHouse(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/modify-house", modifyHouse, BODY_DTO(HouseDTO::Wrapper, dto), execModifyHouse(dto, authObject->getPayload()));
 
 
     // 3.1 定义删除接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.controller.delete.summary"), removeHouse, ListJsonVO<String>::Wrapper);
     // 3.2 定义删除接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/delete", removeHouse, BODY_DTO(List<String>, room_id), execRemoveHouse(room_id));
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/delete-house", removeHouse, BODY_DTO(List<String>, room_id), execRemoveHouse(room_id));
 
 private:
     // 3.3 演示ID查询数据

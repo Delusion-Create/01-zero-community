@@ -44,6 +44,10 @@ public:
         data.setState(resultSet->getString("state"));
         data.setRoomType(resultSet->getString("room_type"));
         data.setRoomArea(resultSet->getDouble("room_area"));
+        data.setSection(resultSet->getDouble("section"));
+        data.setApartment(resultSet->getString("apartment"));
+        // data.setCreateTime(resultSet->getString("create_time"));
+        data.setRoomRent(resultSet->getDouble("room_rent"));
         return data;
     }
 };
@@ -69,7 +73,10 @@ public:
         data->setState(resultSet->getString("state"));
         data->setRoomType(resultSet->getString("room_type"));
         data->setRoomArea(resultSet->getDouble("room_area"));
-
+		data->setSection(resultSet->getDouble("section"));
+		data->setApartment(resultSet->getString("apartment"));
+        //data->setCreateTime(resultSet->getString("create_time"));
+		data->setRoomRent(resultSet->getDouble("room_rent"));
         return data;
     }
 };
