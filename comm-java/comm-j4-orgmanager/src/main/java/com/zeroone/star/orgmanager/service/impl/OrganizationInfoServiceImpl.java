@@ -25,8 +25,7 @@ public class OrganizationInfoServiceImpl implements OrganizationInfoService {
 
     public List<ClassOrganizationVO> getOrganizationTree() throws Exception {
         //  获取当前用户的userid
-        String userId = "30518939884421922816";
-        //String userId = String.valueOf(userHolder.getCurrentUser().getId());
+        String userId = String.valueOf(userHolder.getCurrentUser().getId());
         // 根据orgId查询组织树信息
         List<UOrg> organizationList = organizationInfoMapper.selectOrganizationTreeByOrgId(userId);
         if (organizationList == null || organizationList.isEmpty()) {
@@ -39,14 +38,6 @@ public class OrganizationInfoServiceImpl implements OrganizationInfoService {
         );
 
         List<ClassOrganizationVO> results = list2Tree(organizationList);
-
-        System.out.println("=======================================================================");
-        for (ClassOrganizationVO uOrg : results) {
-            System.out.println("转换后的数据: " + uOrg.getOrgId()
-                    + " | 父ID: " + uOrg.getParentOrgId()
-                    + " | 层级: " + uOrg.getOrgLevel());
-        }
-        System.out.println("=======================================================================");
         return results;
     }
 
