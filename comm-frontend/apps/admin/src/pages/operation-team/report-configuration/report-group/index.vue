@@ -8,6 +8,10 @@ definePage({
 
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
+import { type ReportGroupFormProps, defaultForm } from "./components/form";
+import ReportGroupForm from "./components/form.vue";
+
+const reportGroupFormInstance = ref<InstanceType<typeof ReportGroupForm> | null>(null);
 
 interface 报表组_列表数据 {
 	组ID: string;
@@ -54,7 +58,7 @@ const columns = ref<TableColumnList>([
 		width: 200,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 200,
 		fixed: "right",
 		slot: "operation",
@@ -84,7 +88,7 @@ async function handleCurrentPageChange(currentPage: number) {
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
-	columns: [],
+	columns: columns.value,
 	pagination: pagination.value,
 });
 
@@ -150,6 +154,91 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: Mode;
+	row?: 报表组_列表数据;
+}
+
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
+
+/** 打开弹框 */
+function openDialog({ mode, row }: OpenDialogParams) {
+	setMode(mode);
+	const title = `${modeText.value}报表组`;
+
+	const formProps: ReportGroupFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const props = isAdd.value
+		? formProps
+		: {
+				form: isEdit.value ? { ...defaultForm } : cloneDeep(row),
+				defaultValues: cloneDeep(row),
+			};
+
+	const defaultValues = props.defaultValues;
+
+	addDialog({
+		...defaultAddDialogParams,
+		title,
+		props,
+		contentRenderer: () =>
+			h(ReportGroupForm, {
+				ref: reportGroupFormInstance,
+				...formProps,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = reportGroupFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index } }) => {
+					const formComputed = reportGroupFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+				},
+			},
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: () => {
+					reportGroupFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await reportGroupFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
+	});
+}
 </script>
 
 <template>
@@ -158,11 +247,12 @@ async function handleSearch() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
+				<ElButton type="primary" @click="openDialog({ mode: 'add' })">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore -->
 				<PureTable
 					:="pureTableProps"
 					:columns="dynamicColumns"
@@ -171,8 +261,12 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
+						<ElButton type="danger">
+							{{ transformI18n($t("common.buttons.del")) }}
+						</ElButton>
 					</template>
 				</PureTable>
 			</template>
