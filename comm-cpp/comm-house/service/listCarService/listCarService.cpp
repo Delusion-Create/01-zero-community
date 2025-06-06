@@ -24,7 +24,7 @@ CarPageDTO::Wrapper listCarService::listAll(const CarQuery::Wrapper& query)
 	for (CarDO sub : result)
 	{
 		auto dto = CarDTO::createShared();
-		if (sub.getState() == "zc")
+		/*if (sub.getState() == "zc")
 		{
 			sub.setState(ZH_WORDS_GETTER("cardao.mstate"));
 		}
@@ -59,8 +59,8 @@ CarPageDTO::Wrapper listCarService::listAll(const CarQuery::Wrapper& query)
 		else if (sub.getCar_type() == "9903")
 		{
 			sub.setCar_type(ZH_WORDS_GETTER("cardao.D"));
-		}
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, car_num,Car_num, member_car_num,Member_car_num,room_num,Room_num, lease_type,Lease_type,car_type,Car_type,car_color,Car_color,name,Name,num,Num, valid_time,Valid_time,state,State,remark,Remark);
+		}*/
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, car_num,Car_num, lease_type,Lease_type,car_type,Car_type,car_color,Car_color,name,Name,num,Num, valid_time,Valid_time);
 		pages->addData(dto);
 	}
 	return pages;

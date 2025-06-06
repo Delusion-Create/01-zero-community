@@ -152,6 +152,8 @@ car:
   remark: 备注
 owner:
  field:
+  member_name: 业主成员名称
+  member_link: 业主成员联系方式
   id: 业主id
   face: 业主人脸
   img-url: 图片src

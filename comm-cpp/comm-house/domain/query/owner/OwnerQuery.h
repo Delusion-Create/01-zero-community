@@ -19,7 +19,10 @@ class OwnerQuery : public PageQuery
 	API_DTO_FIELD_DEFAULT(String, id_card, ZH_WORDS_GETTER("owner.field.id_card"));
 	//联系方式
 	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owner.field.link"));
-	
+	//业主成员姓名
+	API_DTO_FIELD_DEFAULT(String, member_name, ZH_WORDS_GETTER("owner.field.member_name"));
+	//业主成员联系方式
+	API_DTO_FIELD_DEFAULT(String, member_link, ZH_WORDS_GETTER("owner.field.member_link"));
 };
 
 
