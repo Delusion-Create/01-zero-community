@@ -120,6 +120,32 @@ int OwnerDetailDAO::OwnerDetail_add_update_account(const OwnerDetailDO& uObj)
 	);
 }
 
+std::string OwnerDetailDAO::OwnerDetail_queryConditionBuilder_AccountName(const OwnerDetailAccountNameQuery::Wrapper& query, SqlParams& params)
+{
+	stringstream sqlCondition;
+	sqlCondition << " WHERE 1=1";
+	// 账户编号
+	if (query->link) {
+
+		sqlCondition << " AND link=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
+	}
+	return sqlCondition.str();
+}
+
+std::list<OwnerDetailAccountNameDO> OwnerDetailDAO::OwnerDetail_add_get_account(const OwnerDetailAccountNameQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT acct_name FROM account";
+	// 构建查询条件
+	sql += OwnerDetail_queryConditionBuilder_AccountName(query, params);
+	OwnerDetailAccountNameMapper mapper;
+	return sqlSession->executeQuery<OwnerDetailAccountNameDO>(sql, mapper, params);
+
+}
+
+
+
 int OwnerDetailDAO::OwnerDetail_undo_update_account(const OwnerDetailDO& uObj)
 {
 	string sql = 

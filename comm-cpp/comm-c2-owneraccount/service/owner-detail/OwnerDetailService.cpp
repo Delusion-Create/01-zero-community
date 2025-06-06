@@ -156,39 +156,23 @@ std::string OwnerDetailService::OwnerDetail_add_saveData(const OwnerDetailAddDTO
 	return dao_ar.OwnerDetail_add_insert_account_receipt(data_ar) == 1 ? data_ar.getArId() : "";
 }
 
-OwnerDetailPageDTO::Wrapper OwnerDetailService::OwnerDetail_AccountName_listAll(const OwnerDetailQuery::Wrapper& query)
+OwnerDetailAccountNamePageDTO::Wrapper OwnerDetailService::listAllAccountNameByLink(const OwnerDetailAccountNameQuery::Wrapper& query)
 {
-
 	// 构建返回对象
-	auto pages = OwnerDetailPageDTO::createShared();
-	pages->pageIndex = query->pageIndex;
-	pages->pageSize = query->pageSize;
-
-	// 查询数据总条数
+	auto pages = OwnerDetailAccountNamePageDTO::createShared();
 	OwnerDetailDAO dao;
-	uint64_t count = dao.OwnerDetail_AccountName_count(query);
-	if (count <= 0)
-	{
-		return pages;
-	}
-
-	// 分页查询数据
-	pages->total = count;
-	pages->calcPages();
-	list<OwnerDetailDO> result = dao.OwnerDetail_AccoountName_selectWithPage(query);
-
+	list<OwnerDetailAccountNameDO> result = dao.OwnerDetail_add_get_account(query);
 	// 将DO转换成DTO
-	for (OwnerDetailDO sub : result)
+	for (OwnerDetailAccountNameDO sub : result)
 	{
-		auto dto = OwnerDetailGetDTO::createShared();
+		auto dto = OwnerDetailAccountNameDTO::createShared();
 		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, owner_name, OwnerName);
-
 		pages->addData(dto);
 	}
-
 	return pages;
-
 }
+
+
 
 std::string OwnerDetailService::OwnerDetail_undo_saveData(const OwnerDetailUndoDTO::Wrapper& dto)
 {

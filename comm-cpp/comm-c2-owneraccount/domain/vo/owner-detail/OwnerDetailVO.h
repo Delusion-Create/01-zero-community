@@ -23,6 +23,22 @@ class OwnerDetailPageJsonVO : public JsonVO<OwnerDetailPageDTO::Wrapper>
 	DTO_INIT(OwnerDetailPageJsonVO, JsonVO<OwnerDetailPageDTO::Wrapper>);
 };
 
+/**
+ * 业主名称（预存）显示JsonVO对象，用于响应给客户端
+ */
+class OwnerDetailAccountNameJsonVO : public JsonVO<OwnerDetailAccountNameDTO::Wrapper>
+{
+	DTO_INIT(OwnerDetailAccountNameJsonVO, JsonVO<OwnerDetailAccountNameDTO::Wrapper>);
+};
+
+/**
+ * 业主名称（预存）分页显示JsonVO对象，用于响应给客户端
+ */
+class OwnerDetailAccountNamePageJsonVO : public JsonVO<OwnerDetailAccountNamePageDTO::Wrapper>
+{
+	DTO_INIT(OwnerDetailAccountNamePageJsonVO, JsonVO<OwnerDetailAccountNamePageDTO::Wrapper>);
+};
+
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_OWNERDETAILVO_H_

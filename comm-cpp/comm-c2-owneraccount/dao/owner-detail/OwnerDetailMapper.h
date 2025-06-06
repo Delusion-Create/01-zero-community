@@ -68,12 +68,12 @@ public:
 /**
  * 业主名称表字段匹配映射
  */
-class OwnerDetailAcountNameMapper : public Mapper<OwnerDetailDO>
+class OwnerDetailAccountNameMapper : public Mapper<OwnerDetailAccountNameDO>
 {
 public:
-	OwnerDetailDO mapper(ResultSet* resultSet) const override
+	OwnerDetailAccountNameDO mapper(ResultSet* resultSet) const override
 	{
-		OwnerDetailDO data;
+		OwnerDetailAccountNameDO data;
 		data.setOwnerName(resultSet->getString(1));
 		return data;
 	}
@@ -82,12 +82,12 @@ public:
 /**
  * 业主名称表字段匹配映射-创建智能指针对象
  */
-class PtrOwnerDetailAcountNameMapper : public Mapper<PtrOwnerDetailDO>
+class PtrOwnerDetailAccountNameMapper : public Mapper<PtrOwnerDetailAccountNameDO>
 {
 public:
-	PtrOwnerDetailDO mapper(ResultSet* resultSet) const override
+	PtrOwnerDetailAccountNameDO mapper(ResultSet* resultSet) const override
 	{
-		auto data = std::make_shared<OwnerDetailDO>();
+		auto data = std::make_shared<OwnerDetailAccountNameDO>();
 		data->setOwnerName(resultSet->getString(1));
 		return data;
 	}

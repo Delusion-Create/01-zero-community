@@ -119,14 +119,12 @@ class OwnerDetailPageDTO : public PageDTO<OwnerDetailGetDTO::Wrapper>
 /**
 * 业主名称获取（条件+分页）传输模型
 */
-class OwnerDetailAccoountNameGetDTO : public oatpp::DTO
+class OwnerDetailAccountNameDTO : public oatpp::DTO
 {
-	DTO_INIT(OwnerDetailAccoountNameGetDTO, DTO);
+	DTO_INIT(OwnerDetailAccountNameDTO, DTO);
 
 	// 账户名称
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
-	// 业主手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"));
 
 };
 
@@ -134,9 +132,9 @@ class OwnerDetailAccoountNameGetDTO : public oatpp::DTO
 /**
  * 业主名称分页传输对象
  */
-class OwnerDetailAccountNamePageDTO : public PageDTO<OwnerDetailAccoountNameGetDTO::Wrapper>
+class OwnerDetailAccountNamePageDTO : public PageDTO<OwnerDetailAccountNameDTO::Wrapper>
 {
-	DTO_INIT(OwnerDetailAccountNamePageDTO, PageDTO<OwnerDetailAccoountNameGetDTO::Wrapper>);
+	DTO_INIT(OwnerDetailAccountNamePageDTO, PageDTO<OwnerDetailAccountNameDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)

@@ -29,6 +29,8 @@ class OwnerDetailAccountNameQuery : public PageQuery
 
 	// 账户名称
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("owneraccount.owner-detail.owner-name"));
+	// 手机号
+	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("owneraccount.owner-detail.link"));
 };
 
 

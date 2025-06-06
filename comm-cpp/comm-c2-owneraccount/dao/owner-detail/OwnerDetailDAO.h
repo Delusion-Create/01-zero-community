@@ -40,6 +40,7 @@ private:
 	//************************************
 	inline std::string OwnerDetail_queryConditionBuilder_count(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
 	inline std::string OwnerDetail_queryConditionBuilder_select(const OwnerDetailQuery::Wrapper& query, SqlParams& params);
+	inline std::string OwnerDetail_queryConditionBuilder_AccountName(const OwnerDetailAccountNameQuery::Wrapper& query, SqlParams& params);
 
 public:
 	// 统计数据条数
@@ -53,7 +54,7 @@ public:
 	// 预存操作-在account表中修改数据
 	int OwnerDetail_add_update_account(const OwnerDetailDO& uObj);
 	// 预存操作-查询符合手机号的账户名称
-	int OwnerDetail_add_get_account(const OwnerDetailDO& uObj);
+	std::list<OwnerDetailAccountNameDO> OwnerDetail_add_get_account(const OwnerDetailAccountNameQuery::Wrapper& query);
 	// 撤销操作-在account表中修改数据
 	int OwnerDetail_undo_update_account(const OwnerDetailDO& uObj);
 	// 撤销操作-在account_detail表中修改原预存的数据（3003）

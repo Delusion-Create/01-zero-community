@@ -98,4 +98,21 @@ public:
 
 // 给OwnerDetailDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<OwnerDetailDO> PtrOwnerDetailDO;
+
+/**
+ * 业主名称数据库实体类
+ */
+class OwnerDetailAccountNameDO
+{
+	// 账户名称
+	CC_SYNTHESIZE(string, owner_name, OwnerName);
+
+public:
+	OwnerDetailAccountNameDO() {
+		owner_name = "";
+	}
+};
+
+// 给OwnerDetailAccountNameDO智能指针设定一个别名方便使用
+typedef std::shared_ptr<OwnerDetailAccountNameDO> PtrOwnerDetailAccountNameDO;
 #endif // !_OWNERDETAILDO_H_
