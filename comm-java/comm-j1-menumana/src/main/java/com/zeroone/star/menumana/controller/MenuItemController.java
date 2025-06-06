@@ -33,7 +33,7 @@ public class MenuItemController implements MenuItemApis {
 
     @Override
     @ApiOperation(value = "获取菜单列表（条件+分页）")
-    @GetMapping("get-menulist")
+    @PostMapping("get-menulist")
     public JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(@Validated @RequestBody MenuItemQuery query) {
         if(query.getPageIndex()<1 || query.getPageSize()<1){
             return JsonVO.fail(null);

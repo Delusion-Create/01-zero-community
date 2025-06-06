@@ -1,6 +1,8 @@
 package com.zeroone.star.menumana.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.menumana.entity.MenuItem;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.AddMenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.DeleteMenuItemDTO;
@@ -32,4 +34,13 @@ public interface MenuItemMapper extends BaseMapper<MenuItem> {
 //    Integer updateMenuItem(ModifyMenuItemDTO modifyMenuItemDTO);
       @Select("select * from m_menu where name = #{name}")
       MenuItem selectByName(String name);
+
+      @Select("SELECT m.name AS menuName,mg.name AS groupName,m_id,st.name AS storeType,url,m.seq,m.is_show " +
+              "FROM m_menu m " +
+              "JOIN m_menu_group mg ON m.g_id = mg.g_id " +
+              "JOIN store_type st ON mg.store_type = st.store_type_cd "+
+              "where mg.name=#{groupName} and m.name like CONCAT('%',#{menuName},'%') "+
+              "ORDER BY m.seq ASC"
+      )
+      Page<MenuItem> pageQuery(Page<?>page,String groupName, String menuName);
 }

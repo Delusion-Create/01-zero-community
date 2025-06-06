@@ -21,25 +21,15 @@ import java.util.List;
  */
 @Mapper(componentModel = "spring")
 public interface MSMenuItemMapper {
-    @Mappings({
-           @Mapping(source = "statusCd",target = "status") ,
-            @Mapping(source = "createTime",target = "createTime",qualifiedByName = "dateToString")
-    })
+
     MenuItemDTO doToDTO(MenuItem menuItem);
 
-    @Mappings({
-            @Mapping(source = "status",target = "statusCd") ,
-            @Mapping(source = "createTime",target = "createTime",qualifiedByName = "stringToDate")
-    })
+
     MenuItem dtoToDo(MenuItemDTO dto);
 
     MenuItem addDtoTODo(AddMenuItemDTO dto);
 
-    //List<MenuItem> deleteDtoTODo(DeleteMenuItemDTO dto);
-
-        @Mapping(source = "status",target = "statusCd")
     MenuItem modifyDtoTODo(ModifyMenuItemDTO dto);
-
 
     List<MenuItemDTO> doToDTO(List<MenuItem> menuItems);
 
