@@ -30,6 +30,10 @@ class TaskListDO
 	CC_SYNTHESIZE(string, stateName, StateName);
 	// 报修内容
 	CC_SYNTHESIZE(string, context, Context);
+	// 维修类型中文映射
+	CC_SYNTHESIZE(string, maintenanceTypeTxt, MaintenanceTypeTxt);
+	// 状态中文映射
+	CC_SYNTHESIZE(string, stateTxt, StateTxt);
 public:
 	TaskListDO() 
 	{
