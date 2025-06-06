@@ -35,17 +35,15 @@ public class MpConfig {
             public void insertFill(MetaObject metaObject) {
                 // 插入时填充
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
-                if (metaObject.getOriginalObject() instanceof NotePadDetail || metaObject.getOriginalObject() instanceof NotePad){
-                    try {
-                        String username = uh.getCurrentUser().getUsername();
-                        String userId = uh.getCurrentUser().getId() + "";
-                        this.strictInsertFill(metaObject, "createUserName", String.class, username);
-                        this.strictInsertFill(metaObject, "createUserId", String.class, userId);
+                try {
+                    String username = uh.getCurrentUser().getUsername();
+                    String userId = uh.getCurrentUser().getId() + "";
+                    this.strictInsertFill(metaObject, "createUserName", String.class, username);
+                    this.strictInsertFill(metaObject, "createUserId", String.class, userId);
 
-                        this.strictInsertFill(metaObject, "createBy", String.class, uh.getCurrentUser().getUsername());
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
+                    this.strictInsertFill(metaObject, "createBy", String.class, uh.getCurrentUser().getUsername());
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
 
