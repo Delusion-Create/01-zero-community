@@ -64,10 +64,14 @@ std::list<CarDO> selectCarDAO::selectWithPage(const CarQuery::Wrapper& query)
 		owner_car.car_type,
 		owner_car.car_color,
 		CONCAT(d.`name`,'(', d.link, ')'),
-		CONCAT(c.num, '停车场-', parking_space.num, '车位') AS num,
+		c.num, 
 		CONCAT(owner_car.start_time, '-', owner_car.end_time) AS valid_time,
-		owner_car.state,
+		CASE
+			WHEN owner_car.end_time < NOW() THEN 'zc'
+			WHEN owner_car.end_time >=NOW() THEN 'dq'
+		END AS state,
 		owner_car.remark,
+		parking_space.num,
 		owner_car.create_time
 		FROM owner_car
 		LEFT JOIN parking_space  ON owner_car.ps_id = parking_space.ps_id
@@ -78,9 +82,10 @@ std::list<CarDO> selectCarDAO::selectWithPage(const CarQuery::Wrapper& query)
 		LEFT JOIN(SELECT main.car_id, COUNT(mem.member_id) AS member_car_num FROM owner_car main INNER JOIN owner_car mem ON main.car_id = mem.member_id  AND mem.status_cd = '0' WHERE main.car_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.car_id) member ON member.car_id = owner_car.car_id)";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
-	//cout << sql << endl;
+	
 	// 构建排序语句
 	sql += " ORDER BY owner_car.create_time DESC ";
+	//cout << sql << endl;
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 

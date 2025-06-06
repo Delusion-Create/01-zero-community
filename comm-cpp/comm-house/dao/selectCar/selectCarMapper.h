@@ -22,7 +22,8 @@ public:
 		data.setCar_type(resultSet->getString(5));
 		data.setCar_color(resultSet->getString(6));
 		data.setName(resultSet->getString(7));
-		data.setNum(resultSet->getString(8));
+		std::string num = resultSet->getString(8) + ZH_WORDS_GETTER("cardao.area") + resultSet->getString(12) + ZH_WORDS_GETTER("cardao.place");
+		data.setNum(num);
 		data.setValid_time(resultSet->getString(9));
 		data.setState(resultSet->getString(10));
 		data.setRemark(resultSet->getString(11));
@@ -42,7 +43,8 @@ public:
 		data->setCar_type(resultSet->getString(5));
 		data->setCar_color(resultSet->getString(6));
 		data->setName(resultSet->getString(7));
-		data->setNum(resultSet->getString(8));
+		std::string num = resultSet->getString(8) + ZH_WORDS_GETTER("cardao.area") + resultSet->getString(12) + ZH_WORDS_GETTER("cardao.place");
+		data->setNum(num);
 		data->setValid_time(resultSet->getString(9));
 		data->setState(resultSet->getString(10));
 		data->setRemark(resultSet->getString(11));

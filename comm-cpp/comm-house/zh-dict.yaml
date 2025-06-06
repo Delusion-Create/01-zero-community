@@ -172,5 +172,16 @@ owner:
   amount_owed: 欠费
  get:
   summary: 获取业主列表
-
+cardao:
+ mstate: 正常
+ nstate: 到期
+ H: 月租车
+ S: 出售车
+ I: 内部车
+ NM: 免费车
+ J: 家用小汽车
+ K: 客车
+ D: 货车
+ area: 停车场
+ place: 号车位
 
