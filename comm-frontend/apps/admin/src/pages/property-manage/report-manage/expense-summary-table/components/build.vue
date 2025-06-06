@@ -1,5 +1,5 @@
 <template>
-	<div class="echart" id="mychart" :style="myChartStyle"></div>
+	<div class="echart" id="build" :style="myChartStyle"></div>
 </template>
 
 <script>
@@ -53,7 +53,7 @@ export default {
 					},
 				],
 			};
-			const myChart = echarts.init(document.getElementById("mychart"));
+			const myChart = echarts.init(document.getElementById("build"));
 			myChart.setOption(mulColumnZZTData);
 			//随着屏幕大小调节图表
 			window.addEventListener("resize", () => {

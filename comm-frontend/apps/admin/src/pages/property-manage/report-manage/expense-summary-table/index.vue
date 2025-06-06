@@ -10,7 +10,7 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
 import build from "./components/build.vue";
-// import payment from "./components/payment.vue";
+import payment from "./components/payment.vue";
 
 interface 报表管理_费用汇总表 {
 	总户数: string;
@@ -280,7 +280,7 @@ async function handleSearch() {
 		</PureTableBar>
 
 		<div>楼栋收费率统计柱状图<build /></div>
-		<!-- <div>费用项收费率统计柱状图<payment /></div> -->
+		<div>费用项收费率统计柱状图<payment /></div>
 	</section>
 </template>
 
