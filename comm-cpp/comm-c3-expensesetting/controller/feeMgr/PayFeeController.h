@@ -36,7 +36,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"), "", true);
 	}
 
-	ENDPOINT(API_M_GET, "/expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType), API_HANDLER_AUTH_PARAME) {
 
 		API_HANDLER_RESP_VO(execQueryChargeItem(community_id, feeType));
 	}
@@ -59,7 +59,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "deduct_from", ZH_WORDS_GETTER("feeMgr.field.deduct_from"), "", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/expensesetting/query-feeitem-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-feeitem-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, PayFeeQuery, queryParams);
 		// 呼叫执行函数响应结果

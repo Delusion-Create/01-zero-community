@@ -33,7 +33,7 @@ public://定义接口
 
     }
     // 3.2 定义分页查询接口处理
-    ENDPOINT(API_M_GET, "/expensesetting/query-discount-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-discount-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         // 解析查询参数为Query领域模型
         API_HANDLER_QUERY_PARAM(query, FeeMgrQuery, queryParams);
         // 呼叫执行函数响应结果
@@ -47,17 +47,17 @@ public://定义接口
     // 3.1 定义新增接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/insert.post.summary"), additemlog, FeeMgrJsonVO::Wrapper);
     // 3.2 定义新增接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/expensesetting/insert-discount", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/c3-feemanagement/expensesetting/insert-discount", additemlog, BODY_DTO(FeeMgrAddDTO::Wrapper, dto), execAdditemlog(dto, authObject->getPayload()));
 
     // 3.1 定义删除接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/delete.delete.summary"), removeSample, FeeMgrJsonVO::Wrapper);
     // 3.2 定义删除接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/expensesetting/delete-discount", removeSample, BODY_DTO(FeeMgrDeleteDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
+    API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c3-feemanagement/expensesetting/delete-discount", removeSample, BODY_DTO(FeeMgrDeleteDTO::Wrapper, dto), execRemoveitem(dto, authObject->getPayload()));
 
     //test:定义获取费用项基础信息接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/FeeMgr/getFeeItemInfo.get.summary"), getFeeItemInfo, FeeMgrJsonVO::Wrapper);
 	//test:定义获取费用项基础信息接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/expensesetting/query-feeiteminfo", getFeeItemInfo, BODY_DTO(FeeMgrGetDTO::Wrapper, dto), execGetFeeItemInfo(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c3-feemanagement/expensesetting/query-feeiteminfo", getFeeItemInfo, BODY_DTO(FeeMgrGetDTO::Wrapper, dto), execGetFeeItemInfo(dto, authObject->getPayload()));
 
 
 

@@ -168,7 +168,7 @@ if(DEFINED UNIT_TEST)
 	add_subdirectory ("arch-tests")
 endif()
 # 这是示例模块，后期可以不编译它
-add_subdirectory ("arch-demo")
+#add_subdirectory ("arch-demo")
 # 在后面添加你的模块
 add_subdirectory ("comm-c3-sitemanagement")
 add_subdirectory ("comm-c3-expensesetting")

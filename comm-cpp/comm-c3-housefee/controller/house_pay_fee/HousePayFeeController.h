@@ -39,7 +39,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "config_id", ZH_WORDS_GETTER("house_fee.add.config_id"), "92202305221013595234000152", true);
 	}
 	/*eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpdGllcyI6WyJTVVBFUl9BRE1JTiJdLCJleHAiOjE3NDkxOTYyMjYsImlkIjoiMSIsInVzZXJfbmFtZSI6InJvdW1pb3UifQ.jSt8mooUq2LRukoGaAxq2bNXqQQJf6myBAo_yeLewbeYxXGOxhsG1ae-2nxDBed4TKHnGLB5W_-hQMe1rIdwpu_lrUFK1lAjzYSNYqr_EzSxDQYPCom8mKOiIwtLNv7UFtMRk91jHWXO7tNt4LzE3Hes6CGF0V9gOVS1T0H7F2FWOiG7_7o_5zaJ4EDK8L3hBeycwYTLqUAf8qFQ60-uDVRvwlt7w4MG69uJitRWt6O92KvKaOnnswmILN0QKU33160XZy9uGCCOCzX_x-_wvHCYL5K1VdHQji8K2vPxuMUSZYlgaZ0pA8PI4jxH9LFc7IhwkTtUI83sZ4n2W6Pohg*/
-	ENDPOINT(API_M_POST, "/housefee/add-housefee", addHouseFee, BODY_DTO(AddHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_POST, "/c3-feemanagement/housefee/add-housefee", addHouseFee, BODY_DTO(AddHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
 	{
 		auto vo = Int32JsonVO::createShared();
 		vo->fail(0);
@@ -78,7 +78,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("house_fee.modify.end_time"), "2025-05-21 0 23:59:59", true);
 
 	}
-	ENDPOINT(API_M_POST, "/housefee/modify-housefee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c3-feemanagement/housefee/modify-housefee", modifyHouseFee, BODY_DTO(ModifyHouseFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		auto payload = std::make_shared<PayloadDTO>(authObject->getPayload());
 		API_HANDLER_RESP_VO(execModifyHouseFee(dto,payload));
@@ -94,7 +94,7 @@ public:
 
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("house_fee.modify.fee_id"), "902025052181251299", true);
 	}
-	ENDPOINT(API_M_DEL, "/housefee/delete-housefee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_DEL, "/c3-feemanagement/housefee/delete-housefee", delHouseFee, BODY_DTO(HouseFeeIdDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		auto vo = Int32JsonVO::createShared();
 		vo->fail(0);
 		// 传入一个fee_id --> 不需要数据校验
@@ -140,7 +140,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "account_name", ZH_WORDS_GETTER("account.info.name"), "752023063035460053", false);
 		API_DEF_ADD_QUERY_PARAMS(Float32, "account_amount", ZH_WORDS_GETTER("account.info.amount"), 110.0, false);
 	}
-	ENDPOINT(API_M_POST, "/housefee/pay-fee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c3-feemanagement/housefee/pay-fee", PayHouseFee, BODY_DTO(PayFeeDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		
 		auto vo = Int32JsonVO::createShared();
 		vo->fail(0);

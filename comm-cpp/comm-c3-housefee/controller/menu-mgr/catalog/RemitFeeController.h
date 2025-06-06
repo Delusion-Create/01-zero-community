@@ -61,7 +61,7 @@ public://定义接口
 	//	// 呼叫执行函数响应结果
 	//	API_HANDLER_RESP_VO(execQueryRecord(query));
 	//}
-	ENDPOINT(API_M_GET, "/housefee/query-paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/c3-feemanagement/housefee/query-paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryRecord(query));

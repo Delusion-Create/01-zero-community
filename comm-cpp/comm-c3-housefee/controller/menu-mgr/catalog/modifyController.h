@@ -59,7 +59,7 @@ public://定义接口
 		//API_DEF_ADD_QUERY_PARAMS(String, "opt_time", ZH_WORDS_GETTER("modify.get.opt_time"),"",false);
 	}
 	//API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/modify/get/fee_id", querymodifyById, QUERY(String, fee_id), execQueryById(fee_id));
-	ENDPOINT(API_M_GET, "/housefee/query-modifyrecord-page", querymodifyById, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/c3-feemanagement/housefee/query-modifyrecord-page", querymodifyById, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(query, modifyQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryById(query));

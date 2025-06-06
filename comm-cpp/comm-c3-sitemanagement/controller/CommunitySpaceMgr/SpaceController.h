@@ -33,7 +33,7 @@ public:
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/communityspacemgr/query-space-page", queryList, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-housemanagement/communityspacemgr/query-space-page", queryList, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, CommunitySpaceMgrPageQuery, params);
 		// 呼叫执行函数响应结果
@@ -55,7 +55,7 @@ public:
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/communityspacemgr/query-time", queryTime, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-housemanagement/communityspacemgr/query-time", queryTime, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, CommunitySpaceTimeMgrPageQuery, params);
 		// 呼叫执行函数响应结果
@@ -79,7 +79,7 @@ public:
 	 //3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("CommunitySpaceMgr.put.summary"), modifyTime, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/communityspacemgr/modify-time", modifyTime, BODY_DTO(CommunitySpaceTimeMgrDTO::Wrapper, dto),
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c3-housemanagement/communityspacemgr/modify-time", modifyTime, BODY_DTO(CommunitySpaceTimeMgrDTO::Wrapper, dto),
 		execModifyTime(dto, authObject->getPayload()));
 
 private:

@@ -23,7 +23,7 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
         API_DEF_ADD_QUERY_PARAMS(String, "appointmentTime", ZH_WORDS_GETTER("VenueReservationMgr.field.appointmentTime"), "Y", false);
         API_DEF_ADD_RSP_JSON_WRAPPER(VenueReservationMgrPageJsonVO);
     }
-    ENDPOINT(API_M_GET, "/venuereservations/query-page", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+    ENDPOINT(API_M_GET, "/c3-housemanagement/venuereservations/query-page", queryAllReservations, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
         API_HANDLER_QUERY_PARAM(query, VenueReservationMgrQuery, queryParams);
         API_HANDLER_RESP_VO(execQueryAllReservations(query));
     }
@@ -46,7 +46,7 @@ class VenueReservationController : public oatpp::web::server::api::ApiController
         API_DEF_ADD_QUERY_PARAMS(String, "remark", ZH_WORDS_GETTER("VenueReservationMgr.field.remark"), "666", true);
     }   
 
-    ENDPOINT(API_M_POST, "/venuereservations/add", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) 
+    ENDPOINT(API_M_POST, "/c3-housemanagement/venuereservations/add", addReservation, BODY_DTO(VenueReservationMgrDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) 
     {
         API_HANDLER_RESP_VO(execAddReservation(dto, authObject->getPayload()));
     }
