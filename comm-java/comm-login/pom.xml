@@ -83,7 +83,7 @@
                     <!-- Docker 远程管理地址-->
                     <dockerHost>https://192.168.88.130:2375</dockerHost>
                     <!-- CA 证书位置 -->
-                    <certPath>D:\UniversityPlan\key</certPath>
+                    <certPath>/home/docker-ca</certPath>
                     <!-- 镜像设置 -->
                     <images>
                         <image>
