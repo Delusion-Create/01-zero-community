@@ -31,12 +31,6 @@ public class OrganizationInfoServiceImpl implements OrganizationInfoService {
         if (organizationList == null || organizationList.isEmpty()) {
             return new ArrayList<>();
         }
-        organizationList.forEach(org ->
-                System.out.println("原始数据: " + org.getOrgId()
-                        + " | 父ID: " + org.getParentOrgId()
-                        + " | 层级: " + org.getOrgLevel())
-        );
-
         List<ClassOrganizationVO> results = list2Tree(organizationList);
         return results;
     }
