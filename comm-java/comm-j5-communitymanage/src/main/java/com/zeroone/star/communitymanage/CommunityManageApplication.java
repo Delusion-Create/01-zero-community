@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
  */
 @SpringBootApplication
 @EnableDiscoveryClient
-@MapperScan("com.zeroone.star.communitymanage.*.mapper")
+@MapperScan("com.zeroone.star.communitymanage.mapper")
 @EnableTransactionManagement
 @EnableAspectJAutoProxy
 @EnableCaching
