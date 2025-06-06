@@ -13,6 +13,8 @@ import com.zeroone.star.project.query.j1.menumana.privilege.PrivilegeQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.menumana.privilege.PrivilegeQueryVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -74,9 +76,19 @@ public class PrivilegeController implements PrivilegeApis {
     }
 
     @Override
-    @DeleteMapping("/delete-privilege/{id}")
+    @DeleteMapping("/delete-privilege")
     @ApiOperation(value = "删除权限")
-    public JsonVO<String> deletePrivilege(@PathVariable String id) {
+    @ApiImplicitParams({
+            @ApiImplicitParam(
+                    name = "privilegeDTO",
+                    value = "权限DTO（pid字段必需）",
+                    required = true,
+                    dataType = "PrivilegeDTO",
+                    paramType = "body"
+            )
+    })
+    public JsonVO<String> deletePrivilege(@RequestBody PrivilegeDTO privilegeDTO) {
+        String id = privilegeDTO.getPid();
         boolean result = service.deletePrivilege(id);
         return result ? JsonVO.success("删除成功") : JsonVO.fail("删除失败，ID不存在");
     }

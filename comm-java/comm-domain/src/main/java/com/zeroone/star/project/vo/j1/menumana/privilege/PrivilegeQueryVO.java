@@ -29,7 +29,7 @@ public class PrivilegeQueryVO extends JsonVO {
     private String description;
     @ApiModelProperty(value="资源路径",example = "/staff")
     private String resource;
-    @ApiModelProperty(value="权限域",example = "80090000003")
+    @ApiModelProperty(value="商户ID",example = "80090000003")
     private String domain;
     @ApiModelProperty(value="商家名称",example = "运营团队")
     private String storeTypeName;

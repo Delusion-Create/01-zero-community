@@ -41,7 +41,7 @@ public interface PrivilegeApis {
      * @Param id
      * @Return 删除结果
      * */
-    JsonVO<String> deletePrivilege (String id);
+    JsonVO<String> deletePrivilege (PrivilegeDTO privilegeDTO);
 
 
 

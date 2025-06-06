@@ -65,10 +65,9 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
      * 实现查询代码（分页+条件）
      * */
     public Page<PrivilegeDTO> listByCondition(PrivilegeQuery query) {
-        if (query.getMId() == null) {
+        if (query.getMid() == null) {
             throw new IllegalArgumentException("mId不能为空");
         }
-
         String cacheKey = generateCacheKey(query);
         Map<Object, Object> cacheMap = redisTemplate.opsForHash().entries(cacheKey);
 
@@ -76,11 +75,10 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (!cacheMap.isEmpty()) {
             return buildPageDTOFromCache(cacheMap, query);
         }
-
         // 缓存不存在，查询数据库
         QueryWrapper<Privilege> wrapper = new QueryWrapper<>();
-        wrapper.eq("m_id", query.getMId())
-                .eq(query.getPId() != null, "p_id", query.getPId())
+        wrapper.eq("m_id", query.getMid())
+                .eq(query.getPid() != null, "p_id", query.getPid())
                 .eq("status_cd","0")
                 .like(!StringUtils.isEmpty(query.getName()), "name", query.getName())
                 .orderBy(true, true, "p_id");
@@ -129,7 +127,7 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (save(privilege)) {
             // 清除关联缓存
             PrivilegeQuery query = new PrivilegeQuery();
-            query.setMId(privilege.getMId());
+            query.setMid(privilege.getMId());
             clearCache(query);
             return privilege.getPId();
         }
@@ -159,7 +157,7 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (result) {
             // 清除关联缓存
             PrivilegeQuery query = new PrivilegeQuery();
-            query.setMId(privilege.getMId());
+            query.setMid(privilege.getMId());
             clearCache(query);
         }
         return result;
@@ -178,7 +176,7 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
         if (result) {
             // 清除关联菜单的缓存
             PrivilegeQuery query = new PrivilegeQuery();
-            query.setMId(privilege.getMId());
+            query.setMid(privilege.getMId());
             clearCache(query);
         }
         return result;
@@ -200,10 +198,10 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
      * */
     private String generateCacheKey(PrivilegeQuery query) {
         StringBuilder keyBuilder = new StringBuilder();
-        keyBuilder.append("mid:").append(query.getMId());
+        keyBuilder.append("mid:").append(query.getMid());
 
-        if(query.getPId()!=null){
-            keyBuilder.append(",pid:").append(query.getPId());
+        if(query.getPid()!=null){
+            keyBuilder.append(",pid:").append(query.getPid());
         }
         if(!StringUtils.isEmpty(query.getName())){
             keyBuilder.append(",name:").append(query.getName());
@@ -234,7 +232,7 @@ public class PrivilegeServiceImpl extends ServiceImpl<PrivilegeMapper,Privilege>
      * 清除缓存
      * */
     public void clearCache(PrivilegeQuery query) {
-        String cacheKeyPattern = PRIVILEGE_CACHE_KEY + "mid:" + query.getMId() + "*";
+        String cacheKeyPattern = PRIVILEGE_CACHE_KEY + "mid:" + query.getMid() + "*";
         Set<String> keys = redisTemplate.keys(cacheKeyPattern);
 
         if (keys != null && !keys.isEmpty()) {
