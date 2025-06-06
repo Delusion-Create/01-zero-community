@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("meunmana")
+@RequestMapping("/manumana/meunmana")
 @Api(tags = "菜单项")
 @Slf4j
 public class MenuPriviliegeTreeController implements MenuPriviliegeTreeApis {
