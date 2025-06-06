@@ -10,14 +10,18 @@
 class OwnerInfoAddDTO : public oatpp::DTO
 {
 	DTO_INIT(OwnerInfoAddDTO, DTO);
-	// 业主ID
-	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("OwnerInfo.field.owner_id"));
-	// 房间ID
+	// 房屋编号
+	API_DTO_FIELD_DEFAULT(String, room_num, ZH_WORDS_GETTER("OwnerInfo.field.room_num"));
+	// 楼层
+	API_DTO_FIELD_DEFAULT(String, layer, ZH_WORDS_GETTER("OwnerInfo.field.layer"));
+	// 房屋id （主键）
 	API_DTO_FIELD_DEFAULT(String, room_id, ZH_WORDS_GETTER("OwnerInfo.field.room_id"));
-	// 用户ID
-	API_DTO_FIELD_DEFAULT(String, user_id, ZH_WORDS_GETTER("OwnerInfo.field.user_id"));
-	// 备注
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("OwnerInfo.field.remark"));
+	// 建筑面积
+	API_DTO_FIELD_DEFAULT(Float32, built_up_area, ZH_WORDS_GETTER("OwnerInfo.field.built_up_area"));
+	// 户型
+	API_DTO_FIELD_DEFAULT(String, apartment, ZH_WORDS_GETTER("OwnerInfo.field.apartment"));
+	// 房间数
+	API_DTO_FIELD_DEFAULT(Int32, section, ZH_WORDS_GETTER("OwnerInfo.field.section"));
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -26,13 +30,12 @@ class OwnerInfoAddDTO : public oatpp::DTO
 /**
  * 入住/退出房屋传输对象
  */
-class OwnerInfoDTO : public OwnerInfoAddDTO
+class OwnerInfoDTO : public oatpp::DTO
 {
 	DTO_INIT(OwnerInfoDTO, OwnerInfoAddDTO);
 
-	// 主键 关系id
-	API_DTO_FIELD_DEFAULT(String, rel_id, ZH_WORDS_GETTER("OwnerInfo.field.rel_id"));
-
+	// 房屋id （主键）
+	API_DTO_FIELD_DEFAULT(String, room_id, ZH_WORDS_GETTER("OwnerInfo.field.room_id"));
 };
 
 

@@ -30,13 +30,13 @@ StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const OwnerInfoAddDT
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
-	if (!dto->owner_id || !dto->room_id || !dto->user_id)
+	if (!dto->room_num || !dto->layer || !dto->room_id || !dto->built_up_area || !dto->apartment || !dto->section)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
 	// 有效值校验
-	if (dto->owner_id->empty() || dto->room_id->empty() || dto->user_id->empty())
+	if (dto->room_num->empty() || dto->layer->empty() || dto->room_id->empty() || dto->built_up_area < 0 || dto->apartment->empty() || dto->section < 0)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
@@ -59,55 +59,55 @@ StringJsonVO::Wrapper OwnerInfoController::execAddIntoHouse(const OwnerInfoAddDT
 }
 
 // 解除绑定房屋的实现
-StringJsonVO::Wrapper OwnerInfoController::execModifyOutHouse(const OwnerInfoDTO::Wrapper& dto, const PayloadDTO& payload) 
-{
-	// 定义返回数据对象
-	auto jvo = StringJsonVO::createShared();
-	// 参数校验
-	if (!dto->rel_id)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-	// 定义一个Service
-	OwnerInfoService service;
-	// 执行数据修改
-	dto->setPayload(&payload);
-	if (service.updateData(dto)) 
-	{
-		jvo->success(dto->rel_id);
-	}
-	else
-	{
-		jvo->fail(dto->rel_id);
-	}
-	//响应结果
-	return jvo;
-}
-
-
-
-//ListJsonVO<String>::Wrapper OwnerInfoController::execRemoveOutHouse(const List<String>& ids)
+//StringJsonVO::Wrapper OwnerInfoController::execModifyOutHouse(const OwnerInfoDTO::Wrapper& dto, const PayloadDTO& payload) 
 //{
 //	// 定义返回数据对象
-//	auto jvo = ListJsonVO<String>::createShared();
+//	auto jvo = StringJsonVO::createShared();
 //	// 参数校验
-//	if (ids->empty())
+//	if (!dto->rel_id)
 //	{
 //		jvo->init(nullptr, RS_PARAMS_INVALID);
 //		return jvo;
 //	}
 //	// 定义一个Service
 //	OwnerInfoService service;
-//	// 执行数据删除
-//	if (service.removeData(ids))
+//	// 执行数据修改
+//	dto->setPayload(&payload);
+//	if (service.updateData(dto)) 
 //	{
-//		jvo->success(ids);
+//		jvo->success(dto->rel_id);
 //	}
 //	else
 //	{
-//		jvo->fail(nullptr);
+//		jvo->fail(dto->rel_id);
 //	}
-//
+//	//响应结果
 //	return jvo;
 //}
+
+
+// 解除绑定房屋的实现
+ListJsonVO<String>::Wrapper OwnerInfoController::execRemoveOutHouse(const List<String>& ids)
+{
+	// 定义返回数据对象
+	auto jvo = ListJsonVO<String>::createShared();
+	// 参数校验
+	if (ids->empty())
+	{
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	// 定义一个Service
+	OwnerInfoService service;
+	// 执行数据删除
+	if (service.removeData(ids))
+	{
+		jvo->success(ids);
+	}
+	else
+	{
+		jvo->fail(nullptr);
+	}
+
+	return jvo;
+}

@@ -20,7 +20,7 @@
 #ifndef _OWNERINFO_DAO_
 #define _OWNERINFO_DAO_
 #include "BaseDAO.h"
-#include "../../domain/do/building_owner_room_rel/building_owner_room_relDO.h"
+#include "../../domain/do/building_room/building_roomDO.h"
 
 /**
  * 入住房屋的数据库操作实现
@@ -29,9 +29,9 @@ class OwnerInfoDAO : public BaseDAO
 {
 public:
 	// 插入数据
-	int insert(const BuildingOwnerRoomRelDO& iObj);
+	int insert(const BuildingRoomDO& iObj);
 	// 修改数据
-	int update(const BuildingOwnerRoomRelDO& uObj);
+	int update(const BuildingRoomDO& uObj);
 	// 删除数据
 	int deleteById(std::string id);
 };
