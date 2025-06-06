@@ -1,7 +1,7 @@
 server:
-  port: ${sp.configmanager}
+  port: ${sp.j2configmanager}
 spring:
   application:
-    name: ${sn.configmanager}
+    name: ${sn.j2configmanager}
 
 

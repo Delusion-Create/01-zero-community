@@ -1,5 +1,5 @@
 server:
-  port: ${sp.orgmanager}
+  port: ${sp.j2orgmanager}
 spring:
   application:
-    name: ${sn.orgmanager}
+    name: ${sn.j2orgmanager}

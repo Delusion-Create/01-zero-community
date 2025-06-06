@@ -88,6 +88,8 @@ public class UUserDO implements Serializable {
 
     /**
      * 权限组ID
+     * u_user通过user_id关联p_privilege_user
+     * p_privilege_user通过p_id关联p_privilege_rel
      */
     @TableField(exist = false)
     private String pgId;
