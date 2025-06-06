@@ -170,13 +170,7 @@ endif()
 # 这是示例模块，后期可以不编译它
 # add_subdirectory ("arch-demo")
 # 在后面添加你的模块
-add_subdirectory ("comm-c2-forceback")
 add_subdirectory ("comm-c2-owneraccount")
-add_subdirectory ("comm-c2-repairdone")
-add_subdirectory ("comm-c2-repairreturn")
-add_subdirectory ("comm-c2-repairsetting")
-add_subdirectory ("comm-c2-repairtodo")
+add_subdirectory ("comm-c2-repairmanagement")
 add_subdirectory ("comm-c2-tablereadingtype")
-add_subdirectory ("comm-c2-taskpool")
-add_subdirectory ("comm-c2-tellrepair")
 
