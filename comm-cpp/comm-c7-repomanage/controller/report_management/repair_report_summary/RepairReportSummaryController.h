@@ -44,20 +44,20 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "createStartTime", ZH_WORDS_GETTER("repair.time.create.begin"), "20250125", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "createEndTime", ZH_WORDS_GETTER("repair.time.create.end"), "20250320", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "finishStartTime", ZH_WORDS_GETTER("repair.time.finish.begin"), "20250401", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "finishEndTime", ZH_WORDS_GETTER("repair.time.finish.end"), "20250520", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("repair.select.community"), "01community", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "staffName", ZH_WORDS_GETTER("repair.select.staffname"), "zhang san", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "wan jie", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "createStartTime", ZH_WORDS_GETTER("repair.time.create.begin"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "createEndTime", ZH_WORDS_GETTER("repair.time.create.end"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "finishStartTime", ZH_WORDS_GETTER("repair.time.finish.begin"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "finishEndTime", ZH_WORDS_GETTER("repair.time.finish.end"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("repair.select.community"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "staffName", ZH_WORDS_GETTER("repair.select.staffname"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "", false);
 	}
 	//  定义查询接口处理
-	ENDPOINT(API_M_GET, "/report_management/repair_report_summary", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-manage/repair-report-summary/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairReportSummaryQuery, queryParams);
 		// 呼叫执行函数响应结果
-		API_HANDLER_RESP_VO(execQueryAll(query));
+		API_HANDLER_RESP_VO(execQueryRepairReportSummary(query));
 	}
 
 	//  定义导出接口描述
@@ -65,18 +65,18 @@ public:
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("repair.export.summary"), Void);
 		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
-		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "createStartTime", ZH_WORDS_GETTER("repair.time.create.begin"), "20250125", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "createEndTime", ZH_WORDS_GETTER("repair.time.create.end"), "20250320", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "finishStartTime", ZH_WORDS_GETTER("repair.time.finish.begin"), "20250401", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "finishEndTime", ZH_WORDS_GETTER("repair.time.finish.end"), "20250520", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("repair.select.community"), "01community", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "staffName", ZH_WORDS_GETTER("repair.select.staffname"), "zhang san", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "wan jie", false);
+		//API_DEF_ADD_PAGE_PARAMS();
+		//// 定义其他查询参数描述
+		//API_DEF_ADD_QUERY_PARAMS(String, "createStartTime", ZH_WORDS_GETTER("repair.time.create.begin"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "createEndTime", ZH_WORDS_GETTER("repair.time.create.end"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "finishStartTime", ZH_WORDS_GETTER("repair.time.finish.begin"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "finishEndTime", ZH_WORDS_GETTER("repair.time.finish.end"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "communityName", ZH_WORDS_GETTER("repair.select.community"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "staffName", ZH_WORDS_GETTER("repair.select.staffname"), "", false);
+		//API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repair.select.state"), "", false);
 	}
 	//  定义导出接口处理
-	ENDPOINT(API_M_GET, "/report_management/repair_report_summary/export", exportRepairReportSummary, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/report-manage/repair-report-summary/export", exportRepairReportSummary, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairReportSummaryQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -85,7 +85,7 @@ public:
 	
 private:   //定义接口执行函数
 	//  分页查询数据
-	RepairReportSummaryPageJsonVO::Wrapper execQueryAll(const RepairReportSummaryQuery::Wrapper& query);
+	RepairReportSummaryPageJsonVO::Wrapper execQueryRepairReportSummary(const RepairReportSummaryQuery::Wrapper& query);
 	// 导出数据
 	std::shared_ptr<OutgoingResponse> execExportRepairReportSummary(const RepairReportSummaryQuery::Wrapper& query);
 };
