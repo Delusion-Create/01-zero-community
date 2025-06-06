@@ -1,6 +1,7 @@
 package com.zeroone.star.menumana.service;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.menumana.entity.MenuCatalog;
 import com.zeroone.star.project.dto.PageDTO;
@@ -13,10 +14,12 @@ public interface IMenuCatalogService extends IService<MenuCatalog> {
 
     /**
      * 分页查询菜单目录
+     * @param page
      * @param query
      * @return
+     * @throws Exception
      */
-    PageDTO<MenuCatalogDTO> listMenuCatalogPage(MenuCatalogQuery query) throws Exception;
+    PageDTO<MenuCatalogDTO> listMenuCatalogPage(Page<MenuCatalog> page,MenuCatalogQuery query) throws Exception;
 
     /**
      * 新增菜单目录

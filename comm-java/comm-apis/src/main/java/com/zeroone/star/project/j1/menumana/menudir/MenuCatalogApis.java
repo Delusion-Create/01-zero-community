@@ -1,6 +1,7 @@
 package com.zeroone.star.project.j1.menumana.menudir;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.project.dto.j1.menumana.menudir.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
@@ -17,7 +18,7 @@ public interface MenuCatalogApis {
      * @param query 查询条件
      * @return 分页结果
      */
-    JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery query);
+    JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage( MenuCatalogQuery query) throws Exception;
     
     /**
      * 添加菜单目录
@@ -31,7 +32,7 @@ public interface MenuCatalogApis {
      * @param updateMenuCatalogDTO 菜单目录数据
      * @return 操作结果
      */
-    JsonVO<String> modifyMenuCatalog(String id,UpdateMenuCatalogDTO updateMenuCatalogDTO);
+    JsonVO<String> modifyMenuCatalog(UpdateMenuCatalogDTO updateMenuCatalogDTO) throws Exception;
 
     /**
      * 删除菜单目录

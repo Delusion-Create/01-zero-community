@@ -1,5 +1,7 @@
 package com.zeroone.star.menumana.controller;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.menumana.entity.MenuCatalog;
 import com.zeroone.star.menumana.service.IMenuCatalogService;
 import com.zeroone.star.menumana.mapper.MsMenuCatalogMapper;
@@ -10,9 +12,11 @@ import com.zeroone.star.project.query.j1.menumana.menudir.MenuCatalogQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/menumana")
@@ -27,13 +31,11 @@ public class MenuCatalogController implements MenuCatalogApis {
 
     @Override
     @GetMapping("/query-menucatalogpage")
-    @ApiOperation(value = "分页查询菜单目录")
-    public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(MenuCatalogQuery condition) {
-        try {
-            return JsonVO.success(service.listMenuCatalogPage(condition));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    @ApiOperation("分页查询菜单目录")
+    public JsonVO<PageDTO<MenuCatalogDTO>> queryMenuCatalogPage(
+            @Validated MenuCatalogQuery query) throws Exception {
+        Page<MenuCatalog> page = new Page<>(query.getPageIndex(), query.getPageSize());
+        return JsonVO.success(service.listMenuCatalogPage(page, query));
     }
 
     @Override
@@ -48,22 +50,17 @@ public class MenuCatalogController implements MenuCatalogApis {
     }
 
     @Override
-    @PutMapping("/modify-menucatalog/{id}")
+    @PutMapping("/modify-menucatalog")
     @ApiOperation(value = "修改菜单目录")
     public JsonVO<String> modifyMenuCatalog(
-            @PathVariable String id,
-            @RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) {
-        // 校验路径ID与DTO中的ID是否一致
-        if (!id.equals(updateMenuCatalogDTO.getCaId())) {
-            return JsonVO.fail("路径ID与请求体ID不一致");
-        }
-        try {
-            boolean success = service.updateMenuCatalog(updateMenuCatalogDTO);
-            return success ? JsonVO.success(id)
-                    : JsonVO.fail("更新失败：ID可能不存在或数据无效");
-        } catch (Exception e) {
-            return JsonVO.fail("系统错误：" + e.getMessage());
-        }
+            @Valid @RequestBody UpdateMenuCatalogDTO updateMenuCatalogDTO) throws Exception {
+            if (StringUtils.isBlank(updateMenuCatalogDTO.getCaId())) {
+                return JsonVO.fail("菜单目录ID不能为空");
+            }
+            if(service.updateMenuCatalog(updateMenuCatalogDTO)){
+                return JsonVO.success(updateMenuCatalogDTO.getCaId());
+            }
+        return JsonVO.fail("更新失败,ID可能不存在或数据无效");
     }
 
     @Override
@@ -73,6 +70,6 @@ public class MenuCatalogController implements MenuCatalogApis {
         if (service.removeMenuCatalog(id)) {
             return JsonVO.success(id);
         }
-        return JsonVO.fail(null);
+        return JsonVO.fail("删除失败");
     }
 }
