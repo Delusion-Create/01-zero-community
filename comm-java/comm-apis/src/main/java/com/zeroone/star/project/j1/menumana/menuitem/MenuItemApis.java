@@ -27,7 +27,7 @@ public interface MenuItemApis {
      * @return 分页结果
      * @Author eu
      */
-    JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(MenuItemQuery query);
+    JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(@Valid MenuItemQuery query);
     /**
      * @Description  添加菜单项
      * @param    menuItemDTO ：菜单项
@@ -48,7 +48,6 @@ public interface MenuItemApis {
      * @return  删除结果
      * @Author eu
      */
-    /*批量删除*/
-    JsonVO<String> deleteMenuItems(@Valid DeleteMenuItemDTO deleteMenuItemDTO);
+    JsonVO<String> deleteMenuItem(@Valid DeleteMenuItemDTO deleteMenuItemDTO);
 }
 

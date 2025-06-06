@@ -33,8 +33,11 @@ public class MenuItemController implements MenuItemApis {
 
     @Override
     @ApiOperation(value = "获取菜单列表（条件+分页）")
-    @GetMapping("get-menulist")
-    public JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(@Validated MenuItemQuery query) {
+    @PostMapping("get-menulist")
+    public JsonVO<PageDTO<MenuItemDTO>> queryMenuItem(@Validated @RequestBody MenuItemQuery query) {
+        if(query.getPageIndex()<1 || query.getPageSize()<1){
+            return JsonVO.fail(null);
+        }
         return JsonVO.success(service.listAllMenuItemsPage(query));
     }
 
@@ -61,13 +64,13 @@ public class MenuItemController implements MenuItemApis {
     }
 
     @Override
-    @ApiOperation(value = "批量删除")
+    @ApiOperation(value = "删除菜单")
     @DeleteMapping("del-menu")
-    public JsonVO<String> deleteMenuItems(@Validated @RequestBody DeleteMenuItemDTO deleteMenuItemDTO) {
+    public JsonVO<String> deleteMenuItem(@Validated @RequestBody DeleteMenuItemDTO deleteMenuItemDTO) {
 //        if (service.deleteMenuItems(deleteMenuItemDTO).equals("删除成功")){
 //            return JsonVO.success("删除成功");
 //        }
 //        return JsonVO.fail("删除失败");
-        return service.deleteMenuItems(deleteMenuItemDTO);
+        return service.deleteMenuItem(deleteMenuItemDTO);
     }
 }
