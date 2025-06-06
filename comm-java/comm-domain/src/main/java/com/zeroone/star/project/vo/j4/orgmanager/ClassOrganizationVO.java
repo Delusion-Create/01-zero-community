@@ -22,12 +22,12 @@ public class ClassOrganizationVO extends TreeNode {
     @ApiModelProperty(value = "该组织位于第几层", example = "1")
     private String orgLevel;
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    @JsonProperty("tnChildren") // 显式指定序列化字段名
-    public List<ClassOrganizationVO> getChildren() {
-        return super.tnChildren != null ?
-                super.tnChildren.stream()
-                        .map(node -> (ClassOrganizationVO) node)
-                        .collect(Collectors.toList()) :
-                null;
+    public List<ClassOrganizationVO> getTnChildren() {
+        if (super.tnChildren == null) {
+            return null;
+        }
+        return super.tnChildren.stream()
+                .map(node -> (ClassOrganizationVO) node)
+                .collect(Collectors.toList());
     }
 }

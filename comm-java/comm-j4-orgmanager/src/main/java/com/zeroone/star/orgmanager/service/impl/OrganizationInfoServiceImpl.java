@@ -29,8 +29,8 @@ public class OrganizationInfoServiceImpl implements OrganizationInfoService {
             ClassOrganizationVO vo = new ClassOrganizationVO();
             //设置父类属性，用于构建树
             vo.setTnId(object.getOrgId().toString());
-            String orgIdStr = String.valueOf(object.getOrgId());
-            String parentIdStr = String.valueOf(object.getParentOrgId());
+            String orgIdStr = object.getOrgId();
+            String parentIdStr = object.getParentOrgId();
             if (orgIdStr.equals(parentIdStr)) {
                 vo.setTnPid(null);
             } else {
