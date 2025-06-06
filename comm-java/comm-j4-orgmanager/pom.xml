@@ -140,9 +140,9 @@
                 <artifactId>docker-maven-plugin</artifactId>
                 <configuration>
                     <!-- Docker 远程管理地址-->
-                    <dockerHost>https://192.168.80.129:2375</dockerHost>
+                    <dockerHost>https://39.96.117.143/:2375</dockerHost>
                     <!-- CA 证书位置 -->
-                    <certPath>/home/docker-ca</certPath>
+                    <certPath>D:\java\docker-certificate-ecs</certPath>
                     <!-- 镜像设置 -->
                     <images>
                         <image>
@@ -160,7 +160,7 @@
                                 <namingStrategy>alias</namingStrategy>
                                 <!-- 端口映射 -->
                                 <ports>
-                                    <port>9999:9999</port>
+                                    <port>8086:8086</port>
                                 </ports>
                                 <!-- 数据卷 -->
                                 <volumes>
@@ -175,7 +175,7 @@
                                     <JAVA_OPTS>-Xms256m -Xmx256m</JAVA_OPTS>
                                     <!-- 启动替换参数 -->
                                     <SPRING_ARGS>
-                                        --spring.profiles.active=test --spring.cloud.nacos.discovery.ip=192.168.220.128
+                                        --spring.profiles.active=test --spring.cloud.nacos.discovery.ip=39.96.117.143
                                     </SPRING_ARGS>
                                 </env>
                             </run>
