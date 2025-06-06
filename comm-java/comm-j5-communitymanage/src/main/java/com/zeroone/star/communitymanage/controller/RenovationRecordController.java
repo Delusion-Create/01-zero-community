@@ -26,7 +26,7 @@ import javax.annotation.Resource;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/renovation-record")
+@RequestMapping("/j5-community/renovation-record")
 @Api(tags = "房屋装修")
 @Validated
 public class RenovationRecordController implements RenovationRecordApis {

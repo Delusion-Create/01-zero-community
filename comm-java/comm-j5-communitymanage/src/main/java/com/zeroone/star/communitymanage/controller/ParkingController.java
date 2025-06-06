@@ -23,7 +23,7 @@ import java.util.List;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/parking")
+@RequestMapping("/j5-community/parking")
 @Api(tags = "车位结构图")
 @Validated
 public class ParkingController implements ParkingApis {

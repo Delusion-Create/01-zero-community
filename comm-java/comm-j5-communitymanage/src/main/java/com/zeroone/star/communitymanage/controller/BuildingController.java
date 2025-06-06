@@ -29,7 +29,7 @@ import java.util.*;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/building")
+@RequestMapping("/j5-community/building")
 @Api(tags = "楼栋结构图")
 public class BuildingController implements BuildingApis {
     //共有信息

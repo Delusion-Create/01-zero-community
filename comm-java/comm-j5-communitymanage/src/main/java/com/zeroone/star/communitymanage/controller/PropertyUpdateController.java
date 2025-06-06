@@ -23,7 +23,7 @@ import javax.annotation.Resource;
 @Slf4j
 @Validated
 @RestController
-@RequestMapping("/community/property")
+@RequestMapping("/j5-community/property")
 @Api(tags = "产权登记")
 public class PropertyUpdateController implements PropertyUpdateApis {
 

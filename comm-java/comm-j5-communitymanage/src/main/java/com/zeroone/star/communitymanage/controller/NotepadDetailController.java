@@ -24,7 +24,7 @@ import java.util.List;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/notepad/detail")
+@RequestMapping("/j5-community/notepad/detail")
 @Api(tags = "业务受理")
 public class NotepadDetailController implements NotepadDetailApis {
 

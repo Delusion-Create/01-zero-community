@@ -24,7 +24,7 @@ import javax.annotation.Resource;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/notepad/owner")
+@RequestMapping("/j5-community/notepad/owner")
 @Api(tags = "业务受理")
 public class NotepadOwnerController implements NotepadOwnerApis {
 

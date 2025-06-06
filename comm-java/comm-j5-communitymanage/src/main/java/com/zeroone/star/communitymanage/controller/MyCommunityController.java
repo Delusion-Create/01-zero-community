@@ -30,7 +30,7 @@ import org.springframework.web.multipart.MultipartFile;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/mycommunity")
+@RequestMapping("/j5-community/mycommunity")
 @RequiredArgsConstructor
 @Slf4j
 @Api(tags = "我的小区")

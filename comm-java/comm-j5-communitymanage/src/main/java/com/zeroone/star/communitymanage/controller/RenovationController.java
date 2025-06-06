@@ -27,7 +27,7 @@ import javax.validation.constraints.NotBlank;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/renovation")
+@RequestMapping("/j5-community/renovation")
 @Api(tags = "房屋装修")
 public class RenovationController implements RenovationApis {
 

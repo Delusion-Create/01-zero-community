@@ -26,7 +26,7 @@ import javax.annotation.Resource;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/publicity")
+@RequestMapping("/j5-community/publicity")
 @Api(tags = "小区公示")
 @Validated
 public class PublicityQueryController implements PublicityQueryApis {

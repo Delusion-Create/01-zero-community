@@ -32,7 +32,7 @@ import javax.annotation.Resource;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/community/property")
+@RequestMapping("/j5-community/property")
 @Api(tags = "产权登记")
 @Validated
 public class PropertyQueryController implements PropertyQueryApis {

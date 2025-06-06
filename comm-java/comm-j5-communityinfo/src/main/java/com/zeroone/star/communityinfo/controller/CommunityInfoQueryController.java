@@ -29,7 +29,7 @@ import java.util.List;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/info/communityinfo")
+@RequestMapping("/j5-info/community")
 @Api(tags = "小区信息")
 @Validated
 public class CommunityInfoQueryController implements CommunityInfoQueryApis {
