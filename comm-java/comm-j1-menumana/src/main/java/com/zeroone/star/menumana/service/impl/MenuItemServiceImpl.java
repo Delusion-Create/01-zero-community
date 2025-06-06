@@ -15,8 +15,6 @@ import com.zeroone.star.project.dto.j1.menumana.menuitem.MenuItemDTO;
 import com.zeroone.star.project.dto.j1.menumana.menuitem.ModifyMenuItemDTO;
 import com.zeroone.star.project.query.j1.menumana.menuitem.MenuItemQuery;
 import com.zeroone.star.project.vo.JsonVO;
-import javafx.util.converter.LocalDateTimeStringConverter;
-import org.apache.xmlbeans.impl.values.TypeStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -99,7 +97,7 @@ public class MenuItemServiceImpl  implements IMenuItemService {
         menuItem.setIsShow(addMenuItemDTO.getIsShow());
         menuItem.setDescription(addMenuItemDTO.getMDescription());
         menuItem.setCreateTime(new Date());
-        menuItem.setGid(menuGroup.getGId());
+        menuItem.setGid(menuGroup.getGid());
         menuItem.setPid(privilege.getPId());
     int mr =mapper.insert(menuItem);
         if (mr <= 0) {
