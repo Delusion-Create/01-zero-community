@@ -1,17 +1,15 @@
 <!--
-  物业公司表单
-  用于新增 物业公司
+  报表组表单
+  用于新增 修改报表组信息
 -->
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
+import { ReportGroupFormProps, 报表组类型, 报表组表单_VO, defaultForm } from "./form";
 
-import { addForPropertyManagementCompanyAddFormPropsm, 物业公司添加表单_VO, addForm } from "./addForm";
-import { useDisabled, useFormDisabled } from "element-plus";
-
-const props = defineProps<addForPropertyManagementCompanyAddFormPropsm>();
+const props = defineProps<ReportGroupFormProps>();
 
 /** 默认的表单重置变量 */
-const defaultValues = props.defaultValues as FieldValues & 物业公司添加表单_VO;
+const defaultValues = props.defaultValues as FieldValues & 报表组表单_VO;
 
 /** 表单组件实例 要求对外直接导出本表单实例 */
 const plusFormInstance = useTemplateRef("plusFormRef");
@@ -25,7 +23,7 @@ usePlusFormReset(plusFormInstance);
  *
  * 保守写法 重新克隆一个对象 避免直接修改外部传递的值
  */
-const toRefForm = cloneDeep(props.form) as FieldValues & 物业公司添加表单_VO;
+const toRefForm = cloneDeep(props.form) as FieldValues & 报表组表单_VO;
 
 /**
  * 表单对象
@@ -40,57 +38,23 @@ const formComputed = computed(() => {
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
-	// 名称
 	{
-		label: "名称",
-		prop: "名称",
+		label: "组名称",
+		prop: "组名称",
 		valueType: "input",
 		required: true,
 	},
-
-	// 地址
 	{
-		label: "地址",
-		prop: "地址",
+		label: "组url",
+		prop: "组url",
 		valueType: "input",
 		required: true,
 	},
-
-	// 电话
 	{
-		label: "电话",
-		prop: "电话",
+		label: "描述",
+		prop: "描述",
 		valueType: "input",
 		required: true,
-	},
-
-	// 公司法人
-	{
-		label: "公司法人",
-		prop: "公司法人",
-		valueType: "input",
-		required: true,
-	},
-	// 成立日期
-	{
-		label: "成立日期",
-		prop: "成立日期",
-		valueType: "date-picker",
-		required: true,
-	},
-	// 地标
-	{
-		label: "地标",
-		prop: "地标",
-		valueType: "input",
-		required: true,
-	},
-	// 开通小区
-	{
-		label: "开通小区",
-		prop: "开通小区",
-		valueType: "select",
-		options: [{ label: "零壹小区", value: "零壹小区" }],
 	},
 ]);
 
@@ -107,7 +71,6 @@ defineExpose({
 </script>
 
 <template>
-	<!-- 为了占四个字符以上的label好看点，配置label宽度 :label-width="90" -->
 	<PlusForm
 		ref="plusFormRef"
 		v-model="form"
@@ -116,7 +79,6 @@ defineExpose({
 		:default-values="defaultValues"
 		:columns="plusFormColumnsComputed"
 		:rules="plusFormRules"
-		:label-width="90"
 	/>
 </template>
 

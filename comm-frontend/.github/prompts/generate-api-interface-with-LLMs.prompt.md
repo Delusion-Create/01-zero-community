@@ -176,3 +176,17 @@ export function addColumn<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 #### 其次使用组合式 api 提供的文件导入
 
 如果你在类似的 `src/composables/use-request` 目录内，找到了 `useRequest` 函数的导入方式，你可以使用该导入方式。
+
+### 务必满足定义接口时的类型校验
+
+在定义接口时，必须处理类型错误。必须满足以下类型约束。
+
+- ParamsBodyKey
+- ParamsQueryKey
+- ParamsPathKey
+
+我不希望在定义接口时，出现缺少字段的类型错误。
+
+### 无参数的请求，请补全一个空对象
+
+比如无参数 GET 请求，在生成接口时， 使用 `{}` 空对象。以便满足上述的类型校验要求。
