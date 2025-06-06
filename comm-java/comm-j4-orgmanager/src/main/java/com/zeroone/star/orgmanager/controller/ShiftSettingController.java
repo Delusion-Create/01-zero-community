@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
  * @Description: 班次设置接口
  */
 @RestController
-@RequestMapping("/orgmanager/shiftSetting")
+@RequestMapping("/j4/orgmanager/shiftSetting")
 @Api(tags = "班次设置接口")
 public class ShiftSettingController implements ShiftSettingApis {
     String userId;
