@@ -22,8 +22,8 @@ public class UpdateStatusDTO {
     /**
      * 状态
      * 48001 商户正常状态
-     * 48002 限制商户登录
+     * 48002 +限制商户登录
      */
-    @ApiModelProperty(value = "状态", example = "48001 商户正常状态 48002 限制商户登录")
+    @ApiModelProperty(value = "状态", example = "48001", notes = "48001 商户正常状态 48002 限制商户登录")
     private String status;
 }
