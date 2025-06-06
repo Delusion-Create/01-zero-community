@@ -20,7 +20,7 @@ public class UserDTO {
     /**
      * 用户编号 FIXME 根据自己数据库设计情况修正ID的数据类型
      */
-    private Integer id;
+    private String id;
     /**
      * 用户名称
      */
@@ -33,4 +33,9 @@ public class UserDTO {
      * 用户拥有角色列表
      */
     private List<String> roles;
+
+    /**
+     * 用户关联的所有商店ID列表（从JWT中获取）
+     */
+    private List<String> storeIds;
 }
