@@ -22,8 +22,6 @@
 #include "../ApiDeclarativeServicesHelper.h"
 #include "PdfComponent.h"
 #include "SimpleDateTimeFormat.h"
-#define excelHeightO 30		 // 表格高度的偏移量
-#define excelWidthO 100		 // 表格宽度的偏移量
 
 // 阿拉伯数字转中文
 static std::string convertCn(const oatpp::String& oatppAmount) {
@@ -181,6 +179,11 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		// 表格 x 的当前位置
 		int curY = 525;
 
+		// 表格高度的偏移量
+		const int excelHeightO = 30; 
+		// 表格宽度的偏移量	
+		const int excelWidthO = 100;
+
 		// 静态消息
 		auto content = (*node)["Rpt"]["content"];
 		// 标题
@@ -240,7 +243,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		pdf->drawText(content[10].as<std::string>(), curX + 100, tableY, page);
 		// 总计
 		// 中文形式
-		std::string ansCn = convertCn(statItem->amount);
+		std::string ansCn = convertCn(std::to_string(sumMoney));
 		// 确保设置了中文字体
 		//pdf->getCnSFont("SimSun"); // 使用 "SimSun" 或 "SimHei"
 		pdf->drawText(ansCn, 490, tableY, page);
@@ -426,11 +429,10 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 
 		});
 
-
 	// 测试绘制
 	PdfComponent pdf;
 	pdf.drawWithTemplate("tpl/test.yaml", "prestore_fee", &result);
-	// 保存到文件
+	// 将二维码保存到文件
 	pdf.saveDocToFile("pdf-slip.pdf");
 	pdf.saveDocToFile("QR_Code.jpg");
 

@@ -23,7 +23,7 @@
 #include "../../domain/do/account/accountDO.h"
 #include "../../domain/do/account_receipt/account_receiptDO.h"
 #include "../../domain/do/fee_print_page/fee_print_pageDO.h"
-#include "../../domain/query/PrintInfo/PrintInfoQuery.h""
+#include "../../domain/query/PrintInfo/PrintInfoQuery.h"
 
 class PrintInfoDAO : public BaseDAO
 {

@@ -20,7 +20,7 @@
 #include "Router.h"
 #include "ApiHelper.h"
 
-#include "test/TestContorller.h"
+//#include "test/TestContorller.h"
 #include "OwnerInfo/OwnerInfoController.h"		// 入住房屋
 #include "PrintInfo/PrintInfoController.h"		// 打印预存收据
 

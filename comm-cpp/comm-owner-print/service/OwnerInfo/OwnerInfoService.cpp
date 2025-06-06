@@ -21,7 +21,7 @@
 #include "../../dao/OwnerInfo/OwnerInfoDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
-#include "../../../../comm-cpp/lib-common/include/id/SnowFlake.h"
+#include "../../../lib-common/include/id/SnowFlake.h"
 
 std::string OwnerInfoService::saveData(const OwnerInfoAddDTO::Wrapper& dto) {
 	// 组装DO数据
@@ -65,22 +65,22 @@ bool OwnerInfoService::updateData(const OwnerInfoDTO::Wrapper& dto) {
 }
 
 // 删除数据
-bool OwnerInfoService::removeData(const oatpp::List<oatpp::String>& ids)
-{
-	OwnerInfoDAO dao;
-	// 开启事务
-	dao.getSqlSession()->beginTransaction();
-	// 循环删除
-	int rows = 0;
-	for (auto one : *ids.get()) {
-		rows += dao.deleteById(one.getValue({}));
-	}
-	// 判断是否全部删除成功
-	if (rows == ids->size()) {
-		// 提交十五
-		dao.getSqlSession()->commitTransaction();
-		return true;
-	}
-	// 回滚事务
-	dao.getSqlSession()->rollbackTransaction();
-}
+//bool OwnerInfoService::removeData(const oatpp::List<oatpp::String>& ids)
+//{
+//	OwnerInfoDAO dao;
+//	// 开启事务
+//	dao.getSqlSession()->beginTransaction();
+//	// 循环删除
+//	int rows = 0;
+//	for (auto one : *ids.get()) {
+//		rows += dao.deleteById(one.getValue({}));
+//	}
+//	// 判断是否全部删除成功
+//	if (rows == ids->size()) {
+//		// 提交十五
+//		dao.getSqlSession()->commitTransaction();
+//		return true;
+//	}
+//	// 回滚事务
+//	dao.getSqlSession()->rollbackTransaction();
+//}
