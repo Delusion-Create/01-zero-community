@@ -4,6 +4,7 @@ package com.zeroone.star.menumana.controller;
 import com.zeroone.star.menumana.service.IMenuGroupService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menugroup.MenuGroupDTO;
+import com.zeroone.star.project.dto.j1.menumana.menugroup.UpdateMenuGroupDTO;
 import com.zeroone.star.project.j1.menumana.menugroup.MenuGroupApis;
 import com.zeroone.star.project.query.j1.menumana.menugroup.MenuGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
@@ -13,9 +14,11 @@ import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -55,10 +58,9 @@ public class MenuGroupController implements MenuGroupApis {
 
     @ApiOperation("修改菜单组")
     @Override
-    @PutMapping("/update-menu-group/{gId}")
-    public JsonVO<String> updateMenuGroup(@ApiParam(value = "菜单组id", example = "800201904001") @PathVariable("gId") String gId,
-                                          @RequestBody MenuGroupDTO menuGroupDTO) {
-        if(menuGroupService.updateMenuGroup(gId, menuGroupDTO)){
+    @PutMapping("/update-menu-group")
+    public JsonVO<String> updateMenuGroup(@RequestBody UpdateMenuGroupDTO updateMenuGroupDTO) {
+        if(menuGroupService.updateMenuGroup(updateMenuGroupDTO)){
             return JsonVO.success("修改成功");
         }
         return JsonVO.fail("修改失败");
@@ -66,9 +68,9 @@ public class MenuGroupController implements MenuGroupApis {
 
     @ApiOperation("删除菜单组")
     @Override
-    @DeleteMapping("/delete-menu-group/{gId}")
-    public JsonVO<String> deleteMenuGroup(@ApiParam(value = "菜单组id", example = "800201904001")@PathVariable("gId") String gId) {
-        if(menuGroupService.deleteMenuGroupById(gId)){
+    @DeleteMapping("/delete-menu-group/{gid}")
+    public JsonVO<String> deleteMenuGroup(@ApiParam(value = "菜单组id", example = "800201904001")@PathVariable("gid") String gid) {
+        if(menuGroupService.deleteMenuGroupById(gid)){
             return JsonVO.success("删除成功");
         }
         return JsonVO.fail("删除失败");

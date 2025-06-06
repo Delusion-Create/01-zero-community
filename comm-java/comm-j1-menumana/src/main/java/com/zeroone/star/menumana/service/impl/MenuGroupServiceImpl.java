@@ -10,6 +10,7 @@ import com.zeroone.star.menumana.mapper.MenuGroupMapper;
 import com.zeroone.star.menumana.service.IMenuGroupService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menugroup.MenuGroupDTO;
+import com.zeroone.star.project.dto.j1.menumana.menugroup.UpdateMenuGroupDTO;
 import com.zeroone.star.project.query.j1.menumana.menugroup.MenuGroupQuery;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupNameVO;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupVO;
@@ -50,8 +51,8 @@ public class MenuGroupServiceImpl extends ServiceImpl<MenuGroupMapper, MenuGroup
     public PageDTO<MenuGroupVO> listMenuGroup(MenuGroupQuery query) {
         LambdaQueryWrapper<MenuGroup> wrapper = new LambdaQueryWrapper<>();
         // 使用StringUtils.isNotBlank避免空字符串查询
-        if (StringUtils.isNotBlank(query.getGId())) {
-            wrapper.eq(MenuGroup::getGId, query.getGId());
+        if (StringUtils.isNotBlank(query.getGid())) {
+            wrapper.eq(MenuGroup::getGid, query.getGid());
         }
         if (StringUtils.isNotBlank(query.getName())) {
             wrapper.like(MenuGroup::getName, query.getName());
@@ -82,26 +83,25 @@ public class MenuGroupServiceImpl extends ServiceImpl<MenuGroupMapper, MenuGroup
 
     /**
      * 修改菜单组
-     * @param gId
-     * @param menuGroupDTO
+     * @param updateMenuGroupDTO
      * @return
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean updateMenuGroup(String gId, MenuGroupDTO menuGroupDTO) {
+    public boolean updateMenuGroup(UpdateMenuGroupDTO updateMenuGroupDTO) {
         MenuGroup menuGroup = new MenuGroup();
-        BeanUtil.copyProperties(menuGroupDTO, menuGroup);
-        return update(menuGroup, new LambdaQueryWrapper<MenuGroup>().eq(MenuGroup::getGId, gId));
+        BeanUtil.copyProperties(updateMenuGroupDTO, menuGroup);
+        return update(menuGroup, new LambdaQueryWrapper<MenuGroup>().eq(MenuGroup::getGid,updateMenuGroupDTO.getGid()));
     }
 
     /**
      * 删除菜单组
      *
-     * @param gId 菜单组编号
+     * @param gid 菜单组编号
      * @return 删除结果
      */
     @Override
-    public boolean deleteMenuGroupById(String gId) {
-        return removeById(gId);
+    public boolean deleteMenuGroupById(String gid) {
+        return removeById(gid);
     }
 }
