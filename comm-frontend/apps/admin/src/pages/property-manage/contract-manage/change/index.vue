@@ -10,62 +10,125 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
 
-
 interface 业务受理_列表数据 {
-	类型名称: string;
-	是否审核: string;
-	描述: string;
-	创建时间: string;
+    合同名称: string;
+    合同编号: string;
+    合同类型: string;
+    甲方: string;
+    乙方: string;
+    变更类型: string;
+    变更人: string;
+    申请时间: string;
+    说明: string;
+    状态: string;
 }
 
 const tableDataItem: 业务受理_列表数据 = {
-	类型名称: "类型名称",
-	是否审核: "是否审核",
-	描述: "描述",
-	创建时间: "创建时间",
+    合同名称: "合同名称",
+    合同编号: "合同编号",
+    合同类型: "合同类型",
+    甲方: "甲方",
+    乙方: "乙方",
+    变更类型: "变更类型",
+    变更人: "变更人",
+    申请时间: "申请时间",
+    说明: "说明",
+    状态: "状态",
 };
 
 /** 表格数据 */
 const tableData = ref<业务受理_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
+    Array(10)
+        .fill(null)
+        .map(() => ({
+            合同名称: `合同-${Math.floor(Math.random() * 1000)}`,
+            合同编号: `HT-${Date.now().toString(36).toUpperCase().substring(4)}`,
+            合同类型: ['采购合同', '销售合同', '服务合同', '租赁合同'][Math.floor(Math.random() * 4)],
+            甲方: ['XX科技有限公司', 'XX网络技术有限公司', 'XX软件开发有限公司'][Math.floor(Math.random() * 3)],
+            乙方: ['XX信息技术服务公司', 'XX系统集成有限公司', 'XX数据服务中心'][Math.floor(Math.random() * 3)],
+            变更类型: ['合同金额', '服务期限', '服务内容', '付款方式', '合同主体'][Math.floor(Math.random() * 5)],
+            变更人: ['张三', '李四', '王五', '赵六', '钱七'][Math.floor(Math.random() * 5)],
+            申请时间: `2023-${Math.floor(Math.random() * 6 + 1).toString().padStart(2, '0')}-${Math.floor(Math.random() * 28 + 1).toString().padStart(2, '0')} ${Math.floor(Math.random() * 24).toString().padStart(2, '0')}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
+            说明: ['因业务调整，修改服务内容', '更新付款周期', '调整服务期限', '新增功能模块', '修改验收标准'][Math.floor(Math.random() * 5)],
+            状态: ['待审核', '审核中', '已通过', '已拒绝', '已撤回'][Math.floor(Math.random() * 5)],
+        })),
 );
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
-	{
-		label: "类型名称",
-		prop: "类型名称",
-		width: 120,
-		fixed: true,
-	},
-	{
-		label: "是否审核",
-		prop: "是否审核",
-		width: 120,
-	},
-	{
-		label: "描述",
-		prop: "描述",
-		width: 120,
-	},
-	{
-		label: "创建时间",
-		prop: "创建时间",
-		width: 120,
-	},
-	{
-		label: transformI18n($t("common.table.operation")),
-		minWidth: 240,
-		fixed: "right",
-		slot: "operation",
-	},
+    {
+        label: "合同名称",
+        prop: "合同名称",
+        width: 160,
+        fixed: true,
+    },
+    {
+        label: "合同编号",
+        prop: "合同编号",
+        width: 140,
+    },
+    {
+        label: "合同类型",
+        prop: "合同类型",
+        width: 120,
+    },
+    {
+        label: "甲方",
+        prop: "甲方",
+        width: 140,
+    },
+    {
+        label: "乙方",
+        prop: "乙方",
+        width: 140,
+    },
+    {
+        label: "变更类型",
+        prop: "变更类型",
+        width: 120,
+    },
+    {
+        label: "变更人",
+        prop: "变更人",
+        width: 100,
+    },
+    {
+        label: "申请时间",
+        prop: "申请时间",
+        width: 160,
+    },
+    {
+        label: "说明",
+        prop: "说明",
+        width: 200,
+    },
+    {
+        label: "状态",
+        prop: "状态",
+        width: 100,
+        formatter: (row: 业务受理_列表数据) => {
+            const statusMap = {
+                '待审核': '待审核',
+                '审核中': '审核中',
+                '已通过': '已通过',
+                '已拒绝': '已拒绝',
+                '已撤回': '已撤回',
+            };
+            return statusMap[row.状态] || row.状态;
+        },
+    },
+    {
+        label: transformI18n($t("common.table.operation")),
+        minWidth: 240,
+        fixed: "right",
+        slot: "operation",
+    },
 ]);
+    
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "起草合同",
+	title: "合同变更",
 	columns: columns.value,
 });
 
@@ -104,7 +167,6 @@ const plusSearchModel = ref(plusSearchModelRef);
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
 const plusSearchColumns = computed<PlusColumn[]>(() => [
-	// 巡检人
 	{
 		label: "合同名称",
 		prop: "合同名称",
@@ -153,6 +215,8 @@ const pureTableProps = ref<PureTableProps>({
 	columns: [],
 	pagination: pagination.value,
 });
+
+
 /** 处理页数变化 */
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
@@ -189,13 +253,6 @@ function onBaseClick() {
 }
 
 
-function addPeopeleClick() {
-	addDialog({
-		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加审核人员"), 
-	});
-}
-
 </script>
 
 <template>
@@ -206,8 +263,9 @@ function addPeopeleClick() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary" @click="addPeopeleClick"> {{ transformI18n($t("property-manage_contract-manage.contract-type.addpeople")) }} </ElButton>
+				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.contract-change.subjectChange")) }} </ElButton>
+				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.contract-change.termadjustment")) }} </ElButton>
+				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.contract-change.assetchange")) }} </ElButton>
 			</template>
 			
 			<template #default="{ size, dynamicColumns }">
@@ -218,10 +276,8 @@ function addPeopeleClick() {
 				>
 		
 					<template #operation="{ row }">
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.extent")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.template")) }} </ElButton>
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						<ElButton type="warning"> {{ transformI18n($t("property-manage_contract-manage.contract-change.details")) }} </ElButton>
+						<ElButton type="danger"> {{ transformI18n($t("property-manage_contract-manage.contract-change.cencel")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>

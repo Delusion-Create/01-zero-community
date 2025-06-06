@@ -12,68 +12,106 @@ import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/componen
 
 
 interface 业务受理_列表数据 {
-	费用项目: string;
-	费用标识: string;
-	费用类型: string;
-	应收金额: string;
-	建账时间: string;
-	应收时间段: string;
-	说明: string;
+	合同名称: string;
+	合同编号: string;
+	父合同编号: string;
+	合同类型: string;
+	经办人: string;
+	合同金额: string;
+	开始时间: string;
+	结束时间: string;
 	状态: string;
 }
 
 const tableDataItem: 业务受理_列表数据 = {
-	费用项目: "费用项目",
-	费用标识: "费用标识",
-	费用类型: "费用类型",
-	应收金额: "应收金额",
-	建账时间: "建账时间",
-	应收时间段: "应收时间段",
-	说明: "说明",
+	合同名称: "合同名称",
+	合同编号: "合同编号",
+	父合同编号: "父合同编号",
+	合同类型: "合同类型",
+	经办人: "经办人",
+	合同金额: "合同金额",
+	开始时间: "开始时间",
+	结束时间: "结束时间",
 	状态: "状态",
 };
 
 /** 表格数据 */
 const tableData = ref<业务受理_列表数据[]>(
-	Array(35)
+	Array(10)
 		.fill(null)
 		.map(() => ({ ...tableDataItem })),
 );
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
-	{
-		label: "类型名称",
-		prop: "费用项目",
-		width: 120,
-		fixed: true,
-	},
-	{
-		label: "是否审核",
-		prop: "费用标识",
-		width: 120,
-	},
-	{
-		label: "描述",
-		prop: "费用类型",
-		width: 120,
-	},
-	{
-		label: "创建时间",
-		prop: "应收金额",
-		width: 120,
-	},
-	{
-		label: transformI18n($t("common.table.operation")),
-		minWidth: 240,
-		fixed: "right",
-		slot: "operation",
-	},
-]);
+    {
+        label: "合同名称",
+        prop: "合同名称",
+        width: 90,
+        fixed: true,
+    },
+    {
+        label: "合同编号",
+        prop: "合同编号",
+        width: 90,
+    },
+    {
+        label: "父合同编号",
+        prop: "父合同编号",
+        width: 100,
+    },
+    {
+        label: "合同类型",
+        prop: "合同类型",
+        width: 90,
+    },
+    {
+        label: "经办人",
+        prop: "经办人",
+        width: 70,
+    },
+    {
+        label: "合同金额",
+        prop: "合同金额",
+        width: 90,
+        align: 'right',
+    },
+    {
+        label: "开始时间",
+        prop: "开始时间",
+        width: 90,
+    },
+    {
+        label: "结束时间",
+        prop: "结束时间",
+        width: 90,
+    },
+    {
+        label: "状态",
+        prop: "状态",
+        width: 65,
+        formatter: (row: 业务受理_列表数据) => {
+            const statusMap = {
+                '草稿': '<span class="text-gray-500">草稿</span>',
+                '审批中': '<span class="text-blue-500">审批中</span>',
+                '已生效': '<span class="text-green-500">已生效</span>',
+                '已终止': '<span class="text-red-500">已终止</span>',
+            };
+            return statusMap[row.状态] || row.状态;
+        },
+    },
+    {
+        label: transformI18n($t("common.table.operation")),
+        minWidth: 230,
+        fixed: "right",
+        slot: "operation",
+    },
+]);    
+
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
-	title: "到期合同",
+	title: "起草合同信息",
 	columns: columns.value,
 });
 
@@ -212,8 +250,7 @@ function addPeopeleClick() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary" @click="addPeopeleClick"> {{ transformI18n($t("property-manage_contract-manage.contract-type.addpeople")) }} </ElButton>
+				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.draft-contract.add")) }} </ElButton>
 			</template>
 			
 			<template #default="{ size, dynamicColumns }">
@@ -224,9 +261,8 @@ function addPeopeleClick() {
 				>
 		
 					<template #operation="{ row }">
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.extent")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.template")) }} </ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="tag"> {{ transformI18n($t("property-manage_contract-manage.draft-contract.print")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
