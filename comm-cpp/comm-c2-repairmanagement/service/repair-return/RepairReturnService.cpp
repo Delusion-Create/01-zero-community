@@ -40,17 +40,20 @@ RepairReturnPageDTO::Wrapper RepairReturnService::RepairReturn_listAll(const Rep
 std::string RepairReturnService::RepairReturn_saveData(const RepairReturnAddDTO::Wrapper& dto)
 {
 	//雪花算法
-	SnowFlake sf(1, 1);
+	SnowFlake snowFlake(1, 1);
+	//PayloadDTO p;
 	// 组装DO数据
 	RepairReturnDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, CommunityId, community_id, VisitPersonName, visit_person_name, VisitType, visit_type, Context, context);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, CommunityId, community_id, RepairId, repair_id, VisitType, visit_type, Context, context);
 	// 生成工单编码ID
 	//UuidFacade uf;
 	//data.setRepairId(uf.genUuid());
 	//SnowFlake sf(8,2);
-	data.setRepairId(std::to_string(sf.nextId()));
-	data.setVisitId(std::to_string(sf.nextId()));
-	data.setVisitPersonId(std::to_string(sf.nextId()));
+	//data.setRepairId(std::to_string(sf.nextId()));
+	//insert_data1.setBId(to_string(snowFlake.nextId()));
+	data.setVisitId(to_string(snowFlake.nextId()));
+	data.setVisitPersonId(to_string(snowFlake.nextId()));
+	data.setVisitPersonName(dto->getPayload()->getUsername());
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	data.setStatusCd("0");
 	// 设置创建人

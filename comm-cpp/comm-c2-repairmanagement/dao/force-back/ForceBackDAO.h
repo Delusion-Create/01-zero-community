@@ -30,5 +30,17 @@ public:
 	//int ForceBack_insert(const ForceBackDO& iObj);
 	// 修改数据 r_repair_pool表
 	int ForceBack_update(const ForceBackDO& uObj);
+	//修改数据 r_repair_user表
+	int ForceBack_update_Context(const ForceBackDO& uObj);
+	//强制回单-需要用料-查询库存
+	ForceBackDO select_resource_by_res_id_user_id(const std::string ResId, const std::string UserId);
+	//强制回单-需要用料-插入使用记录
+	int insert_resource_store_use_record_finish(const ForceBackDO& iObj);
+	//强制回单-需要用料-更新仓库库存
+	int update_user_storehouse_finish(const ForceBackDO& uObj);
+	//查询repair_user数据 供插入使用
+	PtrForceBackDO selectRepairUserData(std::string RepairId);
+	//插入数据 repair_user表
+	int insert_repair_user(const ForceBackDO& iObj);
 };
 #endif // !_FORCEBACKDAO_H_

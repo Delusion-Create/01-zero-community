@@ -18,11 +18,11 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairreturn.repair-return.community_id"), "2024022647620054", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairreturn.repair-return.community_id"), "2024022647620054", true);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("repairreturn.repair-return.repair_id"), "822024022794890018", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"), ZH_WORDS_GETTER("repairreturn.repair-return.default-repair_type"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_name", ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"), ZH_WORDS_GETTER("repairreturn.repair-return.default-repair_name"), false);
-		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("repairreturn.repair-return.tel"),"18909711442", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("repairreturn.repair-return.tel"), "18909711442", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repairreturn.repair-return.state"), ZH_WORDS_GETTER("repairreturn.repair-return.default-state"), false);
 	}
 

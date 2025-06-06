@@ -33,8 +33,8 @@ class RepairDoneDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairdone.repair-done.state_detail"));
 	//位置-中文映射
 	//API_DTO_FIELD_DEFAULT(String, repair_obj_name_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_obj_name_detail"));
-	
-	
+
+
 };
 
 // 报修已办分页传输对象

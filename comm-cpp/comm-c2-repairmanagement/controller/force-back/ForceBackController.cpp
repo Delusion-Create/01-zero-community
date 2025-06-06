@@ -22,7 +22,7 @@ StringJsonVO::Wrapper ForceBackController::execModifyForceBack(const ForceBackMo
 {
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (!dto->repair_id)
+	if (!dto->repair_id && !dto->context)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;

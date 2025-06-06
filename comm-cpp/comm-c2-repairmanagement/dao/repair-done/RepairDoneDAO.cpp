@@ -7,6 +7,12 @@ std::string RepairDoneDAO::RepairDone_queryConditionBuilder(const RepairDoneQuer
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
+	sqlCondition << " AND rp.state IN ('1800', '1900')";
+	if (query->community_id) {
+
+		sqlCondition << " AND rp.community_id=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+	}
 	if (query->maintenance_type) {
 
 		sqlCondition << " AND rp.maintenance_type=?";
@@ -27,20 +33,20 @@ std::string RepairDoneDAO::RepairDone_queryConditionBuilder(const RepairDoneQuer
 		sqlCondition << " AND rp.repair_type=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_type.getValue(""));
 	}
-	
+
 	if (query->state) {
 
 		sqlCondition << " AND rp.state=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
 	}
-	
+
 	if (query->repair_id) {
 
 		sqlCondition << " AND rp.repair_id=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->repair_id.getValue(""));
 	}
 	return sqlCondition.str();
-} 
+}
 //数据条数 r_repair_pool表
 uint64_t RepairDoneDAO::RepairDone_count(const RepairDoneQuery::Wrapper& query)
 {
@@ -49,9 +55,9 @@ uint64_t RepairDoneDAO::RepairDone_count(const RepairDoneQuery::Wrapper& query)
 	// 构建查询条件
 	sql += RepairDone_queryConditionBuilder(query, params);
 	//条件：state=1900(办理完成)-- 对应报修已办
-	if (!query->state) {
-		sql += " AND rp.state=1900";
-	}
+	/*if (!query->state) {
+		sql += " AND rp.state IN ('1800', '1900')";
+	}*/
 	// 执行查询
 	return sqlSession->executeQueryNumerical(sql, params);
 }
@@ -59,8 +65,6 @@ uint64_t RepairDoneDAO::RepairDone_count(const RepairDoneQuery::Wrapper& query)
 std::list<RepairDoneDO> RepairDoneDAO::RepairDone_selectWithPage(const RepairDoneQuery::Wrapper& query)
 {
 	SqlParams params;
-	/*string sql = "SELECT rp.repair_id, rp.repair_obj_name, td.name, rp.repair_type, td.name, rp.maintenance_type, td.name, rp.repair_name, rp.tel, rp.appointment_time, rp.state ,td.name\
-                  FROM r_repair_pool rp JOIN t_dict td ON rp.state = td.status_cd AND rp.repair_obj_name = td.status_cd AND rp.repair_type = td.status_cd AND  rp.maintenance_type = td.status_cd AND td.table_name = 'r_repair_pool'";*/
 	string sql = "SELECT rp.repair_id,rp.repair_obj_name,rp.repair_type,rs.repair_type_name AS repair_type_detail,rp.maintenance_type,\
 		td_maint.name AS maintenance_type_detail,rp.repair_name,rp.tel,rp.appointment_time,rp.state,td_state.name AS state_detail\
 		FROM r_repair_pool rp\
@@ -71,11 +75,11 @@ std::list<RepairDoneDO> RepairDoneDAO::RepairDone_selectWithPage(const RepairDon
 	sql += RepairDone_queryConditionBuilder(query, params);
 	//sql += " AND rp.state=1900";
 	//条件：state=1900(办理完成)-- 对应报修已办
-	  if (!query->state) {
+	 /* if (!query->state) {
 	sql += " AND rp.state=1900";
-}
-	// 构建排序语句
-	sql += " ORDER BY rp.repair_id ASC, rp.tel ASC "; 
+}*/
+// 构建排序语句
+	sql += " ORDER BY rp.repair_id ASC, rp.tel ASC ";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
