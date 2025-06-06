@@ -240,18 +240,20 @@ repairtodo:
     res_id: 商品ID(先检查是否需要用料，如有需要，则给出用料ID)
     res_count: 商品数量
     is_material: 是否使用材料
-    pay_type: 支付方式
+    pay_type: 支付方式 (四种里面选一个 现金 微信转账 微信公众号 支付宝 我在后端写了判断)
     price: 价格
-    total_price: 总价(如果是房屋报修则需要房间ID，否则不需要)
+    total_price: 总价(如果是房屋报修则需要总价，否则不需要)
     pre_staff_id: 上一级维修师傅ID
     pre_staff_name: 上一级维修师傅姓名
-    
+    public_area: 是否公共区域（T/F）
+    repair_obj_id: 报修对象ID,如果是公共区域那么就是小区ID，否则是房屋ID
+
 
     materials: 商品材料列表
     material_id: 商品材料ID
     material_name: 商品材料名称
     material_count: 商品材料数量
-    material_unit: 商品材料单位 (如果是房屋报修则需要房间ID，否则不需要)
+    material_unit: 商品材料单位 (如果是房屋报修需要商品材料单位，否则不需要)
     material_specification: 商品材料规格
 
     material_total_price: 材料总价(如果是房屋报修则需要，否则不需要)

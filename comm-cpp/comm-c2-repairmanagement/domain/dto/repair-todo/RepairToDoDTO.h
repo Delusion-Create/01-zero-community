@@ -45,8 +45,14 @@ class RepairToDoQueryDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, pre_staff_id, ZH_WORDS_GETTER("repairtodo.field.pre_staff_id"));
 	// 上一级维修人姓名
 	API_DTO_FIELD_DEFAULT(String, pre_staff_name, ZH_WORDS_GETTER("repairtodo.field.pre_staff_name"));
+	// 是否是公共区域
+	API_DTO_FIELD_DEFAULT(String, public_area, ZH_WORDS_GETTER("repairtodo.field.public_area"));
+	// 报修对象ID
+	API_DTO_FIELD_DEFAULT(String, repair_obj_id, ZH_WORDS_GETTER("repairtodo.field.repair_obj_id"));
+
 
 };
+
 
 
 //定义一个查询所有维修类型的DTO
