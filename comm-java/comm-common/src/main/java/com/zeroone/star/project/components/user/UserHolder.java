@@ -11,7 +11,6 @@ import org.yaml.snakeyaml.util.UriEncoder;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
-import java.util.ArrayList;
 
 /**
  * <p>
@@ -34,7 +33,6 @@ public class UserHolder {
      */
     @SuppressWarnings("MismatchedQueryAndUpdateOfCollection")
     public UserDTO getCurrentUser() throws Exception {
-        /*
         // 从Header中获取用户信息
         ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         if (servletRequestAttributes == null) {
@@ -51,16 +49,6 @@ public class UserHolder {
             userStr = UriEncoder.decode(userStr);
         }
         JSONObject userJsonObject = new JSONObject(userStr);
-         */
-
-        // HARD_CODE 伪造当前用户数据
-        JSONObject userJsonObject = new JSONObject();
-        userJsonObject.putOnce("id", 1);
-        userJsonObject.putOnce("user_name", "王麻子");
-        ArrayList<Object> roles = new ArrayList<>();
-        roles.add("ROLE_ADMIN");
-        userJsonObject.putOnce("authorities", roles);
-
         // DEBUG_CODE 在没有办法使用token时候可以修改这里的代码伪造用户信息，注意伪造用户代码不要提交到仓库中
         return UserDTO.builder()
                 .id(Convert.toInt(userJsonObject.get("id")))
