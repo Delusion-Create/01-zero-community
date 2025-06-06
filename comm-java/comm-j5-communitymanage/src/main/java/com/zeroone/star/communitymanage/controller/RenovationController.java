@@ -9,10 +9,7 @@ import com.zeroone.star.project.query.j5.community.renovation.RenovationQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.communitymanage.entity.renovation.RoomRenovation;
 import com.zeroone.star.communitymanage.service.renovation.impl.MsRenovationMapper;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.*;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,6 +37,12 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "获取装修列表(条件+分页)")
     @GetMapping("/query")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "查询成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 401, message = "暂未登录或TOKEN已经过期"),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<PageDTO<RenovationDTO>> queryRenovation(@Validated RenovationQuery query, String communityId) {
         return JsonVO.success(service.listAll(query, communityId));
     }
@@ -47,6 +50,14 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "添加装修")
     @PostMapping("/add")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "添加成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 401, message = "暂未登录或TOKEN已经过期"),
+            @ApiResponse(code = 403, message = "没有相关权限"),
+            @ApiResponse(code = 409, message = "装修申请冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<String> addRenovation(@Validated @RequestBody RenovationAddDTO addDto) {
         RoomRenovation roomRenovation = ms.addDtoToRenovation(addDto);
         if(service.save(roomRenovation)) {
@@ -58,6 +69,13 @@ public class RenovationController implements RenovationApis {
     @ApiOperation(value = "修改装修")
     @PutMapping("/modify")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "修改成功"),
+            @ApiResponse(code = 400, message = "参数校验失败", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 403, message = "禁止修改", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<String> modifyRenovation(@Validated @RequestBody RenovationDTO modifyDto) {
         if(service.updateRenoById(ms.DtoToRenovation(modifyDto))) {
             return JsonVO.success(modifyDto.getRId());
@@ -69,6 +87,13 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @DeleteMapping("/delete-by-id")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "删除成功"),
+            @ApiResponse(code = 400, message = "rId参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 403, message = "禁止删除", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<String> removeRenovation(@RequestParam @NotBlank(message = "rId不能为空") String rId) {
         if(service.removeById(rId)) {
             return JsonVO.success(rId);
@@ -96,6 +121,13 @@ public class RenovationController implements RenovationApis {
     })
     @GetMapping("/modify-state")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "审核成功"),
+            @ApiResponse(code = 400, message = "必填参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 409, message = "状态冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<String> modifyRenoStatus(@RequestParam @NotBlank(message = "rId不能为空") String rId, @RequestParam @NotBlank(message = "state不能为空") String state, String examineRemark) {
         if(service.updateStatus(rId, state, examineRemark)) {
             return JsonVO.success(rId);
@@ -107,6 +139,13 @@ public class RenovationController implements RenovationApis {
     @ApiImplicitParam(name = "rId", value = "装修编号", required = true)
     @GetMapping("/modify-by-id")
     @Override
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "操作成功"),
+            @ApiResponse(code = 400, message = "rId参数为空", response = JsonVO.class),
+            @ApiResponse(code = 404, message = "装修记录不存在", response = JsonVO.class),
+            @ApiResponse(code = 409, message = "状态冲突", response = JsonVO.class),
+            @ApiResponse(code = 500, message = "系统内部错误", response = JsonVO.class)
+    })
     public JsonVO<String> modifyRenoStatusById(@RequestParam @NotBlank(message = "rId不能为空") String rId) {
         if(service.updateByRId(rId)){
             return JsonVO.success(rId);

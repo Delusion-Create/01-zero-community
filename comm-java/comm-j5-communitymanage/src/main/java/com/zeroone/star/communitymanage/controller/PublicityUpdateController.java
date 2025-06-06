@@ -8,6 +8,8 @@ import com.zeroone.star.project.j5.community.publicity.PublicityUpdateApis;
 import com.zeroone.star.project.vo.JsonVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -41,6 +43,11 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/add-publicity")
     @ApiOperation("添加公示")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "添加成功"),
+            @ApiResponse(code = 400, message = "请求参数错误"),
+            @ApiResponse(code = 500, message = "服务器内部错误")
+    })
     public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDTO addPublicityDTO) {
         publicityUpdateService.add(addPublicityDTO);
         return JsonVO.success("添加成功");
@@ -54,6 +61,11 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/modify-publicity")
     @ApiOperation("修改公示")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "添加成功"),
+            @ApiResponse(code = 400, message = "请求参数错误"),
+            @ApiResponse(code = 500, message = "服务器内部错误")
+    })
     public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDTO updatePublicityDTO) {
         publicityUpdateService.update(updatePublicityDTO);
         return JsonVO.success("修改成功");
@@ -67,6 +79,11 @@ public class PublicityUpdateController implements PublicityUpdateApis {
     @Override
     @PostMapping("/remove-publicity")
     @ApiOperation("删除公示")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "添加成功"),
+            @ApiResponse(code = 400, message = "请求参数错误"),
+            @ApiResponse(code = 500, message = "服务器内部错误")
+    })
     public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDTO deletePublicityDTO) {
         publicityUpdateService.remove(deletePublicityDTO);
         return JsonVO.success("删除成功");
