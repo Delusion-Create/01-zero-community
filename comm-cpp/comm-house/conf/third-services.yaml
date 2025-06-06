@@ -9,5 +9,10 @@ fastdfs:
   connection-pool-max-idle: 20
   connection-pool-max-total: 20
   connection-pool-min-idle: 2
+<<<<<<< HEAD
   nginx-servers: 192.168.88.130:8888
   tracker-servers: 192.168.88.130:22122
+=======
+  nginx-servers: 192.168.220.128:8888
+  tracker-servers: 192.168.220.128:22122
+>>>>>>> e307cd851138be842f87614f451496fb5fff1141
