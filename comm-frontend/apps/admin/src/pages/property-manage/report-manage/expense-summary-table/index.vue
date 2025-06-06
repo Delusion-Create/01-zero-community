@@ -9,6 +9,8 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
+import build from "./components/build.vue";
+import payment from "./components/payment.vue";
 
 interface 报表管理_费用汇总表 {
 	总户数: string;
@@ -30,6 +32,7 @@ const tableDataItem: 报表管理_费用汇总表 = {
 	欠费: "1",
 	实缴: "4",
 	当期应收: "19528.3",
+	当前实收: "114514",
 	户收费率: "23.73%",
 	收费率: "29.84%",
 	清缴率: "0.00%",
@@ -276,8 +279,8 @@ async function handleSearch() {
 			</template>
 		</PureTableBar>
 
-		<div>楼栋收费率统计</div>
-		<div>费用项收费率统计</div>
+		<div>楼栋收费率统计柱状图<build /></div>
+		<div>费用项收费率统计柱状图<payment /></div>
 	</section>
 </template>
 

@@ -1,0 +1,53 @@
+<template>
+	<h1>费用类统计</h1>
+	<div class="statistics-panel">
+		<div v-for="(item, index) in statistics" :key="index" class="stat-item">
+			<div class="title">{{ item.title }}</div>
+			<div class="value">{{ item.value }}</div>
+		</div>
+	</div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from "vue";
+
+const statistics = ref([
+	{ title: "实收金额", value: "171138.8" },
+	{ title: "欠费金额", value: "2978666.82" },
+	{ title: "优惠金额", value: "13386.92" },
+	{ title: "滞纳金", value: "0" },
+	{ title: "账户预存", value: "0" },
+	{ title: "账户扣款", value: "0" },
+	{ title: "临时车收入", value: "0" },
+	{ title: "押金退款", value: "0" },
+	{ title: "退款订单数", value: "0" },
+	{ title: "退款金额", value: "0" },
+	{ title: "充电金额", value: "0" },
+	{ title: "月卡实收", value: "0" },
+]);
+</script>
+
+<style scoped>
+.statistics-panel {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+
+.stat-item {
+	border: 1px solid #00a0e9;
+	padding: 10px;
+	text-align: center;
+	border-radius: 4px;
+}
+
+.title {
+	font-weight: bold;
+	color: #00a0e9;
+}
+
+.value {
+	font-size: 16px;
+	margin-top: 5px;
+}
+</style>
