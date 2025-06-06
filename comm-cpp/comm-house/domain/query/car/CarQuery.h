@@ -22,6 +22,7 @@ class CarQuery :public PageQuery
 	}
 	// ³µÎ»×´Ì¬
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("car.get.state"));
+	API_DTO_FIELD_DEFAULT(String, lease_type, ZH_WORDS_GETTER("car.field.lease_type"));
 };
 
 

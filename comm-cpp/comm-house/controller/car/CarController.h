@@ -24,8 +24,8 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "car_num", ZH_WORDS_GETTER("car.field.car_num"), "7720240", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "num", ZH_WORDS_GETTER("car.field.num"), "A10", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("car.get.state"), "F", true);
-
+		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("car.get.state"), ZH_WORDS_GETTER("cardao.mstate"), true);
+		API_DEF_ADD_QUERY_PARAMS(String, "lease_type", ZH_WORDS_GETTER("car.field.lease_type"), ZH_WORDS_GETTER("cardao.allcar"), true);
 	}
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "house/car/query-car", queryCar, CarQuery, execQueryCar(query));
 private:

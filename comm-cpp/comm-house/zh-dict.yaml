@@ -136,7 +136,7 @@ car:
  query-by-cat_num:
   summary: 查询车辆信息
  get:
-  state: 车位状态 出售S，出租H ，空闲F
+  state: 车位状态 1001 正常,2002 到期,3003 车位释放
   summary: 查询所有车位
  field:
   car_num: 车牌号
@@ -184,4 +184,5 @@ cardao:
  D: 货车
  area: 停车场
  place: 号车位
-
+ nocar: 车位释放
+ allcar: 全部

@@ -17,8 +17,46 @@ std::string selectCarDAO::queryConditionBuilder(const CarQuery::Wrapper& query, 
 	}
 	if (query->state)
 	{
-		sqlCondition << " AND parking_space.state=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(""));
+		sqlCondition << " AND owner_car.state=?";
+		std::string state = query->state.getValue("");
+		if (state == ZH_WORDS_GETTER("cardao.nocar"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "3003");
+		}
+		if (state == ZH_WORDS_GETTER("cardao.mstate"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "1001");
+		}
+		if (state == ZH_WORDS_GETTER("cardao.nstate"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "2002");
+		}
+	}
+	if (query->lease_type)
+	{
+		std::string type = query->lease_type.getValue("");
+		if (type == ZH_WORDS_GETTER("cardao.allcar")) 
+		{
+			sqlCondition << " AND owner_car.lease_type IN ('H', 'S', 'I', 'NM')";
+			return sqlCondition.str();
+		}
+		sqlCondition << " AND owner_car.lease_type=?";
+		if (type == ZH_WORDS_GETTER("cardao.H"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "H");
+		}
+		if (type == ZH_WORDS_GETTER("cardao.S"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "S");
+		}
+		if (type == ZH_WORDS_GETTER("cardao.I"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "I");
+		}
+		if (type == ZH_WORDS_GETTER("cardao.NM"))
+		{
+			SQLPARAMS_PUSH(params, "s", std::string, "NM");
+		}
 	}
 	return sqlCondition.str();
 }
@@ -85,7 +123,7 @@ std::list<CarDO> selectCarDAO::selectWithPage(const CarQuery::Wrapper& query)
 	
 	// 构建排序语句
 	sql += " ORDER BY owner_car.create_time DESC ";
-	//cout << sql << endl;
+	cout << sql << endl;
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
