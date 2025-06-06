@@ -2,6 +2,7 @@ package com.zeroone.star.menumana.service;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menugroup.MenuGroupDTO;
+import com.zeroone.star.project.dto.j1.menumana.menugroup.UpdateMenuGroupDTO;
 import com.zeroone.star.project.query.j1.menumana.menugroup.MenuGroupQuery;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupNameVO;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupVO;
@@ -31,17 +32,15 @@ public interface IMenuGroupService {
 
     /**
      * 修改菜单组
-     *
-     * @param gId
-     * @param menuGroupDTO
+     * @param updateMenuGroupDTO
      * @return
      */
-    boolean updateMenuGroup(String gId, MenuGroupDTO menuGroupDTO);
+    boolean updateMenuGroup(UpdateMenuGroupDTO updateMenuGroupDTO);
 
     /**
      * 删除菜单组
-     * @param gId
+     * @param gid
      * @return
      */
-    boolean deleteMenuGroupById(String gId);
+    boolean deleteMenuGroupById(String gid);
 }

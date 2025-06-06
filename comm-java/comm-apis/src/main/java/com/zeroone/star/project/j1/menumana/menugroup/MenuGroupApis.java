@@ -2,6 +2,7 @@ package com.zeroone.star.project.j1.menumana.menugroup;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j1.menumana.menugroup.MenuGroupDTO;
+import com.zeroone.star.project.dto.j1.menumana.menugroup.UpdateMenuGroupDTO;
 import com.zeroone.star.project.query.j1.menumana.menugroup.MenuGroupQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j1.menumana.menugroup.MenuGroupNameVO;
@@ -32,21 +33,21 @@ public interface MenuGroupApis {
 
     /**
      * 添加菜单组
-     * @param menuGroupDTOdto
-     * @return
-     */
-    JsonVO<String> addMenuGroup(MenuGroupDTO menuGroupDTOdto);
-
-    /**
-     * 修改菜单组
      * @param menuGroupDTO
      * @return
      */
-    JsonVO<String> updateMenuGroup(String gId,MenuGroupDTO menuGroupDTO);
+    JsonVO<String> addMenuGroup(MenuGroupDTO menuGroupDTO);
+
     /**
-     * 删除菜单组
-     * @param gId
+     * 修改菜单组
+     * @param updateMenuGroupDTO
      * @return
      */
-    JsonVO<String> deleteMenuGroup(String gId);
+    JsonVO<String> updateMenuGroup(UpdateMenuGroupDTO updateMenuGroupDTO);
+    /**
+     * 删除菜单组
+     * @param gid
+     * @return
+     */
+    JsonVO<String> deleteMenuGroup(String gid);
 }

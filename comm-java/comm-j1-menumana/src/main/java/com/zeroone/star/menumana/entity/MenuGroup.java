@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("m_menu_group")
 public class MenuGroup {
     @TableId(value="g_id",type = IdType.ASSIGN_ID)
-    private String gId;
+    private String gid;
     @TableField(value="name")
     private String name;
     @TableField(value="icon")

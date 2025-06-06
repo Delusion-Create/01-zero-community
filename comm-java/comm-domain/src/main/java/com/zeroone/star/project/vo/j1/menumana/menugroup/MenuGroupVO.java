@@ -1,5 +1,6 @@
 package com.zeroone.star.project.vo.j1.menumana.menugroup;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -10,7 +11,7 @@ import java.time.LocalDateTime;
 @ApiModel("菜单组")
 public class MenuGroupVO {
     @ApiModelProperty(value = "组ID", example = "800201904004")
-    private String gId;
+    private String gid;
     @ApiModelProperty(value = "名称", example = "小区")
     private String name;
     @ApiModelProperty(value = "图标", example = "fa fa-th-large")
