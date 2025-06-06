@@ -14,7 +14,7 @@ class OwnerDTO :public oatpp::DTO
 	//业主姓名
 	API_DTO_FIELD_DEFAULT(String, name, ZH_WORDS_GETTER("owner.field.name"));
 	//业主人脸
-	API_DTO_FIELD(String, file_real_name, ZH_WORDS_GETTER("owner.field.img-url"), true, {});
+	API_DTO_FIELD(String, file_real_name, ZH_WORDS_GETTER("owner.field.img-url"), false, {});
 	//业主性别
 	API_DTO_FIELD_DEFAULT(String, sex, ZH_WORDS_GETTER("owner.field.sex"));
 	//业主身份证
