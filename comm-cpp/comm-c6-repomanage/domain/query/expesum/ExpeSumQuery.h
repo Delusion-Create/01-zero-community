@@ -13,20 +13,16 @@ class BuildingRateQuery : public PageQuery
 	DTO_INIT(BuildingRateQuery, PageQuery);
 
 	// 楼栋ID（支持多选，格式："A1,B2,C3"）
-	API_DTO_FIELD_DEFAULT(String, buildingIds, ZH_WORDS_GETTER("fee-summary..buildingIds"));
+	API_DTO_FIELD_DEFAULT(String, buildingName, ZH_WORDS_GETTER("fee-summary.buildingIds"));
 
-	// 统计时间（格式：YYYY-MM，支持范围查询）
-	//API_DTO_FIELD_DEFAULT(String, curMonthTime, ZH_WORDS_GETTER("fee-summary.field.startDate"));
+	// 统计周期结束时间
+	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("fee-summary.startDate"));
 
 	// 统计周期结束时间
 	API_DTO_FIELD_DEFAULT(String, endDate, ZH_WORDS_GETTER("fee-summary.endDate"));
 
 	// 新增字段：业主名称（支持模糊匹配，格式："张*"或"王%"）
 	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.ownerName"));
-
-	// 手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("fee-summary.link"));
-
 
 	// 新增字段：业主手机号（精确匹配）
 	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.ownerNumber"));
@@ -39,6 +35,7 @@ class BuildingRateQuery : public PageQuery
 
 	// 房间ID（支持多选，格式："A1,B2,C3"）
 	API_DTO_FIELD_DEFAULT(String, roomNum, ZH_WORDS_GETTER("fee-summary.roomNum"));
+
 };
 
 
@@ -51,20 +48,16 @@ class FeeItemRateQuery : public PageQuery
 	DTO_INIT(FeeItemRateQuery, PageQuery);
 
 	// 楼栋ID（支持多选，格式："A1,B2,C3"）
-	API_DTO_FIELD_DEFAULT(String, buildingIds, ZH_WORDS_GETTER("fee-summary.buildingIds"));
+	API_DTO_FIELD_DEFAULT(String, buildingName, ZH_WORDS_GETTER("fee-summary.buildingIds"));
 
-	// 统计时间（格式：YYYY-MM，支持范围查询）
-	//API_DTO_FIELD_DEFAULT(String, curMonthTime, ZH_WORDS_GETTER("fee-summary.field.startDate"));
+	// 统计周期结束时间
+	API_DTO_FIELD_DEFAULT(String, startDate, ZH_WORDS_GETTER("fee-summary.startDate"));
 
 	// 统计周期结束时间
 	API_DTO_FIELD_DEFAULT(String, endDate, ZH_WORDS_GETTER("fee-summary.endDate"));
 
 	// 新增字段：业主名称（支持模糊匹配，格式："张*"或"王%"）
 	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("fee-summary.ownerName"));
-
-	// 手机号
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("fee-summary.link"));
-
 
 	// 新增字段：业主手机号（精确匹配）
 	API_DTO_FIELD_DEFAULT(String, ownerNumber, ZH_WORDS_GETTER("fee-summary.ownerNumber"));

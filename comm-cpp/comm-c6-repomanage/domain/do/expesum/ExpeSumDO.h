@@ -6,42 +6,36 @@
 
 // 楼栋收费率子模块
 class BuildingRateDO {
-    CC_SYNTHESIZE(double, rateValue, RateValue);          // 收费率数值
     CC_SYNTHESIZE(double, curReceivableFee, CurReceivableFee); //实收总金额
     CC_SYNTHESIZE(double, curReceivedFee, CurReceivedFee);     //应收总金额
     CC_SYNTHESIZE(string, feeTypes, FeeTypes);               // 费率类型（0-固定单价 1-比例）
     CC_SYNTHESIZE(double, feeRoomCount, FeeRoomCount);       //有效收费房间数量
     CC_SYNTHESIZE(double, oweRoomCount, OweRoomCount);       //欠费房间数量 
-    //CC_SYNTHESIZE(string, buildingIds, BuildingIds);        // 楼栋唯一标识
-    //CC_SYNTHESIZE(string, buildingNum, BuildingNum);      // 楼栋序号
-    //CC_SYNTHESIZE(string, buildingName, BuildingName);    // 楼栋名字
-    //CC_SYNTHESIZE(string, feeTypes, FeeTypes);               // 费率类型（0-固定单价 1-比例）
-    //CC_SYNTHESIZE(string, startDate, StartDate);                // 起始日期
-    //CC_SYNTHESIZE(string, communityId, CommunityId);
-    //CC_SYNTHESIZE(string, endDate, EndDate);                // 结束日期
-    //CC_SYNTHESIZE(string, ownerName, OwnerName);          // 业主名称
-    //CC_SYNTHESIZE(string, ownerNumber, OwnerNumber);      // 业主手机号
-    //CC_SYNTHESIZE(string, roomNum, RoomNum);             //房间号
+    CC_SYNTHESIZE(double, buildRate, BuildRate);                //费用项收费率
+    CC_SYNTHESIZE(string, buildingName, BuildingName);        // 楼栋唯一标识
+    CC_SYNTHESIZE(string, startDate, StartDate);          // 起始日期
+    CC_SYNTHESIZE(string, endDate, EndDate);              // 结束日期
+    CC_SYNTHESIZE(string, ownerName, OwnerName);          // 业主名称
+    CC_SYNTHESIZE(string, ownerNumber, OwnerNumber);      // 业主手机号
+    CC_SYNTHESIZE(string, communityId, CommunityId);      // 小区号
+    CC_SYNTHESIZE(string, roomNum, RoomNum);      // 房间号
 
 public:
     BuildingRateDO() {
-        /*buildingIds = "";
         buildingName = "";
         feeTypes = "";
         startDate = "";
         endDate = "";
         ownerName = "";
         ownerNumber = "";
-        communityId = "";*/
-        rateValue = 0.0;
+        communityId = "";
         curReceivableFee = 0.0;
         curReceivedFee = 0.0;
         feeTypes = "";
         feeRoomCount = 0.0;
         oweRoomCount = 0.0;
-        /*buildingNum = "";
-        roomNum = "";*/
-
+        buildRate = 0.0;
+        roomNum = "";
     }
 };
 typedef std::shared_ptr<BuildingRateDO> PtrBuildingRateDO;
@@ -52,35 +46,35 @@ class FeeItemRateDO {
     CC_SYNTHESIZE(string, feeTypes, FeeTypes);               // 费率类型（0-固定单价 1-比例）
     CC_SYNTHESIZE(double, feeRoomCount, FeeRoomCount);       //有效收费房间数量
     CC_SYNTHESIZE(double, oweRoomCount, OweRoomCount);       //欠费房间数量 
-    CC_SYNTHESIZE(double, itemRate, ItemRate);
-    //CC_SYNTHESIZE(string, buildingId, BuildingId);        // 楼栋唯一标识
-    //CC_SYNTHESIZE(double, rateValue, RateValue);          // 收费率数值
-    //CC_SYNTHESIZE(string, startDate, StartDate);          // 起始日期
-    //CC_SYNTHESIZE(string, endDate, EndDate);              // 结束日期
-    //CC_SYNTHESIZE(string, ownerName, OwnerName);          // 业主名称
-    //CC_SYNTHESIZE(string, ownerNumber, OwnerNumber);      // 业主手机号
-    //CC_SYNTHESIZE(string, communityId, CommunityId);      // 小区号
+    CC_SYNTHESIZE(double, itemRate, ItemRate);                //费用项收费率
+    CC_SYNTHESIZE(string, buildingName, BuildingName);        // 楼栋唯一标识
+    CC_SYNTHESIZE(string, startDate, StartDate);          // 起始日期
+    CC_SYNTHESIZE(string, endDate, EndDate);              // 结束日期
+    CC_SYNTHESIZE(string, ownerName, OwnerName);          // 业主名称
+    CC_SYNTHESIZE(string, ownerNumber, OwnerNumber);      // 业主手机号
+    CC_SYNTHESIZE(string, communityId, CommunityId);      // 小区号
+    CC_SYNTHESIZE(string, roomNum, RoomNum);      // 小区号
 public:
     FeeItemRateDO() {
-        /*buildingId = "";
+
         buildingName = "";
         feeTypes = "";
         startDate = "";
         endDate = "";
         ownerName = "";
         ownerNumber = "";
-        communityId = "";*/
-        // rateValue = 0.0;
+        communityId = "";
         curReceivableFee = 0.0;
         curReceivedFee = 0.0;
         feeTypes = "";
         feeRoomCount = 0.0;
         oweRoomCount = 0.0;
         itemRate = 0.0;
+        roomNum = "";
+
     }
 };
 typedef std::shared_ptr<FeeItemRateDO> PtrFeeItemRateDO;
-
 
 
 /*          费用汇总-2           */

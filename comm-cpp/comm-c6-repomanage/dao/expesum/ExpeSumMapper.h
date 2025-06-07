@@ -8,21 +8,22 @@ class BuildingRateMapper : public Mapper<BuildingRateDO> {
 public:
     BuildingRateDO mapper(ResultSet* resultSet) const override {
         BuildingRateDO data;
-        //data.setBuildingIds(resultSet->getString("floorId"));  // Êı¾İ¿â×Ö¶ÎÃûÓ³Éä
-        //data.setBuildingName(resultSet->getString("floorName"));
-        //data.setBuildingNum(resultSet->getString("floorNum"));
+        //data.setBuildingName(resultSet->getString("buildName"));
         data.setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
         data.setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
-        data.setRateValue(resultSet->getDouble("rate_value"));
+        data.setBuildRate(resultSet->getDouble("buildRate"));
         data.setFeeTypes(resultSet->getString("name"));
         data.setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
         data.setOweRoomCount(resultSet->getDouble("oweRoomCount"));
-        /* data.setStartDate(resultSet->getString("start_date"));
-         data.setEndDate(resultSet->getString("end_date"));
-         data.setOwnerName(resultSet->getString("owner_name"));
-         data.setOwnerNumber(resultSet->getString("owner_tel"));
-         data.setCommunityId(resultSet->getString("community_id"));
-         data.setRoomNum(resultSet->getString("room_num"));*/
+        data.setBuildingName(resultSet->getString("buildname"));  // Êı¾İ¿â×Ö¶ÎÃûÓ³Éä
+        data.setStartDate(resultSet->getString("start_date"));
+        data.setEndDate(resultSet->getString("end_date"));
+        data.setOwnerName(resultSet->getString("owner_name"));
+        data.setOwnerNumber(resultSet->getString("owner_tel"));
+        data.setCommunityId(resultSet->getString("community_id"));
+        data.setRoomNum(resultSet->getString("room_num"));
+        data.setStartDate(resultSet->getString("start_date"));
+        data.setEndDate(resultSet->getString("end_date"));
         return data;
     }
 };
@@ -35,7 +36,7 @@ public:
         //data->setBuildingId(resultSet->getString("floorId"));  // Êı¾İ¿â×Ö¶ÎÃûÓ³Éä
         data->setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
         data->setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
-        data->setRateValue(resultSet->getDouble("rate_value"));
+        data->setBuildRate(resultSet->getDouble("rate_value"));
         data->setFeeTypes(resultSet->getString("name"));
         data->setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
         data->setOweRoomCount(resultSet->getDouble("oweRoomCount"));
@@ -60,14 +61,15 @@ public:
         data.setFeeTypes(resultSet->getString("name"));
         data.setFeeRoomCount(resultSet->getDouble("feeRoomCount"));
         data.setOweRoomCount(resultSet->getDouble("oweRoomCount"));
-        //        data.setBuildingId(resultSet->getString("building_id"));  // Êı¾İ¿â×Ö¶ÎÃûÓ³Éä
-        //        data.setFeeTypes(resultSet->getString("building_name"));
-        //        data.getRateValue(resultSet->getDouble("rate_value"));
-        //        data.setStartDate(resultSet->getString("start_date"));
-        //        data.setEndDate(resultSet->getString("end_date"));
-        //        data.setOwnerName(resultSet->getString("OwnerName"));
-        //        data.setOwnerNumber(resultSet->getString("OwnerNumber"));
-        //        data.setCommunityId(resultSet->getString("CommunityId"));
+        data.setBuildingName(resultSet->getString("buildname"));  // Êı¾İ¿â×Ö¶ÎÃûÓ³Éä
+        data.setStartDate(resultSet->getString("start_date"));
+        data.setEndDate(resultSet->getString("end_date"));
+        data.setOwnerName(resultSet->getString("owner_name"));
+        data.setOwnerNumber(resultSet->getString("owner_tel"));
+        data.setCommunityId(resultSet->getString("community_id"));
+        data.setRoomNum(resultSet->getString("room_num"));
+        data.setStartDate(resultSet->getString("start_date"));
+        data.setEndDate(resultSet->getString("end_date"));
         return data;
     }
 };

@@ -244,17 +244,22 @@ test:
  inf2: 费用项收费率查询
  manager: 物业费，管理费
 fee-summary:
- buildingIds: 楼栋号
- periodRange: 查询范围
- paymentRate: 付费率
+ buildingName: 楼栋名
+ startDate: 开始日期
+ endDate: 结束日期
+ paymentRate: 楼栋付费率
+ itemRate: 费用项收费率
+ buildRate: 楼栋收费率
  ownerName: 业主名字
  ownerPhone: 业主手机号
  communityIds: 小区号
  feeTypes: 费用类型
  roomIds: 房间号
- totalAmount: 应收总金额
+ otalAmount: 应收总金额
  paidAmount: 实收总金额
  reportTime: 数据生成时间
+ curReceivableFee: 当前应收取费用
+ curReceivedFee: 当前已收取费用
 expedet:
  get:
   buildingSummery: 房屋明细查询
