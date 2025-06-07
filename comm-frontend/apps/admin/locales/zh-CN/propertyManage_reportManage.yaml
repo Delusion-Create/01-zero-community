@@ -9,3 +9,6 @@ report:
   payMethod: 支付方式
   payState: 费用状态
   houseNumberCarNumber: 房屋编号车牌号
+  paymentItem: 费用项
+  employerPhone: 业主电话
+  derived: 导出

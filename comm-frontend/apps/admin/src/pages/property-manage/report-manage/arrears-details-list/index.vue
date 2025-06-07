@@ -300,29 +300,38 @@ async function handleSearch() {
 		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleReSearch" />
 
 		<!-- {{ plusSearchModel }} -->
+		<div>
+			<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+				<template #buttons>
+					<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
+				</template>
 
-		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-			</template>
-
-			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable
-					:="pureTableProps"
-					:columns="dynamicColumns"
-					:size="size"
-					@page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"
-				>
-					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-					</template>
-				</PureTable>
-			</template>
-		</PureTableBar>
+				<template #default="{ size, dynamicColumns }">
+					<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+					<PureTable
+						:="pureTableProps"
+						:columns="dynamicColumns"
+						:size="size"
+						@page-size-change="handlePageSizeChange"
+						@page-current-change="handleCurrentPageChange"
+					>
+						<template #operation="{}">
+							<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+							<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+							<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						</template>
+					</PureTable>
+				</template>
+			</PureTableBar>
+			<div>
+				<div>小计 欠费 : 17179.07 元</div>
+				<div>大计 欠费 : 11588626.1862 元</div>
+				<div>费用开始时间：所创建费用的计费起始时间</div>
+				<div>欠费时长（天）：押金费用项欠费时长是费用开始时间到当天的天数</div>
+				<div>除押金外的费用项欠费时长是费用的开始时间到费用的结束时间的天数</div>
+				<div>欠费金额：欠费周期内应缴费用</div>
+			</div>
+		</div>
 	</section>
 </template>
 

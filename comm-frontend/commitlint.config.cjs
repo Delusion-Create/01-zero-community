@@ -68,6 +68,11 @@ const otherScopesConfigs = [
 		value: "prompt",
 		desc: "提示词。特指和AI协作使用的提示词文件。",
 	},
+	{
+		code: "api",
+		value: "api",
+		desc: "API接口",
+	},
 ];
 
 /**

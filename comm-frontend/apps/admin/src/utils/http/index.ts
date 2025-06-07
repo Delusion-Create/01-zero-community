@@ -1,13 +1,24 @@
-import Axios, { type AxiosInstance, type AxiosRequestConfig, type CustomParamsSerializer } from "axios";
+import Axios, { type AxiosInstance, type AxiosRequestConfig, type CustomParamsSerializer, AxiosError } from "axios";
 import type { PureHttpError, RequestMethods, PureHttpResponse, PureHttpRequestConfig } from "./types.d";
 import { stringify } from "qs";
 import NProgress from "../progress";
 import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
+import { ElMessage } from "element-plus";
+
+const VITE_IS_REVERSE_PROXY = import.meta.env?.VITE_IS_REVERSE_PROXY;
+const VITE_PROXY_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
+const VITE_BASE_URL = import.meta.env.VITE_BASE_URL;
+/**
+ * 根据是否需要反向代理，配置请求地址
+ */
+const baseURL = VITE_IS_REVERSE_PROXY === "true" ? VITE_PROXY_PREFIX : VITE_BASE_URL;
 
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
-	// 请求超时时间
+	baseURL,
+
+	/** 请求超时时间 */
 	timeout: 10000,
 	headers: {
 		Accept: "application/json, text/plain, */*",
@@ -20,8 +31,9 @@ const defaultConfig: AxiosRequestConfig = {
 	},
 };
 
-class PureHttp {
-	constructor() {
+export class PureHttp {
+	constructor(isUseAxios: boolean = false) {
+		this.isUseAxios = isUseAxios;
 		this.httpInterceptorsRequest();
 		this.httpInterceptorsResponse();
 	}
@@ -36,7 +48,14 @@ class PureHttp {
 	private static initConfig: PureHttpRequestConfig = {};
 
 	/** 保存当前`Axios`实例对象 */
-	private static axiosInstance: AxiosInstance = Axios.create(defaultConfig);
+	private axiosInstance: AxiosInstance = Axios.create(defaultConfig);
+
+	/**
+	 * 当前请求实例 是否是 useAxios 函数专用版？
+	 * @description
+	 * @default false 默认为否。
+	 */
+	private isUseAxios = false;
 
 	/** 重连原始请求 */
 	private static retryOriginalRequest(config: PureHttpRequestConfig) {
@@ -50,26 +69,36 @@ class PureHttp {
 
 	/** 请求拦截 */
 	private httpInterceptorsRequest(): void {
-		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
-		PureHttp.axiosInstance.interceptors.request.use(
-			async (config: PureHttpRequestConfig): Promise<any> => {
+		this.axiosInstance.interceptors.request.use(
+			async function onFulfilled(config: PureHttpRequestConfig): Promise<any> {
 				// 开启进度条动画
 				NProgress.start();
-				// 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
+
+				/**
+				 * 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
+				 * 但是在本次项目中 是不会传递 beforeRequestCallback 函数的
+				 */
 				if (typeof config.beforeRequestCallback === "function") {
 					config.beforeRequestCallback(config);
 					return config;
 				}
+
 				if (PureHttp.initConfig.beforeRequestCallback) {
 					PureHttp.initConfig.beforeRequestCallback(config);
 					return config;
 				}
-				/** 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题） */
+
+				/**
+				 * 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题）
+				 * TODO: 需要看情况补全全部不需要额外token的接口
+				 */
 				const whiteList = ["/refresh-token", "/login"];
+
 				return whiteList.some((url) => config.url.endsWith(url))
 					? config
 					: new Promise((resolve) => {
 							const data = getToken();
+
 							if (data) {
 								const now = new Date().getTime();
 								const expired = parseInt(data.expires) - now <= 0;
@@ -99,7 +128,8 @@ class PureHttp {
 							}
 						});
 			},
-			(error) => {
+
+			function onRejected(error) {
 				return Promise.reject(error);
 			},
 		);
@@ -107,25 +137,110 @@ class PureHttp {
 
 	/** 响应拦截 */
 	private httpInterceptorsResponse(): void {
+		// consola.log(" httpInterceptorsResponse 初始化了几次？ this.isUseAxios=  ", this.isUseAxios);
+
 		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
-		const instance = PureHttp.axiosInstance;
+		const instance = this.axiosInstance;
+
 		instance.interceptors.response.use(
-			(response: PureHttpResponse) => {
+			/**
+			 * function onFulfilled
+			 * 这个函数没办法使用function写法 只能用箭头函数
+			 * 因为要使用实例专属的字段 使用this
+			 */
+			async (response: PureHttpResponse) => {
+				// consola.log(" ?  this.isUseAxios ", this.isUseAxios);
+				// consola.warn(" ?  response  ", response);
+
 				const $config = response.config;
+
 				// 关闭进度条动画
 				NProgress.done();
+
 				// 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
 				if (typeof $config.beforeResponseCallback === "function") {
 					$config.beforeResponseCallback(response);
 					return response.data;
 				}
+
 				if (PureHttp.initConfig.beforeResponseCallback) {
 					PureHttp.initConfig.beforeResponseCallback(response);
 					return response.data;
 				}
-				return response.data;
+
+				// 如果不是useAxios函数专用版 那就直接返回解包后的数据
+				if (!this.isUseAxios) {
+					return response.data;
+				}
+
+				//
+				/**
+				 * 否则就是 useAxios 函数专用版
+				 * 需要减少相应解包 并对此增加01s项目集的通用相应处理
+				 */
+				else {
+					/**
+					 * 不解包的原始数据
+					 * @description
+					 * useAxios 会默认解包一层数据 所以本回调函数在任何情况下，均不应该默认解包一次
+					 *
+					 * 在成功的回调内 不做解包数据
+					 *
+					 * 在业务失败的回调内 解包数据
+					 */
+					const _nowrapData = response;
+
+					/** 业务失败后 直接返回的数据 */
+					const _data = response.data as JsonVO<any>;
+
+					// 警告 文件请求接口没有返回以下信息 可能会导致错误
+					const { code = 1, data = {}, message = "" } = _data;
+
+					// 警告 有可能会出现意料之外的code码 这个看情况处理 前端不做校验了
+					const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
+					const { message: stdMessage, type } = httpCodeMessageMapValue;
+					const isSuccess = isHttpStatusSuccess(type);
+
+					// HTTP响应状态码正常
+					if (response.status === 200) {
+						if ("code" in response.data) {
+							// 成功就直接返回
+							if (isSuccess) {
+								return Promise.resolve(_nowrapData);
+							}
+
+							// 否则失败就同时输出预设的文本
+							// 警告 这里的文本没有经过任何 i18n 处理
+							else {
+								// 显示操作失败提示
+								ElMessage.error(stdMessage);
+
+								// 将数据继续传递下去
+								return Promise.reject(_data);
+							}
+						}
+					}
+
+					// 接口404的情况
+					else if (response.status === 404) {
+						ElMessage.warning("404访问页面不存在");
+						return Promise.reject(_data);
+					}
+
+					// 其他情况
+					else {
+						return Promise.reject(_data);
+					}
+				}
 			},
-			(error: PureHttpError) => {
+
+			function onRejected(error: PureHttpError) {
+				if (
+					isConditionsSome([() => error.code === AxiosError.ECONNABORTED, () => error.code === AxiosError.ERR_NETWORK])
+				) {
+					ElMessage.error("连接服务器失败!!!");
+				}
+
 				const $error = error;
 				$error.isCancelRequest = Axios.isCancel($error);
 				// 关闭进度条动画
@@ -152,7 +267,7 @@ class PureHttp {
 
 		// 单独处理自定义请求/响应回调
 		return new Promise((resolve, reject) => {
-			PureHttp.axiosInstance
+			this.axiosInstance
 				.request(config)
 				.then((response: undefined) => {
 					resolve(response);
@@ -171,6 +286,15 @@ class PureHttp {
 	/** 单独抽离的`get`工具函数 */
 	public get<T, P>(url: string, params?: AxiosRequestConfig<P>, config?: PureHttpRequestConfig): Promise<T> {
 		return this.request<T>("get", url, params, config);
+	}
+
+	/**
+	 * 获得接口请求实例
+	 * @description
+	 * 其他请求工具需要使用该示例
+	 */
+	public getInstance() {
+		return this.axiosInstance;
 	}
 }
 
