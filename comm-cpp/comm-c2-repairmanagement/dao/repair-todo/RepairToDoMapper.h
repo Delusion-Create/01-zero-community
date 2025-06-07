@@ -206,7 +206,7 @@ public:
 };
 
 // 办结操作，查询库存
-class RepairToDoSelectResourceByUseIdAndResIdMapper: public Mapper<RepairToDoDO>
+class RepairToDoSelectResourceByUseIdAndResIdMapper : public Mapper<RepairToDoDO>
 {
 public:
 	RepairToDoDO mapper(ResultSet* resultSet) const override
@@ -219,19 +219,19 @@ public:
 };
 
 // 办结操作，查询房间业主
-class RepairToDoSelectOwnerIdByRoomIdMapper: public Mapper<RepairToDoDO>
+class PtrRepairToDoSelectOwnerIdByRoomIdMapper : public Mapper<PtrRepairToDoDO>
 {
 public:
-	RepairToDoDO mapper(ResultSet* resultSet) const override
+	PtrRepairToDoDO mapper(ResultSet* resultSet) const override
 	{
-		RepairToDoDO data;
-		data.setOwnerId(resultSet->getString(1));
+		auto data = std::make_shared<RepairToDoDO>();
+		data->setOwnerId(resultSet->getString(1));
 		return data;
 	}
 };
 
 // 办结操作，查询业主名称
-class RepairToDoSelectOwnerNameMapper: public Mapper<RepairToDoDO>
+class RepairToDoSelectOwnerNameMapper : public Mapper<RepairToDoDO>
 {
 public:
 	RepairToDoDO mapper(ResultSet* resultSet) const override
@@ -241,6 +241,31 @@ public:
 		return data;
 	}
 };
+
+// 办结操作，查询物业ID
+class RepairToDoSelectPropertyIdByStaffIdMapper : public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setStoreId(resultSet->getString(1));
+		return data;
+	}
+};
+
+// 办结操作，查询费用项ID
+class RepairToDoSelectConfigIdByCommunitIdMapper : public Mapper<RepairToDoDO>
+{
+public:
+	RepairToDoDO mapper(ResultSet* resultSet) const override
+	{
+		RepairToDoDO data;
+		data.setConfigId(resultSet->getString(1));
+		return data;
+	}
+};
+
 
 
 

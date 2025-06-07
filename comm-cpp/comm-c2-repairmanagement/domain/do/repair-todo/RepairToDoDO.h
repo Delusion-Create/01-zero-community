@@ -191,75 +191,38 @@ class RepairToDoDO
 	CC_SYNTHESIZE(string, owner_id, OwnerId);
 	//业主名称
 	CC_SYNTHESIZE(string, owner_name, OwnerName);
+	/*
+		pay_fee表
+	*/
+	// 费用ID
+	CC_SYNTHESIZE(string, fee_id, FeeId);
+
+
+	// 费用类型
+	CC_SYNTHESIZE(string, fee_type_cd, FeeTypeCd);
+
+
+	// 付款方ID
+	CC_SYNTHESIZE(string, payer_obj_id, PayerObjId);
+	// 收款方ID
+	CC_SYNTHESIZE(string, income_obj_id, IncomeObjId);
+
+	// 总金额
+	CC_SYNTHESIZE(string, amount, Amount);
+
+	// 费用标识
+	CC_SYNTHESIZE(string, fee_flag, FeeFlag);
+
+	// 费用项ID
+	CC_SYNTHESIZE(string, config_id, ConfigId);
+	// 付费对象类型
+	CC_SYNTHESIZE(string, payer_obj_type, PayerObjType);
+	// 批次ID
+	CC_SYNTHESIZE(string, batch_id, BatchId);
 	
 
 public:
-	RepairToDoDO() {
-		repair_id = "";
-		repair_name = "";
-		tel = "";
-		age = 0;
-
-		repair_obj_name = "";
-		repair_type_name = "";
-		appointment_time = "";
-		state = "";
-		context = "";
-		staff_name = "";
-		state_detail = "";
-		ru_id = "";
-		b_id = "";
-		community_id = "";
-		create_time = "";
-		ru_state = "";
-		ru_status_cd = "";
-		ru_staff_id = "";
-		ru_staff_name = "";
-		pre_staff_id = "";
-		pre_staff_name = "";
-		start_time = "";
-		end_time = "";
-		repair_event = "";
-		pre_ru_id = "";
-		repair_type = "";
-		operate = "";
-		repair_obj_type = "";
-		repair_obj_id = "";
-		maintenance_type = "";
-		repair_channel = "";
-		repair_materials = "";
-		repair_fee = "";
-		is_material = "";
-		pay_type = "";
-		total_price = "";
-		res_id = "";
-		repair_before_photo_path.clear();
-		repair_after_photo_path.clear();
-		materials.clear();
-		stock = "";
-		user_id = "";
-		rsur_id = "";
-		store_id = "";
-		quantity = "";	
-		unit_price = 0.0;
-		create_user_id = "";
-		create_user_name = "";
-		remark = "";
-		resource_store_name = "";
-		record_state = "";
-		material_count = "";
-		material_unit = "";
-		file_rel_id = "";
-		rel_type_cd = "";
-		save_way = "";
-		obj_id = "";
-		file_real_name = "";
-		file_save_name = "";
-		material_specifications = "";
-
-
-
-	}
+	RepairToDoDO() {}
 
 
 };

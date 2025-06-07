@@ -297,11 +297,11 @@ RepairToDoDO RepairToDoDAO::select_owner_name_by_owner_id(const std::string Owne
 	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", OwnerId);
 }
 
-RepairToDoDO RepairToDoDAO::select_owner_id_by_room_id(const std::string RoomId)
+PtrRepairToDoDO RepairToDoDAO::select_owner_id_by_room_id(const std::string RoomId)
 {
-	string sql = "SELECT `owner_id` FROM building_owner_room_rel WHERE room_id= ? AND status_cd='0'";
-	RepairToDoSelectOwnerIdByRoomIdMapper mapper;
-	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", RoomId);
+	string sql = "SELECT `owner_id` FROM building_owner_room_rel WHERE room_id= ? AND status_cd='0' LIMIT 1";
+	PtrRepairToDoSelectOwnerIdByRoomIdMapper mapper;
+	return sqlSession->executeQueryOne<PtrRepairToDoDO>(sql, mapper, "%s", RoomId);
 }
 
 int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
@@ -312,8 +312,8 @@ int RepairToDoDAO::noroom_update_repair_pool_finish(const RepairToDoDO& uObj)
 
 int RepairToDoDAO::room_update_repair_pool_finish(const RepairToDoDO& uObj)
 {
-	string sql = "UPDATE `r_repair_pool` SET `state`='1400',maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%s", uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
+	string sql = "UPDATE `r_repair_pool` SET `state`=?,maintenance_type = ?,repair_materials = ?,repair_fee = ?,pay_type = ? WHERE `repair_id`=?";
+	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s",uObj.getState(), uObj.getMaintenanceType(), uObj.getRepairMaterials(),uObj.getRepairFee(),uObj.getPayType(), uObj.getRepairId());
 }
 
 
@@ -366,8 +366,8 @@ int RepairToDoDAO::insert_file_rel_finish(const RepairToDoDO& iObj)
 		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s",
-		iObj.getFileRelId(),iObj.getBId(),  iObj.getRelTypeCd(), iObj.getSaveWay(),       
-		iObj.getObjId(), iObj.getFileRealName(),iObj.getFileSaveName(),iObj.getCreateTime(),iObj.getStatusCd()       
+		iObj.getFileRelId(), iObj.getBId(), iObj.getRelTypeCd(), iObj.getSaveWay(),
+		iObj.getObjId(), iObj.getFileRealName(), iObj.getFileSaveName(), iObj.getCreateTime(), iObj.getStatusCd()
 	);
 }
 
@@ -405,7 +405,7 @@ int RepairToDoDAO::room_insert_repair_user_finish(const RepairToDoDO& iObj)
 
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
 		iObj.getRuId(), iObj.getRepairId(), iObj.getBId(), iObj.getCommunityId(),
-		iObj.getCreateTime(), iObj.getRuState(),iObj.getContext(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
+		iObj.getCreateTime(), iObj.getRuState(), iObj.getContext(), iObj.getRuStatusCd(), iObj.getRuStaffId(),
 		iObj.getRuStaffName(), iObj.getPreStaffId(), iObj.getPreStaffName(),
 		iObj.getStartTime(), iObj.getPreRuId());
 }
@@ -434,5 +434,78 @@ int RepairToDoDAO::insert_resource_store_use_record2_finish(const RepairToDoDO& 
 		iObj.getRemark(),
 		iObj.getResourceStoreName(),
 		iObj.getRecordState()  // 确认是否对应 state
+	);
+}
+
+RepairToDoDO RepairToDoDAO::select_property_id_by_staff_id(const std::string StaffId)
+{
+	string sql = "SELECT `store_id` FROM s_store_user WHERE user_id= ? AND status_cd='0'";
+	RepairToDoSelectPropertyIdByStaffIdMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", StaffId);
+}
+
+RepairToDoDO RepairToDoDAO::select_config_id_by_communit_id(const std::string CommunityId)
+{
+	string sql = "SELECT `config_id` FROM pay_fee_config WHERE community_id= ? AND status_cd='0' AND fee_type_cd=888800010012 ";
+	RepairToDoSelectConfigIdByCommunitIdMapper mapper;
+	return sqlSession->executeQueryOne<RepairToDoDO>(sql, mapper, "%s", CommunityId);
+}
+
+int RepairToDoDAO::insert_pay_fee_finish(const RepairToDoDO& iObj) {
+	string sql = "INSERT INTO `pay_fee` "
+		"(`fee_id`, `b_id`, `fee_type_cd`, `community_id`, `payer_obj_id`, `income_obj_id`, "
+		"`start_time`, `end_time`, `amount`, `user_id`, `create_time`, `status_cd`, "
+		"`fee_flag`, `state`, `config_id`, `payer_obj_type`, `batch_id`) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql,
+		"%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getFeeId(),
+		iObj.getBId(),
+		iObj.getFeeTypeCd(),
+		iObj.getCommunityId(),
+		iObj.getPayerObjId(),
+		iObj.getIncomeObjId(),
+		iObj.getStartTime(),
+		iObj.getEndTime(),
+		iObj.getAmount(),
+		iObj.getUserId(),
+		iObj.getCreateTime(),
+		iObj.getStatusCd(),
+		iObj.getFeeFlag(),
+		iObj.getState(),
+		iObj.getConfigId(),
+		iObj.getPayerObjType(),
+		iObj.getBatchId()
+	);
+}
+
+int RepairToDoDAO::insert_business_pay_fee_finish(const RepairToDoDO& iObj)
+{
+	string sql = "INSERT INTO `business_pay_fee` "
+		"(`fee_id`, `b_id`, `fee_type_cd`, `community_id`, `payer_obj_id`, `income_obj_id`, "
+		"`start_time`, `end_time`, `amount`, `user_id`, `create_time`, `operate`, "
+		"`fee_flag`, `state`, `config_id`, `payer_obj_type`, `batch_id`) "
+		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+	return sqlSession->executeUpdate(sql,
+		"%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+		iObj.getFeeId(),
+		iObj.getBId(),
+		iObj.getFeeTypeCd(),
+		iObj.getCommunityId(),
+		iObj.getPayerObjId(),
+		iObj.getIncomeObjId(),
+		iObj.getStartTime(),
+		iObj.getEndTime(),
+		iObj.getAmount(),
+		iObj.getUserId(),
+		iObj.getCreateTime(),
+		iObj.getOperate(),
+		iObj.getFeeFlag(),
+		iObj.getState(),
+		iObj.getConfigId(),
+		iObj.getPayerObjType(),
+		iObj.getBatchId()
 	);
 }

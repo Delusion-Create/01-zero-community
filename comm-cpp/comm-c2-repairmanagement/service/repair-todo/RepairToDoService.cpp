@@ -191,7 +191,7 @@ bool RepairToDoService::ModifyDataToSuspend(const RepairToDoUpdateToSuspendDTO::
 	dao.update_repair_pool_suspend(data);
 	return dao.insert_repair_user_suspend(insert_data) == 1;
 }
-
+//退单操作
 bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wrapper& dto)
 {
 	// 组装修改DO数据
@@ -281,27 +281,29 @@ bool RepairToDoService::ModifyDataToRemove(const RepairToDoUpdateToRemoveDTO::Wr
 	return 	dao.insert_business_repair_pool_remove(insert_data2)==1 && dao.insert_business_repair_user2_remove(insert_data1) ==1  && dao.insert_repair_user_remove(insert_data) == 1;
 }
 
-
-
+//办结操作
 bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wrapper& dto)
 {
 	SnowFlake snowFlake(1, 1);
 	// 组装修改DO数据
 	RepairToDoDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairId, repair_id,PayType, pay_type, IsMaterial, is_material,TotalPrice, total_price, Context, context,RoomId,room_id);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, RepairId, repair_id, PayType, pay_type, IsMaterial, is_material, TotalPrice, total_price, Context, context, RoomId, room_id);
 	// 获取维修前照片路径列表
 	auto photoPaths = dto->repair_before_photo_path;
 	// 获取维修后照片路径列表
-	auto photoAfterPaths = dto->repair_after_photo_path; 
+	auto photoAfterPaths = dto->repair_after_photo_path;
 	if (photoPaths->size() == 0 || photoAfterPaths->size() == 0)return false;
 	// 初始化FastDFS客户端
-	FastDfsClient dfsClient("192.168.152.130");
+	FastDfsClient dfsClient("39.103.62.65");
 	// 存储上传后的路径
 	vector<string> fileBeforeNames;
 	// 存储上传后的路径
 	vector<string> fileAfterNames;
 	// 查找报修对象类型
 	RepairToDoDAO dao;
+	// 新增数据
+	RepairToDoDO insert_data1, insert_data2, insert_data3;
+
 	auto repair_obj_type = dao.select_repair_obj_type_by_repair_id(data.getRepairId());
 	data.setEndTime(SimpleDateTimeFormat::format());
 	auto select_data = dao.selectRemoveData(data.getRepairId());
@@ -337,9 +339,9 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			OATPP_LOGE("Upload", "Failed to upload file: %s", e.what());
 		}
 	}
-
+	//如果是房屋报修
 	if (repair_obj_type.getRepairObjType() == "004") {
-		if (dto->materials) {
+		if (dto->is_material=="1") {
 			data.setMaintenanceType("1001");
 			string repair_materials, repair_fee;
 			for (const auto& item : materialList) {
@@ -375,10 +377,8 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 				dao.insert_resource_store_use_record2_finish(data);
 				dao.update_user_storehouse_finish(data);
 			}
-
 		}
 		else data.setMaintenanceType("1002");
-		RepairToDoDO insert_data1, insert_data2;
 		insert_data1.setRuId(select_data->getRuId());
 		insert_data1.setRepairId(data.getRepairId());
 		insert_data1.setBId(to_string(snowFlake.nextId()));
@@ -416,21 +416,57 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		insert_data2.setRepairFee(select_repair_pool->getRepairFee());
 		insert_data2.setPayType(select_repair_pool->getPayType());
 
+		//pay_fee插入数据
+
+		//查找物业ID
+		auto select_property_id = dao.select_property_id_by_staff_id(select_data->getRuStaffId());
+		//查找费用项ID
+		auto select_config_id = dao.select_config_id_by_communit_id(select_data->getCommunityId());
+
+		auto FeeId = to_string(snowFlake.nextId());
+		auto BId = to_string(snowFlake.nextId());
+		insert_data3.setFeeId(FeeId);
+		insert_data3.setBId(BId);
+		insert_data3.setFeeTypeCd("888800010012");
+		insert_data3.setCommunityId(select_data->getCommunityId());
+		insert_data3.setPayerObjId(data.getRoomId());
+		insert_data3.setIncomeObjId(select_property_id.getStoreId()); //物业ID
+		insert_data3.setStartTime(SimpleDateTimeFormat::format());
+		insert_data3.setEndTime(SimpleDateTimeFormat::format());
+		insert_data3.setAmount(data.getTotalPrice());
+		insert_data3.setUserId(select_data->getRuStaffId());
+		insert_data3.setCreateTime(SimpleDateTimeFormat::format());
+		insert_data3.setStatusCd("0");
+		insert_data3.setFeeFlag("2006012");
+		insert_data3.setState("2009001");
+		insert_data3.setConfigId(select_config_id.getConfigId());
+		insert_data3.setPayerObjType("3333");
+		insert_data3.setBatchId("-1");
+		insert_data3.setOperate("ADD");
+
+
+		dao.insert_pay_fee_finish(insert_data3);
+		dao.insert_business_pay_fee_finish(insert_data3);
+
+
+
 		dao.noroom_update_repair_user_finish(data);
 
 
 		if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type1")) {
 			data.setPayType("1");
-		}else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type2")) {
+		}
+		else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type2")) {
 			data.setPayType("2");
-		}else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type3")) {
+		}
+		else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type3")) {
 			data.setPayType("3");
-		}else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type4")) {
+		}
+		else if (data.getPayType() == ZH_WORDS_GETTER("repairtodo.pay.type4")) {
 			data.setPayType("4");
 		}
-		else {
-			data.setPayType("0");
-		}
+		if (dto->is_material == "1")data.setState("1400");
+		else data.setState("1800");
 		dao.room_update_repair_pool_finish(data);
 		dao.noroom_insert_business_repair_user_finish(insert_data1);
 
@@ -440,17 +476,20 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		insert_data1.setBId(to_string(snowFlake.nextId()));
 		insert_data1.setRuState("10009");
 		string TotalPrice;
-		TotalPrice += ZH_WORDS_GETTER("repairtodo.pay.discribe1") + dto->total_price + ZH_WORDS_GETTER("repairtodo.pay.discribe2");
+		if (dto->is_material == "1") {
 
+			TotalPrice += ZH_WORDS_GETTER("repairtodo.pay.discribe1") + dto->total_price + ZH_WORDS_GETTER("repairtodo.pay.discribe2");
+		}
 		insert_data1.setContext(TotalPrice);
 		auto select_owner_id = dao.select_owner_id_by_room_id(data.getRoomId());
-		auto select_owner_name = dao.select_owner_name_by_owner_id(select_owner_id.getOwnerId());
-		insert_data1.setRuStaffId(select_owner_id.getOwnerId());
+		if (!select_owner_id)return false;
+		auto select_owner_name = dao.select_owner_name_by_owner_id(select_owner_id->getOwnerId());
+		insert_data1.setRuStaffId(select_owner_id->getOwnerId());
 		insert_data1.setRuStaffName(select_owner_name.getOwnerName());
 		insert_data1.setPreStaffId(select_data->getRuStaffId());
 		insert_data1.setPreStaffName(select_data->getRuStaffName());
 		insert_data1.setPreRuId(select_data->getRuId());
-		//insert_data1.setEndTime(nullptr);
+
 		dao.insert_repair_user_modify(insert_data1);
 
 		dao.noroom_insert_business_repair_user_finish(insert_data1);
@@ -458,7 +497,8 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		dao.noroom_insert_business_repair_pool_finish(insert_data2);
 		insert_data2.setMaintenanceType(data.getMaintenanceType());
 		insert_data2.setRepairMaterials(data.getRepairMaterials());
-		insert_data2.setState("1400");
+		if(dto->is_material=="1")insert_data2.setState("1400");
+		else insert_data2.setState("1800");
 		insert_data2.setOperate("ADD");
 		insert_data2.setPayType(data.getPayType());
 		insert_data2.setRepairFee(data.getRepairFee());
@@ -469,7 +509,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			data.setFileRelId(to_string(snowFlake.nextId()));
 			data.setBId("-1");
 			data.setRelTypeCd("23000");
-			data.setSaveWay("FASTDFS");
+			data.setSaveWay("fastdfs");
 			data.setObjId(data.getRepairId());
 			data.setFileRealName(file);
 			data.setFileSaveName(file);
@@ -480,7 +520,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			data.setFileRelId(to_string(snowFlake.nextId()));
 			data.setBId("-1");
 			data.setRelTypeCd("24000");
-			data.setSaveWay("FASTDFS");
+			data.setSaveWay("fastdfs");
 			data.setObjId(data.getRepairId());
 			data.setFileRealName(file);
 			data.setFileSaveName(file);
@@ -490,7 +530,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 		return true;
 	}
 	else {
-		if (dto->materials) {
+		if (dto->is_material == "1") {
 			data.setMaintenanceType("1003");
 			string repair_materials;
 			for (const auto& item : materialList) {
@@ -582,7 +622,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			data.setFileRelId(to_string(snowFlake.nextId()));
 			data.setBId("-1");
 			data.setRelTypeCd("23000");
-			data.setSaveWay("FASTDFS");
+			data.setSaveWay("fastdfs");
 			data.setObjId(data.getRepairId());
 			data.setFileRealName(file);
 			data.setFileSaveName(file);
@@ -593,7 +633,7 @@ bool RepairToDoService::ModifyDataToFinish(const RepairToDoUpdateToFinishDTO::Wr
 			data.setFileRelId(to_string(snowFlake.nextId()));
 			data.setBId("-1");
 			data.setRelTypeCd("24000");
-			data.setSaveWay("FASTDFS");
+			data.setSaveWay("fastdfs");
 			data.setObjId(data.getRepairId());
 			data.setFileRealName(file);
 			data.setFileSaveName(file);
