@@ -1,7 +1,9 @@
 package com.zeroone.star.orgmanager.service.impl;
 
+import com.zeroone.star.orgmanager.entity.UOrg;
 import com.zeroone.star.orgmanager.mapper.OrganizationInfoMapper;
 import com.zeroone.star.orgmanager.service.OrganizationInfoService;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.vo.j4.orgmanager.ClassOrganizationVO;
 import org.springframework.stereotype.Service;
 
@@ -10,50 +12,70 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class OrganizationInfoServiceImpl implements OrganizationInfoService {
-    @Resource
-    OrganizationInfoMapper organizationInfoMapper;
 
-    public List<ClassOrganizationVO> getOrganizationTree(String orgId) {
+    @Resource
+    private UserHolder userHolder;
+
+    @Resource
+    private OrganizationInfoMapper organizationInfoMapper;
+
+    public List<ClassOrganizationVO> getOrganizationTree() throws Exception {
+        //  获取当前用户的userid
+        String userId = String.valueOf(userHolder.getCurrentUser().getId());
         // 根据orgId查询组织树信息
-        List<ClassOrganizationVO> organizationList = organizationInfoMapper.selectOrganizationTreeByOrgId(orgId);
+        List<UOrg> organizationList = organizationInfoMapper.selectOrganizationTreeByOrgId(userId);
         if (organizationList == null || organizationList.isEmpty()) {
             return new ArrayList<>();
         }
-
-        // 构建组织树
-        List<ClassOrganizationVO> organizationTree = buildOrganizationTree(organizationList);
-        return organizationTree;
+        List<ClassOrganizationVO> results = list2Tree(organizationList);
+        return results;
     }
 
-    /**
-     * 构建组织树
-     * @param organizationList 组织信息列表
-     * @return 组织树
-     */
-    private List<ClassOrganizationVO> buildOrganizationTree(List<ClassOrganizationVO> organizationList) {
-        List<ClassOrganizationVO> rootNodes = new ArrayList<>();
+    private List<ClassOrganizationVO> list2Tree(List<UOrg> organizationList) {
+        // Step 1: 将UOrg列表转换成ClassOrganizationVO列表
+        List<ClassOrganizationVO> nodeList = organizationList.stream()
+                .map(this::convertToVO)
+                .collect(Collectors.toList());
 
-        // 使用Map存储所有节点，方便根据pid查找子节点
-        Map<Integer, ClassOrganizationVO> nodeMap = new HashMap<>();
-        for (ClassOrganizationVO node : organizationList) {
-            nodeMap.put(node.getId(), node);
-        }
+        // Step 2: 创建ID到节点的映射
+        Map<String, ClassOrganizationVO> nodeMap = new HashMap<>();
+        nodeList.forEach(node -> nodeMap.put(node.getOrgId(), node));
 
-        for (ClassOrganizationVO node : organizationList) {
-            Integer pid = node.getPid();
-            if (pid == null || pid == 0) { // 如果是根节点
-                rootNodes.add(node);
+        // Step 3: 构建树形结构
+        List<ClassOrganizationVO> tree = new ArrayList<>();
+        for (ClassOrganizationVO node : nodeList) {
+            String parentId = node.getParentOrgId();
+            String selfId = node.getOrgId();
+
+            // 判断是否为根节点（父ID等于自身ID）
+            if (parentId.equals(selfId)) {
+                tree.add(node);
             } else {
-                ClassOrganizationVO parentNode = nodeMap.get(pid);
-                if (parentNode != null) {
-                    parentNode.addChild(node); // 使用addChild方法添加子节点
+                // 找到父节点并添加到其children列表
+                ClassOrganizationVO parent = nodeMap.get(parentId);
+                if (parent != null) {
+                    if (parent.getChildren() == null) {
+                        parent.setChildren(new ArrayList<>());
+                    }
+                    parent.getChildren().add(node);
                 }
             }
         }
+        return tree;
+    }
 
-        return rootNodes;
+    // 转换方法：UOrg -> ClassOrganizationVO
+    private ClassOrganizationVO convertToVO(UOrg uOrg) {
+        ClassOrganizationVO vo = new ClassOrganizationVO();
+        vo.setOrgId(uOrg.getOrgId());
+        vo.setParentOrgId(uOrg.getParentOrgId());
+        vo.setOrgName(uOrg.getOrgName());
+        vo.setOrgLevel(uOrg.getOrgLevel());
+        // children属性在构建树时动态设置
+        return vo;
     }
 }

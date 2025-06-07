@@ -23,7 +23,7 @@ import javax.annotation.Resource;
  */
 @AllArgsConstructor
 @RestController
-@RequestMapping("/orgmanager/schedulingTable")
+@RequestMapping("/j4-orgmanager/schedulingTable")
 @Api(tags = "排班表接口")
 public class SchedulingTableController implements SchedulingTableApis {
     @Resource

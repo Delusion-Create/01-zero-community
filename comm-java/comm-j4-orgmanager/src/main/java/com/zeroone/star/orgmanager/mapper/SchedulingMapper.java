@@ -46,8 +46,8 @@ public interface SchedulingMapper {
     @Select("select start_time,end_time from schedule_classes_time where day_id=#{dayId}")
     List<SchedulingServiceImpl.WorkTime> selectWorkTime(long dayId);
 
-     @Select("SELECT schedule_id, staffId, staff_name,create_time FROM schedule_staff WHERE schedule_id = #{scheduleId}")
-     List<ScheduleClassStaffVO> selectStaff(long scheduleId);
+    @Select("SELECT schedule_id, staffId, staff_name,create_time FROM schedule_staff WHERE schedule_id = #{scheduleId}")
+    List<ScheduleClassStaffVO> selectStaff(long scheduleId);
 
-     Long countTotal(ScheduleQuery query);
+    Long countTotal(ScheduleQuery query);
 }

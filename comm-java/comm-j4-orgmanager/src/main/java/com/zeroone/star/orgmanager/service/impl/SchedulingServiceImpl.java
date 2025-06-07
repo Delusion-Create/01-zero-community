@@ -1,6 +1,7 @@
 package com.zeroone.star.orgmanager.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.zeroone.star.orgmanager.config.PositiveSnowflakeGenerator;
 import com.zeroone.star.orgmanager.entity.ClassesTime;
 import com.zeroone.star.orgmanager.entity.ScheduleClasses;
@@ -9,7 +10,6 @@ import com.zeroone.star.orgmanager.entity.ScheduleClassesTime;
 import com.zeroone.star.orgmanager.mapper.ClassesTimeMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesDayMapper;
 import com.zeroone.star.orgmanager.mapper.ScheduleClassesTimeMapper;
-import com.github.pagehelper.PageInfo;
 import com.zeroone.star.orgmanager.mapper.SchedulingMapper;
 import com.zeroone.star.orgmanager.service.SchedulingService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -17,21 +17,22 @@ import com.zeroone.star.project.dto.j4.orgmanager.AddScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SaveScheduleDTO;
 import com.zeroone.star.project.dto.j4.orgmanager.SettingNameDTO;
 import com.zeroone.star.project.query.j4.orgmanager.ScheduleQuery;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
+import com.zeroone.star.project.vo.j4.orgmanager.ScheduleVO;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassChangeVO;
-import com.zeroone.star.project.vo.j4.orgmanager.ScheduleClassStaffVO;
+
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
@@ -200,7 +201,7 @@ public class SchedulingServiceImpl implements SchedulingService {
 
     public String createUUID()
     {
-       PositiveSnowflakeGenerator snowflakeUUIDGenerator=new PositiveSnowflakeGenerator(1);
+        PositiveSnowflakeGenerator snowflakeUUIDGenerator=new PositiveSnowflakeGenerator(1);
         return snowflakeUUIDGenerator.createUUID();
     }
     public ScheduleClasses createScheduleEntity(AddScheduleDTO addScheduleDTO)

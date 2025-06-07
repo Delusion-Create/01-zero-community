@@ -1,7 +1,7 @@
 server:
-  port: ${sp.orgmanager}
+  port: ${sp.orgmg}
 spring:
   application:
-    name: ${sn.orgmanager}
+    name: ${sn.orgmg}
 mybatis:
   mapper-locations: classpath:/mapper/*.xml

@@ -27,7 +27,7 @@ import java.util.List;
  * @Description: 员工信息controller
  */
 @RestController
-@RequestMapping("/orgmanager/employee")
+@RequestMapping("/j4-orgmanager/employee")
 @RequiredArgsConstructor
 @Api(tags = "员工信息接口")
 @Slf4j
