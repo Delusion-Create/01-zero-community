@@ -17,18 +17,18 @@ public:
 class FloorService
 {
 public:
-	FloorDTO::Wrapper listAll(const FloorQuery::Wrapper& query);
+	oatpp::List<FloorDTO::Wrapper> listAll(const FloorQuery::Wrapper& query);
 };
 
 class UnitService
 {
 public:
-	UnitDTO::Wrapper listAll(const UnitQuery::Wrapper& query);
+	oatpp::List<UnitDTO::Wrapper> listAll(const UnitQuery::Wrapper& query);
 };
 
 class RoomService
 {
 public:
-	RoomDTO::Wrapper listAll(const RoomQuery::Wrapper& query);
+	oatpp::List<RoomDTO::Wrapper> listAll(const RoomQuery::Wrapper& query);
 };
 #endif // !_UNPAIDHOUSESERVICE_

@@ -110,9 +110,9 @@ std::list<UnitDO> UnitDAO::selectAll(const UnitQuery::Wrapper& query)
 	string sql = "SELECT unit_id, unit_num "
 		"FROM building_unit "
 		"WHERE status_cd = '0' "
-		" AND community_id=?"
+		//" AND community_id=?"
 		" AND floor_id=?";
-	SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	//SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
 	SQLPARAMS_PUSH(params, "s", std::string, query->floorId.getValue(""));
 	// ππΩ®≈≈–Ú”Ôæ‰
 	sql += " ORDER BY unit_num";

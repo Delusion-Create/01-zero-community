@@ -61,12 +61,12 @@ public: // 3 定义接口
 		// 定义分页查询参数描述
 		//API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "floorId", ZH_WORDS_GETTER("unpaid-house.field.floor-id"), "732025051428961120", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025051429391121", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "roomId", ZH_WORDS_GETTER("unpaid-house.field.room-id"), "752025051406311175", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "floorId", ZH_WORDS_GETTER("unpaid-house.field.floor-id"), "732025052809640133", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025052876120134", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "roomId", ZH_WORDS_GETTER("unpaid-house.field.room-id"), "752025052884790135", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("unpaid-house.field.owner-name"), "Li Hua", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("unpaid-house.field.link"), "13111111111", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2025041251140067", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
 	}
 	// 3.2 定义导出接口处理
 	ENDPOINT(API_M_GET, "/report-manage/unpaid-house/export", exportUnpaidHouse, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
@@ -83,7 +83,7 @@ public: // 3 定义接口
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
 	}
-	// 3.2 定义导出接口处理
+
 	ENDPOINT(API_M_GET, "/report-manage/query-condition/floor", queryFloor, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, FloorQuery, queryParams);
@@ -97,9 +97,9 @@ public: // 3 定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("query-condition.get.unit"), UnitJsonVO::Wrapper);
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025052876120134", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "floorId", ZH_WORDS_GETTER("unpaid-house.field.floor-id"), "732025052809640133", true);
 	}
-	// 3.2 定义导出接口处理
+
 	ENDPOINT(API_M_GET, "/report-manage/query-condition/unit", queryUnit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, UnitQuery, queryParams);
@@ -113,9 +113,9 @@ public: // 3 定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("query-condition.get.room"), RoomJsonVO::Wrapper);
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "roomId", ZH_WORDS_GETTER("unpaid-house.field.room-id"), "752025052884790135", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025052876120134", false);
 	}
-	// 3.2 定义导出接口处理
+
 	ENDPOINT(API_M_GET, "/report-manage/query-condition/room", queryRoom, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, RoomQuery, queryParams);

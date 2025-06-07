@@ -181,6 +181,12 @@ unpaid-house:
   records: 不知道是什么
   page-path: 标签页
 
+query-condition:
+ get:
+  floor: 获取下拉列表-楼栋
+  unit: 获取下拉列表-单元
+  room: 获取下拉列表-房屋
+
 # jiusui
 jiusui: 
  community: 

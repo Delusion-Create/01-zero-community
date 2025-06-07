@@ -54,7 +54,7 @@ oatpp::List<UnpaidHouseDTO::Wrapper> UnpaidHouseService::listAll(const UnpaidHou
 	return rows;
 }
 
-FloorDTO::Wrapper FloorService::listAll(const FloorQuery::Wrapper& query)
+oatpp::List<FloorDTO::Wrapper> FloorService::listAll(const FloorQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto rows = oatpp::List<FloorDTO::Wrapper>::createShared();
@@ -71,7 +71,7 @@ FloorDTO::Wrapper FloorService::listAll(const FloorQuery::Wrapper& query)
 	return rows;
 }
 
-UnitDTO::Wrapper UnitService::listAll(const UnitQuery::Wrapper& query)
+oatpp::List<UnitDTO::Wrapper> UnitService::listAll(const UnitQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto rows = oatpp::List<UnitDTO::Wrapper>::createShared();
@@ -88,7 +88,7 @@ UnitDTO::Wrapper UnitService::listAll(const UnitQuery::Wrapper& query)
 	return rows;
 }
 
-RoomDTO::Wrapper RoomService::listAll(const RoomQuery::Wrapper& query)
+oatpp::List<RoomDTO::Wrapper> RoomService::listAll(const RoomQuery::Wrapper& query)
 {
 	// 构建返回对象
 	auto rows = oatpp::List<RoomDTO::Wrapper>::createShared();
