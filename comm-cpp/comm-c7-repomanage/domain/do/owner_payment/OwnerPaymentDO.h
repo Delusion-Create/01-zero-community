@@ -26,39 +26,39 @@ class OwnerPaymentDO
 	// 房屋编号
 	CC_SYNTHESIZE(string, roomName, RoomName);
 	// 合计费用
-	CC_SYNTHESIZE(float, totalAmount, TotalAmount);
+	CC_SYNTHESIZE(double, totalAmount, TotalAmount);
 	// 应收费用
-	CC_SYNTHESIZE(float, receivableAmount, ReceivableAmount);
+	CC_SYNTHESIZE(double, receivableAmount, ReceivableAmount);
 	// 预收费用
-	CC_SYNTHESIZE(float, receivedAmount, ReceivedAmount);
+	CC_SYNTHESIZE(double, receivedAmount, ReceivedAmount);
 	// 费用类型 list
 	//CC_SYNTHESIZE(string, feeTypeList, FeeTypeList);
 	//// 费用项ID list
 	//CC_SYNTHESIZE(string, configNameList, ConfigNameList);
 	// 一月费用
-	CC_SYNTHESIZE(float, pfMonth1, PfMonth1);
+	CC_SYNTHESIZE(double, pfMonth1, PfMonth1);
 	// 二月费用
-	CC_SYNTHESIZE(float, pfMonth2, PfMonth2);
+	CC_SYNTHESIZE(double, pfMonth2, PfMonth2);
 	// 三百费用
-	CC_SYNTHESIZE(float, pfMonth3, PfMonth3);
+	CC_SYNTHESIZE(double, pfMonth3, PfMonth3);
 	// 四月费用
-	CC_SYNTHESIZE(float, pfMonth4, PfMonth4);
+	CC_SYNTHESIZE(double, pfMonth4, PfMonth4);
 	// 五月费用
-	CC_SYNTHESIZE(float, pfMonth5, PfMonth5);
+	CC_SYNTHESIZE(double, pfMonth5, PfMonth5);
 	// 六月费用
-	CC_SYNTHESIZE(float, pfMonth6, PfMonth6);
+	CC_SYNTHESIZE(double, pfMonth6, PfMonth6);
 	// 七月费用
-	CC_SYNTHESIZE(float, pfMonth7, PfMonth7);
+	CC_SYNTHESIZE(double, pfMonth7, PfMonth7);
 	// 八月费用
-	CC_SYNTHESIZE(float, pfMonth8, PfMonth8);
+	CC_SYNTHESIZE(double, pfMonth8, PfMonth8);
 	// 九月费用
-	CC_SYNTHESIZE(float, pfMonth9, PfMonth9);
+	CC_SYNTHESIZE(double, pfMonth9, PfMonth9);
 	// 十月费用
-	CC_SYNTHESIZE(float, pfMonth10, PfMonth10);
+	CC_SYNTHESIZE(double, pfMonth10, PfMonth10);
 	// 十一月费用
-	CC_SYNTHESIZE(float, pfMonth11, PfMonth11);
+	CC_SYNTHESIZE(double, pfMonth11, PfMonth11);
 	// 十二月费用
-	CC_SYNTHESIZE(float, pfMonth12, PfMonth12);
+	CC_SYNTHESIZE(double, pfMonth12, PfMonth12);
 	
 
 public:

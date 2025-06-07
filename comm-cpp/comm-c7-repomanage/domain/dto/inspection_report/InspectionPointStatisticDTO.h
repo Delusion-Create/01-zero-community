@@ -15,9 +15,9 @@ class MaintenanceMasterDTO : public oatpp::DTO
 	// 小区巡检职工名
 	API_DTO_FIELD_DEFAULT(String, staffName, ZH_WORDS_GETTER("inspection-report.field.master-name"));
 	//已巡检的个数
-	API_DTO_FIELD_DEFAULT(Int32, inspectEd, ZH_WORDS_GETTER("inspection-report.field.master-inspected"));
+	API_DTO_FIELD_DEFAULT(Int64, inspectEd, ZH_WORDS_GETTER("inspection-report.field.master-inspected"));
 	//未巡检的个数
-	API_DTO_FIELD_DEFAULT(Int32, unInspection, ZH_WORDS_GETTER("inspection-report.field.master-uninspection"));
+	API_DTO_FIELD_DEFAULT(Int64, unInspection, ZH_WORDS_GETTER("inspection-report.field.master-uninspection"));
 };
 /**
  * 巡检点统计数据传输对象
