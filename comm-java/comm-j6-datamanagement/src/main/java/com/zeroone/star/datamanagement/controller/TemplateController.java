@@ -26,7 +26,7 @@ import javax.annotation.Resource;
  * @since 2025-05-18
  */
 @RestController
-@RequestMapping("/j6/datamanagement/template")
+@RequestMapping("/j6-datamanagement/template")
 public class TemplateController implements ImportTemplateApis {
 
     @Resource

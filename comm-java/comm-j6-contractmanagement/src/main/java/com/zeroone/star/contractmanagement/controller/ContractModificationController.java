@@ -23,7 +23,7 @@ import java.util.List;
  *Author:28768
  */
 @RestController
-@RequestMapping("/j6/contract/change")
+@RequestMapping("/j6-contract/change")
 @Api(tags = "合同变更")
 public class ContractModificationController implements ContractModificationApis {
     @Resource
