@@ -35,7 +35,7 @@ public:
 
 	}
 	//  定义查询接口处理
-	ENDPOINT(API_M_GET, "/report-management/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/today-inspection-table", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, TodayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -56,7 +56,7 @@ public:
 
 	}
 	//  定义导出接口处理
-	ENDPOINT(API_M_GET, "/report-management/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/today-inspection-table/export", exportTodayInspectionTable, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, TodayInspectionTableQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -31,12 +31,12 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("alex.community.id"), NULL, true);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("alex.repair.start_time"), NULL, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("alex.repair.end_time"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("alex.community.id"), "2023052267100146", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("alex.repair.start_time"), "2020-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("alex.repair.end_time"), "2025-05-21", false);
 	}
 	// 3.2获取报修明细报表查询接口处理
-	ENDPOINT(API_M_GET, "/repair_report/query-repair-details", queryRepairDetails, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/query-repair-details", queryRepairDetails, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, RepairDetailsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -49,12 +49,12 @@ public:
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("alex.repair.export"), Void);
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("alex.community.id"), "1", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("alex.repair.start_time"), NULL, false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("alex.repair.end_time"), NULL, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("alex.community.id"), "2023052267100146", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("alex.repair.start_time"), "2020-05-21", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("alex.repair.end_time"), "2025-05-21", false);
 	}
 	//  导出报修明细报表接口处理
-	ENDPOINT(API_M_GET, "/repair_report/export-repair-details", exportRepairDetails, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/export-repair-details", exportRepairDetails, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Export领域模型
 		API_HANDLER_QUERY_PARAM(exportRepairDetailsQuery, RepairDetailsQuery, queryParams);
 		// 呼叫执行函数响应结果

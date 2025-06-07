@@ -29,7 +29,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "pfYear", ZH_WORDS_GETTER("owner-payment-detail.field.pfYear"), "", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "report-manage/owner-payment-detail", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/owner-payment-detail", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, OwnerPaymentQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -44,7 +44,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("owner-payment-detail.field.communityId"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "", false);
 	}
-	ENDPOINT(API_M_GET, "report-manage/owner-payment-detail/fee-type-list",queryOwnerPaymentFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/owner-payment-detail/fee-type-list",queryOwnerPaymentFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, OwnerPaymentListQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -59,7 +59,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("owner-payment-detail.field.communityId"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "", false);
 	}
-	ENDPOINT(API_M_GET, "report-manage/owner-payment-detail/config-name-list", queryOwnerPaymentConfigName, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/owner-payment-detail/config-name-list", queryOwnerPaymentConfigName, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, OwnerPaymentListQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -34,7 +34,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end_date", ZH_WORDS_GETTER("dissatisfied-repair.field.end-date"), "yyyy-mm-dd", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/dissatisfied-repair/query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, DissatisfiedRepairQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -48,7 +48,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "filename", ZH_WORDS_GETTER("dissatisfied-repair.export.filename"), "DissatisfiedRepair.xlsx", true);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/report-management/dissatisfied-repair/export", exportDissatisfied, QUERY(String , filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/dissatisfied-repair/export", exportDissatisfied, QUERY(String , filename), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		return execExport(filename);
 	}

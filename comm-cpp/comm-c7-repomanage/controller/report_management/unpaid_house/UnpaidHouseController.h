@@ -47,7 +47,7 @@ public: // 3 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/report-manage/unpaid-house", queryUnpaidHouse, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/unpaid-house", queryUnpaidHouse, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, UnpaidHouseQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -69,7 +69,7 @@ public: // 3 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
 	}
 	// 3.2 定义导出接口处理
-	ENDPOINT(API_M_GET, "/report-manage/unpaid-house/export", exportUnpaidHouse, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/unpaid-house/export", exportUnpaidHouse, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, UnpaidHouseQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -84,7 +84,7 @@ public: // 3 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("unpaid-house.field.community-id"), "2024022692080516", true);
 	}
 
-	ENDPOINT(API_M_GET, "/report-manage/query-condition/floor", queryFloor, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/query-condition/floor", queryFloor, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, FloorQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -100,7 +100,7 @@ public: // 3 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "floorId", ZH_WORDS_GETTER("unpaid-house.field.floor-id"), "732025052809640133", true);
 	}
 
-	ENDPOINT(API_M_GET, "/report-manage/query-condition/unit", queryUnit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/query-condition/unit", queryUnit, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, UnitQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -116,7 +116,7 @@ public: // 3 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "unitId", ZH_WORDS_GETTER("unpaid-house.field.unit-id"), "742025052876120134", false);
 	}
 
-	ENDPOINT(API_M_GET, "/report-manage/query-condition/room", queryRoom, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/query-condition/room", queryRoom, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, RoomQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -28,7 +28,7 @@ public:
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(AnalysisArrearsFeeTypeListJsonVO);
 	}
-	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-fee-type", queryAnalysisArrearsFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/analysis-arrears/query-fee-type", queryAnalysisArrearsFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryAnalysisArrearsFeeType());
 	}
@@ -44,7 +44,7 @@ public:
 		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
-	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-building-num", queryAnalysisArrearsBuildingNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/analysis-arrears/query-building-num", queryAnalysisArrearsBuildingNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuerySimple, queryParams);
 		// 呼叫执行函数响应结果
@@ -67,7 +67,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
-	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-basic", queryAnalysisArrearsBasic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/analysis-arrears/query-basic", queryAnalysisArrearsBasic, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -90,7 +90,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
-	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-detail", queryAnalysisArrearsDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/analysis-arrears/query-detail", queryAnalysisArrearsDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -113,7 +113,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "buildingNum", ZH_WORDS_GETTER("analysis-arrears.field.building-num"), "1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("analysis-arrears.field.community-id"), "2024022643710121", true);
 	}
-	ENDPOINT(API_M_GET, "/repo-manage/analysis-arrears/query-month", queryAnalysisArrearsMonth, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c7-repomanage/analysis-arrears/query-month", queryAnalysisArrearsMonth, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, AnalysisArrearsQuery, queryParams);
 		// 呼叫执行函数响应结果

@@ -39,7 +39,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "return_state", ZH_WORDS_GETTER("depositReport.return_state"), "", false);
 	}
 	// 定义查询接口处理
-	ENDPOINT(API_M_GET, "report-management/deposit-report/query", queryDepositReport, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "c7-repomanage/deposit-report/query", queryDepositReport, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, DepositReportQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -55,7 +55,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("depositReport.community.id"), "", true);
 	}
 	// 定义导出接口处理
-	ENDPOINT(API_M_GET, "report-management/deposit-report/export", exportDepositReport, QUERY(String, community_id), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "c7-repomanage/deposit-report/export", exportDepositReport, QUERY(String, community_id), API_HANDLER_AUTH_PARAME) {
 
 		// 呼叫执行函数响应结果
 		return execExportDepositReport(community_id);
