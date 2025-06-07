@@ -16,7 +16,7 @@ public:
 	OwnerPaymentDO mapper(ResultSet* resultSet) const override
 	{
 		OwnerPaymentDO data;
-		data.setFeeTypeCD(resultSet->getString(17));
+		data.setFeeTypeCd(resultSet->getString(17));
 		data.setConfigName(resultSet->getString(4));
 		data.setRoomName(resultSet->getString(8));
 		data.setOwnerName(resultSet->getString(3));
@@ -59,26 +59,62 @@ public:
 	PtrOwnerPaymentDO mapper(ResultSet* resultSet) const override
 	{
 		auto data = std::make_shared<OwnerPaymentDO>();
-		data->setFeeTypeCD(resultSet->getString(17));
+		data->setFeeTypeCd(resultSet->getString(17));
 		data->setConfigName(resultSet->getString(4));
 		data->setRoomName(resultSet->getString(8));
 		data->setOwnerName(resultSet->getString(3));
 		data->setTotalAmount(resultSet->getDouble(14));
 		data->setReceivableAmount(resultSet->getDouble(12));
 		data->setReceivedAmount(resultSet->getDouble(13));
-		//data->setPfYear(resultSet->getInt(4));
-		//data->setPfMonth1(resultSet->getDouble(5));
-		//data->setPfMonth2(resultSet->getDouble(5));
-		//data->setPfMonth3(resultSet->getDouble(5));
-		//data->setPfMonth4(resultSet->getDouble(5));
-		//data->setPfMonth5(resultSet->getDouble(5));
-		//data->setPfMonth6(resultSet->getDouble(5));
-		//data->setPfMonth7(resultSet->getDouble(5));
-		//data->setPfMonth8(resultSet->getDouble(5));
-		//data->setPfMonth9(resultSet->getDouble(5));
-		//data->setPfMonth10(resultSet->getDouble(5));
-		//data->setPfMonth11(resultSet->getDouble(5));
-		//data->setPfMonth12(resultSet->getDouble(5));
+
+		return data;
+	}
+};
+
+// 费用大类列表映射
+class OwnerPaymentFeeTypeListMapper : public Mapper<OwnerPaymentDO>
+{
+public:
+	OwnerPaymentDO mapper(ResultSet* resultSet) const override
+	{
+		OwnerPaymentDO data;
+		data.setFeeTypeName(resultSet->getString(1));
+		data.setFeeTypeCd(resultSet->getString(2));
+		return data;
+	}
+};
+class PtrOwnerPaymentFeeTypeListMapper : public Mapper<PtrOwnerPaymentDO>
+{
+public:
+	PtrOwnerPaymentDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<OwnerPaymentDO>();
+		data->setFeeTypeName(resultSet->getString(1));
+		data->setFeeTypeCd(resultSet->getString(2));
+		return data;
+	}
+};
+
+// 费用项目列表映射
+class OwnerPaymentConfigNameListMapper : public Mapper<OwnerPaymentDO>
+{
+public:
+	OwnerPaymentDO mapper(ResultSet* resultSet) const override
+	{
+		OwnerPaymentDO data;
+		data.setConfigName(resultSet->getString(1));
+		data.setConfigId(resultSet->getString(2));
+		return data;
+	}
+};
+class PtrOwnerPaymentConfigNameListMapper : public Mapper<PtrOwnerPaymentDO>
+{
+public:
+	PtrOwnerPaymentDO mapper(ResultSet* resultSet) const override
+	{
+		auto data = std::make_shared<OwnerPaymentDO>();
+		data->setConfigName(resultSet->getString(1));
+		data->setConfigId(resultSet->getString(2));
 		return data;
 	}
 };

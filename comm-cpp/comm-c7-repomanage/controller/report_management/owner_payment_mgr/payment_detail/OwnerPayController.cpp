@@ -18,12 +18,24 @@ OwnerPaymentPageJsonVO::Wrapper OwnerPaymentController::execQueryAll(const Owner
 
 OwnerPaymentFeeTypeJsonVO::Wrapper OwnerPaymentController::execQueryOwnerPaymentFeeType(const OwnerPaymentListQuery::Wrapper& query)
 {
-
-	return OwnerPaymentFeeTypeJsonVO::Wrapper();
+	// 定义一个Service
+	OwnerPaymentService service;
+	// 查询数据
+	auto result = service.listFeeTypeList(query);  // listAll
+	// 响应结果
+	auto jvo = OwnerPaymentFeeTypeJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }
 
 OwnerPaymentConfigNameJsonVO::Wrapper OwnerPaymentController::execQueryOwnerPaymentConfigName(const OwnerPaymentListQuery::Wrapper& query)
 {
-
-	return OwnerPaymentConfigNameJsonVO::Wrapper();
+	// 定义一个Service
+	OwnerPaymentService service;
+	// 查询数据
+	auto result = service.listConfigNametList(query);  // listAll
+	// 响应结果
+	auto jvo = OwnerPaymentConfigNameJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
 }

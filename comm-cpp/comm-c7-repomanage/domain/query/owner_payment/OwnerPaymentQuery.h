@@ -33,7 +33,11 @@ class OwnerPaymentListQuery : public PageQuery
 {
 	DTO_INIT(OwnerPaymentListQuery, PageQuery);
 	// 小区id communityId
-	DTO_FIELD(String, communityId);
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("owner-payment-detail.field.communityId"));
+	// 收费大类
+	API_DTO_FIELD_DEFAULT(String, feeTypeCd, ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"));
+
+
 };
 
 #include OATPP_CODEGEN_END(DTO)

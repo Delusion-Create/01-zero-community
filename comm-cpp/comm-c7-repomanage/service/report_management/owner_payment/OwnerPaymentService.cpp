@@ -56,3 +56,39 @@ std::list<OwnerPaymentDO> OwnerPaymentService::listAllExport()
 	return dao.listAllDO();
 }
 
+OwnerPaymentFeeTypeListDTO::Wrapper OwnerPaymentService::listFeeTypeList(const OwnerPaymentListQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto page = OwnerPaymentFeeTypeListDTO::createShared();
+	// 查询数据总条数
+	OwnerPaymentDAO dao;
+
+	list<OwnerPaymentDO> result = dao.selectFeeTypeList(query);
+	// 将DO转换成DTO
+	for (OwnerPaymentDO sub : result)
+	{
+		auto dto = OwnerPaymentFeeTypeDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,feeTypeName, FeeTypeName, feeTypeCd, FeeTypeCd);
+		page->addData(dto);
+	}
+	return page;
+}
+
+OwnerPaymentConfigNameListDTO::Wrapper OwnerPaymentService::listConfigNametList(const OwnerPaymentListQuery::Wrapper& query)
+{
+	// 构建返回对象
+	auto page = OwnerPaymentConfigNameListDTO::createShared();
+	// 查询数据总条数
+	OwnerPaymentDAO dao;
+
+	list<OwnerPaymentDO> result = dao.selectConfigNametList(query);
+	// 将DO转换成DTO
+	for (OwnerPaymentDO sub : result)
+	{
+		auto dto = OwnerPaymentConfigNameDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, configName, ConfigName, configId, ConfigId);
+		page->addData(dto);
+	}
+	return page;
+}
+

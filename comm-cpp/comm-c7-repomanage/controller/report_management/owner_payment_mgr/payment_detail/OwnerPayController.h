@@ -40,6 +40,9 @@ public: // 定义接口
 	ENDPOINT_INFO(queryOwnerPaymentFeeType) {
 		// 定义接口描述和响应格式
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("owner-payment-detail.get.feeTypeList"), OwnerPaymentFeeTypeJsonVO::Wrapper);
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("owner-payment-detail.field.communityId"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "", false);
 	}
 	ENDPOINT(API_M_GET, "report-manage/owner-payment-detail/fee-type-list",queryOwnerPaymentFeeType, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
@@ -53,7 +56,8 @@ public: // 定义接口
 		// 定义接口描述和响应格式
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("owner-payment-detail.get.configNameList"), OwnerPaymentConfigNameJsonVO::Wrapper);
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("owner-payment-detail.field.communityId"), "", false);// 非必要 ？ 小区ID
+		API_DEF_ADD_QUERY_PARAMS(String, "communityId", ZH_WORDS_GETTER("owner-payment-detail.field.communityId"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeTypeCd", ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd"), "", false);
 	}
 	ENDPOINT(API_M_GET, "report-manage/owner-payment-detail/config-name-list", queryOwnerPaymentConfigName, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型

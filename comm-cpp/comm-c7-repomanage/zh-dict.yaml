@@ -68,12 +68,14 @@ owner-payment-detail:
  field:
   ownerName: 业主
   roomName: 房屋编号
-  configName: 费用项目
+  configId: 费用项目ID
+  configName: 费用项目名称
   pfMonth: 不同月份费用
   totalAmount: 合计费用
   receivableAmount: 应收费用
   receivedAmount: 预收费用
   feeTypeCd: 收费大类
+  feeTypeName: 收费大类名称
   pfYear: 年份
   communityId: 小区ID
   feeTypeCdList: 收费大类列表

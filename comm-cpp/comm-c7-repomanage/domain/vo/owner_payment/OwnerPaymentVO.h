@@ -25,15 +25,15 @@ class OwnerPaymentPageJsonVO : public JsonVO<OwnerPaymentPageDTO::Wrapper> {
 /**
  * 项目大类显示JsonVO
  */
-class OwnerPaymentFeeTypeJsonVO : public JsonVO<OwnerPaymentFeeTypeDTO::Wrapper> {
-	DTO_INIT(OwnerPaymentFeeTypeJsonVO, JsonVO<OwnerPaymentFeeTypeDTO::Wrapper>);
+class OwnerPaymentFeeTypeJsonVO : public JsonVO<OwnerPaymentFeeTypeListDTO::Wrapper> {
+	DTO_INIT(OwnerPaymentFeeTypeJsonVO, JsonVO<OwnerPaymentFeeTypeListDTO::Wrapper>);
 };
 
 /**
  * 项目名称显示JsonVO
  */
-class OwnerPaymentConfigNameJsonVO : public JsonVO<OwnerPaymentConfigNameDTO::Wrapper> {
-	DTO_INIT(OwnerPaymentConfigNameJsonVO, JsonVO<OwnerPaymentConfigNameDTO::Wrapper>);
+class OwnerPaymentConfigNameJsonVO : public JsonVO<OwnerPaymentConfigNameListDTO::Wrapper> {
+	DTO_INIT(OwnerPaymentConfigNameJsonVO, JsonVO<OwnerPaymentConfigNameListDTO::Wrapper>);
 };
 
 

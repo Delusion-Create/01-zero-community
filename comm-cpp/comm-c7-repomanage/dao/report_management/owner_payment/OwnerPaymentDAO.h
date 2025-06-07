@@ -28,6 +28,8 @@ public:
 	// 分页查询数据
 	std::list<OwnerPaymentDO> selectWithPage(const OwnerPaymentQuery::Wrapper& query);
 	std::list<OwnerPaymentDO> listAllDO();
+	std::list<OwnerPaymentDO> selectFeeTypeList(const OwnerPaymentListQuery::Wrapper& query);
+	std::list<OwnerPaymentDO> selectConfigNametList(const OwnerPaymentListQuery::Wrapper& query);
 
 };
 #endif // !_OWNERPAYMENT_DAO_

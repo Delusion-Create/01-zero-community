@@ -16,6 +16,8 @@ public:
 	// 分页查询所有数据
 	OwnerPaymentPageDTO::Wrapper listOwnerPayment(const OwnerPaymentQuery::Wrapper& query);
 	std::list<OwnerPaymentDO> listAllExport();
+	OwnerPaymentFeeTypeListDTO::Wrapper listFeeTypeList(const OwnerPaymentListQuery::Wrapper& query);
+	OwnerPaymentConfigNameListDTO::Wrapper listConfigNametList(const OwnerPaymentListQuery::Wrapper& query);
 };
 
 #endif // !_OWNERPAYMENTSERVICE_

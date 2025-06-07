@@ -54,7 +54,7 @@ uint64_t OwnerPaymentDAO::count(const OwnerPaymentQuery::Wrapper& query)
 		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
 		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
 		"where 1 = 1 "
-		"and t.end_time > '2010-01-01' "
+		"and t.end_time > '2000-01-01' "
 		"and t.status_cd = '0' ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
@@ -82,7 +82,7 @@ std::list<OwnerPaymentDO> OwnerPaymentDAO::selectWithPage(const OwnerPaymentQuer
 		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
 		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
 		"where 1 = 1 "
-		"and t.end_time > '2010-01-01' "
+		"and t.end_time > '2000-01-01' "
 		"and t.status_cd = '0' ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
@@ -116,9 +116,64 @@ std::list<OwnerPaymentDO> OwnerPaymentDAO::listAllDO()
 		"left join f_floor ff on bu.floor_id = ff.floor_id and ff.status_cd = '0' "
 		"left join owner_car oc on t.payer_obj_id = oc.car_id and t.payer_obj_type = '6666' and oc.status_cd = '0' and oc.car_type_cd='1001' "
 		"left join contract con on t.payer_obj_id = con.contract_id and t.payer_obj_type = '7777' and con.status_cd = '0' "
-		"where 1=1 "
-		"and t.end_time > '2010-01-01' "
+		"where t.end_time > '2000-01-01' "
 		"and t.status_cd = '0' ";
 	OwnerPaymentMapper mapper;
 	return sqlSession->executeQuery<OwnerPaymentDO>(sql, mapper);
+}
+
+std::list<OwnerPaymentDO> OwnerPaymentDAO::selectFeeTypeList(const OwnerPaymentListQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT td1.name feeTypeCdName,t.fee_type_cd feeTypeCd "
+		"FROM  pay_fee_config t "
+		"LEFT JOIN t_dict td1 ON t.fee_type_cd = td1.status_cd  AND td1.table_name = 'pay_fee_config' AND td1.table_columns = 'fee_type_cd' "
+		"LEFT JOIN t_dict td2 ON t.fee_flag = td2.status_cd AND td2.table_name = 'pay_fee_config'   AND td2.table_columns = 'fee_flag' "
+		"LEFT JOIN t_dict td3 ON t.bill_type = td3.status_cd AND td3.table_name = 'pay_fee_config' "
+		"AND td3.table_columns = 'bill_type' "
+		"LEFT JOIN t_dict td4 ON t.computing_formula = td4.status_cd AND td4.table_name = 'pay_fee_config' AND td4.table_columns = 'computing_formula' "
+		"WHERE 1 = 1 "
+		"AND t.status_cd = 0 "
+		"AND t.end_time > NOW() ";
+	if (query->communityId) {
+		sql += "AND t.community_id = ? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	}
+	if (query->feeTypeCd) {
+		sql += "AND t.fee_type_cd = ? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeCd.getValue(""));
+	}
+	// 构建分组语句
+	sql += "group by feeTypeCdName";
+	// 执行查询
+	OwnerPaymentFeeTypeListMapper mapper;
+	return sqlSession->executeQuery<OwnerPaymentDO>(sql, mapper, params);
+}
+
+std::list<OwnerPaymentDO> OwnerPaymentDAO::selectConfigNametList(const OwnerPaymentListQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT t.fee_name feeName,t.config_id configId "
+		"FROM  pay_fee_config t "
+		"LEFT JOIN t_dict td1 ON t.fee_type_cd = td1.status_cd  AND td1.table_name = 'pay_fee_config' AND td1.table_columns = 'fee_type_cd' "
+		"LEFT JOIN t_dict td2 ON t.fee_flag = td2.status_cd AND td2.table_name = 'pay_fee_config'   AND td2.table_columns = 'fee_flag' "
+		"LEFT JOIN t_dict td3 ON t.bill_type = td3.status_cd AND td3.table_name = 'pay_fee_config' "
+		"AND td3.table_columns = 'bill_type' "
+		"LEFT JOIN t_dict td4 ON t.computing_formula = td4.status_cd AND td4.table_name = 'pay_fee_config' AND td4.table_columns = 'computing_formula' "
+		"WHERE 1 = 1 "
+		"AND t.status_cd = 0 "
+		"AND t.end_time > NOW() ";
+	if (query->communityId) {
+		sql += "AND t.community_id = ? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	}
+	if (query->feeTypeCd) {
+		sql += "AND t.fee_type_cd = ? ";
+		SQLPARAMS_PUSH(params, "s", std::string, query->feeTypeCd.getValue(""));
+	}
+	// 构建分组语句
+	sql += "group by feeName ";
+	// 执行查询
+	OwnerPaymentConfigNameListMapper mapper;
+	return sqlSession->executeQuery<OwnerPaymentDO>(sql, mapper, params);
 }

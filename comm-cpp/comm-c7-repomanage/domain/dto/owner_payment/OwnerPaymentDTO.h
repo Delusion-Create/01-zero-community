@@ -49,26 +49,68 @@ class  OwnerPaymentPageDTO : public PageDTO<OwnerPaymentDetailDTO::Wrapper>
 };
 
 
-/**
-* 费用大类列表传输模型
-**/
+// 费用大类DTO
 class OwnerPaymentFeeTypeDTO : public oatpp::DTO
 {
 	DTO_INIT(OwnerPaymentFeeTypeDTO, DTO);
+	// 收费类型编号
+	DTO_FIELD(String, feeTypeCd);
+	DTO_FIELD_INFO(feeTypeCd) {
+		info->description = ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCd");
+	}
+	// 收费类型名称
+	DTO_FIELD(String, feeTypeName);
+	DTO_FIELD_INFO(feeTypeName) {
+		info->description = ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeName");
+	}
+};
 
-	// 文件名称
-	API_DTO_FIELD_DEFAULT(List<String>, feeTypeList, ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCdList"));
+// 费用名称DTO
+class OwnerPaymentConfigNameDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerPaymentConfigNameDTO, DTO);
+	// 收费类型编号
+	DTO_FIELD(String, configId);
+	DTO_FIELD_INFO(configId) {
+		info->description = ZH_WORDS_GETTER("owner-payment-detail.field.configId");
+	}
+	// 收费类型名称
+	DTO_FIELD(String, configName);
+	DTO_FIELD_INFO(configName) {
+		info->description = ZH_WORDS_GETTER("analysis-arrears.field.configName");
+	}
+};
+
+/**
+* 费用大类列表传输模型
+**/
+class OwnerPaymentFeeTypeListDTO : public oatpp::DTO
+{
+	DTO_INIT(OwnerPaymentFeeTypeListDTO, DTO);
+	DTO_FIELD(List<OwnerPaymentFeeTypeDTO::Wrapper>, rows) = {};
+	DTO_FIELD_INFO(rows) {
+		info->description = ZH_WORDS_GETTER("owner-payment-detail.field.feeTypeCdList");
+	}
+public:
+	void addData(OwnerPaymentFeeTypeDTO::Wrapper data) {
+		this->rows->push_back(data);
+	}
 };
 
 /**
 * 费用名称列表传输模型
 **/
-class OwnerPaymentConfigNameDTO : public oatpp::DTO
+class OwnerPaymentConfigNameListDTO : public oatpp::DTO
 {
-	DTO_INIT(OwnerPaymentConfigNameDTO, DTO);
-
-	// 文件名称
-	API_DTO_FIELD_DEFAULT(List<String>, configNameList, ZH_WORDS_GETTER("owner-payment-detail.field.configNameList"));
+	DTO_INIT(OwnerPaymentConfigNameListDTO, DTO);
+	DTO_FIELD(List<OwnerPaymentConfigNameDTO::Wrapper>, rows) = {};
+	DTO_FIELD_INFO(rows) {
+		info->description = ZH_WORDS_GETTER("owner-payment-detail.field.configNameList");
+	}
+public:
+	void addData(OwnerPaymentConfigNameDTO::Wrapper data) {
+		this->rows->push_back(data);
+	}
 };
 
 

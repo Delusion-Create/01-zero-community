@@ -11,12 +11,16 @@ class OwnerPaymentDO
 {
 	//业主名称
 	CC_SYNTHESIZE(string, ownerName, OwnerName);
-	// 费用类型
-	CC_SYNTHESIZE(string, feeTypeCd, FeeTypeCD);
+	// 费用id类型
+	CC_SYNTHESIZE(string, feeTypeCd, FeeTypeCd);
+	// 费用名称类型
+	CC_SYNTHESIZE(string, feeTypeName, FeeTypeName);
 	// 缴费年限
 	CC_SYNTHESIZE(int, pfYear, PfYear);
 	// 费用项ID
 	CC_SYNTHESIZE(string, configName, ConfigName);
+	// 费用项名称
+	CC_SYNTHESIZE(string, configId, ConfigId);
 	// 小区ID
 	CC_SYNTHESIZE(string, communityId, CommunityId);
 	// 房屋编号
@@ -27,6 +31,10 @@ class OwnerPaymentDO
 	CC_SYNTHESIZE(float, receivableAmount, ReceivableAmount);
 	// 预收费用
 	CC_SYNTHESIZE(float, receivedAmount, ReceivedAmount);
+	// 费用类型 list
+	//CC_SYNTHESIZE(string, feeTypeList, FeeTypeList);
+	//// 费用项ID list
+	//CC_SYNTHESIZE(string, configNameList, ConfigNameList);
 	// 一月费用
 	CC_SYNTHESIZE(float, pfMonth1, PfMonth1);
 	// 二月费用
