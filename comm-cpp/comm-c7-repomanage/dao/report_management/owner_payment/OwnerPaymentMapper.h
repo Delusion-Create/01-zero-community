@@ -32,7 +32,7 @@ public:
 		return data;
 	}
 private:
-	void setPfMonthByIndex(OwnerPaymentDO& data, int index, float value) const {
+	void setPfMonthByIndex(OwnerPaymentDO& data, int index, double value) const {
 		switch (index) {
 		case 1: data.setPfMonth1(value); break;
 		case 2: data.setPfMonth2(value); break;

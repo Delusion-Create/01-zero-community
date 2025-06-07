@@ -21,13 +21,13 @@ class OwnerPaymentDetailDTO : public oatpp::DTO
 	// 费用项目
 	API_DTO_FIELD_DEFAULT(String, configName, ZH_WORDS_GETTER("owner-payment-detail.field.configName"));
 	// 不同月份费用
-	API_DTO_FIELD_DEFAULT(List<Float32>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
+	API_DTO_FIELD_DEFAULT(List<Float64>, pfMonth, ZH_WORDS_GETTER("owner-payment-detail.field.pfMonth"));
 	// 合计费用
-	API_DTO_FIELD_DEFAULT(Float32, totalAmount, ZH_WORDS_GETTER("owner-payment-detail.field.totalAmount"));
+	API_DTO_FIELD_DEFAULT(Float64, totalAmount, ZH_WORDS_GETTER("owner-payment-detail.field.totalAmount"));
 	// 应收费用
-	API_DTO_FIELD_DEFAULT(Float32, receivableAmount, ZH_WORDS_GETTER("owner-payment-detail.field.receivableAmount"));
+	API_DTO_FIELD_DEFAULT(Float64, receivableAmount, ZH_WORDS_GETTER("owner-payment-detail.field.receivableAmount"));
 	// 预收费用
-	API_DTO_FIELD_DEFAULT(Float32, receivedAmount, ZH_WORDS_GETTER("owner-payment-detail.field.receivedAmount"));
+	API_DTO_FIELD_DEFAULT(Float64, receivedAmount, ZH_WORDS_GETTER("owner-payment-detail.field.receivedAmount"));
 };
 
 

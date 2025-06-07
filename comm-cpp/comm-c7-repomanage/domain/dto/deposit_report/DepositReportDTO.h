@@ -11,75 +11,75 @@ class DepositReportDTO : public oatpp::DTO
 	DTO_INIT(DepositReportDTO, DTO);
 
 	
-	// è´¹ç”¨ID
+	// ·ÑÓÃID
 	DTO_FIELD(String, fee_id);
 	DTO_FIELD_INFO(fee_id) {
 		info->description = ZH_WORDS_GETTER("depositReport.fee_id");
 	}
-	// è´¹ç”¨ç±»å‹
+	// ·ÑÓÃÀàĞÍ
 	DTO_FIELD(String, fee_type_cd);
 	DTO_FIELD_INFO(fee_type_cd) {
 		info->description = ZH_WORDS_GETTER("depositReport.fee_type_cd");
 	}
 	
-	// ä»˜è´¹å¼€å§‹æ—¶é—´
+	// ¸¶·Ñ¿ªÊ¼Ê±¼ä
 	DTO_FIELD(String, start_time);
 	DTO_FIELD_INFO(start_time) {
 		info->description = ZH_WORDS_GETTER("depositReport.start_time");
 	}
-	// ä»˜è´¹ç»“æŸæ—¶é—´
+	// ¸¶·Ñ½áÊøÊ±¼ä
 	DTO_FIELD(String, end_time);
 	DTO_FIELD_INFO(end_time) {
 		info->description = ZH_WORDS_GETTER("depositReport.end_time");
 	}
 
-	// åˆ›å»ºæ—¶é—´
+	// ´´½¨Ê±¼ä
 	DTO_FIELD(String, create_time);
 	DTO_FIELD_INFO(create_time) {
 		info->description = ZH_WORDS_GETTER("depositReport.create_time");
 	}
 
-	// ä»˜è´¹å¯¹è±¡ç±»å‹
+	// ¸¶·Ñ¶ÔÏóÀàĞÍ
 	DTO_FIELD(String, income_obj_id);
 	DTO_FIELD_INFO(income_obj_id) {
 		info->description = ZH_WORDS_GETTER("depositReport.income_obj_id");
 	}
-	// ä»˜è´¹æ–¹ID
+	// ¸¶·Ñ·½ID
 	DTO_FIELD(String, payer_obj_id);
 	DTO_FIELD_INFO(payer_obj_id) {
 		info->description = ZH_WORDS_GETTER("depositReport.payer_obj_id");
 	}
-	// ä»˜è´¹çŠ¶æ€
+	// ¸¶·Ñ×´Ì¬
 	DTO_FIELD(String, pay_state);
 	DTO_FIELD_INFO(pay_state) {
 		info->description = ZH_WORDS_GETTER("depositeReport.pay_state");
 	}
-	// å°åŒºID
+	// Ğ¡ÇøID
 	DTO_FIELD(String, community_id);
 	DTO_FIELD_INFO(community_id) {
 		info->description = ZH_WORDS_GETTER("depositReport.community_id");
 	}
-	// æˆ¿å·
+	// ·¿ºÅ
 	DTO_FIELD(String, location_obj_name);
 	DTO_FIELD_INFO(location_obj_name) {
 		info->description = ZH_WORDS_GETTER("depositReport.location_obj_name");
 	}
-	// ä¸šä¸»
+	// ÒµÖ÷
 	DTO_FIELD(String, owner_name);
 	DTO_FIELD_INFO(owner_name) {
 		info->description = ZH_WORDS_GETTER("depositReport.owner_name");
 	}
-	// è´¹ç”¨é¡¹
+	// ·ÑÓÃÏî
 	DTO_FIELD(String, config_name);
 	DTO_FIELD_INFO(config_name) {
 		info->description = ZH_WORDS_GETTER("depositReport.config_name");
 	}
-	// åº”æ”¶é‡‘é¢
+	// Ó¦ÊÕ½ğ¶î
 	DTO_FIELD(String, receivable_amount);
 	DTO_FIELD_INFO(receivable_amount) {
 		info->description = ZH_WORDS_GETTER("depositReport.receivable_amount");
 	}
-	// é€€è´¹çŠ¶æ€
+	// ÍË·Ñ×´Ì¬
 	DTO_FIELD(String, return_state);
 	DTO_FIELD_INFO(return_state) {
 		info->description = ZH_WORDS_GETTER("depositReport.return_state");
@@ -99,11 +99,11 @@ class DepositReportExportDTO : public oatpp::DTO
 {
 	DTO_INIT(DepositReportExportDTO, DTO)
 
-	// æ–‡ä»¶ä¸‹è½½URL
+	// ÎÄ¼şÏÂÔØURL
 	API_DTO_FIELD_DEFAULT(String, fileUrl, ZH_WORDS_GETTER("export.field.fileUrl"));
-	// æ–‡ä»¶å
+	// ÎÄ¼şÃû
 	API_DTO_FIELD_DEFAULT(String, fileName, ZH_WORDS_GETTER("export.field.fileName"));
-	// æ–‡ä»¶å¤§å°ï¼ˆå¯é€‰ï¼‰
+	// ÎÄ¼ş´óĞ¡£¨¿ÉÑ¡£©
 	API_DTO_FIELD_DEFAULT(UInt64, fileSize, ZH_WORDS_GETTER("export.field.fileSize"));
 };
 
