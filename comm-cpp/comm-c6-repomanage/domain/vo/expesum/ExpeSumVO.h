@@ -52,13 +52,6 @@ class ExpeSumJsonVO : public JsonVO<ExpeSumDTO::Wrapper>
     DTO_INIT(ExpeSumJsonVO, JsonVO<ExpeSumDTO::Wrapper>);
 };
 
-/**
-* 费用汇总分页显示 JsonVO，用于响应给客户端的分页对象
-*/
-class ExpeSumPageJsonVO : public JsonVO<ExpeSumPageDTO::Wrapper> {
-    DTO_INIT(ExpeSumPageJsonVO, JsonVO<ExpeSumPageDTO::Wrapper>);
-};
-
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_FEERATEVO_H_

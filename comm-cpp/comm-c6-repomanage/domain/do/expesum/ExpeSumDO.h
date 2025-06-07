@@ -81,6 +81,48 @@ public:
 };
 typedef std::shared_ptr<FeeItemRateDO> PtrFeeItemRateDO;
 
+
+
 /*          费用汇总-2           */
 
+/**
+* 费用汇总表数据库实体类
+*/
+class ExpeSumDO
+{
+
+    // 总户数
+    CC_SYNTHESIZE(int, totalRoomCount, TotalRoomCount);
+    // 收费户数
+    CC_SYNTHESIZE(int, feeRoomCount, FeeRoomCount);
+    // 欠费户数
+    CC_SYNTHESIZE(int, oweRoomCount, OweRoomCount);
+    // 历史欠费
+    CC_SYNTHESIZE(double, hisOweFee, HisOweFee);
+    // 当前欠费
+    CC_SYNTHESIZE(double, curOweFee, CurOweFee);
+    // 当前应收
+    CC_SYNTHESIZE(double, curReceivableFee, CurReceivableFee);
+    // 当前实收
+    CC_SYNTHESIZE(double, curReceivedFee, CurReceivedFee);
+    // 历史实收
+    CC_SYNTHESIZE(double, hisReceivedFee, HisReceivedFee);
+    // 预收款
+    CC_SYNTHESIZE(double, preReceivedFee, PreReceivedFee);
+public:
+    ExpeSumDO() {
+        totalRoomCount = 0;
+        feeRoomCount = 0;
+        oweRoomCount = 0;
+        hisOweFee = 0.0;
+        curOweFee = 0.0;
+        curReceivableFee = 0.0;
+        curReceivedFee = 0.0;
+        hisReceivedFee = 0.0;
+        preReceivedFee = 0.0;
+    }
+};
+
+// 给ExpeSumDO智能指针设定一个别名方便使用
+typedef std::shared_ptr<ExpeSumDO> PtrExpeSumDO;
 #endif

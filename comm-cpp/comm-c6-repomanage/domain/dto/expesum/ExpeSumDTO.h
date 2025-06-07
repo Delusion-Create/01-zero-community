@@ -103,28 +103,15 @@ class ExpeSumDTO : public oatpp::DTO {
 
 	DTO_INIT(ExpeSumDTO, DTO);
 
-	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expesum.timebegin"));
-
-	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expesum.timeend"));
-
-	API_DTO_FIELD_DEFAULT(String, ownerName, ZH_WORDS_GETTER("expesum.ownerName"));
-
-	API_DTO_FIELD_DEFAULT(Int64, buildNumber, ZH_WORDS_GETTER("expesum.buildNumber"));
-
-	API_DTO_FIELD_DEFAULT(Int64, ownerPhone, ZH_WORDS_GETTER("expesum.ownerPhone"));
-
-};
-
-// ==================== ·ÖÒ³ DTO ====================
-class ExpeSumPageDTO : public oatpp::DTO {
-
-	DTO_INIT(ExpeSumPageDTO, DTO)
-
-		API_DTO_FIELD_DEFAULT(oatpp::List<oatpp::Object<ExpeSumDTO>>, records, ZH_WORDS_GETTER("expesum.records"))
-		API_DTO_FIELD_DEFAULT(Int32, pageIndex, ZH_WORDS_GETTER("common.pageIndex"))
-		API_DTO_FIELD_DEFAULT(Int32, pageSize, ZH_WORDS_GETTER("common.pageSize"))
-		API_DTO_FIELD_DEFAULT(Int32, totalPages, ZH_WORDS_GETTER("common.totalPages"))
-		API_DTO_FIELD_DEFAULT(Int64, totalRecords, ZH_WORDS_GETTER("common.totalRecords"))
+	API_DTO_FIELD_DEFAULT(Int32, totalRoomCount, "expesum.totalRoomCount");
+	API_DTO_FIELD_DEFAULT(Int32, feeRoomCount, "expesum.feeRoomCount");
+	API_DTO_FIELD_DEFAULT(Int32, oweRoomCount, "expesum.oweRoomCount");
+	API_DTO_FIELD_DEFAULT(Float64, hisOweFee, "expesum.hisOweFee");
+	API_DTO_FIELD_DEFAULT(Float64, curOweFee, "expesum.curOweFee");
+	API_DTO_FIELD_DEFAULT(Float64, curReceivableFee, "expesum.curReceivableFee");
+	API_DTO_FIELD_DEFAULT(Float64, curReceivedFee, "expesum.curReceivedFee");
+	API_DTO_FIELD_DEFAULT(Float64, hisReceivedFee, "expesum.hisReceivedFee");
+	API_DTO_FIELD_DEFAULT(Float64, preReceivedFee, "expesum.preReceivedFee");
 };
 
 #include OATPP_CODEGEN_END(DTO)

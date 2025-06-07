@@ -94,5 +94,49 @@ public:
 
 
 /*           费用汇总-2         */
+/**
+*费用汇总表字段匹配映射
+*/
+class ExpeSumMapper : public Mapper<ExpeSumDO>
+{
+public:
+    ExpeSumDO mapper(ResultSet* resultSet) const override
+    {
+        ExpeSumDO data;
+        data.setTotalRoomCount(resultSet->getInt("totalRoomCount"));
+        data.setFeeRoomCount(resultSet->getInt("feeRoomCount"));
+        data.setOweRoomCount(resultSet->getInt("oweRoomCount"));
+        data.setHisOweFee(resultSet->getDouble("hisOweFee"));
+        data.setCurOweFee(resultSet->getDouble("curOweFee"));
+        data.setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
+        data.setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
+        data.setHisReceivedFee(resultSet->getDouble("hisReceivedFee"));
+        data.setPreReceivedFee(resultSet->getDouble("preReceivedFee"));
+        return data;
+    }
+};
+
+/**
+ * 费用汇总表字段匹配映射-创建智能指针对象
+ */
+class PtrExpeSumMapper : public Mapper<PtrExpeSumDO>
+{
+public:
+    PtrExpeSumDO mapper(ResultSet* resultSet) const override
+    {
+        auto data = std::make_shared<ExpeSumDO>();
+        data->setTotalRoomCount(resultSet->getInt("totalRoomCount"));
+        data->setFeeRoomCount(resultSet->getInt("feeRoomCount"));
+        data->setOweRoomCount(resultSet->getInt("oweRoomCount"));
+        data->setHisOweFee(resultSet->getDouble("hisOweFee"));
+        data->setCurOweFee(resultSet->getDouble("curOweFee"));
+        data->setCurReceivableFee(resultSet->getDouble("curReceivableFee"));
+        data->setCurReceivedFee(resultSet->getDouble("curReceivedFee"));
+        data->setHisReceivedFee(resultSet->getDouble("hisReceivedFee"));
+        data->setPreReceivedFee(resultSet->getDouble("preReceivedFee"));
+        return data;
+    }
+};
+
 
 #endif

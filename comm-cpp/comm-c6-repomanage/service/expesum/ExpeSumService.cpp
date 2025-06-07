@@ -146,3 +146,32 @@ FeeItemRatePageDTO::Wrapper FeeItemRateService::listByPage(
 
 
 /*          费用汇总-2          */
+ExpeSumDTO::Wrapper ExpeSumService::listAll(const ExpeSumQuery::Wrapper& query)
+{
+    // 构建返回对象
+    auto dto = ExpeSumDTO::createShared();
+
+    // 创建 DAO 实例
+    TotalRoomCountDAO totalRoomCountDAO;
+    FeeRoomCountDAO feeRoomCountDAO;
+    OweRoomCountDAO oweRoomCountDAO;
+    HisOweFeeDAO hisOweFeeDAO;
+    CurOweFeeDAO curOweFeeDAO;
+    CurReceivableFeeDAO curReceivableFeeDAO;
+    CurReceivedFeeDAO curReceivedFeeDAO;
+    HisReceivedFeeDAO hisReceivedFeeDAO;
+    PreReceivedFeeDAO preReceivedFeeDAO;
+
+    // 调用 DAO 方法并填充 DTO
+    dto->totalRoomCount = totalRoomCountDAO.selectTotalRoomCount(query);
+    dto->feeRoomCount = feeRoomCountDAO.selectFeeRoomCount(query);
+    dto->oweRoomCount = oweRoomCountDAO.selectOweRoomCount(query);
+    dto->hisOweFee = hisOweFeeDAO.selectHisOweFee(query);
+    dto->curOweFee = curOweFeeDAO.selectCurOweFee(query);
+    dto->curReceivableFee = curReceivableFeeDAO.selectCurReceivableFee(query);
+    dto->curReceivedFee = curReceivedFeeDAO.selectCurReceivedFee(query);
+    dto->hisReceivedFee = hisReceivedFeeDAO.selectHisReceivedFee(query);
+    dto->preReceivedFee = preReceivedFeeDAO.selectPreReceivedFee(query);
+
+    return dto;
+}

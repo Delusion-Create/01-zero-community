@@ -46,5 +46,10 @@ public:
 
 /*          费用汇总-2        */
 
-
+class ExpeSumService
+{
+public:
+    // 查询所有数据
+    ExpeSumDTO::Wrapper listAll(const ExpeSumQuery::Wrapper& query);
+};
 #endif 

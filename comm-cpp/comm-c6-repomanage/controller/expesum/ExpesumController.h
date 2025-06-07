@@ -33,7 +33,7 @@ public:
 
     }
     // 分页查询接口处理
-    ENDPOINT(API_M_GET, "/expesum/buildingRates", queryBuildingRates, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
+    ENDPOINT(API_M_GET, "/reportmanage/expesum/buildingRates", queryBuildingRates, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
     {
         API_HANDLER_QUERY_PARAM(query, BuildingRateQuery, params);
         API_HANDLER_RESP_VO(execQueryBuildingRates(query));
@@ -54,7 +54,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "buildingIds", ZH_WORDS_GETTER("fee-summary.field.buildingIds"), "A1,B2", false);
         API_DEF_ADD_QUERY_PARAMS(String, "roomIds", ZH_WORDS_GETTER("fee-summary.field.roomIds"), "1001", false);
     }
-    ENDPOINT(API_M_GET, "/expesum/feeItemRates", queryFeeItemRates, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
+    ENDPOINT(API_M_GET, "/reportmanage/expesum/feeItemRates", queryFeeItemRates, QUERIES(QueryParams, params), API_HANDLER_AUTH_PARAME)
     {
         API_HANDLER_QUERY_PARAM(query, FeeItemRateQuery, params);
         API_HANDLER_RESP_VO(execQueryFeeItemRates(query));
@@ -85,19 +85,18 @@ public:
 	//定义查询接口描述
 	ENDPOINT_INFO(queryExpesum)
 	{
+		// 定义接口标题
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("expesum.searchsum"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
 		API_DEF_ADD_AUTH();
-
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(ExpeSumJsonVO);
-		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
-
+		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "timeBegin", ZH_WORDS_GETTER("expesum.timebegin"), "2025.5.1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "timeEnd", ZH_WORDS_GETTER("expesum.timeend"), "2025.5.31", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("expesum.ownerName"), "propertycost", false);
-		API_DEF_ADD_QUERY_PARAMS(Int64, "buildNumber", ZH_WORDS_GETTER("expesum.buildNumber"), 1234, false);
-		API_DEF_ADD_QUERY_PARAMS(Int64, "ownerPhone", ZH_WORDS_GETTER("expesum.ownerPhone"), 12345, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("expesum.ownerName"), "abc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildNumber", ZH_WORDS_GETTER("expesum.buildNumber"), "1234", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerPhone", ZH_WORDS_GETTER("expesum.ownerPhone"), "12345", false);
 
 	}
 	// 定义查询接口
@@ -109,33 +108,31 @@ public:
 		API_HANDLER_RESP_VO(execQueryExpeSum(query));
 	}
 
-
+	//定义导出费用汇总表描述
 	ENDPOINT_INFO(exportExpesum)
 	{
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("expesum.export"), Void);
-
-		API_DEF_ADD_PAGE_PARAMS();
-
+		// 定义其他查询参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "timeBegin", ZH_WORDS_GETTER("expesum.timebegin"), "2025.5.1", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "timeEnd", ZH_WORDS_GETTER("expesum.timeend"), "2025.5.31", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("expesum.ownerName"), "propertycost", false);
-		API_DEF_ADD_QUERY_PARAMS(Int64, "buildNumber", ZH_WORDS_GETTER("expesum.buildNumber"), 1234, false);
-		API_DEF_ADD_QUERY_PARAMS(Int64, "ownerPhone", ZH_WORDS_GETTER("expesum.ownerPhone"), 12345, false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerName", ZH_WORDS_GETTER("expesum.ownerName"), "abc", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "buildNumber", ZH_WORDS_GETTER("expesum.buildNumber"), "1234", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "ownerPhone", ZH_WORDS_GETTER("expesum.ownerPhone"), "12345", false);
 
 	}
 	//定义导出接口
 	ENDPOINT(API_M_GET, "/reportmanage/expesum/expesumExport", exportExpesum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(exportQuery, ExpeSumQuery, queryParams);
-		return execExport(exportQuery);
+		return execExportExpeSum(exportQuery);
 	}
 
 
 private:
 	//定义接口执行函数
 	ExpeSumJsonVO::Wrapper execQueryExpeSum(const ExpeSumQuery::Wrapper& query);
-	std::shared_ptr<OutgoingResponse> execExport(const ExpeSumQuery::Wrapper& query);
+	std::shared_ptr<OutgoingResponse> execExportExpeSum(const ExpeSumQuery::Wrapper& query);
 };
 
 

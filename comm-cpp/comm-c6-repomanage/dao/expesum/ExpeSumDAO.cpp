@@ -259,3 +259,350 @@ std::list<FeeItemRateDO> FeeItemRateDAO::selectByPage(
 
 
 /*           费用汇总-2         */
+// 总房间数查询
+std::string TotalRoomCountDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND bo.name LIKE CONCAT('%',?,'%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND bo.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+
+    //房屋编号查询
+    if (query->buildNumber && !query->buildNumber->empty()) {
+        sqlCondition << " AND room_num LIKE CONCAT('%',?,'%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->buildNumber.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+int TotalRoomCountDAO::selectTotalRoomCount(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql = "SELECT COUNT(1) FROM building_room t "
+        "INNER JOIN building_unit bu ON t.unit_id = bu.unit_id AND bu.status_cd = '0' "
+        "INNER JOIN f_floor f ON bu.floor_id = f.floor_id AND f.status_cd = '0' "
+        "LEFT JOIN building_owner_room_rel borr ON t.room_id = borr.room_id AND borr.status_cd = '0' "
+        "LEFT JOIN building_owner bo ON borr.owner_id = bo.member_id AND bo.status_cd = '0' "
+        "WHERE t.status_cd = '0'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<int>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+
+//收费户数数量统计
+std::string FeeRoomCountDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.end_time < ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.owner_tel = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+int FeeRoomCountDAO::selectFeeRoomCount(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT COUNT(1) FROM ("
+        "SELECT t.payer_obj_id FROM report_owe_fee t "
+        "INNER JOIN building_room br ON t.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' "
+        "WHERE t.payer_obj_type = '3333' "
+        "GROUP BY t.payer_obj_id"
+        ") a";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<int>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+// 欠费户数数量统计
+std::string OweRoomCountDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.end_time < ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.owner_tel = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+int OweRoomCountDAO::selectOweRoomCount(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT COUNT(1) FROM ("
+        "SELECT t.payer_obj_id FROM report_owe_fee t "
+        "INNER JOIN building_room br ON t.payer_obj_id = br.room_id AND br.status_cd = '0' "
+        "LEFT JOIN building_unit bu ON br.unit_id = bu.unit_id AND bu.status_cd = '0' "
+        "WHERE t.payer_obj_type = '3333' AND t.amount_owed != 0 "
+        "GROUP BY t.payer_obj_id"
+        ") a";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<int>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+//历史欠费金额统计
+std::string HisOweFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.cur_month_time < ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double HisOweFeeDAO::selectHisOweFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.receivable_amount), 0.0) FROM pay_fee_detail_month t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0' AND t.detail_id = '-1'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+//当期欠费金额统计
+std::string CurOweFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+
+    // 时间范围过滤：起始时间
+    if (query->timeBegin && !query->timeBegin->empty()) {
+        sqlCondition << " AND t.cur_month_time >= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeBegin.getValue(""));
+    }
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.cur_month_time <= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double CurOweFeeDAO::selectCurOweFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.receivable_amount), 0.0) FROM pay_fee_detail_month t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0' AND t.detail_id = '-1'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+// 当期应收金额统计
+std::string CurReceivableFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    // 时间范围过滤：起始时间
+    if (query->timeBegin && !query->timeBegin->empty()) {
+        sqlCondition << " AND t.cur_month_time >= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeBegin.getValue(""));
+    }
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.cur_month_time <= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double CurReceivableFeeDAO::selectCurReceivableFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.receivable_amount), 0.0) FROM pay_fee_detail_month t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+// 当期实收金额统计
+std::string CurReceivedFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    // 时间范围过滤：起始时间
+    if (query->timeBegin && !query->timeBegin->empty()) {
+        sqlCondition << " AND t.cur_month_time >= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeBegin.getValue(""));
+    }
+    // 时间范围过滤：结束时间
+    if (query->timeEnd && !query->timeEnd->empty()) {
+        sqlCondition << " AND t.cur_month_time <= ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeEnd.getValue(""));
+    }
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double CurReceivedFeeDAO::selectCurReceivedFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.received_amount), 0.0) FROM pay_fee_detail t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0' AND t.detail_id != '-1'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+// 历史收款金额统计
+std::string HisReceivedFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    // 时间范围过滤：起始时间 即历史收款最后时间
+    if (query->timeBegin && !query->timeBegin->empty()) {
+        sqlCondition << " AND t.cur_month_time < ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeBegin.getValue(""));
+    }
+
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double HisReceivedFeeDAO::selectHisReceivedFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.received_amount), 0.0) FROM pay_fee_detail_month t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}
+
+// 预收款金额统计
+std::string PreReceivedFeeDAO::queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params)
+{
+    std::stringstream sqlCondition;
+    sqlCondition << " WHERE 1=1";
+    // 时间范围过滤：起始时间 即历史收款最后时间
+    if (query->timeBegin && !query->timeBegin->empty()) {
+        sqlCondition << " AND t.cur_month_time < ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->timeBegin.getValue(""));
+    }
+
+    // 业主姓名模糊查询
+    if (query->ownerName && !query->ownerName->empty()) {
+        sqlCondition << " AND t.owner_name like concat('%', ?, '%')";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerName.getValue(""));
+    }
+
+    // 业主手机号精确查询
+    if (query->ownerPhone && !query->ownerPhone->empty()) {
+        sqlCondition << " AND t.link = ?";
+        SQLPARAMS_PUSH(params, "s", std::string, query->ownerPhone.getValue(""));
+    }
+    return sqlCondition.str();
+}
+
+double PreReceivedFeeDAO::selectPreReceivedFee(const ExpeSumQuery::Wrapper& query)
+{
+    SqlParams params;
+    std::string sql =
+        "SELECT IFNULL(SUM(t.received_amount), 0.0) FROM pay_fee_detail_month t "
+        "INNER JOIN pay_fee pf ON t.fee_id = pf.fee_id AND pf.status_cd = '0' "
+        "WHERE t.status_cd = '0'";
+    sql += queryConditionBuilder(query, params);
+    return static_cast<double>(sqlSession->executeQueryNumerical(sql, params));
+}

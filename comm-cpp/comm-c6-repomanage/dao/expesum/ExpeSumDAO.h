@@ -33,4 +33,93 @@ public:
 
 
 /*           费用汇总-2         */
+/**
+ * 费用汇总表数据库
+ */
+
+ // 总户数
+class TotalRoomCountDAO : public BaseDAO
+{
+private:
+
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    int selectTotalRoomCount(const ExpeSumQuery::Wrapper& query);
+};
+
+// 收费户数
+class FeeRoomCountDAO : public BaseDAO
+{
+private:
+
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    int selectFeeRoomCount(const ExpeSumQuery::Wrapper& query);
+};
+
+//欠费户数
+class OweRoomCountDAO : public BaseDAO
+{
+private:
+
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    int selectOweRoomCount(const ExpeSumQuery::Wrapper& query);
+};
+
+//历史欠费金额统计
+class HisOweFeeDAO : public BaseDAO
+{
+private:
+
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectHisOweFee(const ExpeSumQuery::Wrapper& query);
+};
+
+//当期欠费金额统计
+class CurOweFeeDAO : public BaseDAO
+{
+private:
+
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectCurOweFee(const ExpeSumQuery::Wrapper& query);
+};
+
+// 当期应收金额统计
+class CurReceivableFeeDAO : public BaseDAO
+{
+private:
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectCurReceivableFee(const ExpeSumQuery::Wrapper& query);
+};
+
+// 当期实收金额统计
+class CurReceivedFeeDAO : public BaseDAO
+{
+private:
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectCurReceivedFee(const ExpeSumQuery::Wrapper& query);
+};
+
+// 历史收款金额统计
+class HisReceivedFeeDAO : public BaseDAO
+{
+private:
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectHisReceivedFee(const ExpeSumQuery::Wrapper& query);
+};
+
+//预收款金额统计
+class PreReceivedFeeDAO : public BaseDAO
+{
+private:
+    inline std::string queryConditionBuilder(const ExpeSumQuery::Wrapper& query, SqlParams& params);
+public:
+    double selectPreReceivedFee(const ExpeSumQuery::Wrapper& query);
+};
 #endif

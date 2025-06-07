@@ -359,6 +359,26 @@ expesum:
  buildNumber: 房屋编号
  ownerPhone: 业主手机号
  export: 导出费用汇总表
+ totalRoomCount: 总户数
+ feeRoomCount: 收费户数
+ oweRoomCount: 欠费户数
+ hisOweFee: 历史欠费
+ curOweFee: 当前欠费
+ curReceivableFee: 当前应收
+ curReceivedFee: 当前实收
+ hisReceivedFee: 历史实收
+ preReceivedFee: 预收款
+ communityId: 小区ID
+ roomNum: 房间号
+ feeTypeCd: 费用类型
+ feeName: 费用名称
+ ownerTel: 业主电话
+ endTime: 结束时间
+ curMonthTimeBegin: 当前月份起
+ curMonthTimeEnd: 当前月份止
+ payFeeTimeBegin: 收费时间起
+ payFeeTimeEnd: 收费时间止
+
 
 common:
  pageIndex: 当前页码，从1开始

@@ -81,9 +81,9 @@ class FeeItemRateQuery : public PageQuery
 
 /////////////
 //分页查询对象
-class ExpeSumQuery :public PageQuery
+class ExpeSumQuery :public oatpp::DTO
 {
-	DTO_INIT(ExpeSumQuery, PageQuery);
+	DTO_INIT(ExpeSumQuery, DTO);
 	//时间
 	API_DTO_FIELD_DEFAULT(String, timeBegin, ZH_WORDS_GETTER("expesum.timebegin"));
 	API_DTO_FIELD_DEFAULT(String, timeEnd, ZH_WORDS_GETTER("expesum.timeend"));
@@ -93,9 +93,10 @@ class ExpeSumQuery :public PageQuery
 	//房屋编号	
 	API_DTO_FIELD_DEFAULT(String, buildNumber, ZH_WORDS_GETTER("expesum.buildNumber"));
 	//业主手机号
-	API_DTO_FIELD_DEFAULT(Float32, ownerPhone, ZH_WORDS_GETTER("expesum.ownerPhone"));
+	API_DTO_FIELD_DEFAULT(String, ownerPhone, ZH_WORDS_GETTER("expesum.ownerPhone"));
 
 };
+
 
 #include OATPP_CODEGEN_END(DTO)
 
