@@ -134,7 +134,7 @@ int ContractpayDAO::insertcharge(const ContractpayDO& iObj) {
 	//);
 
 	//return sqlSession->executeUpdate(formattedSql);
-	std::cout << iObj.getDetailId() << std::endl;
+	/*std::cout << iObj.getDetailId() << std::endl;
 	std::cout << iObj.getCycle() << std::endl;
 	std::cout << iObj.getReceivable() << std::endl;
 	std::cout << iObj.getReceived() << std::endl;
@@ -143,7 +143,7 @@ int ContractpayDAO::insertcharge(const ContractpayDO& iObj) {
 	std::cout << iObj.getReceivable() << std::endl;
 	std::cout << iObj.getPayOrderId() << std::endl;
 	std::cout << iObj.getCashierName() << std::endl;
-	std::cout << iObj.getFeeId() << std::endl;
+	std::cout << iObj.getFeeId() << std::endl;*/
 
 	return sqlSession->executeUpdate(sql,"%s%s%s%s%s%s%s%s%s%s%s" , iObj.getDetailId(), iObj.getCycle(), iObj.getReceivable(), iObj.getReceived(), iObj.getChargeWay(), iObj.getRemark(),iObj.getStateCharge(), iObj.getReceivable(), iObj.getPayOrderId(), iObj.getCashierName(), iObj.getFeeId());
 
