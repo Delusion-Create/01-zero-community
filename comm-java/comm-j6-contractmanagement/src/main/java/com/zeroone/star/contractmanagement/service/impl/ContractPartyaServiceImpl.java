@@ -18,6 +18,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.j6.contractmanagement.contractpartya.ContractPartyaAddDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractpartya.ContractPartyaQuery;
 import com.zeroone.star.project.vo.j6.contractmanagement.contractpartya.ContractPartyaVO;
+import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -52,8 +53,9 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
     public PageDTO<ContractPartyaVO> getContractPartyaPageByConditions(ContractPartyaQuery conditions) throws Exception {
         // 构建查询条件
         LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
         //TODO 缺少storeid
-        wrapper.eq(ContractPartya::getStoreId,"102025051658480005")
+        wrapper.eq(ContractPartya::getStoreId,storeId)
                 .eq(ContractPartya::getStatusCd, "0")     // 在用状态
                 .like(StringUtils.hasText(conditions.getPartyA()), ContractPartya::getPartyA, conditions.getPartyA())
                 .like(StringUtils.hasText(conditions.getAContacts()), ContractPartya::getAContacts, conditions.getAContacts())
@@ -72,7 +74,9 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
         // 构建查询条件
         LambdaQueryWrapper<ContractPartya> wrapper = new LambdaQueryWrapper<>();
         //TODO 缺少storeid
-        wrapper.eq(ContractPartya::getStoreId, "102025051658480005")  // 当前商户
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
+        wrapper.eq(ContractPartya::getStoreId, storeId)  // 当前商户
                 .eq(ContractPartya::getStatusCd, "0");     // 在用状态
 
         // 执行查询
@@ -84,11 +88,15 @@ public class ContractPartyaServiceImpl extends ServiceImpl<ContractPartyaMapper,
                 .collect(Collectors.toList());
     }
 
+    @SneakyThrows
     @Override
     public Boolean addContractPartya(ContractPartyaAddDTO addDTO)  {
-        //缺少storeId
+        //TODO 缺少storeId
+
         // 获取当前用户的 storeId
-        addDTO.setStoreId("102025051658480005");
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
+        addDTO.setStoreId(storeId);
         // DTO → 实体转换（忽略主键）
         ContractPartya entity = msContractPartyaMapper.addDtoToEntity(addDTO);
         int result = contractPartyaMapper.insert(entity);

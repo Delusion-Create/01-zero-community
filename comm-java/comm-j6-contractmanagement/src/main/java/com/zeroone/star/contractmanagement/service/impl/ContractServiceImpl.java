@@ -25,6 +25,7 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.draftcontract.*;
+import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -76,7 +77,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @Resource
     private MsContractRoomMapper msContractRoomMapper;
 
-    @Resource
+    @Autowired
     private ContractTypeSpecMapper contractTypeSpecMapper;
 
     @Resource
@@ -89,12 +90,15 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
 
 
 
+    @SneakyThrows
     @Override
     public JsonVO<PageDTO<ContractListVO>> listContract(ContractQuery cquery) {
         // 构造条件
         QueryWrapper<Contract> wrapper = new QueryWrapper<>();
         //TODO 需要storeid
-        wrapper.eq("c.store_id","102025051658480005");
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
+        wrapper.eq("c.store_id",storeId);
 
         if(StringUtils.isNotEmpty(cquery.getContractId())){
             wrapper.eq("c.contract_id",cquery.getContractId());
@@ -232,24 +236,19 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
      * @param dto
      * @return
      */
+    @SneakyThrows
     @Override
     @Transactional
     public Contract updateyContractChangePlan(ContractChangePlanDTO dto)  {
-//        String userId = userHolder.getCurrentUser().getId().toString();
-//        SStore sStore = sStoreMapper.selectByUserId(userId);
-
         // 1、根据dto，添加ContractChangePlan表字段信息
         ContractChangePlan changePlan = new ContractChangePlan();
         BeanUtils.copyProperties(dto, changePlan);
-        changePlan.setChangePerson("302025051666770099");//TODO 这里需要修改userid
-//        changePlan.setChangePerson(userId);//TODO 这里需要修改userid
+        changePlan.setChangePerson(userHolder.getCurrentUser().getId());//TODO 这里需要修改userid
         changePlan.setRemark(dto.getChangeRemark());
         changePlan.setStatusCd("0");
-        changePlan.setStoreId("102025051658670093");//TODO 这里需要修改storeId
-//        changePlan.setStoreId(sStore.getStoreId());//TODO 这里需要修改storeId
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        changePlan.setStoreId(storeId);//TODO 这里需要修改storeId
         int row = contractChangePlanMapper.insert(changePlan);
-
-
         // 2、根据contractId查询变更之前的合同，并且将获取到的合同信息插入ContractChangePlanDetail表，operate设置为DEL
         Contract oldContract = baseMapper.selectById(dto.getContractId());
         if (oldContract != null && row > 0) {
@@ -261,16 +260,13 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             delDetail.setOperate("DEL");
             contractChangePlanDetailMapper.insert(delDetail);
         }
-
-
         // 3、根据dto，修改contract表中的contract_name 、party_a、party_b、a_contracts、a_link、b_contracts、b_link这几个字段信息
         Contract newContract = new Contract();
         assert oldContract != null;
         BeanUtils.copyProperties(oldContract, newContract);
         BeanUtils.copyProperties(dto, newContract);
 
-//        newContract.setStartUserId(userId);//TODO 这里需要修改userid
-        newContract.setStartUserId("302025051666770099");//TODO 这里需要修改userid
+        newContract.setStartUserId(userHolder.getCurrentUser().getId());//TODO 这里需要修改userid
         baseMapper.updateById(newContract);
 
 
@@ -347,14 +343,17 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         return newContract;
     }
 
+    @SneakyThrows
     @Override
     public PageDTO<ContractChangeListVO> listContractChanges(ContractChangeListQuery query) {
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         //从合同表中获取数据
         LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getContractName()!=null,Contract::getContractName,query.getContractName())
                 .eq(query.getContractCode()!=null,Contract::getContractCode,query.getContractCode())
                 .eq(query.getContractType()!=null, Contract::getContractType,query.getContractType())
-                .eq(Contract::getStoreId,"102025051658480005");
+                .eq(Contract::getStoreId,storeId);
         //TODO storeId缺失
         //根据合同表显示数据
         List<Contract> contracts = contractMapper.selectList(wrapper);
@@ -365,7 +364,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             contractChangeListVO.setChangePerson( contracts.get(i).getStartUserId());
             //从store表获取数据
             //TODO 缺少storeid
-            SStore sStore = sStoreMapper.selectById("102025051658480005");
+            SStore sStore = sStoreMapper.selectById(storeId);
             contractChangeListVO.setChangePersonName(sStore.getName());
             //从contractType表中那合同类型名
             ContractType contractType = contractTypeMapper.selectById(contractChangeListVO.getContractType());
@@ -374,7 +373,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             LambdaQueryWrapper<ContractChangePlan> wrapper1 = new LambdaQueryWrapper<>();
             wrapper1.eq(ContractChangePlan::getContractId,contractChangeListVO.getContractId());
             //TODO 缺少storeid
-            wrapper1.eq(ContractChangePlan::getStoreId, "102025051658480005");
+            wrapper1.eq(ContractChangePlan::getStoreId, storeId);
             List<ContractChangePlan> contractChangePlans = contractChangePlanMapper.selectList(wrapper1);
             //每一个合同表中多条变更数据
             for(ContractChangePlan contractChangePlan:contractChangePlans){
@@ -454,8 +453,11 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
 
     }
 
+    @SneakyThrows
     @Override
     public boolean addContract(ContractDTO contractDTO) {
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         //将dto转为do
         Contract contract = msContractMapper.contractDTOtocontractDo(contractDTO);
         //获取ContractRoomDTO数组
@@ -464,8 +466,8 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         for(int i = 0;i<contractRoomDTOs.length;i++){
             ContractRoom contractRoom = msContractRoomMapper.ContractRoomDTOtoContractRoom(contractRoomDTOs[i]);
             contractRoom.setContractId(contractDTO.getContractType());
-            //缺少storeId
-            contractRoom.setStoreId("102025051658480005");
+            //TODO 缺少storeId
+            contractRoom.setStoreId(storeId);
             int insert = contractRoomMapper.insert(contractRoom);
             if(insert==0){
                 return false;
@@ -473,7 +475,8 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             return true;
         }
         //添加数据
-        contract.setStoreId("102025051658480005");
+        //TODO 缺少storeId
+        contract.setStoreId(storeId);
         int insert = contractMapper.insert(contract);
         if(insert==0){
             return false;
@@ -584,12 +587,15 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     /**
      * 构建合同类型规格项
      */
+    @SneakyThrows
     private List<ContractTypeSpecVO> buildContractTypeSpecItems(String contractTypeId) {
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         //TODO contractTypeSepc表根据contractid和storeid查数据，组长写
         LambdaQueryWrapper<ContractTypeSpec> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(ContractTypeSpec::getContractTypeId, contractTypeId)
                 //TODO 缺失storeId
-                .eq(ContractTypeSpec::getStoreId, "102025051658480005");
+                .eq(ContractTypeSpec::getStoreId, storeId);
         List<ContractTypeSpec> contractTypeSpecs = contractTypeSpecMapper.selectList(wrapper);
         List<ContractTypeSpecVO> contractTypeSpecVOS = new ArrayList<>();
         for(ContractTypeSpec contractTypeSpec : contractTypeSpecs){
@@ -601,12 +607,15 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     /**
      * 构建合同类型模板项
      */
+    @SneakyThrows
     private List< ContractTypeTemplateVO> buildContractTypeTemplateItems(String contractTypeId) {
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         //TODO ContractTypeTemplateItem根据contractid和storeid写，组长写
         LambdaQueryWrapper<ContractTypeTemplate> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(ContractTypeTemplate::getContractTypeId, contractTypeId)
                 //TODO 缺失storeid
-                .eq(ContractTypeTemplate::getStoreId, "102025051658480005");
+                .eq(ContractTypeTemplate::getStoreId, storeId);
         List<ContractTypeTemplate> contractTypeTemplates = contractTypeTemplateMapper.selectList(wrapper);
         List<ContractTypeTemplateVO> contractTypeTemplateVOS = new ArrayList<>();
         for(ContractTypeTemplate contractTypeTemplate:contractTypeTemplates){
@@ -615,12 +624,15 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         return contractTypeTemplateVOS;
     }
 
+    @SneakyThrows
     @Override
     public PageDTO<ContractListVO> listAllExpiredContract(ContractQuery query) {
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         // 构造条件
         QueryWrapper<Contract> wrapper = new QueryWrapper<>();
         //TODO 需要storeid
-        wrapper.eq("c.store_id","102025051658480005");
+        wrapper.eq("c.store_id",storeId);
 
         if(StringUtils.isNotEmpty(query.getContractId())){
             wrapper.eq("c.contract_id",query.getContractId());
@@ -693,8 +705,11 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         return baseMapper.updateById(contract)==1;
     }
 
+    @SneakyThrows
     @Override
     public Boolean modifyToRenewExpiredContract( ContractDTO contractDTO){
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+
         //删除新的contract数据
         contractMapper.deleteId(contractDTO.getContractId());
         //删除旧的contract_room数据
@@ -705,7 +720,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         ContractRoomDTO[] contractRoomDTOs = contractDTO.getRooms();
         //添加数据
         //TODO 缺少storeid
-        contract.setStoreId("102025051658480005");
+        contract.setStoreId(storeId);
         contract.setState("22");
         contract.setContractId(null);
         int insert1 = contractMapper.insert(contract);
@@ -714,7 +729,7 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
             ContractRoom contractRoom = msContractRoomMapper.ContractRoomDTOtoContractRoom(contractRoomDTOs[i]);
             contractRoom.setContractId(contractDTO.getContractType());
             //缺少storeId
-            contractRoom.setStoreId("102025051658480005");
+            contractRoom.setStoreId(storeId);
             contractRoom.setContractId(contract.getContractId());
             contractRoom.setCrId(null);
             int insert = contractRoomMapper.insert(contractRoom);

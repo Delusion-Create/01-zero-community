@@ -19,7 +19,7 @@ import javax.annotation.Resource;
  *Author:28768
  */
 @RestController
-@RequestMapping("/j6-contract/expire")
+@RequestMapping("/j6/contract/expire")
 @Api(tags = "到期合同")
 public class ExpiredContractController implements ExpiredContractApis {
 

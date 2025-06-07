@@ -6,14 +6,14 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.contractmanagement.entity.ContractTypeSpec;
 import com.zeroone.star.contractmanagement.mapper.ContractTypeSpecMapper;
 import com.zeroone.star.contractmanagement.service.IContractTypeSpecService;
+import com.zeroone.star.project.components.user.UserHolder;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contracttype.ContractTypeSpecQuery;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
+import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.List;
 
 /*
  *描述 ：
@@ -24,10 +24,8 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
 
     @Resource
     private ContractTypeSpecMapper contractTypeSpecMapper;
-
     @Resource
-    private MsContractTypeSpecMapper msContractTypeSpecMapper;
-
+    private UserHolder userHolder;
 
     @Override
     public boolean deleteSpec(String specCd) {
@@ -61,28 +59,23 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
         // 执行分页查询
         Page<ContractTypeSpec> resultPage = contractTypeSpecMapper.selectPage(ContractTypeSpecPage, wrapper);
 
-//        List<ContractTypeSpec> records = resultPage.getRecords();
-//
-//        // 转换为 VO 列表
-//        List<ContractTypeSpecVO> specVOList = new ArrayList<>();
-//        for (ContractTypeSpec record : records) {
-//            specVOList.add(msContractTypeSpecMapper.toContractTypeSpecVO(record));
-//        }
         return  PageDTO.create(resultPage, ContractTypeSpecVO.class);
-
-//        return specVOList;
     }
+    @SneakyThrows
     @Override
     public void addContractExtInfo(ContractTypeSpec contractExtType) {
         //TODO 缺少storeid
-        contractExtType.setStoreId("111111111111111111");
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        contractExtType.setStoreId(storeId);
         contractTypeSpecMapper.addContractExtInfo(contractExtType);
     }
 
+    @SneakyThrows
     @Override
     public void modifyContractExtInfo(ContractTypeSpec contractExtType) {
         //TODO 缺少storeid
-        contractExtType.setStoreId("111111111111111111");
+        String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        contractExtType.setStoreId(storeId);
         contractTypeSpecMapper.modifyContractExtInfo(contractExtType);
     }
 }

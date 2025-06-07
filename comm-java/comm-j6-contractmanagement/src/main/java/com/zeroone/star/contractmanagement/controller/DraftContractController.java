@@ -24,7 +24,7 @@ import javax.validation.Valid;
  *Author:28768
  */
 @RestController
-@RequestMapping("/j6-contract/draft")
+@RequestMapping("/j6/contract/draft")
 @Api(tags = "起草合同")
 public class DraftContractController  implements DraftContractApis {
 

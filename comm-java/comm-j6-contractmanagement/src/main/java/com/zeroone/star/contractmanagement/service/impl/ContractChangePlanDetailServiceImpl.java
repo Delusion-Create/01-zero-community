@@ -71,7 +71,6 @@ public class ContractChangePlanDetailServiceImpl extends ServiceImpl<ContractCha
         ContractChangeDetailVO vo = new ContractChangeDetailVO();
         // 复制所有字段
         BeanUtils.copyProperties(entity, vo);
-
         // 特殊处理：合同ID类型转换（Integer -> String）
         if (entity.getContractId() != null) {
             vo.setContractId(String.valueOf(entity.getContractId()));

@@ -20,7 +20,7 @@ import java.util.List;
  *Author:28768
  */
 @RestController
-@RequestMapping("/j6-contract/partya")
+@RequestMapping("/j6/contract/partya")
 @Api(tags = "合同甲方")
 public class ContractPartyAController implements ContractPartyAApis {
     @Resource

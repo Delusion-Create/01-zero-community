@@ -33,7 +33,7 @@ import java.util.List;
  *Author:28768
  */
 @RestController
-@RequestMapping("/j6-contract/type")
+@RequestMapping("/j6/contract/type")
 @Api(tags = "合同类型")
 public class ContractTypeController implements ContractTypeApis {
 
@@ -46,7 +46,7 @@ public class ContractTypeController implements ContractTypeApis {
     IContractTypeService contractTypeService;
 
     @Resource
-    MsContractTypeSpecMapper metaMapper;
+    MsContractTypeSpecMapper mscontractTypeSpecMapper;
 
 
 
@@ -130,7 +130,7 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation("添加合同扩展信息")
     @Override
     public JsonVO<Boolean> addContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
-        ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
+        ContractTypeSpec entity = mscontractTypeSpecMapper.dtoToEntity(contractExtMetaDTO);
         contractTypeSpecService.addContractExtInfo(entity);
         return JsonVO.success(true);
     }
@@ -138,7 +138,7 @@ public class ContractTypeController implements ContractTypeApis {
     @ApiOperation("修改合同扩展信息")
     @Override
     public JsonVO<Boolean> modifyContractExtInfo(@RequestBody @Valid ContractExtMetaDTO contractExtMetaDTO) {
-        ContractTypeSpec entity = metaMapper.dtoToEntity(contractExtMetaDTO);
+        ContractTypeSpec entity = mscontractTypeSpecMapper.dtoToEntity(contractExtMetaDTO);
         contractTypeSpecService.modifyContractExtInfo(entity);
         if (entity.getSpecCd() == null) {
             return JsonVO.fail(false);

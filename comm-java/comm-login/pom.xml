@@ -76,6 +76,7 @@
                     <mainClass>com.zeroone.star.login.LoginApplication</mainClass>
                 </configuration>
             </plugin>
+<!--            部署在服务器配置-->
             <plugin>
                 <groupId>io.fabric8</groupId>
                 <artifactId>docker-maven-plugin</artifactId>
