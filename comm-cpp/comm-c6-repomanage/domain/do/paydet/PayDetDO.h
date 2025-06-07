@@ -1,3 +1,6 @@
+#pragma once
+#ifndef _PAYDET_DO_
+#define _PAYDET_DO_
 #include "../DoInclude.h"
 
 /**
@@ -7,31 +10,61 @@
 
 class PayDetDO
 {
-	CC_SYNTHESIZE(string, id, Id);                                                // 缴费明细ID
-	CC_SYNTHESIZE(string, orderNumber, OrderNumber);                              // 订单号
-	CC_SYNTHESIZE(string, houseNumberPropertyOwner, HouseNumberPropertyOwner);    // 房号/业主
-	CC_SYNTHESIZE(string, expenseTypeItem, ExpenseTypeItem);                      // 费用类型项目
-	CC_SYNTHESIZE(string, expenseStatus, ExpenseStatus);                          // 费用状态
-	CC_SYNTHESIZE(string, paymentMethod, PaymentMethod);                          // 支付方式
-	CC_SYNTHESIZE(string, paymentPeriod, PaymentPeriod);                          // 缴费周期
-	CC_SYNTHESIZE(string, paymentTime, PaymentTime);                              // 缴费时间
-	CC_SYNTHESIZE(string, cashier, Cashier);                                      // 收费员
-	CC_SYNTHESIZE(double, dueReceiveAmount, DueReceiveAmount);                    // 应收金额
-	CC_SYNTHESIZE(double, actualReceivedAmount, ActualReceivedAmount);            // 实收金额
+	// 订单号
+	CC_SYNTHESIZE(string, on, OrderNumber);
+	// 房号/业主
+	CC_SYNTHESIZE(string, hnpo, HouseNumberPropertyOwner);
+	// 费用类型项目
+	CC_SYNTHESIZE(string, eti, ExpenseTypeItem);
+	// 费用状态
+	CC_SYNTHESIZE(string, etatus, ExpenseStatus);
+	// 支付方式
+	CC_SYNTHESIZE(string, pm, PaymentMethod);
+	// 缴费周期
+	CC_SYNTHESIZE(string, pps, PaymentPeriod);
+	// 缴费时间
+	CC_SYNTHESIZE(string, payt, PaymentTime);
+	// 收银员
+	CC_SYNTHESIZE(string, chier, Cashier);
+	// 应缴 / 应收金额
+	CC_SYNTHESIZE(int, dra, DueReceiveAmount);
+	// 实收金额
+	CC_SYNTHESIZE(int, ard, AmountReceived);
+	// 用户抵扣
+	CC_SYNTHESIZE(int, ad, AccountDeduction);
+	// 优惠 / 减免金额
+	CC_SYNTHESIZE(int, dwa, DiscountWaiverAmount);
+	// 赠送金额
+	CC_SYNTHESIZE(int, ga, GiftAmount);
+	// 滞纳金
+	CC_SYNTHESIZE(int, lpf, LatePaymentFee);
+	// 面积
+	CC_SYNTHESIZE(int, ar, Area);
+	// 车位
+	CC_SYNTHESIZE(string, ps, ParkingSpace);
+	// 说明
+	CC_SYNTHESIZE(string, rem, Remarks);
 
 public:
 	PayDetDO()
 	{
-		id = "";
-		orderNumber = "";
-		houseNumberPropertyOwner = "";
-		expenseTypeItem = "";
-		expenseStatus = "";
-		paymentMethod = "";
-		paymentPeriod = "";
-		paymentTime = "";
-		cashier = "";
-		dueReceiveAmount = 0.0;
-		actualReceivedAmount = 0.0;
+		on = "";
+		hnpo = "";
+		eti = "";
+		etatus = "";
+		pm = "";
+		pps = "";
+		payt = "";
+		chier = "";
+		dra = 0.0;
+		ard = 0.0;
+		ad = 0.0;
+		dwa = 0.0;
+		ga = 0.0;
+		lpf = 0.0;
+		ar = 0.0;
+		ps = "";
+		rem = "";
 	}
 };
+#endif // !_PAYDET_DO_

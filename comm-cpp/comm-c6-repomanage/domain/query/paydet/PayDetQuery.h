@@ -1,125 +1,57 @@
+#pragma once
+#ifndef _PAYDET_QUERY_
+#define _PAYDET_QUERY_
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h" 
-#include "domain/dto/paydet/PayDetDTO.h"
-#include "Macros.h" 
 #include OATPP_CODEGEN_BEGIN(DTO)
-
-/*
- * 获取缴费明细列表查询对象（VO）
- * 继承自PageQuery，用于封装获取缴费明细列表的查询条件
- */
-class GetPaydetListQuery : public PageQuery {
-    DTO_INIT(GetPaydetListQuery, PageQuery);
-
-    // 订单号
-    DTO_FIELD(String, orderNumber);
-    DTO_FIELD_INFO(orderNumber) {
-        info->description = ZH_WORDS_GETTER("payet.orderNumber");
-    }
-    // 房号/业主
-    DTO_FIELD(String, houseNumberPropertyOwner);
-    DTO_FIELD_INFO(houseNumberPropertyOwner) {
-        info->description = ZH_WORDS_GETTER("payet.houseNumberPropertyOwner");
-    }
-    // 费用类型>费用项
-    DTO_FIELD(String, expenseTypeItem);
-    DTO_FIELD_INFO(expenseTypeItem) {
-        info->description = ZH_WORDS_GETTER("payet.expenseTypeItem");
-    }
-    // 费用状态
-    DTO_FIELD(String, expenseStatus);
-    DTO_FIELD_INFO(expenseStatus) {
-        info->description = ZH_WORDS_GETTER("payet.expenseStatus");
-    }
-    // 支付方式
-    DTO_FIELD(String, paymentMethod);
-    DTO_FIELD_INFO(paymentMethod) {
-        info->description = ZH_WORDS_GETTER("payet.paymentMethod");
-    }
-    // 缴费时间段 - 开始时间
-    DTO_FIELD(String, paymentPeriodStart);
-    DTO_FIELD_INFO(paymentPeriodStart) {
-        info->description = ZH_WORDS_GETTER("payet.paymentPeriod");
-    }
-    // 缴费时间段 - 结束时间
-    DTO_FIELD(String, paymentPeriodEnd);
-    DTO_FIELD_INFO(paymentPeriodEnd) {
-        info->description = ZH_WORDS_GETTER("payet.paymentPeriod");
-    }
-    // 缴费时间
-    DTO_FIELD(String, paymentTime);
-    DTO_FIELD_INFO(paymentTime) {
-        info->description = ZH_WORDS_GETTER("payet.paymentTime");
-    }
-    // 收银员
-    DTO_FIELD(String, cashier);
-    DTO_FIELD_INFO(cashier) {
-        info->description = ZH_WORDS_GETTER("payet.cashier");
-    }
-};
 
 /*
  * 导出缴费明细查询对象（VO）
  * 继承自PageQuery，用于封装导出缴费明细的查询条件
  */
-class ExportPaydetQuery : public PageQuery {
-    DTO_INIT(ExportPaydetQuery, PageQuery);
+class GetPaydetQuery : public PageQuery {
+	DTO_INIT(GetPaydetQuery, PageQuery);
 
-    // 订单号
-    DTO_FIELD(String, orderNumber);
-    DTO_FIELD_INFO(orderNumber) {
-        info->description = ZH_WORDS_GETTER("payet.orderNumber");
-    }
-    // 房号/业主
-    DTO_FIELD(String, houseNumberPropertyOwner);
-    DTO_FIELD_INFO(houseNumberPropertyOwner) {
-        info->description = ZH_WORDS_GETTER("payet.houseNumberPropertyOwner");
-    }
-    // 费用类型>费用项
-    DTO_FIELD(String, expenseTypeItem);
-    DTO_FIELD_INFO(expenseTypeItem) {
-        info->description = ZH_WORDS_GETTER("payet.expenseTypeItem");
-    }
-    // 费用状态
-    DTO_FIELD(String, expenseStatus);
-    DTO_FIELD_INFO(expenseStatus) {
-        info->description = ZH_WORDS_GETTER("payet.expenseStatus");
-    }
-    // 支付方式
-    DTO_FIELD(String, paymentMethod);
-    DTO_FIELD_INFO(paymentMethod) {
-        info->description = ZH_WORDS_GETTER("payet.paymentMethod");
-    }
-    // 缴费时间段 - 开始时间
-    DTO_FIELD(String, paymentPeriodStart);
-    DTO_FIELD_INFO(paymentPeriodStart) {
-        info->description = ZH_WORDS_GETTER("payet.paymentPeriod");
-    }
-    // 缴费时间段 - 结束时间
-    DTO_FIELD(String, paymentPeriodEnd);
-    DTO_FIELD_INFO(paymentPeriodEnd) {
-        info->description = ZH_WORDS_GETTER("payet.paymentPeriod");
-    }
-    // 缴费时间
-    DTO_FIELD(String, paymentTime);
-    DTO_FIELD_INFO(paymentTime) {
-        info->description = ZH_WORDS_GETTER("payet.paymentTime");
-    }
-    // 收银员
-    DTO_FIELD(String, cashier);
-    DTO_FIELD_INFO(cashier) {
-        info->description = ZH_WORDS_GETTER("payet.cashier");
-    }
-    // 应缴/应收金额（元）
-    DTO_FIELD(Float64, dueReceiveAmount);
-    DTO_FIELD_INFO(dueReceiveAmount) {
-        info->description = ZH_WORDS_GETTER("payet.dueReceiveAmount");
-    }
-    // 实收金额（元）
-    DTO_FIELD(Float64, amountReceived);
-    DTO_FIELD_INFO(amountReceived) {
-        info->description = ZH_WORDS_GETTER("payet.amountReceived");
-    }
+	// 选择缴费开始时间
+	API_DTO_FIELD_DEFAULT(String, paymentStartTime, ZH_WORDS_GETTER("paydet.paymentStartTime"));
+
+	// 选择缴费结束时间
+	API_DTO_FIELD_DEFAULT(String, paymentEndTime, ZH_WORDS_GETTER("paydet.paymentEndTime"));
+
+	// 选择支付方式
+	API_DTO_FIELD_DEFAULT(String, paymentMethod, ZH_WORDS_GETTER("paydet.payMethod.paymentMethod"));
+
+	// 选择费用状态
+	API_DTO_FIELD_DEFAULT(String, expenseStatus, ZH_WORDS_GETTER("paydet.feeSituation.expenseStatus"));
+
+	// 房屋编号或者车牌号
+	API_DTO_FIELD_DEFAULT(String, houseOrPlateNumber, ZH_WORDS_GETTER("paydet.houseOrPlateNumber"));
+
+	// 选择费用类型
+	API_DTO_FIELD_DEFAULT(String, expenseType, ZH_WORDS_GETTER("paydet.expenseType.type"));
+
+	// 选择收费项
+	API_DTO_FIELD_DEFAULT(String, chargeItem, ZH_WORDS_GETTER("paydet.chargeItem"));
+
+	// 收费开始时间
+	API_DTO_FIELD_DEFAULT(String, chargeStartTime, ZH_WORDS_GETTER("paydet.chargeStartTime"));
+
+	// 收费结束时间
+	API_DTO_FIELD_DEFAULT(String, chargeEndTime, ZH_WORDS_GETTER("paydet.chargeEndTime"));
+};
+
+/*
+ * 导出缴费明细结果对象（VO）
+ * 用于封装导出缴费明细的相关结果信息
+ */
+class ExportPaydetQuery : public JsonVO<oatpp::Void> {
+	DTO_INIT(ExportPaydetQuery, JsonVO<oatpp::Void>);
+	// 导出文件路径（如果需要返回给前端用于下载等操作）
+	DTO_FIELD(String, exportFilePath);
+	DTO_FIELD_INFO(exportFilePath) {
+		info->description = ZH_WORDS_GETTER("payet.exportFilePath");
+	}
 };
 
 #include OATPP_CODEGEN_END(DTO)
+#endif // !_PAYDET_QUERY_

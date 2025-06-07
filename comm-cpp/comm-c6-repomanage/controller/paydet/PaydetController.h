@@ -1,5 +1,5 @@
-#ifndef _PAYDETDO_H_
-#define _PAYDETDO_H_
+#ifndef PAYDETCONTROLLER_H
+#define PAYDETCONTROLLER_H
 
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/do/paydet/PayDetDO.h"
@@ -20,42 +20,74 @@ class PaydetController : public oatpp::web::server::api::ApiController {
 	API_ACCESS_DECLARE(PaydetController);
 
 public:
-	// 获取缴费明细列表接口描述
-	ENDPOINT_INFO(getPayDetList) {
+	// 获取缴费明细接口描述
+	ENDPOINT_INFO(queryGetPayDet) {
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("payet.list"));  // 接口标题
 		API_DEF_ADD_AUTH();  // 启用接口认证
-		API_DEF_ADD_RSP_JSON_WRAPPER(GetPaydetListVO);
+		API_DEF_ADD_RSP_JSON_WRAPPER(GetPaydetJsonVO);
 
 		API_DEF_ADD_PAGE_PARAMS();
-		API_DEF_ADD_QUERY_PARAMS(String, "orderNumber", ZH_WORDS_GETTER("payet.orderNumber"), "123456", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "houseNumberPropertyOwner", ZH_WORDS_GETTER("payet.houseNumberPropertyOwner"), "101", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "expenseTypeItem", ZH_WORDS_GETTER("payet.expenseTypeItem"), "物业费", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "expenseStatus", ZH_WORDS_GETTER("payet.expenseStatus"), "已支付", false);
+		// 缴费开始时间
+		API_DEF_ADD_QUERY_PARAMS(String, "paymentStartTime", ZH_WORDS_GETTER("paydet.paymentStartTime"), "", false);
+		// 缴费结束时间
+		API_DEF_ADD_QUERY_PARAMS(String, "paymentEndTime", ZH_WORDS_GETTER("paydet.paymentEndTime"), "", false);
+		// 选择支付方式
+		API_DEF_ADD_QUERY_PARAMS(String, "paymentMethod", ZH_WORDS_GETTER("paydet.payMethod.paymentMethod"), "", false);
+		// 选择费用状态
+		API_DEF_ADD_QUERY_PARAMS(String, "expenseStatus", ZH_WORDS_GETTER("paydet.feeSituation.expenseStatus"), "", false);
+		// 房屋编号或者车牌号
+		API_DEF_ADD_QUERY_PARAMS(String, "houseOrPlateNumber", ZH_WORDS_GETTER("paydet.houseOrPlateNumber"), "", false);
+		// 选择费用类型
+		API_DEF_ADD_QUERY_PARAMS(String, "expenseType", ZH_WORDS_GETTER("paydet.expenseType.type"), "", false);
+		// 选择收费项
+		API_DEF_ADD_QUERY_PARAMS(String, "chargeItem", ZH_WORDS_GETTER("paydet.chargeItem"), "", false);
+		// 收费开始时间
+		API_DEF_ADD_QUERY_PARAMS(String, "chargeStartTime", ZH_WORDS_GETTER("paydet.chargeStartTime"), "", false);
+		// 收费结束时间
+		API_DEF_ADD_QUERY_PARAMS(String, "chargeEndTime", ZH_WORDS_GETTER("paydet.chargeEndTime"), "", false);
 	}
-	ENDPOINT(API_M_GET, "/reportmanage/paydet/paydetQuery", getPayDetList,
-		QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		API_HANDLER_QUERY_PARAM(query, GetPaydetListQuery, queryParams);
-		API_HANDLER_RESP_VO(execQueryGetPaydetList(query));
+	// 处理
+	ENDPOINT(API_M_GET, "/property/paydet/query", queryGetPayDet, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_QUERY_PARAM(query, GetPaydetQuery, queryParams);
+		API_HANDLER_RESP_VO(execQueryGetPaydet(query));
 	}
 
-	// 导出缴费明细接口描述
-	ENDPOINT_INFO(exportPayDet) {
-		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("payet.export"));
-		API_DEF_ADD_AUTH();
-		API_DEF_ADD_RSP_JSON_WRAPPER(ExportPaydetVO);
-	}
-	ENDPOINT(API_M_GET, "/reportmanage/paydet/paydetExport", exportPayDet,
-		QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		API_HANDLER_QUERY_PARAM(query, ExportPaydetQuery, queryParams);
-		API_HANDLER_RESP_VO(execQueryExportPaydet(query));
-	}
+	// 导出缴费明细
+	//ENDPOINT_INFO(exportGetPayDet) {
+	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("payet.export"));
+
+	//	API_DEF_ADD_PAGE_PARAMS();
+	//	// 缴费开始时间
+	//	API_DEF_ADD_QUERY_PARAMS(String, "paymentStartTime", ZH_WORDS_GETTER("paydet.paymentStartTime"), "", false);
+	//	// 缴费结束时间
+	//	API_DEF_ADD_QUERY_PARAMS(String, "paymentEndTime", ZH_WORDS_GETTER("paydet.paymentEndTime"), "", false);
+	//	// 支付方式
+	//	API_DEF_ADD_QUERY_PARAMS(String, "paymentMethod", ZH_WORDS_GETTER("paydet.paymentMethod"), "", false);
+	//	// 费用状态
+	//	API_DEF_ADD_QUERY_PARAMS(String, "expenseStatus", ZH_WORDS_GETTER("paydet.expenseStatus"), "", false);
+	//	// 房屋编号或者车牌号
+	//	API_DEF_ADD_QUERY_PARAMS(String, "houseOrPlateNumber", ZH_WORDS_GETTER("paydet.houseOrPlateNumber"), "", false);
+	//	// 费用类型
+	//	API_DEF_ADD_QUERY_PARAMS(String, "expenseType", ZH_WORDS_GETTER("paydet.expenseType"), "", false);
+	//	// 选择收费项
+	//	API_DEF_ADD_QUERY_PARAMS(String, "chargeItem", ZH_WORDS_GETTER("paydet.chargeItem"), "", false);
+	//	// 收费开始时间
+	//	API_DEF_ADD_QUERY_PARAMS(String, "chargeStartTime", ZH_WORDS_GETTER("paydet.chargeStartTime"), "", false);
+	//	// 收费结束时间
+	//	API_DEF_ADD_QUERY_PARAMS(String, "chargeEndTime", ZH_WORDS_GETTER("paydet.chargeEndTime"), "", false);
+	//}
+	// 处理
+	//ENDPOINT(API_M_GET, "/property/paydet/list", exportGetPayDet,QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	//	API_HANDLER_QUERY_PARAM(query, ExportPaydetQuery, queryParams);
+	//	return execExportPaydet(query);
+	//}
 
 private:
-	// 获取缴费明细列表数据
-	GetPaydetListVO::Wrapper execQueryGetPaydetList(const GetPaydetListQuery::Wrapper& query);
+	//缴费明细
+	GetPaydetJsonVO::Wrapper execQueryGetPaydet(const GetPaydetQuery::Wrapper& query);
 
-	// 导出缴费明细数据
-	ExportPaydetVO::Wrapper execQueryExportPaydet(const ExportPaydetQuery::Wrapper& query);
+	//导出缴费明细
+	//std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> execExportPaydet(const GetPaydetQuery::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)
