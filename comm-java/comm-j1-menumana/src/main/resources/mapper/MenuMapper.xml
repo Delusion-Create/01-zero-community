@@ -11,7 +11,7 @@
             p.p_id as privilegeId,
             p.name as privilegeName
             from m_menu_group mg
-        Left join m_menu_20200316 mu  on mg.g_id = mu.g_id
+        Left join m_menu mu  on mg.g_id = mu.g_id
         left join p_privilege  p on p.m_id=mu.m_id
             where p.status_cd='0' and mu.status_cd='0'
         order by mg.seq,mu.m_id,p.p_id
