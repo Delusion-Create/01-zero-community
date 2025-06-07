@@ -16,10 +16,10 @@ class GetPaymentRecordsQuery : public PageQuery
 
 	// 费用项
 	API_DTO_FIELD_DEFAULT(String, fee_name, ZH_WORDS_GETTER("fee.feeName.summary"));
-	// 费用标识
-	API_DTO_FIELD_DEFAULT(String, fee_flag, ZH_WORDS_GETTER("fee.feeFlag.summary"));
+	// 收费对象
+	API_DTO_FIELD_DEFAULT(String, value, ZH_WORDS_GETTER("usr.fee.value"));
 	// 建账时间
-	API_DTO_FIELD_DEFAULT(String, creat_time, ZH_WORDS_GETTER("time.filed.creatTime"));
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("time.filed.creatTime"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

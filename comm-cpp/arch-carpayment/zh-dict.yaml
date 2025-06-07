@@ -10,7 +10,12 @@ GetPaymentDetailedRecord:
 GetFeeModificationRecords:
   modify:
     summary: 获取费用修改记录
-fee:
+
+primary:
+  monthID:
+    sunmary: 月份主键ID
+  
+fee: 
   feeDetailId:
     summary: 缴费ID
   cycle:

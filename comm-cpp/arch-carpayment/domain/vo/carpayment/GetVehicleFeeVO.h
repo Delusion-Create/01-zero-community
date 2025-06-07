@@ -15,14 +15,6 @@ class GetVehicleFeeJsonVO : public JsonVO<GetVehicleFeeDTO::Wrapper>
     DTO_INIT(GetVehicleFeeJsonVO, JsonVO<GetVehicleFeeDTO::Wrapper>);
 };
 
-/**
- * 车辆费用信息分页显示JsonVO对象，用于响应给客户端
- */
-class GetVehicleFeePageJsonVO : public JsonVO<PageDTO<GetVehicleFeeDTO::Wrapper>::Wrapper>
-{
-    DTO_INIT(GetVehicleFeePageJsonVO, JsonVO<PageDTO<GetVehicleFeeDTO::Wrapper>::Wrapper>);
-};
-
 #include OATPP_CODEGEN_END(DTO)
 
-#endif
+#endif //!_GETVEHICLEFEE_VO_

@@ -25,79 +25,87 @@ class CarPaymentController : public oatpp::web::server::api::ApiController
 {
 	API_ACCESS_DECLARE(CarPaymentController);
 public:
-	// 定义获取费用修改记录的接口
-	ENDPOINT_INFO(queryGetFeeModificationRecords) {
-		// 定义标题和返回类型以及授权支持
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetFeeModificationRecords.modify.summary"), GetFeeModificationRecordsPageJsonVO::Wrapper);
-		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
-		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "creat_time", ZH_WORDS_GETTER("time.filed.creatTime"), "2025-05-21 18:55:28", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("time.filed.startTime"), "2025-05-21 18:55:28", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "create_user_name", ZH_WORDS_GETTER("usr.fee.createUserName"), "ceshi", false);
+	// GetVehicleFee Methods
+	ENDPOINT_INFO(queryGetVehicleFeeById) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetVehicleFee.query-all.summary"), GetVehicleFeeJsonVO::Wrapper);
+		// 定义参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
 	}
-	// 3.2 定义测试声明式服务调用的接口1处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/carpayment/query-get-feemodification-recordes", queryGetFeeModificationRecords, GetFeeModificationRecordsQuery, execQueryGetFeeModificationRecords(query, authObject->getPayload()));
+	// 3.2 定义ID查询接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-vehiclefee", queryGetVehicleFeeById, QUERY(String, fee_id), execQueryGetVehicleFeeById(fee_id));
 
-	// 3.1 定义获取缴费详细记录的接口
-	ENDPOINT_INFO(queryGetPaymentDetailedRecord) {
-		// 定义标题和返回类型以及授权支持
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"), GetPaymentDetailedRecordPageJsonVO::Wrapper);
-		// 定义分页查询参数描述
-		API_DEF_ADD_PAGE_PARAMS();
-		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "value", ZH_WORDS_GETTER("usr.fee.value"), "521(blackAR7970)", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "cycle", ZH_WORDS_GETTER("fee.cycle.summary"), "1.00", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "receivable_amount", ZH_WORDS_GETTER("fee.receivableAmount.summary"), "30.00", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "paymentMethod", ZH_WORDS_GETTER("fee.field.paymentMethod"), "cash", false);
-	}
-	// 3.2 定义获取缴费详细记录接口处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/carpayment/query-get-paymentdetailed-recordes", queryGetPaymentDetailedRecord, GetPaymentDetailedRecordQuery, execQueryGetPaymentDetailedRecord(query, authObject->getPayload()));
-
-	// 获取缴费记录
+	// GetPaymentRecords Methods
 	ENDPOINT_INFO(queryGetPaymentRecords) {
-		// 定义标题和返回类型以及授权支持
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentRecords.query-all.summary"), GetPaymentRecordsPageJsonVO::Wrapper);
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("GetPaymentRecords.query-all.summary"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(GetPaymentRecordsPageJsonVO);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		// 费用项
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
 		// 费用标识
-		API_DEF_ADD_QUERY_PARAMS(String, "fee_flag", ZH_WORDS_GETTER("fee.feeFlag.summary"), "Periodic fee", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "value", ZH_WORDS_GETTER("usr.fee.value"), "value", false);
 		// 建账时间
 		API_DEF_ADD_QUERY_PARAMS(String, "creat_time", ZH_WORDS_GETTER("time.filed.creatTime"), "2025-05-04 00:00:00", false);
 	}
-	// 获取缴费记录处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/carpayment/query-get-payment-records", queryGetPaymentRecords, GetPaymentRecordsQuery, execQueryGetPaymentRecords(query, authObject->getPayload()));
-
-	// 3.1 获取车辆费用详情
-	ENDPOINT_INFO(queryGetVehicleFee) {
-		// 定义标题和返回类型以及授权支持
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetVehicleFee.query-all.summary"), GetVehicleFeePageJsonVO::Wrapper);
-		// 定义分页查询参数描述
-		 API_DEF_ADD_PAGE_PARAMS();
-		// 定义其他查询参数描述
-		 API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("user.field.ownerName"), "li min", false);
-		 API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("fee.field.link"), "19395326577", false);
+	// 3.2 定义查询接口处理
+	ENDPOINT(API_M_GET, "/carpayment/query-get-payment-records", queryGetPaymentRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, GetPaymentRecordsQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryGetPaymentRecords(userQuery));
 	}
-	// 3.2 定义测试声明式服务调用的接口1处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/carpayment/query-get-vehiclefee", queryGetVehicleFee, GetVehicleFeeQuery, execQueryGetVehicleFee(query, authObject->getPayload()));
+
+	// GetPaymentDetailedRecord Methods
+	// 3.1 定义ID查询接口描述
+	ENDPOINT_INFO(queryGetPaymentDetailedRecordById) {
+		// 定义通用描述
+		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"), GetPaymentDetailedRecordJsonVO::Wrapper);
+		// 定义参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "detail_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
+	}
+	// 3.2 定义ID查询接口处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-paymentdetailed-recordes", queryGetPaymentDetailedRecordById, QUERY(String, detail_id), execQueryGetPaymentDetailedRecordById(detail_id));
+
+	// GetFeeModificationRecords Methods
+	ENDPOINT_INFO(queryGetFeeModificationRecords) {
+		// 定义接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"));
+		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+		API_DEF_ADD_AUTH();
+		// 定义响应参数格式
+		API_DEF_ADD_RSP_JSON_WRAPPER(GetFeeModificationRecordsPageJsonVO);
+		// 定义分页查询参数描述
+		API_DEF_ADD_PAGE_PARAMS();
+		// 定义其他查询参数描述
+		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
+	}
+	// 3.2 定义查询接口处理
+	ENDPOINT(API_M_GET, "/carpayment/query-get-modification-records", queryGetFeeModificationRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// 解析查询参数为Query领域模型
+		API_HANDLER_QUERY_PARAM(userQuery, GetFeeModificationRecordsQuery, queryParams);
+		// 呼叫执行函数响应结果
+		API_HANDLER_RESP_VO(execQueryGetFeeModificationRecords(userQuery));
+	}
+	
 
 private:
 	// 获取费用修改记录处理实现
-	GetFeeModificationRecordsPageJsonVO::Wrapper execQueryGetFeeModificationRecords(const GetFeeModificationRecordsQuery::Wrapper& query, const PayloadDTO& payload);
+	GetFeeModificationRecordsPageJsonVO::Wrapper execQueryGetFeeModificationRecords(const GetFeeModificationRecordsQuery::Wrapper& query);
 
 	// 获取缴费详细记录实现
-	GetPaymentDetailedRecordPageJsonVO::Wrapper execQueryGetPaymentDetailedRecord(const GetPaymentDetailedRecordQuery::Wrapper& query, const PayloadDTO& payload);
+	GetPaymentDetailedRecordJsonVO::Wrapper execQueryGetPaymentDetailedRecordById(const String& id);
 
 	// 获取缴费记录
-	GetPaymentRecordsPageJsonVO::Wrapper execQueryGetPaymentRecords(const GetPaymentRecordsQuery::Wrapper& query, const PayloadDTO& payload);
+	GetPaymentRecordsPageJsonVO::Wrapper execQueryGetPaymentRecords(const GetPaymentRecordsQuery::Wrapper& query);
 
 	// 获取车辆费用详情实现
-	GetVehicleFeePageJsonVO::Wrapper execQueryGetVehicleFee(const GetVehicleFeeQuery::Wrapper& query, const PayloadDTO& payload);
+	GetVehicleFeeJsonVO::Wrapper execQueryGetVehicleFeeById(const String& id);
 };
 
 // 0 取消API控制器使用宏

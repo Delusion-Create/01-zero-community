@@ -17,6 +17,8 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
+
+// 你知道的这个通过ById查询，其实可以不写query层的，但是又怕有用就没删了
 #ifndef _GETVEHICLEFEEQUERY_H_
 #define _GETVEHICLEFEEQUERY_H_
 

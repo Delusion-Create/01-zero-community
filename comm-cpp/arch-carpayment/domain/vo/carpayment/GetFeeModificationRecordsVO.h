@@ -6,15 +6,6 @@
 #include "../../dto/carpayment/GetFeeModificationRecordsDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
-
-/**
- * 费用配置修改记录显示JsonVO对象，用于响应给客户端
- */
-class GetFeeModificationRecordsJsonVO : public JsonVO<GetFeeModificationRecordsDTO::Wrapper>
-{
-	DTO_INIT(GetFeeModificationRecordsJsonVO, JsonVO<GetFeeModificationRecordsDTO::Wrapper>);
-};
-
 /**
  * 费用配置修改记录分页显示JsonVO对象，用于响应给客户端
  */
