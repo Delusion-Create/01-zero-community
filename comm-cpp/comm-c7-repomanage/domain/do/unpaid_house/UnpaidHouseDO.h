@@ -18,4 +18,34 @@ public:
 	}
 };
 
+class FloorDO
+{
+	CC_SYNTHESIZE(string, floorId, FloorId);          // Â¥¶°ID
+	CC_SYNTHESIZE(string, floorNum, FloorNum);      // Â¥¶°±àºÅ
+public:
+	FloorDO() : floorId(""), floorNum(""){
+
+	}
+};
+
+class UnitDO
+{
+	CC_SYNTHESIZE(string, unitId, UnitId);         
+	CC_SYNTHESIZE(string, unitNum, UnitNum);      
+public:
+	UnitDO() : unitId(""), unitNum("") {
+
+	}
+};
+
+class RoomDO
+{
+	CC_SYNTHESIZE(string, roomId, RoomId);         
+	CC_SYNTHESIZE(string, roomNum, RoomNum);     
+public:
+	RoomDO() : roomId(""), roomNum("") {
+
+	}
+};
+
 #endif // !_UNPAIDHOUSEDO_

@@ -68,3 +68,39 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> Unpaid
 	// 影响成功结果
 	return response;
 }
+
+FloorJsonVO::Wrapper UnpaidHouseController::execQueryFloor(const FloorQuery::Wrapper& query)
+{
+	// 定义一个Service
+	FloorService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = FloorJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}
+
+UnitJsonVO::Wrapper UnpaidHouseController::execQueryUnit(const UnitQuery::Wrapper& query)
+{
+	// 定义一个Service
+	UnitService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = UnitJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}
+
+RoomJsonVO::Wrapper UnpaidHouseController::execQueryRoom(const RoomQuery::Wrapper& query)
+{
+	// 定义一个Service
+	RoomService service;
+	// 查询数据
+	auto result = service.listAll(query);
+	// 响应结果
+	auto jvo = RoomJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}

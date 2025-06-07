@@ -61,8 +61,40 @@ class UnpaidHouseDTO : public oatpp::DTO
 class UnpaidHousePageDTO : public PageDTO<UnpaidHouseDTO::Wrapper>
 {
 	DTO_INIT(UnpaidHousePageDTO, PageDTO<UnpaidHouseDTO::Wrapper>);
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
+// 查询条件
+class FloorDTO : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(FloorDTO, DTO);
+	API_DTO_FIELD(String, floorId, ZH_WORDS_GETTER("unpaid-house.field.floor-id"), true, "732025052809640133");
+	API_DTO_FIELD(String, floorNum, ZH_WORDS_GETTER("unpaid-house.field.floor-num"), true, "Building1");
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
+
+class UnitDTO : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(UnitDTO, DTO);
+	API_DTO_FIELD(String, unitId, ZH_WORDS_GETTER("unpaid-house.field.unit-id"), true, "742025052876120134");
+	API_DTO_FIELD(String, unitNum, ZH_WORDS_GETTER("unpaid-house.field.unit-num"), true, "Unit1");
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
+
+class RoomDTO : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(RoomDTO, DTO);
+	API_DTO_FIELD(String, roomId, ZH_WORDS_GETTER("unpaid-house.field.room-id"), true, "752025052884790135");
+	API_DTO_FIELD(String, roomNum, ZH_WORDS_GETTER("unpaid-house.field.room-num"), true, "Room101");
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+};
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_UNPAIDHOUSEDTO_

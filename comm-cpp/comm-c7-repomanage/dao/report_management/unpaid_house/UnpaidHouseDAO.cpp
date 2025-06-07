@@ -87,3 +87,55 @@ std::list<UnpaidHouseDO> UnpaidHouseDAO::selectAll(const UnpaidHouseQuery::Wrapp
 	return sqlSession->executeQuery<UnpaidHouseDO>(sql, mapper, params);
 
 }
+
+std::list<FloorDO> FloorDAO::selectAll(const FloorQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT floor_id, floor_num "
+		"FROM f_floor "
+		"WHERE status_cd = '0' "
+		" AND community_id=?";
+	SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	// 构建排序语句
+	sql += " ORDER BY floor_num";
+
+	// 执行查询
+	FloorMapper mapper;
+	return sqlSession->executeQuery<FloorDO>(sql, mapper, params);
+}
+
+std::list<UnitDO> UnitDAO::selectAll(const UnitQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT unit_id, unit_num "
+		"FROM building_unit "
+		"WHERE status_cd = '0' "
+		//" AND community_id=?"
+		" AND floor_id=?";
+	//SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	SQLPARAMS_PUSH(params, "s", std::string, query->floorId.getValue(""));
+	// 构建排序语句
+	sql += " ORDER BY unit_num";
+
+	// 执行查询
+	UnitMapper mapper;
+	return sqlSession->executeQuery<UnitDO>(sql, mapper, params);
+}
+
+std::list<RoomDO> RoomDAO::selectAll(const RoomQuery::Wrapper& query)
+{
+	SqlParams params;
+	string sql = "SELECT room_id, room_num "
+		"FROM building_room "
+		"WHERE status_cd = '0' "
+		" AND community_id=?"
+		" AND unit_id=?";
+	SQLPARAMS_PUSH(params, "s", std::string, query->communityId.getValue(""));
+	SQLPARAMS_PUSH(params, "s", std::string, query->unitId.getValue(""));
+	// 构建排序语句
+	sql += " ORDER BY room_num";
+
+	// 执行查询
+	RoomMapper mapper;
+	return sqlSession->executeQuery<RoomDO>(sql, mapper, params);
+}

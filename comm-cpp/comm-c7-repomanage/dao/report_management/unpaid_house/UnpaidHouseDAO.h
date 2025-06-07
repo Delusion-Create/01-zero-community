@@ -21,4 +21,28 @@ public:
 
 };
 
+class FloorDAO : public BaseDAO
+{
+public:
+	// 查询数据
+	std::list<FloorDO> selectAll(const FloorQuery::Wrapper& query);
+
+};
+
+class UnitDAO : public BaseDAO
+{
+public:
+	// 查询数据
+	std::list<UnitDO> selectAll(const UnitQuery::Wrapper& query);
+
+};
+
+class RoomDAO : public BaseDAO
+{
+public:
+	// 查询数据
+	std::list<RoomDO> selectAll(const RoomQuery::Wrapper& query);
+
+};
+
 #endif // !_UNPAIDHOUSEDAO_
