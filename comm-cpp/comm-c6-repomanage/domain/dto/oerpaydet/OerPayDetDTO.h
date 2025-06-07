@@ -2,7 +2,7 @@
 #ifndef _OERPAYDETDTO_H_
 #define _OERPAYDETDTO_H_
 
-#include "domain\GlobalInclude.h"
+#include "domain/GlobalInclude.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)    //∆Ù”√DTO∫Í∂®“Â
 

@@ -106,8 +106,8 @@ std::list<ExpeRemDO> ExpeRemDAO::selectWithPage(const ExpeRemQuery::Wrapper& que
     sql += " ORDER BY t.end_time DESC ";
 
     // 构建分页条件
-    int pageIndex = query->pageIndex > 0 ? query->pageIndex : 1;
-    int pageSize = query->pageSize > 0 ? query->pageSize : 20;
+    auto pageIndex = query->pageIndex > 0 ? static_cast<int>(query->pageIndex) : 1;
+    auto pageSize = query->pageSize > 0 ? static_cast<int>(query->pageSize) : 20;
     sql += " LIMIT " + std::to_string((pageIndex - 1) * pageSize) + "," + std::to_string(pageSize);
 
     // 执行查询

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "ExpedetService.h"
-#include "../../dao/expedet/ExpedetDAO.h"
+#include "ExpeDetService.h"
+#include "../../dao/expedet/ExpeDetDAO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "dao/expesum/ExpesumDAO.h"
-#include "dao/expesum/ExpesumMapper.h"
+#include "dao/expesum/ExpeSumDAO.h"
+#include "dao/expesum/ExpeSumMapper.h"
 #include "domain/do/expesum/ExpeSumDO.h"
 #include "domain/query/expesum/ExpeSumQuery.h"
 #include <sstream>

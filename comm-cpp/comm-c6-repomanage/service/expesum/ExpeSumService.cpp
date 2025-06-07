@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "ExpesumService.h"
-#include "../../dao/expesum/ExpesumDAO.h"
+#include "ExpeSumService.h"
+#include "../../dao/expesum/ExpeSumDAO.h"
 #include "id/UuidFacade.h"
 #include "domain/dto/expesum/ExpeSumDTO.h"
 #include "domain/do/expesum/ExpeSumDO.h"

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "ExpedetDAO.h"
-#include "ExpedetMapper.h"
+#include "ExpeDetDAO.h"
+#include "ExpeDetMapper.h"
 #include <sstream>
 
 

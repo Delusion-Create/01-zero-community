@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "PaydetController.h"
 
-#include "../../service/paydet/PaydetService.h"
+#include "../../service/paydet/PayDetService.h"
 
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"

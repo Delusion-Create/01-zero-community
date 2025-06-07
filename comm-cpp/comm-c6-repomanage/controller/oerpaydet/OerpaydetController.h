@@ -2,10 +2,10 @@
 #ifndef _OERPAYDETCONTROLLER_H_
 #define _OERPAYDETCONTROLLER_H_
 
-#include "domain\GlobalInclude.h"
-#include "domain\dto\oerpaydet\OerPayDetDTO.h"
-#include "domain\vo\oerpaydet\OerPayDetVO.h"
-#include "domain\query\orepaydet\OerPayDetQuery.h"
+#include "domain/GlobalInclude.h"
+#include "domain/dto/oerpaydet/OerPayDetDTO.h"
+#include "domain/vo/oerpaydet/OerPayDetVO.h"
+#include "domain/query/orepaydet/OerPayDetQuery.h"
 
 
 // 0 定义API控制器使用宏

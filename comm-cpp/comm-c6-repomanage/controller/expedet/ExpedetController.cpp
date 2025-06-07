@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "ExpedetController.h"
-#include "../../service/expedet/ExpedetService.h"
+#include "../../service/expedet/ExpeDetService.h"
 #include "../ApiDeclarativeServicesHelper.h"
 #include "SimpleDateTimeFormat.h"
 #include "ExcelComponent.h"

@@ -21,7 +21,7 @@
 #define _ARREDETCONTROLLER_H_
 
 #include "domain/vo/arredet/ArreDetVO.h"
-#include "domain/dto/arredet/ArredetDTO.h"
+#include "domain/dto/arredet/ArreDetDTO.h"
 #include "domain/query/arredet/ArredetQuery.h"
 #include "domain/vo/BaseJsonVO.h"
 

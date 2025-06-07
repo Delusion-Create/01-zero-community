@@ -3,8 +3,8 @@
 #define _OERPAYDETQUERY_H_
 
 //#include "domain\vo\BaseJsonVO.h"
-#include "domain\GlobalInclude.h"
-#include "domain\query\PageQuery.h"
+#include "domain/GlobalInclude.h"
+#include "domain/query/PageQuery.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
