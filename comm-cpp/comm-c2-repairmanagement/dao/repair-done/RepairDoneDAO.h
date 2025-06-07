@@ -26,6 +26,6 @@ public:
 	uint64_t RepairDone_count(const RepairDoneQuery::Wrapper& query);
 	// 分页查询数据  r_repair_pool表、r_repair_setting表、t_dict表
 	std::list<RepairDoneDO> RepairDone_selectWithPage(const RepairDoneQuery::Wrapper& query);
-	
+
 };
 #endif // !_REPAIRDONEDAO_H_

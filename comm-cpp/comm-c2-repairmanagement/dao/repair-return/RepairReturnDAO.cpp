@@ -7,8 +7,12 @@ std::string RepairReturnDAO::RepairReturn_queryConditionBuilder(const RepairRetu
 {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
-	//state 1100（接单） 1700（待评价）
-	sqlCondition << " AND rp.state IN ('1100', '1700')";
+	sqlCondition << " AND rp.state IN ('1100', '1800', '1900')";
+	if (query->community_id) {
+
+		sqlCondition << " AND rp.community_id=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
+	}
 	if (query->repair_id) {
 
 		sqlCondition << " AND rp.repair_id=?";
@@ -60,7 +64,7 @@ std::list<RepairReturnDO> RepairReturnDAO::RepairReturn_selectWithPage(const Rep
 	// 构建查询条件
 	sql += RepairReturn_queryConditionBuilder(query, params);
 	// 构建排序语句
-	sql += " ORDER BY rp.`repair_id` ASC, rp.`tel` ASC "; 
+	sql += " ORDER BY rp.`repair_id` ASC, rp.`tel` ASC ";
 	// 构建分页条件
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
@@ -69,9 +73,9 @@ std::list<RepairReturnDO> RepairReturnDAO::RepairReturn_selectWithPage(const Rep
 	return sqlSession->executeQuery<RepairReturnDO>(sql, mapper, params);
 }
 //插入数据 r_repair_return_visit表
-//参考系统并为涉及此表--只要参考系统按流程操作，就能正常运行--先强制回单再回访
+
 int RepairReturnDAO::RepairReturn_insert(const RepairReturnDO& iObj)
 {
-	string sql = "INSERT INTO `r_repair_return_visit` ( `visit_id`,`repair_id`,`community_id`,`visit_person_id`,`visit_person_name`,`visit_type`, `context`,`create_time`,`status_cd`) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?)"; 
+	string sql = "INSERT INTO `r_repair_return_visit` ( `visit_id`,`repair_id`,`community_id`,`visit_person_id`,`visit_person_name`,`visit_type`, `context`,`create_time`,`status_cd`) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%s%s%s%s", iObj.getVisitId(), iObj.getRepairId(), iObj.getCommunityId(), iObj.getVisitPersonId(), iObj.getVisitPersonName(), iObj.getVisitType(), iObj.getContext(), iObj.getCreateTime(), iObj.getStatusCd());
-} 
+}

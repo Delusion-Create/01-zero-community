@@ -34,7 +34,7 @@ class RepairDoneDO
 	CC_SYNTHESIZE(string, maintenance_type_detail, MaintenanceTypeDetail);
 	//报修类型-中文映射
 	CC_SYNTHESIZE(string, repair_type_detail, RepairTypeDetail);
-	
+
 public:
 	RepairDoneDO() {
 		maintenance_type = "";

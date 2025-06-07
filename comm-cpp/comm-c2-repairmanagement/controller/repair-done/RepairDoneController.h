@@ -25,7 +25,7 @@ public:
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
 		// 小区id
-		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairdone.repair-done.community_id"), "2024022647620054", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairdone.repair-done.community_id"), "2024022647620054", true);
 		// 维修类型
 		API_DEF_ADD_QUERY_PARAMS(String, "maintenance_type", ZH_WORDS_GETTER("repairdone.repair-done.maintenance_type"), ZH_WORDS_GETTER("repairdone.repair-done.default-maintenance_type"), false);
 		// 报修人

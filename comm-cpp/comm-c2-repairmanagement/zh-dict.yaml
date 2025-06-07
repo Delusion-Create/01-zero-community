@@ -18,7 +18,24 @@
     repair_materials: 维修物料
     repair_fee: 总价
     pay_type: 支付方式
+    pay_type_detail: 现金
     community_id: 小区id
+    repair_type_detail: 报修类型中文映射
+    state_detail: 报修状态中文映射
+    materials: 商品列表
+    res_id: 商品ID
+    material_id: 商品材料ID
+    material_name: 商品名称
+    material_count: 商品数量
+    material_unit: 商品单位 
+    material_specification: 商品规格
+    material_price: 商品单价
+    material_name_example: 电池
+    material_unit_example: 个
+    finish_context: 处理意见
+    context_finish_example: 提交订单
+    maintenance_type_detail: 1003需要用料，1004无需用料
+
 
 repairdone:
   repair-done:
@@ -38,6 +55,9 @@ repairdone:
                        1700（待评价）/1800（电话回访）/1900（办理完成）/2000（未办理结单）/2001（暂停）
     community_id: 小区id     
     state_detail: 报修状态中文映射
+    repair_type_detail: 报修类型中文映射
+    maintenance_type_detail: 维修类型中文映射
+     
      
 repairreturn:
   repair-return:
@@ -59,6 +79,9 @@ repairreturn:
     default-repair_name: 张三
     community_id: 小区id
     visit_person_name: 回访人
+    repair_type_detail: 报修类型中文映射
+    state_detail: 报修状态中文映射
+    
     
 repairsettingtype:
   delete:

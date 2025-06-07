@@ -9,15 +9,15 @@ class RepairReturnAddDTO : public oatpp::DTO
 {
 	DTO_INIT(RepairReturnAddDTO, DTO);
 	// 小区id
-	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"),true,"2022120695590004");
+	API_DTO_FIELD(String, community_id, ZH_WORDS_GETTER("repairreturn.repair-return.community_id"), true, "2024022647620054");
 
-	// 回访人
-	API_DTO_FIELD(String, visit_person_name, ZH_WORDS_GETTER("repairreturn.repair-return.visit_person_name"), true, "c2");
+	// 工单编码
+	API_DTO_FIELD(String, repair_id, ZH_WORDS_GETTER("repairreturn.repair-return.repair_id"), true, "822025060191700286");
 
 	// 满意度
-	API_DTO_FIELD(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"),true,"1001");
+	API_DTO_FIELD(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"), true, "1001");
 	// 回访内容
-	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"),true,"good");
+	API_DTO_FIELD(String, context, ZH_WORDS_GETTER("repairreturn.repair-return.context"), true, "good");
 
 	// 关联一个PayloadDTO负载数据对象
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
@@ -34,7 +34,7 @@ class RepairReturnDTO : public oatpp::DTO
 	// 报修类型 
 	API_DTO_FIELD_DEFAULT(String, repair_type, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type"));
 	// 报修类型-中文映射 
-	API_DTO_FIELD_DEFAULT(String, repair_type_detail, ZH_WORDS_GETTER("repairdone.repair-done.repair_type_detail"));
+	API_DTO_FIELD_DEFAULT(String, repair_type_detail, ZH_WORDS_GETTER("repairreturn.repair-return.repair_type_detail"));
 	// 报修人
 	API_DTO_FIELD_DEFAULT(String, repair_name, ZH_WORDS_GETTER("repairreturn.repair-return.repair_name"));
 	// 联系方式
@@ -44,7 +44,7 @@ class RepairReturnDTO : public oatpp::DTO
 	// 回访状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("repairreturn.repair-return.state"));
 	//报修状态-中文映射
-	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairdone.repair-done.state_detail"));
+	API_DTO_FIELD_DEFAULT(String, state_detail, ZH_WORDS_GETTER("repairreturn.repair-return.state_detail"));
 	// 满意度
 	//API_DTO_FIELD_DEFAULT(String, visit_type, ZH_WORDS_GETTER("repairreturn.repair-return.visit_type"));
 	// 回访内容
