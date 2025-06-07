@@ -34,6 +34,32 @@ class UnpaidHouseQuery : public PageQuery
 
 };
 
+// 查询条件
+class FloorQuery : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(FloorQuery, DTO);
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("unpaid-house.field.community-id"));
+
+};
+
+class UnitQuery : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(UnitQuery, DTO);
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("unpaid-house.field.community-id"));
+	API_DTO_FIELD_DEFAULT(String, floorId, ZH_WORDS_GETTER("unpaid-house.field.floor-id"));
+
+};
+
+class RoomQuery : public oatpp::DTO
+{
+	// 初始化定义
+	DTO_INIT(RoomQuery, DTO);
+	API_DTO_FIELD_DEFAULT(String, communityId, ZH_WORDS_GETTER("unpaid-house.field.community-id"));
+	API_DTO_FIELD_DEFAULT(String, unitId, ZH_WORDS_GETTER("unpaid-house.field.unit-id"));
+
+};
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_UNPAIDHOUSEQUERY_

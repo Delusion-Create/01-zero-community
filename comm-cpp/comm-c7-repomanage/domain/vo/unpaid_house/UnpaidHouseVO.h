@@ -25,6 +25,25 @@ class UnpaidHousePageJsonVO : public JsonVO<UnpaidHousePageDTO::Wrapper>
 	DTO_INIT(UnpaidHousePageJsonVO, JsonVO<UnpaidHousePageDTO::Wrapper>);
 
 };
+
+/**
+ * ²éÑ¯Ìõ¼þJsonVO
+ */
+class FloorJsonVO : public JsonVO<FloorDTO::Wrapper>
+{
+	DTO_INIT(FloorJsonVO, JsonVO<FloorDTO::Wrapper>);
+
+};
+class UnitJsonVO : public JsonVO<UnitDTO::Wrapper>
+{
+	DTO_INIT(UnitJsonVO, JsonVO<UnitDTO::Wrapper>);
+
+};
+class RoomJsonVO : public JsonVO<RoomDTO::Wrapper>
+{
+	DTO_INIT(RoomJsonVO, JsonVO<RoomDTO::Wrapper>);
+
+};
 #include OATPP_CODEGEN_END(DTO)
 
 #endif // !_UNPAIDHOUSEVO_

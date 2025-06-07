@@ -26,4 +26,40 @@ public:
 	}
 };
 
+class FloorMapper : public Mapper<FloorDO>
+{
+public:
+	FloorDO mapper(ResultSet* resultSet) const override
+	{
+		FloorDO data;
+		data.setFloorId(resultSet->getString(1));
+		data.setFloorNum(resultSet->getString(2));
+		return data;
+	}
+};
+
+class UnitMapper : public Mapper<UnitDO>
+{
+public:
+	UnitDO mapper(ResultSet* resultSet) const override
+	{
+		UnitDO data;
+		data.setUnitId(resultSet->getString(1));
+		data.setUnitNum(resultSet->getString(2));
+		return data;
+	}
+};
+
+class RoomMapper : public Mapper<RoomDO>
+{
+public:
+	RoomDO mapper(ResultSet* resultSet) const override
+	{
+		RoomDO data;
+		data.setRoomId(resultSet->getString(1));
+		data.setRoomNum(resultSet->getString(2));
+		return data;
+	}
+};
+
 #endif // !_UNPAIDHOUSEMAPPER_

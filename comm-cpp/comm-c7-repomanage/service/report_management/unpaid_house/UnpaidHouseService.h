@@ -14,4 +14,21 @@ public:
 	oatpp::List<UnpaidHouseDTO::Wrapper> listAll(const UnpaidHouseQuery::Wrapper& query);
 };
 
+class FloorService
+{
+public:
+	FloorDTO::Wrapper listAll(const FloorQuery::Wrapper& query);
+};
+
+class UnitService
+{
+public:
+	UnitDTO::Wrapper listAll(const UnitQuery::Wrapper& query);
+};
+
+class RoomService
+{
+public:
+	RoomDTO::Wrapper listAll(const RoomQuery::Wrapper& query);
+};
 #endif // !_UNPAIDHOUSESERVICE_
