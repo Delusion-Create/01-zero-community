@@ -1,5 +1,3 @@
-#pragma once
-
 #include "stdafx.h"
 #include "ContractpayController.h"
 #include "../../service/contractpay/ContractpayService.h"
