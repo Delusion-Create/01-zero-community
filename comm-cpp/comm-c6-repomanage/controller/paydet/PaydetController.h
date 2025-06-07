@@ -47,7 +47,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "chargeEndTime", ZH_WORDS_GETTER("paydet.chargeEndTime"), "", false);
 	}
 	// ¥¶¿Ì
-	ENDPOINT(API_M_GET, "/property/paydet/query", queryGetPayDet, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/reportmanage/paydet/paydetQuery", queryGetPayDet, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(query, GetPaydetQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryGetPaydet(query));
 	}

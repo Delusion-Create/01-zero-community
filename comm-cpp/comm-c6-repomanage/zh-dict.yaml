@@ -391,16 +391,63 @@ common:
  totalPages: 总页数
  totalRecords: 总记录数
 
-payet:
- list: 获取缴费明细列表（条件+分页）
+paydet:
+ list: 缴费明细表
+ paymentStartTime: 选择缴费开始时间
+ paymentEndTime: 选择缴费结束时间
+ houseOrPlateNumber: 房屋编号或者车牌号
+ chargeItem: 选择收费项
+ chargeStartTime: 选择收费开始时间
+ chargeEndTime: 选择收费结束时间
  export: 导出缴费明细
  orderNumber: 订单号
  houseNumberPropertyOwner: 房号 / 业主
  expenseTypeItem: 费用类型 > 费用项
- expenseStatus: 费用状态
- paymentMethod: 支付方式
  paymentPeriod : 缴费时间段
  paymentTime: 缴费时间
  cashier: 收银员
- dueReceiveAmount: 应缴 / 应收金额 (元)
- amountReceived: 实收金额 (元)：
+ dueReceiveAmount: 应缴 / 应收金额(元)
+ amountReceived: 实收金额(元)
+ accountDeduction: 账户抵扣(元)
+ discountWaiverAmount: 优惠/减免金额(元)
+ giftAmount: 赠送金额(元)
+ latePaymentFee: 滞纳金(元)
+ area: 面积(平方米)
+ parkingSpace: 车位
+ remarks: 说明
+ 
+ payMethod:
+  paymentMethod: 选择支付方式
+  method: 支付方式
+  cash: 现金
+  POS: POS刷卡
+  wechat: 微信二维码
+  zhifubao: 支付宝二维码
+  transfer: 转账
+  paymentWeChatOfficial: 微信公众号支付
+  paymentWeChatMiniProgram: 微信小程序支付
+ feeSituation: 
+  expenseStatus: 选择费用状态
+  situation: 支付状态
+  refunding: 退费中
+  refunded: 已退费
+  refundFailed: 退费失败
+  refundForm: 退费单
+  normal: 正常
+  arrears: 欠费
+ expenseType:
+  type: 选择费用类型
+  expenseStatus: 费用状态
+  propertyFee: 物业费
+  deposit: 押金
+  parkingFee: 停车费
+  gasFee: 煤气费
+  heatingFee: 取暖费
+  repairFee: 维修费
+  serviceFee: 服务费
+  other: 其他
+  waterFee: 水费
+  electricityFee: 电费
+  commonFee: 公摊费
+  systemFee: 系统费用
+  rent: 租金
