@@ -7,28 +7,28 @@
 #include "domain/vo/deposit_report/DepositReportVO.h"
 #include "service/report_management/deposit_report/DepositReportService.h"
 #include "FastDfsClient.h" 
-// 0 å®šä¹‰APIæ§åˆ¶å™¨ä½¿ç”¨å®
+// 0 ¶¨ÒåAPI¿ØÖÆÆ÷Ê¹ÓÃºê
 #include OATPP_CODEGEN_BEGIN(ApiController)
 
-// 1 ç»§æ‰¿æ§åˆ¶å™¨
+// 1 ¼Ì³Ğ¿ØÖÆÆ÷
 class DepositReportController : public oatpp::web::server::api::ApiController
 {
-	// 2 å®šä¹‰æ§åˆ¶å™¨è®¿é—®å…¥å£
+	// 2 ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
 	API_ACCESS_DECLARE(DepositReportController);
 
-// 3 å®šä¹‰æ¥å£
+// 3 ¶¨Òå½Ó¿Ú
 public:
-	// å®šä¹‰æŸ¥è¯¢æ¥å£æè¿°
+	// ¶¨Òå²éÑ¯½Ó¿ÚÃèÊö
 	ENDPOINT_INFO(queryDepositReport) {
-		// å®šä¹‰æ¥å£æ ‡é¢˜
+		// ¶¨Òå½Ó¿Ú±êÌâ
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("depositReport.get.summary"));
-		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
+		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
 		API_DEF_ADD_AUTH();
-		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
+		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
 		API_DEF_ADD_RSP_JSON_WRAPPER(DepositReportPageJsonVO);
-		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
+		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
 		API_DEF_ADD_PAGE_PARAMS();
-		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
 		API_DEF_ADD_QUERY_PARAMS(String, "location_obj_name", ZH_WORDS_GETTER("depositReport.location_obj_name"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("depositReport.fee_id"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_type_cd", ZH_WORDS_GETTER("depositReportfee_type_cd"), "", false);
@@ -38,26 +38,26 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("depositReport.end_time"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "return_state", ZH_WORDS_GETTER("depositReport.return_state"), "", false);
 	}
-	// å®šä¹‰æŸ¥è¯¢æ¥å£å¤„ç†
+	// ¶¨Òå²éÑ¯½Ó¿Ú´¦Àí
 	ENDPOINT(API_M_GET, "c7-repomanage/deposit-report/query", queryDepositReport, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
+		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
 		API_HANDLER_QUERY_PARAM(userQuery, DepositReportQuery, queryParams);
-		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
+		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
 		API_HANDLER_RESP_VO(execQueryDepositReport(userQuery));
 	}
 
 
-	// å®šä¹‰å¯¼å‡ºæ¥å£æè¿°
+	// ¶¨Òåµ¼³ö½Ó¿ÚÃèÊö
 	ENDPOINT_INFO(exportDepositReport) {
-		// å®šä¹‰é€šç”¨æè¿°
+		// ¶¨ÒåÍ¨ÓÃÃèÊö
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("depositReport.export.summary"), Void);
-		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("depositReport.community.id"), "", true);
 	}
-	// å®šä¹‰å¯¼å‡ºæ¥å£å¤„ç†
+	// ¶¨Òåµ¼³ö½Ó¿Ú´¦Àí
 	ENDPOINT(API_M_GET, "c7-repomanage/deposit-report/export", exportDepositReport, QUERY(String, community_id), API_HANDLER_AUTH_PARAME) {
 
-		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
+		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
 		return execExportDepositReport(community_id);
 	}
 private:
