@@ -1,5 +1,5 @@
-/** 添加表单 @description 对外导出用于其他场景使用 */
-export const addForm: 物业公司添加表单_VO = {
+/** 默认表单 @description 对外导出用于其他场景使用 */
+export const defaultForm: 物业公司表单_VO = {
 	名称: "",
 	地址: "",
 	电话: "",
@@ -14,9 +14,9 @@ export const addForm: 物业公司添加表单_VO = {
  * @description
  * 为了避免全局类型冲突 故设计较长的类型名称
  */
-export interface addForPropertyManagementCompanyAddFormPropsm {
+export interface PropertyManagementCompanyFormProps {
 	/** 表单数据 */
-	form: 物业公司添加表单_VO;
+	form: 物业公司表单_VO;
 	/** 表单组件重置时默认使用的对象 */
-	defaultValues: 物业公司添加表单_VO;
+	defaultValues: 物业公司表单_VO;
 }

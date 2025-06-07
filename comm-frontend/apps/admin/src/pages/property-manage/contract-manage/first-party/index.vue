@@ -12,29 +12,20 @@ import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/componen
 
 
 interface 业务受理_列表数据 {
-	费用项目: string;
-	费用标识: string;
-	费用类型: string;
-	应收金额: string;
-	建账时间: string;
-	应收时间段: string;
-	说明: string;
-	状态: string;
+	甲方: string;
+	甲方联系人: string;
+	联系电话: string;
 }
 
 const tableDataItem: 业务受理_列表数据 = {
-	费用项目: "费用项目",
-	费用标识: "费用标识",
-	费用类型: "费用类型",
-	应收金额: "应收金额",
-	建账时间: "建账时间",
-	应收时间段: "应收时间段",
-	说明: "说明",
-	状态: "状态",
+	甲方: "甲方",
+	甲方联系人: "甲方联系人",
+	联系电话: "联系电话"
 };
+
 /** 表格数据 */
 const tableData = ref<业务受理_列表数据[]>(
-	Array(35)
+	Array(10)
         .fill(null)
         .map(() => ({ ...tableDataItem })),
 );
@@ -42,24 +33,19 @@ const tableData = ref<业务受理_列表数据[]>(
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
-		label: "类型名称",
-		prop: "费用项目",
+		label: "甲方",
+		prop: "甲方",
 		width: 120,
 		fixed: true,
 	},
 	{
-		label: "是否审核",
-		prop: "费用标识",
+		label: "甲方联系人",
+		prop: "甲方联系人",
 		width: 120,
 	},
 	{
-		label: "描述",
-		prop: "费用类型",
-		width: 120,
-	},
-	{
-		label: "创建时间",
-		prop: "应收金额",
+		label: "联系电话",
+		prop: "联系电话",
 		width: 120,
 	},
 	{
@@ -204,7 +190,6 @@ function addPeopeleClick() {
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
 				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary" @click="addPeopeleClick"> {{ transformI18n($t("property-manage_contract-manage.contract-type.addpeople")) }} </ElButton>
 			</template>
 			
 			<template #default="{ size, dynamicColumns }">
@@ -215,8 +200,6 @@ function addPeopeleClick() {
 				>
 		
 					<template #operation="{ row }">
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.extent")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.template")) }} </ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>

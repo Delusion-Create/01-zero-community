@@ -196,46 +196,29 @@ export class PureHttp {
 					// 警告 文件请求接口没有返回以下信息 可能会导致错误
 					const { code = 1, data = {}, message = "" } = _data;
 
+					// 警告 有可能会出现意料之外的code码 这个看情况处理 前端不做校验了
+					const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
+					const { message: stdMessage, type } = httpCodeMessageMapValue;
+					const isSuccess = isHttpStatusSuccess(type);
+
 					// HTTP响应状态码正常
 					if (response.status === 200) {
 						if ("code" in response.data) {
-							if (code === HttpCode.SUCCESS) {
-								// consola.log(" ?  是否运行到相应正常了？  ", _nowrapData);
-								// 将数据继续传递下去
+							// 成功就直接返回
+							if (isSuccess) {
 								return Promise.resolve(_nowrapData);
 							}
 
-							if (code === HttpCode.FORBIDDEN) {
-								// 权限不足
-								ElMessage.error("权限不够，请联系管理员");
+							// 否则失败就同时输出预设的文本
+							// 警告 这里的文本没有经过任何 i18n 处理
+							else {
+								// 显示操作失败提示
+								ElMessage.error(stdMessage);
+
 								// 将数据继续传递下去
 								return Promise.reject(_data);
 							}
-
-							if (code === HttpCode.UNAUTHORIZED) {
-								// 警告 这里展示没有刷新token或者是重新登陆的业务逻辑
-								// 将数据继续传递下去
-								return Promise.reject(_data);
-							}
-
-							if (code === HttpCode.NOT_FOUND) {
-								ElMessage.warning(message || "404访问页面不存在");
-								return Promise.reject(_data);
-							}
-
-							if (
-								isConditionsSome([() => code === HttpCode.CONTENT_TYPE_ERR, () => code === HttpCode.PARAMS_INVALID])
-							) {
-								ElMessage.warning(message || "请求参数或请求头错误");
-								return Promise.reject(_data);
-							}
-
-							// 显示操作失败提示
-							// ElMessage.error(data.message || '操作失败!!!')
-							return Promise.reject(_data);
 						}
-
-						return Promise.reject(_data);
 					}
 
 					// 接口404的情况
