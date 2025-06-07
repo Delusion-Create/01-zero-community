@@ -24,7 +24,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("taskpool.task-detail.repair-id"), ZH_WORDS_GETTER("taskpool.task-detail.default-repair-id"), true);
     }
     // 定义工单编号查询接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/task-detail/query-by-id", queryTaskDetailById, QUERY(String, repair_id), execQueryTaskDetailById(repair_id));
+    API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c2-repairsetting/task-detail/query-by-id", queryTaskDetailById, QUERY(String, repair_id), execQueryTaskDetailById(repair_id));
 
         /**
      * 工单详情->打印接口
@@ -36,7 +36,7 @@ public:
         API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("taskpool.task-list.front-repair-id"), "822025053099540019", true);
     }
 
-    ENDPOINT(API_M_GET, "/taskpool/task-detail/export", exportTaskDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+    ENDPOINT(API_M_GET, "/c2-repairsetting/taskpool/task-detail/export", exportTaskDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
     {
         API_HANDLER_QUERY_PARAM(query, TaskDetailQuery, queryParams);
         return execExportTaskDetail(query);
@@ -51,7 +51,7 @@ public:
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("taskpool.task-detail.summary-add"), TaskDetailAddJsonVO::Wrapper);
 	}
 	// 定义派单接口处理
-	ENDPOINT(API_M_POST, "/taskpool/task-detail/add", addTaskDetail, BODY_DTO(TaskDetailAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c2-repairsetting/taskpool/task-detail/add", addTaskDetail, BODY_DTO(TaskDetailAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddTaskDetail(dto));
 	}

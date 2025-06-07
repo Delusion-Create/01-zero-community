@@ -47,7 +47,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("table-reading-type.field.community-id"), "2024022647620054", true);
 	}
 	// 定义抄表类型查询接口处理
-	ENDPOINT(API_M_GET, "/table-reading-type/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c2-tablereadingtype/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, TableReadingTypeQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -64,7 +64,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义抄表类型新增接口处理
-	ENDPOINT(API_M_POST, "/table-reading-type/add", addTableReadingType, BODY_DTO(TableReadingTypeAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c2-tablereadingtype/add", addTableReadingType, BODY_DTO(TableReadingTypeAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddTableReadingType(dto));
 	}
@@ -72,7 +72,7 @@ public:
 	// 定义抄表类型修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("table-reading-type.update.summary"), modifyTableReadingType, StringJsonVO::Wrapper);
 	// 定义抄表类型修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/table-reading-type/upadte", modifyTableReadingType, BODY_DTO(TableReadingTypeUpdateDTO::Wrapper, dto), execModifyTableReadingType(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-tablereadingtype/upadte", modifyTableReadingType, BODY_DTO(TableReadingTypeUpdateDTO::Wrapper, dto), execModifyTableReadingType(dto));
 
 	// 定义抄表类型删除接口描述
 	// API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("table-reading-type.delete.summary"), removeTableReadingType, ListJsonVO<String>::Wrapper);
@@ -82,7 +82,7 @@ public:
 	// 定义抄表类型删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("table-reading-type.delete.summary"), removeTableReadingType, StringJsonVO::Wrapper);
 	// 定义抄表类型删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/table-reading-type/delete", removeTableReadingType, BODY_DTO(TableReadingTypeRemoveDTO::Wrapper, dto), execRemoveTableReadingType(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-tablereadingtype/delete", removeTableReadingType, BODY_DTO(TableReadingTypeRemoveDTO::Wrapper, dto), execRemoveTableReadingType(dto));
 
 private:
 	// 分页查询抄表类型数据

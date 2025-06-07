@@ -40,7 +40,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_id", ZH_WORDS_GETTER("repairdone.repair-done.repair_id"), "822024022794890018", false);
 	}
 	// 3.2 定义报修已办分页查询接口处理
-	ENDPOINT(API_M_GET, "/repair-done/repair-done/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c2-repairsetting/repair-done/repair-done/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RepairDoneQuery, queryParams);
 		// 呼叫执行函数响应结果

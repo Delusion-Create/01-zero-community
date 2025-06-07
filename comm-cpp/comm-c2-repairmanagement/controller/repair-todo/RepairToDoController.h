@@ -19,7 +19,7 @@ public:
 	//  修改报修状态——》暂停
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.modify.suspend"), modifyStateToSuspend, StringJsonVO::Wrapper);
 	//  定义报修待办改单处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/modify-state-suspend", modifyStateToSuspend, BODY_DTO(RepairToDoUpdateToSuspendDTO::Wrapper, dto), executeModifyStateToSuspend(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/repair-to-do/modify-state-suspend", modifyStateToSuspend, BODY_DTO(RepairToDoUpdateToSuspendDTO::Wrapper, dto), executeModifyStateToSuspend(dto));
 
 
 	// 定义获取待办单列表信息接口端点描述
@@ -45,7 +45,7 @@ public:
 		 API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("repairtodo.field.state"), ZH_WORDS_GETTER("repairtodo.field.state_default"), false);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all", queryAll, RepairToDoQuery, execQueryAll(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/c2-repairsetting/repair-to-do/query-all", queryAll, RepairToDoQuery, execQueryAll(query));
 
 	// 定义查询该小区维修类型端点描述
 	ENDPOINT_INFO(queryAllRepairType) {
@@ -54,7 +54,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("repairtodo.field.community_id"), ZH_WORDS_GETTER("repairtodo.field.community_id_default"), true);
 	}
 	// 定义查询该小区维修类型接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-repair-type", queryAllRepairType, RepairToDoRepairTypeQuery, execQueryAllRepairType(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/c2-repairsetting/repair-to-do/query-all-repair-type", queryAllRepairType, RepairToDoRepairTypeQuery, execQueryAllRepairType(query));
 
 	// 定义获取所有报修师傅接口端点描述
 	ENDPOINT_INFO(queryAllStaff) {
@@ -63,23 +63,23 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "repair_type", ZH_WORDS_GETTER("repairtodo.field.repair_type"), ZH_WORDS_GETTER("repairtodo.field.repair_type_default"), true);
 	}
 	// 定义查询所有用户信息接口端点处理
-	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/repair-to-do/query-all-staff", queryAllStaff, RepairToDoStaffNameQuery, execQueryAllStaffByRepairType(query));
+	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/c2-repairsetting/repair-to-do/query-all-staff", queryAllStaff, RepairToDoStaffNameQuery, execQueryAllStaffByRepairType(query));
 
 	
 	//  定义报修待办改单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.modify"), modifyrepairtodo, StringJsonVO::Wrapper);
 	//  定义报修待办改单处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/modify", modifyrepairtodo, BODY_DTO(RepairToDoUpdateDTO::Wrapper, dto), execModify(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/repair-to-do/modify", modifyrepairtodo, BODY_DTO(RepairToDoUpdateDTO::Wrapper, dto), execModify(dto));
 
 	// 定义报修待办退单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.delete"), removeRepairToDo, StringJsonVO::Wrapper);
 	// 定义报修待办退单接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/delete", removeRepairToDo, BODY_DTO(RepairToDoUpdateToRemoveDTO::Wrapper, dto), execRemove(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/repair-to-do/delete", removeRepairToDo, BODY_DTO(RepairToDoUpdateToRemoveDTO::Wrapper, dto), execRemove(dto));
 
 	// 定义报修待办办结接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("repairtodo.field.finish"), modifyStateToFinish, StringJsonVO::Wrapper);
 	// 定义报修待办办结接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/repair-to-do/finish", modifyStateToFinish, BODY_DTO(RepairToDoUpdateToFinishDTO::Wrapper, dto), executeModifyStateToFinish(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/repair-to-do/finish", modifyStateToFinish, BODY_DTO(RepairToDoUpdateToFinishDTO::Wrapper, dto), executeModifyStateToFinish(dto));
 
 
 private:
