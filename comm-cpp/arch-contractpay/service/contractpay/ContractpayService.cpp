@@ -93,11 +93,11 @@ std::string ContractpayService::saveData(const ContractcostChargeDTO::Wrapper& d
 	ContractpayDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Remark, remark, Received, received, ChargeWay, chargeway);
 
-	// 生成雪花ID
-	SnowFlake sf(1, 1);
-	data.setFeeId(std::to_string(sf.nextId()));
-	// 设置创建人
-	data.setUserId(dto->getPayload()->getUsername());
+	//// 生成雪花ID
+	//SnowFlake sf(1, 1);
+	////data.setFeeId(std::to_string(sf.nextId()));
+	//// 设置创建人
+	//data.setUserId(dto->getPayload()->getUsername());
 
 	// 执行数据添加
 	ContractpayDAO dao;

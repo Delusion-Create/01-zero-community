@@ -4,6 +4,7 @@
 #include "ContractpayController.h"
 #include "../../service/contractpay/ContractpayService.h"
 #include "../../domain/dto/contractpay/ContractpayDTO.h"
+#include<iostream>
 
 
 ContractpayPageJsonVO::Wrapper ContractpayController::execQueryContractpay(const ContractpayQuery::Wrapper& query) {
@@ -51,6 +52,13 @@ StringJsonVO::Wrapper ContractpayController::execAddContractpay(const Contractpa
 StringJsonVO::Wrapper ContractpayController::execModifyContractpay(const ChangeContractcostDTO::Wrapper& dto, const PayloadDTO& payload) {
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
+	// 有效值校验
+	if (!dto->fee_id) {
+		jvo->init(nullptr, RS_PARAMS_INVALID);
+		return jvo;
+	}
+	/*string a;
+	std::cout << a.toString(dto->fee_id);*/
 	//定义一个service
 	ContractpayService service;
 	//执行数据修改

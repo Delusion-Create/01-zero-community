@@ -53,19 +53,19 @@ int ContractpayDAO::insert(const ContractpayDO& iObj) {
 	// 便于测试时查看sql是否异常
 	std::string formattedSql = formatSql(
 		sql,
-		"%s%s%s%s%s%f%s%s%s%s%s%s",
-		iObj.getFeeId().c_str(),
-		iObj.getPayerObjId().c_str(),
-		iObj.getIncomeObjId().c_str(),
-		iObj.getStartTime().c_str(),
-		iObj.getEndTime().c_str(),
+		"%s%s%s%s%s%d%s%s%s%s%s%s",
+		iObj.getFeeId(),
+		iObj.getPayerObjId(),
+		iObj.getIncomeObjId(),
+		iObj.getStartTime(),
+		iObj.getEndTime(),
 		iObj.getAmount(), 
-		iObj.getUserId().c_str(),
-		iObj.getState().c_str(),
-		iObj.getPayerObjType().c_str(),
-		iObj.getBatchId().c_str(),
-		iObj.getStatusCd().c_str(),
-		iObj.getPayerObjId().c_str()
+		iObj.getUserId(),
+		iObj.getState(),
+		iObj.getPayerObjType(),
+		iObj.getBatchId(),
+		iObj.getStatusCd(),
+		iObj.getPayerObjId()
 	);
 
 	return sqlSession->executeUpdate(formattedSql);
@@ -77,7 +77,7 @@ int ContractpayDAO::update(const ContractpayDO& uObj)
 {
 	/*string sql = "UPDATE `sample` SET `name`=?, `sex`=?, `age`=?, `update_by`=?, `update_time`=? WHERE `id`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%i%s%s%s", uObj.getName(), uObj.getSex(), uObj.getAge(), uObj.getUpdateBy(), uObj.getUpdateTime(), uObj.getId());*/
-	string sql = "UPDATE `pay_fee` SET `creat_time`=?, `start_time`=?, `end_time`=?, WHERE `fee_id`=?";
+	string sql = "UPDATE `pay_fee` SET `create_time`=?, `start_time`=?, `end_time`=? WHERE `fee_id`=?";
 	return sqlSession->executeUpdate(sql, "%s%s%s%s", uObj.getCreateTime(), uObj.getStartTime(), uObj.getEndTime(), uObj.getFeeId());
 }
 
@@ -85,7 +85,7 @@ int ContractpayDAO::update(const ContractpayDO& uObj)
 // 通过ID删除数据
 int ContractpayDAO::deleteById(std::string id)
 {
-	string sql = "DELETE FROM `pay_fee` WHERE `id`=?";
+	string sql = "DELETE FROM `pay_fee` WHERE `fee_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }
 
