@@ -27,7 +27,7 @@ import javax.annotation.Resource;
  * @Description: 组织信息接口
  */
 @RestController
-@RequestMapping("/j4/orgmanager/organization")
+@RequestMapping("/j4-orgmanager/organization")
 @Api(tags = "组织信息接口")
 public class OrganizationController implements OrganizationApis {
 

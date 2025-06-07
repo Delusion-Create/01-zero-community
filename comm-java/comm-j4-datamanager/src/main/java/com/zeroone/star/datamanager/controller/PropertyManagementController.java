@@ -29,7 +29,7 @@ import java.util.List;
  */
 @Api(tags = "物业公司接口")
 @RestController
-@RequestMapping("/j4/datamanager")
+@RequestMapping("/j4-datamanager")
 @Validated
 @Slf4j
 public class PropertyManagementController implements PropertyManagementApis {

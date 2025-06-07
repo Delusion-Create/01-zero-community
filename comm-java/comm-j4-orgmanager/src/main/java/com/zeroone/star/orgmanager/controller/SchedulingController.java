@@ -27,7 +27,7 @@ import java.util.List;
  * @Description: 排班设置接口
  */
 @RestController
-@RequestMapping("/j4/j4/orgmanager/scheduling")
+@RequestMapping("/j4-orgmanager/scheduling")
 @Api(tags = "排班设置接口")
 public class SchedulingController implements SchedulingApis {
     /**
