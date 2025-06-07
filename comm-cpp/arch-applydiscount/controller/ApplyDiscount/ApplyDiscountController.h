@@ -5,7 +5,7 @@
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountDTO.h"
 #include "domain/query/ApplyDiscount/ApplyDiscountQuery.h"
-#include "domain/vo/ApplyDiscount/ApplyDiscountVo.h"
+#include "domain/vo/ApplyDiscount/ApplyDiscountVO.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
