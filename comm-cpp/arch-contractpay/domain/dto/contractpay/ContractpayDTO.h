@@ -77,7 +77,7 @@ class ContractcostChargeDTO : public oatpp::DTO
 	//定义初始化
 	DTO_INIT(ContractcostChargeDTO, DTO);
 	//费用id
-	API_DTO_FIELD_DEFAULT(String, costid, ZH_WORDS_GETTER("contractcost.charge.costid"));
+	API_DTO_FIELD_DEFAULT(String, feeid, ZH_WORDS_GETTER("contractcost.charge.feeid"));
 	//// 费用项目
 	//API_DTO_FIELD_DEFAULT(String, costobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
 	//// 费用类型
@@ -86,8 +86,8 @@ class ContractcostChargeDTO : public oatpp::DTO
 	//API_DTO_FIELD_DEFAULT(String, coststarttime, ZH_WORDS_GETTER("contractcost.charge.coststarttime"));
 	//// 缴费时间
 	//API_DTO_FIELD_DEFAULT(String, chargetime, ZH_WORDS_GETTER("contractcost.charge.chargetime"));
-	//// 缴费周期
-	//API_DTO_FIELD_DEFAULT(String, chargecycle, ZH_WORDS_GETTER("contractcost.charge.chargecycle"));
+	// 缴费周期
+	API_DTO_FIELD_DEFAULT(String, chargecycle, ZH_WORDS_GETTER("contractcost.charge.chargecycle"));
 	// 备注
 	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("contractcost.charge.remark"));
 	//// 面积
@@ -96,12 +96,14 @@ class ContractcostChargeDTO : public oatpp::DTO
 	//API_DTO_FIELD_DEFAULT(Int32, unitprice, ZH_WORDS_GETTER("contractcost.charge.unitprice"));
 	////附加费
 	//API_DTO_FIELD_DEFAULT(Int32, extra, ZH_WORDS_GETTER("contractcost.charge.extra"));
-	////应收款
-	//API_DTO_FIELD_DEFAULT(String, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
+	//应收款
+	API_DTO_FIELD_DEFAULT(String, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
 	//支付方式
 	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
 	//实收款
 	API_DTO_FIELD_DEFAULT(String, received, ZH_WORDS_GETTER("contractcost.charge.received"));
+	//收银员名字
+	API_DTO_FIELD_DEFAULT(String, cashier, ZH_WORDS_GETTER("contractcost.charge.received"));
 	////应缴金额
 	//API_DTO_FIELD_DEFAULT(String, payable, ZH_WORDS_GETTER("contractcost.charge.payable"));
 

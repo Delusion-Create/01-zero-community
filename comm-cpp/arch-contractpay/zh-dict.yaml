@@ -39,7 +39,7 @@ contractcost:
  charge:
   chargeobj: 收费对象
   chargetype: 收费类型
-  costobj: 费用项目
+  feeid: 费用项目
   costsign: 费用标识
   costid: 费用id
   coststarttime: 计费起始时间
@@ -58,6 +58,7 @@ contractcost:
   payable: 应缴金额
   choosestarttime: 请选择开始的时间
   chooseendtime: 请选择结束的时间
+  casher: 收银员名字
  change: 
   createtime: 建账时间
   needchargetime: 应收开始时间

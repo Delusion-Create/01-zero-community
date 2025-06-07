@@ -180,6 +180,16 @@ class ContractpayDO {
 	CC_SYNTHESIZE(string, remark, Remark);
 	//费用明细id
 	CC_SYNTHESIZE(string, detail_id, DetailId);
+	//周期
+	CC_SYNTHESIZE(string, cycle, Cycle);
+	//应收金额
+	CC_SYNTHESIZE(string, receivable, Receivable);
+	//支付订单id
+	CC_SYNTHESIZE(string, pay_order_id, PayOrderId);
+	//cashier_name
+	CC_SYNTHESIZE(string, cashier_name, CashierName);
+	//cashier_name
+	CC_SYNTHESIZE(string, state_charge, StateCharge);
 public:
 	ContractpayDO() {
 		// pay_fee_config相关字段
@@ -205,6 +215,11 @@ public:
 		config_id = "";
 		payer_obj_type = "3333";
 		batch_id = "-1";
+
+		pay_order_id = "";
+		cashier_name = "";
+		state_charge = "1400";
+		
 	}
 
 };

@@ -91,11 +91,17 @@ bool ContractpayService::removeData(const oatpp::List<oatpp::String>& ids)
 std::string ContractpayService::saveData(const ContractcostChargeDTO::Wrapper& dto) {
 	// 组装DO数据
 	ContractpayDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Remark, remark, Received, received, ChargeWay, chargeway);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Remark, remark, Received, received, ChargeWay, chargeway, Cycle, chargecycle,Receivable, receivable,CashierName, cashier, FeeId,feeid);
 
-	//// 生成雪花ID
-	//SnowFlake sf(1, 1);
-	////data.setFeeId(std::to_string(sf.nextId()));
+	// 生成雪花ID
+	SnowFlake sf(1, 1);
+	data.setDetailId(std::to_string(sf.nextId()));
+	// 生成雪花ID
+	SnowFlake sfpoi(1, 2);
+	//std::cout << sfpoi.nextId() << std::endl;
+	data.setPayOrderId(std::to_string(sfpoi.nextId()));
+
+	//std::cout << data.getPayOrderId() << std::endl;
 	//// 设置创建人
 	//data.setUserId(dto->getPayload()->getUsername());
 
@@ -126,7 +132,7 @@ GetContractcostChargeRecordPageDTO::Wrapper ContractpayService::listAll(const Co
 	for (ContractpayDO sub : result)
 	{
 		auto dto = ContractcostChargeRecordDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, costid,FeeId);
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, feeid,FeeId);
 		pages->addData(dto);
 	}
 	return pages;
@@ -144,6 +150,6 @@ ContractcostChargeRecordDTO::Wrapper ContractpayService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = ContractcostChargeRecordDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, costid, FeeId);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, feeid, FeeId);
 	return dto;
 }

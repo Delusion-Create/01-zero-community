@@ -86,9 +86,12 @@ ListJsonVO<String>::Wrapper ContractpayController::execRemoveContractpay(const L
 	// 参数校验
 	if (remove->empty())
 	{
+		std::cout << "非空校验检测" << std::endl;
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
+	/*jvo->init(nullptr, RS_API_UN_IMPL);
+	return jvo;*/
 	// 定义一个Service
 	ContractpayService service;
 	// 执行数据删除
@@ -108,11 +111,14 @@ StringJsonVO::Wrapper ContractpayController::execChargeContractpay(const Contrac
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
 	// 非空校验
-	if (!dto->remark || !dto->chargeway) {
+	if (dto->chargecycle->empty()|| dto->chargeway->empty() || dto->feeid->empty() || dto->received->empty()) {
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
 
+	//std::cout << "数据校验通过" << std::endl;
+	//jvo->init(nullptr, RS_PARAMS_INVALID);
+	//return jvo;
 	// 定义一个Service
 	ContractpayService service;
 	// 执行数据新增
