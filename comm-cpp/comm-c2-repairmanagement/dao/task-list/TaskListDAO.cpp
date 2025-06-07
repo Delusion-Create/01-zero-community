@@ -122,12 +122,20 @@ std::list<TaskListDO> TaskListDAO::selectWithPage_r_repair_pool(const TaskListQu
             pool.tel,
             pool.appointment_time,
             pool.create_time,
-            pool.state
+            pool.state,
+			mt_dict.name AS maintenance_type_txt,
+            st_dict.name AS state_txt
         FROM
             r_repair_pool pool
         LEFT JOIN r_repair_setting setting
             ON pool.repair_type = setting.repair_type
                AND pool.community_id = setting.community_id
+		LEFT JOIN t_dict mt_dict
+			ON pool.maintenance_type = mt_dict.status_cd
+			AND mt_dict.table_columns = 'maintenance_type'
+        LEFT JOIN t_dict st_dict
+            ON pool.state = st_dict.status_cd
+            AND st_dict.table_name = 'housekeeping_serv_pool'
     )";
 	// 拼接查询条件
 	sql += queryConditionBuilder(query, params);

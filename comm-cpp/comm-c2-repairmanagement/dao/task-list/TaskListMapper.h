@@ -23,6 +23,8 @@ public:
 		data.setAppointmentTime(resultSet->getString("appointment_time"));
 		data.setCreateTime(resultSet->getString("create_time"));
 		data.setStateName(resultSet->getString("state"));
+		data.setMaintenanceTypeTxt(resultSet->getString("maintenance_type_txt"));
+		data.setStateTxt(resultSet->getString("state_txt"));
 		return data;
 	}
 };
