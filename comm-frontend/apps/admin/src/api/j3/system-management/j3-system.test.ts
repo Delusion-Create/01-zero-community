@@ -3,6 +3,8 @@ import { printFormat } from "@ruan-cat/utils";
 import {
 	modifyCommunitySetting,
 	queryCommunitySettingList,
+	queryCommunitySettingKeyList,
+	queryCommunitiesList,
 	modifyStaffPwd,
 	updateRegisterProtocol,
 	updateSystemInfo,
@@ -46,6 +48,45 @@ describe("系统管理接口测试", () => {
 			data: {
 				communityId: "2023052267100146",
 				settingType: "2002",
+			},
+		});
+
+		console.warn("查看简单的 data.value ", printFormat(data.value));
+	});
+
+	it("获取配置项列表", async () => {
+		const { execute, data } = queryCommunitySettingKeyList({
+			onSuccess(data) {
+				console.warn("获取配置项列表成功", printFormat(data));
+			},
+			onError(error) {},
+		});
+
+		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
+		await execute({
+			data: {
+				communityId: "2023052267100146",
+			},
+		});
+
+		console.warn("查看简单的 data.value ", printFormat(data.value));
+	});
+
+	it("获取小区列表（分页+条件）", async () => {
+		const { execute, data } = queryCommunitiesList({
+			onSuccess(data) {
+				console.warn("获取小区列表成功", printFormat(data));
+			},
+			onError(error) {},
+		});
+
+		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
+		await execute({
+			data: {
+				communityId: "2024021911282483",
+				name: "万科森林公园",
+				pageIndex: 1,
+				pageSize: 10,
 			},
 		});
 
