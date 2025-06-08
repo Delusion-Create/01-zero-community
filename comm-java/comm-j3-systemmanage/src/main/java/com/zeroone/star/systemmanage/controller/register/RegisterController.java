@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.annotation.Resource;
 
 @RestController
-@RequestMapping("/register")
+@RequestMapping("j3-system/register")
 @Api(tags = "注册协议")
 public class RegisterController implements RegisterApis {
 

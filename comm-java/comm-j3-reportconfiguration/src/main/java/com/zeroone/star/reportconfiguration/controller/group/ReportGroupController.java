@@ -24,21 +24,21 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/reportgroup")
+@RequestMapping("j3-report/report-group")
 @Api(tags = "报表组")
 public class ReportGroupController implements ReportGroupApis {
 
     @Resource
     IReportGroupService iReportGroupService;
     @ApiOperation("获取报表组列表（条件+分页）")
-    @GetMapping("query-all")
+    @GetMapping("/query-all")
     @Override
     public JsonVO<PageDTO<ReportGroupVO>> queryAll(ReportGroupQuery query) {
         return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
     @ApiOperation("获取报表组名称列表")
-    @GetMapping("query-report-component-name")
+    @GetMapping("/query-report-component-name")
     @Override
     public JsonVO<List<ReportGroupVO>> queryReportConfigurationName() {
         return JsonVO.success(iReportGroupService.getGroupNameList());

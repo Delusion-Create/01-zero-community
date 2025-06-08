@@ -16,7 +16,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/communitysetting")
+@RequestMapping("j3-system/community-setting")
 @Api(tags = "小区配置")
 public class CommunitySettingController implements CommunitySettingApis {
 

@@ -10,6 +10,9 @@ import lombok.Data;
 @ApiModel(value = "初始化小区数据传输模型")
 @Data
 public class InitializedCommunityDTO {
+    public static final String AWAITING_REVIEW = "待审核";
+    public static final String REVIEW_COMPLETED = "审核完成";
+    public static final String REVIEW_REJECTED = "审核拒绝";
 
     @ApiModelProperty(value = "小区id", example = "2024021911282483",required = true)
     private String communityId;
@@ -26,6 +29,8 @@ public class InitializedCommunityDTO {
     @ApiModelProperty(value = "状态（说明：'业务状态 1000为待审核 1100审核完成 1200审核拒绝'）", example = "1100-审核完成",required = true)
     private String state;
 
+    @ApiModelProperty(value = "状态对应中文",example = "审核完成")
+    private String stateText;
 }
 
 

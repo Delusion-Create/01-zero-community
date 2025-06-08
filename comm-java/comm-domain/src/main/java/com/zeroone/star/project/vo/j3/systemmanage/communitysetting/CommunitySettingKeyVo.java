@@ -25,4 +25,7 @@ public class CommunitySettingKeyVo implements Serializable {
     @ApiModelProperty(value = "数据状态0正常1失效",  example = "0")
     private String statusCd = "0";
 
+    @ApiModelProperty(value = "设置类型",  example = "2002")
+    private String settingType;
+
 }

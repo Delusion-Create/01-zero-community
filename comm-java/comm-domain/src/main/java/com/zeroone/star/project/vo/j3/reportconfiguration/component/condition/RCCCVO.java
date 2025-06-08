@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 /**
  * RCCC视图对象（VO）
  *
@@ -22,8 +24,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 @ApiModel("报表自定义组件条件VO")
-public class RCCCVO {
+public class RCCCVO implements Serializable {
 
+    private static final long serialVersionUID = 1L;
     /**
      * 条件唯一标识符
      * 用于标识每一条条件记录的唯一ID
@@ -62,7 +65,7 @@ public class RCCCVO {
     /**
      * 条件类型
      */
-    @ApiModelProperty(value = "条件类型", example = "日期")
+    @ApiModelProperty(value = "条件类型", example = "date")
     private String type;
 
     /**

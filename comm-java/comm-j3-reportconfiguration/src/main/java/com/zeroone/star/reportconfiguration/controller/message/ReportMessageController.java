@@ -24,7 +24,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/reportmessage")
+@RequestMapping("j3-report/report-message")
 @Api(tags = "报表信息")
 public class ReportMessageController implements ReportMessageApis {
     @Resource
@@ -59,11 +59,11 @@ public class ReportMessageController implements ReportMessageApis {
     @GetMapping("/component-rel/pageList")
     @ApiOperation("分页获取关联组件列表")
     @Override
-    public PageDTO<ReportComponentRelVo> queryComponentRelPageList(@Validated ReportComponentRelQuery query) {
+    public JsonVO<PageDTO<ReportComponentRelVo>> queryComponentRelPageList(@Validated ReportComponentRelQuery query) {
 
         PageDTO<ReportComponentRelVo> reportComponentRelVoPageDTO = reportCustomComponentRel.ComponentRelPageList(query);
 
-        return reportComponentRelVoPageDTO;
+        return JsonVO.success(reportComponentRelVoPageDTO);
 
     }
 
@@ -71,15 +71,15 @@ public class ReportMessageController implements ReportMessageApis {
     @ApiOperation("关联组件")
     @Override
     public JsonVO<String> saveComponentRel(@RequestBody ComponentRelDTO componentRelDTO) {
-        String s = reportCustomComponentRel.saveComponentRel(componentRelDTO);
-        return JsonVO.success(s);
+
+        return reportCustomComponentRel.saveComponentRel(componentRelDTO);
     }
 
     @DeleteMapping("/delete-component-rel")
     @ApiOperation("删除关联组件")
     @Override
     public JsonVO<String> deleteComponentRel(@RequestBody ReportComponentRelDTO componentRelDTO) {
-        return JsonVO.success(reportCustomComponentRel.deleteComponentRel(componentRelDTO));
+        return reportCustomComponentRel.deleteComponentRel(componentRelDTO);
     }
 
     @ApiOperation(value = "修改报表信息")

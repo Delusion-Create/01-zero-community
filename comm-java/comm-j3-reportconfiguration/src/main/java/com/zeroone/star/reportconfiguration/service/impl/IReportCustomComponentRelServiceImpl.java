@@ -6,6 +6,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ReportComponentRelDTO;
 import com.zeroone.star.project.query.j3.reportconfiguration.message.ReportComponentRelQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.message.ReportComponentRelVo;
 import com.zeroone.star.reportconfiguration.entity.ReportCustomComponentRel;
 import com.zeroone.star.reportconfiguration.mapper.ReportCustomComponentRelMapper;
@@ -44,7 +45,7 @@ public class IReportCustomComponentRelServiceImpl implements IReportCustomCompon
 
     @SneakyThrows
     @Override
-    public String saveComponentRel(ComponentRelDTO componentRelDTO) {
+    public JsonVO<String> saveComponentRel(ComponentRelDTO componentRelDTO) {
         //转成ReportCustomComponentRel
         ReportCustomComponentRel reportCustomComponentRel = new ReportCustomComponentRel();
         BeanUtils.copyProperties(componentRelDTO,reportCustomComponentRel);
@@ -58,33 +59,33 @@ public class IReportCustomComponentRelServiceImpl implements IReportCustomCompon
         reportCustomComponentRel.setRelId(relId);
         int insert = reportCustomComponentRelMapper.insert(reportCustomComponentRel);
         if(insert > 0){
-            return "添加成功";
+            return JsonVO.success( "添加成功");
         }
-        return "添加失败";
+        return JsonVO.fail( "添加失败");
     }
     @SneakyThrows
     @Override
-    public String deleteComponentRel(ReportComponentRelDTO reportComponentRelDTO) {
+    public JsonVO<String> deleteComponentRel(ReportComponentRelDTO reportComponentRelDTO) {
         QueryWrapper<ReportCustomComponentRel> queryWrapper = new QueryWrapper<>();
         if(!StringUtils.isEmpty(reportComponentRelDTO.getRelId())){
             queryWrapper.eq("rel_id",reportComponentRelDTO.getRelId());
         }else{
-            return "报表组件关系不存在";
+            return JsonVO.fail("报表组件关系不存在");
         }
         if(!StringUtils.isEmpty(reportComponentRelDTO.getCustomId())){
             queryWrapper.eq("custom_id",reportComponentRelDTO.getCustomId());
         }else{
-            return "报表不存在";
+            return JsonVO.fail("报表id错误");
         }
         if(!StringUtils.isEmpty(reportComponentRelDTO.getComponentId())){
             queryWrapper.eq("component_id",reportComponentRelDTO.getComponentId());
         }else{
-            return "组件不存在";
+            return JsonVO.fail("组件不存在");
         }
         int delete = reportCustomComponentRelMapper.delete(queryWrapper);
         if(delete > 0){
-            return "删除成功";
+            return JsonVO.success( "删除成功");
         }
-        return "删除失败";
+        return JsonVO.fail("删除失败");
     }
 }

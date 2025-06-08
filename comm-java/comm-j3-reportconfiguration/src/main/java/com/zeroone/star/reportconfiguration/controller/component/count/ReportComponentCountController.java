@@ -26,7 +26,7 @@ import java.util.List;
  * @version 1.0.0
  */
 @RestController
-@RequestMapping("/reportcomponentcount")
+@RequestMapping("j3-report/report-component-count")
 @Api(tags = "组件底层统计")
 public class ReportComponentCountController implements ReportComponentCountApis {
     

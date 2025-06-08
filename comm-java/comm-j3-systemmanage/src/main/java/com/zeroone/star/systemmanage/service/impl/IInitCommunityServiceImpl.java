@@ -21,6 +21,7 @@ import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, SCommunityDO> implements IInitCommunityService {
@@ -107,8 +108,11 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             dto.setCommunityId(record.getCommunityId());
             dto.setName(record.getName());
             dto.setCityCode(record.getCityCode());
-            dto.setState(record.getState());
+            String state = record.getState();
+            dto.setState(state);
             dto.setNearbyLandmarks(record.getNearbyLandmarks());
+            dto.setStateText(state.equals("1100") ? InitializedCommunityDTO.REVIEW_COMPLETED :
+                    state.equals("1000") ? InitializedCommunityDTO.AWAITING_REVIEW : InitializedCommunityDTO.REVIEW_REJECTED);
             rows.add(dto);
         }
         pageDTO.setRows(rows);
@@ -117,6 +121,12 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         pageDTO.setPages(pageList.getPages());
         pageDTO.setTotal(pageList.getTotal());
         //return PageDTO.create(pageList, src -> ms.SCommunityToDto(src));
+        //判断请求页码是否超过总页数
+        System.out.println(pageDTO.getPageIndex()+"==========="+pageDTO.getPages());
+        if (pageDTO.getPageIndex() < 1 || pageDTO.getPages() < pageDTO.getPageIndex()) {
+            return JsonVO.create(null,9999,"请求页码错误");
+        }
+
         return JsonVO.success(pageDTO);
     }
 
@@ -136,7 +146,7 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
         String userId = String.valueOf(userHolder.getCurrentUser().getId());
 
         //判断缓存中是否有userId
-        String pwd = stringRedisTemplate.opsForValue().get(userId);
+        String pwd = stringRedisTemplate.opsForValue().get(userId+PASSWD_SALT);
         if (StringUtils.isEmpty(pwd) || !pwd.equals(password)) {
             //根据传入uID和pwd判断是否格式化
             QueryWrapper<User> userQueryWrapper = new QueryWrapper<>();
@@ -149,7 +159,8 @@ public class IInitCommunityServiceImpl extends ServiceImpl<InitCommunityMapper, 
             } else if (!user.getPassword().equals(md5Pwd)) {
                 return JsonVO.fail("初始化时输入的密码不正确，初始化失败！");
             } else {
-                stringRedisTemplate.opsForValue().set(userId, password);
+                //设置30分钟过期
+                stringRedisTemplate.opsForValue().set(userId+PASSWD_SALT, password,60 * 30, TimeUnit.SECONDS);
             }
             System.out.println("========未通过缓存==========");
         } else {

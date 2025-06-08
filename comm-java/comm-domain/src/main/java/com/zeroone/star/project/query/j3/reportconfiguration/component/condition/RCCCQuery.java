@@ -5,6 +5,10 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.validator.constraints.Length;
+
+import javax.validation.constraints.NotBlank;
+
 /**
  * RCCC查询条件数据对象
  *
@@ -17,8 +21,18 @@ import lombok.NoArgsConstructor;
  * @date 2025/5/19
  */
 
-
+@Data
+@AllArgsConstructor
 public class RCCCQuery extends PageQuery {
 
 //用于拓展
+
+    /**
+     * 组件ID
+     * 关联的组件唯一标识，用于区分不同组件的条件配置
+     */
+    @NotBlank(message = "组件名称不能为空")
+    @Length(min=18,max = 18,message = "组件ID长度为18位")
+    @ApiModelProperty(value = "组件ID", example = "102023070480690007",required = true)
+    private String componentId;
 }

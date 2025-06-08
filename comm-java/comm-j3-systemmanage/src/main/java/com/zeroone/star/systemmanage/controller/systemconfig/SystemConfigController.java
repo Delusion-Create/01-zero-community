@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 
 @RestController
-@RequestMapping("/system-config")
+@RequestMapping("j3-system/system-config")
 @Api(tags = "系统配置")
 public class SystemConfigController implements SystemConfigApis {
 
