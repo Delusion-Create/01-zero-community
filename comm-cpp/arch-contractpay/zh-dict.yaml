@@ -17,6 +17,18 @@
   amount: 合同金额
   start_time: 合同开始时间
   end_time:	合同结束时间
+ newfield:
+  fee_name: 费用项目
+  fee_flag: 费用标志
+  fee_type_cd: 费用类型
+  additional_amount: 应收金额（固定费用）
+  create_time: 创建时间
+  start_time: 开始时间
+  end_time: 结束时间
+  square_price: 每平单价
+  state: 状态
+  payer_obj_id: 付款方id，即合同id
+
  delete: 
   remove: 取消合同费用
  put:
@@ -27,7 +39,7 @@ contractcost:
  charge:
   chargeobj: 收费对象
   chargetype: 收费类型
-  costobj: 费用项目
+  feeid: 费用项目
   costsign: 费用标识
   costid: 费用id
   coststarttime: 计费起始时间
@@ -46,7 +58,10 @@ contractcost:
   payable: 应缴金额
   choosestarttime: 请选择开始的时间
   chooseendtime: 请选择结束的时间
+  casher: 收银员名字
+  statu: 状态
  change: 
   createtime: 建账时间
   needchargetime: 应收开始时间
+  feeid: 费用id
 cancel: 取消时间
