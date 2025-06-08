@@ -47,12 +47,12 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "chargeEndTime", ZH_WORDS_GETTER("paydet.chargeEndTime"), "", false);
 	}
 	// 处理
-	ENDPOINT(API_M_GET, "/reportmanage/paydet/paydetQuery", queryGetPayDet, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/paydet/paydetQuery", queryGetPayDet, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(query, GetPaydetQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryGetPaydet(query));
 	}
 
-	// 导出缴费明细
+	//// 导出缴费明细
 	//ENDPOINT_INFO(exportGetPayDet) {
 	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("payet.export"));
 
@@ -76,7 +76,7 @@ public:
 	//	// 收费结束时间
 	//	API_DEF_ADD_QUERY_PARAMS(String, "chargeEndTime", ZH_WORDS_GETTER("paydet.chargeEndTime"), "", false);
 	//}
-	// 处理
+	//// 处理
 	//ENDPOINT(API_M_GET, "/property/paydet/list", exportGetPayDet,QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 	//	API_HANDLER_QUERY_PARAM(query, ExportPaydetQuery, queryParams);
 	//	return execExportPaydet(query);

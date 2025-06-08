@@ -12,8 +12,13 @@ GetPaydetJsonVO::Wrapper PaydetController::execQueryGetPaydet(const GetPaydetQue
 	return {};
 }
 
-// 导出缴费明细接口
-//ExportPaydetVO::Wrapper PaydetController::execQueryExportPaydet(const ExportPaydetQuery::Wrapper& query) {
+//std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PaydetController::execExportPaydet(const GetPaydetQuery::Wrapper& query)
+//{
 //	return {};
 //}
 
+// 导出缴费明细接口
+//ExportPaydetVO::Wrapper PaydetController::execQueryExportPaydet(const ExportPaydetQuery::Wrapper& query) {/*
+//	return {};
+//}*/
+//

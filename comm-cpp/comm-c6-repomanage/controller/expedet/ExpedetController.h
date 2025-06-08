@@ -35,7 +35,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.query.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/buildingFeeDetaileQuery", queryBuildingDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/buildingFeeDetaileQuery", queryBuildingDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetBuildingFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -54,7 +54,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.module1.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/buildingFeeDetaileExport", exportBuildingFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/buildingFeeDetaileExport", exportBuildingFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetBuildingFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -82,7 +82,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.query.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/ownerFeeDetaileQuery", queryOwnerDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/ownerFeeDetaileQuery", queryOwnerDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetOwnerFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -101,7 +101,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.module1.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/ownerFeeDetaileExport", exportOwnerFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/ownerFeeDetaileExport", exportOwnerFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetOwnerFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -128,7 +128,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.query.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/contractFeeDetaileQuery", queryContractDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/contractFeeDetaileQuery", queryContractDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetContractFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -147,7 +147,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.module1.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/contractFeeDetaileExport", exportContractFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/contractFeeDetaileExport", exportContractFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetContractFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -177,7 +177,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.query.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/carFeeDetaileQuery", queryCarDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/carFeeDetaileQuery", queryCarDetail, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetCarFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -196,7 +196,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("expedet.field.module1.PhoneNumber"), "", false);
 	}
 	//处理
-	ENDPOINT(API_M_GET, "/reportmanage/expedet/carFeeDetaileExport", exportCarFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c6-repomanage/expedet/carFeeDetaileExport", exportCarFeeDetaile, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, ExpedetCarFeeDetailQuery, queryParams);
 		// 呼叫执行函数响应结果
