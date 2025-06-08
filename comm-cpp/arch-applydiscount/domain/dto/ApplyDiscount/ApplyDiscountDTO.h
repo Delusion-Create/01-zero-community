@@ -45,9 +45,9 @@ class ApplyDiscountAddDTO : public oatpp::DTO
 		info->description = ZH_WORDS_GETTER("discount.field.endTime");
 	}
 	// 申请说明
-	DTO_FIELD(String, createreMark);
-	DTO_FIELD_INFO(createreMark) {
-		info->description = ZH_WORDS_GETTER("discount.field.createreMark");
+	DTO_FIELD(String, createRemark);
+	DTO_FIELD_INFO(createRemark) {
+		info->description = ZH_WORDS_GETTER("discount.field.createRemark");
 	}
 
 	// 关联一个PayloadDTO负载数据对象
@@ -131,9 +131,9 @@ class ApplyDiscountDTO : public ApplyDiscountAddDTO
 		info->description = ZH_WORDS_GETTER("discount.field.feeId");
 	}
 	// 返还方式
-	DTO_FIELD(String, retuenWay);
-	DTO_FIELD_INFO(retuenWay) {
-		info->description = ZH_WORDS_GETTER("discount.field.retuenWay");
+	DTO_FIELD(String, returnWay);
+	DTO_FIELD_INFO(returnWay) {
+		info->description = ZH_WORDS_GETTER("discount.field.returnWay");
 	}
 	// 返还金额
 	DTO_FIELD(String, returnAmount);

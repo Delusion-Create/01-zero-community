@@ -11,16 +11,16 @@
 // 添加跟踪记录传输对象
 class TrackRecordADDDTO : public oatpp::DTO {
 	DTO_INIT(TrackRecordADDDTO, DTO);
-	// 跟踪记录ID
+	// 跟踪记录ID 
 	API_DTO_FIELD_DEFAULT(String, ardr_id, ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id"));
-	// 房屋
+	// 房屋 
 	API_DTO_FIELD_DEFAULT(String, room_name, ZH_WORDS_GETTER("apply_room_discount.field.room_name"));
-	// 创建人（操作人员）
+	// 创建人（操作人员） 
 	API_DTO_FIELD_DEFAULT(String, create_user_name, ZH_WORDS_GETTER("apply_room_discount_record.field.create_user_name"));
-	// 创建时间
+	// 创建时间 
 	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("apply_room_discount_record.field.create_time"));
-	// 状态
-	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("apply_room_discount_record.field.state"));
+	// 状态 
+	 API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("apply_room_discount_record.field.state"));
 	// 是否违规
 	API_DTO_FIELD_DEFAULT(String, is_true, ZH_WORDS_GETTER("apply_room_discount_record.field.is_true"));
 	// 备注
@@ -36,7 +36,7 @@ class TrackRecordDTO : public TrackRecordADDDTO {
 	// 跟踪记录id
 	DTO_FIELD(String, ardr_id);
 	DTO_FIELD_INFO(ardr_id) {
-		info->description = ZH_WORDS_GETTER("trackRecord.field.id");
+		info->description = ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id");
 	}
 };
 

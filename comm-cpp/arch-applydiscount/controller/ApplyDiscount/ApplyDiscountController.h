@@ -5,7 +5,7 @@
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountDTO.h"
 #include "domain/query/ApplyDiscount/ApplyDiscountQuery.h"
-#include "domain/vo/ApplyDiscount/ApplyDiscountVo.h"
+#include "domain/vo/ApplyDiscount/ApplyDiscountVO.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
@@ -33,7 +33,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("apply-discount.all.state"), "", true);
 	}
 	// 1.1定义跟踪记录查询接口处理
-	ENDPOINT(API_M_GET, "/applydiscount-all-query", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/applydiscount/query-all-applydiscount", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(applyDiscountQuery, ApplyDiscountQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -51,7 +51,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 2.1定义优惠申请添加接口处理
-	ENDPOINT(API_M_POST, "/applydiscount/applyDiscount-add", addApplyDiscount, BODY_DTO(ApplyDiscountAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/applydiscount/add-applyDiscount", addApplyDiscount, BODY_DTO(ApplyDiscountAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddAll(dto, authObject->getPayload()));
 	}
@@ -59,7 +59,7 @@ public:
 	// 3.定义优惠申请修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("discount.all.modify"), modifyApplyDiscount, StringJsonVO::Wrapper);
 	// 3.1定义优惠申请修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/applydiscount-all-change", modifyApplyDiscount, BODY_DTO(ApplyDiscountDTO::Wrapper, dto), execModifyAll(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/applydiscount/all-modify-applydiscount", modifyApplyDiscount, BODY_DTO(ApplyDiscountDTO::Wrapper, dto), execModifyAll(dto, authObject->getPayload()));
 
 
 private:

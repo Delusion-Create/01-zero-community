@@ -137,7 +137,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-Debug-92259c53f7918b91a265.json",
+					"jsonFile" : "target-ALL_BUILD-Debug-3db144fc846d0e7b6c41.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -151,7 +151,7 @@
 				{
 					"directoryIndex" : 5,
 					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-Debug-41872c4ef668105ef251.json",
+					"jsonFile" : "target-arch-applydiscount-Debug-3846909159b7289065fd.json",
 					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
@@ -321,7 +321,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-Release-92259c53f7918b91a265.json",
+					"jsonFile" : "target-ALL_BUILD-Release-3db144fc846d0e7b6c41.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -335,7 +335,7 @@
 				{
 					"directoryIndex" : 5,
 					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-Release-14310a2ad702545dc802.json",
+					"jsonFile" : "target-arch-applydiscount-Release-e44b10ed6d4c28db110b.json",
 					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
@@ -505,7 +505,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-MinSizeRel-92259c53f7918b91a265.json",
+					"jsonFile" : "target-ALL_BUILD-MinSizeRel-3db144fc846d0e7b6c41.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -519,7 +519,7 @@
 				{
 					"directoryIndex" : 5,
 					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-MinSizeRel-070f4b4007a9370e45b6.json",
+					"jsonFile" : "target-arch-applydiscount-MinSizeRel-f099d5840b1cc35a5b95.json",
 					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
@@ -689,7 +689,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-RelWithDebInfo-92259c53f7918b91a265.json",
+					"jsonFile" : "target-ALL_BUILD-RelWithDebInfo-3db144fc846d0e7b6c41.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -703,7 +703,7 @@
 				{
 					"directoryIndex" : 5,
 					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-RelWithDebInfo-c8ca236602b939ac5743.json",
+					"jsonFile" : "target-arch-applydiscount-RelWithDebInfo-af54a867317d6d70bc44.json",
 					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
