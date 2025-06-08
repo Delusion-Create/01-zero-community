@@ -19,33 +19,9 @@ import LocationCompany from "~icons/ep/add-location";
 import UserFilled from "~icons/ep/user-filled";
 import ExpandIcon from "@/views/system/user/svg/expand.svg?component";
 import UnExpandIcon from "@/views/system/user/svg/unexpand.svg?component";
+import { mockOrganizationTreeData, mockEmployeeData, type OrganizationTreeNode, type Employee } from "./test-data";
 
-// 组织树形结构数据
-interface OrganizationTreeNode {
-	id: string;
-	name: string;
-	type: "company" | "department" | "group";
-	icon?: string;
-	children?: OrganizationTreeNode[];
-}
-
-const organizationTreeData = ref<OrganizationTreeNode[]>([
-	{
-		id: "1",
-		name: "中航物业1",
-		type: "company",
-		icon: "ep:office-building",
-		children: [
-			{
-				id: "1-1",
-				name: "物业1外卖员部门",
-				type: "department",
-				icon: "ep:add-location",
-				children: [],
-			},
-		],
-	},
-]);
+const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
 
 // 树组件相关状态
 const treeRef = ref();
@@ -124,40 +100,7 @@ watch(searchValue, (val) => {
 	treeRef.value?.filter(val);
 });
 
-// 员工数据接口
-interface Employee {
-	id: string;
-	name: string;
-	phone: string;
-	position: string;
-	email: string;
-	address: string;
-	gender: string;
-	orgId: string;
-}
-
-const employeeData = ref<Employee[]>([
-	{
-		id: "1",
-		name: "张三",
-		phone: "13800138000",
-		position: "物业经理",
-		email: "zhangsan@example.com",
-		address: "北京市朝阳区",
-		gender: "男",
-		orgId: "1-1",
-	},
-	{
-		id: "2",
-		name: "李四",
-		phone: "13800138001",
-		position: "保安",
-		email: "lisi@example.com",
-		address: "北京市海淀区",
-		gender: "男",
-		orgId: "1-1",
-	},
-]);
+const employeeData = ref<Employee[]>(mockEmployeeData);
 
 // 表格相关配置
 const columns = ref<TableColumnList>([
@@ -205,7 +148,7 @@ const pagination = ref<PaginationProps>({
 	...defaultPagination,
 	pageSize: 10,
 	currentPage: 1,
-	total: 100,
+	total: 29,
 });
 
 // 表格配置
