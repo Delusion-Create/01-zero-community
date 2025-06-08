@@ -6,99 +6,25 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import ElTreeLine from "@/components/ReTreeLine";
-import { IconifyIconOnline } from "@/components/ReIcon";
+import { ReTreeLineIcon, type TreeNodeWithIcon, type TreeSelectEvent } from "@/components/ReTreeLineIcon";
 import { ElMessage } from "element-plus";
-
-import More2Fill from "~icons/ri/more-2-fill?width=18&height=18";
-import OfficeBuilding from "~icons/ep/office-building";
-import LocationCompany from "~icons/ep/add-location";
-import UserFilled from "~icons/ep/user-filled";
-import ExpandIcon from "@/views/system/user/svg/expand.svg?component";
-import UnExpandIcon from "@/views/system/user/svg/unexpand.svg?component";
 import { mockOrganizationTreeData, mockEmployeeData, type OrganizationTreeNode, type Employee } from "./test-data";
 
-const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
+// 将原有数据转换为新组件需要的格式
+const organizationTreeData = ref<TreeNodeWithIcon[]>(
+	mockOrganizationTreeData.map((item) => ({
+		...item,
+		icon: item.icon || "ep:folder",
+	})),
+);
 
-// 树组件相关状态
+// 树组件状态
 const treeRef = ref();
-const isExpand = ref(true);
-const searchValue = ref("");
-const highlightMap = ref({});
 const treeLoading = ref(false);
-const selectedOrgNode = ref<OrganizationTreeNode | null>(null);
-
-const defaultProps = {
-	children: "children",
-	label: "name",
-};
-
-const buttonClass = computed(() => {
-	return [
-		"h-[20px]!",
-		"text-sm!",
-		"reset-margin",
-		"text-(--el-text-color-regular)!",
-		"dark:text-white!",
-		"dark:hover:text-primary!",
-	];
-});
-
-// 树节点过滤
-const filterNode = (value: string, data: OrganizationTreeNode) => {
-	if (!value) return true;
-	return data.name.includes(value);
-};
-
-// 树节点点击事件
-function nodeClick(value: OrganizationTreeNode & { $treeNodeId: string }) {
-	const nodeId = value.$treeNodeId;
-	highlightMap.value[nodeId] = highlightMap.value[nodeId]?.highlight
-		? Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
-				highlight: false,
-			})
-		: Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
-				highlight: true,
-			});
-	Object.values(highlightMap.value).forEach((v: any) => {
-		if (v.id !== nodeId) {
-			v.highlight = false;
-		}
-	});
-
-	// 设置选中的组织节点
-	selectedOrgNode.value = highlightMap.value[nodeId]?.highlight ? value : null;
-
-	// 根据选中的组织加载关联员工
-	if (selectedOrgNode.value) {
-		loadEmployeesByOrg(selectedOrgNode.value);
-	}
-}
-
-// 展开/折叠所有节点
-function toggleRowExpansionAll(status: boolean) {
-	isExpand.value = status;
-	const nodes = treeRef.value?.store._getAllNodes() || [];
-	for (let i = 0; i < nodes.length; i++) {
-		nodes[i].expanded = status;
-	}
-}
-
-// 重置树状态
-function onTreeReset() {
-	highlightMap.value = {};
-	searchValue.value = "";
-	selectedOrgNode.value = null;
-	toggleRowExpansionAll(true);
-}
-
-// 监听搜索值变化
-watch(searchValue, (val) => {
-	treeRef.value?.filter(val);
-});
+const selectedOrgNode = ref<TreeNodeWithIcon | null>(null);
 
 const employeeData = ref<Employee[]>(mockEmployeeData);
 
@@ -209,8 +135,31 @@ const plusSearchProps = ref<PlusSearchProps>({
 	hasUnfold: false, // 隐藏展开收缩按钮
 });
 
+// 树组件搜索配置
+const treeSearchOptions = {
+	searchable: true,
+	searchPlaceholder: "请输入组织名称",
+};
+
+// ========== 事件处理函数 ==========
+
+// 树节点点击事件
+function handleTreeNodeClick(event: TreeSelectEvent) {
+	selectedOrgNode.value = event.selected ? event.node : null;
+
+	// 根据选中的组织加载关联员工
+	if (selectedOrgNode.value) {
+		loadEmployeesByOrg(selectedOrgNode.value);
+	}
+}
+
+// 树选择变化事件
+function handleTreeSelectionChange(node: TreeNodeWithIcon | null) {
+	selectedOrgNode.value = node;
+}
+
 // 根据组织加载员工
-function loadEmployeesByOrg(org: OrganizationTreeNode) {
+function loadEmployeesByOrg(org: TreeNodeWithIcon) {
 	// 这里应该调用API获取该组织下的员工
 	console.log("加载组织员工:", org.name);
 }
@@ -299,92 +248,17 @@ function handleDeleteEmployee(row: Employee) {
 						</el-button>
 					</div>
 
-					<div v-loading="treeLoading" class="tree-container">
-						<!-- 搜索框和操作按钮 -->
-						<div class="flex items-center mb-2">
-							<el-input v-model="searchValue" placeholder="请输入组织名称" clearable class="flex-1">
-								<template #suffix>
-									<el-icon class="el-input__icon">
-										<IconifyIconOnline v-show="searchValue.length === 0" icon="ri:search-line" />
-									</el-icon>
-								</template>
-							</el-input>
-							<el-dropdown :hide-on-click="false" class="ml-2">
-								<More2Fill class="w-[28px] cursor-pointer" />
-								<template #dropdown>
-									<el-dropdown-menu>
-										<el-dropdown-item>
-											<el-button
-												:class="buttonClass"
-												link
-												type="primary"
-												:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
-												@click="toggleRowExpansionAll(!isExpand)"
-											>
-												{{ isExpand ? "折叠全部" : "展开全部" }}
-											</el-button>
-										</el-dropdown-item>
-									</el-dropdown-menu>
-								</template>
-							</el-dropdown>
-						</div>
-
-						<el-divider class="!my-2" />
-
-						<!-- 组织树 -->
-						<el-scrollbar height="calc(100vh - 350px)">
-							<el-tree
-								ref="treeRef"
-								:data="organizationTreeData"
-								node-key="id"
-								:props="defaultProps"
-								default-expand-all
-								:expand-on-click-node="false"
-								:filter-node-method="filterNode"
-								@node-click="nodeClick"
-							>
-								<template #default="{ node, data }">
-									<div
-										:class="[
-											'tree-node-content',
-											'rounded-sm',
-											'flex',
-											'items-center',
-											'select-none',
-											'hover:text-primary',
-											'w-full',
-											'py-1',
-											searchValue.trim().length > 0 && node.label.includes(searchValue) && 'text-red-500',
-											highlightMap[node.id]?.highlight ? 'dark:text-primary' : '',
-										]"
-										:style="{
-											color: highlightMap[node.id]?.highlight ? 'var(--el-color-primary)' : '',
-											background: highlightMap[node.id]?.highlight ? 'var(--el-color-primary-light-7)' : 'transparent',
-										}"
-									>
-										<el-tree-line :node="node" :showLabelLine="true">
-											<template #node-label>
-												<div class="flex items-center">
-													<IconifyIconOnline
-														:icon="
-															data.type === 'company'
-																? 'ep:office-building'
-																: data.type === 'department'
-																	? 'ep:add-location'
-																	: 'ep:user-filled'
-														"
-														class="mr-2"
-													/>
-													<span class="text-sm truncate" :title="node.label">
-														{{ node.label }}
-													</span>
-												</div>
-											</template>
-										</el-tree-line>
-									</div>
-								</template>
-							</el-tree>
-						</el-scrollbar>
+					<!-- 使用新的树组件 -->
+					<div class="tree-container">
+						<ReTreeLineIcon
+							ref="treeRef"
+							:tree-data="organizationTreeData"
+							:loading="treeLoading"
+							:search-options="treeSearchOptions"
+							:default-expand-all="true"
+							@node-click="handleTreeNodeClick"
+							@selection-change="handleTreeSelectionChange"
+						/>
 					</div>
 				</el-card>
 			</el-col>
@@ -398,7 +272,9 @@ function handleDeleteEmployee(row: Employee) {
 				<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 					<template #buttons>
 						<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc"> 文档 </el-button>
-						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee"> 关联员工 </el-button>
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee">
+							{{ transformI18n($t("common.buttons.add")) }}
+						</el-button>
 					</template>
 
 					<template #default="{ size, dynamicColumns }">
@@ -411,11 +287,10 @@ function handleDeleteEmployee(row: Employee) {
 							@page-current-change="handleCurrentPageChange"
 						>
 							<template #operation="{ row }">
-								<el-button type="primary" @click="handleEditEmployee(row)">
+								<el-button type="warning" :icon="useRenderIcon('ep:edit')" @click="handleEditEmployee(row)">
 									{{ transformI18n($t("common.buttons.edit")) }}
 								</el-button>
-
-								<el-button type="danger" @click="handleDeleteEmployee(row)">
+								<el-button type="danger" :icon="useRenderIcon('ep:delete')" @click="handleDeleteEmployee(row)">
 									{{ transformI18n($t("common.buttons.del")) }}
 								</el-button>
 							</template>
@@ -432,48 +307,26 @@ function handleDeleteEmployee(row: Employee) {
 	height: calc(100vh - 140px);
 	overflow: hidden;
 
-	:deep(.el-card) {
+	.left-content,
+	.right-content {
 		height: 100%;
 		display: flex;
 		flex-direction: column;
-
-		.el-card__body {
-			flex: 1;
-			overflow: hidden;
-			display: flex;
-			flex-direction: column;
-		}
-	}
-
-	.left-content {
-		height: 100%;
-
-		.tree-container {
-			flex: 1;
-			overflow: hidden;
-			position: relative;
-			min-height: 0; /* 重要：确保 flex 子项能够正确收缩 */
-
-			:deep(.el-divider) {
-				margin: 8px 0;
-			}
-
-			.tree-node-content {
-				width: 100%;
-				padding: 2px 4px;
-			}
-		}
 	}
 
 	.right-content {
-		height: 100%;
-		overflow: hidden;
-		display: flex;
-		flex-direction: column;
+		:deep(.el-card__body) {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+		}
 	}
-}
 
-:deep(.el-tree) {
-	--el-tree-node-hover-bg-color: transparent;
+	.tree-container {
+		flex: 1;
+		overflow: hidden;
+		height: calc(100vh - 280px);
+	}
 }
 </style>
