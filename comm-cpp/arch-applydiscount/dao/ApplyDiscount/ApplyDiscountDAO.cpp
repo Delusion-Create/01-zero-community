@@ -20,7 +20,7 @@ inline std::string ApplyDiscountDAO::queryConditionBuilder(const ApplyDiscountQu
 	if (query->state) {
 
 		sqlCondition << " AND state=?";
-		SQLPARAMS_PUSH(params, "i", int, query->state.getValue(0));
+		SQLPARAMS_PUSH(params, "s", std::string, query->state.getValue(0));
 	}
 	return sqlCondition.str();
 }

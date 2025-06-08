@@ -151,6 +151,9 @@ int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
 
+	while (1) {
+		std::this_thread::sleep_for(std::chrono::seconds(1));
+	}
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接
 	bool initConnPool = DbInit::initDbPool(DBConfig(
