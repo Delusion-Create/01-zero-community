@@ -91,19 +91,20 @@ const columns = ref<TableColumnList>([
 	},
 ]);
 
-// 分页配置
-const pagination = reactive({
-	currentPage: 1,
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
 	pageSize: 10,
-	total: 0,
+	currentPage: 1,
+	total: 29,
 });
 
-// 表格配置
+/** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: employeeData.value,
 	columns: [],
-	pagination: pagination,
+	pagination: pagination.value,
 });
 
 // 表格操作栏配置
@@ -203,14 +204,16 @@ function loadEmployeesByOrg(org: OrganizationTreeNode) {
 	console.log("加载组织员工:", getSelectedNode()?.name);
 }
 
-// 处理页数变化
-function handlePageSizeChange(pageSize: number) {
-	pagination.pageSize = pageSize;
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
 }
 
-// 处理页码变化
-function handleCurrentPageChange(currentPage: number) {
-	pagination.currentPage = currentPage;
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
 }
 
 // 搜索员工
