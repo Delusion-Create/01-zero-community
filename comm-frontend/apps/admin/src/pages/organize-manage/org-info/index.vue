@@ -11,6 +11,7 @@ import { transformI18n } from "@/plugins/i18n";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import ElTreeLine from "@/components/ReTreeLine";
 import { IconifyIconOnline } from "@/components/ReIcon";
+import { ElMessage } from "element-plus";
 
 import More2Fill from "~icons/ri/more-2-fill?width=18&height=18";
 import OfficeBuilding from "~icons/ep/office-building";
@@ -221,9 +222,79 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-// 搜索表单
-const searchForm = ref({
+// PlusSearch 搜索表单数据接口
+interface EmployeeSearchForm {
+	employeeName?: string;
+	phone?: string;
+	position?: string;
+	gender?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & EmployeeSearchForm = {
 	employeeName: "",
+	phone: "",
+	position: "",
+	gender: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 员工名称
+	{
+		label: "员工名称",
+		prop: "employeeName",
+		valueType: "input",
+	},
+	// 手机号
+	{
+		label: "手机号",
+		prop: "phone",
+		valueType: "input",
+	},
+	// 岗位
+	{
+		label: "岗位",
+		prop: "position",
+		valueType: "input",
+	},
+	// 性别
+	{
+		label: "性别",
+		prop: "gender",
+		valueType: "select",
+		options: [
+			{
+				label: "男",
+				value: "男",
+			},
+			{
+				label: "女",
+				value: "女",
+			},
+		],
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 100,
+	labelPosition: "right",
+	showNumber: 2,
 });
 
 // 根据组织加载员工
@@ -244,12 +315,12 @@ function handleCurrentPageChange(currentPage: number) {
 
 // 搜索员工
 function handleSearch() {
-	console.log("搜索员工:", searchForm.value.employeeName);
+	console.log("搜索员工:", plusSearchModel.value);
 }
 
-// 重置搜索
-function handleReset() {
-	searchForm.value.employeeName = "";
+// 重新搜索
+async function handleReSearch() {
+	console.log("重新搜索");
 }
 
 // 组织操作
@@ -412,69 +483,45 @@ function handleDeleteEmployee(row: Employee) {
 
 			<!-- 右侧员工管理 -->
 			<el-col :span="18">
-				<el-card shadow="never" class="h-full">
-					<template #header>
-						<div class="card-header">
-							<span class="font-medium">查询条件</span>
-						</div>
-					</template>
-
-					<!-- 搜索区域 -->
-					<div class="search-area mb-4">
-						<el-form :model="searchForm" inline>
-							<el-form-item>
-								<el-input
-									v-model="searchForm.employeeName"
-									placeholder="请填写员工名称"
-									clearable
-									style="width: 200px"
-								/>
-							</el-form-item>
-							<el-form-item>
-								<el-button type="primary" @click="handleSearch">
-									<IconifyIconOnline icon="ep:search" class="mr-1" />
-									查询
-								</el-button>
-								<el-button @click="handleReset">
-									<IconifyIconOnline icon="ep:refresh" class="mr-1" />
-									重置
-								</el-button>
-							</el-form-item>
-						</el-form>
-					</div>
+				<div class="employee-management-container">
+					<!-- PlusSearch 搜索栏 -->
+					<PlusSearch
+						v-model="plusSearchModel"
+						:="plusSearchProps"
+						:columns="plusSearchColumns"
+						@search="handleSearch"
+					/>
 
 					<!-- 员工表格区域 -->
-					<div class="employee-table-area">
-						<PureTableBar :="pureTableBarProps">
-							<template #buttons>
-								<el-button type="info" @click="handleExportDoc">
-									<IconifyIconOnline icon="ep:document" class="mr-1" />
-									文档
-								</el-button>
-								<el-button type="primary" @click="handleAddEmployee">
-									<IconifyIconOnline icon="ep:plus" class="mr-1" />
-									关联员工
-								</el-button>
-							</template>
+					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+						<template #buttons>
+							<el-button type="info" @click="handleExportDoc">
+								<IconifyIconOnline icon="ep:document" class="mr-1" />
+								文档
+							</el-button>
+							<el-button type="primary" @click="handleAddEmployee">
+								<IconifyIconOnline icon="ep:plus" class="mr-1" />
+								关联员工
+							</el-button>
+						</template>
 
-							<template #default="{ size, dynamicColumns }">
-								<!-- @vue-ignore -->
-								<PureTable
-									:="pureTableProps"
-									:columns="dynamicColumns"
-									:size="size"
-									@page-size-change="handlePageSizeChange"
-									@page-current-change="handleCurrentPageChange"
-								>
-									<template #operation="{ row }">
-										<el-button type="primary" link size="small" @click="handleEditEmployee(row)"> 编辑 </el-button>
-										<el-button type="danger" link size="small" @click="handleDeleteEmployee(row)"> 删除 </el-button>
-									</template>
-								</PureTable>
-							</template>
-						</PureTableBar>
-					</div>
-				</el-card>
+						<template #default="{ size, dynamicColumns }">
+							<!-- @vue-ignore -->
+							<PureTable
+								:="pureTableProps"
+								:columns="dynamicColumns"
+								:size="size"
+								@page-size-change="handlePageSizeChange"
+								@page-current-change="handleCurrentPageChange"
+							>
+								<template #operation="{ row }">
+									<el-button type="primary" link size="small" @click="handleEditEmployee(row)"> 编辑 </el-button>
+									<el-button type="danger" link size="small" @click="handleDeleteEmployee(row)"> 删除 </el-button>
+								</template>
+							</PureTable>
+						</template>
+					</PureTableBar>
+				</div>
 			</el-col>
 		</el-row>
 	</section>
@@ -512,14 +559,10 @@ function handleDeleteEmployee(row: Employee) {
 	margin: 8px 0;
 }
 
-.search-area {
-	padding: 16px;
-	background-color: var(--el-bg-color-page);
-	border-radius: 6px;
-}
-
-.employee-table-area {
-	height: calc(100% - 120px);
-	overflow: hidden;
+.employee-management-container {
+	height: calc(100vh - 120px);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
 }
 </style>
