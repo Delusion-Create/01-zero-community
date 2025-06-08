@@ -26,7 +26,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "ownerNameLike", ZH_WORDS_GETTER("HouseFeeMgr.field.ownerNameLike"), "kid", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/c3-feemanagement/housefee/query-housefee-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-housefeemgr/query-housefee-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, HouseFeeMgrQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -42,18 +42,8 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("HouseFeeMgr.field.fee_id"), "902025051980230067", true);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c3-feemanagement/housefee/query-housefeedetail", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c3-housefeemgr/query-housefeedetail", queryByFeeId, QUERY(String, fee_id), execQueryByFeeId(fee_id));
 
-	//// 3.1 定义房屋号查询接口描述(电话申请优惠中获取业主和订单)
-	//ENDPOINT_INFO(queryByRoomNum)
-	//{
-	//	// 定义通用描述
-	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("HouseFeeMgr.query-by-roomNum.summary"), HouseFeeMgrJsonVO::Wrapper);
-	//	// 定义参数描述
-	//	API_DEF_ADD_QUERY_PARAMS(String, "roomNum", ZH_WORDS_GETTER("HouseFeeMgr.field.roomNum"), "01-1-1", false);
-	//}
-	//// 3.2 定义房屋号查询接口处理(电话申请优惠中获取业主和订单)
-	//API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/housefeemgr/query-by-roomnum", queryByRoomNum, QUERY(String, roomNum), execQueryByRoomNum(roomNum));
 
 	// 3.1 定义获取房屋费用项信息查询接口描述
 	ENDPOINT_INFO(queryByRoomNum)
@@ -70,7 +60,7 @@ public://定义接口
 		//API_DEF_ADD_QUERY_PARAMS(String, "ownerNameLike", ZH_WORDS_GETTER("HouseFeeMgr.field.ownerNameLike"), "kid", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/c3-feemanagement/housefee/query-housefeeitem", queryByRoomNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-housefeemgr/query-housefeeitem", queryByRoomNum, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, HouseFeeMgrQueryByRoom, queryParams);
 		// 呼叫执行函数响应结果

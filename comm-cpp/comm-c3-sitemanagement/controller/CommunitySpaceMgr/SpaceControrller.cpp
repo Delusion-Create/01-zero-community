@@ -29,28 +29,6 @@ CommunitySpaceTimeMgrPageJsonVO::Wrapper SpaceController::execQueryTime(const Co
 }
 
 
-//CommunitySpaceTimeMgrJsonVO::Wrapper SpaceController::execQueryTimeById(const String& id) {
-//	// 定义返回数据对象
-//	auto jvo = CommunitySpaceTimeMgrPageJsonVO::createShared();
-//	
-//	// 参数校验
-//	// 非空校验
-//	if (!id)
-//	{
-//		jvo->init(nullptr, RS_PARAMS_INVALID);
-//		return jvo;
-//	}
-//	
-//	// 定义一个Service
-//	CommunitySpaceMgrService service;
-//	// 执行数据新增
-//	auto res = service.getTimeById(id.getValue({}));
-//	jvo->success(res);
-//	
-//	//响应结果
-//	return jvo;
-//	return {};
-//}
 
 
 StringJsonVO::Wrapper SpaceController::execModifyTime(const CommunitySpaceTimeMgrDTO::Wrapper& dto, const PayloadDTO& payload) {

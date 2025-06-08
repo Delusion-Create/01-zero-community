@@ -18,13 +18,12 @@ public://定义接口
 		
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("menu-catalog.detail.summary"), detailJsonVO::Wrapper);
 
-		// 定义分页查询参数描述
-		/*API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("detail.get.fee_id"), "912025052216800003", true);*/
+
 
 	}
-	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.detail"), queryDetail, StringJsonVO::Wrapper);
+
 	// 3.2 定义查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c3-feemanagement/housefee/query-paymentrecord-detail", queryDetail, QUERY(String, id), execQueryDetail(id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c3-housefeemgr/query-paymentrecord-detail", queryDetail, QUERY(String, id), execQueryDetail(id));
 
 
 

@@ -34,9 +34,7 @@ public://定义接口
 
 		//pay_path : 缴费方式
 		API_DEF_ADD_QUERY_PARAMS(String, "pay_path", ZH_WORDS_GETTER("record.get.pay_path"), "现金", false);
-		//pay_period : 缴费阶段
-// 		API_DEF_ADD_QUERY_PARAMS(String, "start_time", ZH_WORDS_GETTER("record.get.start_time"), "2025-05-23 00:00:00", false);
-// 		API_DEF_ADD_QUERY_PARAMS(String, "end_time", ZH_WORDS_GETTER("record.get.end_time"), "2025-06-23 00:00:00", false);
+
 		API_DEF_ADD_QUERY_PARAMS(String, "pay_period", ZH_WORDS_GETTER("record.get.pay_period"), "现金", false);
 
 		//pay_time : 缴费时间
@@ -53,15 +51,8 @@ public://定义接口
 
 
 	}
-	// 3.2 定义查询接口处理
-	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("menu-catalog.record"), queryRecord, StringJsonVO::Wrapper);
-	//ENDPOINT(API_M_GET, "/record", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-	//	// 解析查询参数为Query领域模型
-	//	API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
-	//	// 呼叫执行函数响应结果
-	//	API_HANDLER_RESP_VO(execQueryRecord(query));
-	//}
-	ENDPOINT(API_M_GET, "/c3-feemanagement/housefee/query-paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+
+	ENDPOINT(API_M_GET, "/c3-housefeemgr/query-paymentrecord-page", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(query, RemitFeeQuery, queryParams);
 		API_HANDLER_RESP_VO(execQueryRecord(query));

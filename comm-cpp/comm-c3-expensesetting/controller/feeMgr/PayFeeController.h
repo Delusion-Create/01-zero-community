@@ -16,18 +16,6 @@ class PayFeeController : public oatpp::web::server::api::ApiController
 	API_ACCESS_DECLARE(PayFeeController);
 public: // 定义接口
 
-
-	// // 3.1 定义ID查询接口描述
-	//ENDPOINT_INFO(queryChargeItem) {
-	//	// 定义通用描述
-	//	API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("feeMgr.get.getItem"), ChargeItemListJsonVO::Wrapper);
-	//	// 定义参数描述
-	//	API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"), "", true);
-	//}
-	//// 3.2 定义ID查询接口处理
-	//API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/pay-fee/query-by-feetype", queryChargeItem,
-	//	QUERY(String, feeType), execQueryChargeItem(feeType));
-
 	ENDPOINT_INFO(queryChargeItem) {
 		// 定义通用描述
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("feeMgr.get.getItem"), ChargeItemListJsonVO::Wrapper);
@@ -36,7 +24,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"), "", true);
 	}
 
-	ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType), API_HANDLER_AUTH_PARAME) {
 
 		API_HANDLER_RESP_VO(execQueryChargeItem(community_id, feeType));
 	}
@@ -59,7 +47,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "deduct_from", ZH_WORDS_GETTER("feeMgr.field.deduct_from"), "", false);
 	}
 	// 3.2 定义分页查询接口处理
-	ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-feeitem-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-expensesetting/query-feeitem-page", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, PayFeeQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -75,4 +63,4 @@ private: // 定义接口执行函数
 };
 #include OATPP_CODEGEN_END(ApiController)
 
-#endif // !_PAYFEECATALOGCONTROLLER_H_
+#endif

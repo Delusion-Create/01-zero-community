@@ -31,7 +31,7 @@ public:
 	}
 
 	// 3.2 定义接口处理逻辑
-	ENDPOINT(API_M_GET, "/c3-feemanagement/expensesetting/query-feemodifyrecord-page", queryFeeItemLog, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-expensesetting/query-feemodifyrecord-page", queryFeeItemLog, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数到领域模型 FeeItemQuery
 		API_HANDLER_QUERY_PARAM(query, FeeItemQuery, queryParams);
 		// 调用执行查询的函数并返回结果
@@ -51,14 +51,14 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 3.2 定义新增接口处理
-	ENDPOINT(API_M_POST, "/c3-feemanagement/expensesetting/insert-fee", additemlog, BODY_DTO(FeeItemAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c3-expensesetting/insert-fee", additemlog, BODY_DTO(FeeItemAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAdditemlog(dto, authObject->getPayload()));
 	}
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/modify.put.summary"), modifyitemlog, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c3-feemanagement/expensesetting/modify-fee", modifyitemlog, BODY_DTO(FeeItemModifyDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c3-expensesetting/modify-fee", modifyitemlog, BODY_DTO(FeeItemModifyDTO::Wrapper, dto), execModifyitemlog(dto, authObject->getPayload()));
 	//// 3.1 删除接口描述，返回 StringJsonVO
 	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/delete.delete.summary"), removeSample, StringJsonVO::Wrapper);
 	//// 3.2 删除接口处理，仅接收 config_id 字段
@@ -68,7 +68,7 @@ public:
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("/fee_itemlog/delete.delete.summary"), removeSample, StringJsonVO::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c3-feemanagement/expensesetting/delete-fee", removeSample, BODY_DTO(FeeItemDeleteDTO::Wrapper, dto), execRemoveitemlog(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c3-expensesetting/delete-fee", removeSample, BODY_DTO(FeeItemDeleteDTO::Wrapper, dto), execRemoveitemlog(dto, authObject->getPayload()));
 
 
 private:

@@ -54,20 +54,22 @@ menu-catalog:
 house_fee: 
  add: 
   fee_type: 费用类型
+  fee_type_default: 物业费
   charge_project: 收费项目
+  charge_project_default: 房屋管理费
   start_time: 开始时间
   end_time: 结束时间
   house_id: 房屋号
   amount: 金额
   community_id: 社区id
-  title: 增加房屋费用
+  title: 创建房屋费用
   config_id: 配置id
  modify:
   fee_id : 费用id
   create_time: 建账时间
   start_time: 应收开始时间
   end_time: 应收结束时间
-  title: 修正房屋费用
+  title: 变更房屋费用
  pay:
    pay_fee_time: 缴费时间
    cycle: 缴费周期
@@ -76,9 +78,10 @@ house_fee:
    amount_due: 应缴金额
    pay_amount: 应收款
    remark: 备注
+   remark_default: 这是一条备注
    pay_fee_start_time: 收费开始时间
    pay_fee_end_time: 收费截至时间
-   title: 支付房屋费用
+   title: 缴纳房屋费用
    flag: 是否选择账户
  reduce:
   title: 取消房屋费用
