@@ -10,6 +10,9 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
 
+const smallTotal = ref<number>(0); // 小计欠费
+const largeTotal = ref<number>(0); // 大计欠费
+
 interface 报表管理_欠费明细表 {
 	费用编号: string;
 	房号: string;
@@ -324,8 +327,8 @@ async function handleSearch() {
 				</template>
 			</PureTableBar>
 			<div>
-				<div>小计 欠费 : 17179.07 元</div>
-				<div>大计 欠费 : 11588626.1862 元</div>
+				<div>小计 欠费 : {{ smallTotal }} 元</div>
+				<div>大计 欠费 : {{ largeTotal }} 元</div>
 				<div>费用开始时间：所创建费用的计费起始时间</div>
 				<div>欠费时长（天）：押金费用项欠费时长是费用开始时间到当天的天数</div>
 				<div>除押金外的费用项欠费时长是费用的开始时间到费用的结束时间的天数</div>
