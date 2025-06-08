@@ -75,25 +75,7 @@ public:
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("fee.put.summary"), payCarPayment, StringJsonVO::Wrapper);
 	// 3.2 定义缴费接口处理
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment/pay", payCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execPayCarPayment(dto, authObject->getPayload()));
-private:
-	// 3.3 演示分页查询数据
-	CarPaymentPageJsonVO::Wrapper execQueryCarPayment(const CarPaymentQuery::Wrapper& query);
-	// 3.3 演示新增数据
-	StringJsonVO::Wrapper execAddCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
-	// 3.3 演示修改数据
-	StringJsonVO::Wrapper execModifyCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
-	// 3.3 演示删除数据
-	//StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
-	ListJsonVO<String>::Wrapper execRemoveCarPayment(const List<String>& ids);
-	// 3.3 演示缴费数据
-	StringJsonVO::Wrapper execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
-};
 
-
-class CarPaymentController : public oatpp::web::server::api::ApiController
-{
-	API_ACCESS_DECLARE(CarPaymentController);
-public:
 	// GetVehicleFee Methods
 	ENDPOINT_INFO(queryGetVehicleFeeById) {
 		// 定义通用描述
@@ -161,9 +143,19 @@ public:
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execQueryGetFeeModificationRecords(userQuery));
 	}
-	
-
 private:
+	// 3.3 演示分页查询数据
+	CarPaymentPageJsonVO::Wrapper execQueryCarPayment(const CarPaymentQuery::Wrapper& query);
+	// 3.3 演示新增数据
+	StringJsonVO::Wrapper execAddCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 3.3 演示修改数据
+	StringJsonVO::Wrapper execModifyCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 3.3 演示删除数据
+	//StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	ListJsonVO<String>::Wrapper execRemoveCarPayment(const List<String>& ids);
+	// 3.3 演示缴费数据
+	StringJsonVO::Wrapper execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+
 	// 获取费用修改记录处理实现
 	GetFeeModificationRecordsPageJsonVO::Wrapper execQueryGetFeeModificationRecords(const GetFeeModificationRecordsQuery::Wrapper& query);
 

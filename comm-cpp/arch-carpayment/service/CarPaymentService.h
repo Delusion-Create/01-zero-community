@@ -22,7 +22,6 @@ public:
 	// 缴纳费用
 	bool payFee(const CarPaymentDTO::Wrapper& dto);
 };
-#endif // 
 
 /**
  * 示例服务实现，演示基础的示例服务实现
