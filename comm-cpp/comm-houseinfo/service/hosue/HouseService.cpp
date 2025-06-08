@@ -40,7 +40,8 @@ HouseDTO::Wrapper HouseService::getById(std::string id)
 
 	// 查询到数据转换成DTO
 	auto dto = HouseDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, area, Area, doorNumber, DoorNumber, phoneNumber, PhoneNumber);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, id, Id, name, Name, building, Building, houseType, HouseType, unit, Unit, floor, Floor);
+	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, buildArea,BuildArea,houseArea,HouseArea,state,State);
 	return dto;
 }
 
@@ -49,12 +50,23 @@ std::string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 	// 组装DO数据
 	HouseDO data;
 	
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Name, name, Area, area, DoorNumber, doorNumber, PhoneNumber, phoneNumber);
+	data.setId(dto->id.getValue({}));  
+	data.setDoorNumber(dto->building.getValue({}) + "-" + dto->unit.getValue({})+"-"+dto->floor.getValue({})); 
+	data.setBuilding(dto->building.getValue({})); 
+	data.setHouseType(dto->houseType.getValue({})); 
+	data.setUnit(dto->unit.getValue({}));;
+	data.setBuildArea(dto->buildArea.getValue({}));
+	data.setHouseArea(dto->houseArea.getValue({}));
+	data.setState(dto->state.getValue({}));
+	data.setCoefficient(dto->coefficient.getValue({}));
+	data.setRemark(dto->remark.getValue({}));
+	
 	// 生成ID
-	UuidFacade uf;
-	auto raw = uf.genUuid();
-	raw.erase(raw.begin(),raw.begin() + 4 ); // 去掉UUID中的'-'字符
-	data.setId(raw);
+	//UuidFacade uf;
+	//auto raw = uf.genUuid();
+	//raw.erase(raw.begin(),raw.begin() + 4 ); // 去掉UUID中的'-'字符
+	//data.setId(raw);
+	// 
 	// 设置创建人
 	// data.setName(dto->getPayload()->getUsername());
 	// 设置创建时间

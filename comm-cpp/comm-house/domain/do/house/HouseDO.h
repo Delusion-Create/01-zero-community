@@ -28,18 +28,18 @@ class HouseDO
 {
     // 核心字段
     CC_SYNTHESIZE(string, room_id, RoomId);          // 房屋ID
-    CC_SYNTHESIZE(string, b_id, BId);                // 业务ID
+    CC_SYNTHESIZE(string, b_id, BId);                // 楼栋ID
     CC_SYNTHESIZE(string, room_num, RoomNum);        // 房屋编号
     CC_SYNTHESIZE(string, unit_id, UnitId);          // 单元ID
     CC_SYNTHESIZE(string, layer, Layer);            // 层数
-    //CC_SYNTHESIZE(int, section, Section);           // 室
-    //CC_SYNTHESIZE(string, apartment, Apartment);    // 户型
+    CC_SYNTHESIZE(int, section, Section);           // 室
+    CC_SYNTHESIZE(string, apartment, Apartment);    // 户型
 
     // 面积相关
     CC_SYNTHESIZE(double, built_up_area, BuiltUpArea);     // 建筑面积
     CC_SYNTHESIZE(double, fee_coefficient, FeeCoefficient);// 算费系数
-    CC_SYNTHESIZE(double, roomArea, RoomArea);           // 室内面积
-    //CC_SYNTHESIZE(double, roomRent, RoomRent);           // 租金
+    CC_SYNTHESIZE(double, room_area, RoomArea);           // 室内面积
+    CC_SYNTHESIZE(double, room_rent, RoomRent);           // 租金
 
     // 关联信息
     //CC_SYNTHESIZE(string, user_id, UserId);          // 用户ID
@@ -54,7 +54,7 @@ class HouseDO
     // 其他信息
     CC_SYNTHESIZE(string, remark, Remark);          // 备注
     CC_SYNTHESIZE(string, create_time, CreateTime);  // 创建时间
-    //CC_SYNTHESIZE(string, create_by, CreateBy);
+    //CC_SYNTHESIZE(string, create_time, CreateBy);
 public:
     HouseDO() {
         // 必填字段初始化
@@ -65,11 +65,13 @@ public:
         built_up_area = 0;
         state = "";
         room_type = "";
-        roomArea = 0;
+        room_area = 0;
         b_id = "";
         fee_coefficient = 0;
         remark = "";
-       
+        section = 0;
+        apartment = "";
+        room_rent = 0;
     }
 };
 

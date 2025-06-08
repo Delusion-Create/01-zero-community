@@ -44,7 +44,7 @@ StringJsonVO::Wrapper HouseController::execAddHouse(const HouseAddDTO::Wrapper& 
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if ( !(!dto->name->empty() && dto->doorNumber && dto->area && dto->phoneNumber) )
+	if ( !(!dto->id->empty() && !dto->building->empty() && !dto->unit->empty() && !dto->floor->empty()))
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;

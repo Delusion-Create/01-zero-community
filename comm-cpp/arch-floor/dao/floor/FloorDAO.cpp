@@ -8,23 +8,23 @@ std::string FloorDAO::queryConditionBuilder(const FloorQuery::Wrapper& query, Sq
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
 	if (query->floor_id) {
-		sqlCondition << "AND floor_id=?";
+		sqlCondition << " AND `floor_id`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->floor_id.getValue(""));
 	}
 	if (query->floor_num) {
-		sqlCondition << "AND floor_num=?";
+		sqlCondition << " AND floor_num=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->floor_num.getValue(""));
 	}
 	if (query->name) {
-		sqlCondition << "AND 'name'=?";
+		sqlCondition << " AND `name`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->name.getValue(""));
 	}
 	if (query->user_id) {
-		sqlCondition << "AND user_id=?";
+		sqlCondition << " AND `user_id`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->user_id.getValue(""));
 	}
 	if (query->community_id) {
-		sqlCondition << "AND community_id=?";
+		sqlCondition << " AND `community_id`=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->community_id.getValue(""));
 	}
 	return sqlCondition.str();

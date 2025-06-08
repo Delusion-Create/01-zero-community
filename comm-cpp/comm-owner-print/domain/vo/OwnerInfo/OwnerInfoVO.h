@@ -21,7 +21,7 @@
 #define _OWNERINFO_VO_
 
 #include "../../GlobalInclude.h"
-#include "../../dto/OwnerInfo/OWNERINFODTO.h"
+#include "../../dto/OwnerInfo/OwnerInfoDTO.h"
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 

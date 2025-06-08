@@ -1,39 +1,39 @@
 ﻿OwnerInfo:
  post:
   summary: 入住房屋
- modify:
+ delete:
   summary: 退出房屋
  field:
-  rel_id: 关系id
-  owner_id: 业主id
-  room_id: 房间id
-  b_id: 业务id
-  state: 业务状态
-  user_id: 用户id
-  remark: 备注
-  create_time: 创建时间
-  status_cd: 数据状态
-  start_time: 起租时间
-  end_time: 结束时间
+  room_num: 房屋编号
+  layer: 楼层
+  room_id: 房屋id
+  built_up_area: 建筑面积
+  apartment: 户型
+  section: 房间数
 PrintInfo:
- example: 蔡徐坤
+ example:
+  acct_name: 蔡徐坤
+  owner_name: 蔡徐坤
+  acct_type: 现金账户
+  prime_rate: 微信二维码
  export:
   Slip: 
    summary: 打印预存小票
   Rpt:
    summary: 打印预存收据
  field:
-  ar_id: 单号
-  acct_id: 时间
+  ar_id: 收据id
+  acct_id: 账户id
   community_id: 账户名称
   acct_type: 账户类型
   owner_name: 业主
   receivable_amount: 预存金额
   prime_rate: 预存方式
-  received_amount: 当前余额
+  received_amount: 预存金额
   remark: 备注
   amount: 总计
   page_name:  开票人 
   name: 小区名称
   owner_id: 业主id
   link: 联系方式
+  create_time: 预存时间
