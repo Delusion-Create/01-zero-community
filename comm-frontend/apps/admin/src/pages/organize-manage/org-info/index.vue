@@ -356,7 +356,7 @@ function handleDeleteEmployee(row: Employee) {
 						</el-button>
 					</div>
 
-					<div v-loading="treeLoading" class="tree-container" :style="{ minHeight: `calc(100vh - 280px)` }">
+					<div v-loading="treeLoading" class="tree-container">
 						<!-- 搜索框和操作按钮 -->
 						<div class="flex items-center mb-2">
 							<el-input v-model="searchValue" placeholder="请输入组织名称" clearable class="flex-1">
@@ -389,7 +389,7 @@ function handleDeleteEmployee(row: Employee) {
 						<el-divider class="!my-2" />
 
 						<!-- 组织树 -->
-						<el-scrollbar :height="`calc(100vh - 400px)`">
+						<el-scrollbar :height="`calc(100% - 60px)`">
 							<el-tree
 								ref="treeRef"
 								:data="organizationTreeData"
@@ -447,7 +447,7 @@ function handleDeleteEmployee(row: Employee) {
 			</el-col>
 
 			<!-- 右侧员工管理 -->
-			<el-col :span="18">
+			<el-col :span="18" class="right-content">
 				<!-- PlusSearch 搜索栏 -->
 				<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
@@ -486,7 +486,8 @@ function handleDeleteEmployee(row: Employee) {
 
 <style lang="scss" scoped>
 .org-info-container {
-	height: calc(100vh - 100px);
+	height: calc(100vh - 140px);
+	overflow: hidden;
 
 	:deep(.el-card) {
 		height: 100%;
@@ -499,7 +500,7 @@ function handleDeleteEmployee(row: Employee) {
 }
 
 .tree-container {
-	height: 100%;
+	height: calc(100% - 80px);
 	overflow: hidden;
 }
 
@@ -514,5 +515,12 @@ function handleDeleteEmployee(row: Employee) {
 
 .tree-container :deep(.el-divider) {
 	margin: 8px 0;
+}
+
+.right-content {
+	height: 100%;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
 }
 </style>
