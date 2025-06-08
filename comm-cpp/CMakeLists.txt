@@ -170,6 +170,15 @@ endif()
 # 这是示例模块，后期可以不编译它
 add_subdirectory ("arch-demo")
 # 在后面添加你的模块
-add_subdirectory ("comm-sample")
 add_subdirectory ("comm-house")
+<<<<<<< c1
 add_subdirectory ("comm-unit")
+add_subdirectory ("owner-member")
+ add_subdirectory ("arch-demo")
+add_subdirectory ("arch-floor")
+add_subdirectory ("comm-owner")
+add_subdirectory("comm-owner-print")
+add_subdirectory("comm-ownerr")
+add_subdirectory ("comm-house")
+add_subdirectory ("comm-sample")
+add_subdirectory ("comm-houseinfo")

@@ -125,7 +125,7 @@ add_subdirectory ("你的模块对应的文件夹名")
 
 每个项目模块都应该有对应的自述文件用来描述该模块的作用，你需要修改你的模块的`README.md`，来描述你的模块，下面是参考描述。
 
-```markdown
+
 # xxx模块
 
 ## 简介
@@ -177,7 +177,7 @@ add_subdirectory ("你的模块对应的文件夹名")
   - Query：`xxxQuery`，`xxx`为业务领域相关的名称。
   - VO：`xxxVO`，`xxx` 一般为网页名称。
   - `POJO` 是 `DO/DTO/BO/VO/Query` 的统称，禁止命名成 `xxxPOJO`。
-```
+
 
 #### 5.1.5 修改中文词典编码
 

@@ -44,7 +44,7 @@ public:
 	uint64_t count(const SampleQuery::Wrapper& query);
 	// 分页查询数据
 	std::list<SampleDO> selectWithPage(const SampleQuery::Wrapper& query);
-	// 通过姓名查询数据
+	// 通过楼名称查询数据
 	std::list<SampleDO> selectByName(const string& name);
 	// 通过ID查询数据
 	PtrSampleDO selectById(std::string id);
