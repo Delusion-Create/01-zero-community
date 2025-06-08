@@ -1,12 +1,4 @@
-# 房屋模块
-house:
-  query_by_room_id:
-    summary: "根据房屋ID查询详细信息"
-   
-  # 控制器接口描述
-  controller:
-    delete:
-        summary: 删除楼栋支持批量
+
 unit:
     field:
         unit_id: 单元ID
@@ -87,6 +79,7 @@ housename:
   owner_name: 业主名称
 
 house:
+
  get:
   summary: 获取房屋详细信息
  field:
@@ -165,16 +158,12 @@ owner:
   room_num: 房屋编号
   amount_owed: 欠费
  get:
-  summary: 获取业主列表
-
-
-      summary: "删除房屋信息"
-      description: "根据房屋ID列表批量删除房屋记录"
-    query:
+  summary: "获取业主列表"
+  query:
       summary: "查询房屋信息"
-    add:
+  add:
       summary: "新增房屋信息"
-    update:
+  update:
       summary: "修改房屋信息"
 
   # 字段描述

@@ -50,10 +50,8 @@ void Router::initRouter()
 {
 
 	//#TIP :ϵͳ��չ·�ɶ��壬д���������
-	ROUTER_SIMPLE_BIND(UnitController);
-	ROUTER_SIMPLE_BIND(FloorController);
-
-}
+	//ROUTER_SIMPLE_BIND(UnitController);
+	//ROUTER_SIMPLE_BIND(FloorController);
 
 	//ROUTER_SIMPLE_BIND(HouseListController);
 	//ROUTER_SIMPLE_BIND(HouseNameController); // ��������ע���¿�����
@@ -82,6 +80,7 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(OwnerController);
 
 }
+#endif
 #ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
@@ -94,10 +93,10 @@ void Router::createSampleRouter()
 	
 	// ��WebSocket������
 	router->addController(WSContorller::createShared());
-}
+
 }
 #endif
 	
-	ROUTER_SIMPLE_BIND(HouseController);
 
-}
+
+
