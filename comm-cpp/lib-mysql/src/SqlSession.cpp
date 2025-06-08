@@ -38,7 +38,10 @@ int SqlSession::update(const string& sql, const char* fmt, va_list args)
 {
 	try
 	{
-		NULL_PTR_CHECK(conn, "connection is null");
+		//cout << conn << endl;
+		if (!conn) {
+			throw std::runtime_error("connection is null");
+		};
 		//1 获取prepareStatement对象
 		pstmt = conn->prepareStatement(sql);
 		//2 处理参数

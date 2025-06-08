@@ -1,4 +1,16 @@
-
+floor:
+    field:
+        floor_id: 楼ID
+        b_id: 业务ID
+        floor_num: 楼编号
+        name: 小区楼名称
+        user_id: 用户ID
+        remark: 备注
+        community_id: 小区ID
+        floor_area: 建筑面积
+        seq: 楼栋加入顺序
+    delete:
+        summary: 删除楼栋支持批量
 unit:
     field:
         unit_id: 单元ID
@@ -14,7 +26,7 @@ unit:
         summary: 获取单元
     query-community-unit:
         summary: 查询某小区的单元
-﻿user:
+user:
  query-all: 
   summary: 查询所有用户
  modify-user:
@@ -119,11 +131,13 @@ houseselect:
   floor_num: 楼栋号
   unit_num: 单元号
   layer_num: 楼层
-﻿car:
+
+
+car:
  query-by-cat_num:
   summary: 查询车辆信息
  get:
-  state: 车位状态 出售S，出租H ，空闲F
+  state: 车位状态 1001 正常,2002 到期,3003 车位释放
   summary: 查询所有车位
  field:
   car_num: 车牌号
@@ -139,6 +153,8 @@ houseselect:
   remark: 备注
 owner:
  field:
+  member_name: 业主成员名称
+  member_link: 业主成员联系方式
   id: 业主id
   face: 业主人脸
   img-url: 图片src
@@ -214,3 +230,17 @@ common:
   success: "操作成功"
   failed: "操作失败"
   unknown_error: "未知错误"
+cardao:
+ mstate: 正常
+ nstate: 到期
+ H: 月租车
+ S: 出售车
+ I: 内部车
+ NM: 免费车
+ J: 家用小汽车
+ K: 客车
+ D: 货车
+ area: 停车场
+ place: 号车位
+ nocar: 车位释放
+ allcar: 全部

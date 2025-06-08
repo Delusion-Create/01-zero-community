@@ -41,15 +41,26 @@ public:
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("PrintInfo.export.Rpt.summary"), Void);
 		// 打印预存收据的分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
+		// 账户名称
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example.acct_name"), true);
+		// 账户类型
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_type", ZH_WORDS_GETTER("PrintInfo.field.acct_type"), ZH_WORDS_GETTER("PrintInfo.example.acct_type"), false);
 		// 业主
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example"), true);
-		// 业主id
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("PrintInfo.field.owner_id"), "32121313", true);
-		// 联系方式
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("PrintInfo.field.link"), "15956132115", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example.owner_name"), true);
+		// 预存金额
+		API_DEF_ADD_QUERY_PARAMS(String, "received_amount", ZH_WORDS_GETTER("PrintInfo.field.received_amount"), "32132131.00", false);
+		// 预存方式
+		API_DEF_ADD_QUERY_PARAMS(String, "prime_rate", ZH_WORDS_GETTER("PrintInfo.field.prime_rate"), ZH_WORDS_GETTER("PrintInfo.example.prime_rate"), false);
+		// 总金额
+		API_DEF_ADD_QUERY_PARAMS(String, "amount", ZH_WORDS_GETTER("PrintInfo.field.amount"), "90000.00", false);
+		// 预存时间
+		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("PrintInfo.field.create_time"), "2025-05-30 09:35:16", false);
+		// 收据id
+		API_DEF_ADD_QUERY_PARAMS(String, "ar_id", ZH_WORDS_GETTER("PrintInfo.field.ar_id"), "1", false);
+
 	}
 	// 打印预存收据的接口处理
-	ENDPOINT(API_M_GET, "PrintInfo/export-Rpt", exportRpt, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "printinfo/export-rpt", exportRpt, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, PrintInfoQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -62,15 +73,25 @@ public:
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("PrintInfo.export.Slip.summary"), Void);
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
+		// 账户名称
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_name", ZH_WORDS_GETTER("PrintInfo.field.acct_name"), ZH_WORDS_GETTER("PrintInfo.example.acct_name"), true);
+		// 账户类型
+		API_DEF_ADD_QUERY_PARAMS(String, "acct_type", ZH_WORDS_GETTER("PrintInfo.field.acct_type"), ZH_WORDS_GETTER("PrintInfo.example.acct_type"), false);
 		// 业主
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example"), true);
-		// 业主id
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("PrintInfo.field.owner_id"), "32121313", true);
-		// 联系方式
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("PrintInfo.field.link"), "15956132115", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_name", ZH_WORDS_GETTER("PrintInfo.field.owner_name"), ZH_WORDS_GETTER("PrintInfo.example.owner_name"), true);
+		// 预存金额
+		API_DEF_ADD_QUERY_PARAMS(String, "received_amount", ZH_WORDS_GETTER("PrintInfo.field.received_amount"), "1000000.00", false);
+		// 预存方式
+		API_DEF_ADD_QUERY_PARAMS(String, "prime_rate", ZH_WORDS_GETTER("PrintInfo.field.prime_rate"), ZH_WORDS_GETTER("PrintInfo.example.prime_rate"), false);
+		// 总金额
+		API_DEF_ADD_QUERY_PARAMS(String, "amount", ZH_WORDS_GETTER("PrintInfo.field.amount"), "1402113.00", false);
+		// 预存时间
+		API_DEF_ADD_QUERY_PARAMS(String, "create_time", ZH_WORDS_GETTER("PrintInfo.field.create_time"), "2025-05-25 15:19:15", false);
+		// 收据id
+		API_DEF_ADD_QUERY_PARAMS(String, "ar_id", ZH_WORDS_GETTER("PrintInfo.field.ar_id"), "112025052516900006", false);
 	}
 	// 定义到处接口处理
-	ENDPOINT(API_M_GET, "PrintInfo/export-Slip", exportSlip, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "printinfo/export-slip", exportSlip, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, PrintInfoQuery, queryParams);
 		// 呼叫执行函数响应结果

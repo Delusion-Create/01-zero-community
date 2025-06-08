@@ -23,11 +23,13 @@ public:
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("owner.field.id"), "772024021988183022", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("owner.field.name"), "li ming", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "owner_id", ZH_WORDS_GETTER("owner.field.id"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "name", ZH_WORDS_GETTER("owner.field.name"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "room_num", ZH_WORDS_GETTER("owner.field.room_num"), "1001", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owner.field.link"), "11111111111", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "id_card", ZH_WORDS_GETTER("owner.field.id_card"), "632126199109162056", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "link", ZH_WORDS_GETTER("owner.field.link"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "id_card", ZH_WORDS_GETTER("owner.field.id_card"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "member_name", ZH_WORDS_GETTER("owner.field.member_name"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "member_link", ZH_WORDS_GETTER("owner.field.member_link"), "", false);
 	}
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "house/owner/query-owner", queryOwner, OwnerQuery, execQueryOwner(query));
 private:

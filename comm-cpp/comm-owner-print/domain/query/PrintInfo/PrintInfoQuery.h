@@ -23,7 +23,7 @@
 #include "../../GlobalInclude.h"
 #include "domain/query/PageQuery.h"
 
-#include OATPP_CODEGEN_BEGIN(DTO);
+#include OATPP_CODEGEN_BEGIN(DTO)
 /**
  * 导出打印信息的分页查询对象
  */
@@ -31,12 +31,22 @@ class PrintInfoQuery : public PageQuery
 {
 	DTO_INIT(PrintInfoQuery, PageQuery);
 
+	// 账户名称
+	API_DTO_FIELD_DEFAULT(String, acct_name, ZH_WORDS_GETTER("PrintInfo.field.acct_name"));
+	// 账户类型
+	API_DTO_FIELD_DEFAULT(String, acct_type, ZH_WORDS_GETTER("PrintInfo.field.acct_type"));
 	// 业主
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("PrintInfo.field.owner_name"));
-	// 业主id
-	API_DTO_FIELD_DEFAULT(String, owner_id, ZH_WORDS_GETTER("PrintInfo.field.owner_id"));
-	// 联系方式
-	API_DTO_FIELD_DEFAULT(String, link, ZH_WORDS_GETTER("PrintInfo.field.link"));
+	// 预存金额
+	API_DTO_FIELD_DEFAULT(String, received_amount, ZH_WORDS_GETTER("PrintInfo.field.received_amount"));
+	// 预存方式
+	API_DTO_FIELD_DEFAULT(String, prime_rate, ZH_WORDS_GETTER("PrintInfo.field.prime_rate"));
+	// 总金额
+	API_DTO_FIELD_DEFAULT(String, amount, ZH_WORDS_GETTER("PrintInfo.field.amount"));
+	// 预存时间
+	API_DTO_FIELD_DEFAULT(String, create_time, ZH_WORDS_GETTER("PrintInfo.field.create_time"));
+	// 收据id
+	API_DTO_FIELD_DEFAULT(String, ar_id, ZH_WORDS_GETTER("PrintInfo.field.ar_id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

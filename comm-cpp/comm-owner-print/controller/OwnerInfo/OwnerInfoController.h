@@ -44,29 +44,29 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义创建入住房屋接口处理
-	ENDPOINT(API_M_POST, "/OwnerInfo/add-IntoHouse", queryIntoHouse, BODY_DTO(OwnerInfoAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/ownerinfo/add-intohouse", queryIntoHouse, BODY_DTO(OwnerInfoAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddIntoHouse(dto, authObject->getPayload()));
 	}
 
-	// 定义退出房屋接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OwnerInfo.modify.summary"), modifyOutHouse, StringJsonVO::Wrapper);
-	// 定义退出房屋处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/OwnerInfo/modify-OutHouse", modifyOutHouse, BODY_DTO(OwnerInfoDTO::Wrapper, dto), execModifyOutHouse(dto, authObject->getPayload()));
+	//// 定义退出房屋接口描述
+	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OwnerInfo.modify.summary"), modifyOutHouse, StringJsonVO::Wrapper);
+	//// 定义退出房屋处理
+	//API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/ownerinfo/modify-outhouse", modifyOutHouse, BODY_DTO(OwnerInfoDTO::Wrapper, dto), execModifyOutHouse(dto, authObject->getPayload()));
 
 	// 定义删除
-	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OwnerInfo.delete.summary"), removeOutHouse, ListJsonVO<String>::Wrapper);
-	// 定义删除处理
-	//API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/OwnerInfo/delete-OutHouse", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("OwnerInfo.delete.summary"), removeOutHouse, ListJsonVO<String>::Wrapper);
+	 //定义删除处理
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/ownerinfo/delete-outhouse", removeOutHouse, BODY_DTO(List<String>, ids), execRemoveOutHouse(ids));
 
 private: // 定义执行函数
 	// 执行入住房屋数据
 	StringJsonVO::Wrapper execAddIntoHouse(const OwnerInfoAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 执行退出房屋数据
-	StringJsonVO::Wrapper execModifyOutHouse(const OwnerInfoDTO::Wrapper& dto, const PayloadDTO& payload);
+	//StringJsonVO::Wrapper execModifyOutHouse(const OwnerInfoDTO::Wrapper& dto, const PayloadDTO& payload);
 
 	// 删除数据
-	//ListJsonVO<String>::Wrapper execRemoveOutHouse(const List<String>& ids);
+	ListJsonVO<String>::Wrapper execRemoveOutHouse(const List<String>& ids);
 
 };
 

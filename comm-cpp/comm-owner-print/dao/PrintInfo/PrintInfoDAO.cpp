@@ -24,17 +24,37 @@
 std::string PrintInfoDAO::queryConditionBuilder(const PrintInfoQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1";
+	if (query->acct_name) {
+		sqlCondition << " AND account.acct_name=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->acct_name.getValue(""));
+	}
+	if (query->acct_type) {
+		sqlCondition << " AND account.acct_type=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->acct_type.getValue(""));
+	}
 	if (query->owner_name) {
 		sqlCondition << " AND account_receipt.owner_name=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->owner_name.getValue(""));
 	}
-	if (query->owner_id) {
-		sqlCondition << " AND account_receipt.owner_id=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->owner_id.getValue(""));
+	if (query->received_amount) {
+		sqlCondition << " AND account_receipt.received_amount=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->received_amount.getValue(""));
 	}
-	if (query->link) {
-		sqlCondition << " AND account_receipt.link=?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->link.getValue(""));
+	if (query->prime_rate) {
+		sqlCondition << " AND account_receipt.prime_rate=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->prime_rate.getValue(""));
+	}
+	if (query->amount) {
+		sqlCondition << " AND account.amount=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->amount.getValue(""));
+	}
+	if (query->create_time) {
+		sqlCondition << " AND account_receipt.create_time=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->create_time.getValue(""));
+	}
+	if (query->ar_id) {
+		sqlCondition << " AND account_receipt.ar_id=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->ar_id.getValue(""));
 	}
 	return sqlCondition.str();
 }

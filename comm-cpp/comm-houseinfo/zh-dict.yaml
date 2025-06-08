@@ -1,0 +1,46 @@
+﻿house:
+ file:
+  upload:
+   summary: 导入房产文件    
+  download:
+   summary: 下载房产文件  
+  field:
+   filename: 文件名
+   img-url: 图片src
+   img-alt: 图片文字描述
+   img-href: 图片链接地址
+ home:
+  address:
+   summary: 房屋地址
+  id: 
+   summary: 房屋编号
+  name: 
+   summary: 房屋名称
+  housetype:
+   summary: 房屋类型
+  age: 
+   summary: 户主年龄
+  buildArea: 
+   summary: 建筑面积
+  houseArea: 
+   summary: 房屋面积
+  buliding: 
+   summary: 楼栋
+  floor:
+   summary: 房屋楼层
+  unit:
+   summary: 单元
+  state:
+   summary: 房屋状态
+  remark:
+   summary: 备注
+  creattime: 
+   summary: 购房时间
+  post :
+   summary: 交房，购入房产
+  delete :
+   summary: 退房，出售房产
+  doorNumber:
+   summary: 门牌号 
+  phoneNumber:
+   summary: 户主电话  

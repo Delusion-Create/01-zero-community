@@ -7,7 +7,7 @@ cmake_minimum_required (VERSION 3.8)
 set(IS_ARCH_DEMO false)
 
 # 设置文件名称
-set (appName comm-sample)
+set (appName comm-houseinfo)
 
 # 包含库目录
 include_directories ("./")
@@ -42,7 +42,7 @@ if(WIN32)
 endif()
 
 # 编译可执行文件
-add_executable (${appName} ${SC_FILES} "domain/dto/OutHouse/OutHouseDTO.h")
+add_executable (${appName} ${SC_FILES})
 
 # 给架构示例项目添加特有的宏
 if(${IS_ARCH_DEMO})

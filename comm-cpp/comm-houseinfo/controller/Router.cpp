@@ -19,17 +19,23 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "house/HouseController.h"
+#include "housefile/HouseFileController.h"
 
-#include "test/TestContorller.h"
-#include "OutHouse/OutHouseController.h"
+#ifdef HTTP_SERVER_DEMO
+#include "user/UserController.h"
+#include "sample/SampleController.h"
+#include "file/FileController.h"
+#include "ws/WSController.h"
+#endif
 
-// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¹Ø±ï¿½Swaggerï¿½Äµï¿½ï¿½ï¿½
+// Èç¹û¶¨ÒåÁË¹Ø±ÕSwaggerÎÄµµºê
 #ifdef CLOSE_SWAGGER_DOC
-// ï¿½ò»¯°ó¶¨¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ê¶¨ï¿½ï¿½
+// ¼ò»¯°ó¶¨¿ØÖÆÆ÷ºê¶¨Òå
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 router->addController(__CLASS__::createShared())
 #else
-// ï¿½ò»¯°ó¶¨¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ê¶¨ï¿½ï¿½
+// ¼ò»¯°ó¶¨¿ØÖÆÆ÷ºê¶¨Òå
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 BIND_CONTROLLER(docEndpoints, router, __CLASS__)
 #endif
@@ -42,8 +48,26 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
+#ifdef HTTP_SERVER_DEMO
+	createSampleRouter();
+#endif
 
-	//#TIP :ÏµÍ³ï¿½ï¿½Õ¹Â·ï¿½É¶ï¿½ï¿½å£¬Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-	ROUTER_SIMPLE_BIND(TestController);
-	ROUTER_SIMPLE_BIND(OutHouseController);
+	//#TIP :ÏµÍ³À©Õ¹Â·ÓÉ¶¨Òå£¬Ð´ÔÚÕâ¸öºóÃæ
+	ROUTER_SIMPLE_BIND(HouseController);
+	ROUTER_SIMPLE_BIND(HouseFileController);
 }
+
+#ifdef HTTP_SERVER_DEMO
+void Router::createSampleRouter()
+{
+	// °ó¶¨Ê¾Àý¿ØÖÆÆ÷
+	ROUTER_SIMPLE_BIND(SampleController);
+	// °ó¶¨ÓÃ»§¿ØÖÆÆ÷
+	ROUTER_SIMPLE_BIND(UserController);
+	// °ó¶¨ÎÄ¼þ¿ØÖÆÆ÷
+	ROUTER_SIMPLE_BIND(FileController);
+	
+	// °ó¶¨WebSocket¿ØÖÆÆ÷
+	router->addController(WSContorller::createShared());
+}
+#endif
