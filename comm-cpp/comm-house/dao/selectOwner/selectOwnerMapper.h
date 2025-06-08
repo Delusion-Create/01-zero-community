@@ -23,7 +23,11 @@ public:
 		NacosClient ns(
 			ServerInfo::getInstance().getNacosAddr(),
 			ServerInfo::getInstance().getNacosNs());
+#ifdef LINUX
+		auto thirdServerConfig = ns.getConfig("third-services.yaml");
+#else
 		auto thirdServerConfig = ns.getConfig("./conf/third-services.yaml");
+#endif
 		data.setOwner_id(resultSet->getString(1));
 		data.setName(resultSet->getString(2));
 		std::string file = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3);
@@ -53,7 +57,11 @@ public:
 		NacosClient ns(
 			ServerInfo::getInstance().getNacosAddr(),
 			ServerInfo::getInstance().getNacosNs());
+#ifdef LINUX
+		auto thirdServerConfig = ns.getConfig("third-services.yaml");
+#else
 		auto thirdServerConfig = ns.getConfig("./conf/third-services.yaml");
+#endif
 		data->setOwner_id(resultSet->getString(1));
 		data->setName(resultSet->getString(2));
 		std::string fileName = "http://" + YamlHelper().getString(&thirdServerConfig, "fastdfs.nginx-servers") + "/"+resultSet->getString(3);
