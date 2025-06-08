@@ -1,8 +1,7 @@
 package com.zeroone.star.orgmanager.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -11,7 +10,7 @@ import lombok.Setter;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
  * @author youndry
@@ -27,6 +26,7 @@ public class SCommunity implements Serializable {
     /**
      * 小区ID
      */
+    @TableId(value = "community_id", type = IdType.ASSIGN_ID)
     private String communityId;
 
     /**

@@ -18,21 +18,21 @@ import javax.validation.constraints.NotBlank;
 public class RoleCommunityDTO{
     @ApiModelProperty(value = "记录ID", example = "102025051938291445", required = true)
     @NotBlank(message = "记录不能为空")
-    String rc_id;
+    String rcId;
 
     @ApiModelProperty(value = "角色ID", example = "6002022082274690021", required = true)
     @NotBlank(message = "角色ID不能为空")
-    String role_id;
+    String roleId;
 
     @ApiModelProperty(value = "小区ID", example = "2024022692080516", required = true)
     @NotBlank(message = "小区ID不能为空")
-    String community_id;
+    String communityId;
 
     @ApiModelProperty(value = "启用状态", example = "1", required = true)
     @NotBlank(message = "启用状态不能为空")
-    String status_cd;
+    String statusCd;
 
     @ApiModelProperty(value = "小区名称", example = "Y小区", required = true)
     @NotBlank(message = "小区名称不能为空")
-    String community_name;
+    String communityName;
 }

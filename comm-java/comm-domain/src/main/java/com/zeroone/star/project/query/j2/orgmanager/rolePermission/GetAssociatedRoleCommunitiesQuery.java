@@ -15,8 +15,6 @@ import lombok.EqualsAndHashCode;
 @Data
 @ApiModel("获取角色已关联小区查询对象")
 public class GetAssociatedRoleCommunitiesQuery extends PageQuery {
-    @ApiModelProperty(value = "商户ID", example = "400000000000000001", required = true)
-    private String storeId;
 
     @ApiModelProperty(value = "角色ID", example = "6002022082274690021", required = true)
     private String roleId;

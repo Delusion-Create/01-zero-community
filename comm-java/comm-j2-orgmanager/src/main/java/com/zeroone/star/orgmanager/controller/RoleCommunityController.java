@@ -43,7 +43,7 @@ public class RoleCommunityController implements CommunityAuthApis {
 
     @ApiOperation(value = "删除关联")
     @DeleteMapping("/deleteRoleCommunity")
-    public JsonVO<String> deleteRoleCommunity(String rcId) {
+    public JsonVO<String> deleteRoleCommunity(@RequestParam String rcId) {
         URoleCommunity roleCommunity = service.getById(rcId);
         roleCommunity.setStatusCd("1"); // 设置状态为删除
         if(service.updateById(roleCommunity)) {
