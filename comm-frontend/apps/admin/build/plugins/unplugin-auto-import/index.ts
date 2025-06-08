@@ -144,10 +144,9 @@ export default AutoImport({
 		 * 手动导入 组件内部对外暴露出来的类型
 		 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
 		 */
-		{
-			glob: "src/components/{RePureTableBar,ReDialog}/**/index.ts",
-			types: true,
-		},
+		{ glob: "src/components/RePureTableBar/**/index.ts", types: true },
+		{ glob: "src/components/ReDialog/**/index.ts", types: true },
+		{ glob: "src/components/ReTreeLineIcon/**/index.ts", types: true },
 	],
 
 	dts: "./types/auto-imports.d.ts",
