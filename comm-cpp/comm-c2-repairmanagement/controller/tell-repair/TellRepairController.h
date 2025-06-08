@@ -45,7 +45,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("tell-repair.field.tel"), ZH_WORDS_GETTER("tell-repair.default.tel"), false);
 		API_DEF_ADD_QUERY_PARAMS(String, "state", ZH_WORDS_GETTER("tell-repair.field.state"), ZH_WORDS_GETTER("tell-repair.default.state"), false);
 	}
-	ENDPOINT(API_M_GET, "/c2-repairsetting/tell-repair/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/comm-c2-repairsetting/tell-repair/query-all", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_QUERY_PARAM(tellRepairQuery, TellRepairQuery, queryParams);
 		API_HANDLER_RESP_VO(execQuery(tellRepairQuery));
@@ -58,18 +58,18 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT(API_M_POST, "/c2-repairsetting/tell-repair/add", add, BODY_DTO(TellRepairAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_POST, "/comm-c2-repairsetting/tell-repair/add", add, BODY_DTO(TellRepairAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME)
 	{
 		API_HANDLER_RESP_VO(execAdd(dto, authObject->getPayload()));
 	}
 
 	// 修改电话报修信息
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.modify"), modify, StringJsonVO::Wrapper);
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/tell-repair/modify", modify, BODY_DTO(TellRepairUpdateDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/comm-c2-repairsetting/tell-repair/modify", modify, BODY_DTO(TellRepairUpdateDTO::Wrapper, dto), execModify(dto, authObject->getPayload()));
 
 	// 删除电话报修
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("tell-repair.api.remove"), remove, ListJsonVO<String>::Wrapper);
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c2-repairsetting/tell-repair/delete", remove, BODY_DTO(List<String>, ids), execRemove(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/comm-c2-repairsetting/tell-repair/delete", remove, BODY_DTO(List<String>, ids), execRemove(ids));
 
 private:
 	TellRepairPageJsonVO::Wrapper execQuery(const TellRepairQuery::Wrapper &query);

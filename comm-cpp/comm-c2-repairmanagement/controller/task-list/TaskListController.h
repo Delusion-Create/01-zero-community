@@ -63,7 +63,7 @@ public:
             "2025-05-30 15:11:20", false);
     }
 
-    ENDPOINT(API_M_GET, "/c2-repairsetting/taskpool/task-list/query-all", queryTaskList,
+    ENDPOINT(API_M_GET, "/comm-c2-repairsetting/taskpool/task-list/query-all", queryTaskList,
         QUERIES(QueryParams, queryParams),
         API_HANDLER_AUTH_PARAME)
     {
@@ -77,7 +77,7 @@ public:
     // 定义修改接口描述
     API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("taskpool.task-list.summary-modify"), modifyTask, TaskListUpdateJsonVO::Wrapper);
     // 定义修改接口处理
-    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/taskpool/task-list/modify", modifyTask, BODY_DTO(TaskListUpdateDTO::Wrapper, dto), execModifyTask(dto));
+    API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/comm-c2-repairsetting/taskpool/task-list/modify", modifyTask, BODY_DTO(TaskListUpdateDTO::Wrapper, dto), execModifyTask(dto));
 
     /**
     * 工单池->工单列表删除接口
@@ -85,7 +85,7 @@ public:
 	// 定义删除工单接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("taskpool.task-list.summary-delete"), removeTask, TaskListDeleteJsonVO::Wrapper);
 	// 定义删除工单接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c2-repairsetting/taskpool/task-list/remove", removeTask, BODY_DTO(TaskListGetIdDTO::Wrapper, dto), execRemoveTask(dto));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/comm-c2-repairsetting/taskpool/task-list/remove", removeTask, BODY_DTO(TaskListGetIdDTO::Wrapper, dto), execRemoveTask(dto));
 
 private:
     // 声明查询工单函数

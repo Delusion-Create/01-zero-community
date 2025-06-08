@@ -24,7 +24,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "tel", ZH_WORDS_GETTER("forceback.force-back.tel"), "18909711442", false);
 	}
 	// 分页查询强制回单接口处理
-	ENDPOINT(API_M_GET, "/c2-repairsetting/force-back/force-back/query-all", queryForceBack, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/comm-c2-repairsetting/force-back/force-back/query-all", queryForceBack, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, ForceBackQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -34,7 +34,7 @@ public:
 	// 修改强制回单状态接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("forceback.force-back.summary-modify"), modifyForceBack, StringJsonVO::Wrapper);
 	// 修改强制回单状态接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c2-repairsetting/force-back/force-back/modify", modifyForceBack, BODY_DTO(ForceBackModifyDTO::Wrapper, dto), execModifyForceBack(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/comm-c2-repairsetting/force-back/force-back/modify", modifyForceBack, BODY_DTO(ForceBackModifyDTO::Wrapper, dto), execModifyForceBack(dto, authObject->getPayload()));
 
 private:
 	//  分页查询强制回单数据
