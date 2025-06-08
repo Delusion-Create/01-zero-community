@@ -14,6 +14,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -49,6 +50,7 @@ public class DataPrivilegeController implements DataPrivilegeApis {
     public JsonVO<String> addDataPrivilege(@RequestBody DataPrivilegeAddDTO addDTO) {
         DataPrivilege dataPrivilege = ms.addDtoToDo(addDTO);
         dataPrivilege.setStatusCd("0");
+        dataPrivilege.setCreateTime(LocalDateTime.now());
         if(service.save(dataPrivilege)) {
             return JsonVO.success(dataPrivilege.getDpId());
         }
