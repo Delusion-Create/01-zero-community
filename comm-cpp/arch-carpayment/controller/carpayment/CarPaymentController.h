@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef _CARPAYMENT_CONTROLLER_
 #define _CARPAYMENT_CONTROLLER_
 
@@ -6,9 +6,89 @@
 #include "../../domain/dto/carpayment/CarPaymentDTO.h"
 #include "../../domain/query/carpayment/CarPaymentQuery.h"
 #include "../../domain/vo/carpayment/CarPaymentVO.h"
+// 0 å®šä¹‰APIæ§åˆ¶å™¨ä½¿ç”¨å®
+#include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
+
+class CarPaymentController : public oatpp::web::server::api::ApiController // 1 ç»§æ‰¿æ§åˆ¶å™¨
+{
+	// 2 å®šä¹‰æ§åˆ¶å™¨è®¿é—®å…¥å£
+	API_ACCESS_DECLARE(CarPaymentController);
+	// 3 å®šä¹‰æ¥å£
+public:
+	// 3.1 å®šä¹‰æŸ¥è¯¢æ¥å£æè¿°
+	ENDPOINT_INFO(queryCarPayment) {
+		// å®šä¹‰æ¥å£æ ‡é¢˜
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("carpayment.get.summary"));
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
+		API_DEF_ADD_AUTH();
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
+		API_DEF_ADD_RSP_JSON_WRAPPER(CarPaymentPageJsonVO);
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
+		API_DEF_ADD_PAGE_PARAMS();
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_id", ZH_WORDS_GETTER("carpayment.field.payer_obj_id"), "", true);
+		
+	}
+	// 3.2 å®šä¹‰æŸ¥è¯¢æ¥å£å¤„ç†
+	ENDPOINT(API_M_GET, "/carpayment", queryCarPayment, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
+		API_HANDLER_QUERY_PARAM(userQuery, CarPaymentQuery, queryParams);
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
+		API_HANDLER_RESP_VO(execQueryCarPayment(userQuery));
+	}
+
+	
+
+	// 3.1 å®šä¹‰æ–°å¢æ¥å£æè¿°
+	ENDPOINT_INFO(addCarPayment) {
+		// å®šä¹‰æ¥å£æ ‡é¢˜
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("carpayment.post.summary"));
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
+		API_DEF_ADD_AUTH();
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+	}
+	// 3.2 å®šä¹‰æ–°å¢æ¥å£å¤„ç†
+	ENDPOINT(API_M_POST, "/carpayment", addCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
+		API_HANDLER_RESP_VO(execAddCarPayment(dto, authObject->getPayload()));
+	}
+
+	// 3.1 å®šä¹‰ä¿®æ”¹æ¥å£æè¿°
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.put.summary"), modifyCarPayment, StringJsonVO::Wrapper);
+	// 3.2 å®šä¹‰ä¿®æ”¹æ¥å£å¤„ç†
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment", modifyCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execModifyCarPayment(dto, authObject->getPayload()));
+
+	/*/ 3.1 å®šä¹‰åˆ é™¤æ¥å£æè¿°
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
+	// 3.2 å®šä¹‰åˆ é™¤æ¥å£å¤„ç†
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/carpayment", removeCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execRemoveCarPayment(dto, authObject->getPayload()));
+	*/
+
+	// åˆ é™¤åœºåœ°æ¥å£æè¿°
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
+	// å®šä¹‰åˆ é™¤æ¥å£å¤„ç†
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/carpayment", removeCarPayment, BODY_DTO(List<String>, ids), execRemoveCarPayment(ids));
 
 
-#include OATPP_CODEGEN_BEGIN(ApiController)
+	// 3.1 å®šä¹‰ç¼´è´¹æ¥å£æè¿°
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("fee.put.summary"), payCarPayment, StringJsonVO::Wrapper);
+	// 3.2 å®šä¹‰ç¼´è´¹æ¥å£å¤„ç†
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment/pay", payCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execPayCarPayment(dto, authObject->getPayload()));
+private:
+	// 3.3 æ¼”ç¤ºåˆ†é¡µæŸ¥è¯¢æ•°æ®
+	CarPaymentPageJsonVO::Wrapper execQueryCarPayment(const CarPaymentQuery::Wrapper& query);
+	// 3.3 æ¼”ç¤ºæ–°å¢æ•°æ®
+	StringJsonVO::Wrapper execAddCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 3.3 æ¼”ç¤ºä¿®æ”¹æ•°æ®
+	StringJsonVO::Wrapper execModifyCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	// 3.3 æ¼”ç¤ºåˆ é™¤æ•°æ®
+	//StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	ListJsonVO<String>::Wrapper execRemoveCarPayment(const List<String>& ids);
+	// 3.3 æ¼”ç¤ºç¼´è´¹æ•°æ®
+	StringJsonVO::Wrapper execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+};
+
 
 class CarPaymentController : public oatpp::web::server::api::ApiController
 {
@@ -16,87 +96,87 @@ class CarPaymentController : public oatpp::web::server::api::ApiController
 public:
 	// GetVehicleFee Methods
 	ENDPOINT_INFO(queryGetVehicleFeeById) {
-		// ¶¨ÒåÍ¨ÓÃÃèÊö
+		// å®šä¹‰é€šç”¨æè¿°
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetVehicleFee.query-all.summary"), GetVehicleFeeJsonVO::Wrapper);
-		// ¶¨Òå²ÎÊıÃèÊö
+		// å®šä¹‰å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
 	}
-	// 3.2 ¶¨ÒåID²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰IDæŸ¥è¯¢æ¥å£å¤„ç†
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-vehiclefee", queryGetVehicleFeeById, QUERY(String, fee_id), execQueryGetVehicleFeeById(fee_id));
 
 	// GetPaymentRecords Methods
 	ENDPOINT_INFO(queryGetPaymentRecords) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// å®šä¹‰æ¥å£æ ‡é¢˜
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("GetPaymentRecords.query-all.summary"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
 		API_DEF_ADD_RSP_JSON_WRAPPER(GetPaymentRecordsPageJsonVO);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
-		// ·ÑÓÃÏî
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
+		// è´¹ç”¨é¡¹
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
-		// ·ÑÓÃ±êÊ¶
+		// è´¹ç”¨æ ‡è¯†
 		API_DEF_ADD_QUERY_PARAMS(String, "value", ZH_WORDS_GETTER("usr.fee.value"), "value", false);
-		// ½¨ÕËÊ±¼ä
+		// å»ºè´¦æ—¶é—´
 		API_DEF_ADD_QUERY_PARAMS(String, "creat_time", ZH_WORDS_GETTER("time.filed.creatTime"), "2025-05-04 00:00:00", false);
 	}
-	// 3.2 ¶¨Òå²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰æŸ¥è¯¢æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/carpayment/query-get-payment-records", queryGetPaymentRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(userQuery, GetPaymentRecordsQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryGetPaymentRecords(userQuery));
 	}
 
 	// GetPaymentDetailedRecord Methods
-	// 3.1 ¶¨ÒåID²éÑ¯½Ó¿ÚÃèÊö
+	// 3.1 å®šä¹‰IDæŸ¥è¯¢æ¥å£æè¿°
 	ENDPOINT_INFO(queryGetPaymentDetailedRecordById) {
-		// ¶¨ÒåÍ¨ÓÃÃèÊö
+		// å®šä¹‰é€šç”¨æè¿°
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"), GetPaymentDetailedRecordJsonVO::Wrapper);
-		// ¶¨Òå²ÎÊıÃèÊö
+		// å®šä¹‰å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "detail_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
 	}
-	// 3.2 ¶¨ÒåID²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰IDæŸ¥è¯¢æ¥å£å¤„ç†
 	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-paymentdetailed-recordes", queryGetPaymentDetailedRecordById, QUERY(String, detail_id), execQueryGetPaymentDetailedRecordById(detail_id));
 
 	// GetFeeModificationRecords Methods
 	ENDPOINT_INFO(queryGetFeeModificationRecords) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// å®šä¹‰æ¥å£æ ‡é¢˜
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("GetPaymentDetailedRecord.query-all.summary"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// å®šä¹‰é»˜è®¤æˆæƒå‚æ•°ï¼ˆå¯é€‰å®šä¹‰ï¼Œå¦‚æœå®šä¹‰äº†ï¼Œä¸‹é¢ENDPOINTé‡Œé¢éœ€è¦åŠ å…¥API_HANDLER_AUTH_PARAMEï¼‰
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// å®šä¹‰å“åº”å‚æ•°æ ¼å¼
 		API_DEF_ADD_RSP_JSON_WRAPPER(GetFeeModificationRecordsPageJsonVO);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰åˆ†é¡µæŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// å®šä¹‰å…¶ä»–æŸ¥è¯¢å‚æ•°æè¿°
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
 	}
-	// 3.2 ¶¨Òå²éÑ¯½Ó¿Ú´¦Àí
+	// 3.2 å®šä¹‰æŸ¥è¯¢æ¥å£å¤„ç†
 	ENDPOINT(API_M_GET, "/carpayment/query-get-modification-records", queryGetFeeModificationRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// è§£ææŸ¥è¯¢å‚æ•°ä¸ºQueryé¢†åŸŸæ¨¡å‹
 		API_HANDLER_QUERY_PARAM(userQuery, GetFeeModificationRecordsQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// å‘¼å«æ‰§è¡Œå‡½æ•°å“åº”ç»“æœ
 		API_HANDLER_RESP_VO(execQueryGetFeeModificationRecords(userQuery));
 	}
 	
 
 private:
-	// »ñÈ¡·ÑÓÃĞŞ¸Ä¼ÇÂ¼´¦ÀíÊµÏÖ
+	// è·å–è´¹ç”¨ä¿®æ”¹è®°å½•å¤„ç†å®ç°
 	GetFeeModificationRecordsPageJsonVO::Wrapper execQueryGetFeeModificationRecords(const GetFeeModificationRecordsQuery::Wrapper& query);
 
-	// »ñÈ¡½É·ÑÏêÏ¸¼ÇÂ¼ÊµÏÖ
+	// è·å–ç¼´è´¹è¯¦ç»†è®°å½•å®ç°
 	GetPaymentDetailedRecordJsonVO::Wrapper execQueryGetPaymentDetailedRecordById(const String& id);
 
-	// »ñÈ¡½É·Ñ¼ÇÂ¼
+	// è·å–ç¼´è´¹è®°å½•
 	GetPaymentRecordsPageJsonVO::Wrapper execQueryGetPaymentRecords(const GetPaymentRecordsQuery::Wrapper& query);
 
-	// »ñÈ¡³µÁ¾·ÑÓÃÏêÇéÊµÏÖ
+	// è·å–è½¦è¾†è´¹ç”¨è¯¦æƒ…å®ç°
 	GetVehicleFeeJsonVO::Wrapper execQueryGetVehicleFeeById(const String& id);
 };
 
-// 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 å–æ¶ˆAPIæ§åˆ¶å™¨ä½¿ç”¨å®
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
 #endif // _SAMPLE_CONTROLLER_

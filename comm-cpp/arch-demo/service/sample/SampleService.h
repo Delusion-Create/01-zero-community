@@ -39,6 +39,7 @@ public:
 	bool updateData(const SampleDTO::Wrapper& dto);
 	// 通过ID删除数据
 	bool removeData(const oatpp::List<oatpp::String>& ids);
+
 };
 
 #endif // !_SAMPLE_SERVICE_
