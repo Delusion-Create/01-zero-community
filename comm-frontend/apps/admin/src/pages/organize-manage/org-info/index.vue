@@ -193,7 +193,7 @@ const columns = ref<TableColumnList>([
 		width: 80,
 	},
 	{
-		label: "操作",
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 160,
 		fixed: "right",
 		slot: "operation",
@@ -251,6 +251,9 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		label: "员工名称",
 		prop: "employeeName",
 		valueType: "input",
+		fieldProps: {
+			placeholder: "请填写员工名称",
+		},
 	},
 ]);
 
@@ -342,9 +345,15 @@ function handleDeleteEmployee(row: Employee) {
 
 					<!-- 组织操作按钮 -->
 					<div class="mb-4">
-						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddOrg">添加</el-button>
-						<el-button type="warning" :icon="useRenderIcon('ep:edit')" @click="handleEditOrg">修改</el-button>
-						<el-button type="danger" :icon="useRenderIcon('ep:delete')" @click="handleDeleteOrg">删除</el-button>
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddOrg">
+							{{ transformI18n($t("common.buttons.add")) }}
+						</el-button>
+						<el-button type="warning" :icon="useRenderIcon('ep:edit')" @click="handleEditOrg">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</el-button>
+						<el-button type="danger" :icon="useRenderIcon('ep:delete')" @click="handleDeleteOrg">
+							{{ transformI18n($t("common.buttons.del")) }}
+						</el-button>
 					</div>
 
 					<div v-loading="treeLoading" class="tree-container" :style="{ minHeight: `calc(100vh - 280px)` }">
@@ -451,8 +460,10 @@ function handleDeleteEmployee(row: Employee) {
 					<!-- 员工表格区域 -->
 					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 						<template #buttons>
-							<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc">文档</el-button>
-							<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee">关联员工</el-button>
+							<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc"> 文档 </el-button>
+							<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee">
+								关联员工
+							</el-button>
 						</template>
 
 						<template #default="{ size, dynamicColumns }">
@@ -465,8 +476,12 @@ function handleDeleteEmployee(row: Employee) {
 								@page-current-change="handleCurrentPageChange"
 							>
 								<template #operation="{ row }">
-									<el-button type="primary" @click="handleEditEmployee(row)"> 编辑 </el-button>
-									<el-button type="danger" @click="handleDeleteEmployee(row)"> 删除 </el-button>
+									<el-button type="primary" @click="handleEditEmployee(row)">
+										{{ transformI18n($t("common.buttons.edit")) }}
+									</el-button>
+									<el-button type="danger" @click="handleDeleteEmployee(row)">
+										{{ transformI18n($t("common.buttons.del")) }}
+									</el-button>
 								</template>
 							</PureTable>
 						</template>
