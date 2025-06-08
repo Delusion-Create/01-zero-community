@@ -136,6 +136,12 @@ const treeSearchOptions = {
 	searchPlaceholder: "请输入组织名称",
 };
 
+// 树组件展开折叠配置
+const treeExpansionOptions = {
+	showExpansionControl: true,
+	controlPosition: "dropdown" as const,
+};
+
 // ========== 事件处理函数 ==========
 
 // 树节点点击事件
@@ -250,6 +256,7 @@ function handleDeleteEmployee(row: Employee) {
 							:tree-data="organizationTreeData"
 							:loading="treeLoading"
 							:search-options="treeSearchOptions"
+							:expansion-options="treeExpansionOptions"
 							:default-expand-all="true"
 							@node-click="handleTreeNodeClick"
 							@selection-change="handleTreeSelectionChange"

@@ -1,5 +1,12 @@
 import { ref, computed, watch, getCurrentInstance, type Ref } from "vue";
-import type { TreeNodeWithIcon, TreeSelectEvent, TreeSearchOptions, HighlightMap, TreeExposedMethods } from "./types";
+import type {
+	TreeNodeWithIcon,
+	TreeSelectEvent,
+	TreeSearchOptions,
+	TreeExpansionOptions,
+	HighlightMap,
+	TreeExposedMethods,
+} from "./types";
 
 /**
  * ReTreeLineIcon 组合式API函数
@@ -9,6 +16,7 @@ export function useReTreeLineIcon(
 	treeData: Ref<TreeNodeWithIcon[]>,
 	options?: {
 		searchOptions?: TreeSearchOptions;
+		expansionOptions?: TreeExpansionOptions;
 		defaultExpandAll?: boolean;
 	},
 ) {
@@ -190,6 +198,9 @@ export function useReTreeLineIcon(
 		getFlatNodes,
 		findNodeByName,
 		traverseAllNodes,
+
+		// 别名方法（保持API一致性）
+		toggleExpansion: toggleRowExpansionAll,
 
 		// 对外暴露的方法
 		...exposedMethods,

@@ -46,6 +46,14 @@ export interface TreeSearchOptions {
 	searchValue?: string;
 }
 
+/** 展开折叠控制配置 */
+export interface TreeExpansionOptions {
+	/** 是否显示展开折叠控制器 */
+	showExpansionControl?: boolean;
+	/** 控制器位置 */
+	controlPosition?: "inline" | "dropdown";
+}
+
 /** 树节点高亮映射 */
 export interface HighlightMap {
 	[nodeId: string]: {
@@ -78,6 +86,8 @@ export interface TreeLineIconProps {
 	loading?: boolean;
 	/** 搜索配置 */
 	searchOptions?: TreeSearchOptions;
+	/** 展开折叠配置 */
+	expansionOptions?: TreeExpansionOptions;
 	/** 默认展开所有节点 */
 	defaultExpandAll?: boolean;
 	/** 节点属性配置 */

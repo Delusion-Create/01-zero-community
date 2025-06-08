@@ -48,13 +48,14 @@ function handleSelectionChange(node) {
 
 ## Props
 
-| 属性             | 类型               | 默认值 | 说明             |
-| ---------------- | ------------------ | ------ | ---------------- |
-| treeData         | TreeNodeWithIcon[] | []     | 树数据           |
-| loading          | boolean            | false  | 加载状态         |
-| searchOptions    | TreeSearchOptions  | -      | 搜索配置         |
-| defaultExpandAll | boolean            | true   | 默认展开所有节点 |
-| nodeKey          | string             | "id"   | 节点唯一标识字段 |
+| 属性             | 类型                 | 默认值 | 说明             |
+| ---------------- | -------------------- | ------ | ---------------- |
+| treeData         | TreeNodeWithIcon[]   | []     | 树数据           |
+| loading          | boolean              | false  | 加载状态         |
+| searchOptions    | TreeSearchOptions    | -      | 搜索配置         |
+| expansionOptions | TreeExpansionOptions | -      | 展开折叠配置     |
+| defaultExpandAll | boolean              | true   | 默认展开所有节点 |
+| nodeKey          | string               | "id"   | 节点唯一标识字段 |
 
 ## Events
 

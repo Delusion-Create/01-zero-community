@@ -10,7 +10,12 @@ import type {
 	TreeLineIconProps,
 	TreeLineIconEmits,
 	TreeSearchOptions,
+	TreeExpansionOptions,
 } from "./types";
+
+import More2Fill from "~icons/ri/more-2-fill?width=18&height=18";
+import ExpandIcon from "@/views/system/user/svg/expand.svg?component";
+import UnExpandIcon from "@/views/system/user/svg/unexpand.svg?component";
 
 // 组件Props
 const props = withDefaults(defineProps<TreeLineIconProps>(), {
@@ -26,6 +31,10 @@ const props = withDefaults(defineProps<TreeLineIconProps>(), {
 		searchPlaceholder: "请输入名称搜索",
 		searchValue: "",
 	}),
+	expansionOptions: () => ({
+		showExpansionControl: true,
+		controlPosition: "dropdown",
+	}),
 });
 
 // 组件Emits
@@ -38,6 +47,7 @@ const treeData = ref<TreeNodeWithIcon[]>(props.treeData);
 const {
 	treeRef,
 	searchValue,
+	isExpand,
 	highlightMap,
 	selectedNode,
 	defaultProps,
@@ -51,6 +61,7 @@ const {
 	findNodeByName,
 } = useReTreeLineIcon(treeData, {
 	searchOptions: props.searchOptions,
+	expansionOptions: props.expansionOptions,
 	defaultExpandAll: props.defaultExpandAll,
 });
 
@@ -75,6 +86,23 @@ const searchConfig = computed(() => ({
 	...props.searchOptions,
 }));
 
+// 展开折叠配置
+const expansionConfig = computed(() => ({
+	showExpansionControl: true,
+	controlPosition: "dropdown" as const,
+	...props.expansionOptions,
+}));
+
+// 按钮样式配置
+const buttonClass = computed(() => [
+	"h-[20px]!",
+	"text-sm!",
+	"reset-margin",
+	"text-(--el-text-color-regular)!",
+	"dark:text-white!",
+	"dark:hover:text-primary!",
+]);
+
 // 对外暴露方法
 defineExpose({
 	getSelectedNode,
@@ -88,18 +116,62 @@ defineExpose({
 
 <template>
 	<div v-loading="props.loading" class="re-tree-line-icon">
-		<!-- 搜索框 -->
-		<div v-if="searchConfig.searchable" class="search-container">
-			<el-input v-model="searchValue" :placeholder="searchConfig.searchPlaceholder" clearable>
-				<template #suffix>
-					<el-icon class="el-input__icon">
-						<IconifyIconOnline v-show="searchValue.length === 0" icon="ri:search-line" />
-					</el-icon>
-				</template>
-			</el-input>
+		<!-- 搜索框和控制按钮 -->
+		<div v-if="searchConfig.searchable || expansionConfig.showExpansionControl" class="search-container">
+			<div class="flex items-center">
+				<!-- 搜索框 -->
+				<el-input
+					v-if="searchConfig.searchable"
+					v-model="searchValue"
+					:placeholder="searchConfig.searchPlaceholder"
+					clearable
+					class="flex-1"
+				>
+					<template #suffix>
+						<el-icon class="el-input__icon">
+							<IconifyIconOnline v-show="searchValue.length === 0" icon="ri:search-line" />
+						</el-icon>
+					</template>
+				</el-input>
+
+				<!-- 展开折叠控制器 -->
+				<div v-if="expansionConfig.showExpansionControl" class="expansion-controls ml-2">
+					<!-- 下拉菜单方式 -->
+					<el-dropdown v-if="expansionConfig.controlPosition === 'dropdown'" :hide-on-click="false">
+						<More2Fill class="w-[28px] cursor-pointer" />
+						<template #dropdown>
+							<el-dropdown-menu>
+								<el-dropdown-item>
+									<el-button
+										:class="buttonClass"
+										link
+										type="primary"
+										:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
+										@click="toggleExpansion(!isExpand)"
+									>
+										{{ isExpand ? "折叠全部" : "展开全部" }}
+									</el-button>
+								</el-dropdown-item>
+							</el-dropdown-menu>
+						</template>
+					</el-dropdown>
+
+					<!-- 内联按钮方式 -->
+					<el-button
+						v-else
+						:class="buttonClass"
+						link
+						type="primary"
+						:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
+						@click="toggleExpansion(!isExpand)"
+					>
+						{{ isExpand ? "折叠全部" : "展开全部" }}
+					</el-button>
+				</div>
+			</div>
 		</div>
 
-		<el-divider v-if="searchConfig.searchable" class="!my-2" />
+		<el-divider v-if="searchConfig.searchable || expansionConfig.showExpansionControl" class="!my-2" />
 
 		<!-- 树组件 -->
 		<el-scrollbar class="tree-scroll-container">
