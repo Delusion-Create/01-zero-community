@@ -15,6 +15,6 @@
     </resultMap>
 
     <select id="selectAllLinkUrl" resultMap="BaseResultMap">
-        select id, link_url from menu where link_url is not null and link_url != '' and is_enable = 1
+        select m_id, url from m_menu where url is not null and url != '' and is_show = 1
     </select>
 </mapper>
