@@ -22,8 +22,6 @@
 #include "../ApiDeclarativeServicesHelper.h"
 #include "PdfComponent.h"
 #include "SimpleDateTimeFormat.h"
-#define excelHeightO 30		 // 表格高度的偏移量
-#define excelWidthO 100		 // 表格宽度的偏移量
 
 // 阿拉伯数字转中文
 static std::string convertCn(const oatpp::String& oatppAmount) {
@@ -180,6 +178,11 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 		int curX = 15;
 		// 表格 x 的当前位置
 		int curY = 525;
+
+		// 表格高度的偏移量
+		const int excelHeightO = 30; 
+		// 表格宽度的偏移量	
+		const int excelWidthO = 100;
 
 		// 静态消息
 		auto content = (*node)["Rpt"]["content"];
@@ -426,11 +429,10 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 
 		});
 
-
 	// 测试绘制
 	PdfComponent pdf;
 	pdf.drawWithTemplate("tpl/test.yaml", "prestore_fee", &result);
-	// 保存到文件
+	// 将二维码保存到文件
 	pdf.saveDocToFile("pdf-slip.pdf");
 	pdf.saveDocToFile("QR_Code.jpg");
 
