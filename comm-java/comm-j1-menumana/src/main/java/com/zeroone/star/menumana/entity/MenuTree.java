@@ -11,6 +11,7 @@ public class MenuTree implements Serializable {
     private String menuId;
     private String privilegeId;
     private String privilegeName;
+
     public String getMenuGroupId() {
         return menuGroupId;
     }
