@@ -87,6 +87,7 @@ private:
 	// 数据状态系信息
 	PayloadCode code;
 	// TIP：新增属性字段在后面添加即可
+	
 public:
 	PayloadDTO()
 	{
@@ -95,6 +96,7 @@ public:
 		this->sub = "";
 		this->setCode(PayloadCode::SUCCESS);
 		// 注意：新增属性字段赋值默认值在后面补充即可
+		
 	}
 	PayloadDTO(std::string _sub, int64_t _exp, std::string _username, std::list<std::string> _authorities) :
 		sub(_sub), exp(_exp), username(_username), authorities(_authorities)
@@ -118,6 +120,7 @@ public:
 	std::string getToken() const { return token; }
 	void setToken(std::string val) { token = val; }
 	// 注意：新增属性字段后需要补充getter/setter
+	
 
 	// 添加权限
 	void putAuthority(std::string authstr) { authorities.push_back(authstr); }
@@ -134,6 +137,8 @@ public:
 		// 转换id
 		obj->add_claim("id", id);
 		// TIP：新增字段在后面补充即可
+		
+
 	}
 
 	// 将jwt_object的属性转换到Payload中

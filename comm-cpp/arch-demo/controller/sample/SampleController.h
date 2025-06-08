@@ -95,6 +95,7 @@ public:
 		API_DEF_ADD_AUTH();
 		// 定义响应参数格式
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+
 	}
 	// 3.2 定义新增接口处理
 	ENDPOINT(API_M_POST, "/sample", addSample, BODY_DTO(SampleAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
