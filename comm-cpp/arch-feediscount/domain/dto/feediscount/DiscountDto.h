@@ -8,6 +8,12 @@
 class DiscountAddDTO : public oatpp::DTO {
 	DTO_INIT(DiscountAddDTO,DTO);
 
+	//折扣id discount_id
+	//小区id commutity_id
+	//创建时间 create_time
+	//vector<discount_spec_id> vector<spec_id> 
+	//等在Service层通过uuid生成
+
 	//折扣名称
 	DTO_FIELD(String,discount_name);
 	DTO_FIELD_INFO(discount_name) {
@@ -26,43 +32,24 @@ class DiscountAddDTO : public oatpp::DTO {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
 	}
 
+	//折扣说明 只有一个
+	DTO_FIELD(String, discount_desc);
+	DTO_FIELD_INFO(discount_desc) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_desc");
+	}
+
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(Vector<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(Vector<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}
 
-
-	////规格名称2
-	//DTO_FIELD(String, spec_name);
-	//DTO_FIELD_INFO(spec_name) {
-	//	info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
-	//}
-
-	////规格值2
-	//DTO_FIELD(String, spec_value);
-	//DTO_FIELD_INFO(spec_value) {
-	//	info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
-	//}
-
-
-	////规格名称3
-	//DTO_FIELD(String, spec_name);
-	//DTO_FIELD_INFO(spec_name) {
-	//	info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
-	//}
-
-	////规格值3
-	//DTO_FIELD(String, spec_value);
-	//DTO_FIELD_INFO(spec_value) {
-	//	info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
-	//}
 };
 
 class DiscountChangeDTO : public oatpp::DTO {
@@ -72,6 +59,12 @@ class DiscountChangeDTO : public oatpp::DTO {
 	DTO_FIELD(String, discount_id);
 	DTO_FIELD_INFO(discount_id) {
 		info->description = ZH_WORDS_GETTER("discount.field.all.discount_id");
+	}
+
+	//规则ID
+	DTO_FIELD(String, rule_id);
+	DTO_FIELD_INFO(rule_id) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
 	}
 
 	//折扣名称
@@ -86,20 +79,20 @@ class DiscountChangeDTO : public oatpp::DTO {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_type");
 	}
 
-	//规则ID
-	DTO_FIELD(String, rule_id);
-	DTO_FIELD_INFO(rule_id) {
-		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
+	//折扣说明 只有一个
+	DTO_FIELD(String, discount_desc);
+	DTO_FIELD_INFO(discount_desc) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.discount_desc");
 	}
 
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(Vector<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(Vector<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}
@@ -118,6 +111,11 @@ class DiscountDeleteDTO : public oatpp::DTO {
 class DiscountPageShowDTO : public oatpp::DTO {
 	DTO_INIT(DiscountPageShowDTO, DTO);
 
+	//打折ID
+	DTO_FIELD(String, discount_id);
+	DTO_FIELD_INFO(discount_id) {
+		info->description = ZH_WORDS_GETTER("discount.field.all.discount_id");
+	}
 	//折扣名称
 	DTO_FIELD(String, discount_name);
 	DTO_FIELD_INFO(discount_name) {
@@ -136,14 +134,20 @@ class DiscountPageShowDTO : public oatpp::DTO {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_id");
 	}
 
+	//规则名称
+	DTO_FIELD(String, rule_name);
+	DTO_FIELD_INFO(rule_name) {
+		info->description = ZH_WORDS_GETTER("discount.field.fee_discount.rule_name");
+	}
+
 	//规格名称1
-	DTO_FIELD(String, spec_name);
+	DTO_FIELD(Vector<String>, spec_name);
 	DTO_FIELD_INFO(spec_name) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_name");
 	}
 
 	//规格值1
-	DTO_FIELD(String, spec_value);
+	DTO_FIELD(Vector<String>, spec_value);
 	DTO_FIELD_INFO(spec_value) {
 		info->description = ZH_WORDS_GETTER("discount.field.fee_discount_spec.spec_value");
 	}

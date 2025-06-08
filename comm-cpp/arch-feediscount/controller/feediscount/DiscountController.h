@@ -59,16 +59,16 @@ public:
 
 		API_DEF_ADD_RSP_JSON_WRAPPER(DiscountPageJsonVO);
 	}
-	ENDPOINT("get", "/discount/list-discount", getDiscount, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("GET", "/discount/list-discount", getDiscount, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_QUERY_PARAM(userQuery,DiscountQuery,queryParams);
-		API_HANDLER_RESP_VO(execQueryDiscount(userQuery, authObject->getPayload()));
+		API_HANDLER_RESP_VO(execQueryDiscount(userQuery));
 	}
 
 private:
 	StringJsonVO::Wrapper execAddDiscount(const DiscountAddDTO::Wrapper& dto,const PayloadDTO& payload);
 	StringJsonVO::Wrapper execModifyDiscount(const DiscountChangeDTO::Wrapper& dto, const PayloadDTO& payload);
 	StringJsonVO::Wrapper execDeleteDiscount(const DiscountDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
-	DiscountPageJsonVO::Wrapper execQueryDiscount(const DiscountQuery::Wrapper& query, const PayloadDTO& payload);
+	DiscountPageJsonVO::Wrapper execQueryDiscount(const DiscountQuery::Wrapper& query);
 };
 
 
