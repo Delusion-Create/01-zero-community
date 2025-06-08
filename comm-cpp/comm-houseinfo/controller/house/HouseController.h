@@ -62,7 +62,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 新增交房（添加）接口处理
-	ENDPOINT(API_M_POST, "/house/home/post", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/house/add-house", addHouse, BODY_DTO(HouseAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddHouse(dto, authObject->getPayload()));
 	}
@@ -70,7 +70,7 @@ public:
 	// 定义退房（删除）接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("house.home.delete.summary"), removeHouse, ListJsonVO<String>::Wrapper);
 	// 定义退房（删除）接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/home/delete-by-house_id", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/house/delete-house-by-id", removeHouse, BODY_DTO(List<String>, ids), execRemoveHouse(ids));
 
 
 	//// 定义退房（删除）接口描述

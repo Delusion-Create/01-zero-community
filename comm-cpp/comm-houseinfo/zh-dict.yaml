@@ -16,16 +16,30 @@
    summary: 房屋编号
   name: 
    summary: 房屋名称
+  housetype:
+   summary: 房屋类型
   age: 
    summary: 户主年龄
-  area: 
+  buildArea: 
+   summary: 建筑面积
+  houseArea: 
    summary: 房屋面积
+  buliding: 
+   summary: 楼栋
+  floor:
+   summary: 房屋楼层
+  unit:
+   summary: 单元
+  state:
+   summary: 房屋状态
+  remark:
+   summary: 备注
   creattime: 
    summary: 购房时间
   post :
    summary: 交房，购入房产
   delete :
-   summary: 退房，出售房产(输入房屋编号)
+   summary: 退房，出售房产
   doorNumber:
    summary: 门牌号 
   phoneNumber:
