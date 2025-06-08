@@ -332,7 +332,7 @@ function handleDeleteEmployee(row: Employee) {
 						<el-divider class="!my-2" />
 
 						<!-- 组织树 -->
-						<el-scrollbar :height="`calc(100% - 60px)`">
+						<el-scrollbar height="calc(100vh - 350px)">
 							<el-tree
 								ref="treeRef"
 								:data="organizationTreeData"
@@ -434,17 +434,23 @@ function handleDeleteEmployee(row: Employee) {
 
 	:deep(.el-card) {
 		height: 100%;
+		display: flex;
+		flex-direction: column;
 
 		.el-card__body {
-			height: calc(100% - 60px);
+			flex: 1;
 			overflow: hidden;
+			display: flex;
+			flex-direction: column;
 		}
 	}
 }
 
 .tree-container {
-	height: calc(100% - 80px);
+	flex: 1;
 	overflow: hidden;
+	position: relative;
+	min-height: 0; /* 重要：确保 flex 子项能够正确收缩 */
 }
 
 .tree-node-content {
