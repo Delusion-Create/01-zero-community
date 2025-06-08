@@ -21,61 +21,7 @@
 #include "HouseMapper.h"
 #include <sstream>
 
-//std::string HouseDAO::queryConditionBuilder(const SampleQuery::Wrapper& query, SqlParams& params)
-//{
-//	stringstream sqlCondition;
-//	sqlCondition << " WHERE 1=1";
-//	if (query->name) {
-//
-//		sqlCondition << " AND `name`=?";
-//		SQLPARAMS_PUSH(params, "s", std::string, query->name.getValue(""));
-//	}
-//	if (query->sex) {
-//
-//		sqlCondition << " AND sex=?";
-//		SQLPARAMS_PUSH(params, "s", std::string, query->sex.getValue(""));
-//	}
-//	if (query->age) {
-//
-//		sqlCondition << " AND age=?";
-//		SQLPARAMS_PUSH(params, "i", int, query->age.getValue(0));
-//	}
-//	return sqlCondition.str();
-//}
-//
-//uint64_t HouseDAO::count(const SampleQuery::Wrapper& query)
-//{
-//	SqlParams params;
-//	string sql = "SELECT COUNT(*) FROM sample ";
-//	// 构建查询条件
-//	sql += queryConditionBuilder(query, params);
-//	// 执行查询
-//	return sqlSession->executeQueryNumerical(sql, params);
-//}
-//
-//std::list<HouseDO> HouseDAO::selectWithPage(const SampleQuery::Wrapper& query)
-//{
-//	SqlParams params;
-//	string sql = "SELECT id,name,sex,age FROM sample ";
-//	// 构建查询条件
-//	sql += queryConditionBuilder(query, params);
-//	// 构建排序语句
-//	sql += " ORDER BY IFNULL(`update_time`, `create_time`) DESC, `id` DESC ";
-//	// 构建分页条件
-//	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
-//
-//	// 执行查询
-//	HouseMapper mapper;
-//	return sqlSession->executeQuery<HouseDO>(sql, mapper, params);
-//}
-//
-//std::list<HouseDO> HouseDAO::selectByName(const string& name)
-//{
-//	string sql = "SELECT id,name,sex,age FROM sample WHERE `name` LIKE CONCAT('%',?,'%')";
-//	HouseMapper mapper;
-//	return sqlSession->executeQuery<HouseDO>(sql, mapper, "%s", name);
-//}
-//
+
 PtrHouseDO HouseDAO::selectByroomId(std::string room_id)
 {
 	string sql = "SELECT room_id FROM `building_room` WHERE `room_id`=?";
@@ -89,13 +35,10 @@ int HouseDAO::insert(const HouseDO& iObj) {
 	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%d%d%d%s%s%s", iObj.getRoomId(), iObj.getBId(), iObj.getRoomNum(), iObj.getUnitId(), iObj.getLayer(), iObj.getBuiltUpArea(), iObj.getFeeCoefficient(), iObj.getRoomArea(), iObj.getState(), iObj.getRoomType(), iObj.getRemark());
 }
 
-//int HouseDAO::update(const HouseDO& uObj) {
-//	string sql = "INSERT INTO `building_room` (`room_id`, `b_id`, `room_num`, `unit_id`, `layer`, `apartment`,`built_up_area`, `fee_coefficient`, `remark`, `create_time`, `state`,`room_type`, `room_area`, `user_id`, `community_id`) VALUES(? , ? , ? , ? , ? , ` ` , ` ` , ? , ? , ? , ? , ? , ? , ? , ` `, ` `)";
-//	return sqlSession->executeUpdate(sql, "%s%s%s%s%s%f%f%s%s%s%s%f", uObj.getRoomId(), uObj.getBId(), uObj.getRoomNum(), uObj.getUnitId(), uObj.getLayer(), uObj.getBuiltUpArea(), uObj.getFeeCoefficient(), uObj.getRemark(), uObj.getCreateTime(), uObj.getState(), uObj.getRoomType(), uObj.getRoomArea());
-//}
+
 int HouseDAO::update(const HouseDO& uObj) {
-	string sql = "UPDATE `building_room` SET `b_id`=?, `room_num`=?, `unit_id`=?, `layer`=?, `built_up_area`=?, `fee_coefficient`=?, `room_area`=?, `status_cd`=?, `room_type`=?, `remark`=?, `apartment`='10101', `user_id`='-1' WHERE `room_id`=?";
-	return sqlSession->executeUpdate(sql, "%s%s%s%s%d%d%d%s%s%s%s", uObj.getBId(), uObj.getRoomNum(), uObj.getUnitId(), uObj.getLayer(), uObj.getBuiltUpArea(), uObj.getFeeCoefficient(), uObj.getRoomArea(), uObj.getState(), uObj.getRoomType(), uObj.getRemark(), uObj.getRoomId());
+	string sql = "UPDATE `building_room` SET `room_rent`=?, `room_num`=?, `unit_id`=?, `layer`=?, `built_up_area`=?, `fee_coefficient`=?, `room_area`=?, `room_type`=?, `remark`=?, `apartment`=?, `section`=?, `user_id`='-1' WHERE `room_id`=?";
+	return sqlSession->executeUpdate(sql, "%d%s%s%s%d%d%d%s%s%s%i%s", uObj.getRoomRent(), uObj.getRoomNum(), uObj.getUnitId(), uObj.getLayer(), uObj.getBuiltUpArea(), uObj.getFeeCoefficient(), uObj.getRoomArea(), uObj.getRoomType(), uObj.getRemark(),uObj.getApartment(),uObj.getSection(), uObj.getRoomId());
 }
 
 int HouseDAO::deleteByroomId(std::string room_id)

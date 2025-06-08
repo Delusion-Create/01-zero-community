@@ -22,21 +22,21 @@
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 
-HouseDTO::Wrapper HouseService::getHouseByroom_id(const std::string& room_id)
-{
-    // 查询数据
-    HouseDAO dao;
-    auto res = dao.selectByroomId(room_id);
-
-    // 没有查询到数据
-    if (!res)
-        return nullptr;
-
-    // 查询到数据转换成DTO
-    auto dto = HouseDTO::createShared();
-	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, room_id, RoomId, b_id, BId, room_num, RoomNum, unit_id, UnitId, layer, Layer, built_up_area, BuiltUpArea, fee_coefficient, FeeCoefficient, remark, Remark, state, State, room_type, RoomType, room_area, RoomArea);
-    return dto;
-}
+//HouseDTO::Wrapper HouseService::getHouseByroom_id(const std::string& room_id)
+//{
+//    // 查询数据
+//    HouseDAO dao;
+//    auto res = dao.selectByroomId(room_id);
+//
+//    // 没有查询到数据
+//    if (!res)
+//        return nullptr;
+//
+//    // 查询到数据转换成DTO
+//    auto dto = HouseDTO::createShared();
+//	ZO_STAR_DOMAIN_DO_TO_DTO_1(dto, res, room_id, RoomId, b_id, BId, room_num, RoomNum, unit_id, UnitId, layer, Layer, built_up_area, BuiltUpArea, fee_coefficient, FeeCoefficient, remark, Remark, state, State, room_type, RoomType, room_area, RoomArea);
+//    return dto;
+//}
 
 string HouseService::saveData(const HouseAddDTO::Wrapper& dto)
 {
@@ -68,7 +68,7 @@ bool HouseService::updateData(const HouseDTO::Wrapper& dto)
     // 组装DO数据
     HouseDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(
-		data, dto, BId, b_id, RoomNum, room_num, UnitId, unit_id, Layer, layer, BuiltUpArea, built_up_area, FeeCoefficient, fee_coefficient, RoomArea, room_area, State, state, RoomType, room_type, Remark, remark, RoomId, room_id
+		data, dto, RoomRent, room_rent, RoomNum, room_num, UnitId, unit_id, Layer, layer, BuiltUpArea, built_up_area, FeeCoefficient, fee_coefficient, RoomArea, room_area,  RoomType, room_type, Remark, remark, RoomId, room_id, Apartment, apartment, Section, section
 	);
     // 设置修改人
     //data.setUpdateBy(dto->getPayload()->getUsername());

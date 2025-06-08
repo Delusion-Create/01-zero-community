@@ -30,33 +30,39 @@ class HouseAddDTO : public oatpp::DTO {
 
 	DTO_FIELD(String, b_id);                // 楼栋ID（必填）
 	DTO_FIELD_INFO(b_id) {
-		info->description = ZH_WORDS_GETTER("house.field.bid");
+		info->description = ZH_WORDS_GETTER("house.field.b_id");
+		info->required = true;
 	}
 
 	DTO_FIELD(String, room_num);            // 房号（必填）
 	DTO_FIELD_INFO(room_num) {
 		info->description = ZH_WORDS_GETTER("house.field.room_num");
+		info->required = true;
 	}
 
 	DTO_FIELD(String, unit_id);             // 单元ID（必填）
 	DTO_FIELD_INFO(unit_id) {
 		info->description = ZH_WORDS_GETTER("house.field.unit_id");
+		info->required = true;
 	}
 
 	DTO_FIELD(String, layer);               // 层数（必填）
 	DTO_FIELD_INFO(layer) {
 		info->description = ZH_WORDS_GETTER("house.field.layer");
+		info->required = true;
 	}
 
 
 	DTO_FIELD(Float64, built_up_area);      // 建筑面积（必填）
 	DTO_FIELD_INFO(built_up_area) {
 		info->description = ZH_WORDS_GETTER("house.field.built_up_area");
+		info->required = true;
 	}
 
-	DTO_FIELD(Float64, fee_coefficient);    // 算费系数（必填）
+	DTO_FIELD(Float64, fee_coefficient);    // 算费系数
 	DTO_FIELD_INFO(fee_coefficient) {
-		info->description = ZH_WORDS_GETTER("house.field.fee_coeff");
+		info->description = ZH_WORDS_GETTER("house.field.fee_coefficient");
+		
 	}
 
 	DTO_FIELD(String, remark);              // 备注（非必填）
@@ -68,35 +74,128 @@ class HouseAddDTO : public oatpp::DTO {
 	DTO_FIELD(String, state);               // 房屋状态（必填）
 	DTO_FIELD_INFO(state) {
 		info->description = ZH_WORDS_GETTER("house.field.state");
+		info->required = true;
 	}
 
 	DTO_FIELD(String, room_type);           // 房屋类型（必填）
 	DTO_FIELD_INFO(room_type) {
 		info->description = ZH_WORDS_GETTER("house.field.room_type");
+		info->required = true;
 	}
 
 	DTO_FIELD(Float64, room_area);          // 室内面积（必填）
 	DTO_FIELD_INFO(room_area) {
 		info->description = ZH_WORDS_GETTER("house.field.room_area");
+		info->required = true;
 	}
+
+	//DTO_FIELD(Int32, section);          // 房屋户型
+	//DTO_FIELD_INFO(section) {
+	//	info->description = ZH_WORDS_GETTER("house.field.section");
+	//}
+
+	//DTO_FIELD(String, apartment);          // 户型厅
+	//DTO_FIELD_INFO(apartment) {
+	//	info->description = ZH_WORDS_GETTER("house.field.apartment");
+	//}
 
 
 	// 权限验证数据（非数据库字段）
 	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
-
 /**
  * 房屋信息传输对象（含主键）
  */
-class HouseDTO : public HouseAddDTO
+class HouseDTO : public oatpp::DTO
 {
-    DTO_INIT(HouseDTO, HouseAddDTO);
+    DTO_INIT(HouseDTO, DTO);
+
+	DTO_FIELD(String, room_num);            // 房号（必填）
+	DTO_FIELD_INFO(room_num) {
+		info->description = ZH_WORDS_GETTER("house.field.room_num");
+		info->required = true;
+	}
+
+	DTO_FIELD(String, unit_id);             // 单元ID（必填）
+	DTO_FIELD_INFO(unit_id) {
+		info->description = ZH_WORDS_GETTER("house.field.unit_id");
+		info->required = true;
+	}
+
+	DTO_FIELD(String, layer);               // 层数（必填）
+	DTO_FIELD_INFO(layer) {
+		info->description = ZH_WORDS_GETTER("house.field.layer");
+		info->required = true;
+	}
+
+
+	DTO_FIELD(Float64, built_up_area);      // 建筑面积（必填）
+	DTO_FIELD_INFO(built_up_area) {
+		info->description = ZH_WORDS_GETTER("house.field.built_up_area");
+		info->required = true;
+	}
+
+	DTO_FIELD(Float64, fee_coefficient);    // 算费系数（必填）
+	DTO_FIELD_INFO(fee_coefficient) {
+		info->description = ZH_WORDS_GETTER("house.field.fee_coefficient");
+		
+	}
+
+	DTO_FIELD(String, remark);              // 备注（非必填）
+	DTO_FIELD_INFO(remark) {
+		info->description = ZH_WORDS_GETTER("house.field.remark");
+		info->required = true;
+	}
+
+
+	//DTO_FIELD(String, state);               // 房屋状态（必填）
+	//DTO_FIELD_INFO(state) {
+	//	info->description = ZH_WORDS_GETTER("house.field.state");
+	//	info->required = true;
+	//}
+
+	DTO_FIELD(String, room_type);           // 房屋类型（必填）
+	DTO_FIELD_INFO(room_type) {
+		info->description = ZH_WORDS_GETTER("house.field.room_type");
+		info->required = true;
+	}
+
+	DTO_FIELD(Float64, room_area);          // 室内面积（必填）
+	DTO_FIELD_INFO(room_area) {
+		info->description = ZH_WORDS_GETTER("house.field.room_area");
+		info->required = true;
+	}
+
+	DTO_FIELD(Int32, section);          // 房屋户型
+	DTO_FIELD_INFO(section) {
+		info->description = ZH_WORDS_GETTER("house.field.section");
+		info->required = true;
+	}
+
+	DTO_FIELD(String, apartment);          // 户型厅
+	DTO_FIELD_INFO(apartment) {
+		info->description = ZH_WORDS_GETTER("house.field.apartment");
+		info->required = true;
+	}
+	DTO_FIELD(Float64, room_rent);      // 房屋租金（必填）
+	DTO_FIELD_INFO(room_rent) {
+		info->description = ZH_WORDS_GETTER("house.field.built_up_area");
+		info->required = true;
+	}
 
     DTO_FIELD(String, room_id);             // 房屋ID（主键）
     DTO_FIELD_INFO(room_id) {
         info->description = ZH_WORDS_GETTER("house.field.room_id");
+		info->required = true;
     }
+
+	//DTO_FIELD(String, finish_time);             // 房屋ID（主
+	//DTO_FIELD_INFO(finish_time) {
+	//	info->description = ZH_WORDS_GETTER("house.field.finish_time");
+	//}
+	// 权限验证数据（非数据库字段）
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /**

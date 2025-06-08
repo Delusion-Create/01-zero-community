@@ -80,9 +80,10 @@ void Router::createSampleRouter()
 
 	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
+
 }
 #endif
 	
-	ROUTER_SIMPLE_BIND(HouseController);
 
-}
+
+
