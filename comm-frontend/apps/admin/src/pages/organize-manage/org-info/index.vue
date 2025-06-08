@@ -342,18 +342,9 @@ function handleDeleteEmployee(row: Employee) {
 
 					<!-- 组织操作按钮 -->
 					<div class="mb-4">
-						<el-button type="primary" @click="handleAddOrg">
-							<IconifyIconOnline icon="ep:plus" class="mr-1" />
-							添加
-						</el-button>
-						<el-button type="warning" @click="handleEditOrg">
-							<IconifyIconOnline icon="ep:edit" class="mr-1" />
-							修改
-						</el-button>
-						<el-button type="danger" @click="handleDeleteOrg">
-							<IconifyIconOnline icon="ep:delete" class="mr-1" />
-							删除
-						</el-button>
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddOrg">添加</el-button>
+						<el-button type="warning" :icon="useRenderIcon('ep:edit')" @click="handleEditOrg">修改</el-button>
+						<el-button type="danger" :icon="useRenderIcon('ep:delete')" @click="handleDeleteOrg">删除</el-button>
 					</div>
 
 					<div v-loading="treeLoading" class="tree-container" :style="{ minHeight: `calc(100vh - 280px)` }">
@@ -460,14 +451,8 @@ function handleDeleteEmployee(row: Employee) {
 					<!-- 员工表格区域 -->
 					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 						<template #buttons>
-							<el-button type="info" @click="handleExportDoc">
-								<IconifyIconOnline icon="ep:document" class="mr-1" />
-								文档
-							</el-button>
-							<el-button type="primary" @click="handleAddEmployee">
-								<IconifyIconOnline icon="ep:plus" class="mr-1" />
-								关联员工
-							</el-button>
+							<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc">文档</el-button>
+							<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee">关联员工</el-button>
 						</template>
 
 						<template #default="{ size, dynamicColumns }">
