@@ -389,7 +389,7 @@ function handleDeleteEmployee(row: Employee) {
 						<el-divider class="!my-2" />
 
 						<!-- 组织树 -->
-						<el-scrollbar :height="`calc(100vh - 350px)`">
+						<el-scrollbar :height="`calc(100vh - 400px)`">
 							<el-tree
 								ref="treeRef"
 								:data="organizationTreeData"
@@ -448,45 +448,37 @@ function handleDeleteEmployee(row: Employee) {
 
 			<!-- 右侧员工管理 -->
 			<el-col :span="18">
-				<div class="employee-management-container">
-					<!-- PlusSearch 搜索栏 -->
-					<PlusSearch
-						v-model="plusSearchModel"
-						:="plusSearchProps"
-						:columns="plusSearchColumns"
-						@search="handleSearch"
-					/>
+				<!-- PlusSearch 搜索栏 -->
+				<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
-					<!-- 员工表格区域 -->
-					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-						<template #buttons>
-							<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc"> 文档 </el-button>
-							<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee">
-								关联员工
-							</el-button>
-						</template>
+				<!-- 员工表格区域 -->
+				<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+					<template #buttons>
+						<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc"> 文档 </el-button>
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee"> 关联员工 </el-button>
+					</template>
 
-						<template #default="{ size, dynamicColumns }">
-							<!-- @vue-ignore -->
-							<PureTable
-								:="pureTableProps"
-								:columns="dynamicColumns"
-								:size="size"
-								@page-size-change="handlePageSizeChange"
-								@page-current-change="handleCurrentPageChange"
-							>
-								<template #operation="{ row }">
-									<el-button type="primary" @click="handleEditEmployee(row)">
-										{{ transformI18n($t("common.buttons.edit")) }}
-									</el-button>
-									<el-button type="danger" @click="handleDeleteEmployee(row)">
-										{{ transformI18n($t("common.buttons.del")) }}
-									</el-button>
-								</template>
-							</PureTable>
-						</template>
-					</PureTableBar>
-				</div>
+					<template #default="{ size, dynamicColumns }">
+						<!-- @vue-ignore -->
+						<PureTable
+							:="pureTableProps"
+							:columns="dynamicColumns"
+							:size="size"
+							@page-size-change="handlePageSizeChange"
+							@page-current-change="handleCurrentPageChange"
+						>
+							<template #operation="{ row }">
+								<el-button type="primary" @click="handleEditEmployee(row)">
+									{{ transformI18n($t("common.buttons.edit")) }}
+								</el-button>
+
+								<el-button type="danger" @click="handleDeleteEmployee(row)">
+									{{ transformI18n($t("common.buttons.del")) }}
+								</el-button>
+							</template>
+						</PureTable>
+					</template>
+				</PureTableBar>
 			</el-col>
 		</el-row>
 	</section>
@@ -494,7 +486,7 @@ function handleDeleteEmployee(row: Employee) {
 
 <style lang="scss" scoped>
 .org-info-container {
-	height: calc(100vh - 120px);
+	height: calc(100vh - 100px);
 
 	:deep(.el-card) {
 		height: 100%;
@@ -520,14 +512,7 @@ function handleDeleteEmployee(row: Employee) {
 	--el-tree-node-hover-bg-color: transparent;
 }
 
-:deep(.el-divider) {
+.tree-container :deep(.el-divider) {
 	margin: 8px 0;
-}
-
-.employee-management-container {
-	height: calc(100vh - 120px);
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
 }
 </style>
