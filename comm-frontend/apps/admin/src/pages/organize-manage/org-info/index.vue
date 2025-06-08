@@ -13,18 +13,13 @@ import { ReTreeLineIcon, type TreeNodeWithIcon, type TreeSelectEvent } from "@/c
 import { ElMessage } from "element-plus";
 import { mockOrganizationTreeData, mockEmployeeData, type OrganizationTreeNode, type Employee } from "./test-data";
 
-// 将原有数据转换为新组件需要的格式
-const organizationTreeData = ref<TreeNodeWithIcon[]>(
-	mockOrganizationTreeData.map((item) => ({
-		...item,
-		icon: item.icon || "ep:folder",
-	})),
-);
+// 组织树数据已经兼容TreeNodeWithIcon接口，直接使用
+const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
 
 // 树组件状态
 const treeRef = ref();
 const treeLoading = ref(false);
-const selectedOrgNode = ref<TreeNodeWithIcon | null>(null);
+const selectedOrgNode = ref<OrganizationTreeNode | null>(null);
 
 const employeeData = ref<Employee[]>(mockEmployeeData);
 
@@ -145,7 +140,7 @@ const treeSearchOptions = {
 
 // 树节点点击事件
 function handleTreeNodeClick(event: TreeSelectEvent) {
-	selectedOrgNode.value = event.selected ? event.node : null;
+	selectedOrgNode.value = event.selected ? (event.node as OrganizationTreeNode) : null;
 
 	// 根据选中的组织加载关联员工
 	if (selectedOrgNode.value) {
@@ -155,11 +150,11 @@ function handleTreeNodeClick(event: TreeSelectEvent) {
 
 // 树选择变化事件
 function handleTreeSelectionChange(node: TreeNodeWithIcon | null) {
-	selectedOrgNode.value = node;
+	selectedOrgNode.value = node as OrganizationTreeNode | null;
 }
 
 // 根据组织加载员工
-function loadEmployeesByOrg(org: TreeNodeWithIcon) {
+function loadEmployeesByOrg(org: OrganizationTreeNode) {
 	// 这里应该调用API获取该组织下的员工
 	console.log("加载组织员工:", org.name);
 }
