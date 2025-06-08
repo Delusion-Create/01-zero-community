@@ -20,6 +20,15 @@
 #include "Router.h"
 #include "ApiHelper.h"
 
+#include "applydiscount/ApplyDiscountRecordController.h"
+#include "applydiscount/TrackRecordController.h"
+#include"applydiscount/ApplyDiscountController.h"
+#include"carpayment/CarPaymentController.h"
+#include"contractpay/ContractpayController.h"
+#include"feediscount/DiscountController.h"
+#include"meterwater/WaterMeterController.h"
+
+
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
 #include "sample/SampleController.h"
@@ -46,25 +55,13 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
-#ifdef HTTP_SERVER_DEMO
-	createSampleRouter();
-#endif
-
 	//#TIP :系统扩展路由定义，写在这个后面
+	ROUTER_SIMPLE_BIND(ApplyDiscountRecordController);
+	ROUTER_SIMPLE_BIND(TrackRecordController);
+	ROUTER_SIMPLE_BIND(ApplyDiscountController);
+	ROUTER_SIMPLE_BIND(CarPaymentController);
+	ROUTER_SIMPLE_BIND(ContractpayController);
+	ROUTER_SIMPLE_BIND(DiscountController);
+	ROUTER_SIMPLE_BIND(WaterMeterController);
 
 }
-
-#ifdef HTTP_SERVER_DEMO
-void Router::createSampleRouter()
-{
-	// 绑定示例控制器
-	ROUTER_SIMPLE_BIND(SampleController);
-	// 绑定用户控制器
-	ROUTER_SIMPLE_BIND(UserController);
-	// 绑定文件控制器
-	ROUTER_SIMPLE_BIND(FileController);
-	
-	// 绑定WebSocket控制器
-	router->addController(WSContorller::createShared());
-}
-#endif
