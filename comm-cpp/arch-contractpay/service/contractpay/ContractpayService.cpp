@@ -131,8 +131,9 @@ GetContractcostChargeRecordPageDTO::Wrapper ContractpayService::listAll(const Co
 	// ½«DO×ª»»³ÉDTO
 	for (ContractpayDO sub : result)
 	{
-		auto dto = ContractcostChargeRecordDTO::createShared();
-		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, feeid,FeeId);
+		auto dto = ContractcostDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub,feeid,FeeId,feeobj,FeeName, chargeobj,ContractName, chargecycle, Cycle, receivable, Receivable, received, Received, chargeway, ChargeWay
+		, coststarttime, StartTime, costendtime, EndTime, chargetime, CreateTime, cashier, CashierName, statu, StateCharge, remark, Remark, payer_obj_id, PayerObjId);
 		pages->addData(dto);
 	}
 	return pages;

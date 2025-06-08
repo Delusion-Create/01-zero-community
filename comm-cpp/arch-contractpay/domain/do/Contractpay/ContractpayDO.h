@@ -188,8 +188,11 @@ class ContractpayDO {
 	CC_SYNTHESIZE(string, pay_order_id, PayOrderId);
 	//cashier_name
 	CC_SYNTHESIZE(string, cashier_name, CashierName);
-	//cashier_name
+	//×´Ì¬
 	CC_SYNTHESIZE(string, state_charge, StateCharge);
+
+	//contarct±í
+	CC_SYNTHESIZE(string, contract_name, ContractName);
 public:
 	ContractpayDO() {
 		// pay_fee_configÏà¹Ø×Ö¶Î

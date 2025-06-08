@@ -59,6 +59,7 @@ contractcost:
   choosestarttime: 请选择开始的时间
   chooseendtime: 请选择结束的时间
   casher: 收银员名字
+  statu: 状态
  change: 
   createtime: 建账时间
   needchargetime: 应收开始时间

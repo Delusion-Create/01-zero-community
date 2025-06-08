@@ -80,8 +80,9 @@ public: // 定义接口
 		// 定义分页查询参数描述
 		API_DEF_ADD_PAGE_PARAMS();
 		// 定义其他查询参数描述
-		API_DEF_ADD_QUERY_PARAMS(String, "start-time", ZH_WORDS_GETTER("contractpay.get.start"), "", false);
-		API_DEF_ADD_QUERY_PARAMS(String, "end-time", ZH_WORDS_GETTER("contractpay.get.end"), "", false);
+		/*API_DEF_ADD_QUERY_PARAMS(String, "start-time", ZH_WORDS_GETTER("contractpay.get.start"), "", false);
+		API_DEF_ADD_QUERY_PARAMS(String, "end-time", ZH_WORDS_GETTER("contractpay.get.end"), "", false);*/
+		API_DEF_ADD_QUERY_PARAMS(String, "payer_obj_id", ZH_WORDS_GETTER("contractpay.newfield.payer_obj_id"), "", true);
 	}
 	// 6.2查询接口端点
 	ENDPOINT(API_M_GET, "/contractpay/contractpay-query-page", queryContractpayRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {

@@ -16,9 +16,9 @@ inline std::string ContractpayDAO::queryConditionBuilder(const ContractpayQuery:
 inline std::string ContractpayDAO::queryConditionBuilder(const ContractpayRecordQuery::Wrapper& query, SqlParams& params) {
 	stringstream sqlCondition;
 	sqlCondition << " WHERE 1=1 ";
-	if (query->costid) {
-		sqlCondition << "AND fee_id = ?";
-		SQLPARAMS_PUSH(params, "s", std::string, query->costid.getValue(""));
+	if (query->payer_obj_id) {
+		sqlCondition << "AND payer_obj_id = ?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->payer_obj_id.getValue(""));
 	}
 	return sqlCondition.str();
 }
@@ -151,7 +151,7 @@ int ContractpayDAO::insertcharge(const ContractpayDO& iObj) {
 
 uint64_t ContractpayDAO::count(const ContractpayRecordQuery::Wrapper& query) {
 	SqlParams params;
-	string sql = "SELECT COUNT(*) FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	string sql = "SELECT COUNT(*) FROM pay_fee pf JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id AND pf.state='2009001' AND pfd.status_cd = '0' ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 执行查询
@@ -160,7 +160,7 @@ uint64_t ContractpayDAO::count(const ContractpayRecordQuery::Wrapper& query) {
 
 std::list<ContractpayDO> ContractpayDAO::selectWithPage(const ContractpayRecordQuery::Wrapper& query) {
 	SqlParams params;
-	string sql = "SELECT pfc.fee_name, pf.fee_flag, pf.fee_type_cd, pfc.additional_amount, pf.create_time, pf.start_time, pf.end_time, pfc.square_price, pf.state FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id AND pf.status_cd = '0' AND pfc.status_cd = '0' ";
+	string sql = "SELECT pf.fee_id,pfc.fee_name,c.contract_name,pfd.cycles,pfd.receivable_amount,pfd.received_amount,pfd.prime_rate,pfd.start_time,pfd.end_time,pfd.create_time,pfd.cashier_name,pfd.status_cd,pfd.remark,pf.payer_obj_id FROM pay_fee pf JOIN pay_fee_config pfc ON pf.config_id = pfc.config_id JOIN pay_fee_detail pfd ON pfd.fee_id = pf.fee_id JOIN contract c ON pf.payer_obj_id=c.contract_id ";
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
 	// 构建排序语句                             
@@ -169,7 +169,7 @@ std::list<ContractpayDO> ContractpayDAO::selectWithPage(const ContractpayRecordQ
 	sql += " LIMIT " + std::to_string(((query->pageIndex - 1) * query->pageSize)) + "," + std::to_string(query->pageSize);
 
 	// 执行查询
-	ContractpayMapper mapper;
+	ContractpayRecordMapper mapper;
 	return sqlSession->executeQuery<ContractpayDO>(sql, mapper, params);
 }
 

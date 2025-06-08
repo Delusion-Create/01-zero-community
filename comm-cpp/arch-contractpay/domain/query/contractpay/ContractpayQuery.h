@@ -38,33 +38,33 @@ class ContractpayQuery : public PageQuery {
 class ContractpayRecordQuery : public PageQuery {
 	DTO_INIT(ContractpayRecordQuery, PageQuery);
 	//费用id
-	API_DTO_FIELD_DEFAULT(String, costid, ZH_WORDS_GETTER("contractcost.charge.costid"));
+	API_DTO_FIELD_DEFAULT(String, feeid, ZH_WORDS_GETTER("contractcost.charge.feeid"));
 	// 费用项目
-	API_DTO_FIELD_DEFAULT(String, costobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
-	// 费用类型
-	API_DTO_FIELD_DEFAULT(String, costtype, ZH_WORDS_GETTER("contractcost.charge.costtype"));
-	// 计费起始时间
-	API_DTO_FIELD_DEFAULT(String, coststarttime, ZH_WORDS_GETTER("contractcost.charge.coststarttime"));
-	// 缴费时间
-	API_DTO_FIELD_DEFAULT(String, chargetime, ZH_WORDS_GETTER("contractcost.charge.chargetime"));
+	API_DTO_FIELD_DEFAULT(String, feeobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
+	// 收费对象
+	API_DTO_FIELD_DEFAULT(String, chargeobj, ZH_WORDS_GETTER("contractcost.charge.chargeobj"));
 	// 缴费周期
 	API_DTO_FIELD_DEFAULT(String, chargecycle, ZH_WORDS_GETTER("contractcost.charge.chargecycle"));
-	// 备注
-	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("contractcost.charge.remark"));
-	// 面积
-	API_DTO_FIELD_DEFAULT(Int32, area, ZH_WORDS_GETTER("contractcost.charge.area"));
-	//单价
-	API_DTO_FIELD_DEFAULT(Int32, unitprice, ZH_WORDS_GETTER("contractcost.charge.unitprice"));
-	//附加费
-	API_DTO_FIELD_DEFAULT(Int32, extra, ZH_WORDS_GETTER("contractcost.charge.extra"));
 	//应收款
 	API_DTO_FIELD_DEFAULT(String, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
-	//支付方式
-	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
 	//实收款
 	API_DTO_FIELD_DEFAULT(String, received, ZH_WORDS_GETTER("contractcost.charge.received"));
-	//应缴金额
-	API_DTO_FIELD_DEFAULT(String, payable, ZH_WORDS_GETTER("contractcost.charge.payable"));
+	//支付方式
+	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
+	// 计费起始时间
+	API_DTO_FIELD_DEFAULT(String, coststarttime, ZH_WORDS_GETTER("contractcost.charge.coststarttime"));
+	// 计费起始时间
+	API_DTO_FIELD_DEFAULT(String, costendtime, ZH_WORDS_GETTER("contractcost.charge.costendtime"));
+	// 缴费时间
+	API_DTO_FIELD_DEFAULT(String, chargetime, ZH_WORDS_GETTER("contractcost.charge.chargetime"));
+	//收银员名字
+	API_DTO_FIELD_DEFAULT(String, cashier, ZH_WORDS_GETTER("contractcost.charge.received"));
+	//状态
+	API_DTO_FIELD_DEFAULT(String, statu, ZH_WORDS_GETTER("contractcost.charge.statu"));
+	// 备注
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("contractcost.charge.remark"));
+	// 付款方id，即合同id
+	API_DTO_FIELD_DEFAULT(String, payer_obj_id, ZH_WORDS_GETTER("contractpay.newfield.payer_obj_id"));
 };
 
 #include OATPP_CODEGEN_END(DTO)

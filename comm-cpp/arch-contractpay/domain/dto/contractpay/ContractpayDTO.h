@@ -153,13 +153,53 @@ class ContractcostChargeRecordDTO : public ContractcostChargeDTO
 	API_DTO_FIELD_DEFAULT(String, chooseendtime, ZH_WORDS_GETTER("contractcost.charge.chooseendtime"));
 
 };
+/**
+ * 获取合同缴费记录传输模型
+ */
+class ContractcostDTO : public oatpp::DTO
+{
+	//定义初始化
+	DTO_INIT(ContractcostDTO, DTO);
+	//费用id
+	API_DTO_FIELD_DEFAULT(String, feeid, ZH_WORDS_GETTER("contractcost.charge.feeid"));
+	// 费用项目
+	API_DTO_FIELD_DEFAULT(String, feeobj, ZH_WORDS_GETTER("contractcost.charge.costobj"));
+	// 收费对象
+	API_DTO_FIELD_DEFAULT(String, chargeobj, ZH_WORDS_GETTER("contractcost.charge.chargeobj"));
+	// 缴费周期
+	API_DTO_FIELD_DEFAULT(String, chargecycle, ZH_WORDS_GETTER("contractcost.charge.chargecycle"));
+	//应收款
+	API_DTO_FIELD_DEFAULT(String, receivable, ZH_WORDS_GETTER("contractcost.charge.receivable"));
+	//实收款
+	API_DTO_FIELD_DEFAULT(String, received, ZH_WORDS_GETTER("contractcost.charge.received"));
+	//支付方式
+	API_DTO_FIELD_DEFAULT(String, chargeway, ZH_WORDS_GETTER("contractcost.charge.chargeway"));
+	// 计费起始时间
+	API_DTO_FIELD_DEFAULT(String, coststarttime, ZH_WORDS_GETTER("contractcost.charge.coststarttime"));
+	// 计费起始时间
+	API_DTO_FIELD_DEFAULT(String, costendtime, ZH_WORDS_GETTER("contractcost.charge.costendtime"));
+	// 缴费时间
+	API_DTO_FIELD_DEFAULT(String, chargetime, ZH_WORDS_GETTER("contractcost.charge.chargetime"));
+	//收银员名字
+	API_DTO_FIELD_DEFAULT(String, cashier, ZH_WORDS_GETTER("contractcost.charge.received"));
+	//状态
+	API_DTO_FIELD_DEFAULT(String, statu, ZH_WORDS_GETTER("contractcost.charge.statu"));
+	// 备注
+	API_DTO_FIELD_DEFAULT(String, remark, ZH_WORDS_GETTER("contractcost.charge.remark"));
+	// 付款方id，即合同id
+	API_DTO_FIELD_DEFAULT(String, payer_obj_id, ZH_WORDS_GETTER("contractpay.newfield.payer_obj_id"));
+
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
+
+};
 
 /**
  * 获取合同缴费记录（条件 + 分页）
  */
-class GetContractcostChargeRecordPageDTO : public PageDTO<ContractcostChargeDTO::Wrapper>
+class GetContractcostChargeRecordPageDTO : public PageDTO<ContractcostDTO::Wrapper>
 {
-	DTO_INIT(GetContractcostChargeRecordPageDTO, PageDTO<ContractcostChargeDTO::Wrapper>);
+	DTO_INIT(GetContractcostChargeRecordPageDTO, PageDTO<ContractcostDTO::Wrapper>);
 };
 
 #include OATPP_CODEGEN_END(DTO)
