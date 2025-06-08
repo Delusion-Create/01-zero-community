@@ -278,7 +278,7 @@ function handleDeleteEmployee(row: Employee) {
 	<section class="org-info-container">
 		<el-row :gutter="20" class="h-full">
 			<!-- 左侧组织树 -->
-			<el-col :span="6">
+			<el-col :span="6" class="left-content">
 				<el-card shadow="never" class="h-full">
 					<template #header>
 						<div class="card-header flex items-center justify-between">
@@ -444,32 +444,36 @@ function handleDeleteEmployee(row: Employee) {
 			flex-direction: column;
 		}
 	}
-}
 
-.tree-container {
-	flex: 1;
-	overflow: hidden;
-	position: relative;
-	min-height: 0; /* 重要：确保 flex 子项能够正确收缩 */
-}
+	.left-content {
+		height: 100%;
 
-.tree-node-content {
-	width: 100%;
-	padding: 2px 4px;
+		.tree-container {
+			flex: 1;
+			overflow: hidden;
+			position: relative;
+			min-height: 0; /* 重要：确保 flex 子项能够正确收缩 */
+
+			:deep(.el-divider) {
+				margin: 8px 0;
+			}
+
+			.tree-node-content {
+				width: 100%;
+				padding: 2px 4px;
+			}
+		}
+	}
+
+	.right-content {
+		height: 100%;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
 }
 
 :deep(.el-tree) {
 	--el-tree-node-hover-bg-color: transparent;
-}
-
-.tree-container :deep(.el-divider) {
-	margin: 8px 0;
-}
-
-.right-content {
-	height: 100%;
-	overflow: hidden;
-	display: flex;
-	flex-direction: column;
 }
 </style>
