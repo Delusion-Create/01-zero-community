@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import { ref, computed, watchEffect } from "vue";
+import { ref, computed, watchEffect, watch, getCurrentInstance } from "vue";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import ElTreeLine from "@/components/ReTreeLine";
 import { IconifyIconOnline } from "@/components/ReIcon";
-import { useReTreeLineIcon } from "./use-re-tree-line-icon";
 import type {
 	TreeNodeWithIcon,
 	TreeSelectEvent,
@@ -11,6 +10,7 @@ import type {
 	TreeLineIconEmits,
 	TreeSearchOptions,
 	TreeExpansionOptions,
+	HighlightMap,
 } from "./types";
 
 import More2Fill from "~icons/ri/more-2-fill?width=18&height=18";
@@ -40,45 +40,144 @@ const props = withDefaults(defineProps<TreeLineIconProps>(), {
 // 组件Emits
 const emit = defineEmits<TreeLineIconEmits>();
 
-// 响应式树数据
+// ========== 内部状态管理 ==========
+const { proxy } = getCurrentInstance();
+const treeRef = ref();
 const treeData = ref<TreeNodeWithIcon[]>(props.treeData);
+const searchValue = ref(props.searchOptions?.searchValue || "");
+const isExpand = ref(props.defaultExpandAll);
+const highlightMap = ref<HighlightMap>({});
+const selectedNode = ref<TreeNodeWithIcon | null>(null);
 
-// 使用组合式API
-const {
-	treeRef,
-	searchValue,
-	isExpand,
-	highlightMap,
-	selectedNode,
-	defaultProps,
-	filterNode,
-	handleNodeClick,
-	getSelectedNode,
-	toggleExpansion,
-	searchNodes,
-	resetTree,
-	getFlatNodes,
-	findNodeByName,
-} = useReTreeLineIcon(treeData, {
-	searchOptions: props.searchOptions,
-	expansionOptions: props.expansionOptions,
-	defaultExpandAll: props.defaultExpandAll,
-});
+// 默认属性配置
+const defaultProps = {
+	children: "children",
+	label: "name",
+};
 
+// ========== 核心方法 ==========
+
+/**
+ * 树节点过滤函数
+ */
+const filterNode = (value: string, data: TreeNodeWithIcon) => {
+	if (!value) return true;
+	return data.name.includes(value);
+};
+
+/**
+ * 节点点击事件处理
+ */
+function handleNodeClick(value: TreeNodeWithIcon & { $treeNodeId: string }) {
+	const nodeId = value.$treeNodeId;
+
+	// 更新高亮状态
+	highlightMap.value[nodeId] = highlightMap.value[nodeId]?.highlight
+		? Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
+				highlight: false,
+			})
+		: Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
+				highlight: true,
+			});
+
+	// 清除其他节点的高亮状态
+	Object.values(highlightMap.value).forEach((v: any) => {
+		if (v.id !== nodeId) {
+			v.highlight = false;
+		}
+	});
+
+	// 设置选中的节点
+	selectedNode.value = highlightMap.value[nodeId]?.highlight ? value : null;
+
+	const event: TreeSelectEvent = {
+		node: value,
+		selected: highlightMap.value[nodeId]?.highlight || false,
+		$treeNodeId: nodeId,
+	};
+
+	// 触发事件
+	emit("node-click", event);
+	emit("selection-change", event.selected ? event.node : null);
+
+	return event;
+}
+
+/**
+ * 展开/折叠所有节点
+ */
+function toggleRowExpansionAll(status: boolean) {
+	isExpand.value = status;
+	const nodes = treeRef.value?.store._getAllNodes() || [];
+	for (let i = 0; i < nodes.length; i++) {
+		nodes[i].expanded = status;
+	}
+}
+
+/**
+ * 重置树状态
+ */
+function resetTree() {
+	highlightMap.value = {};
+	searchValue.value = "";
+	selectedNode.value = null;
+	toggleRowExpansionAll(true);
+}
+
+/**
+ * 搜索节点
+ */
+function searchNodes(keyword: string) {
+	searchValue.value = keyword;
+	treeRef.value?.filter(keyword);
+}
+
+/**
+ * 获取当前选中的节点
+ */
+function getSelectedNode(): TreeNodeWithIcon | null {
+	return selectedNode.value;
+}
+
+/**
+ * 扁平化树数据
+ */
+function getFlatNodes(): TreeNodeWithIcon[] {
+	const flatNodes: TreeNodeWithIcon[] = [];
+
+	function traverse(nodes: TreeNodeWithIcon[]) {
+		nodes.forEach((node) => {
+			flatNodes.push(node);
+			if (node.children && node.children.length > 0) {
+				traverse(node.children);
+			}
+		});
+	}
+
+	traverse(treeData.value);
+	return flatNodes;
+}
+
+/**
+ * 根据名称查找节点
+ */
+function findNodeByName(name: string): TreeNodeWithIcon | null {
+	const flatNodes = getFlatNodes();
+	return flatNodes.find((node) => node.name === name) || null;
+}
+
+// ========== 监听器 ==========
 // 监听props变化更新内部数据
 watchEffect(() => {
 	treeData.value = props.treeData;
 });
 
-// 处理节点点击
-function onNodeClick(value: TreeNodeWithIcon & { $treeNodeId: string }) {
-	const event = handleNodeClick(value);
+// 监听搜索值变化
+watch(searchValue, (val) => {
+	treeRef.value?.filter(val);
+});
 
-	// 触发事件
-	emit("node-click", event);
-	emit("selection-change", event.selected ? event.node : null);
-}
-
+// ========== 计算属性 ==========
 // 搜索配置
 const searchConfig = computed(() => ({
 	searchable: true,
@@ -106,7 +205,7 @@ const buttonClass = computed(() => [
 // 对外暴露方法
 defineExpose({
 	getSelectedNode,
-	toggleExpansion,
+	toggleExpansion: toggleRowExpansionAll,
 	searchNodes,
 	resetTree,
 	getFlatNodes,
@@ -147,7 +246,7 @@ defineExpose({
 										link
 										type="primary"
 										:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
-										@click="toggleExpansion(!isExpand)"
+										@click="toggleRowExpansionAll(!isExpand)"
 									>
 										{{ isExpand ? "折叠全部" : "展开全部" }}
 									</el-button>
@@ -163,7 +262,7 @@ defineExpose({
 						link
 						type="primary"
 						:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
-						@click="toggleExpansion(!isExpand)"
+						@click="toggleRowExpansionAll(!isExpand)"
 					>
 						{{ isExpand ? "折叠全部" : "展开全部" }}
 					</el-button>
@@ -183,7 +282,7 @@ defineExpose({
 				:default-expand-all="props.defaultExpandAll"
 				:expand-on-click-node="false"
 				:filter-node-method="filterNode"
-				@node-click="onNodeClick"
+				@node-click="handleNodeClick"
 			>
 				<template #default="{ node, data }">
 					<div

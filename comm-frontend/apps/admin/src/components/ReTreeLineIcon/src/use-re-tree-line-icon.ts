@@ -1,4 +1,4 @@
-import { ref, computed, watch, getCurrentInstance, type Ref } from "vue";
+import { ref, computed, watch, readonly, getCurrentInstance, type Ref } from "vue";
 import type {
 	TreeNodeWithIcon,
 	TreeSelectEvent,
@@ -6,203 +6,224 @@ import type {
 	TreeExpansionOptions,
 	HighlightMap,
 	TreeExposedMethods,
+	ReTreeLineIconInstance,
 } from "./types";
 
 /**
- * ReTreeLineIcon 组合式API函数
- * 封装树组件的核心逻辑和状态管理
+ * ReTreeLineIcon 组合式API
+ * 用于从组件实例中获取树相关的状态和方法
+ * @param treeComponentRef - ReTreeLineIcon 组件实例的ref
+ * @param options - 配置选项
  */
 export function useReTreeLineIcon(
-	treeData: Ref<TreeNodeWithIcon[]>,
+	treeComponentRef: Ref<ReTreeLineIconInstance | null>,
 	options?: {
-		searchOptions?: TreeSearchOptions;
-		expansionOptions?: TreeExpansionOptions;
-		defaultExpandAll?: boolean;
+		watchSelection?: boolean; // 是否监听选择变化
+		autoSearch?: boolean; // 是否自动搜索
 	},
 ) {
-	const { proxy } = getCurrentInstance();
+	const defaultOptions = {
+		watchSelection: true,
+		autoSearch: true,
+		...options,
+	};
 
-	// 树组件引用
-	const treeRef = ref();
-
-	// 搜索相关状态
-	const searchValue = ref(options?.searchOptions?.searchValue || "");
-
-	// 展开状态
-	const isExpand = ref(options?.defaultExpandAll ?? true);
-
-	// 节点高亮映射
-	const highlightMap = ref<HighlightMap>({});
-
-	// 当前选中的节点
+	// ========== 响应式状态 ==========
 	const selectedNode = ref<TreeNodeWithIcon | null>(null);
+	const searchKeyword = ref("");
+	const isExpanded = ref(true);
 
-	// 默认属性配置
-	const defaultProps = {
-		children: "children",
-		label: "name",
-	};
+	// ========== 计算属性 ==========
+	const hasSelection = computed(() => selectedNode.value !== null);
+	const selectedNodeId = computed(() => selectedNode.value?.id || null);
+	const selectedNodeName = computed(() => selectedNode.value?.name || "");
 
-	/**
-	 * 树节点过滤函数
-	 */
-	const filterNode = (value: string, data: TreeNodeWithIcon) => {
-		if (!value) return true;
-		return data.name.includes(value);
-	};
+	// ========== 组件实例方法代理 ==========
 
 	/**
-	 * 节点点击事件处理
+	 * 获取当前选中的节点
 	 */
-	function handleNodeClick(value: TreeNodeWithIcon & { $treeNodeId: string }) {
-		const nodeId = value.$treeNodeId;
-
-		// 更新高亮状态
-		highlightMap.value[nodeId] = highlightMap.value[nodeId]?.highlight
-			? Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
-					highlight: false,
-				})
-			: Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
-					highlight: true,
-				});
-
-		// 清除其他节点的高亮状态
-		Object.values(highlightMap.value).forEach((v: any) => {
-			if (v.id !== nodeId) {
-				v.highlight = false;
-			}
-		});
-
-		// 设置选中的节点
-		selectedNode.value = highlightMap.value[nodeId]?.highlight ? value : null;
-
-		return {
-			node: value,
-			selected: highlightMap.value[nodeId]?.highlight || false,
-			$treeNodeId: nodeId,
-		} as TreeSelectEvent;
+	function getSelectedNode(): TreeNodeWithIcon | null {
+		if (treeComponentRef.value) {
+			return treeComponentRef.value.getSelectedNode();
+		}
+		return selectedNode.value;
 	}
 
 	/**
-	 * 展开/折叠所有节点
+	 * 切换展开状态
 	 */
-	function toggleRowExpansionAll(status: boolean) {
-		isExpand.value = status;
-		const nodes = treeRef.value?.store._getAllNodes() || [];
-		for (let i = 0; i < nodes.length; i++) {
-			nodes[i].expanded = status;
+	function toggleExpansion(expand?: boolean): void {
+		if (treeComponentRef.value) {
+			const targetState = expand ?? !isExpanded.value;
+			treeComponentRef.value.toggleExpansion(targetState);
+			isExpanded.value = targetState;
+		}
+	}
+
+	/**
+	 * 搜索节点
+	 */
+	function searchNodes(keyword: string): void {
+		if (treeComponentRef.value) {
+			treeComponentRef.value.searchNodes(keyword);
+			searchKeyword.value = keyword;
 		}
 	}
 
 	/**
 	 * 重置树状态
 	 */
-	function resetTree() {
-		highlightMap.value = {};
-		searchValue.value = "";
-		selectedNode.value = null;
-		toggleRowExpansionAll(true);
+	function resetTree(): void {
+		if (treeComponentRef.value) {
+			treeComponentRef.value.resetTree();
+			selectedNode.value = null;
+			searchKeyword.value = "";
+			isExpanded.value = true;
+		}
 	}
 
 	/**
-	 * 搜索节点
-	 */
-	function searchNodes(keyword: string) {
-		searchValue.value = keyword;
-		treeRef.value?.filter(keyword);
-	}
-
-	/**
-	 * 获取当前选中的节点
-	 */
-	function getSelectedNode(): TreeNodeWithIcon | null {
-		return selectedNode.value;
-	}
-
-	/**
-	 * 扁平化树数据
+	 * 获取扁平化的节点列表
 	 */
 	function getFlatNodes(): TreeNodeWithIcon[] {
-		const flatNodes: TreeNodeWithIcon[] = [];
-
-		function traverse(nodes: TreeNodeWithIcon[]) {
-			nodes.forEach((node) => {
-				flatNodes.push(node);
-				if (node.children && node.children.length > 0) {
-					traverse(node.children);
-				}
-			});
+		if (treeComponentRef.value) {
+			return treeComponentRef.value.getFlatNodes();
 		}
-
-		traverse(treeData.value);
-		return flatNodes;
+		return [];
 	}
 
 	/**
 	 * 根据名称查找节点
 	 */
 	function findNodeByName(name: string): TreeNodeWithIcon | null {
-		const flatNodes = getFlatNodes();
-		return flatNodes.find((node) => node.name === name) || null;
+		if (treeComponentRef.value) {
+			return treeComponentRef.value.findNodeByName(name);
+		}
+		return null;
 	}
 
 	/**
-	 * 遍历并设置树的全部节点
+	 * 根据ID查找节点
 	 */
-	function traverseAllNodes(callback: (node: TreeNodeWithIcon) => void) {
-		function traverse(nodes: TreeNodeWithIcon[]) {
-			nodes.forEach((node) => {
-				callback(node);
-				if (node.children && node.children.length > 0) {
-					traverse(node.children);
-				}
-			});
-		}
-
-		traverse(treeData.value);
+	function findNodeById(id: string | number): TreeNodeWithIcon | null {
+		const flatNodes = getFlatNodes();
+		return flatNodes.find((node) => node.id === id) || null;
 	}
 
-	// 监听搜索值变化
-	watch(searchValue, (val) => {
-		treeRef.value?.filter(val);
-	});
+	/**
+	 * 选择指定节点
+	 */
+	function selectNode(nodeId: string | number): void {
+		const node = findNodeById(nodeId);
+		if (node) {
+			selectedNode.value = node;
+		}
+	}
 
-	// 对外暴露的方法
-	const exposedMethods: TreeExposedMethods = {
-		getSelectedNode,
-		toggleExpansion: toggleRowExpansionAll,
-		searchNodes,
-		resetTree,
-		getFlatNodes,
-		findNodeByName,
-	};
+	/**
+	 * 取消选择
+	 */
+	function clearSelection(): void {
+		selectedNode.value = null;
+	}
 
+	/**
+	 * 刷新选中状态（从组件实例同步）
+	 */
+	function refreshSelection(): void {
+		selectedNode.value = getSelectedNode();
+	}
+
+	// ========== 高级功能 ==========
+
+	/**
+	 * 展开到指定节点
+	 */
+	function expandToNode(nodeId: string | number): void {
+		const node = findNodeById(nodeId);
+		if (node && treeComponentRef.value) {
+			// 这里可以扩展实现展开路径的逻辑
+			selectNode(nodeId);
+		}
+	}
+
+	/**
+	 * 获取选中节点的完整路径
+	 */
+	function getSelectionPath(): TreeNodeWithIcon[] {
+		if (!selectedNode.value) return [];
+
+		const flatNodes = getFlatNodes();
+		const path: TreeNodeWithIcon[] = [];
+		let currentNode = selectedNode.value;
+
+		// 简化版路径查找，实际可以更复杂
+		path.unshift(currentNode);
+		return path;
+	}
+
+	// ========== 监听器 ==========
+	if (defaultOptions.watchSelection) {
+		watch(selectedNode, (newNode, oldNode) => {
+			if (newNode !== oldNode) {
+				// 可以在这里触发自定义事件或回调
+				console.log("选中节点变化:", { from: oldNode?.name, to: newNode?.name });
+			}
+		});
+	}
+
+	if (defaultOptions.autoSearch) {
+		watch(searchKeyword, (keyword) => {
+			if (keyword.trim()) {
+				searchNodes(keyword);
+			}
+		});
+	}
+
+	// ========== 生命周期钩子 ==========
+	function onMounted(): void {
+		// 组件挂载后的初始化逻辑
+		refreshSelection();
+	}
+
+	function onUnmounted(): void {
+		// 组件卸载前的清理逻辑
+		clearSelection();
+	}
+
+	// ========== 返回API ==========
 	return {
 		// 响应式状态
-		treeRef,
-		searchValue,
-		isExpand,
-		highlightMap,
-		selectedNode,
-		defaultProps,
+		selectedNode: readonly(selectedNode),
+		searchKeyword: readonly(searchKeyword),
+		isExpanded: readonly(isExpanded),
 
 		// 计算属性
+		hasSelection,
+		selectedNodeId,
+		selectedNodeName,
 
-		// 方法
-		filterNode,
-		handleNodeClick,
-		toggleRowExpansionAll,
-		resetTree,
-		searchNodes,
+		// 基础方法
 		getSelectedNode,
+		selectNode,
+		clearSelection,
+		refreshSelection,
+
+		// 树操作方法
+		toggleExpansion,
+		searchNodes,
+		resetTree,
 		getFlatNodes,
 		findNodeByName,
-		traverseAllNodes,
+		findNodeById,
 
-		// 别名方法（保持API一致性）
-		toggleExpansion: toggleRowExpansionAll,
+		// 高级功能
+		expandToNode,
+		getSelectionPath,
 
-		// 对外暴露的方法
-		...exposedMethods,
+		// 生命周期
+		onMounted,
+		onUnmounted,
 	};
 }

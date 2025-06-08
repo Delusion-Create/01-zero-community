@@ -78,6 +78,14 @@ export interface TreeExposedMethods {
 	findNodeByName: (name: string) => TreeNodeWithIcon | null;
 }
 
+/** ReTreeLineIcon 组件实例类型 */
+export interface ReTreeLineIconInstance extends TreeExposedMethods {
+	/** 组件的$el元素 */
+	$el?: HTMLElement;
+	/** 其他Vue组件实例属性 */
+	[key: string]: any;
+}
+
 /** 树组件Props */
 export interface TreeLineIconProps {
 	/** 树数据 */

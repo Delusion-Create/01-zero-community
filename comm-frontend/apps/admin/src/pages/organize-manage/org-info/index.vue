@@ -6,20 +6,47 @@ definePage({
 	},
 });
 
-import { ref, computed } from "vue";
+import { ref, computed, reactive, onMounted, nextTick } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import { ReTreeLineIcon, type TreeNodeWithIcon, type TreeSelectEvent } from "@/components/ReTreeLineIcon";
-import { ElMessage } from "element-plus";
-import { mockOrganizationTreeData, mockEmployeeData, type OrganizationTreeNode, type Employee } from "./test-data";
+import { ReTreeLineIcon } from "@/components/ReTreeLineIcon";
+import { useReTreeLineIcon } from "@/components/ReTreeLineIcon/src/use-re-tree-line-icon";
+import type { TreeNodeWithIcon, TreeSelectEvent, ReTreeLineIconInstance } from "@/components/ReTreeLineIcon/src/types";
+import { ElMessage, ElMessageBox } from "element-plus";
+import {
+	mockOrganizationTreeData,
+	mockEmployeeData,
+	getEmployeesByOrgId,
+	type OrganizationTreeNode,
+	type Employee,
+} from "./test-data";
 
 // 组织树数据已经兼容TreeNodeWithIcon接口，直接使用
 const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
 
 // 树组件状态
-const treeRef = ref();
+const treeRef = ref<ReTreeLineIconInstance | null>(null);
+
+// 使用新的组合式API
+const {
+	selectedNode,
+	hasSelection,
+	selectedNodeName,
+	searchKeyword,
+	getSelectedNode,
+	selectNode,
+	clearSelection,
+	toggleExpansion,
+	searchNodes,
+	resetTree,
+	onMounted: onTreeMounted,
+} = useReTreeLineIcon(treeRef, {
+	watchSelection: true,
+	autoSearch: false, // 我们手动控制搜索
+});
+
+// 树组件加载状态
 const treeLoading = ref(false);
-const selectedOrgNode = ref<OrganizationTreeNode | null>(null);
 
 const employeeData = ref<Employee[]>(mockEmployeeData);
 
@@ -65,11 +92,10 @@ const columns = ref<TableColumnList>([
 ]);
 
 // 分页配置
-const pagination = ref<PaginationProps>({
-	...defaultPagination,
-	pageSize: 10,
+const pagination = reactive({
 	currentPage: 1,
-	total: 29,
+	pageSize: 10,
+	total: 0,
 });
 
 // 表格配置
@@ -77,7 +103,7 @@ const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: employeeData.value,
 	columns: [],
-	pagination: pagination.value,
+	pagination: pagination,
 });
 
 // 表格操作栏配置
@@ -144,35 +170,47 @@ const treeExpansionOptions = {
 
 // ========== 事件处理函数 ==========
 
+// 本地选中状态（可写）
+const localSelectedOrg = ref<OrganizationTreeNode | null>(null);
+
+// 示例：如何使用组合式API获取树的状态
+function demonstrateTreeAPI() {
+	console.log("当前选中节点:", getSelectedNode());
+	console.log("是否有选中:", hasSelection.value);
+	console.log("选中节点名称:", selectedNodeName.value);
+	console.log("搜索关键字:", searchKeyword.value);
+}
+
 // 树节点点击事件
 function handleTreeNodeClick(event: TreeSelectEvent) {
-	selectedOrgNode.value = event.selected ? (event.node as OrganizationTreeNode) : null;
+	localSelectedOrg.value = event.selected ? (event.node as OrganizationTreeNode) : null;
 
 	// 根据选中的组织加载关联员工
-	if (selectedOrgNode.value) {
-		loadEmployeesByOrg(selectedOrgNode.value);
+	if (localSelectedOrg.value) {
+		loadEmployeesByOrg(localSelectedOrg.value);
 	}
 }
 
 // 树选择变化事件
 function handleTreeSelectionChange(node: TreeNodeWithIcon | null) {
-	selectedOrgNode.value = node as OrganizationTreeNode | null;
+	localSelectedOrg.value = node as OrganizationTreeNode | null;
 }
 
 // 根据组织加载员工
 function loadEmployeesByOrg(org: OrganizationTreeNode) {
 	// 这里应该调用API获取该组织下的员工
-	console.log("加载组织员工:", org.name);
+	// console.log("加载组织员工:", org.name);
+	console.log("加载组织员工:", getSelectedNode()?.name);
 }
 
 // 处理页数变化
 function handlePageSizeChange(pageSize: number) {
-	pagination.value.pageSize = pageSize;
+	pagination.pageSize = pageSize;
 }
 
 // 处理页码变化
 function handleCurrentPageChange(currentPage: number) {
-	pagination.value.currentPage = currentPage;
+	pagination.currentPage = currentPage;
 }
 
 // 搜索员工
@@ -191,19 +229,19 @@ function handleAddOrg() {
 }
 
 function handleEditOrg() {
-	if (!selectedOrgNode.value) {
+	if (!localSelectedOrg.value) {
 		ElMessage.warning("请先选择一个组织");
 		return;
 	}
-	console.log("修改组织:", selectedOrgNode.value);
+	console.log("修改组织:", localSelectedOrg.value);
 }
 
 function handleDeleteOrg() {
-	if (!selectedOrgNode.value) {
+	if (!localSelectedOrg.value) {
 		ElMessage.warning("请先选择一个组织");
 		return;
 	}
-	console.log("删除组织:", selectedOrgNode.value);
+	console.log("删除组织:", localSelectedOrg.value);
 }
 
 // 员工操作
@@ -222,6 +260,16 @@ function handleEditEmployee(row: Employee) {
 function handleDeleteEmployee(row: Employee) {
 	console.log("删除员工:", row);
 }
+
+// ========== 生命周期 ==========
+onMounted(() => {
+	// 初始化树组件API
+	nextTick(() => {
+		onTreeMounted();
+		// 演示API使用
+		demonstrateTreeAPI();
+	});
+});
 </script>
 
 <template>
