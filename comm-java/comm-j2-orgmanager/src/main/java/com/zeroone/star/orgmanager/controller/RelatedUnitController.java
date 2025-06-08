@@ -51,8 +51,8 @@ public class RelatedUnitController implements RelatedUnitApis {
     @ApiOperation(value = "删除关联单元",notes = "根据主键id来删除关联单元")
     @Override
     @DeleteMapping("/remove-related-unit")
+    @ApiParam(value = "主键ID",required = true, example = "1928087619657793536")
     public JsonVO<String> removeRelatedUnit(
-            @ApiParam(value = "主键ID",required = true, example = "1928087619657793536")
             String dpUnitId) {
         return JsonVO.success(relatedUnitService.removeRelatedUnit(dpUnitId));
     }
