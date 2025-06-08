@@ -10,6 +10,8 @@ export const defaultPureTableProps: Prettify<Omit<PureTableProps, "columns" | "d
 	stripe: true,
 	adaptive: true,
 	highlightCurrentRow: true,
+	// 是否开启表格内容过长时显示 tooltip
+	showOverflowTooltip: true,
 };
 
 /**
