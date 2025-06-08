@@ -1,7 +1,4 @@
 import { useRequest } from "composables/use-request";
-// import type { UseAxiosOptionsJsonVO } from "composables/use-request/tools";
-// import type { ParamsQueryKey } from "composables/use-request";
-// import type { PageDTO } from "@/types/page";
 
 /**
  * 报表组查询参数
