@@ -1,18 +1,9 @@
 #pragma once
 #ifndef _CARPAYMENTSERVICE_H_
 #define _CARPAYMENTSERVICE_H_
-#include "../domain/vo/carpayment/GetVehicleFeeVO.h"
-#include "../domain/query/carpayment/GetVehicleFeeQuery.h"
-#include "../domain/dto/carpayment/GetVehicleFeeDTO.h"
-#include "../domain/vo/carpayment/GetPaymentRecordsVO.h"
-#include "../domain/vo/carpayment/GetPaymentDetailedRecordVO.h"
-#include "../domain/vo/carpayment/GetFeeModificationRecordsVO.h"
-#include "../domain/query/carpayment/GetPaymentRecordsQuery.h"
-#include "../domain/query/carpayment/GetPaymentDetailedRecordQuery.h"
-#include "../domain/query/carpayment/GetFeeModificationRecordsQuery.h"
-#include "../domain/dto/carpayment/GetPaymentRecordsDTO.h"
-#include "../domain/dto/carpayment/GetPaymentDetailedRecordDTO.h"
-#include "../domain/dto/carpayment/GetFeeModificationRecordsDTO.h"
+#include "../domain/vo/carpayment/CarPaymentVO.h"
+#include "../domain/query/carpayment/CarPaymentQuery.h"
+#include "../domain/dto/carpayment/CarPaymentDTO.h"
 
 /**
  * 示例服务实现，演示基础的示例服务实现

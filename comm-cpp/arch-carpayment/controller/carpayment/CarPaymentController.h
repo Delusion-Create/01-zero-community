@@ -3,21 +3,10 @@
 #define _CARPAYMENT_CONTROLLER_
 
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/query/carpayment/GetFeeModificationRecordsQuery.h"
-#include "domain/dto/carpayment/GetFeeModificationRecordsDTO.h"
-#include "domain/vo/carpayment/GetFeeModificationRecordsVO.h"
+#include "../../domain/dto/carpayment/CarPaymentDTO.h"
+#include "../../domain/query/carpayment/CarPaymentQuery.h"
+#include "../../domain/vo/carpayment/CarPaymentVO.h"
 
-#include "domain/query/carpayment/GetPaymentDetailedRecordQuery.h"
-#include "domain/dto/carpayment/GetPaymentDetailedRecordDTO.h"
-#include "domain/vo/carpayment/GetPaymentDetailedRecordVO.h"
-
-#include "domain/query/carpayment/GetPaymentRecordsQuery.h"
-#include "domain/dto/carpayment/GetPaymentRecordsDTO.h"
-#include "domain/vo/carpayment/GetPaymentRecordsVO.h"
-
-#include "domain/query/carpayment/GetVehicleFeeQuery.h"
-#include "domain/dto/carpayment/GetVehicleFeeDTO.h"
-#include "domain/vo/carpayment/GetVehicleFeeVO.h"
 
 #include OATPP_CODEGEN_BEGIN(ApiController)
 

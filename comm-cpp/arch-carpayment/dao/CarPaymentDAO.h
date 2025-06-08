@@ -4,10 +4,8 @@
 
 #include "BaseDAO.h"
 #include "../domain/do/CarPaymentDO.h"
-#include "../domain/query/carpayment/GetVehicleFeeQuery.h"
-#include "../domain/query/carpayment/GetPaymentRecordsQuery.h"
-#include "../domain/query/carpayment/GetPaymentDetailedRecordQuery.h"
-#include "../domain/query/carpayment/GetFeeModificationRecordsQuery.h"
+#include "../domain/query/carpayment/CarPaymentQuery.h"
+
 class GetVehicleFeeDAO : public BaseDAO 
 {
 	//************************************
