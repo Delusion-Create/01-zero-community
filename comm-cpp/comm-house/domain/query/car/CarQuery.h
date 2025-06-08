@@ -15,13 +15,14 @@ class CarQuery :public PageQuery
 	DTO_FIELD_INFO(car_num) {
 		info->description = ZH_WORDS_GETTER("car.field.car_num");
 	}
-	// 车位编号
+	/*// 车位编号
 	DTO_FIELD(String, num);
 	DTO_FIELD_INFO(num) {
 		info->description = ZH_WORDS_GETTER("car.field.num");
 	}
 	// 车位状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("car.get.state"));
+	API_DTO_FIELD_DEFAULT(String, lease_type, ZH_WORDS_GETTER("car.field.lease_type"));*/
 };
 
 

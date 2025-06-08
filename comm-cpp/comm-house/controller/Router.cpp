@@ -25,17 +25,25 @@
 #include "HouseSelect/HouseSelectController.h"
 #include "HouseList/HouseListController.h"
 
-
-#include "house/HouseController.h"
-
+#include "owner/OwnerController.h"
+#include "car/CarController.h"
+#ifdef HTTP_SERVER_DEMO
+#include "user/UserController.h"
+#include "sample/SampleController.h"
+#include "file/FileController.h"
+#include "ws/WSController.h"
+#endif
+#include "unit/UnitController.h"
+#include "floor/FloorController.h"
 
 // ��������˹ر�Swagger�ĵ���
+// 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
-// �򻯰󶨿������궨��
+// 简化绑定控制器宏定义
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 router->addController(__CLASS__::createShared())
 #else
-// �򻯰󶨿������궨��
+// 简化绑定控制器宏定义
 #define ROUTER_SIMPLE_BIND(__CLASS__) \
 BIND_CONTROLLER(docEndpoints, router, __CLASS__)
 #endif
@@ -49,52 +57,29 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 void Router::initRouter()
 {
 
-	//#TIP :ϵͳ��չ·�ɶ��壬д���������
+	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(UnitController);
 	ROUTER_SIMPLE_BIND(FloorController);
-
-}
-
-	//ROUTER_SIMPLE_BIND(HouseListController);
-	//ROUTER_SIMPLE_BIND(HouseNameController); // ��������ע���¿�����
 	ROUTER_SIMPLE_BIND(HouseDetailController);
 	ROUTER_SIMPLE_BIND(HouseSelectController);
 	ROUTER_SIMPLE_BIND(HouseListController);
 	ROUTER_SIMPLE_BIND(HouseNameController);
-}
-
-
-#ifdef HTTP_SERVER_DEMO
-void Router::createSampleRouter()
-{
-	// ��ʾ��������
-	ROUTER_SIMPLE_BIND(SampleController);
-	// ���û�������
-	ROUTER_SIMPLE_BIND(UserController);
-	// ���ļ�������
-	ROUTER_SIMPLE_BIND(FileController);
-	
-	// ��WebSocket������
-	router->addController(WSContorller::createShared());
-}
-	//#TIP :ϵͳ��չ·�ɶ��壬д���������
 	ROUTER_SIMPLE_BIND(CarController);
 	ROUTER_SIMPLE_BIND(OwnerController);
-
 }
+
 #ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
-	// ��ʾ��������
+	// 绑定示例控制器
 	ROUTER_SIMPLE_BIND(SampleController);
-	// ���û�������
+	// 绑定用户控制器
 	ROUTER_SIMPLE_BIND(UserController);
-	// ���ļ�������
+	// 绑定文件控制器
 	ROUTER_SIMPLE_BIND(FileController);
-	
-	// ��WebSocket������
+
+	// 绑定WebSocket控制器
 	router->addController(WSContorller::createShared());
-}
 }
 #endif
 	

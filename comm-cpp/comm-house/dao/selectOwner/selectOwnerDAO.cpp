@@ -28,6 +28,16 @@ std::string selectOwnerDAO::queryConditionBuilder(const OwnerQuery::Wrapper& que
 		sqlCondition << " AND building_owner.id_card=?";
 		SQLPARAMS_PUSH(params, "s", std::string, query->id_card.getValue(""));
 	}
+	if (query->member_name)
+	{
+		sqlCondition << " AND member.name=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->member_name.getValue(""));
+	}
+	if (query->member_link)
+	{
+		sqlCondition << " AND member.link=?";
+		SQLPARAMS_PUSH(params, "s", std::string, query->member_link.getValue(""));
+	}
 	return sqlCondition.str();
 }
 
@@ -45,7 +55,7 @@ uint64_t selectOwnerDAO::count(const OwnerQuery::Wrapper& query)
 	sql += " LEFT JOIN ( SELECT  owner_id, COUNT(*) AS house_num,  COUNT(*) AS contract_num   FROM contract_room GROUP BY owner_id) rc ON rc.owner_id = building_owner.owner_id";
 	sql += " LEFT JOIN ( SELECT owner_id, COUNT(*) AS car_number  FROM owner_car  GROUP BY owner_id) car ON car.owner_id = building_owner.owner_id ";
 	sql += " LEFT JOIN ( SELECT owner_id, COUNT(*) AS complaint_num FROM complaint  GROUP BY owner_id) com ON com.owner_id = building_owner.owner_id ";
-	sql += " LEFT JOIN ( SELECT main.owner_id, COUNT(mem.member_id) AS member_num  FROM building_owner main LEFT JOIN building_owner mem ON main.owner_id = mem.member_id AND mem.status_cd = '0' WHERE main.owner_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.owner_id) member ON member.owner_id = building_owner.owner_id ";
+	sql += " LEFT JOIN ( SELECT main.owner_id, mem.name, mem.link, COUNT(mem.member_id) AS member_num  FROM building_owner main LEFT JOIN building_owner mem ON main.owner_id = mem.member_id AND mem.status_cd = '0' WHERE main.owner_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.owner_id) member ON member.owner_id = building_owner.owner_id ";
 
 	// 构建查询条件
 	sql += queryConditionBuilder(query, params);
@@ -70,7 +80,7 @@ std::list<OwnerDO> selectOwnerDAO::selectWithPage(const OwnerQuery::Wrapper& que
 	sql += " LEFT JOIN ( SELECT  owner_id, COUNT(*) AS house_num,  COUNT(*) AS contract_num   FROM contract_room GROUP BY owner_id) rc ON rc.owner_id = building_owner.owner_id";
 	sql += " LEFT JOIN ( SELECT owner_id, COUNT(*) AS car_number  FROM owner_car  GROUP BY owner_id) car ON car.owner_id = building_owner.owner_id ";
 	sql += " LEFT JOIN ( SELECT owner_id, COUNT(*) AS complaint_num FROM complaint  GROUP BY owner_id) com ON com.owner_id = building_owner.owner_id ";
-	sql += " LEFT JOIN ( SELECT main.owner_id, COUNT(mem.member_id) AS member_num  FROM building_owner main LEFT JOIN building_owner mem ON main.owner_id = mem.member_id AND mem.status_cd = '0' WHERE main.owner_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.owner_id) member ON member.owner_id = building_owner.owner_id ";
+	sql += " LEFT JOIN ( SELECT main.owner_id, mem.name,mem.link, COUNT(mem.member_id) AS member_num  FROM building_owner main LEFT JOIN building_owner mem ON main.owner_id = mem.member_id AND mem.status_cd = '0' WHERE main.owner_type_cd = '1001' AND main.status_cd = '0' GROUP BY main.owner_id) member ON member.owner_id = building_owner.owner_id ";
 
 	sql += queryConditionBuilder(query, params);
 	
