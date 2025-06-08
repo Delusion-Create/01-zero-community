@@ -123,7 +123,7 @@
                                     <JAVA_OPTS>-Xms256m -Xmx256m</JAVA_OPTS>
                                     <!-- 启动替换参数 -->
                                     <SPRING_ARGS>
-                                        --spring.profiles.active=test --spring.cloud.nacos.discovery.ip=8.137.157.2
+                                        --spring.profiles.active=test --spring.cloud.nacos.discovery.ip=47.94.245.245
                                     </SPRING_ARGS>
                                 </env>
                             </run>
