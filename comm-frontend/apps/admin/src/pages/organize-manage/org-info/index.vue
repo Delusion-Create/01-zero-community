@@ -225,9 +225,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 // PlusSearch 搜索表单数据接口
 interface EmployeeSearchForm {
 	employeeName?: string;
-	phone?: string;
-	position?: string;
-	gender?: string;
 }
 
 /**
@@ -237,9 +234,6 @@ interface EmployeeSearchForm {
  */
 const plusSearchModelRef: FieldValues & EmployeeSearchForm = {
 	employeeName: "",
-	phone: "",
-	position: "",
-	gender: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -258,34 +252,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		prop: "employeeName",
 		valueType: "input",
 	},
-	// 手机号
-	{
-		label: "手机号",
-		prop: "phone",
-		valueType: "input",
-	},
-	// 岗位
-	{
-		label: "岗位",
-		prop: "position",
-		valueType: "input",
-	},
-	// 性别
-	{
-		label: "性别",
-		prop: "gender",
-		valueType: "select",
-		options: [
-			{
-				label: "男",
-				value: "男",
-			},
-			{
-				label: "女",
-				value: "女",
-			},
-		],
-	},
 ]);
 
 /** 表格搜索栏组件 配置  */
@@ -294,7 +260,7 @@ const plusSearchProps = ref<PlusSearchProps>({
 	columns: [],
 	labelWidth: 100,
 	labelPosition: "right",
-	showNumber: 2,
+	hasUnfold: false, // 隐藏展开收缩按钮
 });
 
 // 根据组织加载员工
@@ -376,15 +342,15 @@ function handleDeleteEmployee(row: Employee) {
 
 					<!-- 组织操作按钮 -->
 					<div class="mb-4">
-						<el-button type="primary" size="small" @click="handleAddOrg">
+						<el-button type="primary" @click="handleAddOrg">
 							<IconifyIconOnline icon="ep:plus" class="mr-1" />
 							添加
 						</el-button>
-						<el-button type="warning" size="small" @click="handleEditOrg">
+						<el-button type="warning" @click="handleEditOrg">
 							<IconifyIconOnline icon="ep:edit" class="mr-1" />
 							修改
 						</el-button>
-						<el-button type="danger" size="small" @click="handleDeleteOrg">
+						<el-button type="danger" @click="handleDeleteOrg">
 							<IconifyIconOnline icon="ep:delete" class="mr-1" />
 							删除
 						</el-button>
@@ -393,7 +359,7 @@ function handleDeleteEmployee(row: Employee) {
 					<div v-loading="treeLoading" class="tree-container" :style="{ minHeight: `calc(100vh - 280px)` }">
 						<!-- 搜索框和操作按钮 -->
 						<div class="flex items-center mb-2">
-							<el-input v-model="searchValue" size="small" placeholder="请输入组织名称" clearable class="flex-1">
+							<el-input v-model="searchValue" placeholder="请输入组织名称" clearable class="flex-1">
 								<template #suffix>
 									<el-icon class="el-input__icon">
 										<IconifyIconOnline v-show="searchValue.length === 0" icon="ri:search-line" />
@@ -428,7 +394,6 @@ function handleDeleteEmployee(row: Employee) {
 								ref="treeRef"
 								:data="organizationTreeData"
 								node-key="id"
-								size="small"
 								:props="defaultProps"
 								default-expand-all
 								:expand-on-click-node="false"
@@ -515,8 +480,8 @@ function handleDeleteEmployee(row: Employee) {
 								@page-current-change="handleCurrentPageChange"
 							>
 								<template #operation="{ row }">
-									<el-button type="primary" link size="small" @click="handleEditEmployee(row)"> 编辑 </el-button>
-									<el-button type="danger" link size="small" @click="handleDeleteEmployee(row)"> 删除 </el-button>
+									<el-button type="primary" @click="handleEditEmployee(row)"> 编辑 </el-button>
+									<el-button type="danger" @click="handleDeleteEmployee(row)"> 删除 </el-button>
 								</template>
 							</PureTable>
 						</template>
