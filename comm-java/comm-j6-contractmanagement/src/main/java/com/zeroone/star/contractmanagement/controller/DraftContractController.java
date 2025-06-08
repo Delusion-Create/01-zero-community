@@ -41,8 +41,8 @@ public class DraftContractController  implements DraftContractApis {
     @ApiOperation(value = "选择合同列表（条件+分页）")
     @GetMapping("/query-contract-select")
     @Override
-    public JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition) {
-        return JsonVO.success(contractService.listSelectContract(condition));
+    public JsonVO<PageDTO<ContractListVO>> selectContractList(ContractQuery condition) {
+        return contractService.listContract(condition);
     }
 
     @ApiOperation(value = "获取合同详情")

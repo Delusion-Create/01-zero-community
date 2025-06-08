@@ -26,7 +26,7 @@ public interface DraftContractApis {
      * @param condition 查询条件
      * @return 查询结果
      */
-    JsonVO<PageDTO<ContractSelectVO>> selectContractList(ContractQuery condition);
+    JsonVO<PageDTO<ContractListVO>> selectContractList(ContractQuery condition);
 
     /**
      * 获取合同详情

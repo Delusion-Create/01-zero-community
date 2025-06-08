@@ -157,6 +157,10 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     }
     @Override
     public ContractDTO getContractById(String id) {
+        //非空判断
+        if(StringUtils.isEmpty(id)){
+            throw new RuntimeException("合同id不能为空");
+        }
         ContractDTO contractDTO = new ContractDTO();
            Contract contract = contractMapper.selectById(id);
            // 获取合同类型名称
@@ -183,6 +187,10 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
 
     @Override
     public PageDTO<ContractFileVo> getFilesById(ContractQuery condition) {
+        //非空判断
+        if(StringUtils.isEmpty(condition.getContractId())){
+            throw new RuntimeException("合同id不能为空");
+        }
         condition.setPageIndex(condition.getPageIndex()-1);
         List<ContractFileVo> list = contractMapper.selectFilesById(condition);
         Page<ContractFileVo> pageResult = new Page<>(condition.getPageIndex(),condition.getPageSize());
@@ -192,6 +200,10 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
 
     @Override
     public PageDTO<ContractChangePlanVO> listContractChangePlanById(ContractQuery condition) {
+        //非空判断
+        if(StringUtils.isEmpty(condition.getContractId())){
+            throw new RuntimeException("合同id不能为空");
+        }
         //查找基本数据
         List<ContractChangePlanVO> ContractChangePlanVOS = contractMapper.selectContractChangePlansById(condition);
         Page<ContractChangePlanVO> pageResult = new Page<>(condition.getPageIndex(),condition.getPageSize());
