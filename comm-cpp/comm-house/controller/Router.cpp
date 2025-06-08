@@ -33,8 +33,7 @@
 #include "file/FileController.h"
 #include "ws/WSController.h"
 #endif
-#include "unit/UnitController.h"
-#include "floor/FloorController.h"
+
 
 // ��������˹ر�Swagger�ĵ���
 // 如果定义了关闭Swagger文档宏
@@ -58,8 +57,7 @@ void Router::initRouter()
 {
 
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(UnitController);
-	ROUTER_SIMPLE_BIND(FloorController);
+	
 	ROUTER_SIMPLE_BIND(HouseDetailController);
 	ROUTER_SIMPLE_BIND(HouseSelectController);
 	ROUTER_SIMPLE_BIND(HouseListController);
