@@ -1,0 +1,28 @@
+﻿floor:
+    field:
+        floor_id: 楼ID
+        b_id: 业务ID
+        floor_num: 楼编号
+        name: 小区楼名称
+        user_id: 用户ID
+        remark: 备注
+        community_id: 小区ID
+        floor_area: 建筑面积
+        seq: 楼栋加入顺序
+    delete:
+        summary: 删除楼栋支持批量
+unit:
+    field:
+        unit_id: 单元ID
+        b_id: 业务ID
+        unit_num: 单元编号
+        floor_id: 楼ID
+        layer_num: 总层数
+        lift: 是否有电梯
+        user_id: 用户ID
+        remark: 备注
+        unit_area: 单元面积
+    get:
+        summary: 获取单元
+    query-community-unit:
+        summary: 查询某小区的单元
