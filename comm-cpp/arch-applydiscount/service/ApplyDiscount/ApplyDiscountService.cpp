@@ -65,9 +65,12 @@ std::string ApplyDiscountService::saveData(const ApplyDiscountAddDTO::Wrapper& d
 		CreateRemark, createRemark
 
 	);
-	// 生成ID
-	UuidFacade uf;
-	data.setArdId(uf.genUuid());
+	// 生成雪花ID
+	SnowFlake sf(1, 1);
+	data.setArdId("83" + std::to_string(sf.nextId() % 10000000000000000));
+	data.setBId(std::to_string(sf.nextId() % 1000000000000000000));
+	data.setCreateTime(SimpleDateTimeFormat::format());
+	
 	// 设置创建人
 	data.setCreateUserName(dto->getPayload()->getUsername());
 	// 设置创建时间
