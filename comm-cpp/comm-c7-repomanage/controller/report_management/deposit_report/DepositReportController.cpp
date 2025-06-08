@@ -5,12 +5,12 @@
 #include "SimpleDateTimeFormat.h"
 DepositReportPageJsonVO::Wrapper DepositReportController::execQueryDepositReport(const DepositReportQuery::Wrapper& query)
 {
-	// å®šä¹‰ä¸€ä¸ªJsonVOå¯¹è±¡
+	// ¶¨ÒåÒ»¸öJsonVO¶ÔÏó
 	auto vo = DepositReportPageJsonVO::createShared();
 
-	// å®šä¹‰ä¸€ä¸ªService
+	// ¶¨ÒåÒ»¸öService
 	DepositReportService service;
-	// è°ƒç”¨serviceå±‚ æŸ¥è¯¢æŠ¼é‡‘æŠ¥è¡¨æ•°æ®
+	// µ÷ÓÃservice²ã ²éÑ¯Ñº½ğ±¨±íÊı¾İ
 	auto res = service.listAll(query);
 
 	vo->success(res);
@@ -20,17 +20,17 @@ DepositReportPageJsonVO::Wrapper DepositReportController::execQueryDepositReport
 //std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>  DepositReportController::execExportDepositReport(const String& community_id)
 //{
 //
-//	// è°ƒç”¨Serviceå±‚è·å–æ•°æ®
+//	// µ÷ÓÃService²ã»ñÈ¡Êı¾İ
 //	auto service = std::make_shared<DepositReportService>();
 //	auto dataList = service->listByCommunityId(community_id);
 //
-//	// åˆ›å»ºExcelç»„ä»¶
+//	// ´´½¨Excel×é¼ş
 //	ExcelComponent excel;
 //
-//	// å°†dataListè½¬æ¢ä¸ºvector<vector<string>>æ ¼å¼
+//	// ½«dataList×ª»»Îªvector<vector<string>>¸ñÊ½
 //	std::vector<std::vector<std::string>> vectorData;
 //
-//	// æ·»åŠ è¡¨å¤´
+//	// Ìí¼Ó±íÍ·
 //	std::vector<std::string> headerRow;
 //	headerRow.push_back(ZH_WORDS_GETTER("depositReport.fee_id"));
 //	headerRow.push_back(ZH_WORDS_GETTER("depositReport.fee_type_cd"));
@@ -50,7 +50,7 @@ DepositReportPageJsonVO::Wrapper DepositReportController::execQueryDepositReport
 //
 //	vectorData.push_back(headerRow);
 //
-//	// æ·»åŠ æ•°æ®è¡Œ
+//	// Ìí¼ÓÊı¾İĞĞ
 //	for (auto dto : *dataList->rows.get())
 //	{
 //		std::vector<std::string> row;
@@ -73,24 +73,24 @@ DepositReportPageJsonVO::Wrapper DepositReportController::execQueryDepositReport
 //		vectorData.push_back(row);
 //	}
 //
-//	// å†™å…¥æ•°æ®
+//	// Ğ´ÈëÊı¾İ
 //	string fileName = "depositReport.xlsx";
 //	string filePath = "C:\\temp\\" + fileName;
 //
 //	excel.writeVectorToFile(filePath, fileName, vectorData);
 //
 //
-//	// ä½¿ç”¨FastDFSä¸Šä¼ æ–‡ä»¶
+//	// Ê¹ÓÃFastDFSÉÏ´«ÎÄ¼ş
 //	FastDfsClient fastdfs("192.168.110.145");
 //
-//	// ä¸Šä¼ åˆ°FastDFS
+//	// ÉÏ´«µ½FastDFS
 //	String fileUrl = fastdfs.uploadFile(filePath);
 //
 //	if (fileUrl == "") {
 //		return createDtoResponse(Status::CODE_500, DepositReportExportVO::createShared());
 //	}
 //	else {
-//		// è¿”å›FastDFSæ–‡ä»¶URL
+//		// ·µ»ØFastDFSÎÄ¼şURL
 //		auto jsonResponse = DepositReportExportVO::createShared();
 //		jsonResponse->data->fileUrl = fileUrl;
 //		jsonResponse->data->fileName = fileName;
@@ -103,14 +103,14 @@ DepositReportPageJsonVO::Wrapper DepositReportController::execQueryDepositReport
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse>
 DepositReportController::execExportDepositReport(const String& community_id)
 {
-    // è°ƒç”¨Serviceå±‚è·å–æ•°æ®
+    // µ÷ÓÃService²ã»ñÈ¡Êı¾İ
     auto service = std::make_shared<DepositReportService>();
     auto dataList = service->listByCommunityId(community_id);
 
-    // åˆ›å»ºExcelç»„ä»¶å¹¶å†™å…¥å†…å­˜ç¼“å†²åŒº
+    // ´´½¨Excel×é¼ş²¢Ğ´ÈëÄÚ´æ»º³åÇø
     auto buff = ExcelComponent().writeVectorToBuff("depositReport",
         [dataList](ExcelComponent* ex) {
-            // å†™å…¥è¡¨å¤´
+            // Ğ´Èë±íÍ·
             ex->addHeader({
                 ZH_WORDS_GETTER("depositReport.fee_id"),
                 ZH_WORDS_GETTER("depositReport.fee_type_cd"),
@@ -128,7 +128,7 @@ DepositReportController::execExportDepositReport(const String& community_id)
                 ZH_WORDS_GETTER("depositReport.return_state")
                 });
 
-            // å†™å…¥æ•°æ®
+            // Ğ´ÈëÊı¾İ
             int row = 2;
             for (auto dto : *dataList->rows.get()) {
                 int col = 1;
@@ -150,11 +150,11 @@ DepositReportController::execExportDepositReport(const String& community_id)
             }
         });
 
-    // ç»„è£…å“åº”æ•°æ®
+    // ×é×°ÏìÓ¦Êı¾İ
     const char* charData = reinterpret_cast<const char*>(buff.data());
     auto fstring = String(charData, buff.size());
 
-    // åˆ›å»ºå“åº”å¹¶è®¾ç½®HTTPå¤´
+    // ´´½¨ÏìÓ¦²¢ÉèÖÃHTTPÍ·
     auto response = createResponse(Status::CODE_200, fstring);
     std::string filename = "rp-deposit-report-" + SimpleDateTimeFormat::format() + ".xlsx";
 

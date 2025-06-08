@@ -51,8 +51,8 @@ InspectionPointStatisticPageDTO::Wrapper InspectionPointStatisticService::listAl
         {
             auto staffDto = MaintenanceMasterDTO::createShared();
             staffDto->staffName = staffName;
-            staffDto->inspectEd = (long long)0;  // 初始化值
-            staffDto->unInspection = (long long)0; // 初始化值
+            staffDto->inspectEd = v_int64(0);  // 初始化值
+            staffDto->unInspection = v_int64(0); // 初始化值
 
             pointMap[pointName]->staffs->push_back(staffDto);
             staffSet.insert({ staffKey, true });

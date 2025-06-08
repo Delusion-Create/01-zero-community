@@ -30,15 +30,15 @@
 #endif
 
 /**
- * æœåŠ¡å™¨å‚æ•°è§£æ
- * æ³¨æ„ï¼š
- * å‚æ•°ä¸­æ•°æ®éœ€è¦æ»¡è¶³ä¸€å®šçš„æ ¼å¼ï¼Œå¦‚ï¼šsp=8090ã€sn=feign-cpp-sample
- * å‰ç¼€ä¸çœŸå®å€¼ä¹‹é—´ä½¿ç”¨=åˆ†éš”
+ * ·şÎñÆ÷²ÎÊı½âÎö
+ * ×¢Òâ£º
+ * ²ÎÊıÖĞÊı¾İĞèÒªÂú×ãÒ»¶¨µÄ¸ñÊ½£¬Èç£ºsp=8090¡¢sn=feign-cpp-sample
+ * Ç°×ºÓëÕæÊµÖµÖ®¼äÊ¹ÓÃ=·Ö¸ô
  */
 void parseServerArgs(int argc, char* argv[]) {
-	// æœåŠ¡å™¨ç«¯å£
+	// ·şÎñÆ÷¶Ë¿Ú
 	std::string serverPort = "8090";
-	// æ•°æ®åº“è¿æ¥ä¿¡æ¯
+	// Êı¾İ¿âÁ¬½ÓĞÅÏ¢
 	std::string dbUsername = "";
 	std::string dbPassword = "";
 	std::string dbName = "";
@@ -46,28 +46,28 @@ void parseServerArgs(int argc, char* argv[]) {
 	int dbPort = -1;
 	int dbMax = -1;
 #ifdef LINUX
-	// Nacosé…ç½®å‚æ•°
+	// NacosÅäÖÃ²ÎÊı
 	std::string nacosAddr = "";
 	std::string nacosNs = "";
 	std::string serviceName = "";
 	std::string regIp = "";
 #endif
 
-	// å¼€å§‹è§£æ
+	// ¿ªÊ¼½âÎö
 	int currIndex = 1;
 	int setDbParamNum = 0;
 	while (currIndex < argc)
 	{
-		// æ‹†åˆ†å­—ç¬¦ä¸²
+		// ²ğ·Ö×Ö·û´®
 		auto args = StringUtil::split(argv[currIndex], "=");
-		// åˆ¤æ–­å‚æ•°æ˜¯å¦åˆæ³•
+		// ÅĞ¶Ï²ÎÊıÊÇ·ñºÏ·¨
 		if (args.size() != 2)
 		{
 			cout << "arg: " << argv[currIndex] << ", format error." << endl;
 			exit(1);
 		}
 
-		// æ ¹æ®å‚æ•°å‰ç¼€å¯¹ä¸åŒå±æ€§èµ‹å€¼
+		// ¸ù¾İ²ÎÊıÇ°×º¶Ô²»Í¬ÊôĞÔ¸³Öµ
 		std::string prefix = args[0];
 		std::string val = args[1];
 		if (prefix == "sp") serverPort = val;
@@ -103,36 +103,36 @@ void parseServerArgs(int argc, char* argv[]) {
 		else if (prefix == "sn") serviceName = val;
 		else if (prefix == "ip") regIp = val;
 #endif
-		// æ›´æ–°ç´¢å¼•
+		// ¸üĞÂË÷Òı
 		currIndex++;
 	}
 
-	// ä»é…ç½®ä¸­è·å–æ•°æ®åº“é…ç½®
+	// ´ÓÅäÖÃÖĞ»ñÈ¡Êı¾İ¿âÅäÖÃ
 	if (setDbParamNum < 5)
 	{
 #ifdef LINUX
-		// è·å–Nacosä¸­çš„æ•°æ®åº“é…ç½®
+		// »ñÈ¡NacosÖĞµÄÊı¾İ¿âÅäÖÃ
 		NacosClient nacosClient(nacosAddr, nacosNs);
 		YAML::Node node = nacosClient.getConfig("data-source.yaml");
 #else
-		// è·å–é…ç½®æ–‡ä»¶ä¸­çš„æ•°æ®åº“é…ç½®
+		// »ñÈ¡ÅäÖÃÎÄ¼şÖĞµÄÊı¾İ¿âÅäÖÃ
 		YAML::Node node = YAML::LoadFile("./conf/data-source.yaml");
 #endif
-		// è§£æé…ç½®ä¿¡æ¯
+		// ½âÎöÅäÖÃĞÅÏ¢
 		YamlHelper yaml;
 		std::string dbUrl = yaml.getString(&node, "spring.datasource.url");
 		if (dbUrl != "")
 		{
-			// è§£ææ•°æ®åº“è¿æ¥å­—ç¬¦ä¸²
+			// ½âÎöÊı¾İ¿âÁ¬½Ó×Ö·û´®
 			yaml.parseDbConnUrl(dbUrl, &dbHost, &dbPort, &dbName);
-			// è·å–æ•°æ®åº“ç”¨æˆ·åå’Œå¯†ç 
+			// »ñÈ¡Êı¾İ¿âÓÃ»§ÃûºÍÃÜÂë
 			dbUsername = dbUsername == "" ? yaml.getString(&node, "spring.datasource.username") : dbUsername;
 			dbPassword = dbPassword == "" ? yaml.getString(&node, "spring.datasource.password") : dbPassword;
 			dbMax = dbMax == -1 ? atoi(yaml.getString(&node, "spring.datasource.druid.max-active").c_str()) : dbMax;
 		}
 	}
 
-	// è®°å½•æœåŠ¡å™¨é…ç½®åˆ°å†…å­˜ä¸­æ–¹ä¾¿ä½¿ç”¨
+	// ¼ÇÂ¼·şÎñÆ÷ÅäÖÃµ½ÄÚ´æÖĞ·½±ãÊ¹ÓÃ
 	ServerInfo::getInstance().setServerPort(serverPort);
 	ServerInfo::getInstance().setDbUsername(dbUsername);
 	ServerInfo::getInstance().setDbPassword(dbPassword);
@@ -149,11 +149,11 @@ void parseServerArgs(int argc, char* argv[]) {
 }
 
 int main(int argc, char* argv[]) {
-	// æœåŠ¡å™¨å‚æ•°åˆå§‹åŒ–
+	// ·şÎñÆ÷²ÎÊı³õÊ¼»¯
 	parseServerArgs(argc, argv);
 
 #ifndef _RELEASE_DOC_
-	// åˆå§‹æ•°æ®åº“è¿æ¥
+	// ³õÊ¼Êı¾İ¿âÁ¬½Ó
 	bool initConnPool = DbInit::initDbPool(DBConfig(
 		ServerInfo::getInstance().getDbUsername(),
 		ServerInfo::getInstance().getDbPassword(),
@@ -165,12 +165,12 @@ int main(int argc, char* argv[]) {
 #endif
 
 #ifdef LINUX
-	// åˆ›å»ºNacoså®¢æˆ·ç«¯å¯¹è±¡
+	// ´´½¨Nacos¿Í»§¶Ë¶ÔÏó
 	NacosClient nacosClient(
 		ServerInfo::getInstance().getNacosAddr(),
 		ServerInfo::getInstance().getNacosNs());
 
-	// æ³¨å†ŒæœåŠ¡
+	// ×¢²á·şÎñ
 	if (!ServerInfo::getInstance().getServiceName().empty() && !ServerInfo::getInstance().getRegIp().empty())
 	{
 		nacosClient.registerInstance(
@@ -180,7 +180,7 @@ int main(int argc, char* argv[]) {
 	}
 #endif
 
-	// å¯åŠ¨HTTPæœåŠ¡å™¨
+	// Æô¶¯HTTP·şÎñÆ÷
 	HttpServer::startServer(ServerInfo::getInstance().getServerPort(),
 		[=](Endpoints* doc, HttpRouter* router) {
 			Router(doc, router).initRouter();
@@ -190,12 +190,12 @@ int main(int argc, char* argv[]) {
 		});
 
 #ifndef _RELEASE_DOC_
-	// é‡Šæ”¾æ•°æ®åº“è¿æ¥
+	// ÊÍ·ÅÊı¾İ¿âÁ¬½Ó
 	DbInit::releasePool();
 #endif
 
 #ifdef LINUX
-	// åæ³¨å†ŒæœåŠ¡
+	// ·´×¢²á·şÎñ
 	if (!ServerInfo::getInstance().getServiceName().empty() && !ServerInfo::getInstance().getRegIp().empty())
 	{
 		nacosClient.deregisterInstance(

@@ -15,9 +15,9 @@ class InspectionPointStatisticDO
 	//员工->staff_name
 	CC_SYNTHESIZE(string, staffName, StaffName);
 	//已巡检个数
-	CC_SYNTHESIZE(long long, inspectEd, InspectEd);
+	CC_SYNTHESIZE(int, inspectEd, InspectEd);
 	//未巡检个数
-	CC_SYNTHESIZE(long long, unInspection, UnInspection);
+	CC_SYNTHESIZE(int, unInspection, UnInspection);
 	//状态（可以理解为备注描述）
 	CC_SYNTHESIZE(string, state, State);
 	

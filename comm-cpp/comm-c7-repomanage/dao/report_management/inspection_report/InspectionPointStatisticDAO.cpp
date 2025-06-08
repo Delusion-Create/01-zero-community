@@ -92,9 +92,9 @@ std::list<InspectionPointStatisticDO> InspectionPointStatisticDAO::selectWithPag
         << "LIMIT ?, ?"; // 参数化分页
 
     // 添加分页参数
-    v_uint64 offset = (query->pageIndex - 1) * query->pageSize;
-    SQLPARAMS_PUSH(params, "i", long long, offset);
-    SQLPARAMS_PUSH(params, "i", long long, query->pageSize);
+    v_int64 offset = (query->pageIndex - 1) * query->pageSize;
+    SQLPARAMS_PUSH(params, "i", v_int64, offset);
+    SQLPARAMS_PUSH(params, "i", v_int64, query->pageSize);
     //cout <<"params.size=" << params.size() << endl;
     //cout << "执行sql语句中。。。" << endl;
     // 执行查询
