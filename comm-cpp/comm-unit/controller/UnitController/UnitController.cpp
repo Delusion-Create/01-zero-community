@@ -10,18 +10,20 @@ StringJsonVO::Wrapper UnitController::execAddUnit(const UnitDTO::Wrapper& dto, c
 	// 定义返回数据对象
 	auto jvo = StringJsonVO::createShared();
 	// 参数校验
+	// 暂时不进行非空校验，因为插入数据时不需要指定unit_id 和 b_id
 		// 非空校验
-	if (!dto->unit_id || !dto->b_id)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-		// 有效值校验
-	if (dto->unit_id->empty() || dto->b_id->empty())
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
+	//if (!dto->unit_id || !dto->b_id)
+	//{
+	//	jvo->init(nullptr, RS_PARAMS_INVALID);
+	//	return jvo;
+	//}
+	//	// 有效值校验
+	//if (dto->unit_id->empty() || dto->b_id->empty())
+	//{
+	//	jvo->init(nullptr, RS_PARAMS_INVALID);
+	//	return jvo;
+	//}
+	
 	// 定义一个Service
 	UnitService service;
 	// 执行数据新增
