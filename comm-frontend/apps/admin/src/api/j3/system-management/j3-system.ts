@@ -43,6 +43,14 @@ export interface QueryCommunitySettingParams {
 }
 
 /**
+ * 获取配置项列表查询参数
+ */
+export interface QueryCommunitySettingKeyParams {
+	/** 小区ID */
+	communityId: string;
+}
+
+/**
  * 修改密码数据对象
  */
 export interface ModifyStaffPwdParams {
@@ -105,6 +113,50 @@ export interface RemoveDataParams {
 }
 
 /**
+ * 获取小区列表查询参数
+ */
+export interface QueryCommunitiesParams {
+	/** 小区id */
+	communityId?: string;
+	/** 小区名称 */
+	name?: string;
+	/** 查询页码 */
+	pageIndex: number;
+	/** 查询条数 */
+	pageSize: number;
+}
+
+/**
+ * 初始化小区数据传输模型
+ */
+export interface InitCommunityDTO {
+	/** 城市编码 */
+	cityCode: string;
+	/** 小区id */
+	communityId: string;
+	/** 小区名称 */
+	name: string;
+	/** 附近地标 */
+	nearbyLandmarks: string;
+	/** 状态（说明：'业务状态 1000为待审核 1100审核完成 1200审核拒绝'） */
+	state: string;
+	/** 状态对应中文 */
+	stateText?: string;
+}
+
+/**
+ * 获取小区配置值
+ */
+export interface CommunitySettingKeyVO {
+	/** 名称 */
+	name?: string;
+	/** 设置类型 */
+	settingType?: string;
+	/** 数据状态0正常1失效 */
+	statusCd?: string;
+}
+
+/**
  * 提交配置项修改接口
  * @description
  * 修改小区相关设置项配置
@@ -139,6 +191,47 @@ export function queryCommunitySettingList<T = CommunitySetting[]>(options: UseAx
 			data: {
 				communityId: "",
 				settingType: "",
+			},
+		},
+	});
+}
+
+/**
+ * 获取配置项列表接口
+ * @description
+ * 获取配置项列表
+ */
+export function queryCommunitySettingKeyList<T = CommunitySettingKeyVO[]>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsQueryKey, T, QueryCommunitySettingKeyParams>({
+		url: "/j3-system/community-setting/query-communitysettingkey",
+		options,
+		httpParamWay: "query",
+		config: {
+			method: "GET",
+			data: {
+				communityId: "",
+			},
+		},
+	});
+}
+
+/**
+ * 获取小区列表接口
+ * @description
+ * 获取小区列表（分页+条件）
+ */
+export function queryCommunitiesList<T = PageDTO<InitCommunityDTO>>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsQueryKey, T, QueryCommunitiesParams>({
+		url: "/j3-system/init-community/query-coummunities",
+		options,
+		httpParamWay: "query",
+		config: {
+			method: "GET",
+			data: {
+				communityId: "",
+				name: "",
+				pageIndex: 1,
+				pageSize: 10,
 			},
 		},
 	});
