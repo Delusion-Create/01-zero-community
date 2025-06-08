@@ -19,7 +19,7 @@ import java.util.List;
  * 平台统计数据
  */
 @RestController
-@RequestMapping("/dashboard/statistics")
+@RequestMapping("/j1-dashboard/statistics")
 @Api(tags = "平台数据统计")
 public class StatisticsController implements StatisticsApis {
 

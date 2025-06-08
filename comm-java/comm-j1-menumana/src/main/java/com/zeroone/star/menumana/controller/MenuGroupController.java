@@ -22,7 +22,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/manumana/menu-group")
+@RequestMapping("/j1-manumana/menu-group")
 @Api(tags = "菜单组")
 public class MenuGroupController implements MenuGroupApis {
 

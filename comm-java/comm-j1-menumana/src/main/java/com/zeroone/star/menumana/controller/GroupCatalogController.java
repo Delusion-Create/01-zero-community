@@ -23,7 +23,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/manumana/groupCatalog")
+@RequestMapping("/j1-/groupCatalog")
 @Api(tags = "菜单目录")
 @Slf4j
 public class GroupCatalogController implements GroupCatalogApis {

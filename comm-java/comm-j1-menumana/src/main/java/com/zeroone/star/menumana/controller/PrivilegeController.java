@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @Api(tags = "菜单项")
-@RequestMapping("/menumana/privilege")
+@RequestMapping("/j1-menumana/privilege")
 public class PrivilegeController implements PrivilegeApis {
 
     @Resource

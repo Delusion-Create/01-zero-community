@@ -21,7 +21,7 @@ import java.util.List;
  * 常用菜单控制器
  */
 @RestController
-@RequestMapping("/menumana/commonmenu")
+@RequestMapping("/j1-menumana/commonmenu")
 @Api(tags = "常用菜单")
 public class CommonMenuController implements CommonMenuApis {
 

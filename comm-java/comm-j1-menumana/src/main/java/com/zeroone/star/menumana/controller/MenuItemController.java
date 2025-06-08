@@ -21,7 +21,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 @RestController
-@RequestMapping("/meunmana/menuitem")
+@RequestMapping("/j1-meunmana/menuitem")
 @Api(tags = "菜单项")
 @Slf4j
 @Validated

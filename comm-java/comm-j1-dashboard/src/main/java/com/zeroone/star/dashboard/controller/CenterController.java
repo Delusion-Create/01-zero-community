@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/dashboard/center")
+@RequestMapping("/j1-dashboard/center")
 @Api(tags = "开发中心")
 public class CenterController implements CenterCommonMenuApis {
     @Autowired

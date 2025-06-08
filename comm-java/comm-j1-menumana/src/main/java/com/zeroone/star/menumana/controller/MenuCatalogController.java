@@ -19,7 +19,7 @@ import javax.annotation.Resource;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/menumana")
+@RequestMapping("/j1-menumana")
 @Api(tags = "菜单目录")
 public class MenuCatalogController implements MenuCatalogApis {
 

@@ -19,7 +19,7 @@ import java.util.List;
  * 控制台
  */
 @RestController
-@RequestMapping("/dashboard/console")
+@RequestMapping("/j1-dashboard/console")
 @Api(tags = "控制台")
 public class ConsoleController {
 
