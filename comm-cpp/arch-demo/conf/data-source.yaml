@@ -9,7 +9,7 @@ spring:
 <<<<<<< c1
     host: 192.168.133.132
     port: 6379
-    password: 01star
+    password: Yp15721806402
   data:
     mongodb:
       uri: mongodb://awei:123456@192.168.20.130:27017/firstDb

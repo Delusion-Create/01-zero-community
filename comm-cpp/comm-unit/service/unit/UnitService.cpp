@@ -8,8 +8,8 @@
 std::string  UnitService::saveData(const UnitAddDTO::Wrapper& dto) {
 	//组装DO数据
 	UnitDO data;
-	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto,BId, b_id, UnitNum, unit_num, FloorId, floor_id, LayerCount, layer_count, Lift, lift,
-	UserId, user_id, Remark, remark, StatusCd, status_cd, UnitArea, unit_area);
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, UnitNum, unit_num, LayerCount, layer_count, Lift, lift,
+		Remark, remark, UnitArea, unit_area);
 	//生成ID
 	UuidFacade uf;
 	std::string uuid = uf.genUuid();
@@ -19,9 +19,14 @@ std::string  UnitService::saveData(const UnitAddDTO::Wrapper& dto) {
 	data.setUnitId(uuid);
 	//生成创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format("%Y-%m-%d %H:%M:%S"));
+	//对前端没有的数据作初始化处理
+	data.setBId("0");
+	data.setFloorId("0");
+	data.setUserId("0");
+	data.setStatusCd("1");		//1表示失效
 	//执行DAO层操作，写入数据
 	UnitDAO dao;
-	return dao.insert(data) == 1 ? data.getUnitId() : "";
+	return dao.insert(data) == 1 ? data.getUnitId() : "insert failed!";
 }
 
 // 修改单元数据
@@ -33,6 +38,17 @@ bool UnitService::updateData(const UnitDTO::Wrapper& dto) {
 	// 执行数据修改
 	UnitDAO dao;
 	return dao.update(data) == 1;
+}
+
+// 修改全部单元数据
+bool UnitService::updateAllData(const UnitDTO::Wrapper& dto) {
+	// 组装DO数据
+	UnitDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, UnitId, unit_id, BId, b_id, UnitNum, unit_num, FloorId, floor_id, LayerCount, layer_count, Lift, lift,
+		UserId, user_id, Remark, remark, CreateTime, create_time, StatusCd, status_cd, UnitArea, unit_area);
+	// 执行数据修改
+	UnitDAO dao;
+	return dao.update_all(data) == 1;
 }
 
 // 通过ID删除单元数据

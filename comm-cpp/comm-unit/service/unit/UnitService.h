@@ -13,6 +13,8 @@ public:
 	std::string saveData(const UnitAddDTO::Wrapper& dto);
 	// 修改单元数据
 	bool updateData(const UnitDTO::Wrapper& dto);
+	// 修改全部单元数据
+	bool updateAllData(const UnitDTO::Wrapper& dto);
 	// 通过ID删除单元数据，支持批量
 	bool removeData(const oatpp::List<oatpp::String>& ids);
 };
