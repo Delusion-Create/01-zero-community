@@ -5,15 +5,15 @@
 #include "SimpleDateTimeFormat.h"
 #include "../../service/owner/OwnerService.h"
 
-// ÊµÏÖÑ¡ÔñÒµÖ÷ÁÐ±í½Ó¿Ú
+// Êµï¿½ï¿½Ñ¡ï¿½ï¿½Òµï¿½ï¿½ï¿½Ð±ï¿½ï¿½Ó¿ï¿½
 OwnerPageJsonVO::Wrapper OwnerController::execSelectOwnerList(const OwnerListQuery::Wrapper& query)
 {
 
-	// ¶¨ÒåÒ»¸öService
+	// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Service
 	OwnerService service;
-	// ²éÑ¯Êý¾Ý
+	// ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½
 	auto result = service.listAll(query);
-	// ÏìÓ¦½á¹û
+	// ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 	auto jvo = OwnerPageJsonVO::createShared();
 	jvo->success(result);
 	return jvo;
@@ -23,25 +23,26 @@ OwnerPageJsonVO::Wrapper OwnerController::execSelectOwnerList(const OwnerListQue
 StringJsonVO::Wrapper OwnerController::execAddOwner(const OwnerAddDTO::Wrapper& dto, const PayloadDTO& payload)
 {
 
-	// ¶¨Òå·µ»ØÊý¾Ý¶ÔÏó
+	// ï¿½ï¿½ï¿½å·µï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
 	auto jvo = StringJsonVO::createShared();
-	// ²ÎÊýÐ£Ñé
-	// ·Ç¿ÕÐ£Ñé
-	if (!dto->age || !dto->name || !dto->sex)
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-	// ÓÐÐ§ÖµÐ£Ñé
-	if (dto->age->empty() || dto->name->empty() || dto->sex->empty())
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
-		return jvo;
-	}
-
-	// ¶¨ÒåÒ»¸öService
+	// ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½
+	// ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ð·Ç¿ï¿½Ð£ï¿½é£¬ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ÒªÖ¸ï¿½ï¿½unit_id ï¿½ï¿½ b_id
+		// ï¿½Ç¿ï¿½Ð£ï¿½ï¿½
+	//if (!dto->unit_id || !dto->b_id)
+	//{
+	//	jvo->init(nullptr, RS_PARAMS_INVALID);
+	//	return jvo;
+	//}
+	//	// ï¿½ï¿½Ð§ÖµÐ£ï¿½ï¿½
+	//if (dto->unit_id->empty() || dto->b_id->empty())
+	//{
+	//	jvo->init(nullptr, RS_PARAMS_INVALID);
+	//	return jvo;
+	//}
+	
+	// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Service
 	OwnerService service;
-	// Ö´ÐÐÊý¾ÝÐÂÔö
+	// Ö´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	dto->setPayload(&payload);
 	std::string id = service.saveData(dto);
 	if (id != "") {
@@ -51,23 +52,23 @@ StringJsonVO::Wrapper OwnerController::execAddOwner(const OwnerAddDTO::Wrapper& 
 	{
 		jvo->fail("");
 	}
-	//ÏìÓ¦½á¹û
+	//ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 	return jvo;
 }
 
 StringJsonVO::Wrapper OwnerController::execModifyOwner(const OwnerDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-	// ¶¨Òå·µ»ØÊý¾Ý¶ÔÏó
+	// ï¿½ï¿½ï¿½å·µï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
 	auto jvo = StringJsonVO::createShared();
-	// ²ÎÊýÐ£Ñé
+	// ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½
 	if (!dto->owner_id)
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	// ¶¨ÒåÒ»¸öService
+	// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Service
 	OwnerService service;
-	// Ö´ÐÐÊý¾ÝÐÞ¸Ä
+	// Ö´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸ï¿½
 	dto->setPayload(&payload);
 	if (service.updateData(dto)) {
 		jvo->success(dto->owner_id);
@@ -76,24 +77,24 @@ StringJsonVO::Wrapper OwnerController::execModifyOwner(const OwnerDTO::Wrapper& 
 	{
 		jvo->fail(dto->owner_id);
 	}
-	// ÏìÓ¦½á¹û
+	// ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 	return jvo;
 }
 
 ListJsonVO<String>::Wrapper OwnerController::execRemoveOwner(const List<String>& ids)
 {
 
-	// ¶¨Òå·µ»ØÊý¾Ý¶ÔÏó
+	// ï¿½ï¿½ï¿½å·µï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
 	auto jvo = ListJsonVO<String>::createShared();
-	// ²ÎÊýÐ£Ñé
+	// ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½
 	if (ids->empty())
 	{
 		jvo->init(nullptr, RS_PARAMS_INVALID);
 		return jvo;
 	}
-	// ¶¨ÒåÒ»¸öService
+	// ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Service
 	OwnerService service;
-	// Ö´ÐÐÊý¾ÝÉ¾³ý
+	// Ö´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½
 	if (service.removeData(ids)) {
 		jvo->success(ids);
 	}
@@ -101,6 +102,6 @@ ListJsonVO<String>::Wrapper OwnerController::execRemoveOwner(const List<String>&
 	{
 		jvo->fail(nullptr);
 	}
-	// ÏìÓ¦½á¹û
+	// ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 	return jvo;
 }

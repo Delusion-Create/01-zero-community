@@ -14,13 +14,23 @@ int UnitDAO::insert(const UnitDO& iObj) {
         iObj.getStatusCd(), iObj.getUnitArea());
 }
 
-// 修改数据
-int UnitDAO::update(const UnitDO& uObj) {
+// 修改全部数据
+int UnitDAO::update_all(const UnitDO& uObj) {
     string sql = "UPDATE `building_unit` SET `b_id`=?,`unit_num`=?,`floor_id`=?,`layer_count`=?,`lift`=?,`user_id`=?,`remark`=?,`create_time`=?,`status_cd`=?,`unit_area`=? WHERE `unit_id`=?";
     return sqlSession->executeUpdate(sql, "%s%s%s%i%s%s%s%s%s%s%s",
         uObj.getBId(), uObj.getUnitNum(), uObj.getFloorId(),
         uObj.getLayerCount(), uObj.getLift(), uObj.getUserId(),
         uObj.getRemark(), uObj.getCreateTime(), uObj.getStatusCd(),
+        uObj.getUnitArea(), uObj.getUnitId());
+}
+
+// 修改数据
+int UnitDAO::update(const UnitDO& uObj) {
+    string sql = "UPDATE `building_unit` SET `unit_num`=?,`layer_count`=?,`lift`=?,`remark`=?,`unit_area`=? WHERE `unit_id`=?";
+    return sqlSession->executeUpdate(sql, "%s%i%s%s%s%s",
+        uObj.getUnitNum(),
+        uObj.getLayerCount(), uObj.getLift(), 
+        uObj.getRemark(),
         uObj.getUnitArea(), uObj.getUnitId());
 }
 
