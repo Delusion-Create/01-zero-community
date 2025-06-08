@@ -1,8 +1,10 @@
 package com.zeroone.star.project.vo.j6.contractmanagement.draftcontract;
 
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractChangePlanDTO;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -17,30 +19,49 @@ import java.time.LocalDateTime;
  * @author 5544
  * @version 1.0.0
  */
-@Getter
-@Setter
+@Data
 @ToString
 @ApiModel("获取合同修改记录数据传输对象")
 public class ContractChangePlanVO extends ContractChangePlanDTO {
+
+    @JsonProperty("changePerson")
     @ApiModelProperty(value = "修改人id")
-    String changePerson;
+    private String changePerson;
+
+    @JsonProperty("changePersonName")
     @ApiModelProperty(value = "修改人名称")
-    String changePersonName;
+    private String changePersonName;
+
+    @JsonProperty("planId")
     @ApiModelProperty(value = "计划id")
-    String planId;
+    private String planId;
+
+    @JsonProperty("planTypeName")
     @ApiModelProperty(value = "计划类型名称")
-    String planTypeName;
+    private String planTypeName;
+
+    @JsonProperty("remark")
     @ApiModelProperty(value = "计划备注")
-    String remark;
+    private String remark;
+
+    @JsonProperty("state")
     @ApiModelProperty(value = "计划状态")
-    String state;
+    private String state;
+
+    @JsonProperty("stateName")
     @ApiModelProperty(value = "计划状态名称")
-    String stateName;
+    private String stateName;
+
+    @JsonProperty("storeId")
     @ApiModelProperty(value = "不知道")
-    String storeId;
+    private String storeId;
+
+    @JsonProperty("statusCd")
     @ApiModelProperty(value = "状态")
-    String statusCd;
+    private String statusCd;
+
+    @JsonProperty("createTime")
     @ApiModelProperty(value = "创建时间")
-    LocalDateTime createTime;
+    private LocalDateTime createTime;
 
 }

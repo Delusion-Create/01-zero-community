@@ -17,10 +17,8 @@ import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.C
 import com.zeroone.star.project.dto.j6.contractmanagement.contractmodification.ContractRoomDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractDTO;
 import com.zeroone.star.project.dto.j6.contractmanagement.draftcontract.ContractPrintDTO;
-import com.zeroone.star.project.dto.j6.contractmanagement.expiredcontract.ExpiredContractDTO;
 import com.zeroone.star.project.query.j6.contractmanagement.contractmodification.ContractChangeListQuery;
 import com.zeroone.star.project.query.j6.contractmanagement.draftcontract.ContractQuery;
-import com.zeroone.star.project.query.j6.contractmanagement.expiredcontract.ExpiredContractQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeSpecVO;
 import com.zeroone.star.project.vo.j6.contractmanagement.contracttype.ContractTypeTemplateVO;
@@ -31,11 +29,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;

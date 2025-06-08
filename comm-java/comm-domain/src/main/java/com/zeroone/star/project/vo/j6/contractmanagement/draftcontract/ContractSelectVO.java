@@ -1,12 +1,11 @@
 package com.zeroone.star.project.vo.j6.contractmanagement.draftcontract;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.zeroone.star.project.query.PageQuery;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.NotBlank;
@@ -27,10 +26,12 @@ import java.time.LocalDateTime;
 public class ContractSelectVO  {
     @ApiModelProperty(value = "合同名称", required = true, example = "合同1")
     @NotBlank(message = "合同名称不能为空")
+    @JsonProperty("contractName")
     private String contractName;
 
     @ApiModelProperty(value = "合同编号", required = true, example = "123213")
     @NotBlank(message = "合同编号不能为空")
+    @JsonProperty("contractCode")
     private String contractCode;
 
     /**
@@ -38,18 +39,22 @@ public class ContractSelectVO  {
      */
     @ApiModelProperty(value = "合同类型", required = true, example = "类型1")
     @NotBlank(message = "合同类型不能为空")
+    @JsonProperty("contractType")
     private String contractType;
 
     @ApiModelProperty(value = "甲方", required = true, example = "张三")
     @NotBlank(message = "甲方不能为空")
+    @JsonProperty("partyA")
     private String partyA;
 
     @ApiModelProperty(value = "乙方", required = true, example = "李四")
     @NotBlank(message = "乙方不能为空")
+    @JsonProperty("partyB")
     private String partyB;
 
     @ApiModelProperty(value = "签订时间", required = true, example = "2023-03-15")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd")
+    @JsonProperty("signingTime")
     private LocalDateTime signingTime;
 }

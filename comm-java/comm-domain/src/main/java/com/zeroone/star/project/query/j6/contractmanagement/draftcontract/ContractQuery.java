@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import javax.validation.constraints.Min;
 
 @ToString
 @Getter
@@ -15,15 +14,18 @@ import javax.validation.constraints.Min;
 public class ContractQuery extends PageQuery {
 
     @ApiModelProperty(value = "合同id", example = "812025051694590145")
+    @JsonProperty("contractId")
     private String contractId;
 
     @ApiModelProperty(value = "合同名称", example = "测试合同")
+    @JsonProperty("contractName")
     private String contractName;
 
     @ApiModelProperty(value = "合同编号", example = "23")
+    @JsonProperty("contractCode")
     private String contractCode;
 
     @ApiModelProperty(value = "合同类型", example = "812025051689920006")
+    @JsonProperty("contractType")
     private String contractType;
-
 }
