@@ -9,7 +9,7 @@ definePage({
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { type PropertyManagementCompanyFormProps, defaultForm } from "./components/form";
-import PropertyManagementCompanyForm from "./components/form.vue"; //？
+import PropertyManagementCompanyForm from "./components/form.vue";
 const PropertyManagementCompanyFormInstance = ref<InstanceType<typeof PropertyManagementCompanyForm> | null>(null);
 
 interface 物业公司_列表数据 {
