@@ -14,7 +14,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("获取报表组列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -33,7 +33,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("条件查询报表组列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -55,7 +55,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("获取报表组名称列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -69,7 +69,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("添加报表组成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -89,7 +89,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("修改报表组成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -110,7 +110,7 @@ describe("报表组接口测试", () => {
 			onSuccess(data) {
 				console.warn("删除报表组成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象

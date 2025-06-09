@@ -16,7 +16,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("获取报表信息列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("获取报表信息列表失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -35,7 +37,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("条件查询报表信息列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("条件查询报表信息列表失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -57,7 +61,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("新增报表信息成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("新增报表信息失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -78,7 +84,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("修改报表信息成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("修改报表信息失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -100,7 +108,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("获取关联组件列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("获取关联组件列表失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -119,7 +129,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("条件查询关联组件列表成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("条件查询关联组件列表失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -140,7 +152,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("删除关联组件成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("删除关联组件失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -160,7 +174,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("删除报表信息成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("删除报表信息失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
@@ -178,7 +194,9 @@ describe("报表信息接口测试", () => {
 			onSuccess(data) {
 				console.warn("关联组件成功", printFormat(data));
 			},
-			onError(_error) {},
+			onError(error) {
+				console.error("关联组件失败:", error);
+			},
 		});
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
