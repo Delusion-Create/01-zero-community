@@ -30,7 +30,7 @@ public:
 		
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/carpayment", queryCarPayment, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c4-carpayment/query-carpayment", queryCarPayment, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, CarPaymentQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -49,7 +49,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 3.2 定义新增接口处理
-	ENDPOINT(API_M_POST, "/carpayment", addCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c4-carpayment/add-carpayment", addCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddCarPayment(dto, authObject->getPayload()));
 	}
@@ -57,7 +57,7 @@ public:
 	// 3.1 定义修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.put.summary"), modifyCarPayment, StringJsonVO::Wrapper);
 	// 3.2 定义修改接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment", modifyCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execModifyCarPayment(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c4-carpayment/modify-carpayment", modifyCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execModifyCarPayment(dto, authObject->getPayload()));
 
 	/*/ 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
@@ -68,13 +68,13 @@ public:
 	// 删除场地接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("carpayment.delete.summary"), removeCarPayment, ListJsonVO<String>::Wrapper);
 	// 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/carpayment", removeCarPayment, BODY_DTO(List<String>, ids), execRemoveCarPayment(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-carpayment/remove-carpayment", removeCarPayment, BODY_DTO(List<String>, ids), execRemoveCarPayment(ids));
 
 
 	// 3.1 定义缴费接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("fee.put.summary"), payCarPayment, StringJsonVO::Wrapper);
 	// 3.2 定义缴费接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/carpayment/pay", payCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execPayCarPayment(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c4-carpayment/paycarpayment", payCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), execPayCarPayment(dto, authObject->getPayload()));
 
 	// GetVehicleFee Methods
 	ENDPOINT_INFO(queryGetVehicleFeeById) {
@@ -84,7 +84,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-vehiclefee", queryGetVehicleFeeById, QUERY(String, fee_id), execQueryGetVehicleFeeById(fee_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c4-carpayment/query-get-vehiclefee", queryGetVehicleFeeById, QUERY(String, fee_id), execQueryGetVehicleFeeById(fee_id));
 
 	// GetPaymentRecords Methods
 	ENDPOINT_INFO(queryGetPaymentRecords) {
@@ -105,7 +105,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "creat_time", ZH_WORDS_GETTER("time.filed.creatTime"), "2025-05-04 00:00:00", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/carpayment/query-get-payment-records", queryGetPaymentRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c4-carpayment/query-get-payment-records", queryGetPaymentRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, GetPaymentRecordsQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -121,7 +121,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "detail_id", ZH_WORDS_GETTER("fee.fee_id.summary"), "902025052512670021", false);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/carpayment/query-get-paymentdetailed-recordes", queryGetPaymentDetailedRecordById, QUERY(String, detail_id), execQueryGetPaymentDetailedRecordById(detail_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c4-carpayment/query-get-paymentdetailed-recordes", queryGetPaymentDetailedRecordById, QUERY(String, detail_id), execQueryGetPaymentDetailedRecordById(detail_id));
 
 	// GetFeeModificationRecords Methods
 	ENDPOINT_INFO(queryGetFeeModificationRecords) {
@@ -137,7 +137,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "fee_name", ZH_WORDS_GETTER("fee.feeName.summary"), "parking fee", false);
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/carpayment/query-get-modification-records", queryGetFeeModificationRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c4-carpayment/query-get-modification-records", queryGetFeeModificationRecords, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, GetFeeModificationRecordsQuery, queryParams);
 		// 呼叫执行函数响应结果
