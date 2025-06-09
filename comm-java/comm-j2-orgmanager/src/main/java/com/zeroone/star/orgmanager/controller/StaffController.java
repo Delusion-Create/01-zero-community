@@ -26,7 +26,7 @@ import java.util.List;
  * @author 瓜田里犯了错
  **/
 @Api(tags = "组织管理-数据权限-员工关联")
-@RequestMapping("/j2-orgmanager/dataprivilege")
+@RequestMapping("/orgmanager/dataprivilege")
 @RestController
 public class StaffController implements StaffApis {
 

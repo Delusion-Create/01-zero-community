@@ -12,14 +12,6 @@ import lombok.Data;
  * @author wb
  * @since 2023-05-29
  */
-/**
- * <p>
- * 添加关联员工数据传输模型
- * </p>
- *
- * @author wb
- * @since 2023-05-29
- */
 
 @ApiModel(description = "添加关联员工数据传输模型")
 @Data
@@ -29,4 +21,3 @@ public class AddStaffDTO{
     @ApiModelProperty(value = "员工ID数组", required = true)
     private String[] staffIds;
 }
-

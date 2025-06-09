@@ -18,7 +18,9 @@ import lombok.Data;
 @Data
 public class StaffQuery extends PageQuery {
     @ApiModelProperty(value = "关联员工姓名", example = "张三")
-    private String name;
+    private String staffName;
     @ApiModelProperty(value = "关联员工手机号", example = "13800000000")
-    private String mobile;
+    private String tel;
+    @ApiModelProperty(value = "关联员工数据权限ID", example = "102022092831060007")
+    private  String dpId;
 }

@@ -4,7 +4,6 @@ import com.zeroone.star.orgmanager.entity.Staff;
 import com.zeroone.star.project.dto.j2.orgmanager.AddStaffDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.StaffDTO;
 import org.mapstruct.Mapper;
-
 /**
  * <p>
  * 描述：Staff对应的MapStruct映射接口

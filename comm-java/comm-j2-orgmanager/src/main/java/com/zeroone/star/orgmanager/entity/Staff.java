@@ -2,7 +2,6 @@ package com.zeroone.star.orgmanager.entity;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
 @Data
 public class Staff {
     @ApiModelProperty(value = "关联员工姓名", example = "张三", required = true)
