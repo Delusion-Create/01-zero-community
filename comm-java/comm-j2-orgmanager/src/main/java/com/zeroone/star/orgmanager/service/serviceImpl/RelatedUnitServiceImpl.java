@@ -1,11 +1,13 @@
 package com.zeroone.star.orgmanager.service.serviceImpl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.orgmanager.mapper.RelatedUnitMapper;
 import com.zeroone.star.orgmanager.service.RelatedUnitService;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitAddDTO;
+import com.zeroone.star.project.dto.j2.orgmanager.dataPrivilege.RelatedUnitDTO;
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.NoRelatedUnitQuery;
 import com.zeroone.star.project.query.j2.orgmanager.dataPrivilege.RelatedUnitQuery;
 import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
@@ -41,22 +43,32 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     @Override
     public String addRelatedUnit(ArrayList<RelatedUnitAddDTO> relatedUnitAddDTOList) {
         for (RelatedUnitAddDTO relatedUnitAddDTO : relatedUnitAddDTOList) {
+            RelatedUnitDTO relatedUnitDTO = new RelatedUnitDTO();
+            BeanUtil.copyProperties(relatedUnitDTO, relatedUnitAddDTO);
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String createTimeStr = now.format(formatter);
 
-            relatedUnitAddDTO.setStatusCd("0");
-            relatedUnitAddDTO.setBId("-1");
-            relatedUnitAddDTO.setCreateTime(createTimeStr);
+            relatedUnitDTO.setStatusCd("0");
+            relatedUnitDTO.setBId("-1");
+            relatedUnitDTO.setCreateTime(createTimeStr);
             String statusCd = "0";
-            String  communityId = relatedUnitMapper.getCommunityIdBydpId(relatedUnitAddDTO.getDpId(),statusCd);
-            relatedUnitAddDTO.setCommunityId(communityId);
+            String  communityId = relatedUnitMapper.getCommunityIdBydpId(relatedUnitDTO.getDpId(),statusCd);
+            if (communityId == null){
+                return "数据权限人所在的小区不存在";
+            }
+            relatedUnitDTO.setCommunityId(communityId);
             String  unitNum = relatedUnitAddDTO.getUnitNum();
             String  floorNum = relatedUnitAddDTO.getFloorNum();
-            relatedUnitAddDTO.setUnitId(relatedUnitMapper.getUnitId(unitNum,floorNum,communityId));
-            relatedUnitAddDTO.setFloorId(relatedUnitMapper.getFloorId(unitNum,floorNum,communityId));
-            relatedUnitAddDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
-            relatedUnitMapper.addRelatedUnit(relatedUnitAddDTO);
+            String UnitId = relatedUnitMapper.getUnitId(unitNum,floorNum,communityId);
+            String  floorId = relatedUnitMapper.getFloorId(unitNum,floorNum,communityId);
+            if (UnitId == null || floorId == null){
+                return "数据权限人所在的小区不存在该单元或楼栋";
+            }
+            relatedUnitDTO.setUnitId(UnitId);
+            relatedUnitDTO.setFloorId(floorId);
+            relatedUnitDTO.setDpUnitId(String.valueOf(IdUtil.getSnowflakeNextId()));
+            relatedUnitMapper.addRelatedUnit(relatedUnitDTO);
         }
 
         return "";

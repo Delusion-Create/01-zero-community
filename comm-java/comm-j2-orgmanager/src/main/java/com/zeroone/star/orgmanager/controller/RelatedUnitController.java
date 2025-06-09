@@ -44,12 +44,16 @@ public class RelatedUnitController implements RelatedUnitApis {
         Page<RelatedUnitVO> page = new Page<>(query.getPageIndex(), query.getPageSize());
         return JsonVO.success(relatedUnitService.queryNoRelatedUnitList(page,query));
     }
+
+
     @ApiOperation(value = "添加关联单元",notes = "根据数据权限id和单元和楼栋编号来添加关联单元")
     @Override
     @PutMapping("/add-related-unit")
     public JsonVO<String> addRelatedUnit(@RequestBody ArrayList<RelatedUnitAddDTO> relatedUnitAddDTOList ) {
         return JsonVO.success(relatedUnitService.addRelatedUnit(relatedUnitAddDTOList));
     }
+
+
     @ApiOperation(value = "删除关联单元",notes = "根据主键id来删除关联单元")
     @Override
     @DeleteMapping("/remove-related-unit")
