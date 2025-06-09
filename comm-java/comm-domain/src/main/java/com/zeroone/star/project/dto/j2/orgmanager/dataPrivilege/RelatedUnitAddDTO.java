@@ -18,25 +18,19 @@ public class RelatedUnitAddDTO extends RelatedUnitDTO{
     @ApiModelProperty(value = "单元编号",  example = "1", required = true)
     private String unitNum;
 
-    @ApiModelProperty(value = "楼栋ID",example = "732022081690440002")
     private String floorId;
 
     @ApiModelProperty(value = "数据权限ID",example = "102022122028720443",  required = true)
     private String dpId;
 
-    @ApiModelProperty(value = "数据状态",example = "1")
     private String statusCd;
 
-    @ApiModelProperty(value = "创建时间",example = "2022-01-01 00:00:00")
     private String createTime;
 
-    @ApiModelProperty(value = "小区ID",example = "2022120695590004")
     private String communityId;
 
-    @ApiModelProperty(value = "业务ID",example = "-1")
     private String bId;
 
-    @ApiModelProperty(value = "主键ID",example = "102022122003870444")
     private String dpUnitId;
 
 }

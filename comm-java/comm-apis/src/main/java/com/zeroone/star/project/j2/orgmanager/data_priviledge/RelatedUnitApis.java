@@ -10,7 +10,9 @@ import com.zeroone.star.project.vo.j2.orgmanager.dataPriviledge.RelatedUnitVO;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  * 关联单元接口
@@ -39,7 +41,7 @@ public interface RelatedUnitApis {
      * @return 添加结果
      */
 
-    JsonVO<String> addRelatedUnit(List<RelatedUnitAddDTO> RelatedUnitAddDTOList);
+    JsonVO<String> addRelatedUnit(ArrayList<RelatedUnitAddDTO> RelatedUnitAddDTOList);
 
     /**
      * 删除关联单元

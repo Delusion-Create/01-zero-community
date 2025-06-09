@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -38,7 +39,7 @@ public class RelatedUnitServiceImpl implements RelatedUnitService {
     }
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public String addRelatedUnit(List<RelatedUnitAddDTO> relatedUnitAddDTOList) {
+    public String addRelatedUnit(ArrayList<RelatedUnitAddDTO> relatedUnitAddDTOList) {
         for (RelatedUnitAddDTO relatedUnitAddDTO : relatedUnitAddDTOList) {
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");

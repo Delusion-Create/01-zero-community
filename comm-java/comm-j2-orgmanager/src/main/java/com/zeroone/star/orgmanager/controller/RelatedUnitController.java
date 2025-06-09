@@ -16,7 +16,9 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
+
 
 @Api(tags = "组织管理-数据权限-关联单元")
 @RestController
@@ -45,7 +47,7 @@ public class RelatedUnitController implements RelatedUnitApis {
     @ApiOperation(value = "添加关联单元",notes = "根据数据权限id和单元和楼栋编号来添加关联单元")
     @Override
     @PutMapping("/add-related-unit")
-    public JsonVO<String> addRelatedUnit(@RequestBody List<RelatedUnitAddDTO> relatedUnitAddDTOList ) {
+    public JsonVO<String> addRelatedUnit(@RequestBody ArrayList<RelatedUnitAddDTO> relatedUnitAddDTOList ) {
         return JsonVO.success(relatedUnitService.addRelatedUnit(relatedUnitAddDTOList));
     }
     @ApiOperation(value = "删除关联单元",notes = "根据主键id来删除关联单元")
