@@ -2,6 +2,7 @@ package com.zeroone.star.orgmanager.controller;
 
 import com.zeroone.star.orgmanager.service.EmpListService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.AddEmpListDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
 import com.zeroone.star.project.j2.orgmanager.rolepermission.EmpListApis;
 import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
@@ -36,8 +37,9 @@ public class EmpListController implements EmpListApis {
     @ApiOperation(value = "新增关联", notes = "根据ID新增关联")
     @PostMapping("/emplist")
     @Override
-    public JsonVO<Boolean> addEmpList(@ApiParam(value = "用户ID列表",required = true) List<String> userIds,@ApiParam(value = "权限组ID",required = true) String pgId) {
-        ResultStatus result=empListService.saveEmpList(userIds,pgId);
+    public JsonVO<Boolean> addEmpList(AddEmpListDTO addEmpListDTO) {
+
+        ResultStatus result=empListService.saveEmpList(addEmpListDTO);
         return JsonVO.create(result.getCode()==10000,result);
     }
     @ApiOperation(value = "删除关联",notes = "根据ID删除关联")

@@ -9,6 +9,7 @@ import com.zeroone.star.orgmanager.mapper.EmpListMapper;
 import com.zeroone.star.orgmanager.mapper.PPrivilegeRelMapper;
 import com.zeroone.star.orgmanager.service.EmpListService;
 import com.zeroone.star.project.dto.PageDTO;
+import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.AddEmpListDTO;
 import com.zeroone.star.project.dto.j2.orgmanager.rolePermission.EmpListDTO;
 import com.zeroone.star.project.query.j2.orgmanager.rolePermission.EmpListQuery;
 import com.zeroone.star.project.vo.ResultStatus;
@@ -16,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 /**
  * 实现类
@@ -37,18 +37,14 @@ public class EmpListServiceImpl extends ServiceImpl<EmpListMapper, UUserDO> impl
         long pageSize=query.getPageSize();
         Page<UUserDO> page=new Page<>(pageIndex,pageSize);
         //自定义xml
-        Page<UUserDO> resultPage = empListMapper.selectByPgId(query.getPgId(), page);
-        return PageDTO.create(resultPage,src->msEmpListMapper.uuserToDto(src));
+        Page<UUserDO> resultPage = empListMapper.selectByPgId(query, page);
+        return PageDTO.create(resultPage, src->msEmpListMapper.uuserToDto(src));
     }
 
     @Override
-    public ResultStatus saveEmpList(List<String> userIds,String pgId) {
-        // 根据用户ID列表获取对应的权限ID列表
-        List<String> pIdList = pPrivilegeRelMapper.selectByPgId(userIds);
-
+    public ResultStatus saveEmpList(AddEmpListDTO addEmpListDTO) {
         // 批量插入新的权限关系
-        int count = pPrivilegeRelMapper.InsertPrivilegeRel(pIdList, pgId);
-
+        int count = pPrivilegeRelMapper.InsertPrivilegeRel(addEmpListDTO);
         return count>0?ResultStatus.SUCCESS:ResultStatus.FAIL;
     }
 

@@ -3,10 +3,12 @@
 <mapper namespace="com.zeroone.star.orgmanager.mapper.PPrivilegeRelMapper">
 
     <insert id="InsertPrivilegeRel">
-        INSERT INTO p_privilege_rel (pId, pgId, statusCd)
-        VALUES
-        <foreach collection="pIdList" item="pId" separator=",">
-            (#{pId}, #{pgId}, '0')
+        INSERT INTO p_privilege_rel (p_id, pg_id, status_cd)
+        SELECT DISTINCT pu.p_id, #{dto.pgId}, '0'
+        FROM p_privilege_user pu
+        WHERE pu.user_id IN
+        <foreach item="userId" collection="dto.userIds" open="(" separator="," close=")">
+            #{userId}
         </foreach>
     </insert>
     <select id="selectByPgId" resultType="java.lang.String">
