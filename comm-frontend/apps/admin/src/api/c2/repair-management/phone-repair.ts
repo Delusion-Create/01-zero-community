@@ -33,7 +33,7 @@ export interface TellRepairDTO {
  */
 export function queryAllPhoneRepair<T = PageDTO<TellRepairDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/tell-repair/query-all",
+    url: "/comm-c2-repairsetting/tell-repair/query-all",
     options,
     httpParamWay: "query",
     config: {
@@ -82,7 +82,7 @@ export interface TellRepairAddDTO {
  */
 export function addPhoneRepair<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, TellRepairAddDTO>({
-    url: "/tell-repair/add",
+    url: "/comm-c2-repairsetting/tell-repair/add",
     options,
     httpParamWay: "body",
     config: {
@@ -109,7 +109,7 @@ export function addPhoneRepair<T = string>(options: UseAxiosOptionsJsonVO<T>) {
  */
 export function modifyPhoneRepair<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, TellRepairDTO>({
-    url: "/tell-repair/modify",
+    url: "/comm-c2-repairsetting/tell-repair/modify",
     options,
     httpParamWay: "body",
     config: {
@@ -137,7 +137,7 @@ export function modifyPhoneRepair<T = string>(options: UseAxiosOptionsJsonVO<T>)
  */
 export function removePhoneRepair<T = string[]>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, string[]>({
-    url: "/tell-repair/delete",
+    url: "/comm-c2-repairsetting/tell-repair/delete",
     options,
     httpParamWay: "body",
     config: {

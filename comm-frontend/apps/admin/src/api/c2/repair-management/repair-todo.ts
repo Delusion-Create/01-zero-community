@@ -17,7 +17,7 @@ export interface RepairToDoUpdateToSuspendDTO {
  */
 export function modifyStateToSuspend<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairToDoUpdateToSuspendDTO>({
-    url: "/repair-to-do/modify-state-suspend",
+    url: "/comm-c2-repairsetting/repair-to-do/modify-state-suspend",
     options,
     httpParamWay: "body",
     config: {
@@ -63,7 +63,7 @@ export interface RepairToDoQueryDTO {
  */
 export function queryAllRepairToDo<T = PageDTO<RepairToDoQueryDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/repair-to-do/query-all",
+    url: "/comm-c2-repairsetting/repair-to-do/query-all",
     options,
     httpParamWay: "query",
     config: {
@@ -100,7 +100,7 @@ export interface RepairToDoQueryAllRepairTypeDTO {
  */
 export function queryAllRepairType<T = PageDTO<RepairToDoQueryAllRepairTypeDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/repair-to-do/query-all-repair-type",
+    url: "/comm-c2-repairsetting/repair-to-do/query-all-repair-type",
     options,
     httpParamWay: "query",
     config: {
@@ -129,7 +129,7 @@ export interface RepairToDoQueryAllStaffDTO {
  */
 export function queryAllStaff<T = PageDTO<RepairToDoQueryAllStaffDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/repair-to-do/query-all-staff",
+    url: "/comm-c2-repairsetting/repair-to-do/query-all-staff",
     options,
     httpParamWay: "query",
     config: {
@@ -160,7 +160,7 @@ export interface RepairToDoUpdateDTO {
  */
 export function modifyRepairToDo<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairToDoUpdateDTO>({
-    url: "/repair-to-do/modify",
+    url: "/comm-c2-repairsetting/repair-to-do/modify",
     options,
     httpParamWay: "body",
     config: {
@@ -191,7 +191,7 @@ export interface RepairToDoUpdateToRemoveDTO {
  */
 export function removeRepairToDo<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairToDoUpdateToRemoveDTO>({
-    url: "/repair-to-do/delete",
+    url: "/comm-c2-repairsetting/repair-to-do/delete",
     options,
     httpParamWay: "body",
     config: {
@@ -233,12 +233,18 @@ export interface RepairToDoUpdateToFinishDTO {
  */
 export function modifyStateToFinish<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairToDoUpdateToFinishDTO>({
-    url: "/repair-to-do/finish",
+    url: "/comm-c2-repairsetting/repair-to-do/finish",
     options,
     httpParamWay: "body",
     config: {
       method: "PUT",
-      data: {},
+      data: {
+        repair_id:"",
+        is_material:"",
+        room_id:"",
+        pay_type:"",
+        total_price:''
+      },
     },
   });
 }

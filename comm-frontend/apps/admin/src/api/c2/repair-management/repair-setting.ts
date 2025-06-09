@@ -29,7 +29,7 @@ export interface RepairSettingGetDTO {
  */
 export function queryRepairSettingTypeList<T = PageDTO<RepairSettingGetDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/repair-setting/repair-setting-type/query",
+    url: "/comm-c2-repairsetting/repair-setting/repair-setting-type/query",
     options,
     httpParamWay: "query",
     config: {
@@ -74,7 +74,7 @@ export interface RepairWorkerQueryDTO {
  */
 export function queryAllRepairWorker<T = PageDTO<RepairWorkerQueryDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/comm-c2-repairsetting/repair-worker/query-all",
+    url: "/comm-c2-repairsetting/repair-setting/repair-worker/query-all",
     options,
     httpParamWay: "query",
     config: {
@@ -120,7 +120,7 @@ export interface RepairSettingAddDTO {
  */
 export function addRepairSettingType<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairSettingAddDTO>({
-    url: "/repair-setting/repair-setting-type/add",
+    url: "/comm-c2-repairsetting/repair-setting/repair-setting-type/add",
     options,
     httpParamWay: "body",
     config: {
@@ -161,7 +161,7 @@ export interface RepairWorkerAddDTO {
  */
 export function addRepairWorker<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairWorkerAddDTO>({
-    url: "/comm-c2-repairsetting/repair-worker/add",
+    url: "/comm-c2-repairsetting/repair-setting/repair-worker/add",
     options,
     httpParamWay: "body",
     config: {
@@ -207,7 +207,7 @@ export interface RepairSettingModifyDTO {
  */
 export function modifyRepairSettingType<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairSettingModifyDTO>({
-    url: "/repair-setting/repair-setting-type/modify",
+    url: "/comm-c2-repairsetting/repair-setting/repair-setting-type/modify",
     options,
     httpParamWay: "body",
     config: {
@@ -250,7 +250,7 @@ export interface RepairWorkerModifyDTO {
  */
 export function modifyRepairWorker<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, RepairWorkerModifyDTO>({
-    url: "/comm-c2-repairsetting/repair-worker/modify",
+    url: "/comm-c2-repairsetting/repair-setting/repair-worker/modify",
     options,
     httpParamWay: "body",
     config: {
@@ -273,7 +273,7 @@ export function modifyRepairWorker<T = string>(options: UseAxiosOptionsJsonVO<T>
  */
 export function removeRepairSettingType<T = string[]>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, string[]>({
-    url: "/repair-setting/repair-setting-type/delete",
+    url: "/comm-c2-repairsetting/repair-setting/repair-setting-type/delete",
     options,
     httpParamWay: "body",
     config: {
@@ -290,7 +290,7 @@ export function removeRepairSettingType<T = string[]>(options: UseAxiosOptionsJs
  */
 export function removeRepairWorker<T = string[]>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, string[]>({
-    url: "/comm-c2-repairsetting/repair-worker/delete",
+    url: "/comm-c2-repairsetting/repair-setting/repair-worker/delete",
     options,
     httpParamWay: "body",
     config: {
@@ -319,7 +319,7 @@ export interface RepairWorkerNameDTO {
  */
 export function queryAllRepairWorkerName<T = RepairWorkerNameDTO[]>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/comm-c2-repairsetting/repair-worker-name/query-all",
+    url: "/comm-c2-repairsetting/repair-setting/repair-worker-name/query-all",
     options,
     httpParamWay: "query",
     config: {

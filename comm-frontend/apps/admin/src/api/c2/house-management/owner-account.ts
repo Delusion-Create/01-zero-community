@@ -29,7 +29,7 @@ export interface OwnerDetailGetDTO {
  */
 export function queryAllOwnerAccountDetail<T = PageDTO<OwnerDetailGetDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/owner-account/owner-detail/query-all",
+    url: "/comm-c2-owneraccount/owner-detail/query-all",
     options,
     httpParamWay: "query",
     config: {
@@ -72,7 +72,7 @@ export interface OwnerListDTO {
  */
 export function queryAllOwnerAccountList<T = PageDTO<OwnerListDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/owner-account/owner-list-queryAll",
+    url: "/comm-c2-owneraccount/owner-list-queryAll",
     options,
     httpParamWay: "query",
     config: {
@@ -116,7 +116,7 @@ export interface OwnerDetailAddDTO {
  */
 export function addOwnerDetail<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, OwnerDetailAddDTO>({
-    url: "/owner-account/owner-detail/add",
+    url: "/comm-c2-owneraccount/owner-detail/add",
     options,
     httpParamWay: "body",
     config: {
@@ -151,7 +151,7 @@ export interface OwnerDetailUndoDTO {
  */
 export function undoOwnerDetail<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, OwnerDetailUndoDTO>({
-    url: "/owner-account/owner-detail/undo",
+    url: "/comm-c2-owneraccount/owner-detail/undo",
     options,
     httpParamWay: "body",
     config: {

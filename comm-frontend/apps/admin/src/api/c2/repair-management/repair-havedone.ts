@@ -41,7 +41,7 @@ export interface RepairDonePageDTO {
  */
 export function queryAllRepairHavedone<T = RepairDonePageDTO>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T, QueryAllRepairHavedoneParams>({
-    url: "/repair-done/repair-done/query-all",
+    url: "/c2-repairsetting/repair-done/repair-done/query-all",
     options,
     httpParamWay: "query",
     config: {

@@ -41,7 +41,7 @@ export interface TaskDetailGetDTO {
  */
 export function queryTaskDetailById<T = TaskDetailGetDTO>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/task-detail/query-by-id",
+    url: "/comm-c2-repairsetting/task-detail/query-by-id",
     options,
     httpParamWay: "query",
     config: {
@@ -88,7 +88,7 @@ export interface TaskListDTO {
  */
 export function queryTaskList<T = PageDTO<TaskListDTO>>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/taskpool/task-list/query-all",
+    url: "/comm-c2-repairsetting/taskpool/task-list/query-all",
     options,
     httpParamWay: "query",
     config: {
@@ -138,7 +138,7 @@ export interface TaskListUpdateDTO {
  */
 export function modifyTask<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, TaskListUpdateDTO>({
-    url: "/taskpool/task-list/modify",
+    url: "/comm-c2-repairsetting/taskpool/task-list/modify",
     options,
     httpParamWay: "body",
     config: {
@@ -171,7 +171,7 @@ export interface TaskListGetIdDTO {
  */
 export function removeTask<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, TaskListGetIdDTO>({
-    url: "/taskpool/task-list/remove",
+    url: "/comm-c2-repairsetting/taskpool/task-list/remove",
     options,
     httpParamWay: "body",
     config: {
@@ -190,7 +190,7 @@ export function removeTask<T = string>(options: UseAxiosOptionsJsonVO<T>) {
  */
 export function exportTaskDetail<T = void>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsQueryKey, T>({
-    url: "/taskpool/task-detail/export",
+    url: "/comm-c2-repairsetting/taskpool/task-detail/export",
     options,
     httpParamWay: "query",
     config: {
@@ -221,7 +221,7 @@ export interface TaskDetailAddDTO {
  */
 export function addTaskDetail<T = string>(options: UseAxiosOptionsJsonVO<T>) {
   return useRequest<ParamsBodyKey, T, TaskDetailAddDTO>({
-    url: "/taskpool/task-detail/add",
+    url: "/comm-c2-repairsetting/taskpool/task-detail/add",
     options,
     httpParamWay: "body",
     config: {

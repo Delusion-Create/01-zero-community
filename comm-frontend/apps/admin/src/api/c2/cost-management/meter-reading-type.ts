@@ -55,7 +55,7 @@ export interface TableReadingTypeRemoveDTO {
  */
 export function queryAllMeterReadingType<T = PageDTO<TableReadingTypeDTO>>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsQueryKey, T>({
-		url: "/table-reading-type/query-all",
+		url: "/comm-c2-tablereadingtype/query-all",
 		options,
 		httpParamWay: "query",
 		config: {
@@ -76,7 +76,7 @@ export function queryAllMeterReadingType<T = PageDTO<TableReadingTypeDTO>>(optio
  */
 export function addMeterReadingType<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, TableReadingTypeAddDTO>({
-		url: "/table-reading-type/add",
+		url: "/comm-c2-tablereadingtype/add",
 		options,
 		httpParamWay: "body",
 		config: {
@@ -97,7 +97,7 @@ export function addMeterReadingType<T = string>(options: UseAxiosOptionsJsonVO<T
  */
 export function updateMeterReadingType<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, TableReadingTypeUpdateDTO>({
-		url: "/table-reading-type/upadte",
+		url: "/comm-c2-tablereadingtype/upadte",
 		options,
 		httpParamWay: "body",
 		config: {
@@ -118,7 +118,7 @@ export function updateMeterReadingType<T = string>(options: UseAxiosOptionsJsonV
  */
 export function removeMeterReadingType<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 	return useRequest<ParamsBodyKey, T, TableReadingTypeRemoveDTO>({
-		url: "/table-reading-type/delete",
+		url: "/comm-c2-tablereadingtype/delete",
 		options,
 		httpParamWay: "body",
 		config: {
