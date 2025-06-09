@@ -51,6 +51,7 @@ public class ReportMessageServiceImpl extends ServiceImpl<MessageMapper, Message
             throw new IllegalArgumentException("无效的 groupId：" + message.getGroupId());
         }
 
+        message.setStatusCd("0");
         // 保存数据
         return reportMessageService.save(message);
     }
