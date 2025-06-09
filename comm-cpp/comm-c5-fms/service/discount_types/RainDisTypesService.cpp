@@ -63,7 +63,7 @@ std::string RainDisTypesService::saveData(const RainDisTypesAddDTO::Wrapper& dto
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, TypeName, type_name, TypeDesc, type_desc);
 	// 生成ID
 	UuidFacade uf;
-	data.setApplyType(uf.genUuid());
+	data.setApplyType(uf.genUuid().substr(0, 30));
 	// 设置创建时间
 	data.setCreateTime(SimpleDateTimeFormat::format());
 	// 执行数据添加

@@ -20,17 +20,17 @@ class RainDisTypesDO
 	// 创建时间
 	CC_SYNTHESIZE(string, create_time, CreateTime);
 	// status code
-	CC_SYNTHESIZE(int, status_cd, StatusCd);
+	CC_SYNTHESIZE(string, status_cd, StatusCd);
 
 public:
 	RainDisTypesDO()
 	{
 		apply_type = "";
 		type_name = "";
+		community_id = "0";
 		type_desc = "";
 		create_time = " ";
-		community_id = "";
-		status_cd = 0;
+		status_cd = "0";
 	}
 };
 
