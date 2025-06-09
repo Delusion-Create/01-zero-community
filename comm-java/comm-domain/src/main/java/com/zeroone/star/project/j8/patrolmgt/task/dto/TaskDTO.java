@@ -1,5 +1,6 @@
 package com.zeroone.star.project.j8.patrolmgt.task.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -19,10 +20,13 @@ public class TaskDTO {
     private String planId;
     @ApiModelProperty(value = "巡检计划名称", example = "测试巡检计划01")
     private String planName;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     @ApiModelProperty(value = "计划开始时间", example = "2025-05-18 08:05")
     private LocalDateTime planInsTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     @ApiModelProperty(value = "计划结束时间", example = "2025-05-18 21:15")
     private LocalDateTime planEndTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     @ApiModelProperty(value = "实际巡检时间", example = "2025-05-18 21:15")
     private LocalDateTime actInsTime;
     @ApiModelProperty(value = "计划巡检人姓名", example = "小王")
