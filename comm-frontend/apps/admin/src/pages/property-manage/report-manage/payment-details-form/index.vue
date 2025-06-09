@@ -323,7 +323,7 @@ async function handleReSearch() {
 
 <template>
 	<section class="index-root">
-		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" />
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
@@ -350,7 +350,4 @@ async function handleReSearch() {
 	</section>
 </template>
 
-<style lang="scss" scoped>
-.index-root {
-}
-</style>
+<style lang="scss" scoped></style>

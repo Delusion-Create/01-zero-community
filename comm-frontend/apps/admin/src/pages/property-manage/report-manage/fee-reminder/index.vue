@@ -20,14 +20,6 @@ const handleClick = (tab: TabsPaneContext, event: Event) => {
 	console.log(tab, event);
 };
 
-
-
-
-
-
-
-
-
 interface 报表管理_费用提醒_VO {
 	房屋编号合同名称?: string;
 	业主名称?: string;
@@ -177,10 +169,10 @@ async function handleSearch() {
 
 		<el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
 			<el-tab-pane label="预缴费提醒" name="first">
-				<ExpirationReminders/>
+				<ExpirationReminders />
 			</el-tab-pane>
 			<el-tab-pane label="到期提醒" name="second">
-        <PrepaymentReminders/>
+				<PrepaymentReminders />
 			</el-tab-pane>
 		</el-tabs>
 	</section>
