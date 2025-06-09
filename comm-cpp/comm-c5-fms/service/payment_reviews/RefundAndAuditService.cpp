@@ -41,7 +41,7 @@ StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::W
     // 调用DAO层执行数据插入
     RefundAndAuditDAO dao;
     if (dao.insert(data) > 0) {
-        vo->code = 200;
+        vo->code = 10000;
         vo->message = "success";
     }
     else {
@@ -71,7 +71,7 @@ StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper
     // 调用DAO层执行审核
     RefundAndAuditDAO dao;
     if (dao.auditPayment(data, dto->record_id) > 0) {
-        vo->code = 200;
+        vo->code = 10000;
         vo->message = "success";
     }
     else {
@@ -114,7 +114,7 @@ StringJsonVO::Wrapper RefundAndAuditService::batchAudit(const BatchAuditDTO::Wra
     {
         // 提交事务
         dao.getSqlSession()->commitTransaction();
-        vo->code = 200;
+        vo->code = 10000;
         vo->message = "success";
     }
     else
