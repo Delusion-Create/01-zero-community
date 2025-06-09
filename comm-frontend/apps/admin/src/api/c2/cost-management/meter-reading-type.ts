@@ -1,4 +1,4 @@
-import { useRequest } from "composables/use-request";
+import { useRequest } from "@/composables/use-request";
 
 /**
  * 抄表类型信息
