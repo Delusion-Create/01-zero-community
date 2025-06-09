@@ -33,22 +33,22 @@ std::string SupRecepitController::splitNum(std::string s) {
 	return newS;
 }
 
-std::string SupRecepitController::BigChineseChange(int flag,std::string s) {
+std::string SupRecepitController::BigChineseChange(int flag, std::string s) {
 	int sLength = s.length();
 	// 货币大写形式
 	string bigLetter[] = { ZH_WORDS_GETTER("supplementrecepit.number.zero"), ZH_WORDS_GETTER("supplementrecepit.number.one"),
-		ZH_WORDS_GETTER("supplementrecepit.number.two"), ZH_WORDS_GETTER("supplementrecepit.number.three"), 
-		ZH_WORDS_GETTER("supplementrecepit.number.four"), ZH_WORDS_GETTER("supplementrecepit.number.five"), 
-		ZH_WORDS_GETTER("supplementrecepit.number.six"), ZH_WORDS_GETTER("supplementrecepit.number.seven"), 
+		ZH_WORDS_GETTER("supplementrecepit.number.two"), ZH_WORDS_GETTER("supplementrecepit.number.three"),
+		ZH_WORDS_GETTER("supplementrecepit.number.four"), ZH_WORDS_GETTER("supplementrecepit.number.five"),
+		ZH_WORDS_GETTER("supplementrecepit.number.six"), ZH_WORDS_GETTER("supplementrecepit.number.seven"),
 		ZH_WORDS_GETTER("supplementrecepit.number.eight"), ZH_WORDS_GETTER("supplementrecepit.number.nine") };
 	// 货币单位
 	string unit[] = { ZH_WORDS_GETTER("supplementrecepit.number.yuan"), ZH_WORDS_GETTER("supplementrecepit.number.shi"),
-		ZH_WORDS_GETTER("supplementrecepit.number.bai"), ZH_WORDS_GETTER("supplementrecepit.number.qian"), 
+		ZH_WORDS_GETTER("supplementrecepit.number.bai"), ZH_WORDS_GETTER("supplementrecepit.number.qian"),
 		ZH_WORDS_GETTER("supplementrecepit.number.wan"),
 		// 拾万位到仟万位
 		ZH_WORDS_GETTER("supplementrecepit.number.shi"), ZH_WORDS_GETTER("supplementrecepit.number.bai"), ZH_WORDS_GETTER("supplementrecepit.number.qian"),
 		// 亿位到万亿位
-		ZH_WORDS_GETTER("supplementrecepit.number.yi"), ZH_WORDS_GETTER("supplementrecepit.number.shi"), 
+		ZH_WORDS_GETTER("supplementrecepit.number.yi"), ZH_WORDS_GETTER("supplementrecepit.number.shi"),
 		ZH_WORDS_GETTER("supplementrecepit.number.bai"), ZH_WORDS_GETTER("supplementrecepit.number.qian"), ZH_WORDS_GETTER("supplementrecepit.number.wan") };
 	std::string smalln[] = { ZH_WORDS_GETTER("supplementrecepit.number.fen"), ZH_WORDS_GETTER("supplementrecepit.number.jiao") };
 	// 用来存放转换后的新字符串
@@ -147,7 +147,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint.amount"), 520, pdf.getCurrPageHeight() - 60, page0);
 	pdf.setCurrPageFontSize(12);
 	pdf.drawText(res->feeName.getValue(""), 40, pdf.getCurrPageHeight() - 90, page0);
-	pdf.drawText(res->startTime.getValue("").substr(0,10) + ZH_WORDS_GETTER("supplementrecepit.reprint.zhi"), 200, pdf.getCurrPageHeight() - 90, page0);
+	pdf.drawText(res->startTime.getValue("").substr(0, 10) + ZH_WORDS_GETTER("supplementrecepit.reprint.zhi"), 200, pdf.getCurrPageHeight() - 90, page0);
 	pdf.drawText(res->endTime.getValue("").substr(0, 10), 200, pdf.getCurrPageHeight() - 100, page0);
 	std::string strfloat = std::to_string(res->needPay.getValue({}));
 	std::string strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
@@ -199,16 +199,16 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	pdf.setCurrPageFontSize(12);
 	pdf.drawText("**************************", 10, pdf.getCurrPageHeight() - 40, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line1") + res->recepitCode.getValue(""), 10, pdf.getCurrPageHeight() - 50, page0);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line2") + res->payOrderId.getValue(""),10, pdf.getCurrPageHeight() - 60, page0);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line3") + res->objName.getValue(""),10, pdf.getCurrPageHeight() - 70, page0);
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line2") + res->payOrderId.getValue(""), 10, pdf.getCurrPageHeight() - 60, page0);
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line3") + res->objName.getValue(""), 10, pdf.getCurrPageHeight() - 70, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line4") + res->payObjName.getValue(""), 10, pdf.getCurrPageHeight() - 80, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line5") + res->createTime.getValue(""), 10, pdf.getCurrPageHeight() - 90, page0);
 	pdf.drawText("**************************", 10, pdf.getCurrPageHeight() - 100, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line6") + res->feeName.getValue(""), 10, pdf.getCurrPageHeight() - 110, page0);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line7") + res->startTime.getValue("").substr(0, 10) + ZH_WORDS_GETTER("supplementrecepit.reprint.zhi") + res->endTime.getValue("").substr(0,10)
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line7") + res->startTime.getValue("").substr(0, 10) + ZH_WORDS_GETTER("supplementrecepit.reprint.zhi") + res->endTime.getValue("").substr(0, 10)
 		, 10, pdf.getCurrPageHeight() - 120, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line8") + res->squarePrice.getValue(""), 10, pdf.getCurrPageHeight() - 130, page0);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line9") + res->area.getValue(""),10, pdf.getCurrPageHeight() - 140, page0);
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line9") + res->area.getValue(""), 10, pdf.getCurrPageHeight() - 140, page0);
 	std::string strfloat = std::to_string(res->primeRate.getValue({}));
 	std::string strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
 	std::map<std::string, std::string> imap;
@@ -224,7 +224,7 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	strfloat = std::to_string(res->discountAmount.getValue({}));
 	strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line12") + strfloat2, 10, pdf.getCurrPageHeight() - 170, page0);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line13") + res->remark.getValue(""),10,pdf.getCurrPageHeight() - 180,page0);
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line13") + res->remark.getValue(""), 10, pdf.getCurrPageHeight() - 180, page0);
 	pdf.drawText("**************************", 10, pdf.getCurrPageHeight() - 190, page0);
 	strfloat = std::to_string(res->receivedAmount.getValue({}));
 	strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
