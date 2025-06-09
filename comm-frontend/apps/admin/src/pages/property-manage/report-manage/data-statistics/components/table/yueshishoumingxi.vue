@@ -10,6 +10,8 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
 
+const realTotal = ref<number>(0);
+
 interface 报表管理_月欠费明细 {
 	房屋: string;
 	业主: string;
@@ -214,7 +216,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				/>
-				总实收:114514
+				<div>总实收:{{ realTotal }}</div>
 			</template>
 		</PureTableBar>
 	</section>
