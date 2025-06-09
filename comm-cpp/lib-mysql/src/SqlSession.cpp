@@ -22,7 +22,7 @@
 void SqlSession::releasePreparedStatement()
 {
 	RELEASE_SQL_OBJECT(pstmt, "releasePreparedStatement");
-}
+} 
 
 void SqlSession::releaseStatement()
 {
