@@ -63,18 +63,40 @@ const columns = ref<TableColumnList>([
 		width: 120,
 	},
 	{
-		label: transformI18n($t("common.table.operation")),
+		// label: transformI18n($t("common.table.operation")),
+		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
+		headerRenderer: () => transformI18n($t("common.table.operation")),
 		minWidth: 240,
 		fixed: "right",
 		slot: "operation",
 	},
 ]);
 
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 1000,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+	// 做异步接口请求
+}
+/** 处理页码变化 即后端的 pageIndex */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+	// 做异步接口请求
+}
+
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
+	pagination: pagination.value,
 });
 
 /** 表格操作栏组件 配置  */
@@ -83,24 +105,91 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-function handleReSearch() {
+interface 车位信息_列表数据_VO {
+	停车场?: string;
+	车位?: string;
+	车位状态?: string;
+	车位类型?: string;
+	面积?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+
+const plusSearchModelRef: FieldValues & 车位信息_列表数据_VO = {
+	停车场: "",
+	车位: "",
+	车位状态: "",
+	车位类型: "",
+	面积: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
+		prop: "停车场",
+		valueType: "input",
+	},
+
+	// 联系人
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.contacts")),
+		prop: "车位",
+		valueType: "input",
+	},
+
+	// 联系电话
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
+		prop: "车位状态",
+		valueType: "input",
+	},
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
+		prop: "车位类型",
+		valueType: "input",
+	},
+
+	{
+		label: transformI18n($t("propertyManage_communityManage.house-decoration.phone")),
+		prop: "面积",
+		valueType: "input",
+	},
+]);
+
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
 	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
 }
 </script>
 
 <template>
 	<section class="index-root">
-		<!-- <PlusSearch></PlusSearch> -->
-		<!-- <PlusSearch
-			v-model="state"
-			:columns="columns"
-			:show-number="2"
-			label-width="80"
-			label-position="right"
-			@change="handleChange"
-			@search="handleSearch"
-			@reset="handleRest"
-		/> -->
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>

@@ -13,6 +13,29 @@ import feeclass from "./components/class/feeclass.vue";
 import orderclass from "./components/class/orderclass.vue";
 import entryoutclass from "./components/class/entryoutclass.vue";
 import otherclass from "./components/class/otherclass.vue";
+import type { TabsPaneContext } from "element-plus";
+// import * as TableComponents from "./components/table";
+
+// export default {
+//   components: {
+//     ...TableComponents,
+//   },
+// };
+import shishoutongji from "./components/table/shishoutongji.vue";
+import shishoumingxi from "./components/table/shishoumingxi.vue";
+import shoukuanfangshi from "./components/table/shoukuanfangshi.vue";
+import qianfeitongji from "./components/table/qianfeitongji.vue";
+import qianfeimingxi from "./components/table/qianfeimingxi.vue";
+import shoujiaoqingkuang from "./components/table/shoujiaoqingkuang.vue";
+import yueshishoumingxi from "./components/table/yueshishoumingxi.vue";
+import yueqianfeimingxi from "./components/table/yueqianfeimingxi.vue";
+
+//elmentplus分页
+const activeName = ref("first");
+
+const handleClick = (tab: TabsPaneContext, event: Event) => {
+	console.log(tab, event);
+};
 
 interface 报表管理_数据统计 {
 	房屋: string;
@@ -348,28 +371,16 @@ async function handleSearch() {
 		</div>
 		<!-- {{ plusSearchModel }} -->
 
-		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
-			</template>
-
-			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable
-					:="pureTableProps"
-					:columns="dynamicColumns"
-					:size="size"
-					@page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"
-				>
-					<template #operation="{}">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-					</template>
-				</PureTable>
-			</template>
-		</PureTableBar>
+		<el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+			<el-tab-pane label="实收统计" name="first"><shishoutongji /> </el-tab-pane>
+			<el-tab-pane label="实收明细" name="second"><shishoumingxi /> </el-tab-pane>
+			<el-tab-pane label="收款方式统计" name="third"><shoukuanfangshi /> </el-tab-pane>
+			<el-tab-pane label="欠费统计" name="fourth"><qianfeitongji /> </el-tab-pane>
+			<el-tab-pane label="欠费明细" name="fifth"><qianfeimingxi /> </el-tab-pane>
+			<el-tab-pane label="收缴情况" name="sixth"><shoujiaoqingkuang /> </el-tab-pane>
+			<el-tab-pane label="月实收明细" name="seventh"><yueshishoumingxi /> </el-tab-pane>
+			<el-tab-pane label="月欠费明细" name="eighth"><yueqianfeimingxi /> </el-tab-pane>
+		</el-tabs>
 	</section>
 </template>
 
@@ -389,5 +400,11 @@ async function handleSearch() {
 .module-container > * {
 	flex: 1 1 22%; /* 每个模块最小宽度 22%，自动扩展 */
 	min-width: 100px; /* 最小宽度限制 */
+}
+.demo-tabs > .el-tabs__content {
+	padding: 32px;
+	color: #6b778c;
+	font-size: 32px;
+	font-weight: 600;
 }
 </style>

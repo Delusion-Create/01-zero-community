@@ -12,3 +12,6 @@ report:
   paymentItem: paymentItem
   employerPhone: employerPhone
   derived: derived
+  houseNumber: houseNumber
+  phoneNumber: phoneNumber
+  build: build
