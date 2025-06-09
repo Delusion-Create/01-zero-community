@@ -89,3 +89,8 @@ supplementrecepit:
   line13: 备注：
   line14: 总计：
   line15: 开票人：
+  func1: 现金
+  func2: POS刷卡
+  func3: 微信二维码
+  func4: 支付宝二维码
+  func5: 转账

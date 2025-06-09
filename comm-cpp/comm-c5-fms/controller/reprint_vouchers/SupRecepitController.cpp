@@ -11,6 +11,7 @@
 #include "PdfComponent.h"
 #include "gtest/gtest.h"
 #include<algorithm>
+#include<map>
 
 std::string SupRecepitController::splitNum(std::string s) {
 
@@ -127,7 +128,17 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	auto res = service.ReprintRecepit(id.getValue({}));
 	PdfComponent pdf;
 	auto page0 = pdf.getNewPage();
+	if (res == nullptr) {
+		auto buff = pdf.saveDocToMem();
+		const char* charData = reinterpret_cast<const char*>(buff.data());
+		auto fstring = String(charData, buff.size());
 
+		auto response = createResponse(Status::CODE_200, fstring);
+		std::string filename = "rp-recepit-" + SimpleDateTimeFormat::format() + ".pdf";
+		response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+
+		return response;
+	}
 	pdf.drawTextCenterH(res->objName.getValue({}), pdf.getCurrPageHeight() - 20, page0);
 	pdf.drawText(res->ownerName.getValue({}), 10, pdf.getCurrPageHeight() - 20, page0);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint.objname"), 40, pdf.getCurrPageHeight() - 60, page0);
@@ -173,7 +184,17 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	auto res = service.ReprintRecepit2(id.getValue({}));
 	PdfComponent pdf;
 	auto page0 = pdf.getNewPage();
+	if (res == nullptr) {
+		auto buff = pdf.saveDocToMem();
+		const char* charData = reinterpret_cast<const char*>(buff.data());
+		auto fstring = String(charData, buff.size());
 
+		auto response = createResponse(Status::CODE_200, fstring);
+		std::string filename = "rp-recepit-" + SimpleDateTimeFormat::format() + ".pdf";
+		response->putHeader("Content-Disposition", "attachment; filename=" + filename);
+
+		return response;
+	}
 	pdf.drawTextCenterH(ZH_WORDS_GETTER("supplementrecepit.reprint2.title"), pdf.getCurrPageHeight() - 20, page0);
 	pdf.setCurrPageFontSize(12);
 	pdf.drawText("**************************", 10, pdf.getCurrPageHeight() - 40, page0);
@@ -190,7 +211,13 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> SupRec
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line9") + res->area.getValue(""),10, pdf.getCurrPageHeight() - 140, page0);
 	std::string strfloat = std::to_string(res->primeRate.getValue({}));
 	std::string strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
-	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line10") + strfloat2, 10, pdf.getCurrPageHeight() - 150, page0);
+	std::map<std::string, std::string> imap;
+	imap.insert(std::make_pair<std::string, std::string>("1.00", ZH_WORDS_GETTER("supplementrecepit.reprint2.func1")));
+	imap.insert(std::make_pair<std::string, std::string>("2.00", ZH_WORDS_GETTER("supplementrecepit.reprint2.func2")));
+	imap.insert(std::make_pair<std::string, std::string>("3.00", ZH_WORDS_GETTER("supplementrecepit.reprint2.func3")));
+	imap.insert(std::make_pair<std::string, std::string>("4.00", ZH_WORDS_GETTER("supplementrecepit.reprint2.func4")));
+	imap.insert(std::make_pair<std::string, std::string>("5.00", ZH_WORDS_GETTER("supplementrecepit.reprint2.func5")));
+	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line10") + imap[strfloat2], 10, pdf.getCurrPageHeight() - 150, page0);
 	strfloat = std::to_string(res->payableAmount.getValue({}));
 	strfloat2 = strfloat.substr(0, strfloat.find('.') + 3);
 	pdf.drawText(ZH_WORDS_GETTER("supplementrecepit.reprint2.line11") + strfloat2, 10, pdf.getCurrPageHeight() - 160, page0);
