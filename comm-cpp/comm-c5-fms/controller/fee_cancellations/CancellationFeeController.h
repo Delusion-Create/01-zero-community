@@ -24,7 +24,7 @@ public://定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "createUserName", ZH_WORDS_GETTER("cancellationfee.field.createUserName"), "wuwx", false);
 	}
 	//定义查询接口处理
-	ENDPOINT(API_M_GET, "/cancellationfee/query-by-batch", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/cancellationfee/query-cancellationfee", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, CancellationFeeQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -36,7 +36,7 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.apply"), StringJsonVO::Wrapper);
 	}
 	//  定义申请取消接口处理
-	ENDPOINT(API_M_POST, "/cancellationfee/apply-cancel", addApplyCancel, BODY_DTO(CancellationFeeApplyDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c5-feemanage/cancellationfee/apply-cancellationfee", addApplyCancel, BODY_DTO(CancellationFeeApplyDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execApplyCancel(dto, authObject->getPayload()));
 	}
@@ -46,7 +46,7 @@ public://定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("cancellationfee.post.audit"), StringJsonVO::Wrapper);
 	}
 	//  定义审核取消接口处理
-	ENDPOINT(API_M_POST, "/cancellationfee/audit-cancel", addAuditCancel, BODY_DTO(CancellationFeeAuditDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c5-feemanage/cancellationfee/audit-cancellationfee", addAuditCancel, BODY_DTO(CancellationFeeAuditDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAuditCancel(dto, authObject->getPayload()));
 	}

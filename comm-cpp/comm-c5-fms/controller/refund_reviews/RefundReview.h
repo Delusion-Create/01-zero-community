@@ -18,7 +18,7 @@ public:
 		API_DEF_ADD_AUTH();
 	}
 	// ∂®“Â∂Àµ„
-	ENDPOINT(API_M_GET, "refund/download-refund", downloadInRefund, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/refund/download-refund", downloadInRefund, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return downloadRefundReview(filename);
 	}
 private:

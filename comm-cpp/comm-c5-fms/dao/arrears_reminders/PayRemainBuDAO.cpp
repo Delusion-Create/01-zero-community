@@ -108,7 +108,7 @@ int PayRemainBuDAO::insert(const PayRemainBuDO& iObj)
     // 执行更新，添加所有新字段
     return sqlSession->executeUpdate(
         sql,
-        "%d%s%s%s%s%s%s%s%s%s%d%s%s%s%s%s%s%s%s%s",
+        "%i%s%s%s%s%s%s%s%s%s%i%s%s%s%s%s%s%s%s%s",
         iObj.getOfc_Id(),
         iObj.getCommunity_Id(),    // 新增
         iObj.getOwner_Name(),

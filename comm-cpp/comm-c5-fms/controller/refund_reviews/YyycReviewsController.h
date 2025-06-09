@@ -20,7 +20,7 @@ public: // 定义接口
 	// 1.1 定义审核退费接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("refund.put.summary"), AddRefundReview, StringJsonVO::Wrapper);
 	// 1.2 定义审核退费接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/refund/put-refund", AddRefundReview, BODY_DTO(ReviewsRefundDTO::Wrapper, dto), execAddRefundReview(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c5-feemanage/refund/put-refund", AddRefundReview, BODY_DTO(ReviewsRefundDTO::Wrapper, dto), execAddRefundReview(dto, authObject->getPayload()));
 
 private:// 定义接口执行函数
 	StringJsonVO::Wrapper execAddRefundReview(const ReviewsRefundDTO::Wrapper& dto, const PayloadDTO& payload);

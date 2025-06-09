@@ -30,7 +30,7 @@ public:
 	}
 
 	// 3.2 定义分页查询欠缴费用接口处理
-	ENDPOINT(API_M_GET, "/payremind/query-arrears", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/payremind/query-arrears", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, PayRemainBuQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -47,7 +47,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 3.2 定义新增接口处理
-	ENDPOINT(API_M_POST, "/payremind/add-payremind", addPayRemain, BODY_DTO(PayRemainBuDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c5-feemanage/payremind/add-payremind", addPayRemain, BODY_DTO(PayRemainBuDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddReamin(dto, authObject->getPayload()));
 	}

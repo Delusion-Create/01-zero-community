@@ -37,17 +37,17 @@ public: // 定义接口
 	// 定义申请退费接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("RefundAndAudit.field.apply"), addApply, StringJsonVO::Wrapper);
 	// 定义申请退费接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/return/apply-return", addApply, BODY_DTO(ApplyRefundDTO::Wrapper, dto), execAddApply(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/c5-feemanage/refund/apply-refund", addApply, BODY_DTO(ApplyRefundDTO::Wrapper, dto), execAddApply(dto, authObject->getPayload()));
 
 	// 定义批量审核接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("RefundAndAudit.field.batch"), queryBatch, StringJsonVO::Wrapper);
 	// 定义批量审核接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/paymentaudit/batch-audit", queryBatch, BODY_DTO(BatchAuditDTO::Wrapper, dto), execQueryBatch(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c5-feemanage/paymentaudit/batch-audit", queryBatch, BODY_DTO(BatchAuditDTO::Wrapper, dto), execQueryBatch(dto, authObject->getPayload()));
 
 	// 定义审核费用接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("RefundAndAudit.field.fee"), modifyAudit, StringJsonVO::Wrapper);
 	// 定义审核费用接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/paymentaudit/audit-fee", modifyAudit, BODY_DTO(AuditFeeDTO::Wrapper, dto), execModifyAudit(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c5-feemanage/paymentaudit/audit-fee", modifyAudit, BODY_DTO(AuditFeeDTO::Wrapper, dto), execModifyAudit(dto, authObject->getPayload()));
 private: // 定义接口执行函数
 	//ApplyRefund
 	StringJsonVO::Wrapper execAddApply(const ApplyRefundDTO::Wrapper& dto, const PayloadDTO& payload);

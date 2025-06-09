@@ -25,7 +25,7 @@ public:
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 3.2 定义登记缴费接口处理
-	ENDPOINT(API_M_POST, "/payremind/add-registerpay", addReminder, BODY_DTO(YArrears_RemindersAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_POST, "/c5-feemanage/payremind/add-registerpay", addReminder, BODY_DTO(YArrears_RemindersAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		// 呼叫执行函数响应结果
 		API_HANDLER_RESP_VO(execAddReminder(dto, authObject->getPayload()));
 	}

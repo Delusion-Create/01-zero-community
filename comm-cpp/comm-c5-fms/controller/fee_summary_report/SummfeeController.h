@@ -32,7 +32,7 @@ public:  // 定义接口
 
 	}
 	// 3.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/feesum/get-feesum", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/feesum/get-feesum", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, SummfeeQuery, queryParams);
 		// 呼叫执行函数响应结果

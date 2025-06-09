@@ -32,7 +32,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "fee", ZH_WORDS_GETTER("owe.fee"), ZH_WORDS_GETTER("owe.fe"), false);
 	}
 	// 1.2 定义查询接口处理
-	ENDPOINT(API_M_GET, "/owe/get-owe", queryOweIn, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/owe/get-owe", queryOweIn, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(OweQuery, OweInformationQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -48,7 +48,7 @@ public:
 		API_DEF_ADD_AUTH();
 	}
 	//1.2描述端点
-	ENDPOINT(API_M_GET, "/owe/download-owe", downloadOweIn, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/owe/download-owe", downloadOweIn, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return downloadOweInformation(filename);
 	}
 private:

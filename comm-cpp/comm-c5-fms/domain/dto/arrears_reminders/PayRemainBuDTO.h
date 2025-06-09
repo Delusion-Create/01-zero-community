@@ -10,7 +10,7 @@ class PayRemainBuDTO : public oatpp::DTO
 {
 	DTO_INIT(PayRemainBuDTO, DTO);
 	////编号
-	API_DTO_FIELD_DEFAULT(UInt64, ofc_id, ZH_WORDS_GETTER("Bupayremind.field.ofc_id"));
+	//API_DTO_FIELD_DEFAULT(UInt64, ofc_id, ZH_WORDS_GETTER("Bupayremind.field.ofc_id"));
 	// 业主名称
 	API_DTO_FIELD_DEFAULT(String, owner_name, ZH_WORDS_GETTER("Bupayremind.field.owner_name"));
 	//付费对象

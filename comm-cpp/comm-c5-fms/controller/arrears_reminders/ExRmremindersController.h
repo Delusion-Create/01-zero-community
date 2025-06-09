@@ -21,7 +21,7 @@ public:  // 定义接口
 	// 3.1 定义删除接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("axing.delete"), removeSample, ListJsonVO<String>::Wrapper);
 	// 3.2 定义删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/payremind/delete-payremind", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c5-feemanage/payremind/delete-payremind", removeSample, BODY_DTO(List<String>, ids), execRemoveSample(ids));
 	 
 	//1.1描述导出催缴信息 
 	ENDPOINT_INFO(downloadOweIn) {
@@ -33,7 +33,7 @@ public:  // 定义接口
 		API_DEF_ADD_AUTH();
 	}
 	//1.2描述端点
-	ENDPOINT(API_M_GET, "/payremind/download-payremind", downloadOweIn, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/payremind/download-payremind", downloadOweIn, QUERY(String, filename), API_HANDLER_AUTH_PARAME) {
 		return downloadPayRemind(filename);
 	}
 

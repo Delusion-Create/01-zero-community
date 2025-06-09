@@ -56,7 +56,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "Applicatioendtime", ZH_WORDS_GETTER("blue.refundauditlist.Applicatioendtime"), "0", false);
 	}
 	//定义获取退费审核列表接口处理
-	ENDPOINT(API_M_GET, "/refund/get-list", FeeReview, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/refund/get-list", FeeReview, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, FeeReviewQuery, queryParams);
 		// 呼叫执行函数响应结果
@@ -72,7 +72,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "id", ZH_WORDS_GETTER("blue.refundauditlist.id"), "0", true);
 	}
 	//定义获取退费审核详情接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/refund/get-detail", FeeDetails, QUERY(String, id), execQueryFeeDetail(id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c5-feemanage/refund/get-detail", FeeDetails, QUERY(String, id), execQueryFeeDetail(id));
 
 
 	//定义获取缴费历史列表接口描述
@@ -90,7 +90,7 @@ public:
 		API_DEF_ADD_QUERY_PARAMS(String, "endtime", ZH_WORDS_GETTER("blue.refundauditlist.end"), "0", false);
 	}
 	// 3.2 定义获取缴费历史列表接口处理
-	ENDPOINT(API_M_GET, "/refund/get-history", FeeHistory, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c5-feemanage/refund/get-history", FeeHistory, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(userQuery, FeeHistoryQuery, queryParams);
 		// 呼叫执行函数响应结果

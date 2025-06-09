@@ -28,7 +28,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "type_name", ZH_WORDS_GETTER("discount-type.field.type_name"), "d934050a8bb373e8f8eed0bf7507ec17", true);
 	}
 	// 3.2 定义ID查询接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/discount-type/get-typelist", queryList, QUERY(String, type_name), execQueryList(type_name));
+	API_HANDLER_ENDPOINT_AUTH(API_M_GET, "/c5-feemanage/discounttype/get-typelist", queryList, QUERY(String, type_name), execQueryList(type_name));
 
 	// 2.1 定义获取优惠类型分页接口描述
 	ENDPOINT_INFO(queryAll)
@@ -42,7 +42,7 @@ public: // 定义接口
 		API_DEF_ADD_QUERY_PARAMS(String, "type_name", ZH_WORDS_GETTER("discount-type.field.type_name"), "big discount", false);
 	}
 	// 2.2 定义获取优惠类型分页接口处理
-	ENDPOINT(API_M_GET, "/discount-type/get-typelistpage", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
+	ENDPOINT(API_M_GET, "/c5-feemanage/discounttype/get-typelistpage", queryAll, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME)
 	{
 		// 解析查询参数为Query领域模型
 		API_HANDLER_QUERY_PARAM(query, RainDisTypesQuery, queryParams);
@@ -54,7 +54,7 @@ public: // 定义接口
 	// 3.1 定义添加优惠类型接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("discount-type.post.summary"), addTypes, StringJsonVO::Wrapper);
 	// 3.2 定义添加优惠类型接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/discount-type/post-type", addTypes, BODY_DTO(RainDisTypesAddDTO::Wrapper, dto), execAddTypes(dto, authObject->getPayload()));
+	API_HANDLER_ENDPOINT_AUTH(API_M_POST, "/c5-feemanage/discounttype/post-type", addTypes, BODY_DTO(RainDisTypesAddDTO::Wrapper, dto), execAddTypes(dto, authObject->getPayload()));
 
 
 private: // 定义接口执行函数
