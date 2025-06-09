@@ -34,4 +34,4 @@ public:
 
 };
 
-#endif _DISCOUNT_MAPPER_H_
+#endif //_DISCOUNT_MAPPER_H_

@@ -1,317 +1,317 @@
 apply-discount:
- remove: É¾³ıÓÅ»İÉêÇë
- state: ĞŞ¸ÄÓÅ»İÉêÇë×´Ì¬
+ remove: åˆ é™¤ä¼˜æƒ ç”³è¯·
+ state: ä¿®æ”¹ä¼˜æƒ ç”³è¯·çŠ¶æ€
  record:
-  ardr-id: ¿ÕÖÃ·¿Ñé·¿¸ú×Ù¼ÇÂ¼id
-  room-name: ·¿ÎİÃû³Æ
-  create-user-name: ²Ù×÷ÈËÔ±
-  create-time: ´´½¨Ê±¼ä
-  state: ÉóºË×´Ì¬
-  is-true: ÊÇ·ñÎ¥¹æ
-  ard-id: ¿ÕÖÃ·¿ÉêÇëid
-  summary: »ñÈ¡¸ú×Ù¼ÇÂ¼
+  ardr-id: ç©ºç½®æˆ¿éªŒæˆ¿è·Ÿè¸ªè®°å½•id
+  room-name: æˆ¿å±‹åç§°
+  create-user-name: æ“ä½œäººå‘˜
+  create-time: åˆ›å»ºæ—¶é—´
+  state: å®¡æ ¸çŠ¶æ€
+  is-true: æ˜¯å¦è¿è§„
+  ard-id: ç©ºç½®æˆ¿ç”³è¯·id
+  summary: è·å–è·Ÿè¸ªè®°å½•
 
 apply_room_discount:
  field:
-  room_name: ·¿ÎİÃû³Æ
+  room_name: æˆ¿å±‹åç§°
 apply_room_discount_record:
  get:
-  query: ²é¿´¸ú×Ù¼ÇÂ¼ÏêÇé
+  query: æŸ¥çœ‹è·Ÿè¸ªè®°å½•è¯¦æƒ…
  field:
-  ardr_id: ¸ú×Ù¼ÇÂ¼id
-  is_true: ÊÇ·ñÎ¥¹æ
-  remark: ±¸×¢
-  create_user_name: ´´½¨ÈË£¨²Ù×÷ÈËÔ±£©
-  create_time: ´´½¨Ê±¼ä
-  state: ×´Ì¬
+  ardr_id: è·Ÿè¸ªè®°å½•id
+  is_true: æ˜¯å¦è¿è§„
+  remark: å¤‡æ³¨
+  create_user_name: åˆ›å»ºäººï¼ˆæ“ä½œäººå‘˜ï¼‰
+  create_time: åˆ›å»ºæ—¶é—´
+  state: çŠ¶æ€
 trackRecord:
  get:
-  query: ²é¿´¸ú×Ù¼ÇÂ¼ÏêÇé
+  query: æŸ¥çœ‹è·Ÿè¸ªè®°å½•è¯¦æƒ…
  post:
-  add: Ìí¼Ó¸ú×Ù¼ÇÂ¼   
+  add: æ·»åŠ è·Ÿè¸ªè®°å½•   
  delete: 
-  del: É¾³ı¸ú×Ù¼ÇÂ¼
+  del: åˆ é™¤è·Ÿè¸ªè®°å½•
 
 
 discount:
  field:
-  roomName: ·¿ÎİÃû³Æ
-  applyType: ÉêÇëÀàĞÍ
-  createUserName: ´´½¨ÈË
-  createUserTel: ´´½¨ÊÖ»úºÅ
-  startTime: ¿ªÊ¼Ê±¼ä
-  endTime: ½áÊøÊ±¼ä
-  createreMark: ÉêÇëĞÅÏ¢
-  ardId: Ö÷¼üid
-  communityId: Ğ¡Çøid
-  roomId: ·¿Îİid
-  discountId: ÕÛ¿Ûid
-  reviewUserId: Í¨¹ıÈË
-  state: ÉóºË×´Ì¬
-  checkRemark: Ñé·¿±¸×¢ĞÅÏ¢
-  checkUserId: Ñé·¿ÈË
-  reviewRemark: Í¨¹ı±¸×¢ĞÅÏ¢
-  createTime: ´´½¨Ê±¼ä
-  statusCd: Êı¾İ×´Ì¬
-  inUse: ÊÇ·ñ¿ÉÓÃ
-  bId: ÒµÎñid
-  feeId: ·ÑÓÃid
-  retuenWay: ·µ»¹·½Ê½
-  returnAmount: ·µ»¹½ğ¶î
+  roomName: æˆ¿å±‹åç§°
+  applyType: ç”³è¯·ç±»å‹
+  createUserName: åˆ›å»ºäºº
+  createUserTel: åˆ›å»ºæ‰‹æœºå·
+  startTime: å¼€å§‹æ—¶é—´
+  endTime: ç»“æŸæ—¶é—´
+  createreMark: ç”³è¯·ä¿¡æ¯
+  ardId: ä¸»é”®id
+  communityId: å°åŒºid
+  roomId: æˆ¿å±‹id
+  discountId: æŠ˜æ‰£id
+  reviewUserId: é€šè¿‡äºº
+  state: å®¡æ ¸çŠ¶æ€
+  checkRemark: éªŒæˆ¿å¤‡æ³¨ä¿¡æ¯
+  checkUserId: éªŒæˆ¿äºº
+  reviewRemark: é€šè¿‡å¤‡æ³¨ä¿¡æ¯
+  createTime: åˆ›å»ºæ—¶é—´
+  statusCd: æ•°æ®çŠ¶æ€
+  inUse: æ˜¯å¦å¯ç”¨
+  bId: ä¸šåŠ¡id
+  feeId: è´¹ç”¨id
+  retuenWay: è¿”è¿˜æ–¹å¼
+  returnAmount: è¿”è¿˜é‡‘é¢
  post:
-  add: Ìí¼ÓÓÅ»İÉêÇë
+  add: æ·»åŠ ä¼˜æƒ ç”³è¯·
  all: 
-  modify: ÓÅ»İÉêÇëĞŞ¸Ä
-  summary: ÓÅ»İÉêÇë·ÖÒ³²éÑ¯
+  modify: ä¼˜æƒ ç”³è¯·ä¿®æ”¹
+  summary: ä¼˜æƒ ç”³è¯·åˆ†é¡µæŸ¥è¯¢
 
 contractpay:
  get:
-  query: »ñÈ¡ºÏÍ¬·ÑÓÃÁĞ±í
-  queryRecordPage: ºÏÍ¬½É·Ñ¼ÇÂ¼·ÖÒ³²éÑ¯
-  start: ÇëÑ¡Ôñ¿ªÊ¼Ê±¼ä
-  end: ÇëÑ¡Ôñ½áÊøÊ±¼ä
-  id: ·ÑÓÃid
-  queryRecordDetailPage: ºÏÍ¬½É·Ñ¼ÇÂ¼ÏêÇé
+  query: è·å–åˆåŒè´¹ç”¨åˆ—è¡¨
+  queryRecordPage: åˆåŒç¼´è´¹è®°å½•åˆ†é¡µæŸ¥è¯¢
+  start: è¯·é€‰æ‹©å¼€å§‹æ—¶é—´
+  end: è¯·é€‰æ‹©ç»“æŸæ—¶é—´
+  id: è´¹ç”¨id
+  queryRecordDetailPage: åˆåŒç¼´è´¹è®°å½•è¯¦æƒ…
  post:
-  add: ´´½¨ºÏÍ¬·ÑÓÃ
+  add: åˆ›å»ºåˆåŒè´¹ç”¨
  field:
-  idle: ºÏÍ¬ÊÕ·Ñ
-  code: ºÏÍ¬±àÂë  
-  name: ºÏÍ¬Ãû³Æ
-  type: ºÏÍ¬ÀàĞÍ
-  party_b: ÒÒ·½
-  amount: ºÏÍ¬½ğ¶î
-  start_time: ºÏÍ¬¿ªÊ¼Ê±¼ä
-  end_time:	ºÏÍ¬½áÊøÊ±¼ä
+  idle: åˆåŒæ”¶è´¹
+  code: åˆåŒç¼–ç   
+  name: åˆåŒåç§°
+  type: åˆåŒç±»å‹
+  party_b: ä¹™æ–¹
+  amount: åˆåŒé‡‘é¢
+  start_time: åˆåŒå¼€å§‹æ—¶é—´
+  end_time:	åˆåŒç»“æŸæ—¶é—´
  newfield:
-  fee_name: ·ÑÓÃÏîÄ¿
-  fee_flag: ·ÑÓÃ±êÖ¾
-  fee_type_cd: ·ÑÓÃÀàĞÍ
-  additional_amount: Ó¦ÊÕ½ğ¶î£¨¹Ì¶¨·ÑÓÃ£©
-  create_time: ´´½¨Ê±¼ä
-  start_time: ¿ªÊ¼Ê±¼ä
-  end_time: ½áÊøÊ±¼ä
-  square_price: Ã¿Æ½µ¥¼Û
-  state: ×´Ì¬
-  payer_obj_id: ¸¶¿î·½id£¬¼´ºÏÍ¬id
+  fee_name: è´¹ç”¨é¡¹ç›®
+  fee_flag: è´¹ç”¨æ ‡å¿—
+  fee_type_cd: è´¹ç”¨ç±»å‹
+  additional_amount: åº”æ”¶é‡‘é¢ï¼ˆå›ºå®šè´¹ç”¨ï¼‰
+  create_time: åˆ›å»ºæ—¶é—´
+  start_time: å¼€å§‹æ—¶é—´
+  end_time: ç»“æŸæ—¶é—´
+  square_price: æ¯å¹³å•ä»·
+  state: çŠ¶æ€
+  payer_obj_id: ä»˜æ¬¾æ–¹idï¼Œå³åˆåŒid
 
  delete: 
-  remove: È¡ÏûºÏÍ¬·ÑÓÃ
+  remove: å–æ¶ˆåˆåŒè´¹ç”¨
  put:
-  modify: ¸ü¸ÄºÏÍ¬·ÑÓÃ
-  charge: ½ÉÄÉºÏÍ¬·ÑÓÃ
+  modify: æ›´æ”¹åˆåŒè´¹ç”¨
+  charge: ç¼´çº³åˆåŒè´¹ç”¨
 
 contractcost:
  charge:
-  chargeobj: ÊÕ·Ñ¶ÔÏó
-  chargetype: ÊÕ·ÑÀàĞÍ
-  feeid: ·ÑÓÃÏîÄ¿
-  costsign: ·ÑÓÃ±êÊ¶
-  costid: ·ÑÓÃid
-  coststarttime: ¼Æ·ÑÆğÊ¼Ê±¼ä
-  costendtime: ¼Æ·Ñ½áÊøÊ±¼ä
-  chargemoney: Ç··Ñ½ğ¶î
-  cycle: ÖÜÆÚ£¨µ¥Î»£ºÔÂ£©
-  chargetime: ½É·ÑÊ±¼ä
-  chargecycle: ÇëÑ¡Ôñ½É·ÑÖÜÆÚ
-  remark: ¿ÉÌî£¬ÇëÌîĞ´±¸×¢
-  area: Ãæ»ı
-  unitprice: µ¥¼Û
-  extra: ¸½¼Ó·Ñ
-  receivable: Ó¦ÊÕ¿î
-  chargeway: Ö§¸¶·½Ê½
-  received: Ó¦ÊÕ¿î
-  payable: Ó¦½É½ğ¶î
-  choosestarttime: ÇëÑ¡Ôñ¿ªÊ¼µÄÊ±¼ä
-  chooseendtime: ÇëÑ¡Ôñ½áÊøµÄÊ±¼ä
-  casher: ÊÕÒøÔ±Ãû×Ö
-  statu: ×´Ì¬
+  chargeobj: æ”¶è´¹å¯¹è±¡
+  chargetype: æ”¶è´¹ç±»å‹
+  feeid: è´¹ç”¨é¡¹ç›®
+  costsign: è´¹ç”¨æ ‡è¯†
+  costid: è´¹ç”¨id
+  coststarttime: è®¡è´¹èµ·å§‹æ—¶é—´
+  costendtime: è®¡è´¹ç»“æŸæ—¶é—´
+  chargemoney: æ¬ è´¹é‡‘é¢
+  cycle: å‘¨æœŸï¼ˆå•ä½ï¼šæœˆï¼‰
+  chargetime: ç¼´è´¹æ—¶é—´
+  chargecycle: è¯·é€‰æ‹©ç¼´è´¹å‘¨æœŸ
+  remark: å¯å¡«ï¼Œè¯·å¡«å†™å¤‡æ³¨
+  area: é¢ç§¯
+  unitprice: å•ä»·
+  extra: é™„åŠ è´¹
+  receivable: åº”æ”¶æ¬¾
+  chargeway: æ”¯ä»˜æ–¹å¼
+  received: åº”æ”¶æ¬¾
+  payable: åº”ç¼´é‡‘é¢
+  choosestarttime: è¯·é€‰æ‹©å¼€å§‹çš„æ—¶é—´
+  chooseendtime: è¯·é€‰æ‹©ç»“æŸçš„æ—¶é—´
+  casher: æ”¶é“¶å‘˜åå­—
+  statu: çŠ¶æ€
  change: 
-  createtime: ½¨ÕËÊ±¼ä
-  needchargetime: Ó¦ÊÕ¿ªÊ¼Ê±¼ä
-  feeid: ·ÑÓÃid
-cancel: È¡ÏûÊ±¼ä
+  createtime: å»ºè´¦æ—¶é—´
+  needchargetime: åº”æ”¶å¼€å§‹æ—¶é—´
+  feeid: è´¹ç”¨id
+cancel: å–æ¶ˆæ—¶é—´
 
 discount:
  get:
-  summary: ²éÑ¯ÕÛ¿Û
+  summary: æŸ¥è¯¢æŠ˜æ‰£
  post:
-  summary: Ìí¼ÓÕÛ¿Û
+  summary: æ·»åŠ æŠ˜æ‰£
  put:
-  summary: ĞŞ¸ÄÕÛ¿Û
+  summary: ä¿®æ”¹æŠ˜æ‰£
  delete:
-  summary: É¾³ıÕÛ¿Û
+  summary: åˆ é™¤æŠ˜æ‰£
  field:
   all:
-   discount_id: ´òÕÛID
-   community_id: ÉçÇøID
-   create_time: ´´½¨Ê±¼ä
-   status_cd: Êı¾İ×´Ì¬
+   discount_id: æ‰“æŠ˜ID
+   community_id: ç¤¾åŒºID
+   create_time: åˆ›å»ºæ—¶é—´
+   status_cd: æ•°æ®çŠ¶æ€
   fee_discount:
-   community_id: ÉçÇøID
-   discount_type: ÕÛ¿ÛÀàĞÍ
-   discount_name: ´òÕÛÃû³Æ
-   rule_id: ¹æÔòID 
-   rule_name: ¹æÔòÃû³Æ
-   discount_desc: ´òÕÛËµÃ÷
+   community_id: ç¤¾åŒºID
+   discount_type: æŠ˜æ‰£ç±»å‹
+   discount_name: æ‰“æŠ˜åç§°
+   rule_id: è§„åˆ™ID 
+   rule_name: è§„åˆ™åç§°
+   discount_desc: æ‰“æŠ˜è¯´æ˜
   fee_discount_spec:
-   discount_spec_id: Ö÷¼üID
-   spec_id: ¹æ¸ñID
-   spec_name: ¹æ¸ñÃû³Æ
-   spec_value: ¹æ¸ñÖµ
+   discount_spec_id: ä¸»é”®ID
+   spec_id: è§„æ ¼ID
+   spec_name: è§„æ ¼åç§°
+   spec_value: è§„æ ¼å€¼
 
 watermeter:
-  feetype: ·ÑÓÃÀàĞÍ
-  feeproject: ÊÕ·ÑÏîÄ¿
-  metertype: ³­±íÀàĞÍ
-  roomid: ·¿ÎİÃû³Æ1-1-101
-  predegrees: ÉÏÆÚ¶ÈÊı
-  curdegrees: ±¾ÆÚ¶ÈÊı
-  prereadtime: ÉÏÆÚ¶Á±íÊ±¼ä
-  curreadtime: ±¾ÆÚ¶Á±íÊ±¼ä
-  remark: ±¸×¢
-  meterid: ±íid
-  createtime: ´´½¨Ê±¼ä
-  objtype:  ÀàĞÍ 1001 ·¿Îİ 2002 ³µÎ»
+  feetype: è´¹ç”¨ç±»å‹
+  feeproject: æ”¶è´¹é¡¹ç›®
+  metertype: æŠ„è¡¨ç±»å‹
+  roomid: æˆ¿å±‹åç§°1-1-101
+  predegrees: ä¸ŠæœŸåº¦æ•°
+  curdegrees: æœ¬æœŸåº¦æ•°
+  prereadtime: ä¸ŠæœŸè¯»è¡¨æ—¶é—´
+  curreadtime: æœ¬æœŸè¯»è¡¨æ—¶é—´
+  remark: å¤‡æ³¨
+  meterid: è¡¨id
+  createtime: åˆ›å»ºæ—¶é—´
+  objtype:  ç±»å‹ 1001 æˆ¿å±‹ 2002 è½¦ä½
 get:
-  summary: Ë®µç³­±í·ÖÒ³²éÑ¯
+  summary: æ°´ç”µæŠ„è¡¨åˆ†é¡µæŸ¥è¯¢
 
 remove:
-  summary: É¾³ıË®µç³­±í    
+  summary: åˆ é™¤æ°´ç”µæŠ„è¡¨    
 
 put:
-  summary: ĞŞ¸ÄË®µç³­±í    
+  summary: ä¿®æ”¹æ°´ç”µæŠ„è¡¨    
 
 add:
-  summary: Ìí¼ÓË®µç³­±í    
+  summary: æ·»åŠ æ°´ç”µæŠ„è¡¨    
    
 GetVehicleFee:
   query-all:
-    summary: »ñÈ¡³µÁ¾·ÑÓÃÏêÇé
+    summary: è·å–è½¦è¾†è´¹ç”¨è¯¦æƒ…
 GetPaymentRecords:
   query-all:
-    summary: »ñÈ¡½É·Ñ¼ÇÂ¼
+    summary: è·å–ç¼´è´¹è®°å½•
 GetPaymentDetailedRecord:
   query-all:
-    summary: »ñÈ¡½É·ÑÃ÷Ï¸¼ÇÂ¼
+    summary: è·å–ç¼´è´¹æ˜ç»†è®°å½•
 GetFeeModificationRecords:
   modify:
-    summary: »ñÈ¡·ÑÓÃĞŞ¸Ä¼ÇÂ¼
+    summary: è·å–è´¹ç”¨ä¿®æ”¹è®°å½•
 
 primary:
   monthID:
-    sunmary: ÔÂ·İÖ÷¼üID
+    sunmary: æœˆä»½ä¸»é”®ID
   
 fee: 
   put:
-     summary: ½ÉÄÉ³µÁ¾·ÑÓÃ
+     summary: ç¼´çº³è½¦è¾†è´¹ç”¨
   feeDetailId:
-    summary: ½É·ÑID
+    summary: ç¼´è´¹ID
   cycle:
-    summary: ÖÜÆÚ(µ¥Î»:ÔÂ)
+    summary: å‘¨æœŸ(å•ä½:æœˆ)
   receivableAmount: 
-    sumary: Ó¦ÊÕ½ğ¶î(µ¥Î»:Ôª)
+    sumary: åº”æ”¶é‡‘é¢(å•ä½:å…ƒ)
   receivedAmount:
-    sumary: ÊµÊÕ½ğ¶î(µ¥Î»:Ôª)
+    sumary: å®æ”¶é‡‘é¢(å•ä½:å…ƒ)
   feeId:
-    summary: ·ÑÓÃID
+    summary: è´¹ç”¨ID
   feeFlag:
-    sumary: ·ÑÓÃ±êÊ¶
+    sumary: è´¹ç”¨æ ‡è¯†
   feeTypeCd:
-    summary: ·ÑÓÃÀàĞÍ
+    summary: è´¹ç”¨ç±»å‹
   feeName:
-    summary: ·ÑÓÃÏî
+    summary: è´¹ç”¨é¡¹
   state:
-    summary: ·ÑÓÃ×´Ì¬
+    summary: è´¹ç”¨çŠ¶æ€
   field:
-    link: ÒµÖ÷ÁªÏµ·½Ê½
-    ownerId: ÒµÖ÷ID
-    paymentMethod: ½É·Ñ·½Ê½
+    link: ä¸šä¸»è”ç³»æ–¹å¼
+    ownerId: ä¸šä¸»ID
+    paymentMethod: ç¼´è´¹æ–¹å¼
   oweAmount:
-    summary: Ç··Ñ½ğ¶î
+    summary: æ¬ è´¹é‡‘é¢
   squarePrice:
-    summary: ¹Ì¶¨·ÑÓÃ
+    summary: å›ºå®šè´¹ç”¨
 
 usr:
   fee:
-    value: Ö§¸¶¶ÔÏó
-    cashierName: ÊÕÒøÔ±
-    createUserName: ²Ù×÷ÈË
+    value: æ”¯ä»˜å¯¹è±¡
+    cashierName: æ”¶é“¶å‘˜
+    createUserName: æ“ä½œäºº
   filed:
-    ownerName: ÒµÖ÷Ãû³Æ
+    ownerName: ä¸šä¸»åç§°
 
 car:
   batchId:
-    summary: Åú´Î
+    summary: æ‰¹æ¬¡
 
 time:
   filed:
-    creatTime: ½¨ÕËÊ±¼ä
-    startTime: Ó¦ÊÕ¿ªÊ¼Ê±¼ä
-    endTime: Ó¦ÊÕ½áÊøÊ±¼ä
-    payFeeTime: ½É·ÑÊ±¼ä
-    deadLineTime: ½É·Ñ½ØÖ¹Ê±¼ä
-    curMonthTime: ²Ù×÷Ê±¼ä
+    creatTime: å»ºè´¦æ—¶é—´
+    startTime: åº”æ”¶å¼€å§‹æ—¶é—´
+    endTime: åº”æ”¶ç»“æŸæ—¶é—´
+    payFeeTime: ç¼´è´¹æ—¶é—´
+    deadLineTime: ç¼´è´¹æˆªæ­¢æ—¶é—´
+    curMonthTime: æ“ä½œæ—¶é—´
 
 common:
    filed:
-     remark: ×´Ì¬
-     action: ²Ù×÷
-     statusCd: ×´Ì¬
-     number: ±àºÅ
+     remark: çŠ¶æ€
+     action: æ“ä½œ
+     statusCd: çŠ¶æ€
+     number: ç¼–å·
    measure:
-     validityPeriod: ÓĞĞ§ÆÚ
-     unitPrice: ¼Æ·Ñµ¥¼Û£¨Ôª£©
-     extraOrFixedFee: ¸½¼Ó/¹Ì¶¨·ÑÓÃ£¨Ôª
-     isAccountDeductible: ÕË»§µÖ¿Û
-     isMobilePay: ÊÖ»ú½É·Ñ
-     carryMode: ½øÎ»·½Ê½
-     decimalLength: ±£ÁôĞ¡Êı
-     action: ¶¯×÷
-     operatorName: ²Ù×÷ÈË
-     operateTime: ²Ù×÷Ê±¼ä
+     validityPeriod: æœ‰æ•ˆæœŸ
+     unitPrice: è®¡è´¹å•ä»·ï¼ˆå…ƒï¼‰
+     extraOrFixedFee: é™„åŠ /å›ºå®šè´¹ç”¨ï¼ˆå…ƒ
+     isAccountDeductible: è´¦æˆ·æŠµæ‰£
+     isMobilePay: æ‰‹æœºç¼´è´¹
+     carryMode: è¿›ä½æ–¹å¼
+     decimalLength: ä¿ç•™å°æ•°
+     action: åŠ¨ä½œ
+     operatorName: æ“ä½œäºº
+     operateTime: æ“ä½œæ—¶é—´
      carpayment:
    field:
-     car_name: ³µÁ¾
-     fee_type: ±ØÌî£¬ÇëÑ¡Ôñ·ÑÓÃÀàĞÍ
-     fee_name: ±ØÌî£¬ÇëÑ¡ÔñÊÕ·ÑÏîÄ¿
-     amount: ÊÕ·Ñ½ğ¶î
-     start_time: ±ØÌî,ÇëÑ¡Ôñ¼Æ·ÑÆğÊ¼Ê±¼ä
-     end_time: ±ØÌî,ÇëÑ¡Ôñ¼Æ·Ñ½áÊøÊ±¼ä
+     car_name: è½¦è¾†
+     fee_type: å¿…å¡«ï¼Œè¯·é€‰æ‹©è´¹ç”¨ç±»å‹
+     fee_name: å¿…å¡«ï¼Œè¯·é€‰æ‹©æ”¶è´¹é¡¹ç›®
+     amount: æ”¶è´¹é‡‘é¢
+     start_time: å¿…å¡«,è¯·é€‰æ‹©è®¡è´¹èµ·å§‹æ—¶é—´
+     end_time: å¿…å¡«,è¯·é€‰æ‹©è®¡è´¹ç»“æŸæ—¶é—´
      
-     fee_item_id: ·ÑÓÃÏîID
-     fee_flag: ·ÑÓÃ±êÊ¶
-     call_type: ´ß½ÉÀàĞÍ
-     pay_type: ¸¶¿îÀàĞÍ
-     pay_cycle: ÇëÑ¡Ôñ½É·ÑÖÜÆÚ
-     formula: ¹«Ê½
-     unit_price: ½É·Ñµ¥¼Û
-     sur_fix_fee: ¸½¼Ó¹Ì¶¨·ÑÓÃ
-     payer_obj_name: ÇëÌîĞ´Í£³µ³¡-³µÎ»£¬Èç1-101
-     payer_obj_id: ¸¶¿î·½id
-     car_num: ÇëÌîĞ´³µÅÆºÅ
-     owner_name: ÒµÖ÷Ãû³Æ
-     text: ¿ÉÌî£¬ÇëÌîĞ´±¸×¢
-     pay_way: ±ØÌî£¬ÇëÑ¡ÔñÖ§¸¶
-     description: ËµÃ÷
-     status: ×´Ì¬
-     owe_id: Ç··ÑÖ÷¼ü
-     square_price: µ¥¼Û
-     additional_amount: ¸½¼Ó·Ñ
+     fee_item_id: è´¹ç”¨é¡¹ID
+     fee_flag: è´¹ç”¨æ ‡è¯†
+     call_type: å‚¬ç¼´ç±»å‹
+     pay_type: ä»˜æ¬¾ç±»å‹
+     pay_cycle: è¯·é€‰æ‹©ç¼´è´¹å‘¨æœŸ
+     formula: å…¬å¼
+     unit_price: ç¼´è´¹å•ä»·
+     sur_fix_fee: é™„åŠ å›ºå®šè´¹ç”¨
+     payer_obj_name: è¯·å¡«å†™åœè½¦åœº-è½¦ä½ï¼Œå¦‚1-101
+     payer_obj_id: ä»˜æ¬¾æ–¹id
+     car_num: è¯·å¡«å†™è½¦ç‰Œå·
+     owner_name: ä¸šä¸»åç§°
+     text: å¯å¡«ï¼Œè¯·å¡«å†™å¤‡æ³¨
+     pay_way: å¿…å¡«ï¼Œè¯·é€‰æ‹©æ”¯ä»˜
+     description: è¯´æ˜
+     status: çŠ¶æ€
+     owe_id: æ¬ è´¹ä¸»é”®
+     square_price: å•ä»·
+     additional_amount: é™„åŠ è´¹
    
    create:
-     create_time: ±ØÌî,ÇëÌîĞ´½¨ÕÊÊ±¼ä
-     start_time: ±ØÌî,ÇëÌîĞ´Ó¦ÊÕ¿ªÊ¼Ê±¼ä
-     end_time: ±ØÌî,ÇëÌîĞ´Ó¦ÊÕ½áÊøÊ±¼ä
+     create_time: å¿…å¡«,è¯·å¡«å†™å»ºå¸æ—¶é—´
+     start_time: å¿…å¡«,è¯·å¡«å†™åº”æ”¶å¼€å§‹æ—¶é—´
+     end_time: å¿…å¡«,è¯·å¡«å†™åº”æ”¶ç»“æŸæ—¶é—´
    
    get:
-     summary: »ñÈ¡³µÁ¾·ÑÓÃ
+     summary: è·å–è½¦è¾†è´¹ç”¨
    post:
-     summary: ´´½¨³µÁ¾·ÑÓÃ
+     summary: åˆ›å»ºè½¦è¾†è´¹ç”¨
    put:
-     summary: ±ä¸ü³µÁ¾·ÑÓÃ
+     summary: å˜æ›´è½¦è¾†è´¹ç”¨
    delete:
-     summary: É¾³ı³µÁ¾·ÑÓÃ
+     summary: åˆ é™¤è½¦è¾†è´¹ç”¨
   
   
 

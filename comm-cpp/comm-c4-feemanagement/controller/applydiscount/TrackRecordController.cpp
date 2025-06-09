@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "TrackRecordController.h"
-#include "../../service/ApplyDiscount/TrackRecordService.h"
+#include "../../service/applydiscount/TrackRecordService.h"
 
 TrackRecordJsonVO::Wrapper TrackRecordController::execQueryTrackRecordDetail(const String& ardr_id) {
 	// 定义返回数据对象

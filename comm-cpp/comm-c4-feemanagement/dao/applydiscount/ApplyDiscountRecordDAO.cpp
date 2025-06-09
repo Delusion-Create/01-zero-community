@@ -4,7 +4,7 @@
 #include "ApplyRoomDiscountRecordMapper.h"
 #include "RecordQueryMapper.h"
 #include <sstream>
-#include "../../domain/query/ApplyDiscount/ApplyDiscountQuery.h"
+#include "../../domain/query/applydiscount/ApplyDiscountQuery.h"
 
 std::string ApplyDiscountRecordDAO::queryConditionBuilder(const ApplyDiscountRecordQuery::Wrapper& query, SqlParams& params)
 {

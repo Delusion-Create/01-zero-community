@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ApplyDiscountController.h"
-#include "../../service/ApplyDiscount/ApplyDiscountService.h"
+#include "../../service/applydiscount/ApplyDiscountService.h"
 #include "../ApiDeclarativeServicesHelper.h"
 
 ApplyDiscountPageJsonVO::Wrapper ApplyDiscountController::execQueryAll(const ApplyDiscountQuery::Wrapper& query)

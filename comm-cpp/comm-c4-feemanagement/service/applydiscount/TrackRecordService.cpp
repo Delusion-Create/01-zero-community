@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "TrackRecordService.h"
-#include "../../dao/ApplyDiscount/TrackRecordDAO.h"
+#include "../../dao/applydiscount/TrackRecordDAO.h"
 #include "id/SnowFlake.h"
 #include "SimpleDateTimeFormat.h"
 

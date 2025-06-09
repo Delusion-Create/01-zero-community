@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ApplyDiscountService.h"
-#include "../../dao/ApplyDiscount/ApplyDiscountDAO.h"
+#include "../../dao/applydiscount/ApplyDiscountDAO.h"
 #include "id/SnowFlake.h"
 #include "SimpleDateTimeFormat.h"
 

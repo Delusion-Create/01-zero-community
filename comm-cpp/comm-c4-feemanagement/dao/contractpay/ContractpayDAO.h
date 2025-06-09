@@ -5,7 +5,7 @@
 
 
 #include "BaseDAO.h"
-#include "../../domain/do/Contractpay/ContractpayDO.h"
+#include "../../domain/do/contractpay/ContractpayDO.h"
 #include "../../domain/query/contractpay/ContractpayQuery.h"
 
 // contract数据库操作实现

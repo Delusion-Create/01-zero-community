@@ -5,7 +5,7 @@
 
 
 #include "Mapper.h"
-#include "../../domain/do/Contractpay/ContractpayDO.h"
+#include "../../domain/do/contractpay/ContractpayDO.h"
 
 // ×Ö¶ÎÆ¥ÅäÓ³Éä
 class ContractpayMapper : public Mapper<ContractpayDO> {

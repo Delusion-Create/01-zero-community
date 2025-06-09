@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "ApplyDiscountRecordService.h"
-#include "../../dao/ApplyDiscount/ApplyDiscountRecordDAO.h"
-#include "../../domain/do/ApplyDiscount/RecordQueryDO.h"
+#include "../../dao/applydiscount/ApplyDiscountRecordDAO.h"
+#include "../../domain/do/applydiscount/RecordQueryDO.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"
 

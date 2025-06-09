@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ApplyDiscountRecordController.h"
-#include "../../service/ApplyDiscount/ApplyDiscountRecordService.h"
+#include "../../service/applydiscount/ApplyDiscountRecordService.h"
 #include "../ApiDeclarativeServicesHelper.h"
 
 ApplyDiscountRecordPageJsonVO::Wrapper ApplyDiscountRecordController::execQueryRecord(const ApplyDiscountRecordQuery::Wrapper& query)

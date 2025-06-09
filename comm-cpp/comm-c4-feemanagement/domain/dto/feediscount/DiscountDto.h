@@ -163,6 +163,6 @@ class DiscountPageDTO : public PageDTO<DiscountPageShowDTO::Wrapper>{
 	DTO_INIT(DiscountPageDTO, PageDTO<DiscountPageShowDTO::Wrapper>);
 };
 
-#include OATPP_CODEGEN_END(DTO);
+#include OATPP_CODEGEN_END(DTO)
 
 #endif

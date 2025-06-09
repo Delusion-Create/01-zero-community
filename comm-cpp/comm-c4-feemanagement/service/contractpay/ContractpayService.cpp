@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "ContractpayService.h"
-#include "../../dao/Contractpay/ContractpayDAO.h"
-#include "../../domain/do/Contractpay/ContractpayDO.h"
+#include "../../dao/contractpay/ContractpayDAO.h"
+#include "../../domain/do/contractpay/ContractpayDO.h"
 #include "id/SnowFlake.h"
 
 ContractpayPageDTO::Wrapper ContractpayService::listAll(const ContractpayQuery::Wrapper& query) {
