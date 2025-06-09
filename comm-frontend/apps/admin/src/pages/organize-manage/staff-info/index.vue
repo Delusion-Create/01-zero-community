@@ -9,6 +9,11 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { type 员工信息_列表数据, type 员工信息_列表查询_VO, tableData as mockTableData } from "./test-data";
+import { type StaffInfoFormProps, defaultForm } from "./components/form";
+import StaffInfoForm from "./components/form.vue";
+
+/** 表单组件实例引用 */
+const staffInfoFormInstance = ref<InstanceType<typeof StaffInfoForm> | null>(null);
 
 /** 表格数据 */
 const tableData = ref<员工信息_列表数据[]>(mockTableData);
@@ -173,16 +178,131 @@ async function handleSearch() {
 	pagination.value.currentPage = 1;
 }
 
+/** 打开弹框 参数 */
+interface OpenDialogParams {
+	mode: Mode;
+	row?: 员工信息_列表数据;
+}
+
+const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
+
+/** 打开弹框 */
+function openDialog({ mode, row }: OpenDialogParams) {
+	setMode(mode);
+
+	/** 弹框标题 */
+	const title = `${modeText.value}员工`;
+
+	/** 表单组件需要的props */
+	const formProps: StaffInfoFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	const testEditProps: StaffInfoFormProps = {
+		form: {
+			员工名称: row?.姓名 || "",
+			员工性别: row?.性别 || "",
+			员工岗位: row?.岗位 || "",
+			员工邮箱: row?.邮箱 || "",
+			手机: row?.手机号 || "",
+			家庭住址: row?.地址 || "",
+			关联组织: row?.关联组织 || "",
+			照片: "",
+		},
+		defaultValues: {
+			员工名称: row?.姓名 || "",
+			员工性别: row?.性别 || "",
+			员工岗位: row?.岗位 || "",
+			员工邮箱: row?.邮箱 || "",
+			手机: row?.手机号 || "",
+			家庭住址: row?.地址 || "",
+			关联组织: row?.关联组织 || "",
+			照片: "",
+		},
+	};
+
+	/** 弹框组件所需的变量 */
+	const props = isAdd.value ? formProps : testEditProps;
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = props.defaultValues;
+
+	addDialog({
+		...defaultAddDialogParams,
+		title,
+		width: "60%",
+		props,
+
+		contentRenderer: () =>
+			h(StaffInfoForm, {
+				ref: staffInfoFormInstance,
+				...props,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = staffInfoFormInstance.value?.formComputed;
+			if (formComputed) {
+				await useDoBeforeClose({ defaultValues, formComputed, index, options });
+			}
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					const formComputed = staffInfoFormInstance.value?.formComputed;
+					if (formComputed) {
+						await useDoBeforeClose({ defaultValues, formComputed, index, options });
+					}
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
+					staffInfoFormInstance.value?.plusFormInstance?.handleReset();
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await staffInfoFormInstance.value?.plusFormInstance?.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						await testAsync();
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
+	});
+}
+
 /** 新增员工 */
 function handleAdd() {
-	console.log("新增员工");
-	// TODO: 实现新增员工弹框
+	openDialog({ mode: "add" });
 }
 
 /** 编辑员工 */
 function handleEdit(row: 员工信息_列表数据) {
-	console.log("编辑员工", row);
-	// TODO: 实现编辑员工弹框
+	openDialog({ mode: "edit", row });
 }
 
 /** 重置密码 */
