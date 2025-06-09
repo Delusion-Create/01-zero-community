@@ -6,6 +6,8 @@ definePage({
 	},
 });
 
+// TODO: 生成组织信息的接口，并对接此处的接口。
+
 import { ref, computed, reactive, onMounted, nextTick } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
