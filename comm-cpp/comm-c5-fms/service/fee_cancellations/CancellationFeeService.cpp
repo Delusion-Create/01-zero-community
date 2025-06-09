@@ -9,6 +9,7 @@ inline std::string CancellationFeeService::mapperState(const std::string& state)
 	else if (state == "2007001")	return ZH_WORDS_GETTER("cancellationfee.state.2007001");
 	else if (state == "2008001")	return ZH_WORDS_GETTER("cancellationfee.state.2008001");
 	else if (state == "2009001")	return ZH_WORDS_GETTER("cancellationfee.state.2009001");
+	return "error";
 }
 
 CancellationFeePageDTO::Wrapper CancellationFeeService::listAll(const CancellationFeeQuery::Wrapper& query)
