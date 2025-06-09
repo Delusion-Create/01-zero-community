@@ -22,7 +22,7 @@ class PaydetController : public oatpp::web::server::api::ApiController {
 public:
 	// 获取缴费明细接口描述
 	ENDPOINT_INFO(queryGetPayDet) {
-		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("payet.list"));  // 接口标题
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("paydet.list"));  // 接口标题
 		API_DEF_ADD_AUTH();  // 启用接口认证
 		API_DEF_ADD_RSP_JSON_WRAPPER(GetPaydetJsonVO);
 
