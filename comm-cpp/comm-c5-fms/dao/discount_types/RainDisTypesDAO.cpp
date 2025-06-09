@@ -51,7 +51,7 @@ std::list<RainDisTypesDO> RainDisTypesDAO::selectWithPage(const RainDisTypesQuer
 
 std::list<RainDisTypesDO> RainDisTypesDAO::selectByName(const string& name)
 {
-	string sql = "SELECT apply_type,type_name,type_desc FROM apply_room_discount_type WHERE `type_name`=?";
+	string sql = "SELECT apply_type, type_name, community_id, type_desc, create_time, status_cd FROM apply_room_discount_type WHERE `type_name`=?";
 	RainDisTypesMapper mapper;
 	return sqlSession->executeQuery<RainDisTypesDO>(sql, mapper, "%s", name);
 }
