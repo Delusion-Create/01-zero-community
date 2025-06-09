@@ -160,26 +160,30 @@ cancel: 取消时间
 
 
 watermeter:
- feetype: 费用类型
- feeproject: 收费项目
- metertype: 抄表类型
- roomid: 房屋名称1-1-101
- predegrees: 上期度数
- curdegrees: 本期度数
- prereadtime: 上期读表时间
- curreadtime: 本期读表时间
- remark: 备注
- meterid: 表id
- createtime: 创建时间
- objtype:  类型 1001 房屋 2002 车位
- get:
+  feetype: 费用类型
+  feeproject: 收费项目
+  metertype: 抄表类型
+  roomid: 房屋名称1-1-101
+  predegrees: 上期度数
+  curdegrees: 本期度数
+  prereadtime: 上期读表时间
+  curreadtime: 本期读表时间
+  remark: 备注
+  meterid: 表id
+  createtime: 创建时间
+  objtype:  类型 1001 房屋 2002 车位
+get:
   summary: 水电抄表分页查询
- remove:
+
+remove:
   summary: 删除水电抄表    
- put:
+
+put:
   summary: 修改水电抄表    
- add:
+
+add:
   summary: 添加水电抄表    
+   
    
 GetVehicleFee:
  query-all:
