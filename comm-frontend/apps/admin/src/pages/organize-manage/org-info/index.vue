@@ -7,15 +7,473 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
+import { transformI18n } from "@/plugins/i18n";
+import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import ElTreeLine from "@/components/ReTreeLine";
+import { IconifyIconOnline } from "@/components/ReIcon";
+import { ElMessage } from "element-plus";
+
+import More2Fill from "~icons/ri/more-2-fill?width=18&height=18";
+import OfficeBuilding from "~icons/ep/office-building";
+import LocationCompany from "~icons/ep/add-location";
+import UserFilled from "~icons/ep/user-filled";
+import ExpandIcon from "@/views/system/user/svg/expand.svg?component";
+import UnExpandIcon from "@/views/system/user/svg/unexpand.svg?component";
+import { mockOrganizationTreeData, mockEmployeeData, type OrganizationTreeNode, type Employee } from "./test-data";
+
+const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
+
+// 树组件相关状态
+const treeRef = ref();
+const isExpand = ref(true);
+const searchValue = ref("");
+const highlightMap = ref({});
+const treeLoading = ref(false);
+const selectedOrgNode = ref<OrganizationTreeNode | null>(null);
+
+const defaultProps = {
+	children: "children",
+	label: "name",
+};
+
+const buttonClass = computed(() => {
+	return [
+		"h-[20px]!",
+		"text-sm!",
+		"reset-margin",
+		"text-(--el-text-color-regular)!",
+		"dark:text-white!",
+		"dark:hover:text-primary!",
+	];
+});
+
+// 树节点过滤
+const filterNode = (value: string, data: OrganizationTreeNode) => {
+	if (!value) return true;
+	return data.name.includes(value);
+};
+
+// 树节点点击事件
+function nodeClick(value: OrganizationTreeNode & { $treeNodeId: string }) {
+	const nodeId = value.$treeNodeId;
+	highlightMap.value[nodeId] = highlightMap.value[nodeId]?.highlight
+		? Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
+				highlight: false,
+			})
+		: Object.assign({ id: nodeId }, highlightMap.value[nodeId], {
+				highlight: true,
+			});
+	Object.values(highlightMap.value).forEach((v: any) => {
+		if (v.id !== nodeId) {
+			v.highlight = false;
+		}
+	});
+
+	// 设置选中的组织节点
+	selectedOrgNode.value = highlightMap.value[nodeId]?.highlight ? value : null;
+
+	// 根据选中的组织加载关联员工
+	if (selectedOrgNode.value) {
+		loadEmployeesByOrg(selectedOrgNode.value);
+	}
+}
+
+// 展开/折叠所有节点
+function toggleRowExpansionAll(status: boolean) {
+	isExpand.value = status;
+	const nodes = treeRef.value?.store._getAllNodes() || [];
+	for (let i = 0; i < nodes.length; i++) {
+		nodes[i].expanded = status;
+	}
+}
+
+// 重置树状态
+function onTreeReset() {
+	highlightMap.value = {};
+	searchValue.value = "";
+	selectedOrgNode.value = null;
+	toggleRowExpansionAll(true);
+}
+
+// 监听搜索值变化
+watch(searchValue, (val) => {
+	treeRef.value?.filter(val);
+});
+
+const employeeData = ref<Employee[]>(mockEmployeeData);
+
+// 表格相关配置
+const columns = ref<TableColumnList>([
+	{
+		label: "姓名",
+		prop: "name",
+		width: 120,
+		fixed: true,
+	},
+	{
+		label: "手机号",
+		prop: "phone",
+		width: 140,
+	},
+	{
+		label: "岗位",
+		prop: "position",
+		width: 120,
+	},
+	{
+		label: "邮箱",
+		prop: "email",
+		width: 200,
+	},
+	{
+		label: "地址",
+		prop: "address",
+		width: 200,
+	},
+	{
+		label: "性别",
+		prop: "gender",
+		width: 80,
+	},
+	{
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 160,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+// 分页配置
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: 29,
+});
+
+// 表格配置
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps,
+	data: employeeData.value,
+	columns: [],
+	pagination: pagination.value,
+});
+
+// 表格操作栏配置
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "关联员工",
+	columns: columns.value,
+});
+
+// PlusSearch 搜索表单数据接口
+interface EmployeeSearchForm {
+	employeeName?: string;
+}
+
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & EmployeeSearchForm = {
+	employeeName: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	// 员工名称
+	{
+		label: "员工名称",
+		prop: "employeeName",
+		valueType: "input",
+		fieldProps: {
+			placeholder: "请填写员工名称",
+		},
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 100,
+	labelPosition: "right",
+	hasUnfold: false, // 隐藏展开收缩按钮
+});
+
+// 根据组织加载员工
+function loadEmployeesByOrg(org: OrganizationTreeNode) {
+	// 这里应该调用API获取该组织下的员工
+	console.log("加载组织员工:", org.name);
+}
+
+// 处理页数变化
+function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+}
+
+// 处理页码变化
+function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+}
+
+// 搜索员工
+function handleSearch() {
+	console.log("搜索员工:", plusSearchModel.value);
+}
+
+// 重新搜索
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+// 组织操作
+function handleAddOrg() {
+	console.log("添加组织");
+}
+
+function handleEditOrg() {
+	if (!selectedOrgNode.value) {
+		ElMessage.warning("请先选择一个组织");
+		return;
+	}
+	console.log("修改组织:", selectedOrgNode.value);
+}
+
+function handleDeleteOrg() {
+	if (!selectedOrgNode.value) {
+		ElMessage.warning("请先选择一个组织");
+		return;
+	}
+	console.log("删除组织:", selectedOrgNode.value);
+}
+
+// 员工操作
+function handleAddEmployee() {
+	console.log("关联员工");
+}
+
+function handleExportDoc() {
+	console.log("导出文档");
+}
+
+function handleEditEmployee(row: Employee) {
+	console.log("编辑员工:", row);
+}
+
+function handleDeleteEmployee(row: Employee) {
+	console.log("删除员工:", row);
+}
 </script>
 
 <template>
-	<section class="index-root">
-		<h2>组织信息</h2>
+	<section class="org-info-container">
+		<el-row :gutter="20" class="h-full">
+			<!-- 左侧组织树 -->
+			<el-col :span="6" class="left-content">
+				<el-card shadow="never" class="h-full">
+					<template #header>
+						<div class="card-header flex items-center justify-between">
+							<span class="font-medium">组织结构</span>
+						</div>
+					</template>
+
+					<!-- 组织操作按钮 -->
+					<div class="mb-4">
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddOrg">
+							{{ transformI18n($t("common.buttons.add")) }}
+						</el-button>
+						<el-button type="warning" :icon="useRenderIcon('ep:edit')" @click="handleEditOrg">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</el-button>
+						<el-button type="danger" :icon="useRenderIcon('ep:delete')" @click="handleDeleteOrg">
+							{{ transformI18n($t("common.buttons.del")) }}
+						</el-button>
+					</div>
+
+					<div v-loading="treeLoading" class="tree-container">
+						<!-- 搜索框和操作按钮 -->
+						<div class="flex items-center mb-2">
+							<el-input v-model="searchValue" placeholder="请输入组织名称" clearable class="flex-1">
+								<template #suffix>
+									<el-icon class="el-input__icon">
+										<IconifyIconOnline v-show="searchValue.length === 0" icon="ri:search-line" />
+									</el-icon>
+								</template>
+							</el-input>
+							<el-dropdown :hide-on-click="false" class="ml-2">
+								<More2Fill class="w-[28px] cursor-pointer" />
+								<template #dropdown>
+									<el-dropdown-menu>
+										<el-dropdown-item>
+											<el-button
+												:class="buttonClass"
+												link
+												type="primary"
+												:icon="useRenderIcon(isExpand ? ExpandIcon : UnExpandIcon)"
+												@click="toggleRowExpansionAll(!isExpand)"
+											>
+												{{ isExpand ? "折叠全部" : "展开全部" }}
+											</el-button>
+										</el-dropdown-item>
+									</el-dropdown-menu>
+								</template>
+							</el-dropdown>
+						</div>
+
+						<el-divider class="!my-2" />
+
+						<!-- 组织树 -->
+						<el-scrollbar height="calc(100vh - 350px)">
+							<el-tree
+								ref="treeRef"
+								:data="organizationTreeData"
+								node-key="id"
+								:props="defaultProps"
+								default-expand-all
+								:expand-on-click-node="false"
+								:filter-node-method="filterNode"
+								@node-click="nodeClick"
+							>
+								<template #default="{ node, data }">
+									<div
+										:class="[
+											'tree-node-content',
+											'rounded-sm',
+											'flex',
+											'items-center',
+											'select-none',
+											'hover:text-primary',
+											'w-full',
+											'py-1',
+											searchValue.trim().length > 0 && node.label.includes(searchValue) && 'text-red-500',
+											highlightMap[node.id]?.highlight ? 'dark:text-primary' : '',
+										]"
+										:style="{
+											color: highlightMap[node.id]?.highlight ? 'var(--el-color-primary)' : '',
+											background: highlightMap[node.id]?.highlight ? 'var(--el-color-primary-light-7)' : 'transparent',
+										}"
+									>
+										<el-tree-line :node="node" :showLabelLine="true">
+											<template #node-label>
+												<div class="flex items-center">
+													<IconifyIconOnline
+														:icon="
+															data.type === 'company'
+																? 'ep:office-building'
+																: data.type === 'department'
+																	? 'ep:add-location'
+																	: 'ep:user-filled'
+														"
+														class="mr-2"
+													/>
+													<span class="text-sm truncate" :title="node.label">
+														{{ node.label }}
+													</span>
+												</div>
+											</template>
+										</el-tree-line>
+									</div>
+								</template>
+							</el-tree>
+						</el-scrollbar>
+					</div>
+				</el-card>
+			</el-col>
+
+			<!-- 右侧员工管理 -->
+			<el-col :span="18" class="right-content">
+				<!-- PlusSearch 搜索栏 -->
+				<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+				<!-- 员工表格区域 -->
+				<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+					<template #buttons>
+						<el-button type="info" :icon="useRenderIcon('ep:document')" @click="handleExportDoc"> 文档 </el-button>
+						<el-button type="primary" :icon="useRenderIcon('ep:plus')" @click="handleAddEmployee"> 关联员工 </el-button>
+					</template>
+
+					<template #default="{ size, dynamicColumns }">
+						<!-- @vue-ignore -->
+						<PureTable
+							:="pureTableProps"
+							:columns="dynamicColumns"
+							:size="size"
+							@page-size-change="handlePageSizeChange"
+							@page-current-change="handleCurrentPageChange"
+						>
+							<template #operation="{ row }">
+								<el-button type="primary" @click="handleEditEmployee(row)">
+									{{ transformI18n($t("common.buttons.edit")) }}
+								</el-button>
+
+								<el-button type="danger" @click="handleDeleteEmployee(row)">
+									{{ transformI18n($t("common.buttons.del")) }}
+								</el-button>
+							</template>
+						</PureTable>
+					</template>
+				</PureTableBar>
+			</el-col>
+		</el-row>
 	</section>
 </template>
 
 <style lang="scss" scoped>
-.index-root {
+.org-info-container {
+	height: calc(100vh - 140px);
+	overflow: hidden;
+
+	:deep(.el-card) {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+
+		.el-card__body {
+			flex: 1;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	.left-content {
+		height: 100%;
+
+		.tree-container {
+			flex: 1;
+			overflow: hidden;
+			position: relative;
+			min-height: 0; /* 重要：确保 flex 子项能够正确收缩 */
+
+			:deep(.el-divider) {
+				margin: 8px 0;
+			}
+
+			.tree-node-content {
+				width: 100%;
+				padding: 2px 4px;
+			}
+		}
+	}
+
+	.right-content {
+		height: 100%;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+:deep(.el-tree) {
+	--el-tree-node-hover-bg-color: transparent;
 }
 </style>

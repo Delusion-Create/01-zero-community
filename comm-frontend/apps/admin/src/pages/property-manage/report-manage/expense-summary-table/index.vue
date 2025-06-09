@@ -109,7 +109,7 @@ const columns = ref<TableColumnList>([
 const pureTableProps = ref<PureTableProps>({
 	border: true,
 	stripe: true,
-	adaptive: true,
+	adaptive: false,
 	highlightCurrentRow: true,
 	data: tableData.value,
 	columns: [],

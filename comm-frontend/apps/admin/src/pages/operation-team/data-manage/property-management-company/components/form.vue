@@ -8,7 +8,7 @@ import { ref, computed, watch, useTemplateRef } from "vue";
 import { PropertyManagementCompanyFormProps, 物业公司表单_VO, defaultForm } from "./form";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<PropertyManagementCompanyFormProps & { mode: "add" | "edit" | "info" }>();
+const props = defineProps<PropertyManagementCompanyFormProps & { mode: Mode }>();
 
 /** 默认的表单重置变量 */
 const defaultValues = props.defaultValues as FieldValues & 物业公司表单_VO;

@@ -10,6 +10,8 @@ import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
 
+const arreasTotal = ref<number>(0);
+
 interface 报表管理_欠费统计 {
 	楼栋: string;
 	欠费: string;
@@ -192,7 +194,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				/>
-				总欠费:114514
+				<div>总欠费:{{ arreasTotal }}</div>
 			</template>
 		</PureTableBar>
 	</section>
