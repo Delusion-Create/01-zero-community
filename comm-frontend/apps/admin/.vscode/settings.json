@@ -35,4 +35,7 @@
       "clientId": "vsmqtt_client_db34"
     }
   ],
+  "i18n-ally.localesPaths": [
+    "locales"
+  ],
 }

@@ -6,9 +6,12 @@ definePage({
 	},
 });
 
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, h } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
+import AddForm from "./components/addForm.vue";
+import { defaultForm } from "./components/addForm";
+
 
 interface 业务受理_列表数据 {
     合同名称: string;
@@ -248,7 +251,7 @@ async function handleSearch() {
 function onBaseClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加合同类型"), 
+		contentRenderer: () =>  h(AddForm), 
 	});
 }
 
@@ -270,7 +273,7 @@ function onBaseClick() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("property-manage_contract-manage.expired-contract.renewal")) }} </ElButton>
+						<ElButton type="warning" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.expired-contract.renewal")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("property-manage_contract-manage.expired-contract.termination")) }} </ElButton>
 					</template>
 				</PureTable>
