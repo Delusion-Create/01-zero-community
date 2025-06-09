@@ -12,4 +12,11 @@ import org.apache.ibatis.annotations.Param;
 public interface MessageMapper extends BaseMapper<Message> {
     Page<MessageVo> selectWithGroup(@Param("page") Page<Message> page, @Param("query") MessageQuery query);
 
+    /**
+     * 查询是否存在指定的 groupId
+     *
+     * @param groupId 组ID
+     * @return 是否存在
+     */
+    boolean existsByGroupId( @Param("groupId")String groupId);
 }

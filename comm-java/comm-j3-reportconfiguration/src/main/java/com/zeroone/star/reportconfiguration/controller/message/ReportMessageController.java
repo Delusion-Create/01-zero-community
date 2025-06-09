@@ -1,5 +1,6 @@
 package com.zeroone.star.reportconfiguration.controller.message;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.ComponentRelDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.message.MessageAddDTO;
@@ -50,8 +51,7 @@ public class ReportMessageController implements ReportMessageApis {
     @Override
     public JsonVO<String> addReportMessage(@Validated @RequestBody MessageAddDTO addDto) {
         Message message = ms.addDtoToDo(addDto);
-        message.setStatusCd("1");
-        if(reportMessageService.save(message)){
+        if(reportMessageService.saveMessage(message)){
             return JsonVO.success(message.getCustomId());
         }
         return JsonVO.fail(null);
