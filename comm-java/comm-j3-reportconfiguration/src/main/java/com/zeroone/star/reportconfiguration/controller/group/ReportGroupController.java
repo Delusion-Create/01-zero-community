@@ -34,6 +34,11 @@ public class ReportGroupController implements ReportGroupApis {
     @GetMapping("/query-all")
     @Override
     public JsonVO<PageDTO<ReportGroupVO>> queryAll(ReportGroupQuery query) {
+        PageDTO<ReportGroupVO> groupList = iReportGroupService.getGroupList(query);
+        if(groupList.getTotal()==0){
+            return JsonVO.fail(null);
+        }
+
         return JsonVO.success(iReportGroupService.getGroupList(query));
     }
 
