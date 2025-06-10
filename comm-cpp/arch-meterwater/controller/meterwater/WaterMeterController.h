@@ -20,7 +20,9 @@
 #ifndef _WATERMETERCONTROLLER_H_
 #define _WATERMETERCONTROLLER_H_
 
+#include "domain/GlobalInclude.h"
 #include "domain/vo/BaseJsonVO.h"
+#include "domain/do/meterwater/WaterMeterDo.h"
 #include "domain/query/meterwater/WaterMeterQuery.h"
 #include "domain/dto/meterwater/WaterMeterDTO.h"
 #include "domain/vo/meterwater/WaterMeterVO.h"
@@ -56,15 +58,14 @@ public:
 
 	// 定义删除水电抄表接口描述
 	ENDPOINT_INFO(removeMeter) {
-		// 定义接口通用信息
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("remove.summary"), WaterMeterPageJsonVO::Wrapper);
-
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("remove.summary"));
 		API_DEF_ADD_AUTH();
-		// 定义其他查询参数描述
-		API_DEF_ADD_RSP_JSON(ListJsonVO<String>::Wrapper);
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
 	// 定义删除水电抄表接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-watermeter/remove-meter", removeMeter, BODY_DTO(List<String>, remove), executeRemoveMeter(remove));
+	ENDPOINT("DELETE", "/c4-watermeter/remove-meter", removeMeter, BODY_DTO(WaterMeterDeleteDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_RESP_VO(executeRemoveMeter(dto, authObject->getPayload()));
+	}
 
 	// 定义修改水电抄表接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("put.summary"), modifyMeter, StringJsonVO::Wrapper);
@@ -90,7 +91,7 @@ private:
 	// 查询数据
 	WaterMeterPageJsonVO::Wrapper executeQueryMeter(const WaterMeterQuery::Wrapper& query);
 	// 删除抄表
-	ListJsonVO<String>::Wrapper executeRemoveMeter(const List<String>& ids);
+	StringJsonVO::Wrapper executeRemoveMeter(const WaterMeterDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 修改抄表
 	StringJsonVO::Wrapper executeModifyMeter(const WaterMeterDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 添加抄表
