@@ -15,6 +15,15 @@ export default AutoImport({
 		{ consola: ["consola"] },
 
 		{
+			from: "vue-router",
+			imports: [
+				// 路由名称 在本项目内特指具名路由的名称
+				"RouteRecordName",
+			],
+			type: true,
+		},
+
+		{
 			from: "@ruan-cat/utils",
 			imports: ["Prettify", "ToNumberLike"],
 			type: true,
