@@ -298,7 +298,6 @@ function gotoManageCommunityPage(row: 物业公司_列表数据) {
 	const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
 	// const targetRoute = getRouteByName(name);
 	// targetRoute.meta.activePath = router.currentRoute.value.path;
-
 	router.push({
 		name,
 		params: {

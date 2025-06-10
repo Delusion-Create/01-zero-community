@@ -1,29 +1,20 @@
 <script lang="ts" setup>
+import { useSettingStoreHook } from "store/modules/settings";
+
 definePage({
 	meta: {
 		title: "管理小区",
 		icon: "f7:menu",
 	},
-	// props: {
-	// 	id: {
-	// 		type: String,
-	// 		required: true,
-	// 	},
-	// 	activePath: {
-	// 		type: String,
-	// 		required: true,
-	// 	},
-	// },
-	// 无法传递值
-	// props: (route) => ({
-	// 	id: route.params.id,
-	// 	activePath: route.params.activePath,
-	// }),
 	beforeEnter: (to, from, next) => {
 		console.log("beforeEnter to.name", to.name);
 		console.log("beforeEnter from.name", from.name);
 
 		to.meta.activePath = "/operation-team/data-manage/property-management-company";
+
+		const pureSetting = useSettingStoreHook();
+		consola.log("beforeEnter pureSetting", pureSetting);
+
 		return next();
 	},
 });
