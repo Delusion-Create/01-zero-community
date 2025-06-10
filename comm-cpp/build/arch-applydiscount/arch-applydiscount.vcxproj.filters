@@ -16,13 +16,25 @@
     <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\controller\SystemInterceptor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\dao\ApplyDiscount\ApplyDiscountDAO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\dao\ApplyDiscount\ApplyDiscountRecordDAO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\dao\ApplyDiscount\TrackRecordDAO.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\service\ApplyDiscount\ApplyDiscountRecordService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\service\ApplyDiscount\ApplyDiscountService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\service\ApplyDiscount\TrackRecordService.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="E:\System\Desktop\zero-one-11community\comm-cpp\arch-applydiscount\stdafx.cpp">

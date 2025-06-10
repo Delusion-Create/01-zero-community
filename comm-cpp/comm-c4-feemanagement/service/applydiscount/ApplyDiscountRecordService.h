@@ -5,17 +5,18 @@
 #include "domain/query/applydiscount/ApplyDiscountRecordQuery.h"
 #include "domain/dto/applydiscount/ApplyDiscountStateDTO.h"
 #include "domain/dto/applydiscount/ApplyDiscountRecordDTO.h"
+#include "domain/dto/applydiscount/ApplyDiscountDeleteDTO.h"
 
 
 class ApplyDiscountRecordService
 {
 public:
-	// ·ÖÒ³²éÑ¯ËùÓÐÊý¾Ý
+	// ï¿½ï¿½Ò³ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	ApplyDiscountRecordPageDTO::Wrapper listRecord(const ApplyDiscountRecordQuery::Wrapper& query);
-	// ÐÞ¸ÄÓÅ»ÝÉêÇë×´Ì¬
+	// ï¿½Þ¸ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬
 	bool updateState(const ApplyDiscountStateDTO::Wrapper& dto);
-	// Í¨¹ýIDÉ¾³ýÓÅ»ÝÉêÇëÏî
-	bool removeData(const oatpp::List<oatpp::String>& id);
+	// Í¨ï¿½ï¿½IDÉ¾ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	bool removeData(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload);
 };
 
 #endif // !_SAMPLE_SERVICE_

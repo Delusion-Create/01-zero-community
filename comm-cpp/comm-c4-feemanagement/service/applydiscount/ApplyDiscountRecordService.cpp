@@ -47,6 +47,7 @@ ApplyDiscountRecordPageDTO::Wrapper ApplyDiscountRecordService::listRecord(const
 	}
 	return pages;
 }
+
 // 修改优惠申请状态
 bool ApplyDiscountRecordService::updateState(const ApplyDiscountStateDTO::Wrapper& dto) {
 	// 组装DO数据
@@ -56,24 +57,9 @@ bool ApplyDiscountRecordService::updateState(const ApplyDiscountStateDTO::Wrappe
 	ApplyDiscountRecordDAO dao;
 	return dao.updateState(data) == 1;
 }
+
 // 通过ID删除优惠申请项
-bool ApplyDiscountRecordService::removeData(const oatpp::List<oatpp::String>& id) {
+bool ApplyDiscountRecordService::removeData(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload) {
 	ApplyDiscountRecordDAO dao;
-	// 开启事务
-	dao.getSqlSession()->beginTransaction();
-	// 循环删除
-	int rows = 0;
-	for (auto one : *id.get())
-	{
-		rows += dao.deleteById(one.getValue({}));
-	}
-	// 判断是否全部删除成功
-	if (rows == id->size()) {
-		// 提交事务
-		dao.getSqlSession()->commitTransaction();
-		return true;
-	}
-	// 回滚事务
-	dao.getSqlSession()->rollbackTransaction();
-	return false;
+	return dao.deleteById(id->ard_id);
 }

@@ -2,10 +2,10 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "arch-demo/Debug/arch-demo.exe"
+			"path" : "arch-applydiscount/Release/arch-applydiscount.exe"
 		},
 		{
-			"path" : "arch-demo/Debug/arch-demo.pdb"
+			"path" : "arch-applydiscount/Release/arch-applydiscount.pdb"
 		}
 	],
 	"backtrace" : 1,
@@ -18,13 +18,12 @@
 			"link_directories",
 			"target_link_libraries",
 			"target_compile_options",
-			"target_compile_definitions",
 			"add_definitions",
 			"include_directories"
 		],
 		"files" : 
 		[
-			"arch-demo/CMakeLists.txt",
+			"arch-applydiscount/CMakeLists.txt",
 			"CMakeLists.txt"
 		],
 		"nodes" : 
@@ -159,100 +158,94 @@
 				"parent" : 0
 			},
 			{
-				"command" : 5,
-				"file" : 0,
-				"line" : 49,
-				"parent" : 0
-			},
-			{
 				"file" : 1
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 48,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 61,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 60,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 119,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 134,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 140,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 128,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 131,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 116,
-				"parent" : 23
+				"parent" : 22
 			},
 			{
-				"command" : 6,
+				"command" : 5,
 				"file" : 1,
 				"line" : 122,
-				"parent" : 23
+				"parent" : 22
+			},
+			{
+				"command" : 5,
+				"file" : 1,
+				"line" : 62,
+				"parent" : 22
 			},
 			{
 				"command" : 6,
-				"file" : 1,
-				"line" : 62,
-				"parent" : 23
-			},
-			{
-				"command" : 7,
 				"file" : 0,
 				"line" : 13,
 				"parent" : 0
 			},
 			{
-				"command" : 7,
+				"command" : 6,
 				"file" : 0,
 				"line" : 14,
 				"parent" : 0
 			},
 			{
-				"command" : 7,
+				"command" : 6,
 				"file" : 0,
 				"line" : 15,
 				"parent" : 0
 			},
 			{
-				"command" : 7,
+				"command" : 6,
 				"file" : 0,
 				"line" : 16,
 				"parent" : 0
@@ -265,84 +258,80 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17"
+					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /O2 /Ob2 /DNDEBUG -std:c++17"
 				},
 				{
 					"backtrace" : 21,
 					"fragment" : "/bigobj"
 				},
 				{
-					"fragment" : "/Yu\"stdafx.h\" /FI\"stdafx.h\" /Fp\"E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-demo/stdafx.pch\""
+					"fragment" : "/Yu\"stdafx.h\" /FI\"stdafx.h\" /Fp\"E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-applydiscount/stdafx.pch\""
 				}
 			],
 			"defines" : 
 			[
 				{
-					"backtrace" : 22,
-					"define" : "HTTP_SERVER_DEMO"
-				},
-				{
-					"backtrace" : 24,
+					"backtrace" : 23,
 					"define" : "OATPP_DISABLE_ENV_OBJECT_COUNTERS"
 				},
 				{
-					"backtrace" : 25,
+					"backtrace" : 24,
 					"define" : "OATPP_SWAGGER_RES_PATH=\"res\""
 				},
 				{
-					"backtrace" : 26,
+					"backtrace" : 25,
 					"define" : "OATPP_SWAGGER_SERVICE_NAME=\"zero-one-community for windows\""
 				},
 				{
-					"backtrace" : 27,
+					"backtrace" : 26,
 					"define" : "USE_DFS"
 				},
 				{
-					"backtrace" : 28,
+					"backtrace" : 27,
 					"define" : "USE_MONGO"
 				},
 				{
-					"backtrace" : 29,
+					"backtrace" : 28,
 					"define" : "USE_PDF"
 				},
 				{
-					"backtrace" : 30,
+					"backtrace" : 29,
 					"define" : "USE_REDIS"
 				},
 				{
-					"backtrace" : 31,
+					"backtrace" : 30,
 					"define" : "USE_ROCKETMQ"
 				},
 				{
-					"backtrace" : 32,
+					"backtrace" : 31,
 					"define" : "USE_XLNT"
 				},
 				{
-					"backtrace" : 33,
+					"backtrace" : 32,
 					"define" : "USE_YML"
 				},
 				{
-					"backtrace" : 34,
+					"backtrace" : 33,
 					"define" : "UUID_SYSTEM_GENERATOR"
 				}
 			],
 			"includes" : 
 			[
 				{
+					"backtrace" : 34,
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/."
+				},
+				{
 					"backtrace" : 35,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/."
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-oatpp/include"
 				},
 				{
 					"backtrace" : 36,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-oatpp/include"
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-mysql/include"
 				},
 				{
 					"backtrace" : 37,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-mysql/include"
-				},
-				{
-					"backtrace" : 38,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-common/include"
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-common/include"
 				}
 			],
 			"language" : "CXX",
@@ -365,91 +354,89 @@
 				6,
 				7,
 				8,
-				9
+				9,
+				10,
+				11
 			]
 		},
 		{
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17"
+					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /O2 /Ob2 /DNDEBUG -std:c++17"
 				},
 				{
 					"backtrace" : 21,
 					"fragment" : "/bigobj"
 				},
 				{
-					"fragment" : "/Yc\"stdafx.h\" /Fp\"E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-demo/stdafx.pch\""
+					"fragment" : "/Yc\"stdafx.h\" /Fp\"E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-applydiscount/stdafx.pch\""
 				}
 			],
 			"defines" : 
 			[
 				{
-					"backtrace" : 22,
-					"define" : "HTTP_SERVER_DEMO"
-				},
-				{
-					"backtrace" : 24,
+					"backtrace" : 23,
 					"define" : "OATPP_DISABLE_ENV_OBJECT_COUNTERS"
 				},
 				{
-					"backtrace" : 25,
+					"backtrace" : 24,
 					"define" : "OATPP_SWAGGER_RES_PATH=\"res\""
 				},
 				{
-					"backtrace" : 26,
+					"backtrace" : 25,
 					"define" : "OATPP_SWAGGER_SERVICE_NAME=\"zero-one-community for windows\""
 				},
 				{
-					"backtrace" : 27,
+					"backtrace" : 26,
 					"define" : "USE_DFS"
 				},
 				{
-					"backtrace" : 28,
+					"backtrace" : 27,
 					"define" : "USE_MONGO"
 				},
 				{
-					"backtrace" : 29,
+					"backtrace" : 28,
 					"define" : "USE_PDF"
 				},
 				{
-					"backtrace" : 30,
+					"backtrace" : 29,
 					"define" : "USE_REDIS"
 				},
 				{
-					"backtrace" : 31,
+					"backtrace" : 30,
 					"define" : "USE_ROCKETMQ"
 				},
 				{
-					"backtrace" : 32,
+					"backtrace" : 31,
 					"define" : "USE_XLNT"
 				},
 				{
-					"backtrace" : 33,
+					"backtrace" : 32,
 					"define" : "USE_YML"
 				},
 				{
-					"backtrace" : 34,
+					"backtrace" : 33,
 					"define" : "UUID_SYSTEM_GENERATOR"
 				}
 			],
 			"includes" : 
 			[
 				{
+					"backtrace" : 34,
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/."
+				},
+				{
 					"backtrace" : 35,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/."
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-oatpp/include"
 				},
 				{
 					"backtrace" : 36,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-oatpp/include"
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-mysql/include"
 				},
 				{
 					"backtrace" : 37,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-mysql/include"
-				},
-				{
-					"backtrace" : 38,
-					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-demo/../lib-common/include"
+					"path" : "E:/System/Desktop/zero-one-11community/comm-cpp/arch-applydiscount/../lib-common/include"
 				}
 			],
 			"language" : "CXX",
@@ -463,16 +450,12 @@
 			},
 			"sourceIndexes" : 
 			[
-				10
+				12
 			]
 		}
 	],
 	"dependencies" : 
 	[
-		{
-			"backtrace" : 10,
-			"id" : "lib-oatpp::@cb39475bbd008e12486c"
-		},
 		{
 			"backtrace" : 10,
 			"id" : "lib-mysql::@3555f7f0026a08b11902"
@@ -482,17 +465,21 @@
 			"id" : "lib-common::@8e99caf9bb321a2108e9"
 		},
 		{
+			"backtrace" : 10,
+			"id" : "lib-oatpp::@cb39475bbd008e12486c"
+		},
+		{
 			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
 		}
 	],
-	"id" : "arch-demo::@e06a1664127b6df4d106",
+	"id" : "arch-applydiscount::@be621ed556e43e12b737",
 	"install" : 
 	{
 		"destinations" : 
 		[
 			{
 				"backtrace" : 2,
-				"path" : "arch-demo"
+				"path" : "arch-applydiscount"
 			}
 		],
 		"prefix" : 
@@ -505,11 +492,11 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1",
+				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /O2 /Ob2 /DNDEBUG",
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:X86 /debug /INCREMENTAL /subsystem:console",
+				"fragment" : "/machine:X86 /INCREMENTAL:NO /subsystem:console",
 				"role" : "flags"
 			},
 			{
@@ -549,17 +536,17 @@
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-common\\Debug\\common.lib",
+				"fragment" : "..\\lib-common\\Release\\common.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-oatpp\\Debug\\oatpp-http.lib",
+				"fragment" : "..\\lib-oatpp\\Release\\oatpp-http.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-mysql\\Debug\\mysql.lib",
+				"fragment" : "..\\lib-mysql\\Release\\mysql.lib",
 				"role" : "libraries"
 			},
 			{
@@ -654,12 +641,12 @@
 		],
 		"language" : "CXX"
 	},
-	"name" : "arch-demo",
-	"nameOnDisk" : "arch-demo.exe",
+	"name" : "arch-applydiscount",
+	"nameOnDisk" : "arch-applydiscount.exe",
 	"paths" : 
 	{
-		"build" : "arch-demo",
-		"source" : "arch-demo"
+		"build" : "arch-applydiscount",
+		"source" : "arch-applydiscount"
 	},
 	"sourceGroups" : 
 	[
@@ -677,7 +664,9 @@
 				7,
 				8,
 				9,
-				10
+				10,
+				11,
+				12
 			]
 		}
 	],
@@ -686,67 +675,79 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/Router.cpp",
+			"path" : "arch-applydiscount/controller/ApplyDiscount/ApplyDiscountController.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/SystemInterceptor.cpp",
+			"path" : "arch-applydiscount/controller/ApplyDiscount/ApplyDiscountRecordController.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/file/FileController.cpp",
+			"path" : "arch-applydiscount/controller/ApplyDiscount/TrackRecordController.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/sample/SampleController.cpp",
+			"path" : "arch-applydiscount/controller/Router.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/user/UserController.cpp",
+			"path" : "arch-applydiscount/controller/SystemInterceptor.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/ws/WSInstanceListener.cpp",
+			"path" : "arch-applydiscount/dao/ApplyDiscount/ApplyDiscountDAO.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/controller/ws/WSListener.cpp",
+			"path" : "arch-applydiscount/dao/ApplyDiscount/ApplyDiscountRecordDAO.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/dao/sample/SampleDAO.cpp",
+			"path" : "arch-applydiscount/dao/ApplyDiscount/TrackRecordDAO.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/main.cpp",
+			"path" : "arch-applydiscount/main.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "arch-demo/service/sample/SampleService.cpp",
+			"path" : "arch-applydiscount/service/ApplyDiscount/ApplyDiscountRecordService.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/service/ApplyDiscount/ApplyDiscountService.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/service/ApplyDiscount/TrackRecordService.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 1,
-			"path" : "arch-demo/stdafx.cpp",
+			"path" : "arch-applydiscount/stdafx.cpp",
 			"sourceGroupIndex" : 0
 		}
 	],

@@ -150,9 +150,6 @@
 			"path" : "lib-common/CMakeLists.txt"
 		},
 		{
-			"path" : "arch-demo/CMakeLists.txt"
-		},
-		{
 			"path" : "arch-applydiscount/CMakeLists.txt"
 		}
 	],

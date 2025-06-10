@@ -37,7 +37,6 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   include("E:/System/Desktop/zero-one-11community/comm-cpp/build/lib-oatpp/cmake_install.cmake")
   include("E:/System/Desktop/zero-one-11community/comm-cpp/build/lib-mysql/cmake_install.cmake")
   include("E:/System/Desktop/zero-one-11community/comm-cpp/build/lib-common/cmake_install.cmake")
-  include("E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-demo/cmake_install.cmake")
   include("E:/System/Desktop/zero-one-11community/comm-cpp/build/arch-applydiscount/cmake_install.cmake")
 
 endif()

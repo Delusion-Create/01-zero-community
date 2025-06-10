@@ -17,24 +17,28 @@ ApplyDiscountRecordPageJsonVO::Wrapper ApplyDiscountRecordController::execQueryR
 
 
 
-ListJsonVO<String>::Wrapper ApplyDiscountRecordController::execRemoveApplyDiscount(const List<String>& id) {
+StringJsonVO::Wrapper ApplyDiscountRecordController::execRemoveApplyDiscount(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload) {
 	// 定义返回数据对象
-	auto jvo = ListJsonVO<String>::createShared();
+	auto jvo = StringJsonVO::createShared();
 	// 参数校验
-	if (id->empty())
-	{
-		jvo->init(nullptr, RS_PARAMS_INVALID);
+	//if (id->empty())
+	//{
+	//	jvo->init(nullptr, RS_PARAMS_INVALID);
+	//	return jvo;
+	//}
+	// 定义一个Service
+	if (!id->ard_id) {
+		jvo->fail(String("need discount_id"));
 		return jvo;
 	}
-	// 定义一个Service
 	ApplyDiscountRecordService service;
 	// 执行数据删除
-	if (service.removeData(id)) {
-		jvo->success(id);
+	if (service.removeData(id,payload)) {
+		jvo->success(String("delete success"));
 	}
 	else
 	{
-		jvo->fail(nullptr);
+		jvo->fail(String("delete fail"));
 	}
 	// 响应结果
 	return jvo;

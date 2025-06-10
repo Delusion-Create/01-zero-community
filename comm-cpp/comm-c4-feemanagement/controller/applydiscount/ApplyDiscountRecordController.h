@@ -6,86 +6,89 @@
 #include "domain/vo/applydiscount/ApplyDiscountRecordVO.h"
 #include "domain/dto/applydiscount/ApplyDiscountRecordDTO.h"
 #include "domain/dto/applydiscount/ApplyDiscountStateDTO.h"
+#include "domain/dto/applydiscount/ApplyDiscountDeleteDTO.h"
 #include "domain/query/applydiscount/ApplyDiscountRecordQuery.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
 
-// 0 ¶¨ÒåAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+
+// 0 ï¿½ï¿½ï¿½ï¿½APIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãºï¿½
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
 /**
- * ÓÅ»İÉêÇë¸ú×Ù¼ÇÂ¼¿ØÖÆÆ÷
+ * ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¼ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
  */
-class ApplyDiscountRecordController : public oatpp::web::server::api::ApiController // ¼Ì³Ğ¿ØÖÆÆ÷
+class ApplyDiscountRecordController : public oatpp::web::server::api::ApiController // ï¿½Ì³Ğ¿ï¿½ï¿½ï¿½ï¿½ï¿½
 {
-	// ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	API_ACCESS_DECLARE(ApplyDiscountRecordController);
 
-	// ¶¨Òå½Ó¿Ú
+	// ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½
 public:
-	// ¶¨Òå¸ú×Ù¼ÇÂ¼²éÑ¯½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¼ï¿½Â¼ï¿½ï¿½Ñ¯ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	ENDPOINT_INFO(queryRecord) {
-		// ¶¨Òå½Ó¿Ú±êÌâ
+		// ï¿½ï¿½ï¿½ï¿½Ó¿Ú±ï¿½ï¿½ï¿½
 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.record.summary"));
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+		// ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë£ï¿½ï¿½ï¿½ï¿½ï¿½ENDPOINTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½API_HANDLER_AUTH_PARAMEï¿½ï¿½
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
 		API_DEF_ADD_RSP_JSON_WRAPPER(ApplyDiscountRecordPageJsonVO);
 
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊıÃèÊö
+		// ï¿½ï¿½ï¿½ï¿½ï¿½Ò³ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply-discount.record.ard-id"),"", true);
 	}
-	// ¶¨Òå¸ú×Ù¼ÇÂ¼²éÑ¯½Ó¿Ú´¦Àí
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¼ï¿½Â¼ï¿½ï¿½Ñ¯ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
 	ENDPOINT(API_M_GET, "/c4-applydiscount/query-record", queryRecord, QUERIES(QueryParams, queryParams), API_HANDLER_AUTH_PARAME) {
-		// ½âÎö²éÑ¯²ÎÊıÎªQueryÁìÓòÄ£ĞÍ
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ÎªQueryï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½
 		API_HANDLER_QUERY_PARAM(applyDiscountRecordQuery, ApplyDiscountRecordQuery, queryParams);
-		// ºô½ĞÖ´ĞĞº¯ÊıÏìÓ¦½á¹û
+		// ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ğºï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 		API_HANDLER_RESP_VO(execQueryRecord(applyDiscountRecordQuery));
 	}
 
-	// ¶¨ÒåÉ¾³ıÓÅ»İÉêÇë½Ó¿ÚÃèÊö
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.remove"), removeApplyDiscount, ListJsonVO<String>::Wrapper);
-	//ENDPOINT_INFO(removeApplyDiscount) {
-	//	// ¶¨Òå½Ó¿Ú±êÌâ
-	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.remove"));
-	//	// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
-	//	API_DEF_ADD_AUTH();
-	//	// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
-	//	API_DEF_ADD_RSP_JSON_WRAPPER(ListJsonVO<String>);
-	//	// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
-	//	API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply-discount.record.ard-id"), "", true);
-	//}
-	// ¶¨ÒåÉ¾³ıÓÅ»İÉêÇë½Ó¿Ú´¦Àí
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(List<String>, id), execRemoveApplyDiscount(id));
+	// ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
+	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.remove"), removeApplyDiscount, ListJsonVO<String>::Wrapper);
+ 	ENDPOINT_INFO(removeApplyDiscount) {
+ 		// ï¿½ï¿½ï¿½ï¿½Ó¿Ú±ï¿½ï¿½ï¿½
+ 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.remove"));
+ 		// ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë£ï¿½ï¿½ï¿½ï¿½ï¿½ENDPOINTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½API_HANDLER_AUTH_PARAMEï¿½ï¿½
+ 		API_DEF_ADD_AUTH();
+ 		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
+ 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+ 	}
+	// ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
+	//API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(ApplyDiscountDeleteDTO::Wrapper, id), execRemoveApplyDiscount(id));
+	ENDPOINT(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(ApplyDiscountDeleteDTO::Wrapper, id), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_RESP_VO(execRemoveApplyDiscount(id, authObject->getPayload()));
+	}
 
-	// ¶¨ÒåÓÅ»İÉêÇë×´Ì¬ĞŞ¸Ä½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½Ş¸Ä½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.state"), modifyApplyDiscountState, StringJsonVO::Wrapper);
 	//ENDPOINT_INFO(modifyApplyDiscountState) {
-	//	// ¶¨Òå½Ó¿Ú±êÌâ
+	//	// ï¿½ï¿½ï¿½ï¿½Ó¿Ú±ï¿½ï¿½ï¿½
 	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.state"));
-	//	// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊı£¨¿ÉÑ¡¶¨Òå£¬Èç¹û¶¨ÒåÁË£¬ÏÂÃæENDPOINTÀïÃæĞèÒª¼ÓÈëAPI_HANDLER_AUTH_PARAME£©
+	//	// ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë£ï¿½ï¿½ï¿½ï¿½ï¿½ENDPOINTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½API_HANDLER_AUTH_PARAMEï¿½ï¿½
 	//	API_DEF_ADD_AUTH();
-	//	// ¶¨ÒåÏìÓ¦²ÎÊı¸ñÊ½
+	//	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
 	//	API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
-	//	// ¶¨ÒåÆäËû²éÑ¯²ÎÊıÃèÊö
+	//	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	//	API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply-discount.record.ard-id"), "", true);
 	//}
-	// ¶¨ÒåÓÅ»İÉêÇë×´Ì¬ĞŞ¸Ä½Ó¿Ú´¦Àí
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½Ş¸Ä½Ó¿Ú´ï¿½ï¿½ï¿½
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c4-applydiscount/modify-discount-state", modifyApplyDiscountState, BODY_DTO(ApplyDiscountStateDTO::Wrapper, dto), execModifyState(dto, authObject->getPayload()));
 
 private:
-	// ·ÖÒ³²éÑ¯ÓÅ»İÉêÇë¸ú×Ù¼ÇÂ¼Êı¾İ
+	// ï¿½ï¿½Ò³ï¿½ï¿½Ñ¯ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¼ï¿½Â¼ï¿½ï¿½ï¿½ï¿½
 	ApplyDiscountRecordPageJsonVO::Wrapper execQueryRecord(const ApplyDiscountRecordQuery::Wrapper& query);
-	//É¾³ıÓÅ»İÉêÇë
-	ListJsonVO<String>::Wrapper execRemoveApplyDiscount(const List<String>& id);
-	//ĞŞ¸ÄÓÅ»İÉêÇë×´Ì¬
+	//É¾ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½
+	StringJsonVO::Wrapper execRemoveApplyDiscount(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload);
+	//ï¿½Ş¸ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬
 	StringJsonVO::Wrapper execModifyState(const ApplyDiscountStateDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
-// 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 È¡ï¿½ï¿½APIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãºï¿½
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
 
 #endif // _APPLY_DISCOUNT_RECORD_CONTROLLER_H
