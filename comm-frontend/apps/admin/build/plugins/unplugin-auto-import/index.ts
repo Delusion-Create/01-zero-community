@@ -134,6 +134,8 @@ export default AutoImport({
 		{ glob: "src/config/**/*" },
 		// api接口
 		{ glob: "src/api/**/*.ts" },
+		// 路由的工具
+		{ glob: "src/router/utils.ts" },
 		// 不匹配测试用例代码
 		"!src/api/**/*.test.ts",
 		// 组合式api
