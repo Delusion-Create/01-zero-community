@@ -61,7 +61,9 @@ public class ReportMessageController implements ReportMessageApis {
     public JsonVO<PageDTO<ReportComponentRelVo>> queryComponentRelPageList(@Validated ReportComponentRelQuery query) {
 
         PageDTO<ReportComponentRelVo> reportComponentRelVoPageDTO = reportCustomComponentRel.ComponentRelPageList(query);
-
+        if (reportComponentRelVoPageDTO.getRows() == null || reportComponentRelVoPageDTO.getRows().isEmpty()) {
+            return JsonVO.fail(null);
+        }
         return JsonVO.success(reportComponentRelVoPageDTO);
 
     }
