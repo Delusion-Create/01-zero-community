@@ -65,16 +65,5 @@ public class ContractChangePlanDetailServiceImpl extends ServiceImpl<ContractCha
     return JsonVO.success(contractChangeDetailVOS);
     }
 
-    private ContractChangeDetailVO convertToVO(ContractChangePlanDetail entity) {
-        if (entity == null) return null;
 
-        ContractChangeDetailVO vo = new ContractChangeDetailVO();
-        // 复制所有字段
-        BeanUtils.copyProperties(entity, vo);
-        // 特殊处理：合同ID类型转换（Integer -> String）
-        if (entity.getContractId() != null) {
-            vo.setContractId(String.valueOf(entity.getContractId()));
-        }
-        return vo;
-    }
 }

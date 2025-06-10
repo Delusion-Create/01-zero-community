@@ -91,7 +91,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         // 构造条件
         QueryWrapper<Contract> wrapper = new QueryWrapper<>();
         //TODO 需要storeid
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         wrapper.eq("c.store_id",storeId);
 
@@ -253,7 +262,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
         changePlan.setChangePerson(userHolder.getCurrentUser().getId());//TODO 这里需要修改userid
         changePlan.setRemark(dto.getChangeRemark());
         changePlan.setStatusCd("0");
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
         changePlan.setStoreId(storeId);//TODO 这里需要修改storeId
         int row = contractChangePlanMapper.insert(changePlan);
         // 2、根据contractId查询变更之前的合同，并且将获取到的合同信息插入ContractChangePlanDetail表，operate设置为DEL
@@ -353,7 +371,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @SneakyThrows
     @Override
     public PageDTO<ContractChangeListVO> listContractChanges(ContractChangeListQuery query) {
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         //从合同表中获取数据
         LambdaQueryWrapper<Contract> wrapper = new LambdaQueryWrapper<>();
@@ -463,7 +490,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @SneakyThrows
     @Override
     public boolean addContract(ContractDTO contractDTO) {
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         //将dto转为do
         Contract contract = msContractMapper.contractDTOtocontractDo(contractDTO);
@@ -596,7 +632,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
      */
     @SneakyThrows
     private List<ContractTypeSpecVO> buildContractTypeSpecItems(String contractTypeId) {
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         //TODO contractTypeSepc表根据contractid和storeid查数据，组长写
         LambdaQueryWrapper<ContractTypeSpec> wrapper = new LambdaQueryWrapper<>();
@@ -616,7 +661,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
      */
     @SneakyThrows
     private List< ContractTypeTemplateVO> buildContractTypeTemplateItems(String contractTypeId) {
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         //TODO ContractTypeTemplateItem根据contractid和storeid写，组长写
         LambdaQueryWrapper<ContractTypeTemplate> wrapper = new LambdaQueryWrapper<>();
@@ -634,7 +688,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @SneakyThrows
     @Override
     public PageDTO<ContractListVO> listAllExpiredContract(ContractQuery query) {
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         // 构造条件
         QueryWrapper<Contract> wrapper = new QueryWrapper<>();
@@ -715,7 +778,16 @@ public class ContractServiceImpl extends ServiceImpl<ContractMapper, Contract> i
     @SneakyThrows
     @Override
     public Boolean modifyToRenewExpiredContract( ContractDTO contractDTO){
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
 
         //删除新的contract数据
         contractMapper.deleteId(contractDTO.getContractId());

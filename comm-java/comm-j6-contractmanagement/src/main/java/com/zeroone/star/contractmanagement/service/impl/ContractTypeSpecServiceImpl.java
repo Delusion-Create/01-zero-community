@@ -1,5 +1,6 @@
 package com.zeroone.star.contractmanagement.service.impl;
 
+import com.alibaba.cloud.commons.lang.StringUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -65,7 +66,16 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
     @Override
     public void addContractExtInfo(ContractTypeSpec contractExtType) {
         //TODO 缺少storeid
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
         contractExtType.setStoreId(storeId);
         contractTypeSpecMapper.addContractExtInfo(contractExtType);
     }
@@ -74,7 +84,16 @@ public class ContractTypeSpecServiceImpl extends ServiceImpl<ContractTypeSpecMap
     @Override
     public void modifyContractExtInfo(ContractTypeSpec contractExtType) {
         //TODO 缺少storeid
+         //判断请求头是否传送了
+        if(StringUtils.isEmpty(userHolder.getCurrentToken())){
+            throw new IllegalArgumentException("请求头里没有token");
+        }
+        //TODO storeid
         String storeId = userHolder.getCurrentUser().getStoreIds().get(0);
+        //没有storeid报异常
+        if(StringUtils.isBlank(storeId)){
+            throw new IllegalArgumentException("请求头里的storeId为空");
+        }
         contractExtType.setStoreId(storeId);
         contractTypeSpecMapper.modifyContractExtInfo(contractExtType);
     }
