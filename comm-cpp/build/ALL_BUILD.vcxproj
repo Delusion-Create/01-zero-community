@@ -177,10 +177,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{8954C8F0-69BE-390A-A144-A34F1C2F50EE}</Project>
       <Name>arch-applydiscount</Name>
     </ProjectReference>
-    <ProjectReference Include="E:\System\Desktop\zero-one-11community\comm-cpp\build\arch-demo\arch-demo.vcxproj">
-      <Project>{92226C28-39C1-3805-B1A3-1F179E0DD559}</Project>
-      <Name>arch-demo</Name>
-    </ProjectReference>
     <ProjectReference Include="E:\System\Desktop\zero-one-11community\comm-cpp\build\lib-common\lib-common.vcxproj">
       <Project>{5856E166-8C74-32B7-BC0A-CA1370CF34D6}</Project>
       <Name>lib-common</Name>

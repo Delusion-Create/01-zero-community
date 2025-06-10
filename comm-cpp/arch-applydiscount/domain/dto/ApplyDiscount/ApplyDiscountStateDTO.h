@@ -15,7 +15,7 @@ class ApplyDiscountStateDTO : public oatpp::DTO
 	//¿ÕÖÃ·¿ÉêÇëid
 	DTO_FIELD(String, ard_id);
 	DTO_FIELD_INFO(ard_id) {
-		info->description = ZH_WORDS_GETTER("apply-discount.record.ard_id");
+		info->description = ZH_WORDS_GETTER("apply-discount.record.ard-id");
 	}
 	// ÉóºË×´Ì¬
 	DTO_FIELD(String, state);

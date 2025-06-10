@@ -6,10 +6,12 @@
 #include "domain/vo/ApplyDiscount/ApplyDiscountRecordVO.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountRecordDTO.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountStateDTO.h"
+#include "domain/dto/ApplyDiscount/ApplyDiscountDeleteDTO.h"
 #include "domain/query/ApplyDiscount/ApplyDiscountRecordQuery.h"
 #include "ApiHelper.h"
 #include "Macros.h"
 #include "ServerInfo.h"
+
 
 // 0 定义API控制器使用宏
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
@@ -47,19 +49,20 @@ public:
 	}
 
 	// 定义删除优惠申请接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.remove"), removeApplyDiscount, ListJsonVO<String>::Wrapper);
-	//ENDPOINT_INFO(removeApplyDiscount) {
-	//	// 定义接口标题
-	//	API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.remove"));
-	//	// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
-	//	API_DEF_ADD_AUTH();
-	//	// 定义响应参数格式
-	//	API_DEF_ADD_RSP_JSON_WRAPPER(ListJsonVO<String>);
-	//	// 定义其他查询参数描述
-	//	API_DEF_ADD_QUERY_PARAMS(String, "ard_id", ZH_WORDS_GETTER("apply-discount.record.ard-id"), "", true);
-	//}
+	//API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.remove"), removeApplyDiscount, ListJsonVO<String>::Wrapper);
+ 	ENDPOINT_INFO(removeApplyDiscount) {
+ 		// 定义接口标题
+ 		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("apply-discount.remove"));
+ 		// 定义默认授权参数（可选定义，如果定义了，下面ENDPOINT里面需要加入API_HANDLER_AUTH_PARAME）
+ 		API_DEF_ADD_AUTH();
+ 		// 定义响应参数格式
+ 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
+ 	}
 	// 定义删除优惠申请接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(List<String>, id), execRemoveApplyDiscount(id));
+	//API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(ApplyDiscountDeleteDTO::Wrapper, id), execRemoveApplyDiscount(id));
+	ENDPOINT(API_M_DEL, "/applydiscount/remove-apply-discount", removeApplyDiscount, BODY_DTO(ApplyDiscountDeleteDTO::Wrapper, id), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_RESP_VO(execRemoveApplyDiscount(id, authObject->getPayload()));
+	}
 
 	// 定义优惠申请状态修改接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("apply-discount.state"), modifyApplyDiscountState, StringJsonVO::Wrapper);
@@ -80,7 +83,7 @@ private:
 	// 分页查询优惠申请跟踪记录数据
 	ApplyDiscountRecordPageJsonVO::Wrapper execQueryRecord(const ApplyDiscountRecordQuery::Wrapper& query);
 	//删除优惠申请
-	ListJsonVO<String>::Wrapper execRemoveApplyDiscount(const List<String>& id);
+	StringJsonVO::Wrapper execRemoveApplyDiscount(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload);
 	//修改优惠申请状态
 	StringJsonVO::Wrapper execModifyState(const ApplyDiscountStateDTO::Wrapper& dto, const PayloadDTO& payload);
 };

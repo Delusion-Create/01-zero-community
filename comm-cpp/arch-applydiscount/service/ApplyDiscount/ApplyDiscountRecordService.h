@@ -5,6 +5,7 @@
 #include "domain/query/ApplyDiscount/ApplyDiscountRecordQuery.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountStateDTO.h"
 #include "domain/dto/ApplyDiscount/ApplyDiscountRecordDTO.h"
+#include "domain/dto/ApplyDiscount/ApplyDiscountDeleteDTO.h"
 
 
 class ApplyDiscountRecordService
@@ -15,7 +16,7 @@ public:
 	// 修改优惠申请状态
 	bool updateState(const ApplyDiscountStateDTO::Wrapper& dto);
 	// 通过ID删除优惠申请项
-	bool removeData(const oatpp::List<oatpp::String>& id);
+	bool removeData(const ApplyDiscountDeleteDTO::Wrapper& id, const PayloadDTO& payload);
 };
 
 #endif // !_SAMPLE_SERVICE_

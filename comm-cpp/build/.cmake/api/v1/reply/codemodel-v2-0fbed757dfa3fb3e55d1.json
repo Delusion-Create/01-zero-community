@@ -11,8 +11,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
@@ -40,7 +39,7 @@
 					"source" : "lib-oatpp",
 					"targetIndexes" : 
 					[
-						6
+						5
 					]
 				},
 				{
@@ -55,7 +54,7 @@
 					"source" : "lib-mysql",
 					"targetIndexes" : 
 					[
-						5
+						4
 					]
 				},
 				{
@@ -68,22 +67,6 @@
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "lib-common",
-					"targetIndexes" : 
-					[
-						4
-					]
-				},
-				{
-					"build" : "arch-demo",
-					"hasInstallRule" : true,
-					"jsonFile" : "directory-arch-demo-Debug-635cac2b4812a1795463.json",
-					"minimumCMakeVersion" : 
-					{
-						"string" : "3.8"
-					},
-					"parentIndex" : 0,
-					"projectIndex" : 0,
-					"source" : "arch-demo",
 					"targetIndexes" : 
 					[
 						3
@@ -116,8 +99,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"name" : "zero-one-community",
 					"targetIndexes" : 
@@ -127,8 +109,7 @@
 						2,
 						3,
 						4,
-						5,
-						6
+						5
 					]
 				}
 			],
@@ -137,7 +118,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-Debug-3db144fc846d0e7b6c41.json",
+					"jsonFile" : "target-ALL_BUILD-Debug-e3fd64d109e041840399.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -149,17 +130,10 @@
 					"projectIndex" : 0
 				},
 				{
-					"directoryIndex" : 5,
-					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-Debug-3846909159b7289065fd.json",
-					"name" : "arch-applydiscount",
-					"projectIndex" : 0
-				},
-				{
 					"directoryIndex" : 4,
-					"id" : "arch-demo::@e06a1664127b6df4d106",
-					"jsonFile" : "target-arch-demo-Debug-b7c731f917e23adff786.json",
-					"name" : "arch-demo",
+					"id" : "arch-applydiscount::@be621ed556e43e12b737",
+					"jsonFile" : "target-arch-applydiscount-Debug-9cddada5fcf6a0603651.json",
+					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
 				{
@@ -195,8 +169,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-Release-d0094a50bb2071803777.json",
@@ -224,7 +197,7 @@
 					"source" : "lib-oatpp",
 					"targetIndexes" : 
 					[
-						6
+						5
 					]
 				},
 				{
@@ -239,7 +212,7 @@
 					"source" : "lib-mysql",
 					"targetIndexes" : 
 					[
-						5
+						4
 					]
 				},
 				{
@@ -252,22 +225,6 @@
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "lib-common",
-					"targetIndexes" : 
-					[
-						4
-					]
-				},
-				{
-					"build" : "arch-demo",
-					"hasInstallRule" : true,
-					"jsonFile" : "directory-arch-demo-Release-688c91e083c1b845fd7c.json",
-					"minimumCMakeVersion" : 
-					{
-						"string" : "3.8"
-					},
-					"parentIndex" : 0,
-					"projectIndex" : 0,
-					"source" : "arch-demo",
 					"targetIndexes" : 
 					[
 						3
@@ -300,8 +257,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"name" : "zero-one-community",
 					"targetIndexes" : 
@@ -311,8 +267,7 @@
 						2,
 						3,
 						4,
-						5,
-						6
+						5
 					]
 				}
 			],
@@ -321,7 +276,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-Release-3db144fc846d0e7b6c41.json",
+					"jsonFile" : "target-ALL_BUILD-Release-e3fd64d109e041840399.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -333,17 +288,10 @@
 					"projectIndex" : 0
 				},
 				{
-					"directoryIndex" : 5,
-					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-Release-e44b10ed6d4c28db110b.json",
-					"name" : "arch-applydiscount",
-					"projectIndex" : 0
-				},
-				{
 					"directoryIndex" : 4,
-					"id" : "arch-demo::@e06a1664127b6df4d106",
-					"jsonFile" : "target-arch-demo-Release-a8a53fcd761870bafcaa.json",
-					"name" : "arch-demo",
+					"id" : "arch-applydiscount::@be621ed556e43e12b737",
+					"jsonFile" : "target-arch-applydiscount-Release-5b2404e6b1ce67b2bc25.json",
+					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
 				{
@@ -379,8 +327,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-MinSizeRel-d0094a50bb2071803777.json",
@@ -408,7 +355,7 @@
 					"source" : "lib-oatpp",
 					"targetIndexes" : 
 					[
-						6
+						5
 					]
 				},
 				{
@@ -423,7 +370,7 @@
 					"source" : "lib-mysql",
 					"targetIndexes" : 
 					[
-						5
+						4
 					]
 				},
 				{
@@ -436,22 +383,6 @@
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "lib-common",
-					"targetIndexes" : 
-					[
-						4
-					]
-				},
-				{
-					"build" : "arch-demo",
-					"hasInstallRule" : true,
-					"jsonFile" : "directory-arch-demo-MinSizeRel-1151c93b4805460b3548.json",
-					"minimumCMakeVersion" : 
-					{
-						"string" : "3.8"
-					},
-					"parentIndex" : 0,
-					"projectIndex" : 0,
-					"source" : "arch-demo",
 					"targetIndexes" : 
 					[
 						3
@@ -484,8 +415,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"name" : "zero-one-community",
 					"targetIndexes" : 
@@ -495,8 +425,7 @@
 						2,
 						3,
 						4,
-						5,
-						6
+						5
 					]
 				}
 			],
@@ -505,7 +434,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-MinSizeRel-3db144fc846d0e7b6c41.json",
+					"jsonFile" : "target-ALL_BUILD-MinSizeRel-e3fd64d109e041840399.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -517,17 +446,10 @@
 					"projectIndex" : 0
 				},
 				{
-					"directoryIndex" : 5,
-					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-MinSizeRel-f099d5840b1cc35a5b95.json",
-					"name" : "arch-applydiscount",
-					"projectIndex" : 0
-				},
-				{
 					"directoryIndex" : 4,
-					"id" : "arch-demo::@e06a1664127b6df4d106",
-					"jsonFile" : "target-arch-demo-MinSizeRel-f7d626fe41535663641b.json",
-					"name" : "arch-demo",
+					"id" : "arch-applydiscount::@be621ed556e43e12b737",
+					"jsonFile" : "target-arch-applydiscount-MinSizeRel-9c97ffa972d88ae03ae3.json",
+					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
 				{
@@ -563,8 +485,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-RelWithDebInfo-d0094a50bb2071803777.json",
@@ -592,7 +513,7 @@
 					"source" : "lib-oatpp",
 					"targetIndexes" : 
 					[
-						6
+						5
 					]
 				},
 				{
@@ -607,7 +528,7 @@
 					"source" : "lib-mysql",
 					"targetIndexes" : 
 					[
-						5
+						4
 					]
 				},
 				{
@@ -620,22 +541,6 @@
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "lib-common",
-					"targetIndexes" : 
-					[
-						4
-					]
-				},
-				{
-					"build" : "arch-demo",
-					"hasInstallRule" : true,
-					"jsonFile" : "directory-arch-demo-RelWithDebInfo-a0bad34a7bdb58bca0e7.json",
-					"minimumCMakeVersion" : 
-					{
-						"string" : "3.8"
-					},
-					"parentIndex" : 0,
-					"projectIndex" : 0,
-					"source" : "arch-demo",
 					"targetIndexes" : 
 					[
 						3
@@ -668,8 +573,7 @@
 						1,
 						2,
 						3,
-						4,
-						5
+						4
 					],
 					"name" : "zero-one-community",
 					"targetIndexes" : 
@@ -679,8 +583,7 @@
 						2,
 						3,
 						4,
-						5,
-						6
+						5
 					]
 				}
 			],
@@ -689,7 +592,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "ALL_BUILD::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-ALL_BUILD-RelWithDebInfo-3db144fc846d0e7b6c41.json",
+					"jsonFile" : "target-ALL_BUILD-RelWithDebInfo-e3fd64d109e041840399.json",
 					"name" : "ALL_BUILD",
 					"projectIndex" : 0
 				},
@@ -701,17 +604,10 @@
 					"projectIndex" : 0
 				},
 				{
-					"directoryIndex" : 5,
-					"id" : "arch-applydiscount::@be621ed556e43e12b737",
-					"jsonFile" : "target-arch-applydiscount-RelWithDebInfo-af54a867317d6d70bc44.json",
-					"name" : "arch-applydiscount",
-					"projectIndex" : 0
-				},
-				{
 					"directoryIndex" : 4,
-					"id" : "arch-demo::@e06a1664127b6df4d106",
-					"jsonFile" : "target-arch-demo-RelWithDebInfo-915b31ace900b7b0ad58.json",
-					"name" : "arch-demo",
+					"id" : "arch-applydiscount::@be621ed556e43e12b737",
+					"jsonFile" : "target-arch-applydiscount-RelWithDebInfo-cf9184ec30cb2e342ca2.json",
+					"name" : "arch-applydiscount",
 					"projectIndex" : 0
 				},
 				{

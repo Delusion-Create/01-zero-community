@@ -2,10 +2,10 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "arch-applydiscount/Debug/arch-applydiscount.exe"
+			"path" : "arch-applydiscount/RelWithDebInfo/arch-applydiscount.exe"
 		},
 		{
-			"path" : "arch-applydiscount/Debug/arch-applydiscount.pdb"
+			"path" : "arch-applydiscount/RelWithDebInfo/arch-applydiscount.pdb"
 		}
 	],
 	"backtrace" : 1,
@@ -258,7 +258,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17"
+					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /Zi /O2 /Ob1 /DNDEBUG -std:c++17"
 				},
 				{
 					"backtrace" : 21,
@@ -352,14 +352,18 @@
 				4,
 				5,
 				6,
-				7
+				7,
+				8,
+				9,
+				10,
+				11
 			]
 		},
 		{
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17"
+					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /Zi /O2 /Ob1 /DNDEBUG -std:c++17"
 				},
 				{
 					"backtrace" : 21,
@@ -446,7 +450,7 @@
 			},
 			"sourceIndexes" : 
 			[
-				8
+				12
 			]
 		}
 	],
@@ -454,15 +458,15 @@
 	[
 		{
 			"backtrace" : 10,
-			"id" : "lib-oatpp::@cb39475bbd008e12486c"
-		},
-		{
-			"backtrace" : 10,
 			"id" : "lib-mysql::@3555f7f0026a08b11902"
 		},
 		{
 			"backtrace" : 10,
 			"id" : "lib-common::@8e99caf9bb321a2108e9"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "lib-oatpp::@cb39475bbd008e12486c"
 		},
 		{
 			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
@@ -488,7 +492,7 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1",
+				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /Zi /O2 /Ob1 /DNDEBUG",
 				"role" : "flags"
 			},
 			{
@@ -532,17 +536,17 @@
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-common\\Debug\\common.lib",
+				"fragment" : "..\\lib-common\\RelWithDebInfo\\common.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-oatpp\\Debug\\oatpp-http.lib",
+				"fragment" : "..\\lib-oatpp\\RelWithDebInfo\\oatpp-http.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 10,
-				"fragment" : "..\\lib-mysql\\Debug\\mysql.lib",
+				"fragment" : "..\\lib-mysql\\RelWithDebInfo\\mysql.lib",
 				"role" : "libraries"
 			},
 			{
@@ -658,7 +662,11 @@
 				5,
 				6,
 				7,
-				8
+				8,
+				9,
+				10,
+				11,
+				12
 			]
 		}
 	],
@@ -697,7 +705,19 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/dao/ApplyDiscount/ApplyDiscountDAO.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
 			"path" : "arch-applydiscount/dao/ApplyDiscount/ApplyDiscountRecordDAO.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/dao/ApplyDiscount/TrackRecordDAO.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -710,6 +730,18 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "arch-applydiscount/service/ApplyDiscount/ApplyDiscountRecordService.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/service/ApplyDiscount/ApplyDiscountService.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "arch-applydiscount/service/ApplyDiscount/TrackRecordService.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
