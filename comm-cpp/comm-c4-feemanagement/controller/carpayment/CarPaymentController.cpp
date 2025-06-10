@@ -203,7 +203,7 @@ StringJsonVO::Wrapper CarPaymentController :: execRemoveCarPayment(const CarPaym
 	}
 	// 响应结果
 	return jvo;
-}*/
+}
 
 ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const List<String>& ids)
 {
@@ -226,6 +226,18 @@ ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const Lis
 		jvo->fail(nullptr);
 	}
 	// 响应结果
+	return jvo;
+}*/
+
+StringJsonVO::Wrapper CarPaymentController::execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload) {
+	auto jvo = StringJsonVO::createShared();
+	if (!dto->fee_id) {
+		jvo->fail(String("need fee_id"));
+		return jvo;
+	}
+	CarPaymentService ser;
+	ser.removeData(dto, payload);
+	jvo->success(String("delete success"));
 	return jvo;
 }
 
