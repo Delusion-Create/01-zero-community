@@ -46,6 +46,17 @@ class TrackRecordPageDTO : public PageDTO<TrackRecordDTO::Wrapper>
 	DTO_INIT(TrackRecordPageDTO, PageDTO<TrackRecordDTO::Wrapper>);
 };
 
+// É¾³ý¸ú×Ù¼ÇÂ¼´«Êä¶ÔÏó
+class TrackRecordDeleteDTO : public oatpp::DTO {
+	DTO_INIT(TrackRecordDeleteDTO, DTO);
+	// ¸ú×Ù¼ÇÂ¼id
+	DTO_FIELD(String, ardr_id);
+	DTO_FIELD_INFO(ardr_id) {
+		info->description = ZH_WORDS_GETTER("apply_room_discount_record.field.ardr_id");
+	}
+};
+
+
 #include OATPP_CODEGEN_END(DTO)
 
 

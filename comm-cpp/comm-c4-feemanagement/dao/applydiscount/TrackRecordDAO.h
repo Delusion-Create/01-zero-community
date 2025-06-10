@@ -15,8 +15,10 @@ public:
 	PtrTrackRecordDO getTrackRecordDetailById(std::string ardr_id);
 	// 插入数据
 	int insert(const TrackRecordDO& iObj);
-	// 通过ID删除数据
+	// 通过ID删除数据(多个删除）
 	int deleteTrackRecordById(std::string ardr_id);
+	// 通过ID删除数据(单个删除)
+	int deleteTrackRecordById(const TrackRecordDO& dObj);
 };
 
 

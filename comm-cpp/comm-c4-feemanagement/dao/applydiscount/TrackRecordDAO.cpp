@@ -19,3 +19,9 @@ int TrackRecordDAO::deleteTrackRecordById(std::string ardr_id) {
 	string sql = "DELETE FROM apply_room_discount_record WHERE ardr_id=?";
 	return sqlSession->executeUpdate(sql, "%s", ardr_id);
 }
+
+int TrackRecordDAO::deleteTrackRecordById(const TrackRecordDO& dObj) {
+	string id = dObj.getArdrId();
+	string sql = "DELETE FROM apply_room_discount_record WHERE ardr_id=?";
+	return sqlSession->executeUpdate(sql, "%s", id);
+}

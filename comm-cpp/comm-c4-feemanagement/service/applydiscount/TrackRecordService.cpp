@@ -10,10 +10,6 @@ TrackRecordDTO::Wrapper TrackRecordService::getById(std::string id) {
 	TrackRecordDAO dao;
 	auto res = dao.getTrackRecordDetailById(id);
 
-	// bug: 查询展示没有ardr_id，但测试时控制台又明明存在，输出无误。
-	// 测试是否查询到数据ardr_id，等bug解决了再删掉这俩行
-	cout << "测试是否查询到数据ardr_id，ardr_id = " << res->getArdrId() << endl;
-
 	// 没有查询到数据
 	if (!res) {
 		return nullptr;
@@ -62,4 +58,13 @@ bool TrackRecordService::deleteData(const oatpp::List<oatpp::String>& ids) {
 	// 回滚事务
 	dao.getSqlSession()->rollbackTransaction();
 	return false;
+}
+
+
+// 通过ID删除数据
+int TrackRecordService::removeData(const TrackRecordDeleteDTO::Wrapper& dto, const PayloadDTO& payload) {
+	TrackRecordDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, ArdrId, ardr_id);
+	TrackRecordDAO dao;
+	return dao.deleteTrackRecordById(data);
 }

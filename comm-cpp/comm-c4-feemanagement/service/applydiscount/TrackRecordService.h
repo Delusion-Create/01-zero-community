@@ -17,6 +17,8 @@ public:
 	std::string saveData(const TrackRecordADDDTO::Wrapper& dto);
 	// 通过ID删除单个数据
 	bool deleteData(const oatpp::List<oatpp::String>& ids);
+	// 通过ID删除数据
+	int removeData(const TrackRecordDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 

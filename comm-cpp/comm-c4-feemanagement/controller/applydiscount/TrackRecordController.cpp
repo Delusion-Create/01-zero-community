@@ -52,25 +52,18 @@ StringJsonVO::Wrapper TrackRecordController::execAddTrackRecord(const TrackRecor
 	return jvo;
 }
 
-ListJsonVO<String>::Wrapper TrackRecordController::execDeleteTrackRecord(const List<String>& ids) {
+StringJsonVO::Wrapper TrackRecordController::execDeleteTrackRecord(const TrackRecordDeleteDTO::Wrapper& dto, const PayloadDTO& payload) {
 	// 定义返回数据对象
-	auto jvo = ListJsonVO<String>::createShared();
-	// 参数检查
-	if (ids->empty()) {
-		jvo->init(nullptr, RS_PARAMS_INVALID);
+	auto jvo = StringJsonVO::createShared();
+	if (!dto->ardr_id) {
+		jvo->fail(String("need water_id"));
 		return jvo;
 	}
 
 	// 定义一个Service
 	TrackRecordService service;
-	// 执行数据删除
-	if (service.deleteData(ids)) {
-		jvo->success(ids);
-	} 
-	else {
-		jvo->fail(nullptr);
-	}
-
+	service.removeData(dto, payload);
+	jvo->success(String("delete success"));
 	return jvo;
 }
 

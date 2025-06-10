@@ -54,7 +54,7 @@ public: // 定义接口
 	// 3.1 删除跟踪记录描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("trackRecord.delete.del"), deleteTrackRecord, ListJsonVO<String>::Wrapper);
 	// 3.2 定义跟踪记录删除接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-applydiscount/track-record-delete", deleteTrackRecord, BODY_DTO(List<String>, ardr_id), execDeleteTrackRecord(ardr_id));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-applydiscount/track-record-delete", deleteTrackRecord, BODY_DTO(TrackRecordDeleteDTO::Wrapper, dto), execDeleteTrackRecord(dto, authObject->getPayload()));
 
 private: // 定义接口执行函数
 	// 1.查看跟踪记录详情
@@ -62,7 +62,7 @@ private: // 定义接口执行函数
 	// 2.添加跟踪记录
 	StringJsonVO::Wrapper execAddTrackRecord(const TrackRecordADDDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.删除跟踪记录
-	ListJsonVO<String>::Wrapper execDeleteTrackRecord(const List<String>& ardr_id);
+	StringJsonVO::Wrapper execDeleteTrackRecord(const TrackRecordDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
 
 };
 
