@@ -61,7 +61,7 @@ const columns = ref<TableColumnList>([
 	{
 		label: "地址",
 		prop: "地址",
-		width: 100,
+		minWidth: 100,
 	},
 	{
 		label: "管理员",
@@ -97,7 +97,7 @@ const columns = ref<TableColumnList>([
 		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 240,
+		width: 530,
 		fixed: "right",
 		slot: "operation",
 	},
@@ -315,6 +315,9 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+/** 跳转到管理小区页面 */
+function gotoManageCommunityPage() {}
 </script>
 
 <template>
