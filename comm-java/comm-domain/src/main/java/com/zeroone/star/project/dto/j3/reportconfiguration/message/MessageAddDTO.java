@@ -17,7 +17,7 @@ import javax.validation.constraints.Size;
 @ApiModel("报表信息添加")
 public class MessageAddDTO {
     @ApiModelProperty(value = " 报表组ID", example = "102021111007300001 报修报表 102022022795370086 营业报表 102022051141350637 巡检报表",required = true)
-    @Size(min=18,max=18,message = "报表组ID长度为18位")
+    @NotBlank(message = "报表组不能为空")
     private String groupId;
 
     @ApiModelProperty(value = "选项标题", example = "月度销售报表",required = true)

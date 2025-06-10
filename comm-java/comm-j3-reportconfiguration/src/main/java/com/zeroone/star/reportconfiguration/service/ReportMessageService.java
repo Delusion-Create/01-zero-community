@@ -26,4 +26,20 @@ public interface ReportMessageService extends IService<Message> {
     PageDTO<MessageVo> listAll(MessageQuery query);
 
 
+    /**
+     * 新增报表信息
+     *
+     * @param message 报表信息
+     * @return 是否添加成功
+     */
+    boolean saveMessage(Message message);
+
+
+    /**
+     * 校验 groupId 是否存在
+     *
+     * @param groupId 组ID
+     * @return 是否存在
+     */
+    boolean existsByGroupId(String groupId);
 }
