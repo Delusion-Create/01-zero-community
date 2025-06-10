@@ -15,10 +15,10 @@ import javax.validation.constraints.Min;
 @Data
 @AllArgsConstructor
 public class ReportComponentRelQuery extends PageQuery{
+//
+//    @ApiModelProperty(value = "组件关系编号", example = "102025051509590009")
+//    private String relId;
 
-    @ApiModelProperty(value = "组件关系编号", example = "102025051509590009")
-    private String relId;
-
-    @ApiModelProperty(value = "报表编号")
+    @ApiModelProperty(value = "报表编号", required = true)
     private String customId;
 }
