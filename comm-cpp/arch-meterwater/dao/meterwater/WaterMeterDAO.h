@@ -51,6 +51,6 @@ public:
 	// 修改数据
 	int update(const WaterMeterDO& uObj);
 	// 通过ID删除数据
-	int deleteById(std::string id);
+	int deleteById(const WaterMeterDO& dObj);
 };
 #endif // !_WATERMETER_DAO_

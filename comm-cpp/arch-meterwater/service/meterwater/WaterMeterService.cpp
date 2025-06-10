@@ -17,9 +17,12 @@
  limitations under the License.
 */
 #include "stdafx.h"
-#include "WaterMeterService.h"
 #include "../../dao/meterwater/WaterMeterDAO.h"
+#include "../../domain/do/meterwater/WaterMeterDo.h"
+#include "../../domain/query/meterwater/WaterMeterQuery.h"
+#include "service/meterwater/WaterMeterService.h"
 #include "id/UuidFacade.h"
+#include "id/SnowFlake.h"
 #include "SimpleDateTimeFormat.h"
 
 WaterMeterPageDTO::Wrapper WaterMeterService::listAll(const WaterMeterQuery::Wrapper& query)
@@ -73,20 +76,14 @@ std::string WaterMeterService::saveData(const WaterMeterAddDTO::Wrapper& dto)
 	WaterMeterDO data;
 	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto, Meter_type, meter_type, Obj_name, obj_name, Pre_degrees, pre_degrees, Cur_degrees, cur_degrees, Pre_reading_time, pre_reading_time, Cur_reading_time, cur_reading_time, Remark, remark);
 	// 生成ID
-	UuidFacade uf1,uf2,uf3;
-	std::string fullUuid1 = uf1.genUuid(); 
-	std::string shortUuid1 = fullUuid1.substr(0, 18); 
-	data.setWater_id(shortUuid1);
-
-	std::string fullUuid2 = uf2.genUuid();
-	std::string shortUuid2 = fullUuid2.substr(0, 18);
-	data.setObj_id(shortUuid2);
-
-	std::string fullUuid3 = uf1.genUuid();
-	std::string shortUuid3 = fullUuid3.substr(0, 18);
-	data.setFee_id(shortUuid3);
-
-	data.setCommunity_id("2024022655510404");
+	SnowFlake sf(1, 1);
+	std::string id1 = std::to_string(sf.nextId());
+	std::string id2 = std::to_string(sf.nextId());
+	std::string id3 = std::to_string(sf.nextId());
+	data.setWater_id(id1);
+	data.setObj_id(id2);
+	data.setFee_id(id3);
+	data.setCommunity_id("01");
 	data.setObj_type("3333");
 	// 设置创建时间
 	data.setCreate_time(SimpleDateTimeFormat::format());
@@ -105,24 +102,11 @@ bool WaterMeterService::updateData(const WaterMeterDTO::Wrapper& dto)
 	return dao.update(data) == 1;
 }
 
-bool WaterMeterService::removeData(const oatpp::List<oatpp::String>& ids)
+int WaterMeterService::removeData(const WaterMeterDeleteDTO::Wrapper& dto, const PayloadDTO& payload)
 {
+	WaterMeterDO data;
+	ZO_STAR_DOMAIN_DTO_TO_DO(data, dto,
+		Water_id, water_id);
 	WaterMeterDAO dao;
-	// 开启事务
-	dao.getSqlSession()->beginTransaction();
-	// 循环删除
-	int rows = 0;
-	for (auto one : *ids.get())
-	{
-		rows += dao.deleteById(one.getValue({}));
-	}
-	// 判断是否全部删除成功
-	if (rows == ids->size()) {
-		// 提交事务
-		dao.getSqlSession()->commitTransaction();
-		return true;
-	}
-	// 回滚事务
-	dao.getSqlSession()->rollbackTransaction();
-	return false;
+	return dao.deleteById(data);
 }

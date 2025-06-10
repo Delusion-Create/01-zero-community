@@ -17,9 +17,11 @@
  limitations under the License.
 */
 #include "stdafx.h"
-#include "WaterMeterDAO.h"
+#include "../../dao/meterwater/WaterMeterDAO.h"
 #include "WaterMeterMapper.h"
 #include <sstream>
+#include "../../domain/do/meterwater/WaterMeterDO.h"
+
 
 std::string WaterMeterDAO::queryConditionBuilder(const WaterMeterQuery::Wrapper& query, SqlParams& params)
 {
@@ -89,8 +91,9 @@ int WaterMeterDAO::update(const WaterMeterDO& uObj)
 	return sqlSession->executeUpdate(sql, "%d%d%s%s%s%s", uObj.getPre_degrees(), uObj.getCur_degrees(), uObj.getPre_reading_time(), uObj.getCur_reading_time(), uObj.getRemark(), uObj.getWater_id());
 }
 
-int WaterMeterDAO::deleteById(std::string id)
+int WaterMeterDAO::deleteById(const WaterMeterDO& dObj)
 {
+	string id = dObj.getWater_id();
 	string sql = "DELETE FROM `meter_water` WHERE `water_id`=?";
 	return sqlSession->executeUpdate(sql, "%s", id);
 }
