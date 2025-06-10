@@ -14,10 +14,9 @@ import com.zeroone.star.reportconfiguration.service.IReportCustomComponentRelSer
 import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-
 import javax.annotation.Resource;
-import java.util.List;
 import java.util.Random;
 
 @Service
@@ -25,25 +24,27 @@ public class IReportCustomComponentRelServiceImpl implements IReportCustomCompon
     @Resource
     private ReportCustomComponentRelMapper reportCustomComponentRelMapper;
 
+    @Resource
+    private CustomComponentRelMapper customComponentRelMapper;
 
     @SneakyThrows
     @Override
     public PageDTO<ReportComponentRelVo> ComponentRelPageList(ReportComponentRelQuery query) {
         //构建分页条件
         Page<ReportComponentRelVo> page = new Page<>(query.getPageIndex(), query.getPageSize());
+
+        if(StringUtils.isEmpty(query.getCustomId())){
+            return PageDTO.create(new Page<>());
+        }
+
         //查询数据
-        List<ReportComponentRelVo> reportComponentRelVos = reportCustomComponentRelMapper.ComponentRelPageList(page,query);
-        //构建条件
-        PageDTO<ReportComponentRelVo> result = new PageDTO<>();
-        result.setPageIndex(query.getPageIndex());
-        result.setPageSize(query.getPageSize());
-        result.setRows(reportComponentRelVos);
-        long total = reportComponentRelVos.size();
-        result.setTotal(total);
-        return result;
+        Page<ReportComponentRelVo> resultPage = reportCustomComponentRelMapper.ComponentRelPageList(page,query);
+
+        return PageDTO.create(resultPage, src -> customComponentRelMapper.DO_VO(src));
     }
 
     @SneakyThrows
+    @Transactional
     @Override
     public JsonVO<String> saveComponentRel(ComponentRelDTO componentRelDTO) {
         //转成ReportCustomComponentRel
@@ -64,6 +65,7 @@ public class IReportCustomComponentRelServiceImpl implements IReportCustomCompon
         return JsonVO.fail( "添加失败");
     }
     @SneakyThrows
+    @Transactional
     @Override
     public JsonVO<String> deleteComponentRel(ReportComponentRelDTO reportComponentRelDTO) {
         QueryWrapper<ReportCustomComponentRel> queryWrapper = new QueryWrapper<>();
