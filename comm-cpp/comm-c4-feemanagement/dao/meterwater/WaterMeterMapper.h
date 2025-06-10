@@ -36,8 +36,8 @@ public:
 		data.setB_id(resultSet->getString(2));
 		data.setMeter_type(resultSet->getString(3));
 		data.setObj_type(resultSet->getString(4));
-		data.setPre_degrees(resultSet->getInt(5));
-		data.setCur_degrees(resultSet->getInt(6));
+		data.setPre_degrees(resultSet->getDouble(5));
+		data.setCur_degrees(resultSet->getDouble(6));
 		data.setPre_reading_time(resultSet->getString(7));
 		data.setCur_reading_time(resultSet->getString(8));
 		data.setRemark(resultSet->getString(9));
@@ -62,8 +62,8 @@ public:
 		data->setB_id(resultSet->getString(2));
 		data->setMeter_type(resultSet->getString(3));
 		data->setObj_type(resultSet->getString(4));
-		data->setPre_degrees(resultSet->getInt(5));
-		data->setCur_degrees(resultSet->getInt(6));
+		data->setPre_degrees(resultSet->getDouble(5));
+		data->setCur_degrees(resultSet->getDouble(6));
 		data->setPre_reading_time(resultSet->getString(7));
 		data->setCur_reading_time(resultSet->getString(8));
 		data->setRemark(resultSet->getString(9));

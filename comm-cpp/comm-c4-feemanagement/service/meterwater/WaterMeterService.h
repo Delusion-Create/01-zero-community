@@ -38,7 +38,7 @@ public:
 	// 修改数据
 	bool updateData(const WaterMeterDTO::Wrapper& dto);
 	// 通过ID删除数据
-	bool removeData(const oatpp::List<oatpp::String>& ids);
+	int removeData(const WaterMeterDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
 #endif // !_WATERMETERSERVICE_H_

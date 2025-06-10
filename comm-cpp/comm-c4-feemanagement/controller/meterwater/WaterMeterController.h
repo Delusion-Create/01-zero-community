@@ -20,83 +20,84 @@
 #ifndef _WATERMETERCONTROLLER_H_
 #define _WATERMETERCONTROLLER_H_
 
+#include "domain/GlobalInclude.h"
 #include "domain/vo/BaseJsonVO.h"
+#include "domain/do/meterwater/WaterMeterDo.h"
 #include "domain/query/meterwater/WaterMeterQuery.h"
 #include "domain/dto/meterwater/WaterMeterDTO.h"
 #include "domain/vo/meterwater/WaterMeterVO.h"
 
 
 
-// 0 ¶¨ÒåAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 ï¿½ï¿½ï¿½ï¿½APIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãºï¿½
 #include OATPP_CODEGEN_BEGIN(ApiController) //<- Begin Codegen
 
 /**
- * Ë®µç³­±í¿ØÖÆÆ÷
+ * Ë®ï¿½ç³­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
  */
-class WaterMeterController : public oatpp::web::server::api::ApiController // 1 ¼Ì³Ð¿ØÖÆÆ÷
+class WaterMeterController : public oatpp::web::server::api::ApiController // 1 ï¿½Ì³Ð¿ï¿½ï¿½ï¿½ï¿½ï¿½
 {
-	// ¶¨Òå¿ØÖÆÆ÷·ÃÎÊÈë¿Ú
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	API_ACCESS_DECLARE(WaterMeterController);
-	// ¶¨Òå½Ó¿Ú
+	// ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½
 public:
-	// ¶¨Òå²éÑ¯Ë®µç³­±í½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	ENDPOINT_INFO(queryMeter) {
-		// ¶¨Òå½Ó¿ÚÍ¨ÓÃÐÅÏ¢
+		// ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ï¢
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("get.summary"), WaterMeterPageJsonVO::Wrapper);
-		// ¶¨Òå·ÖÒ³²éÑ¯²ÎÊýÃèÊö
+		// ï¿½ï¿½ï¿½ï¿½ï¿½Ò³ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		API_DEF_ADD_PAGE_PARAMS();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊýÃèÊö
+		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		API_DEF_ADD_QUERY_PARAMS(String, "water_id", ZH_WORDS_GETTER("watermeter.meterid"), "102025051598760067", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "meter_type", ZH_WORDS_GETTER("watermeter.metertype"), "", false);
 		API_DEF_ADD_QUERY_PARAMS(String, "obj_name", ZH_WORDS_GETTER("watermeter.roomid"), "1-1-101", false);
 	}
-	// ¶¨Òå·ÖÒ³²éÑ¯Ë®µç³­±í½Ó¿Ú´¦Àí
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Ò³ï¿½ï¿½Ñ¯Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
 	API_HANDLER_ENDPOINT_QUERY_AUTH(API_M_GET, "/c4-watermeter/query-page", queryMeter, WaterMeterQuery, executeQueryMeter(query));
 
 
-	// ¶¨ÒåÉ¾³ýË®µç³­±í½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	ENDPOINT_INFO(removeMeter) {
-		// ¶¨Òå½Ó¿ÚÍ¨ÓÃÐÅÏ¢
-		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("remove.summary"), WaterMeterPageJsonVO::Wrapper);
-		
+		API_DEF_ADD_TITLE(ZH_WORDS_GETTER("remove.summary"));
 		API_DEF_ADD_AUTH();
-		// ¶¨ÒåÆäËû²éÑ¯²ÎÊýÃèÊö
-		API_DEF_ADD_RSP_JSON(ListJsonVO<String>::Wrapper);
+		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	// ¶¨ÒåÉ¾³ýË®µç³­±í½Ó¿Ú´¦Àí
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-watermeter/remove-meter", removeMeter, BODY_DTO(List<String>, remove), executeRemoveMeter(remove));
+	// ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
+	ENDPOINT("DELETE", "/c4-watermeter/remove-meter", removeMeter, BODY_DTO(WaterMeterDeleteDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+		API_HANDLER_RESP_VO(executeRemoveMeter(dto, authObject->getPayload()));
+	}
 
-	// ¶¨ÒåÐÞ¸ÄË®µç³­±í½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("put.summary"), modifyMeter, StringJsonVO::Wrapper);
-	// ¶¨ÒåÐÞ¸ÄË®µç³­±í½Ó¿Ú´¦Àí
+	// ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c4-watermeter/modify-meter", modifyMeter, BODY_DTO(WaterMeterDTO::Wrapper, dto), executeModifyMeter(dto, authObject->getPayload()));
 
 
-	// ¶¨ÒåÐÂÔöË®µç³­±í½Ó¿ÚÃèÊö
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½
 	ENDPOINT_INFO(addMeter) {
-		// ¶¨Òå½Ó¿ÚÍ¨ÓÃÐÅÏ¢
+		// ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ï¢
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("add.summary"), StringJsonVO::Wrapper);
-		// ¶¨ÒåÄ¬ÈÏÊÚÈ¨²ÎÊý
+		// ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ï¿½ï¿½
 		API_DEF_ADD_AUTH();
 	}
-	// ¶¨ÒåÐÂÔöË®µç³­±í½Ó¿Ú´¦Àí
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë®ï¿½ç³­ï¿½ï¿½ï¿½Ó¿Ú´ï¿½ï¿½ï¿½
 	ENDPOINT(API_M_POST, "/c4-watermeter/add-meter", addMeter, BODY_DTO(WaterMeterAddDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
-		// ºô½ÐÖ´ÐÐº¯ÊýÏìÓ¦½á¹û
+		// ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ðºï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½
 		API_HANDLER_RESP_VO(executeAddMeter(dto, authObject->getPayload()));
 	}
-	
+
 
 private:
-	// ²éÑ¯Êý¾Ý
+	// ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½
 	WaterMeterPageJsonVO::Wrapper executeQueryMeter(const WaterMeterQuery::Wrapper& query);
-	// É¾³ý³­±í
-	ListJsonVO<String>::Wrapper executeRemoveMeter(const List<String>& ids);
-	// ÐÞ¸Ä³­±í
+	// É¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	StringJsonVO::Wrapper executeRemoveMeter(const WaterMeterDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
+	// ï¿½Þ¸Ä³ï¿½ï¿½ï¿½
 	StringJsonVO::Wrapper executeModifyMeter(const WaterMeterDTO::Wrapper& dto, const PayloadDTO& payload);
-	// Ìí¼Ó³­±í
+	// ï¿½ï¿½ï¿½Ó³ï¿½ï¿½ï¿½
 	StringJsonVO::Wrapper executeAddMeter(const WaterMeterAddDTO::Wrapper& dto, const PayloadDTO& payload);
 };
 
-// 0 È¡ÏûAPI¿ØÖÆÆ÷Ê¹ÓÃºê
+// 0 È¡ï¿½ï¿½APIï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãºï¿½
 #include OATPP_CODEGEN_END(ApiController) //<- End Codegen
 #endif // _WATERMETERCONTROLLER_H_

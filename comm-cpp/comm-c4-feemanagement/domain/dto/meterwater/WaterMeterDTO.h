@@ -96,9 +96,14 @@ class WaterMeterDTO : public WaterMeterAddDTO
 /**
  * 水电抄表删除数据传输对象
  */
-class WaterMeterDeleteDTO : public WaterMeterDTO
+class WaterMeterDeleteDTO : public oatpp::DTO
 {
-	DTO_INIT(WaterMeterDeleteDTO, WaterMeterDTO);
+	DTO_INIT(WaterMeterDeleteDTO, DTO);
+	// 表编号id
+	DTO_FIELD(String, water_id);
+	DTO_FIELD_INFO(water_id) {
+		info->description = ZH_WORDS_GETTER("watermeter.meterid");
+	}
 };
 
 /**
