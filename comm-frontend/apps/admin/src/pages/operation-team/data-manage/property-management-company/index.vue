@@ -8,6 +8,7 @@ definePage({
 
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
+// import { router as adminRouter } from "router/index";
 import { type 物业公司_列表数据, type 物业公司_列表查询_VO, tableData as mockTableData } from "./test-data";
 
 import { type PropertyManagementCompanyFormProps, defaultForm } from "./components/form";
@@ -294,21 +295,27 @@ const router = useRouter();
 
 /** 跳转到 管理小区页面 */
 function gotoManageCommunityPage(row: 物业公司_列表数据) {
+	const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
+	// const targetRoute = getRouteByName(name);
+	// targetRoute.meta.activePath = router.currentRoute.value.path;
+
 	router.push({
-		name: "operation-team-data-manage--detail-page-manage-community-[id]",
-		params: { id: row.编号 },
+		name,
+		params: {
+			id: row.编号,
+		},
 	});
 }
 
 /** 在路由离开前 根据特定路由设置mate信息 */
-onBeforeRouteLeave((to, from) => {
-	if (to.name === "operation-team-data-manage--detail-page-manage-community-[id]") {
-		// 这里可以添加离开当前页面时的逻辑
-		// 设置返回路径
-		to.meta.activePath = from.path;
-		console.log("Leaving Property Management Company page ,to.meta", to.meta);
-	}
-});
+// onBeforeRouteLeave((to, from) => {
+// 	if (to.name === "operation-team-data-manage--detail-page-manage-community-[id]") {
+// 		// 这里可以添加离开当前页面时的逻辑
+// 		// 设置返回路径
+// 		to.meta.activePath = from.path;
+// 		console.log("Leaving Property Management Company page ,to.meta", to.meta);
+// 	}
+// });
 </script>
 
 <template>

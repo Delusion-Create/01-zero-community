@@ -4,24 +4,66 @@ definePage({
 		title: "管理小区",
 		icon: "f7:menu",
 	},
+	// props: {
+	// 	id: {
+	// 		type: String,
+	// 		required: true,
+	// 	},
+	// 	activePath: {
+	// 		type: String,
+	// 		required: true,
+	// 	},
+	// },
+	// 无法传递值
+	// props: (route) => ({
+	// 	id: route.params.id,
+	// 	activePath: route.params.activePath,
+	// }),
+	beforeEnter: (to, from, next) => {
+		console.log("beforeEnter to.name", to.name);
+		console.log("beforeEnter from.name", from.name);
+
+		to.meta.activePath = "/operation-team/data-manage/property-management-company";
+		return next();
+	},
 });
 
 import { ref, computed, watch } from "vue";
 
-const { params, query } = useRoute();
+const route = useRoute();
+const router = useRouter();
+
+interface ManageCommunityPageProps {
+	id: string;
+	activePath: string;
+}
+
+const props = defineProps<ManageCommunityPageProps>();
 
 onBeforeRouteUpdate((to, from) => {
 	console.log("onBeforeRouteUpdate", to, from);
 	consola.log("onBeforeRouteUpdate to", to.name);
 	consola.log("onBeforeRouteUpdate from", from.name);
 });
+
+onMounted(() => {
+	// const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
+	// const targetRoute = getRouteByName(name);
+	// consola.log("onMounted targetRoute", targetRoute);
+	// consola.log("onMounted currentRoute ", router.currentRoute.value);
+	// 无效
+	// route.meta.activePath = "/operation-team/data-manage/property-management-company";
+	router.currentRoute.value.meta.activePath = "/operation-team/data-manage/property-management-company";
+});
 </script>
 
 <template>
 	<section class="index-root">
 		<h2>管理小区 详情页</h2>
-		<h3>{{ params }}</h3>
-		<h3>{{ query }}</h3>
+		<h3>{{ route.params }}</h3>
+		<h3>{{ route.query }}</h3>
+		<h3>{{ route.meta }}</h3>
+		<h3>{{ props }}</h3>
 	</section>
 </template>
 
