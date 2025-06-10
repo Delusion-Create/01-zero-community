@@ -680,7 +680,7 @@ bool CarPaymentService::updateData(const CarPaymentDTO::Wrapper& dto)
         */
     
 }
-
+/*
 bool CarPaymentService::removeData(const oatpp::List<oatpp::String>& ids)
 {
     CarPaymentDAO dao;
@@ -701,6 +701,14 @@ bool CarPaymentService::removeData(const oatpp::List<oatpp::String>& ids)
     // »Ø¹öÊÂÎñ
     dao.getSqlSession()->rollbackTransaction();
     return false;
+}*/
+
+int CarPaymentService::removeData(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload) {
+    CarPaymentDAO dao;
+    Pay_FeeDO DO;
+    ZO_STAR_DOMAIN_DTO_TO_DO(DO, dto,
+        FeeId, fee_id);
+    return dao.deleteById(DO.getFeeId());
 }
 
 /*
