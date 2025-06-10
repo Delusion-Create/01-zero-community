@@ -66,8 +66,8 @@ public class RCCCDTO implements Serializable {
      * 控制前端展示顺序
      */
     @NotNull(message = "排序不能为空")
-    @Min(1)
-    @Max(100)
+    @Min(0)
+    @Max(1)
     @ApiModelProperty(value = "排序字段", example = "1", required = true)
     private Integer seq;
 

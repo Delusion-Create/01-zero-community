@@ -85,15 +85,15 @@
                     <!-- 数据库连接信息配置 -->
                     <dbConfig>
                         <!-- 数据库主机地址 -->
-                        <host>127.0.0.1</host>
+                        <host>8.148.69.44</host>
                         <!-- 数据库端口 -->
-                        <port>3306</port>
+                        <port>２306</port>
                         <!-- 数据库名称 -->
-                        <dbname>tt</dbname>
+                        <dbname>zo_community</dbname>
                         <!-- 数据库用户名 -->
                         <username>root</username>
                         <!-- 数据库密码 -->
-                        <password>1207</password>
+                        <password>Admin123qwertyuiop</password>
                     </dbConfig>
                     <!-- 生成代码输出根目录 -->
                     <outDir>${project.basedir}/src/main/java</outDir>
