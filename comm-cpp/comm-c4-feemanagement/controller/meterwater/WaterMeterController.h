@@ -22,7 +22,7 @@
 
 #include "domain/GlobalInclude.h"
 #include "domain/vo/BaseJsonVO.h"
-#include "domain/do/meterwater/WaterMeterDo.h"
+#include "domain/do/meterwater/WaterMeterDO.h"
 #include "domain/query/meterwater/WaterMeterQuery.h"
 #include "domain/dto/meterwater/WaterMeterDTO.h"
 #include "domain/vo/meterwater/WaterMeterVO.h"

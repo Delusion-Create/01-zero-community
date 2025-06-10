@@ -18,7 +18,7 @@
 */
 #include "stdafx.h"
 #include "../../dao/meterwater/WaterMeterDAO.h"
-#include "../../domain/do/meterwater/WaterMeterDo.h"
+#include "../../domain/do/meterwater/WaterMeterDO.h"
 #include "../../domain/query/meterwater/WaterMeterQuery.h"
 #include "service/meterwater/WaterMeterService.h"
 #include "id/UuidFacade.h"
