@@ -25,9 +25,6 @@
             <if test="query.customId != null and query.customId != ''">
                 and r2.custom_id = #{query.customId}
             </if>
-            <if test="query.relId != null and query.relId != ''">
-                and r2.rel_id = #{query.relId}
-            </if>
         </where>
     </select>
 </mapper>
