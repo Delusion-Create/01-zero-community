@@ -32,7 +32,10 @@ public class RCCCQuery extends PageQuery {
      * 关联的组件唯一标识，用于区分不同组件的条件配置
      */
     @NotBlank(message = "组件名称不能为空")
-    @Length(min=18,max = 18,message = "组件ID长度为18位")
+    //@Length(min=18,max = 18,message = "组件ID长度为18位")
     @ApiModelProperty(value = "组件ID", example = "102023070480690007",required = true)
     private String componentId;
+
+    @ApiModelProperty(value = "排序字段,默认为1", example = "1",required = true)
+    private Integer seq = 1;
 }

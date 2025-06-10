@@ -58,6 +58,7 @@ public class RCCCUpdateDTO implements Serializable {
      * 输入框中显示的占位符说明文字
      */
      @NotBlank (message = "提示文本不能为空")
+     //TODO formate  校验
     @ApiModelProperty(value = "提示文本", example = "请输入开始时间YYYY-MM-DD格式",required = true)
     private String holdpace;
 
@@ -90,8 +91,9 @@ public class RCCCUpdateDTO implements Serializable {
      * 控制前端展示顺序，默认值为1，
      */
     @NotNull(message = "排序不能为空")
-     @Min(1)
-     @Max(100)
+    //TODO　ｍｉｎ／／ｍａｘ
+     @Min(0)
+     @Max(1)
     @ApiModelProperty(value = "排序字段", example = "1",required = true)
     private Integer seq = 1;
 

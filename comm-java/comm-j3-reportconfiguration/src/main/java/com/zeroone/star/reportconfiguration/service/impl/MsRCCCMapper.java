@@ -4,7 +4,7 @@ package com.zeroone.star.reportconfiguration.service.impl;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCDTO;
 import com.zeroone.star.project.dto.j3.reportconfiguration.component.condition.RCCCUpdateDTO;
 import com.zeroone.star.project.vo.j3.reportconfiguration.component.condition.RCCCVO;
-import com.zeroone.star.reportconfiguration.entity.RCCCDO;
+import com.zeroone.star.reportconfiguration.entity.ReportCustomComponentCondition;
 import org.mapstruct.Mapper;
 
 /**
@@ -19,9 +19,9 @@ import org.mapstruct.Mapper;
 public interface MsRCCCMapper {
     //将DTO转换为DO
 
-    RCCCDO DTO_DO(RCCCDTO dto);
+    ReportCustomComponentCondition DTO_DO(RCCCDTO dto);
 
-    RCCCVO DO_VO(RCCCDO _do);
+    RCCCVO DO_VO(ReportCustomComponentCondition _do);
 
-    RCCCDO DTO_DO(RCCCUpdateDTO dto);
+    ReportCustomComponentCondition DTO_DO(RCCCUpdateDTO dto);
 }
