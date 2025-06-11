@@ -78,7 +78,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 	{
 		label: "支付方式",
 		prop: "支付方式",
-			valueType: "select",
+		valueType: "select",
 		options: [
 			{ label: "现金", value: "现金" },
 			{ label: "POS刷卡", value: "POS刷卡" },
@@ -95,7 +95,6 @@ const plusFormColumns = ref<PlusColumn[]>([
 		valueType: "textarea",
 		required: false,
 	},
-
 ]);
 
 /** 表单项配置 动态计算 只读 */

@@ -9,7 +9,7 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
-import {getContractList} from "../../../../api/contract"
+import { getContractList } from "../../../../api/contract";
 import { onMounted } from "vue";
 import { defaultAddDialogParams } from "@/config/constant";
 import { useDoBeforeClose } from "@/composables/use-dialog-do-before-close";
@@ -18,8 +18,6 @@ import { type AddFormProps, defaultForm } from "./components/addForm";
 import AddForm from "./components/addForm.vue";
 
 const AddFormInstance = ref<InstanceType<typeof AddForm> | null>(null);
-
-
 
 interface 合同类型_列表数据 {
 	类型名称: string;
@@ -37,8 +35,6 @@ const tableDataItem: 合同类型_列表数据 = {
 	操作: "操作",
 };
 
-
-
 /** 表格数据 */
 const tableData = ref<合同类型_列表数据[]>(
 	Array(10)
@@ -48,7 +44,6 @@ const tableData = ref<合同类型_列表数据[]>(
 
 /* 获取合同类型列表数据 */
 const getContractListApi = async () => {
-	
 	const query = {
 		audit: null,
 		pageIndex: 1,
@@ -57,9 +52,8 @@ const getContractListApi = async () => {
 	};
 	const res = await getContractList(query);
 	// 获取表格类型
-	tableData.value = res.data.list
+	tableData.value = res.data.list;
 };
-
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
@@ -91,7 +85,6 @@ const columns = ref<TableColumnList>([
 		slot: "operation",
 	},
 ]);
-
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
@@ -160,7 +153,6 @@ const pagination = ref<PaginationProps>({
 	currentPage: 1,
 	total: 1000,
 });
-
 
 /** 表格组件 配置 */
 const pureTableProps = ref<PureTableProps>({
@@ -274,12 +266,11 @@ function onBaseClick() {
 	});
 }
 
-
 // 添加审核人员
 function addPeopeleClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () => h(AddForm), 
+		contentRenderer: () => h(AddForm),
 	});
 }
 
@@ -288,7 +279,6 @@ onMounted(() => {
 	// 获取合同类型列表数据
 	getContractListApi();
 });
-
 </script>
 
 <template>
@@ -300,19 +290,30 @@ onMounted(() => {
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
 				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
-				<ElButton type="primary" @click="addPeopeleClick"> {{ transformI18n($t("property-manage_contract-manage.contract-type.addpeople")) }} </ElButton>
+				<ElButton type="primary" @click="addPeopeleClick">
+					{{ transformI18n($t("property-manage_contract-manage.contract-type.addpeople")) }}
+				</ElButton>
 			</template>
-			
+
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps":columns="dynamicColumns" :size="size"
-						@page-size-change="handlePageSizeChange"
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.extent")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("property-manage_contract-manage.contract-type.button.template")) }} </ElButton>
-						<ElButton type="warning" @click="addPeopeleClick"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("property-manage_contract-manage.contract-type.button.extent")) }}
+						</ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("property-manage_contract-manage.contract-type.button.template")) }}
+						</ElButton>
+						<ElButton type="warning" @click="addPeopeleClick">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
