@@ -26,6 +26,8 @@ StringJsonVO::Wrapper RefundAndAuditController::execAddApply(const ApplyRefundDT
 {
     // 创建服务对象
     RefundAndAuditService service;
+    // 设置负载数据
+    dto->setPayload(&payload);
     // 调用方法执行退款申请业务
     return service.applyRefund(dto);
 }
@@ -35,6 +37,8 @@ StringJsonVO::Wrapper RefundAndAuditController::execQueryBatch(const BatchAuditD
 {
     // 创建服务对象
     RefundAndAuditService service;
+    // 设置负载数据
+    dto->setPayload(&payload);
     // 调用方法执行批量审核业务
     return service.batchAudit(dto);
 }
@@ -44,6 +48,8 @@ StringJsonVO::Wrapper RefundAndAuditController::execModifyAudit(const AuditFeeDT
 {
     // 创建服务对象
     RefundAndAuditService service;
+    // 设置负载数据
+    dto->setPayload(&payload);
     // 调用方法执行费用审核业务
     return service.auditFee(dto);
 }

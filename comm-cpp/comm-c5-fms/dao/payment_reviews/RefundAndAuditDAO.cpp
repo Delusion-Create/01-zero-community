@@ -57,7 +57,7 @@ int RefundAndAuditDAO::insert(const ApplyRefundDO& obj) {
         << payFeeDetail->getRemark() << "', '"
         << "1000" << "', '" // 初始状态为1000
         << "0" << "', '" // 处理状态为0
-        << payFeeDetail->getCreate_time() << "', '"
+        << obj.getCreate_time() << "', '" // 使用当前时间作为创建时间
         << payFeeDetail->getPay_time() << "', '"
         << obj.getReason() << "', '"
         << obj.getApply_person_id() << "', '"

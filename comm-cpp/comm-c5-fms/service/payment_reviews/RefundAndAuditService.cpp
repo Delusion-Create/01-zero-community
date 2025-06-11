@@ -1,6 +1,18 @@
 #include "stdafx.h"
 #include "RefundAndAuditService.h"
 #include "../../dao/payment_reviews/RefundAndAuditDAO.h"
+#include <chrono>
+#include <iomanip>
+#include <sstream>
+
+// 获取当前时间的辅助函数
+std::string getCurrentTime() {
+    auto now = std::chrono::system_clock::now();
+    auto time = std::chrono::system_clock::to_time_t(now);
+    std::stringstream ss;
+    ss << std::put_time(std::localtime(&time), "%Y-%m-%d %H:%M:%S");
+    return ss.str();
+}
 
 StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::Wrapper& dto)
 {
@@ -18,6 +30,11 @@ StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::W
     ApplyRefundDO data;
     data.setFee_id(dto->fee_id);
     data.setReason(dto->reason);
+    // 设置创建人信息
+    data.setApply_person_id(dto->getPayload()->getId());
+    data.setApply_person_name(dto->getPayload()->getUsername());
+    // 设置创建时间
+    data.setCreate_time(getCurrentTime());
 
     // 调用DAO层执行数据插入
     RefundAndAuditDAO dao;
@@ -48,6 +65,12 @@ StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper
     AuditFeeDO data;
     data.setState(dto->state);
     data.setMessage(dto->message);
+    // 设置审核人信息
+    data.setAudit_user_id(dto->getPayload()->getId());
+    data.setAudit_user_name(dto->getPayload()->getUsername());
+    // 设置审核时间
+    data.setCreate_time(getCurrentTime());
+    data.setStatus_cd("0");
 
     // 调用DAO层执行更新
     RefundAndAuditDAO dao;
@@ -78,6 +101,12 @@ StringJsonVO::Wrapper RefundAndAuditService::batchAudit(const BatchAuditDTO::Wra
     AuditFeeDO data;
     data.setState(dto->state);
     data.setMessage(dto->msg);
+    // 设置审核人信息
+    data.setAudit_user_id(dto->getPayload()->getId());
+    data.setAudit_user_name(dto->getPayload()->getUsername());
+    // 设置审核时间
+    data.setCreate_time(getCurrentTime());
+    data.setStatus_cd("0");
 
     // 创建DAO对象并开启事务
     RefundAndAuditDAO dao;

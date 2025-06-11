@@ -35,6 +35,8 @@ class ApplyRefundDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("RefundAndAudit.field.fee_id"));
 	// 退费原因
 	API_DTO_FIELD_DEFAULT(String, reason, ZH_WORDS_GETTER("RefundAndAudit.field.reason"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /*
@@ -49,6 +51,8 @@ class BatchAuditDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("RefundAndAudit.field.state"));
 	// 审核原因
 	API_DTO_FIELD_DEFAULT(String, msg, ZH_WORDS_GETTER("RefundAndAudit.field.msg"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 /*
@@ -63,6 +67,8 @@ class AuditFeeDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("RefundAndAudit.field.state"));
 	// 审核原因
 	API_DTO_FIELD_DEFAULT(String, message, ZH_WORDS_GETTER("RefundAndAudit.field.message"));
+	// 关联一个PayloadDTO负载数据对象
+	CC_SYNTHESIZE(const PayloadDTO*, _payload, Payload);
 };
 
 #include OATPP_CODEGEN_END(DTO);

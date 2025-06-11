@@ -12,13 +12,13 @@
 class RefundAndAuditService
 {
 public:
-    // ÉêÇëÍË·Ñ
+    // ç”³è¯·é€€è´¹
     StringJsonVO::Wrapper applyRefund(const ApplyRefundDTO::Wrapper& dto);
     
-    // ÉóºË·ÑÓÃ
+    // å®¡æ ¸è´¹ç”¨
     StringJsonVO::Wrapper auditFee(const AuditFeeDTO::Wrapper& dto);
 
-    // ÅúÁ¿ÉóºË·ÑÓÃ
+    // æ‰¹é‡å®¡æ ¸è´¹ç”¨
     StringJsonVO::Wrapper batchAudit(const BatchAuditDTO::Wrapper& dto);
 };
 
