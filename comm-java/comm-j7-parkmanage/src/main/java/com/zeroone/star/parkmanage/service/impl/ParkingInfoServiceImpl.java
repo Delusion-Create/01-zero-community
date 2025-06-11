@@ -58,8 +58,8 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
         // 防止透传
         parkingSpaceDTO.setPsId(null);
         ParkingSpace saveDo = BeanUtil.copyProperties(parkingSpaceDTO, ParkingSpace.class);
-        // defaultId
-        saveDo.setCommunityId("default");
+        // 默认车位状态为空闲
+        saveDo.setState("F");
         if (parkingSpaceMapper.insert(saveDo) < 1) {
             log.error("保存车位失败: {}", parkingSpaceDTO);
             throw new RuntimeException("保存车位失败");
