@@ -101,6 +101,9 @@ public class InvoiceController implements InvoiceApis {
     @Override
     public JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId, String communityId) {
         Invoice invoice = invoiceService.getInvoiceDetail(applyId, communityId);
+        if (invoice == null) {
+            return JsonVO.fail(null);
+        }
         QueryInvoiceDTO invoiceDetail =new QueryInvoiceDTO();
         BeanUtils.copyProperties(invoice, invoiceDetail);
         return JsonVO.success(invoiceDetail);
