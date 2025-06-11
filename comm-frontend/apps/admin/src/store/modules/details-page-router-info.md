@@ -6,7 +6,7 @@
 
 ### 设计思路
 
-1. **键值对存储**：以路由地址 (`path`) 为 key，路由信息为 value 的 Map 结构
+1. **键值对存储**：以路由名称 (`name`) 为 key，路由信息为 value 的 Map 结构
 2. **数据持久化**：集成 `storageLocal()` 实现本地存储，确保刷新页面后数据不丢失
 3. **智能合并**：使用 `lodash-es` 的 `merge` 函数，支持数据的动态增量更新
 4. **组合式 API**：使用现代化的组合式 API 设计，提供更好的类型支持和开发体验
@@ -15,12 +15,12 @@
 
 ### 主要 API
 
-| 函数名              | 功能描述         | 参数                 | 返回值                  |
-| ------------------- | ---------------- | -------------------- | ----------------------- |
-| `setRouteInfo`      | 设置路由信息     | `SetRouteInfoParams` | `void`                  |
-| `getRouteInfo`      | 获取路由信息     | `key: string`        | `RouteInfoData \| null` |
-| `removeRouteInfo`   | 删除指定路由信息 | `key: string`        | `void`                  |
-| `clearAllRouteInfo` | 清空所有路由信息 | -                    | `void`                  |
+| 函数名              | 功能描述         | 参数                   | 返回值                  |
+| ------------------- | ---------------- | ---------------------- | ----------------------- |
+| `setRouteInfo`      | 设置路由信息     | `SetRouteInfoParams`   | `void`                  |
+| `getRouteInfo`      | 获取路由信息     | `key: RouteRecordName` | `RouteInfoData \| null` |
+| `removeRouteInfo`   | 删除指定路由信息 | `key: string`          | `void`                  |
+| `clearAllRouteInfo` | 清空所有路由信息 | -                      | `void`                  |
 
 ### 类型定义
 
@@ -40,8 +40,8 @@ export interface RouteInfoData {
 
 /** setRouteInfo 参数类型 */
 export interface SetRouteInfoParams {
-	/** 路由地址作为 key */
-	key: string;
+	/** 路由名称作为 key */
+	key: RouteRecordName;
 	/** 路由信息 */
 	info: RouteInfoData;
 }
@@ -59,7 +59,7 @@ const detailsPageRouterInfoStore = useDetailsPageRouterInfoStoreHook();
 
 // 设置路由信息
 detailsPageRouterInfoStore.setRouteInfo({
-	key: "/property/manage/community/123",
+	key: "property-manage-community-[id]", // 路由名称
 	info: {
 		meta: {
 			activePath: "/property/manage/list", // 前驱页面路径
@@ -72,7 +72,7 @@ detailsPageRouterInfoStore.setRouteInfo({
 });
 
 // 获取路由信息
-const routeInfo = detailsPageRouterInfoStore.getRouteInfo("/property/manage/community/123");
+const routeInfo = detailsPageRouterInfoStore.getRouteInfo("property-manage-community-[id]");
 console.log(routeInfo?.meta?.activePath); // "/property/manage/list"
 
 // 删除路由信息
@@ -89,7 +89,7 @@ const store = useDetailsPageRouterInfoStoreHook();
 
 // 第一次设置
 store.setRouteInfo({
-	key: "/user/detail/456",
+	key: "user-detail-[id]", // 路由名称
 	info: {
 		meta: {
 			activePath: "/user/list",
@@ -100,7 +100,7 @@ store.setRouteInfo({
 
 // 第二次设置 - 会与第一次的数据合并
 store.setRouteInfo({
-	key: "/user/detail/456",
+	key: "user-detail-[id]", // 路由名称
 	info: {
 		meta: {
 			icon: "user", // 新增字段
@@ -111,7 +111,7 @@ store.setRouteInfo({
 });
 
 // 最终数据结构
-const result = store.getRouteInfo("/user/detail/456");
+const result = store.getRouteInfo("user-detail-[id]");
 console.log(result);
 /*
 {
@@ -136,7 +136,7 @@ const detailsStore = useDetailsPageRouterInfoStoreHook();
 // 设置当前页面的路由信息
 const setCurrentRouteInfo = () => {
 	detailsStore.setRouteInfo({
-		key: route.path,
+		key: route.name, // 使用路由名称
 		info: {
 			meta: {
 				activePath: "/parent/page",
@@ -148,7 +148,7 @@ const setCurrentRouteInfo = () => {
 
 // 获取路由信息
 const getCurrentRouteInfo = () => {
-	const info = detailsStore.getRouteInfo(route.path);
+	const info = detailsStore.getRouteInfo(route.name); // 使用路由名称
 	return info;
 };
 </script>
@@ -196,7 +196,7 @@ const getCurrentRouteInfo = () => {
 
 ## 🎯 最佳实践
 
-1. **命名规范**：使用完整的路由路径作为 key
+1. **命名规范**：使用完整的路由名称作为 key
 2. **数据清理**：在适当时机清理不再需要的路由信息
 3. **错误处理**：调用 API 前检查参数的有效性
 4. **配合使用**：与第二阶段的路由跳转工具配合使用，获得最佳体验

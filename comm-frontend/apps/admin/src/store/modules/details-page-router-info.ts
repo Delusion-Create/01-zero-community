@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { merge } from "lodash-es";
+import type { RouteRecordName } from "vue-router";
 import { store, storageLocal, responsiveStorageNameSpace } from "../utils";
 
 /** 路由信息数据类型 */
@@ -18,14 +19,14 @@ export interface RouteInfoData {
 
 /** Store 状态类型 */
 export interface RouteInfoState {
-	/** 路由信息映射表，key 为路由地址，value 为路由信息 */
+	/** 路由信息映射表，key 为路由名称，value 为路由信息 */
 	routeInfoMap: Record<string, RouteInfoData>;
 }
 
 /** setRouteInfo 参数类型 */
 export interface SetRouteInfoParams {
-	/** 路由地址作为 key */
-	key: string;
+	/** 路由名称作为 key */
+	key: RouteRecordName;
 	/** 路由信息 */
 	info: RouteInfoData;
 }
@@ -69,12 +70,15 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 			return;
 		}
 
+		// 将 RouteRecordName 转为字符串 key
+		const stringKey = String(key);
+
 		// 如果已存在该路由信息，使用 merge 合并数据
-		if (routeInfoMap.value[key]) {
-			routeInfoMap.value[key] = merge({}, routeInfoMap.value[key], info);
+		if (routeInfoMap.value[stringKey]) {
+			routeInfoMap.value[stringKey] = merge({}, routeInfoMap.value[stringKey], info);
 		} else {
 			// 否则直接设置
-			routeInfoMap.value[key] = { ...info };
+			routeInfoMap.value[stringKey] = { ...info };
 		}
 
 		// 保存到本地存储
@@ -83,31 +87,37 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 
 	/**
 	 * 获取路由信息
-	 * @param key 路由地址
+	 * @param key 路由名称
 	 * @returns 路由信息或 null
 	 */
-	function getRouteInfo(key: string): RouteInfoData | null {
+	function getRouteInfo(key: RouteRecordName): RouteInfoData | null {
 		if (!key) {
 			console.warn("getRouteInfo: key 不能为空");
 			return null;
 		}
 
+		// 将 RouteRecordName 转为字符串 key
+		const stringKey = String(key);
+
 		// 直接从本地存储获取数据
 		const storedData = storageLocal().getItem<Record<string, RouteInfoData>>(STORAGE_KEY);
-		return storedData?.[key] || null;
+		return storedData?.[stringKey] || null;
 	}
 
 	/**
 	 * 删除路由信息
-	 * @param key 路由地址
+	 * @param key 路由名称
 	 */
-	function removeRouteInfo(key: string) {
+	function removeRouteInfo(key: RouteRecordName) {
 		if (!key) {
 			console.warn("removeRouteInfo: key 不能为空");
 			return;
 		}
 
-		delete routeInfoMap.value[key];
+		// 将 RouteRecordName 转为字符串 key
+		const stringKey = String(key);
+
+		delete routeInfoMap.value[stringKey];
 		saveToStorage();
 	}
 

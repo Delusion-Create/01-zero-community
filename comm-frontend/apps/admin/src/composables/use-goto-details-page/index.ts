@@ -79,16 +79,21 @@ export function useGotoDetailsPage() {
 			// 3. 获取当前页面（前驱页）的路由地址
 			const currentPath = router.currentRoute.value.path;
 
+			// 3. 设置当前路由的 activePath 信息（按照文档要求）
+			if (targetRoute.meta) {
+				targetRoute.meta.activePath = currentPath;
+			}
+
 			// 4. 存储路由信息
 			detailsPageRouterInfoStore.setRouteInfo({
-				key: targetRoute.path, // 后继页的路由地址
+				key: routeName as RouteRecordName, // 后继页的路由名称
 				info: {
 					meta: {
 						activePath: currentPath, // 前驱页的路由地址
 						targetRouteName: routeName,
 						timestamp: Date.now(),
 					},
-					// 可以根据需要添加其他路由信息
+					// 其他的路由信息 可以酌情设置
 					params: routeParams,
 					query: routeQuery,
 				},
@@ -119,22 +124,24 @@ export function useGotoDetailsPage() {
 		next: NavigationGuardNext,
 	) {
 		try {
-			// 1. 获取当前路由地址
-			// const currentPath = to.path;
-			const currentPath = route.path;
-			consola.log(" ?? currentPath ", currentPath);
-			consola.log(" ?? route ", route);
+			// 1. 准备当前路由信息（按照文档要求）
+			const route = useRoute();
 
-			// 2. 从存储中获取路由信息
-			const routeInfo = detailsPageRouterInfoStore.getRouteInfo(currentPath);
-			consola.log(" ?? routeInfo ", routeInfo);
+			// 2. 从当前路由信息内，获取路由名称（按照文档要求）
+			const routeName = to.name;
 
-			// 3. 如果存在路由信息，设置 meta.activePath
+			if (!routeName) {
+				console.warn("handleDetailPageBeforeEnter: 路由名称不存在");
+				next();
+				return;
+			}
+
+			// 3. 根据当前路由名称，从 getRouteInfo 函数内获取到需要使用的路由信息
+			const routeInfo = detailsPageRouterInfoStore.getRouteInfo(routeName as RouteRecordName);
+
+			// 4. 根据传入的 to 参数，设置 to 参数的 meta.activePath 值
 			if (routeInfo?.meta?.activePath) {
-				// 设置 to.meta.activePath 为前驱页地址
 				to.meta.activePath = routeInfo.meta.activePath;
-
-				consola.warn(" ?? to.meta.activePath ", to.meta.activePath);
 
 				// 可以根据需要设置其他 meta 信息
 				if (routeInfo.meta.targetRouteName) {
@@ -144,10 +151,10 @@ export function useGotoDetailsPage() {
 					to.meta.timestamp = routeInfo.meta.timestamp;
 				}
 			} else {
-				console.warn(`handleDetailPageBeforeEnter: 未找到路径 "${currentPath}" 的路由信息`);
+				console.warn(`handleDetailPageBeforeEnter: 未找到路由名称 "${routeName}" 的路由信息`);
 			}
 
-			// 4. 继续路由守卫流程
+			// 5. 继续路由守卫流程
 			next();
 		} catch (error) {
 			console.error("handleDetailPageBeforeEnter: 处理路由守卫时发生错误", error);
