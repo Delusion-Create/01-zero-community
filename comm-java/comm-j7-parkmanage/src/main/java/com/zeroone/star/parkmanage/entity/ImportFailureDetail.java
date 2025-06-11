@@ -1,4 +1,4 @@
-package com.zeroone.star.project.vo.j7.parkmanage.ownervehicle;
+package com.zeroone.star.parkmanage.entity;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -16,7 +16,7 @@ public class ImportFailureDetail implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "行号 (从1开始)", example = "3")
-    private Integer rowNum;
+    private Integer rowIndex;
 
     @ApiModelProperty(value = "错误信息", example = "车牌号格式不正确")
     private String errorMessage;

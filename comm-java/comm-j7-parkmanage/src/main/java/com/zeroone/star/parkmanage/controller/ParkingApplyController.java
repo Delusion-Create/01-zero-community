@@ -6,7 +6,6 @@ import com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ApplyDTO;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.AddApplyDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.parkingapply.ReviewApplicationDTO;
 import com.zeroone.star.project.j7.parkmanage.ParkingApplyApis;
 import com.zeroone.star.project.query.j7.parkmanage.parkingapply.GetParkingApplyQuery;
@@ -25,7 +24,7 @@ import javax.annotation.Resource;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/parking-apply")
+@RequestMapping("/j7-park/park-manage/parking-apply")
 @Api(tags = "车位申请")
 public class ParkingApplyController implements ParkingApplyApis {
     @Resource
@@ -95,6 +94,7 @@ public class ParkingApplyController implements ParkingApplyApis {
     @PutMapping("review")
     @Override
     public JsonVO<String> reviewApplication(@RequestBody ReviewApplicationDTO reviewApplicationDTO) {
-        return null;
+        JsonVO<String> result = parkingApplyService.reviewApplication(reviewApplicationDTO);
+        return result;
     }
 }

@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.Pattern;
+
 /**
  * @Author：daimon
  * @Date：2025/5/20
@@ -11,29 +13,61 @@ import lombok.Data;
  */
 @Data
 @ApiModel(value = "成员车辆模型")
-public class MemberVehicleDTO {
-    @ApiModelProperty(value = "车牌号",example = "京A411111")
+public class MemberVehicleDTO{
+
+
+    @ApiModelProperty(value = "车牌号",example = "渝A12112")
+    @Pattern(regexp = "^[\\u4e00-\\u9fa5][A-Z][A-Z0-9]{5}$",message = "车牌号的格式不正确，合法的格式为：渝A12112")
     private String carNum;
-    @ApiModelProperty(value = "房屋号",example = "2-1-1")
+
+    @ApiModelProperty(value = "房屋编号",example = "1001")
     private String roomNum;
-    @ApiModelProperty(value = "车辆品牌",example = "宝马")
+
+    @ApiModelProperty(value = "车辆品牌",example = "大众")
     private String carBrand;
-    @ApiModelProperty(value = "车辆类型",example = "家用小汽车")
+
+    @ApiModelProperty(value = "车辆类型",example = "9901")
+    @Pattern(regexp = "^990[123]$",message = "只能是9901/9902/9903")
     private String carType;
-    @ApiModelProperty(value = "车辆颜色",example = "白色")
+
+    @ApiModelProperty(value = "车辆颜色",example = "黑色")
     private String carColor;
-    @ApiModelProperty(value = "业主名字",example = "火娃")
-    private String name;
-    @ApiModelProperty(value = "业主电话",example = "13811111111")
-    private String tel;
-    @ApiModelProperty(value = "车场编号",example = "1车场")
-    private String psNum;
-    @ApiModelProperty(value = "车位编号",example = "1车位")
+
+    @ApiModelProperty(value = "用户名",example = "qq1")
+    private String userName;
+
+    @ApiModelProperty(value = "电话",example = "18109711443")
+    @Pattern(regexp = "^1[0-9]{10}$")
+    private String userTel;
+
+    @ApiModelProperty(value = "停车场编号",example = "1")
     private String paNum;
-    @ApiModelProperty(value = "有效期", example = "2025-12-31")
-    private String validityPeriod;
-    @ApiModelProperty(value = "状态", example = "有效")
-    private String status;
-    @ApiModelProperty(value = "备注", example = "长期停放")
-    private String remark;
+
+    @ApiModelProperty(value = "车位编号",example = "A9")
+    private String psNum;
+
+    @ApiModelProperty(value = "起租时间",example = "2024-01-01 00:00:00")
+    @Pattern(
+            regexp = "^(19|20)\\d{2}-(0[1-9]|1[0-2])-"
+                    + "(0[1-9]|[12][0-9]|3[01]) "
+                    + "([01][0-9]|2[0-3]):"
+                    + "([0-5][0-9]):([0-5][0-9])$",
+            message = "起租时间的格式应为：yyyy-MM-dd HH:mm:ss，例如 2024-01-01 00:00:00"
+    )
+    private String startTime;
+
+    @ApiModelProperty(value = "截止时间",example = "2024-12-31 23:55:00")
+    @Pattern(
+            regexp = "^(19|20)\\d{2}-(0[1-9]|1[0-2])-"
+                    + "(0[1-9]|[12][0-9]|3[01]) "
+                    + "([01][0-9]|2[0-3]):"
+                    + "([0-5][0-9]):([0-5][0-9])$",
+            message = "起租时间的格式应为：yyyy-MM-dd HH:mm:ss，例如2024-12-31 23:55:00"
+    )
+    private String endTime;
+
+    @ApiModelProperty(value = "车位状态",example = "1001")
+    @Pattern(regexp = "^100[12]$",message = "只能为1001或者1002")
+    private String state;
+
 }

@@ -1,6 +1,9 @@
 package com.zeroone.star.propertymanage.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
+
+import com.zeroone.star.project.components.fastdfs.FastDfsClientComponent;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.AddInvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
 import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoicePhotoUploadDTO;
@@ -10,11 +13,17 @@ import com.zeroone.star.project.j7.propertymanage.InvoiceApis;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
+import com.zeroone.star.propertymanage.service.IInvoiceService;
 import com.zeroone.star.propertymanage.service.InvoiceService;
 import io.swagger.annotations.*;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
@@ -28,9 +37,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Date;
+import javax.validation.Valid;
+import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
-import java.util.List;
 
 /**
  * @author neko
@@ -38,13 +50,20 @@ import java.util.List;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/property-manage/invoice")
+@RequestMapping("/j7-property/property-manage/invoice")
 @Api(tags = "发票")
 @RequiredArgsConstructor
 public class InvoiceController implements InvoiceApis {
 
     @Autowired
     private InvoiceService invoiceService;
+
+
+    private final IInvoiceService iinvoiceService;
+    @Value("${fastdfs.nginx-servers}")
+    private String serverUrl;
+    @Resource
+    private FastDfsClientComponent fastDfsClientComponent;
 
     /**
      * 获取发票列表
@@ -87,46 +106,60 @@ public class InvoiceController implements InvoiceApis {
         return JsonVO.success(invoiceDetail);
     }
 
-//    /**
-//     * 获取发票列表
-//     * @author ermali
-//     * @param details 查询条件
-//     * @return  开票明细
-//     */
-//    @ApiOperation(value = "发票详情----开票明细")
-//    @GetMapping("/query-invoice-details")
-//    @Override
-//    public JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery details) {
-//        List<InvoiceDetailsDTO> dataList = invoiceService.listInvoiceDetails(details);
-//        PageDTO<InvoiceDetailsDTO> pageData = new PageDTO<>();
-//        pageData.setPageIndex(details.getPageIndex());
-//        pageData.setPageSize(details.getPageSize());
-//        pageData.setTotal((long) dataList.size());
-//        pageData.setPages(dataList.size() / details.getPageSize() + 1);
-//        pageData.setRows(dataList);
-//        return JsonVO.success(pageData);
-//    }
-//
-//    /**
-//     * 获取发票列表
-//     * @author ermali
-//     * @param auditRecords 查询条件
-//     * @return  审核记录
-//     */
-//    @ApiOperation(value = "发票详情----审核记录")
-//    @GetMapping("/query-invoice-details-audit-records")
-//    @Override
-//    public JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords){
-//        List<AuditRecordsDTO> dataList = invoiceService.listAuditRecords(auditRecords);
-//        PageDTO<AuditRecordsDTO> pageData = new PageDTO<>();
-//        pageData.setPageIndex(auditRecords.getPageIndex());
-//        pageData.setPageSize(auditRecords.getPageSize());
-//        pageData.setTotal((long) dataList.size());
-//        pageData.setPages(dataList.size() / auditRecords.getPageSize() + 1);
-//        pageData.setRows(dataList);
-//        return JsonVO.success(pageData);
-//    }
+    /**
+     * 获取发票列表
+     * @author ermali
+     * @param details 查询条件
+     * @return  开票明细
+     */
+    @ApiOperation(value = "发票详情----开票明细")
+    @GetMapping("/query-invoice-details")
+    @Override
+    public JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery details) {
+        List<InvoiceDetailsDTO> dataList = invoiceService.listInvoiceDetails(details);
+        PageDTO<InvoiceDetailsDTO> pageData = new PageDTO<>();
+        pageData.setPageIndex(details.getPageIndex());
+        pageData.setPageSize(details.getPageSize());
+        pageData.setTotal((long) dataList.size());
+        pageData.setPages(dataList.size() / details.getPageSize() + 1);
+        pageData.setRows(dataList);
+        return JsonVO.success(pageData);
+    }
 
+    /**
+     * 获取发票列表
+     * @author ermali
+     * @param auditRecords 查询条件
+     * @return  审核记录
+     */
+    @ApiOperation(value = "发票详情----审核记录")
+    @GetMapping("/query-invoice-details-audit-records")
+    @Override
+    public JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords){
+        List<AuditRecordsDTO> dataList = invoiceService.listAuditRecords(auditRecords);
+        PageDTO<AuditRecordsDTO> pageData = new PageDTO<>();
+        pageData.setPageIndex(auditRecords.getPageIndex());
+        pageData.setPageSize(auditRecords.getPageSize());
+        pageData.setTotal((long) dataList.size());
+        pageData.setPages(dataList.size() / auditRecords.getPageSize() + 1);
+        pageData.setRows(dataList);
+        return JsonVO.success(pageData);
+    }
+
+    @SneakyThrows
+    @ApiOperation(value = "发票详情----查看发票")
+    @GetMapping(value = "/query-invoice-details-download-link")
+    public List<String> queryImage(InvoiceDetailsQuery invoiceDetails){
+        List<QueryInvoiceImageDTO> invoiceImages = invoiceService.listInvoiceImage(invoiceDetails);
+        List<String> imageUrls = new ArrayList<>();
+        for (QueryInvoiceImageDTO image : invoiceImages) {
+            String fullPath = image.getFileSaveName();
+            String Urls = "http://"+serverUrl  + fullPath;
+            System.out.println(serverUrl);
+            imageUrls.add(Urls);
+        }
+        return imageUrls;
+    }
 
     /**
      * 申请发票
@@ -138,8 +171,21 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "申请发票")
     @PostMapping("/add-invoice")
     @Override
+    @Transactional
     public JsonVO<String> addInvoice(@RequestBody AddInvoiceDTO addInvoiceDTO) {
-        return null;
+        Invoice invoice = BeanUtil.copyProperties(addInvoiceDTO, Invoice.class);
+         invoice.setCreateTime( DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss"));
+        InvoiceItem invoiceItem = BeanUtil.copyProperties(addInvoiceDTO, InvoiceItem.class);
+        iinvoiceService.addInvoice(invoice);
+        invoiceItem.setApplyId(invoice.getApplyId());
+        invoiceItem.setItemAmount( invoice.getInvoiceAmount());
+        invoiceItem.setItemType( invoice.getInvoiceType());
+        invoiceItem.setCreateTime( invoice.getCreateTime());
+        invoiceItem.setStatusCd("0");
+        //获取当前时间
+        invoiceItem.setCreateTime( DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss"));
+        invoiceService.addInvoiceItem(invoiceItem);
+        return JsonVO .success("添加成功");
     }
 
     /**
@@ -152,7 +198,13 @@ public class InvoiceController implements InvoiceApis {
     @PutMapping("/update-invoice-status")
     @Override
     public JsonVO<String> auditInvoice(@RequestBody InvoiceDTO invoiceDTO) {
-        return null;
+        Invoice invoice = BeanUtil.copyProperties(invoiceDTO, Invoice.class);
+        iinvoiceService.getById(invoice.getApplyId());
+        String state = invoice.getState();
+        if (state.equals("U") || state.equals("F"))
+            invoice.setState(state);
+        iinvoiceService.updateById(invoice);
+        return JsonVO .success("审核成功");
     }
 
     /**
@@ -165,16 +217,18 @@ public class InvoiceController implements InvoiceApis {
     @DeleteMapping("/delete-invoice")
     @Override
     public JsonVO<String> deleteInvoice(String invoiceId) {
-        return null;
+        iinvoiceService.deleteInvoice( invoiceId);
+        invoiceService.deleteInvoiceItem(invoiceId);
+         return JsonVO.success("删除成功");
     }
 
 
     @ApiOperation(value = "上传发票")
     @PostMapping("upload-invoice")
     @Override
-    public JsonVO<List<String>> uploadInvoicePhoto(@RequestParam("applyId") String applyId,
-                                                   @RequestParam("communityId") String communityId,
-                                                   @RequestPart("uploadFiles") List<MultipartFile> uploadFiles) {
+    public JsonVO<List<String>> uploadInvoicePhoto(@RequestParam("applyId") @Valid String applyId,
+                                                   @RequestParam("communityId") @Valid String communityId,
+                                                   @RequestPart("uploadFiles") @Valid List<MultipartFile> uploadFiles) {
         InvoicePhotoUploadDTO invoicePhotoUploadDTO = InvoicePhotoUploadDTO.builder()
                 .applyId(applyId)
                 .communityId(communityId)
@@ -187,9 +241,9 @@ public class InvoiceController implements InvoiceApis {
     @ApiOperation(value = "登记发票")
     @PostMapping("register-invoice")
     @Override
-    public JsonVO registerInvoiceApply(@RequestBody RegisterInvoiceQuery requestParam) {
-        // TODO: 业务逻辑未实现，会触发更新invoice_apply表和记录invoice_event
-        return null;
+    public JsonVO registerInvoiceApply(@RequestBody @Valid RegisterInvoiceQuery requestParam) {
+        invoiceService.registerInvoiceApply(requestParam);
+        return JsonVO.success("登记成功");
     }
 
 }

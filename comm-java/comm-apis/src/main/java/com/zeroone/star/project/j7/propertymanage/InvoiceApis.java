@@ -6,7 +6,9 @@ import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.RegisterInvoiceQuery;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.spring.web.json.Json;
 
 import java.util.List;
 
@@ -58,22 +60,27 @@ public interface InvoiceApis {
      */
     JsonVO<QueryInvoiceDTO> queryInvoiceDetail(String applyId,String communityId);
 
-//    /**
-//     * 发票详细---------获取开票详情
-//     *
-//     * @param invoiceDetails  发票详细
-//     * @return 详细发票信息
-//     */
-//    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
-//
-//    /**
-//     * 发票详细---------获取审核记录
-//     *
-//     * @param auditRecords  审核记录
-//     * @return 详细发票信息
-//     */
-//    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+    /**
+     * 发票详细---------获取开票详情
+     *
+     * @param invoiceDetails  发票详细
+     * @return 详细发票信息
+     */
+    JsonVO<PageDTO<InvoiceDetailsDTO>> queryInvoiceDetails(InvoiceDetailsQuery invoiceDetails);
 
+    /**
+     * 发票详细---------获取审核记录
+     *
+     * @param auditRecords  审核记录
+     * @return 详细发票信息
+     */
+    JsonVO<PageDTO<AuditRecordsDTO>> queryAuditRecords(InvoiceDetailsQuery auditRecords);
+
+    /**
+     * 发票详情-------查看发票下载地址
+     * @param downloadLink 发票下载地址
+     */
+    List<String> queryImage(InvoiceDetailsQuery downloadLink);
 
     /**
      * 登记发票

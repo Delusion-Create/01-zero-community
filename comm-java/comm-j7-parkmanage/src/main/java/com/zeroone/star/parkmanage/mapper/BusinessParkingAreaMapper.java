@@ -14,7 +14,4 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface BusinessParkingAreaMapper extends BaseMapper<BusinessParkingArea> {
-
-
-
 }

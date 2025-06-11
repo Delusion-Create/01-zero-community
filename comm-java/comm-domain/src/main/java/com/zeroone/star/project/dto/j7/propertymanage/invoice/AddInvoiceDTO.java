@@ -17,11 +17,11 @@ import lombok.Data;
 @Data
 public class AddInvoiceDTO {
 
-    @ApiModelProperty(value = "业主发票id(发票抬头id）", example = "102023100981180008")
+    @ApiModelProperty(value = "业主发票id(发票抬头id）", example = "102025051675600015")
     private String oiId;
     @ApiModelProperty(value = "发票类型1001 个人 2002 企业", example = "1001", required = true)
     private String invoiceType;
-    @ApiModelProperty(value = "业主", example = "qq2", required = true)
+    @ApiModelProperty(value = "业主", example = "233", required = true)
     private String ownerName;
     @ApiModelProperty(value = "申请人", example = "douya")
     private String createUserName;
@@ -39,6 +39,8 @@ public class AddInvoiceDTO {
     private String remark;
     @ApiModelProperty(value = "开票内容1001 账户预存 2002 物业缴费", example = "1001",  required = true)
     private String itemName;
-    @ApiModelProperty(value = "缴费时间(选择费用项时填）", example = "2025-05-14 19:40:51")
+    @ApiModelProperty(value = "缴费时间", example = "2025-05-14 19:40:51")
     private String payTime;
+     @ApiModelProperty(value = "收据ID或缴费id(账户预存为收据id，物业缴费为缴费id)", example = "112025052002260028")
+    private String itemObjId;
 }

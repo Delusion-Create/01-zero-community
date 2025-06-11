@@ -1,7 +1,10 @@
 package com.zeroone.star.propertymanage.mapper;
 
+import org.apache.ibatis.annotations.Mapper;
+
 import java.util.Map;
 
+@Mapper
 public interface FileRelMapper {
     /**
      * 保存文件关联信息
@@ -9,5 +12,5 @@ public interface FileRelMapper {
      * @return 影响的行数
      * @throws Exception 操作数据库异常
      */
-    int saveFileRel(Map info) throws Exception;
+    int saveFileRel(Map<String, Object> info) throws Exception;
 }

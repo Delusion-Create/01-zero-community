@@ -22,9 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.zeroone.star.project.query.j7.parkmanage.parkinglotmanage.GetParkingLotQuery;
 import org.springframework.web.bind.annotation.*;
-import com.zeroone.star.project.vo.*;
 
-import java.util.List;
 
 /**
  * @author neko
@@ -32,7 +30,7 @@ import java.util.List;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/parking-lot-manage")
+@RequestMapping("/j7-park/park-manage/parking-lot-manage")
 @Api(tags = "停车场管理")
 @RequiredArgsConstructor
 public class ParkingLotManageController implements ParkingLotManageApis {
@@ -50,7 +48,7 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     }
 
     @ApiOperation(value = "删除停车场")
-    @DeleteMapping
+    @DeleteMapping("/remove-parking-lot")
     @ApiImplicitParam(name = "paId", value = "停车场ID", required = true, example = "102023031146610004")
     @Override
     public JsonVO<String> removeParkingLot(String paId) {

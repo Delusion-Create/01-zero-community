@@ -1,7 +1,10 @@
 package com.zeroone.star.propertymanage.mapper;
 
+import org.apache.ibatis.annotations.Mapper;
+
 import java.util.Map;
 
+@Mapper
 public interface HcFileMapper {
     /**
      * 保存文件元数据
@@ -9,5 +12,5 @@ public interface HcFileMapper {
      * @return 影响的行数
      * @throws Exception 操作数据库异常
      */
-    int saveFile(Map info) throws Exception;
+    int saveFile(Map<String, Object> info) throws Exception;
 }

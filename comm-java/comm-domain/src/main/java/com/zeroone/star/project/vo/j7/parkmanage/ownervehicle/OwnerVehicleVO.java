@@ -22,8 +22,7 @@ public class OwnerVehicleVO implements Serializable {
     @ApiModelProperty(value = "车辆品牌", example = "保时捷")
     private String carBrand;
 
-
-    @ApiModelProperty(value = "车类型（出售车/月租车等）", example = "出售车")
+    @ApiModelProperty(value = "车牌类型（出售车/月租车等）", example = "出售车")
     private String leaseTypeName;
 
     @ApiModelProperty(value = "颜色", example = "黄黑色")
@@ -47,7 +46,7 @@ public class OwnerVehicleVO implements Serializable {
     @ApiModelProperty(value = "关联房屋", example = "1号楼-101")
     private String room;
 
-    @ApiModelProperty(value = "车牌类型", example = "家用小汽车")
+    @ApiModelProperty(value = "车辆类型", example = "家用小汽车")
     private String carTypeName;
 
     @ApiModelProperty(value = "停车场名称", example = "东区停车场")

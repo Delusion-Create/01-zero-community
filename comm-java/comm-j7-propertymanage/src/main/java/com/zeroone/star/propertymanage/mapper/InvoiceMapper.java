@@ -2,16 +2,15 @@ package com.zeroone.star.propertymanage.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.project.dto.PageDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.AuditRecordsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.InvoiceDetailsDTO;
-import com.zeroone.star.project.dto.j7.propertymanage.invoice.QueryInvoiceDTO;
+import com.zeroone.star.project.dto.j7.propertymanage.invoice.*;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceDetailsQuery;
 import com.zeroone.star.project.query.j7.propertymanage.invoice.InvoiceQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.propertymanage.entity.Invoice;
+import com.zeroone.star.propertymanage.entity.InvoiceItem;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 
 
 import java.util.List;
@@ -51,5 +50,24 @@ public interface InvoiceMapper extends BaseMapper<Invoice> {
      * @return 审核记录
      */
     List<AuditRecordsDTO> selectAuditRecords(InvoiceDetailsQuery auditRecords);
+
+    /**
+     * 添加发票条目
+     * @param invoiceItem
+     */
+    void insertInvoiceItem(InvoiceItem invoiceItem);
+
+    /**
+     * 删除发票条目
+     * @param applyId
+     */
+    @Update("update invoice_apply_item set status_cd = '1' where apply_id = #{applyId}")
+    void deleteInvoiceItem(String applyId);
+     /**
+     * 获取发票详情----发票图片
+     * @param
+     * @return 发票图片
+     */
+    List<QueryInvoiceImageDTO> selectInvoiceImage(InvoiceDetailsQuery invoiceDetails);
 
 }

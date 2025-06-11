@@ -2,13 +2,13 @@ package com.zeroone.star.parkmanage.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 
-import java.io.InputStream;
 import java.util.List;
 
 public interface OwnerVehicleService extends IService<OwnerCar> {
@@ -49,5 +49,26 @@ public interface OwnerVehicleService extends IService<OwnerCar> {
      * @return 导入结果信息（成功/失败原因）
      */
     String importVehicleData(String tempFilePath);
+
+    /**
+     * 删除车辆
+     * @param carId 车辆ID
+     * @return 删除结果信息（成功/失败原因）
+     */
+    String removeVehicle(String carId);
+
+     /**
+     * 释放车位
+     * @param   carId 车辆ID
+     * @return 释放车位结果信息（成功/失败原因）
+     */
+    String updateOwnerVehicleByReleaseParkingSpace( String carId);
+
+     /**
+     * 续租车位
+     * @param dto 续租车位参数
+     * @return 续租车位结果信息（成功/失败原因）
+     */
+    String updateOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto);
 }
 

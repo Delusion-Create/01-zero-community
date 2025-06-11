@@ -2,15 +2,19 @@ package com.zeroone.star.parkmanage.controller;
 
 import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zeroone.star.parkmanage.entity.OwnerCar;
+import com.zeroone.star.parkmanage.entity.OwnerCar1;
+import com.zeroone.star.parkmanage.service.IBusinessOwnerCarService;
+import com.zeroone.star.parkmanage.service.IOwnerCarService;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
-import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.parkmanage.service.IMemberVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
+import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ModifyRecordQuery;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
@@ -21,7 +25,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
@@ -47,13 +50,15 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
 
+
+
 /**
  * @author neko
  * #Description：业主车辆控制器
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/owner-vehicle")
+@RequestMapping("/j7-park/park-manage/owner-vehicle")
 @Api(tags = "业主车辆")
 @Slf4j
 public class OwnerVehicleController implements OwnerVehicleApis {
@@ -63,51 +68,56 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @Autowired
     private MsOwnerVehicleMapper ms;
 
-
-
-
+    @Autowired
+    private IOwnerCarService ownerCarService;
 
     @Resource
     IMemberVehicleService memberVehicleService;
+
+    @Resource
+    IBusinessOwnerCarService businessOwnerCarService;
 
     @Resource
     MsMemberVehicleMapper ms1;
     @ApiOperation(value = "获取车辆修改记录（条件+分页）")
     @GetMapping("modify-record")
     @Override
-    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(String carId) {
-        return null;
+    public JsonVO<PageDTO<ModifyRecordDTO>> queryModifyRecordList(@Validated ModifyRecordQuery query) {
+        return JsonVO.success(businessOwnerCarService.listModifyRecord(query));
     }
     @ApiOperation(value = "获取成员车辆列表（条件+分页）")
     @GetMapping("member-vehicle")
     @Override
-    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(String carId) {
-        return null;
+    public JsonVO<PageDTO<MemberVehicleDTO>> queryMemberVehicleList(@Validated MemberVehicleQuery query) {
+        return JsonVO.success(ownerCarService.listMemberVehicle(query));
     }
     @ApiOperation(value = "添加成员车辆")
     @PostMapping("add-member-vehicle")
     @Override
-    public JsonVO<MemberVehicleDTO> addMemberVehicle(AddMemberVehicleDTO memberVehicleDTO) {
-        return null;
+    public JsonVO<String> addMemberVehicle(@Validated AddMemberVehicleDTO addMemberVehicleDTO) {
+        OwnerCar1 ownerCar = ownerCarService.saveAddToOwnerCar(addMemberVehicleDTO);
+        if(ownerCarService.save(ownerCar)){
+            return JsonVO.success(ownerCar.getMemberId());
+        }
+        return JsonVO.fail("成员车辆保存失败");
     }
-
 
     /**
      * 获取车辆基础信息
-     * @param query
+     * @param carId
      * @return
      */
     @ApiOperation("获取车辆基础信息")
-    @PostMapping("/query-vehicle-info")
+    @GetMapping("/query-vehicle-info")
     @Override
-    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestBody OwnerVehicleQuery query) {
+    public JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(@RequestParam String carId) {
         // 1. 参数校验 (车牌号)
-        if (query == null || query.getCarId() == null || query.getCarId().trim().isEmpty()) {
+        if (carId==null) {
             return JsonVO.fail(null);
         }
 
         // 2. 调用服务层根据车牌号查询车辆信息
-        OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(query.getCarId());
+        OwnerVehicleVO vehicleInfo = ownerVehicleService.getVehicleInfoByCarId(carId);
 
         // 3. 返回结果
          if (vehicleInfo == null) {
@@ -140,22 +150,16 @@ public class OwnerVehicleController implements OwnerVehicleApis {
             tempFilePath = saveTempFile(file);
             String result = ownerVehicleService.importVehicleData(tempFilePath);
 
-            switch (result) {
-                case "全部导入成功":
-                    return JsonVO.success("全部导入成功");
-                case "业主不存在":
-                    return JsonVO.fail("业主不存在");
-                case "数据为空":
-                     return JsonVO.fail("导入数据为空"); // 返回提示数据为空
-                case "数据存在异常请检查文件":
-                default:
-                    return JsonVO.fail("数据存在异常请检查文件");
+            // 根据返回结果判断导入状态
+            if ("全部导入成功".equals(result)) {
+                return JsonVO.success(result);
+            } else {
+                return JsonVO.fail(result);
             }
 
         } catch (Exception e) {
             log.error("导入车辆数据失败", e);
-            // 对于文件保存或其他未知异常，返回通用错误信息
-            return JsonVO.fail("导入过程中发生错误，请稍后重试或联系管理员。");
+            return JsonVO.fail("导入过程中发生错误：" + e.getMessage());
         } finally {
             // 删除临时文件
             if (tempFilePath != null) {
@@ -251,7 +255,7 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
 
             // 4. 构建并返回ResponseEntity
-            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.OK);
+            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.CREATED);
             log.info("成功构建导出响应，文件大小：{} 字节", excelBytes.length);
 
             // 5. 封装到 JsonVO 并返回
@@ -379,20 +383,32 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @DeleteMapping("/remove-owner-vehicle")
     public JsonVO<String> removeOwnerVehicle(String carId) {
-        return null;
+        String res = ownerVehicleService.removeVehicle(carId);
+        if(res.equals("删除车辆成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
 
     @ApiOperation(value = "释放车位")
     @ApiImplicitParam(name = "carId", value = "车辆ID",required = true)
     @PutMapping("/release-parking-space")
     public JsonVO<String> modifyOwnerVehicleByReleaseParkingSpace(String carId) {
-        return null;
+        String res = ownerVehicleService.updateOwnerVehicleByReleaseParkingSpace(carId);
+        if(res.equals("释放车位成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
 
     @ApiOperation(value = "续租车位")
     @PutMapping("/renew-parking-space-lease")
     public JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(@RequestBody RenewParkingSpaceLeaseDTO dto) {
-        return null;
+        String res = ownerVehicleService.updateOwnerVehicleByRenewParkingSpaceLease(dto);
+        if(res.equals("续租车位成功")){
+            return JsonVO.success(res);
+        }
+        return JsonVO.fail(res);
     }
     @ApiOperation(value = "修改成员车辆")
     @PutMapping("modify-owner-vehicle")

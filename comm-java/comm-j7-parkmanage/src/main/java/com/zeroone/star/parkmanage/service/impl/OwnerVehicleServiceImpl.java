@@ -1,13 +1,12 @@
 package com.zeroone.star.parkmanage.service.impl;
 
-import com.alibaba.excel.EasyExcel;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.zeroone.star.parkmanage.entity.OwnerCar;
-import com.zeroone.star.parkmanage.mapper.OwnerVehicleExportMapper;
-import com.zeroone.star.parkmanage.mapper.OwnerVehicleMapper;
+import com.zeroone.star.parkmanage.entity.*;
+import com.zeroone.star.parkmanage.mapper.*;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
@@ -16,34 +15,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.InputStream;
 import java.math.BigDecimal;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
-import com.zeroone.star.parkmanage.entity.VehicleDO;
-import com.alibaba.excel.context.AnalysisContext;
-import com.alibaba.excel.event.AnalysisEventListener;
+
 import cn.hutool.core.util.IdUtil;
-import com.zeroone.star.parkmanage.entity.BuildingOwner;
-import com.zeroone.star.parkmanage.entity.ParkingSpace;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.text.SimpleDateFormat;
-import org.springframework.beans.BeanUtils;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
-import com.zeroone.star.parkmanage.entity.ParkingArea;
-import com.zeroone.star.parkmanage.entity.COrders;
-import com.zeroone.star.parkmanage.entity.UnitemLog;
+import java.lang.reflect.Field;
+import cn.hutool.core.util.StrUtil;
 
 @Slf4j
 @Service
@@ -78,6 +67,9 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
     @Resource
     private OwnerVehicleExportMapper ownerVehicleExportMapper;
+
+    @Autowired
+    private ParkingSpaceMapper parkingSpaceMapper;
 
     /**
      * 导出车辆数据
@@ -246,39 +238,11 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         if (vehicleDO == null) {
             return null;
         }
-        OwnerVehicleVO vehicleVO = new OwnerVehicleVO();
-
-        // 使用BeanUtils进行属性复制
-        BeanUtils.copyProperties(vehicleDO, vehicleVO);
-
-        // 手动设置或覆盖VO中的字段，以确保正确映射和格式化
-
-        // 格式化时间字段
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-        if (vehicleDO.getStartTime() != null) {
-            vehicleVO.setStartTime(sdf.format(vehicleDO.getStartTime()));
-        }
-        if (vehicleDO.getEndTime() != null) {
-            vehicleVO.setEndTime(sdf.format(vehicleDO.getEndTime()));
-        }
-
-        // 设置从Mapper获取的其他字段
-
-        vehicleVO.setLeaseTypeName(vehicleDO.getLeaseTypeName());
-        vehicleVO.setCarTypeName(vehicleDO.getCarTypeName());
-        vehicleVO.setStatus(vehicleDO.getStatus()); // 状态名称
-        vehicleVO.setParkingSpaceNum(vehicleDO.getParkingSpaceNum());
-        vehicleVO.setCarNumber(vehicleDO.getCarNumber());
-        vehicleVO.setCarBrand(vehicleDO.getCarBrand());
-        vehicleVO.setCarColor(vehicleDO.getCarColor());
-        vehicleVO.setRemark(vehicleDO.getRemark());
-        vehicleVO.setPaName(vehicleDO.getPaName()); // 停车场名称/编号
-
-        vehicleVO.setRoom(vehicleDO.getRoom()); // 设置room字段
-
-
+        OwnerVehicleVO vehicleVO = VehicleStructMapper.INSTANCE.toVO(vehicleDO);
         return vehicleVO;
     }
+
+
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -290,7 +254,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             List<ImportVehicleExcelVO> dataList = easyExcelComponent.parseExcel(tempFilePath, ImportVehicleExcelVO.class);
             if (dataList == null || dataList.isEmpty()) {
                 log.warn("Excel文件为空");
-                return "数据为空";
+                return "Excel文件为空";
             }
 
             // 打印读取到的数据
@@ -305,17 +269,33 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             int failureCount = 0;
             List<ImportFailureDetail> failureDetails = new ArrayList<>();
             
+            // 检查是否有实际数据行 (排除表头和空行)
+            boolean hasActualData = false;
+            for (int i = 1; i < dataList.size(); i++) {
+                if (!isRowEmpty(dataList.get(i))) {
+                    hasActualData = true;
+                    break;
+                }
+            }
+            
+            if (!hasActualData) {
+                log.warn("Excel文件不包含有效数据");
+                return "导入数据为空";
+            }
+            
             // 跳过表头，从第2行开始处理数据
             for (int i = 1; i < dataList.size(); i++) {
                 ImportVehicleExcelVO data = dataList.get(i);
                 int rowIndex = i + 2; // Excel从第2行开始是数据
                 log.info("正在处理第{}行数据: {}", rowIndex, data);
                 
-                StringBuilder errorMsg = new StringBuilder();
-                if(data==null){
-                    errorMsg.append("这行数据为空");
+                // 检查是否为空行
+                if (isRowEmpty(data)) {
+                    log.debug("第{}行为空行，跳过", rowIndex);
                     continue;
                 }
+
+                StringBuilder errorMsg = new StringBuilder();
 
                 // 2.1 数据非空校验
                 if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getCarNumber())) {
@@ -327,30 +307,34 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                 if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getPhoneNumber())) {
                     errorMsg.append("业主手机号不能为空;");
                 }
-                if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getParkingLot())) {
-                    errorMsg.append("停车场区域不能为空;");
-                }
-                if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getParkingSpace())) {
-                    errorMsg.append("车位编号不能为空;");
-                }
                 if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getCarType())) {
                     errorMsg.append("车辆类型不能为空;");
                 }
-                if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getLeaseType())) {
-                    errorMsg.append("租赁类型不能为空;");
+                if (com.baomidou.mybatisplus.core.toolkit.StringUtils.isBlank(data.getStatus())) {
+                    errorMsg.append("车位类型不能为空;");
                 }
                 
                 // 2.2 日期格式校验
                 try {
-                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/M/dd");
                     if (data.getStartTime() != null) {
-                        LocalDate.parse(data.getStartTime(), formatter);
+                        try {
+                            parseDate(data.getStartTime());
+                        } catch (Exception e) {
+                            log.error("无法解析起租时间: {}", data.getStartTime());
+                            errorMsg.append("起租时间格式不正确，请检查Excel文件;");
+                        }
                     }
                     if (data.getEndTime() != null) {
-                        LocalDate.parse(data.getEndTime(), formatter);
+                        try {
+                            parseDate(data.getEndTime());
+                        } catch (Exception e) {
+                            log.error("无法解析截止时间: {}", data.getEndTime());
+                            errorMsg.append("截止时间格式不正确，请检查Excel文件;");
+                        }
                     }
                 } catch (Exception e) {
-                    errorMsg.append("日期格式不正确，请使用yyyy/M/dd格式;");
+                    log.error("日期格式转换失败", e);
+                    errorMsg.append("日期格式转换失败;");
                 }
                 
                 if (errorMsg.length() > 0) {
@@ -372,8 +356,8 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                     ParkingSpace parkingSpace = null;
                     if (errorMsg.length() == 0) {
                         parkingSpace = ownerVehicleMapper.getParkingSpaceByNums(data.getParkingLot(), data.getParkingSpace());
-                        if (parkingSpace == null) {
-                            // 如果车位不存在，尝试创建
+                        if (parkingSpace == null) { // 如果车位不存在，尝试创建
+
                             String communityId = owner.getCommunityId();
                             ParkingArea existingParkingArea = ownerVehicleMapper.getParkingAreaByNumAndCommunityId(data.getParkingLot(), communityId);
                             
@@ -403,7 +387,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                             newParkingSpace.setCommunityId(communityId);
                             newParkingSpace.setNum(data.getParkingSpace());
                             newParkingSpace.setPaId(paId);
-                            newParkingSpace.setState("F"); // 默认为空闲
+                            newParkingSpace.setState(data.getStatus());
                             newParkingSpace.setStatusCd("0");
                             newParkingSpace.setParkingType("1"); // 设置为普通车位
                             newParkingSpace.setArea(BigDecimal.valueOf(1.00)); // 设置area字段默认值
@@ -411,103 +395,136 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                             log.info("新的车位创建成功：{}", psId);
                             
                             parkingSpace = newParkingSpace;
-                        } else if (ownerVehicleMapper.checkParkingSpaceOccupiedActive(parkingSpace.getPsId()) > 0) {
-                            errorMsg.append("车位已被占用;");
                         }
                     }
                     
-                    // 2.3.3 验证车牌号
-                    if (errorMsg.length() == 0) {
-                        // 检查车牌号是否已存在
-                        int carCount = ownerVehicleMapper.checkCarNumberExistsActive(data.getCarNumber());
-                        if (carCount > 0) {
-                            // 如果车牌号已存在，检查是否是同一业主
-                            OwnerCar existingCar = ownerVehicleMapper.getCarByNumberAndOwner(data.getCarNumber(), owner.getMemberId());
-                            if (existingCar == null) {
-                                errorMsg.append("车牌号已被其他业主使用;");
+                    // 在查找或创建车位后，立即检查车位是否已被占用（包括同一辆车或不同车辆）
+                    if (parkingSpace != null && errorMsg.length() == 0) {
+                        // 查询该车位是否有有效未释放的车辆占用 (status_cd = 0, state = 1001)
+                        int occupiedCount = ownerVehicleMapper.checkParkingSpaceOccupiedActive(parkingSpace.getPsId());
+                        if (occupiedCount > 0) {
+                            // 进一步检查是否是同一辆车占用
+                            OwnerCar existingActiveCarInSpace = ownerVehicleMapper.getActiveCarByCarNumAndPsId(data.getCarNumber(), parkingSpace.getPsId());
+                            if (existingActiveCarInSpace != null) {
+                                // 同一辆车同一车位有效未释放，提示车位已被占
+                                errorMsg.append("该车位已被占; ");
+                                log.warn("第{}行数据导入的车牌号{}已占用该车位{}", rowIndex, data.getCarNumber(), parkingSpace.getNum());
                             } else {
-                                log.info("车牌号已存在，属于同一业主，允许更新");
+                                // 其他车辆占用该车位，提示车位已被占
+                                errorMsg.append("该车位已被其他车辆占用;");
+                                log.warn("第{}行数据导入的车位{}已被其他车辆占用", rowIndex, parkingSpace.getNum());
                             }
+                            // 车位被占用，立即标记失败并跳过当前行
+                            failureCount++;
+                            failureDetails.add(new ImportFailureDetail(rowIndex, errorMsg.toString()));
+                            log.error("第{}行数据验证失败: {}", rowIndex, errorMsg.toString());
+                            continue; // 跳过当前行
                         }
                     }
                     
-                    if (errorMsg.length() > 0) {
-                        failureCount++;
-                        failureDetails.add(new ImportFailureDetail(rowIndex, errorMsg.toString()));
-                        log.error("第{}行业务校验失败: {}", rowIndex, errorMsg.toString());
-                        continue;
-                    }
-                    
-                    // 2.4 保存数据
-                    OwnerCar ownerCar = new OwnerCar();
-                    ownerCar.setCarId(IdUtil.getSnowflakeNextIdStr());
-                    ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
-                    ownerCar.setMemberId(IdUtil.getSnowflakeNextIdStr());
-                    ownerCar.setPsId(parkingSpace.getPsId());
-                    ownerCar.setCarNum(data.getCarNumber());
-                    ownerCar.setCarType(data.getCarType());
-                    ownerCar.setLeaseType(data.getLeaseType());
-                    ownerCar.setRemark("");
-                    ownerCar.setCarBrand(data.getCarBrand());
-                    ownerCar.setCarColor(data.getColor());
-                    
-                    // 设置起止时间
-                    try {
-                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/M/dd");
-                        if (data.getStartTime() != null) {
-                            LocalDate localDate = LocalDate.parse(data.getStartTime(), formatter);
-                            ownerCar.setStartTime(localDate.atStartOfDay());
-                        }
-                        if (data.getEndTime() != null) {
-                            LocalDate localDate = LocalDate.parse(data.getEndTime(), formatter);
-                            ownerCar.setEndTime(localDate.atStartOfDay());
-                        }
-                    } catch (Exception e) {
-                        log.error("日期格式转换失败", e);
-                        throw new RuntimeException("日期格式转换失败");
-                    }
-                    
-                    if (owner != null) {
-                        ownerCar.setOwnerId(owner.getMemberId());
-                        ownerCar.setUserId(owner.getUserId());
-                        ownerCar.setCommunityId(owner.getCommunityId());
-                    }
-                    
-                    ownerCar.setState("1001");
-                    ownerCar.setStatusCd("0");
-                    
-                    boolean saved = this.save(ownerCar);
-                    if (saved) {
-                        // 生成业务订单
-                        String orderId = IdUtil.getSnowflakeNextIdStr();
-                        COrders order = new COrders();
-                        order.setOrderId(orderId);
-                        order.setBId(ownerCar.getBId());
-                        order.setAppId("8000418004"); // 设置固定的应用ID
-                        order.setOrderTypeCd("D"); // 设置订单类型为D
-                        order.setStatusCd("C"); // 设置状态为C
-                        order.setUserId(ownerCar.getUserId()); // 设置用户ID
-                        order.setRequestTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))); // 设置请求时间
-                        order.setCreateTime(LocalDateTime.now()); // 设置创建时间
-                        order.setFinishTime(LocalDate.now()); // 设置完成时间
-                        order.setRemark("车辆导入订单"); // 设置备注
-                        ownerVehicleMapper.insertOrder(order);
+                    // 2.3.3 验证车牌号并获取车辆信息
+                    if (errorMsg.length() == 0 && parkingSpace != null) {
+                        // 查询该车牌号的所有记录 (按创建时间降序排列，获取最新记录)
+                        List<OwnerCar> existingCars = ownerVehicleMapper.findCarsByCarNum(data.getCarNumber());
                         
-                        // 记录操作日志
-                        UnitemLog unitemLog = new UnitemLog();
-                        unitemLog.setBId(ownerCar.getBId());
-                        unitemLog.setOperateContent("导入车辆数据：" + data.getCarNumber());
-                        unitemLog.setStatusCd("0");
-                        unitemLog.setServiceName(serviceName);
-                        unitemLog.setOId(orderId);
-                        ownerVehicleMapper.insertLog(unitemLog);
+                        if (existingCars != null && !existingCars.isEmpty()) {
+                            // 找到最新一条记录
+                            OwnerCar latestExistingCar = existingCars.get(0);
+                            log.info("找到车牌号为{}的最新记录，状态: {}, 有效性: {}", data.getCarNumber(), latestExistingCar.getState(), latestExistingCar.getStatusCd());
+
+                            // 判断最新记录的状态
+                            if (latestExistingCar.getStatusCd().equals("0") && latestExistingCar.getState().equals("1001")) {
+                                // 最新记录是有效且未释放的
+                                // 如果导入的车位ID和最新记录的车位ID不同，则认为是冲突，需要手动处理或返回错误
+                                if (!Objects.equals(latestExistingCar.getPsId(), parkingSpace.getPsId())) {
+                                    errorMsg.append("该车牌号已有有效记录占用其他车位，请检查或手动处理; ");
+                                    failureCount++;
+                                    failureDetails.add(new ImportFailureDetail(rowIndex, errorMsg.toString()));
+                                    log.error("第{}行数据验证失败: {}", rowIndex, errorMsg.toString());
+                                    continue; // 跳过当前行
+                                }
+                                // 如果导入的车位ID相同，且数据内容完全一致，则无需操作 (精确检查已处理)
+                                // 如果车位ID相同，但数据内容不一致，这不应该发生，或者应该根据业务规则更新
+                                // 考虑到精确检查已经排除了完全重复的情况，这里不再处理完全一致的数据更新
+                                log.warn("第{}行数据与最新有效未释放记录数据内容不完全一致，或已被精确检查处理，跳过当前复杂场景处理", rowIndex);
+                                errorMsg.append("数据与现有记录冲突，请检查或手动处理;");
+                                failureCount++;
+                                failureDetails.add(new ImportFailureDetail(rowIndex, errorMsg.toString()));
+                                log.error("第{}行数据验证失败: {}", rowIndex, errorMsg.toString());
+                                continue; // 跳过当前行
+                            } else if (latestExistingCar.getStatusCd().equals("0") && latestExistingCar.getState().equals("3003")) {
+                                // 最新记录是有效但已释放的，视为新增记录
+                                log.info("车牌号{}最新记录已释放，将新增记录", data.getCarNumber());
+                                // 继续执行下面的新增逻辑
+                            } else if (!latestExistingCar.getStatusCd().equals("0")) {
+                                // 最新记录是已删除的，视为新增记录
+                                log.info("车牌号{}最新记录已删除，将新增记录", data.getCarNumber());
+                                // 继续执行下面的新增逻辑
+                            } else {
+                                // 其他未知状态，记录错误并跳过
+                                log.error("车牌号{}最新记录状态({})未知，有效性({})", data.getCarNumber(), latestExistingCar.getState(), latestExistingCar.getStatusCd());
+                                errorMsg.append("车辆记录状态异常，请联系管理员;");
+                                failureCount++;
+                                failureDetails.add(new ImportFailureDetail(rowIndex, errorMsg.toString()));
+                                continue; // 跳过当前行
+                            }
+                            // 如果走到这里，说明应该新增记录（最新记录已释放或已删除），继续执行下面的新增逻辑
+                        } else {
+                            // 没有找到该车牌号的有效记录（可能是新车）
+                            log.info("未找到车牌号{}的有效记录，将新增记录", data.getCarNumber());
+                        }
                         
-                        successCount++;
-                        log.info("第{}行数据保存成功", rowIndex);
-                    } else {
-                        failureCount++;
-                        failureDetails.add(new ImportFailureDetail(rowIndex, "数据保存失败"));
-                        log.error("第{}行数据保存失败", rowIndex);
+                        // 创建新记录
+                        OwnerCar ownerCar = new OwnerCar();
+                        ownerCar.setCarId(IdUtil.getSnowflakeNextIdStr()); // 生成车辆ID
+                        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr()); // 生成业务ID
+                        ownerCar.setMemberId(IdUtil.getSnowflakeNextIdStr()); // 生成会员ID
+                        ownerCar.setPsId(parkingSpace.getPsId()); // 设置车位ID
+                        ownerCar.setCarNum(data.getCarNumber()); // 设置车牌号
+                        ownerCar.setStatusCd("0"); // 设置状态为正常
+                        ownerCar.setState("1001"); // 设置状态为正常
+                        
+                        setCarBasicInfo(ownerCar, data, null);
+                        setCarTimeInfo(ownerCar, data);
+                        
+                        if (owner != null) {
+                            ownerCar.setOwnerId(owner.getMemberId());
+                            ownerCar.setUserId(owner.getUserId());
+                            ownerCar.setCommunityId(owner.getCommunityId());
+                        }
+                        
+                        try {
+                            boolean saved = this.save(ownerCar);
+                            if (saved) {
+                                // 创建业务车辆记录
+                                createBusinessOwnerCar(ownerCar, "ADD");
+                                
+                                // 生成业务订单
+                                String orderId = createOrder(ownerCar, "车辆导入订单-新增");
+                                
+                                // 记录操作日志
+                                createLog(ownerCar.getBId(), "新增车辆数据：" + data.getCarNumber(), orderId);
+                                
+                                successCount++;
+                                log.info("第{}行数据保存成功", rowIndex);
+                            } else {
+                                // save返回false通常表示插入失败，但没有抛出异常
+                                String errorMessage = "数据保存失败，save方法返回false";
+                                failureCount++;
+                                failureDetails.add(new ImportFailureDetail(rowIndex, errorMessage));
+                                log.error("第{}行数据保存失败: {}", rowIndex, errorMessage);
+                            }
+                        } catch (Exception e) {
+                            // 捕获数据库异常，例如唯一约束冲突
+                            String errorMessage = "数据保存失败，发生数据库异常: " + e.getMessage();
+                            // 对于唯一约束冲突，提供更友好的提示
+                            if (e.getMessage() != null && e.getMessage().contains("Duplicate entry")) {
+                                errorMessage = "数据保存失败：检测到重复数据，该车辆可能已存在有效记录或存在时间冲突记录。";
+                            }
+                            failureCount++;
+                            failureDetails.add(new ImportFailureDetail(rowIndex, errorMessage));
+                            log.error("第{}行数据保存失败: {}", rowIndex, e);
+                        }
                     }
                     
                 } catch (Exception e) {
@@ -518,22 +535,310 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
             }
             
             // 3. 返回处理结果
-            if (failureCount > 0) {
-                if (failureCount == dataList.size() - 1) { // 减去表头
-                    if (failureDetails.stream().allMatch(detail -> detail.getErrorMessage().contains("业主信息不存在"))) {
-                        return "业主不存在";
-                    }
-                    return "数据存在异常请检查文件";
+            if (failureCount == 0) {
+                return "全部导入成功";
+            } else {
+                // 构建详细的错误信息或部分成功信息
+                StringBuilder resultInfo = new StringBuilder();
+                if (successCount > 0) {
+                    resultInfo.append(String.format("部分导入成功，成功：%d，失败：%d\n", successCount, failureCount));
+                } else {
+                    resultInfo.append("导入失败，具体错误如下：\n");
                 }
-                return String.format("部分导入成功，成功：%d，失败：%d", successCount, failureCount);
+                for (ImportFailureDetail detail : failureDetails) {
+                    resultInfo.append("第").append(detail.getRowIndex())
+                              .append("行: ").append(detail.getErrorMessage()).append("\n");
+                }
+                // 特殊处理"业主不存在"的情况，如果所有失败都是业主不存在，返回特定错误
+                if (failureCount == dataList.size() -1 && failureDetails.stream().allMatch(detail -> detail.getErrorMessage().contains("业主信息不存在"))) {
+                     return "业主不存在";
+                }
+                return resultInfo.toString();
             }
-            
-            return "全部导入成功";
             
         } catch (Exception e) {
             log.error("导入过程中发生异常", e);
-            return "数据存在异常请检查文件";
+            return "导入过程中发生异常：" + e.getMessage();
+        }
+    }
+    /**
+     * 删除车辆
+     * @param carId 车辆ID
+     * @return 删除结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String removeVehicle(String carId) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = ownerCar.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        if(!parkingSpace.getState().equals("F")){
+            ParkingSpace newPs = new ParkingSpace();
+            newPs.setState("F");
+            newPs.setPsId(psId);
+            int res = parkingSpaceMapper.updateById(newPs);
+            if(res != 1){
+                throw new RuntimeException("修改车位状态时出现异常");
+                //return "修改车位状态时出现异常";
+            }
+        }
+        ownerCar.setStatusCd("1");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes != 1){
+            throw new RuntimeException("删除车辆时出现异常");
+             //return "删除车辆时出现异常";
+        }
+        return "删除车辆成功";
+    }
+
+    /**
+<<<<<<< HEAD
+     * 解析日期字符串，支持多种格式
+     * @param dateStr 日期字符串
+     * @return 解析后的LocalDate对象
+     * @throws RuntimeException 如果所有格式都无法解析
+     */
+    private LocalDate parseDate(String dateStr) {
+        if (dateStr == null) {
+            return null;
+        }
+
+        // 定义所有可能的日期格式
+        DateTimeFormatter[] formatters = {
+                DateTimeFormatter.ofPattern("yyyy/M/d"),    // 2025/5/9
+                DateTimeFormatter.ofPattern("yyyy/M/dd"),   // 2025/5/09
+                DateTimeFormatter.ofPattern("yyyy/MM/d"),   // 2025/05/9
+                DateTimeFormatter.ofPattern("yyyy/MM/dd"),  // 2025/05/09
+                DateTimeFormatter.ofPattern("yyyy-M-d"),    // 2025-5-9
+                DateTimeFormatter.ofPattern("yyyy-M-dd"),   // 2025-5-09
+                DateTimeFormatter.ofPattern("yyyy-MM-d"),   // 2025-05-9
+                DateTimeFormatter.ofPattern("yyyy-MM-dd")   // 2025-05-09
+        };
+
+        for (DateTimeFormatter formatter : formatters) {
+            try {
+                return LocalDate.parse(dateStr, formatter);
+            } catch (Exception e) {
+                continue;
+            }
+        }
+
+        throw new RuntimeException("无法解析日期: " + dateStr);
+    }
+
+    /**
+     * 设置车辆起止时间
+     */
+    private void setCarTimeInfo(OwnerCar car, ImportVehicleExcelVO data) {
+        try {
+            if (data.getStartTime() != null) {
+                LocalDate startDate = parseDate(data.getStartTime());
+                car.setStartTime(startDate.atStartOfDay());
+            }
+            if (data.getEndTime() != null) {
+                LocalDate endDate = parseDate(data.getEndTime());
+                car.setEndTime(endDate.atStartOfDay());
+            }
+        } catch (Exception e) {
+            log.error("日期格式转换失败", e);
+            throw new RuntimeException("日期格式转换失败");
         }
     }
 
+    /**
+     * 设置车辆基本信息
+     */
+    private void setCarBasicInfo(OwnerCar car, ImportVehicleExcelVO data, OwnerCar carInfo) {
+        car.setCarType(data.getCarType());
+        car.setCarBrand(data.getCarBrand());
+        car.setCarColor(data.getColor());
+        car.setRemark("车辆导入数据");
+
+        // 如果有相同车牌号的记录，使用其信息
+        if (carInfo != null) {
+            car.setLeaseType(carInfo.getLeaseType());
+            car.setCarTypeCd(carInfo.getCarTypeCd());
+            car.setUserId(carInfo.getUserId());
+        } else {
+            car.setLeaseType("H"); // 默认月租
+            car.setCarTypeCd("1001"); // 主车辆
+        }
+    }
+
+    /**
+     * 创建业务车辆记录
+     */
+    private void createBusinessOwnerCar(OwnerCar car, String operate) {
+        BusinessOwnerCar businessOwnerCar = BusinessOwnerCarStruct.INSTANCE.toBusinessOwnerCar(car, operate);
+        // 确保 user_id 被正确赋值
+        businessOwnerCar.setUserId(car.getUserId());
+        ownerVehicleMapper.insertBusinessOwnerCar(businessOwnerCar);
+    }
+
+    /**
+     * 创建业务订单
+     */
+    private String createOrder(OwnerCar car, String remark) {
+        String orderId = IdUtil.getSnowflakeNextIdStr();
+        COrders order = new COrders();
+        order.setOrderId(orderId);
+        order.setBId(car.getBId());
+        order.setAppId("8000418004");
+        order.setOrderTypeCd("D");
+        order.setStatusCd("C");
+        order.setUserId(car.getUserId());
+        order.setRequestTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
+        order.setCreateTime(LocalDateTime.now());
+        order.setFinishTime(LocalDate.now());
+        order.setRemark(remark);
+        ownerVehicleMapper.insertOrder(order);
+        return orderId;
+    }
+
+    /**
+     * 记录操作日志
+     */
+    private void createLog(String bId, String content, String orderId) {
+        UnitemLog unitemLog = new UnitemLog();
+        unitemLog.setBId(IdUtil.getSnowflakeNextIdStr()); // 生成新的b_id
+        unitemLog.setOperateContent(content);
+        unitemLog.setStatusCd("0");
+        unitemLog.setServiceName(serviceName);
+        unitemLog.setOId(orderId);
+        ownerVehicleMapper.insertLog(unitemLog);
+    }
+
+    /**
+     * 检查车辆数据是否完全一致
+     */
+    private boolean isCarDataIdentical(OwnerCar existingCar, ImportVehicleExcelVO newData, ParkingSpace parkingSpace) {
+        if (existingCar == null || newData == null) {
+            return false;
+        }
+        
+        // 检查所有关键字段
+        return Objects.equals(existingCar.getCarNum(), newData.getCarNumber()) && // 车牌号
+               Objects.equals(existingCar.getCarType(), newData.getCarType()) && // 车辆类型
+               Objects.equals(existingCar.getCarBrand(), newData.getCarBrand()) && // 车辆品牌
+               Objects.equals(existingCar.getCarColor(), newData.getColor()) && // 颜色
+               Objects.equals(existingCar.getPsId(), parkingSpace.getPsId()) && // 车位ID
+               Objects.equals(existingCar.getStatusCd(), "0") && // 有效性
+               isTimeIdentical(existingCar, newData); // 时间信息
+    }
+
+    /**
+     * 检查时间信息是否一致
+     */
+    private boolean isTimeIdentical(OwnerCar existingCar, ImportVehicleExcelVO newData) {
+        try {
+            LocalDate newStart = parseDate(newData.getStartTime());
+            LocalDate newEnd = parseDate(newData.getEndTime());
+            LocalDate existingStart = existingCar.getStartTime().toLocalDate();
+            LocalDate existingEnd = existingCar.getEndTime().toLocalDate();
+            
+            return Objects.equals(newStart, existingStart) && 
+                   Objects.equals(newEnd, existingEnd);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * 检查导入的Excel行是否为空行（所有字段均为null或空字符串）
+     * @param rowData 导入的行数据对象
+     * @return 如果是空行则返回 true，否则返回 false
+     */
+    private boolean isRowEmpty(ImportVehicleExcelVO rowData) {
+        if (rowData == null) {
+            return true;
+        }
+        // 使用反射检查对象的所有字段
+        Field[] fields = ImportVehicleExcelVO.class.getDeclaredFields();
+        for (Field field : fields) {
+            field.setAccessible(true);
+            try {
+                Object value = field.get(rowData);
+                // 如果任何一个字段的值不是null且不是空字符串，则认为不是空行
+                if (value != null && (!(value instanceof String) || StrUtil.isNotBlank((String) value))) {
+                    return false;
+                }
+            } catch (IllegalAccessException e) {
+                log.error("访问ImportVehicleExcelVO字段失败", e);
+                // 如果发生异常，为了安全起见，认为它不是空行，继续处理
+                return false;
+            }
+        }
+        // 如果所有字段都是null或空字符串，则是空行
+        return true;
+    }
+    /**
+     * 释放车位
+     * @param   carId 车辆ID
+     * @return 释放车位结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String updateOwnerVehicleByReleaseParkingSpace(String carId) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(carId);
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = ownerCar.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        parkingSpace.setState("F");
+        int res = parkingSpaceMapper.updateById(parkingSpace);
+        if(res < 1){
+            throw new RuntimeException("修改车位状态时出现异常");
+            //return  "修改车位状态时出现异常";
+        }
+        ownerCar.setState("3003");
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes < 1){
+            throw new RuntimeException("修改车辆状态时出现异常");
+            //return  "修改车辆状态时出现异常";
+        }
+        return "释放车位成功";
+    }
+
+    /**
+     * 续租车位
+     * @param dto 续租车位参数
+     * @return 续租车位结果信息（成功/失败原因）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public String updateOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto) {
+        OwnerCar ownerCar = ownerVehicleMapper.selectById(dto.getCarId());
+        if(ownerCar == null){
+             return  "车辆不存在";
+        }
+        String psId = dto.getPsId();
+        ParkingSpace parkingSpace = parkingSpaceMapper.selectById(psId);
+        if(!parkingSpace.getState().equals("F")){
+            return "车位不是空闲状态，不能续租";
+        }
+        parkingSpace.setState("H");
+        int res = parkingSpaceMapper.updateById(parkingSpace);
+        if(res < 1){
+            throw new RuntimeException("修改车位状态时出现异常");
+            //return "修改车位状态时出现异常";
+        }
+        ownerCar.setPsId(psId);
+        if(dto.getStartTime() != null ){
+            ownerCar.setStartTime(dto.getStartTime());
+        }
+        if(dto.getEndTime() != null){
+            ownerCar.setEndTime(dto.getEndTime());
+        }
+        ownerCar.setState("1001");
+        if(dto.getRemark() != null){
+            ownerCar.setRemark(dto.getRemark());
+        }
+        int updateRes = ownerVehicleMapper.updateById(ownerCar);
+        if(updateRes < 1)  {
+            throw new RuntimeException("修改车辆信息时出现异常");
+            //return "修改车辆信息时出现异常";
+        }
+        return "续租车位成功";
+    }
 }
