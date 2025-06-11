@@ -26,6 +26,7 @@ StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::W
     if (!dto->fee_id || !dto->reason) {
         vo->code = 400;
         vo->message = "empty";
+        vo->data = dto->fee_id;
         return vo;
     }
 
@@ -44,10 +45,12 @@ StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::W
     if (dao.insert(data) > 0) {
         vo->code = 10000;
         vo->message = "success";
+        vo->data = dto->fee_id;
     }
     else {
         vo->code = 400;
         vo->message = "fail";
+        vo->data = dto->fee_id;
     }
     return vo;
 }
@@ -62,6 +65,7 @@ StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper
         vo->code = 400;
         vo->message = "empty";
         return vo;
+        vo->data = dto->audit_id;
     }
 
     // 封装DO数据
@@ -80,10 +84,12 @@ StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper
     if (dao.auditPayment(data, dto->audit_id) > 0) {
         vo->code = 10000;
         vo->message = "success";
+        vo->data = dto->audit_id;
     }
     else {
         vo->code = 400;
         vo->message = "fail";
+        vo->data = dto->audit_id;
     }
     return vo;
 }
