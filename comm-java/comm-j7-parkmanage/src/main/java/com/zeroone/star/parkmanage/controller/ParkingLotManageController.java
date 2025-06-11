@@ -64,6 +64,7 @@ public class ParkingLotManageController implements ParkingLotManageApis {
     public JsonVO<PageDTO<GetParkingLotDTO>> listParkingLots(GetParkingLotQuery query) {
         PageDTO<GetParkingLotDTO> getParkingLotDTOPageDTO = parkingAreaService.listParkingLots(query);
         return JsonVO.success(getParkingLotDTOPageDTO);
+
     }
 
     @ApiOperation(value = "添加停车场")
