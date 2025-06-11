@@ -1,6 +1,11 @@
 import { describe, it } from "vitest";
 import { printFormat } from "@ruan-cat/utils";
-import { queryAllMeterReadingType, addMeterReadingType, updateMeterReadingType, removeMeterReadingType } from "./meter-reading-type";
+import {
+	queryAllMeterReadingType,
+	addMeterReadingType,
+	updateMeterReadingType,
+	removeMeterReadingType,
+} from "./meter-reading-type";
 
 describe("抄表类型接口测试", () => {
 	it("分页查询抄表类型", async () => {
@@ -9,7 +14,7 @@ describe("抄表类型接口测试", () => {
 				console.warn("分页查询抄表类型成功", printFormat(data));
 			},
 			onError(error) {
-				console.warn("接口请求失败", error);
+				console.warn("接口请求失败", printFormat(error));
 			},
 		});
 
@@ -30,7 +35,7 @@ describe("抄表类型接口测试", () => {
 				console.warn("新增抄表类型成功", printFormat(data));
 			},
 			onError(error) {
-				console.warn("接口请求失败", error);
+				console.warn("接口请求失败", printFormat(error));
 			},
 		});
 
@@ -51,7 +56,7 @@ describe("抄表类型接口测试", () => {
 				console.warn("修改抄表类型成功", printFormat(data));
 			},
 			onError(error) {
-				console.warn("接口请求失败", error);
+				console.warn("接口请求失败", printFormat(error));
 			},
 		});
 
@@ -67,13 +72,12 @@ describe("抄表类型接口测试", () => {
 	});
 
 	it("删除抄表类型", async () => {
-		console.warn("【DEBUG】removeMeterReadingType in test:", typeof removeMeterReadingType, removeMeterReadingType);
 		const { execute, data } = removeMeterReadingType({
 			onSuccess(data) {
 				console.warn("删除抄表类型成功", printFormat(data));
 			},
 			onError(error) {
-				console.warn("接口请求失败", error);
+				console.warn("接口请求失败", printFormat(error));
 			},
 		});
 
