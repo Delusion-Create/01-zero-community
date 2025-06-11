@@ -36,6 +36,7 @@ declare module "vue" {
 		SplitPane: (typeof import("../src/components/ReSplitPane/index"))["default"];
 		ReText: (typeof import("../src/components/ReText"))["default"];
 		ReTreeLine: (typeof import("../src/components/ReTreeLine"))["default"];
+		ReTreeLineIcon: (typeof import("../src/components/ReTreeLineIcon"))["default"];
 		TypeIt: (typeof import("../src/components/ReTypeit"))["default"];
 		VxeTableBar: (typeof import("../src/components/ReVxeTableBar"))["default"];
 	}

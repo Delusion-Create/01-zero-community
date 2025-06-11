@@ -8,60 +8,33 @@ definePage({
 
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
+// import { router as adminRouter } from "router/index";
+import { type 物业公司_列表数据, type 物业公司_列表查询_VO, tableData as mockTableData } from "./test-data";
+
 import { type PropertyManagementCompanyFormProps, defaultForm } from "./components/form";
 import PropertyManagementCompanyForm from "./components/form.vue";
 const PropertyManagementCompanyFormInstance = ref<InstanceType<typeof PropertyManagementCompanyForm> | null>(null);
 
-interface 物业公司_列表数据 {
-	编号: string;
-	名称: string;
-	地址: string;
-	管理员: string;
-	电话: string;
-	公司法人: string;
-	成立日期: string;
-	地标: string;
-	创建时间: string;
-	操作: string;
-}
-
-const tableDataItem: 物业公司_列表数据 = {
-	编号: "编号",
-	名称: "名称",
-	地址: "地址",
-	管理员: "管理员",
-	电话: "电话",
-	公司法人: "公司法人",
-	成立日期: "成立日期",
-	地标: "地标",
-	创建时间: "创建时间",
-	操作: "操作",
-};
-
 /** 表格数据 */
-const tableData = ref<物业公司_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+const tableData = ref<物业公司_列表数据[]>(mockTableData);
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
 		label: "编号",
 		prop: "编号",
-		width: 100,
+		width: 120,
 		fixed: true,
 	},
 	{
 		label: "名称",
 		prop: "名称",
-		width: 100,
+		minWidth: 200,
 	},
 	{
 		label: "地址",
 		prop: "地址",
-		width: 100,
+		minWidth: 250,
 	},
 	{
 		label: "管理员",
@@ -71,7 +44,7 @@ const columns = ref<TableColumnList>([
 	{
 		label: "电话",
 		prop: "电话",
-		width: 100,
+		width: 150,
 	},
 	{
 		label: "公司法人",
@@ -81,23 +54,22 @@ const columns = ref<TableColumnList>([
 	{
 		label: "成立日期",
 		prop: "成立日期",
-		width: 100,
+		width: 120,
 	},
 	{
 		label: "地标",
 		prop: "地标",
-		width: 100,
+		width: 150,
 	},
 	{
 		label: "创建时间",
 		prop: "创建时间",
-		width: 100,
+		width: 160,
 	},
 	{
-		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 240,
+		width: 530,
 		fixed: "right",
 		slot: "operation",
 	},
@@ -108,7 +80,7 @@ const pagination = ref<PaginationProps>({
 	...defaultPagination,
 	pageSize: 10,
 	currentPage: 1,
-	total: 1000,
+	total: tableData.value.length,
 });
 
 /** 处理页数变化 */
@@ -135,12 +107,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	title: "物业公司",
 	columns: columns.value,
 });
-
-interface 物业公司_列表查询_VO {
-	物业编号?: string;
-	物业名称?: string;
-	物业电话?: string;
-}
 
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
@@ -200,9 +166,14 @@ const plusSearchProps = ref<PlusSearchProps>({
 
 async function handleReSearch() {
 	console.log("重新搜索");
+	// 重置搜索条件并重新加载数据
+	pagination.value.currentPage = 1;
 }
+
 async function handleSearch() {
-	console.log("搜索");
+	console.log("搜索", plusSearchModel.value);
+	// 根据搜索条件过滤数据
+	pagination.value.currentPage = 1;
 }
 
 /** 打开弹框 参数 */
@@ -212,6 +183,15 @@ interface OpenDialogParams {
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
 
 /** 打开弹框 */
 function openDialog({ mode, row }: OpenDialogParams) {
@@ -229,12 +209,12 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	const testEditProps: PropertyManagementCompanyFormProps = {
 		form: {
 			...defaultForm,
-			名称: "0011物业",
-			地址: "01星球",
-			电话: "12345667890",
-			公司法人: "东东哥",
-			成立日期: "2024-6-01",
-			地标: "C++大楼",
+			名称: row?.名称 || "0011物业",
+			地址: row?.地址 || "01星球",
+			电话: row?.电话 || "12345667890",
+			公司法人: row?.公司法人 || "东东哥",
+			成立日期: row?.成立日期 || "2024-6-01",
+			地标: row?.地标 || "C++大楼",
 			开通小区: "",
 		},
 		// @ts-ignore
@@ -265,8 +245,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			}),
 
 		async doBeforeClose({ options, index }) {
-			const formComputed = PropertyManagementCompanyFormInstance.value.formComputed;
-			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+			const formComputed = PropertyManagementCompanyFormInstance.value?.formComputed;
+			if (formComputed) {
+				await useDoBeforeClose({ defaultValues, formComputed, index, options });
+			}
 		},
 
 		footerButtons: [
@@ -275,8 +257,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "info",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
-					const formComputed = PropertyManagementCompanyFormInstance.value.formComputed;
-					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+					const formComputed = PropertyManagementCompanyFormInstance.value?.formComputed;
+					if (formComputed) {
+						await useDoBeforeClose({ defaultValues, formComputed, index, options });
+					}
 				},
 			},
 
@@ -285,7 +269,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "warning",
 				btnClick: ({ dialog: { options, index }, button }) => {
 					// 手动重置表单
-					PropertyManagementCompanyFormInstance.value.plusFormInstance.handleReset();
+					PropertyManagementCompanyFormInstance.value?.plusFormInstance?.handleReset();
 				},
 			},
 
@@ -294,7 +278,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				type: "success",
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// 提交表单时 校验
-					const res = await PropertyManagementCompanyFormInstance.value.plusFormInstance.handleSubmit();
+					const res = await PropertyManagementCompanyFormInstance.value?.plusFormInstance?.handleSubmit();
 					if (res) {
 						button.btn.loading = true; //加载
 						await testAsync(); //异步函数
@@ -304,6 +288,18 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				},
 			},
 		],
+	});
+}
+
+const { gotoDetailPage } = useGotoDetailsPage();
+
+/** 跳转到 管理小区页面 */
+function gotoManageCommunityPage(row: 物业公司_列表数据) {
+	gotoDetailPage({
+		name: "operation-team-data-manage--detail-page-manage-community-[id]",
+		params: {
+			id: row.编号,
+		},
 	});
 }
 </script>
@@ -335,7 +331,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-						<ElButton type="info">
+						<ElButton type="info" @click="gotoManageCommunityPage(row)">
 							{{ transformI18n($t("operation-team_data-manage.property-management-company.manageCommunity")) }}
 						</ElButton>
 						<ElButton type="info"> {{ transformI18n($t("common.buttons.pureLogin")) }} </ElButton>

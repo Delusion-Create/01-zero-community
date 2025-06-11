@@ -13,6 +13,29 @@ import feeclass from "./components/class/feeclass.vue";
 import orderclass from "./components/class/orderclass.vue";
 import entryoutclass from "./components/class/entryoutclass.vue";
 import otherclass from "./components/class/otherclass.vue";
+import type { TabsPaneContext } from "element-plus";
+// import * as TableComponents from "./components/table";
+
+// export default {
+//   components: {
+//     ...TableComponents,
+//   },
+// };
+import shishoutongji from "./components/table/shishoutongji.vue";
+import shishoumingxi from "./components/table/shishoumingxi.vue";
+import shoukuanfangshi from "./components/table/shoukuanfangshi.vue";
+import qianfeitongji from "./components/table/qianfeitongji.vue";
+import qianfeimingxi from "./components/table/qianfeimingxi.vue";
+import shoujiaoqingkuang from "./components/table/shoujiaoqingkuang.vue";
+import yueshishoumingxi from "./components/table/yueshishoumingxi.vue";
+import yueqianfeimingxi from "./components/table/yueqianfeimingxi.vue";
+
+//elmentplus分页
+const activeName = ref("first");
+
+const handleClick = (tab: TabsPaneContext, event: Event) => {
+	console.log(tab, event);
+};
 
 interface 报表管理_数据统计 {
 	房屋: string;
@@ -178,12 +201,9 @@ const pureTableBarProps = ref<PureTableBarProps>({
 });
 
 interface 报表管理_费用明细表_VO {
-	费用大类?: string;
-	填写房屋编号?: string;
 	开始事件?: string;
 	结束时间?: string;
 	小区?: string;
-	填写业主名称?: string;
 }
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
@@ -191,12 +211,9 @@ interface 报表管理_费用明细表_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 报表管理_费用明细表_VO = {
-	费用大类: "",
-	填写房屋编号: "",
 	开始事件: "",
 	结束时间: "",
 	小区: "",
-	填写业主名称: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -211,64 +228,6 @@ const plusSearchModel = ref(plusSearchModelRef);
  */
 
 const plusSearchColumns = computed<PlusColumn[]>(() => [
-	//费用大类
-	{
-		label: transformI18n($t("费用大类")),
-		prop: "费用大类",
-		valueType: "select",
-		options: [
-			{
-				label: "物业费",
-				value: "物业费",
-			},
-			{
-				label: "押金",
-				value: "押金",
-			},
-			{
-				label: "停车费",
-				value: "停车费",
-			},
-			{
-				label: "煤气费",
-				value: "煤气费",
-			},
-			{
-				label: "服务费",
-				value: "服务费",
-			},
-			{
-				label: "其他",
-				value: "其他",
-			},
-			{
-				label: "水费",
-				value: "水费",
-			},
-			{
-				label: "电费",
-				value: "电费",
-			},
-			{
-				label: "公摊费",
-				value: "公摊费",
-			},
-			{
-				label: "系统费用",
-				value: "系统费用",
-			},
-			{
-				label: "租金",
-				value: "租金",
-			},
-		],
-	},
-	//房屋编号
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
-		prop: "填写房屋编号",
-		valueType: "input",
-	},
 	// 开始时间
 	{
 		label: transformI18n($t("propertyManage_reportManage.report.startTime")),
@@ -311,12 +270,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 			},
 		],
 	},
-	//业主名称
-	{
-		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
-		prop: "填写业主名称",
-		valueType: "input",
-	},
 ]);
 
 /** 表格搜索栏组件 配置  */
@@ -348,28 +301,16 @@ async function handleSearch() {
 		</div>
 		<!-- {{ plusSearchModel }} -->
 
-		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-			<template #buttons>
-				<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
-			</template>
-
-			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable
-					:="pureTableProps"
-					:columns="dynamicColumns"
-					:size="size"
-					@page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"
-				>
-					<template #operation="{}">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-					</template>
-				</PureTable>
-			</template>
-		</PureTableBar>
+		<el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+			<el-tab-pane label="实收统计" name="first"><shishoutongji /> </el-tab-pane>
+			<el-tab-pane label="实收明细" name="second"><shishoumingxi /> </el-tab-pane>
+			<el-tab-pane label="收款方式统计" name="third"><shoukuanfangshi /> </el-tab-pane>
+			<el-tab-pane label="欠费统计" name="fourth"><qianfeitongji /> </el-tab-pane>
+			<el-tab-pane label="欠费明细" name="fifth"><qianfeimingxi /> </el-tab-pane>
+			<el-tab-pane label="收缴情况" name="sixth"><shoujiaoqingkuang /> </el-tab-pane>
+			<el-tab-pane label="月实收明细" name="seventh"><yueshishoumingxi /> </el-tab-pane>
+			<el-tab-pane label="月欠费明细" name="eighth"><yueqianfeimingxi /> </el-tab-pane>
+		</el-tabs>
 	</section>
 </template>
 
@@ -389,5 +330,11 @@ async function handleSearch() {
 .module-container > * {
 	flex: 1 1 22%; /* 每个模块最小宽度 22%，自动扩展 */
 	min-width: 100px; /* 最小宽度限制 */
+}
+.demo-tabs > .el-tabs__content {
+	padding: 32px;
+	color: #6b778c;
+	font-size: 32px;
+	font-weight: 600;
 }
 </style>

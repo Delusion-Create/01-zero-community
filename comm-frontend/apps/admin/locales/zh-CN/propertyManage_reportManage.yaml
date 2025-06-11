@@ -12,3 +12,6 @@ report:
   paymentItem: 费用项
   employerPhone: 业主电话
   derived: 导出
+  houseNumber: 房屋编号
+  phoneNumber: 手机号
+  build: 楼栋

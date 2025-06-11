@@ -27,6 +27,7 @@ buttons:
   reset: 重置
   submit: 提交
   save: 保存
+  back: 返回
 
 cancel:
   title: 未提交更改

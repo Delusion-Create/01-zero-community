@@ -27,6 +27,7 @@ buttons:
   reset: Reset
   submit: Submit
   save: Save
+  back: Back
 
 cancel:
   title: No changes have been submitted.

@@ -234,11 +234,17 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("propertyManage_repairsManage.repairs.transferOrder")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("propertyManage_repairsManage.repairs.returnOrder")) }} </ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("propertyManage_repairsManage.repairs.completed")) }} </ElButton>
+						<ElButton type="warning">
+							{{ transformI18n($t("propertyManage_repairsManage.repairs.transferOrder")) }}
+						</ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_repairsManage.repairs.returnOrder")) }}
+						</ElButton>
+						<ElButton type="danger">
+							{{ transformI18n($t("propertyManage_repairsManage.repairs.completed")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("propertyManage_repairsManage.repairs.pause")) }} </ElButton>
-	          <ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
+						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 					</template>
 				</PureTable>
 			</template>
