@@ -4,41 +4,22 @@
 
 StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::Wrapper& dto)
 {
-    // ´´½¨·µ»Ø¶ÔÏó
+    // å®šä¹‰è¿”å›žå¯¹è±¡
     auto vo = StringJsonVO::createShared();
 
-    // ²ÎÊýÐ£Ñé
-    if (!dto->caid || !dto->reason || !dto->time) {
+    // å‚æ•°æ ¡éªŒ
+    if (!dto->fee_id || !dto->reason) {
         vo->code = 400;
         vo->message = "empty";
         return vo;
     }
 
-    // ½ð¶îÐ£Ñé
-    if (dto->expected_amount <= 0 || dto->paid_amount <= 0 ||
-        dto->paid_amount > dto->expected_amount) {
-        vo->code = 400;
-        vo->message = "amount error";
-        return vo;
-    }
-
-    // ÖÜÆÚÐ£Ñé
-    if (dto->cycles <= 0) {
-        vo->code = 400;
-        vo->message = "cycles error";
-        return vo;
-    }
-
-    // ×é×°DOÊý¾Ý
+    // å°è£…DOæ•°æ®
     ApplyRefundDO data;
-    data.setCaid(dto->caid);
-    data.setCycles(dto->cycles);
-    data.setExpectedAmount(dto->expected_amount);
-    data.setPaidAmount(dto->paid_amount);
-    data.setTime(dto->time);
+    data.setFee_id(dto->fee_id);
     data.setReason(dto->reason);
 
-    // µ÷ÓÃDAO²ãÖ´ÐÐÊý¾Ý²åÈë
+    // è°ƒç”¨DAOå±‚æ‰§è¡Œæ•°æ®æ’å…¥
     RefundAndAuditDAO dao;
     if (dao.insert(data) > 0) {
         vo->code = 10000;
@@ -53,24 +34,24 @@ StringJsonVO::Wrapper RefundAndAuditService::applyRefund(const ApplyRefundDTO::W
 
 StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper& dto)
 {
-    // ´´½¨·µ»Ø¶ÔÏó
+    // å®šä¹‰è¿”å›žå¯¹è±¡
     auto vo = StringJsonVO::createShared();
 
-    // ²ÎÊýÐ£Ñé
-    if (!dto->audit_status || !dto->record_id) {
+    // å‚æ•°æ ¡éªŒ
+    if (!dto->fee_id || !dto->state) {
         vo->code = 400;
         vo->message = "empty";
         return vo;
     }
 
-    // ×é×°DOÊý¾Ý
+    // å°è£…DOæ•°æ®
     AuditFeeDO data;
-    data.setAuditStatus(dto->audit_status);
-    data.setAuditReason(dto->audit_reason);
+    data.setState(dto->state);
+    data.setMessage(dto->message);
 
-    // µ÷ÓÃDAO²ãÖ´ÐÐÉóºË
+    // è°ƒç”¨DAOå±‚æ‰§è¡Œæ›´æ–°
     RefundAndAuditDAO dao;
-    if (dao.auditPayment(data, dto->record_id) > 0) {
+    if (dao.auditPayment(data, dto->fee_id) > 0) {
         vo->code = 10000;
         vo->message = "success";
     }
@@ -83,43 +64,43 @@ StringJsonVO::Wrapper RefundAndAuditService::auditFee(const AuditFeeDTO::Wrapper
 
 StringJsonVO::Wrapper RefundAndAuditService::batchAudit(const BatchAuditDTO::Wrapper& dto)
 {
-    // ´´½¨·µ»Ø¶ÔÏó
+    // å®šä¹‰è¿”å›žå¯¹è±¡
     auto vo = StringJsonVO::createShared();
 
-    // ²ÎÊýÐ£Ñé
-    if (!dto->record_ids || dto->record_ids->empty() || !dto->audit_status) {
+    // å‚æ•°æ ¡éªŒ
+    if (!dto->record_ids || dto->record_ids->empty() || !dto->state) {
         vo->code = 400;
         vo->message = "empty";
         return vo;
     }
 
-    // ×é×°DOÊý¾Ý
+    // å°è£…DOæ•°æ®
     AuditFeeDO data;
-    data.setAuditStatus(dto->audit_status);
-    data.setAuditReason(dto->audit_reason);
+    data.setState(dto->state);
+    data.setMessage(dto->msg);
 
-    // ´´½¨DAO¶ÔÏó²¢¿ªÆôÊÂÎñ
+    // åˆ›å»ºDAOå¯¹è±¡å¹¶å¼€å¯äº‹åŠ¡
     RefundAndAuditDAO dao;
     dao.getSqlSession()->beginTransaction();
 
-    // Ñ­»·Ö´ÐÐÅúÁ¿ÉóºË
+    // å¾ªçŽ¯æ‰§è¡Œæ•°æ®æ’å…¥
     int rows = 0;
     for (auto one : *dto->record_ids.get())
     {
         rows += dao.auditBatch(data, one->c_str());
     }
 
-    // ÅÐ¶ÏÊÇ·ñÈ«²¿¸üÐÂ³É¹¦
+    // åˆ¤æ–­æ˜¯å¦å…¨éƒ¨æ‰§è¡ŒæˆåŠŸ
     if (rows == dto->record_ids->size())
     {
-        // Ìá½»ÊÂÎñ
+        // æäº¤äº‹åŠ¡
         dao.getSqlSession()->commitTransaction();
         vo->code = 10000;
         vo->message = "success";
     }
     else
     {
-        // »Ø¹öÊÂÎñ
+        // å›žæ»šäº‹åŠ¡
         dao.getSqlSession()->rollbackTransaction();
         vo->code = 400;
         vo->message = "fail";

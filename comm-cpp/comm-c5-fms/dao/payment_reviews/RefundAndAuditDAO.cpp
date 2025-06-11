@@ -3,44 +3,92 @@
 #include "RefundAndAuditMapper.h"
 #include <sstream>
 #include <iostream>
+#include "../../domain/GlobalInclude.h"
+#include "id/SnowFlake.h"
+#include "../../domain/dto/payment_reviews/RefundAndAuditDTO.h"
 
-int RefundAndAuditDAO::insert(const ApplyRefundDO& obj) {
-    // 直接构建完整的SQL语句
+PtrApplyRefundDO RefundAndAuditDAO::getPayFeeDetail(const string& feeId) {
     stringstream ss;
-    ss << "INSERT INTO return_pay_fee(fee_id, cycles, receivable_amount, received_amount, pay_time, reason) VALUES('"
-        << obj.getCaid() << "', "
-        << obj.getCycles() << ", "
-        << obj.getExpectedAmount() << ", "
-        << obj.getPaidAmount() << ", '"
-        << obj.getTime() << "', '"
-        << obj.getReason() << "')";
+    ss << "SELECT pf.fee_id, pf.community_id, pf.b_id, pf.config_id, pf.fee_type_cd, "
+        << "pfd.detail_id, pfd.cycles, pfd.receivable_amount, pfd.received_amount, pfd.prime_rate, "
+        << "pfd.remark, pfd.state, pf.status_cd, pfd.create_time, pfd.create_time as pay_time "
+        << "FROM pay_fee pf "
+        << "LEFT JOIN pay_fee_detail pfd ON pf.fee_id = pfd.fee_id "
+        << "WHERE pf.fee_id = '" << feeId << "'";
 
-    // 执行不带参数的SQL
-    return sqlSession->executeUpdate(ss.str(), "");
+    PtrApplyRefundMapper mapper;
+    string sql = ss.str();
+    auto result = sqlSession->executeQuery<PtrApplyRefundDO, PtrApplyRefundMapper>(sql, mapper);
+    if (result.empty()) {
+        return nullptr;
+    }
+    return result.front();
 }
 
-//int RefundAndAuditDAO::auditPayment(const AuditFeeDO& obj, const string& recordId) {
-//    string sql = "UPDATE pay_fee_audit \
-//                 SET state = ?, message = ? \
-//                 WHERE audit_id = ?";
-//    return sqlSession->executeUpdate(sql, "%s%s%s",
-//        obj.getAuditStatus().c_str(), obj.getAuditReason().c_str(), recordId);
-//}
+int RefundAndAuditDAO::insert(const ApplyRefundDO& obj) {
+    // 鑾峰彇鏀粯璐圭敤璇︽儏
+    auto payFeeDetail = getPayFeeDetail(obj.getFee_id());
+    if (!payFeeDetail) {
+        return 0;
+    }
+
+    // 鐢熸垚杩斿洖璐圭敤ID
+    SnowFlake sf(1, 1);
+    string returnFeeId = to_string(sf.nextId());
+
+    // 鐢熸垚SQL璇彞
+    stringstream ss;
+    ss << "INSERT INTO return_pay_fee("
+        << "return_fee_id, community_id, b_id, config_id, fee_id, fee_type_cd, "
+        << "detail_id, cycles, receivable_amount, received_amount, prime_rate, "
+        << "remark, state, status_cd, create_time, pay_time, reason, "
+        << "apply_person_id, apply_person_name) VALUES('"
+        << returnFeeId << "', '"
+        << payFeeDetail->getCommunity_id() << "', '"
+        << payFeeDetail->getB_id() << "', '"
+        << payFeeDetail->getConfig_id() << "', '"
+        << obj.getFee_id() << "', '"
+        << payFeeDetail->getFee_type_cd() << "', '"
+        << payFeeDetail->getDetail_id() << "', "
+        << payFeeDetail->getCycles() << ", "
+        << payFeeDetail->getReceivable_amount() << ", "
+        << payFeeDetail->getReceived_amount() << ", '"
+        << payFeeDetail->getPrime_rate() << "', '"
+        << payFeeDetail->getRemark() << "', '"
+        << "1000" << "', '" // 鍒濆鐘舵�佷负1000
+        << "0" << "', '" // 澶勭悊鐘舵�佷负0
+        << payFeeDetail->getCreate_time() << "', '"
+        << payFeeDetail->getPay_time() << "', '"
+        << obj.getReason() << "', '"
+        << obj.getApply_person_id() << "', '"
+        << obj.getApply_person_name() << "')";
+
+    // 鎵ц鏇存柊SQL
+    return sqlSession->executeUpdate(ss.str());
+}
+
 int RefundAndAuditDAO::auditPayment(const AuditFeeDO& obj, const string& recordId) {
     stringstream ss;
-    ss << "UPDATE pay_fee_audit SET state = '" << obj.getAuditStatus()
-        << "', message = '" << obj.getAuditReason()
-        << "' WHERE audit_id = '" << recordId << "'";
+    ss << "UPDATE pay_fee_audit SET state = '" << obj.getState()
+        << "', message = '" << obj.getMessage()
+        << "', audit_user_id = '" << obj.getAudit_user_id()
+        << "', audit_user_name = '" << obj.getAudit_user_name()
+        << "', create_time = '" << obj.getCreate_time()
+        << "', status_cd = '" << obj.getStatus_cd()
+        << "' WHERE fee_id = '" << recordId << "'";
 
-    return sqlSession->executeUpdate(ss.str(), "");
+    return sqlSession->executeUpdate(ss.str());
 }
 
 int RefundAndAuditDAO::auditBatch(const AuditFeeDO& obj, const string& recordId) {
-    string sql = "UPDATE pay_fee_batch \
-                 SET state = ?, msg = ? \
-                 WHERE batch_id = ?";
-    return sqlSession->executeUpdate(sql, "%s%s%s",
-        obj.getAuditStatus(),
-        obj.getAuditReason(),
-        recordId);
+    stringstream ss;
+    ss << "UPDATE pay_fee_batch SET state = '" << obj.getState()
+        << "', msg = '" << obj.getMessage()
+        << "', audit_user_id = '" << obj.getAudit_user_id()
+        << "', audit_user_name = '" << obj.getAudit_user_name()
+        << "', create_time = '" << obj.getCreate_time()
+        << "', status_cd = '" << obj.getStatus_cd()
+        << "' WHERE batch_id = '" << recordId << "'";
+
+    return sqlSession->executeUpdate(ss.str());
 }

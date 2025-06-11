@@ -1,4 +1,4 @@
-/*
+ï»¿/*
  Copyright Zero One Star. All rights reserved.
 
  @Author: awei
@@ -21,29 +21,29 @@
 #include "RefundAndAuditController.h"
 #include "../../service/payment_reviews/RefundAndAuditService.h"
 
-// ÉêÇëÍË·Ñ
+// é€€æ¬¾ç”³è¯·æ¥å£
 StringJsonVO::Wrapper RefundAndAuditController::execAddApply(const ApplyRefundDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-    // ´´½¨·şÎñ¶ÔÏó
+    // åˆ›å»ºæœåŠ¡å¯¹è±¡
     RefundAndAuditService service;
-    // µ÷ÓÃ·şÎñÖ´ĞĞÒµÎñ
+    // è°ƒç”¨æ–¹æ³•æ‰§è¡Œé€€æ¬¾ç”³è¯·ä¸šåŠ¡
     return service.applyRefund(dto);
 }
 
-// ÅúÁ¿ÉóºË
+// æ‰¹é‡å®¡æ ¸æ¥å£
 StringJsonVO::Wrapper RefundAndAuditController::execQueryBatch(const BatchAuditDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-    // ´´½¨·şÎñ¶ÔÏó
+    // åˆ›å»ºæœåŠ¡å¯¹è±¡
     RefundAndAuditService service;
-    // µ÷ÓÃ·şÎñÖ´ĞĞÒµÎñ
+    // è°ƒç”¨æ–¹æ³•æ‰§è¡Œæ‰¹é‡å®¡æ ¸ä¸šåŠ¡
     return service.batchAudit(dto);
 }
 
-// ÉóºË·ÑÓÃ
+// è´¹ç”¨å®¡æ ¸æ¥å£
 StringJsonVO::Wrapper RefundAndAuditController::execModifyAudit(const AuditFeeDTO::Wrapper& dto, const PayloadDTO& payload)
 {
-    // ´´½¨·şÎñ¶ÔÏó
+    // åˆ›å»ºæœåŠ¡å¯¹è±¡
     RefundAndAuditService service;
-    // µ÷ÓÃ·şÎñÖ´ĞĞÒµÎñ
+    // è°ƒç”¨æ–¹æ³•æ‰§è¡Œè´¹ç”¨å®¡æ ¸ä¸šåŠ¡
     return service.auditFee(dto);
 }

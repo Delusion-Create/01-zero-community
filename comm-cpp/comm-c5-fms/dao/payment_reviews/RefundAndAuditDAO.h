@@ -30,9 +30,11 @@ class RefundAndAuditDAO : public BaseDAO
 public:
     // 插入退费申请记录
     int insert(const ApplyRefundDO& obj);
-    // 审核单条缴费记录
+    // 审核单个缴费记录
     int auditPayment(const AuditFeeDO& obj, const string& recordId);
-    // 单条批量审核记录
+    // 审核批量缴费记录
     int auditBatch(const AuditFeeDO& obj, const string& recordId);
+    // 获取支付费用详情
+    PtrApplyRefundDO getPayFeeDetail(const string& feeId);
 };
 #endif
