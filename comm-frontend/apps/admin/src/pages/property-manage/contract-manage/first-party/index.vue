@@ -9,6 +9,7 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
+import AddForm from "./components/addForm.vue";
 
 
 interface 业务受理_列表数据 {
@@ -175,7 +176,7 @@ function onBaseClick() {
 function addPeopeleClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加审核人员"), 
+		contentRenderer: () =>  h(AddForm), 
 	});
 }
 
@@ -200,7 +201,7 @@ function addPeopeleClick() {
 				>
 		
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="addPeopeleClick"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>

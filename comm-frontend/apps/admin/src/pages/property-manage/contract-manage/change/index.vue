@@ -9,6 +9,13 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
+import { defaultAddDialogParams } from "@/config/constant";
+import { useDoBeforeClose } from "@/composables/use-dialog-do-before-close";
+
+import { type AddFormProps, defaultForm } from "./components/addForm";
+import AddForm from "./components/addForm.vue";
+
+const AddFormInstance = ref<InstanceType<typeof AddForm> | null>(null);
 
 interface 业务受理_列表数据 {
     合同名称: string;
@@ -246,9 +253,69 @@ async function handleSearch() {
 }
 
 function onBaseClick() {
+	/** 弹框标题 */
+	const title = "合同变更";
+
+	/** 表单组件需要的props */
+	const formProps: AddFormProps = {
+		form: cloneDeep(defaultForm),
+		defaultValues: cloneDeep(defaultForm),
+	};
+
+	/** 根据不同模式下 变化的表单默认重置对象 */
+	const defaultValues = formProps.defaultValues;
+
 	addDialog({
-		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加合同类型"), 
+		...defaultAddDialogParams,
+		title,
+		props: formProps,
+
+		contentRenderer: () =>
+			h(AddForm, {
+				ref: AddFormInstance,
+				...formProps,
+			}),
+
+		async doBeforeClose({ options, index }) {
+			const formComputed = AddFormInstance.value.formComputed;
+			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+		},
+
+		footerButtons: [
+			{
+				label: transformI18n($t("common.buttons.cancel")),
+				type: "info",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					const formComputed = AddFormInstance.value.formComputed;
+					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.reset")),
+				type: "warning",
+				btnClick: ({ dialog: { options, index }, button }) => {
+					// 手动重置表单
+					AddFormInstance.value.plusFormInstance.handleReset();
+				},
+			},
+
+			{
+				label: transformI18n($t("common.buttons.submit")),
+				type: "success",
+				btnClick: async ({ dialog: { options, index }, button }) => {
+					// 提交表单时 校验
+					const res = await AddFormInstance.value.plusFormInstance.handleSubmit();
+					if (res) {
+						button.btn.loading = true;
+						// 模拟异步操作
+						await sleep(1300);
+						button.btn.loading = false;
+						closeDialog(options, index);
+					}
+				},
+			},
+		],
 	});
 }
 
@@ -276,7 +343,7 @@ function onBaseClick() {
 				>
 		
 					<template #operation="{ row }">
-						<ElButton type="warning"> {{ transformI18n($t("property-manage_contract-manage.contract-change.details")) }} </ElButton>
+						<ElButton type="warning" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.contract-change.details")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("property-manage_contract-manage.contract-change.cencel")) }} </ElButton>
 					</template>
 				</PureTable>
