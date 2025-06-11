@@ -11,6 +11,8 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
+import { transformI18n } from "@/plugins/i18n";
+import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 
 const router = useRouter();
 </script>
@@ -18,7 +20,9 @@ const router = useRouter();
 <template>
 	<section class="index-root">
 		<h2>管理小区 详情页</h2>
-		<ElButton> </ElButton>
+		<ElButton type="warning" :icon="useRenderIcon('tdesign:rollback')" @click="() => router.back()">
+			{{ transformI18n($t("common.buttons.back")) }}
+		</ElButton>
 	</section>
 </template>
 
