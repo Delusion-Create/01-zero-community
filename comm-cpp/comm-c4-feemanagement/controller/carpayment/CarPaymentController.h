@@ -76,7 +76,7 @@ public:
 		API_DEF_ADD_AUTH();
 		API_DEF_ADD_RSP_JSON_WRAPPER(StringJsonVO);
 	}
-	ENDPOINT("DELETE", "/c4-carpayment/remove-carpayment", removeCarPayment, BODY_DTO(CarPaymentDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT("DELETE", "/c4-carpayment/remove-carpayment", removeCarPayment, BODY_DTO(CarPaymentDeleteDTO::Wrapper, dto), API_HANDLER_AUTH_PARAME) {
 		API_HANDLER_RESP_VO(execRemoveCarPayment(dto, authObject->getPayload()));
 	}
 
@@ -163,7 +163,7 @@ private:
 	//StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
 	//ListJsonVO<String>::Wrapper execRemoveCarPayment(const List<String>& ids);
 	// 3.3 演示删除数据
-	StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
+	StringJsonVO::Wrapper execRemoveCarPayment(const CarPaymentDeleteDTO::Wrapper& dto, const PayloadDTO& payload);
 	// 3.3 演示缴费数据
 	StringJsonVO::Wrapper execPayCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload);
 

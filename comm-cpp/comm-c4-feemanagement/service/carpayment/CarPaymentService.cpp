@@ -703,7 +703,7 @@ bool CarPaymentService::removeData(const oatpp::List<oatpp::String>& ids)
     return false;
 }*/
 
-int CarPaymentService::removeData(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload) {
+int CarPaymentService::removeData(const CarPaymentDeleteDTO::Wrapper& dto, const PayloadDTO& payload) {
     CarPaymentDAO dao;
     Pay_FeeDO DO;
     ZO_STAR_DOMAIN_DTO_TO_DO(DO, dto,
