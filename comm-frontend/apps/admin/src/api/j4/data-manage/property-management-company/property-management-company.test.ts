@@ -1,140 +1,173 @@
-import { it } from "vitest";
-import { addPropertyCompany, addJoinCommunity, getCompanyList, getJoinCommunityList, modifyPropertyCompany, quitJoinCommunity, resetCompanyPassword, deleteCompany } from "./property-management-company";
+import { describe, it } from "vitest";
+import { printFormat } from "@ruan-cat/utils";
 
-it("添加物业公司", async () => {
-  const { execute, data } = addPropertyCompany({
-    onSuccess(data) {
-      console.warn("添加物业公司成功", data);
-    },
-    onError(error) {},
-  });
+import {
+	addPropertyCompany,
+	addJoinCommunity,
+	getCompanyList,
+	getJoinCommunityList,
+	modifyPropertyCompany,
+	quitJoinCommunity,
+	resetCompanyPassword,
+	deleteCompany,
+} from "./property-management-company";
 
-  await execute({
-    data: {
-      address: "王者峡谷",
-      createDate: "2023-01-01",
-      nearbyLandmarks: "狮子头",
-      storeName: "坤坤物业",
-      tel: "111111111",
-      userName: "111111111",
-    },
-  });
-});
+describe("物业公司管理接口测试", () => {
+	describe("物业公司基础信息管理", () => {
+		it("添加物业公司", async () => {
+			const { execute, data } = addPropertyCompany({
+				onSuccess(data) {
+					console.warn("添加物业公司成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("添加物业公司失败", printFormat(error));
+				},
+			});
 
-it("加入小区", async () => {
-  const { execute, data } = addJoinCommunity({
-    onSuccess(data) {
-      console.warn("加入小区成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				data: {
+					address: "王者峡谷",
+					createDate: "2023-01-01",
+					nearbyLandmarks: "狮子头",
+					storeName: "坤坤物业",
+					tel: "111111111",
+					userName: "111111111",
+				},
+			});
+		});
 
-  await execute({
-    data: {
-      communityId: "2022092200930358",
-      communityName: "YF小区",
-      menuGroups: [
-        {
-          name: "报表管理",
-          statusCd: "0",
-        },
-      ],
-    },
-  });
-});
+		it("修改物业公司信息", async () => {
+			const { execute, data } = modifyPropertyCompany({
+				onSuccess(data) {
+					console.warn("修改物业公司成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("修改物业公司失败", printFormat(error));
+				},
+			});
 
-it("获取物业公司列表", async () => {
-  const { execute, data } = getCompanyList({
-    onSuccess(data) {
-      console.warn("获取物业公司列表成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				url: "/j4-datamanager/modifyCompany/102025051526950478",
+				data: {
+					address: "王者峡谷",
+					createDate: "2023-01-01",
+					nearbyLandmarks: "狮子头",
+					storeName: "坤坤物业",
+					tel: "111111111",
+					userName: "111111111",
+				},
+			});
+		});
 
-  await execute({
-    data: {
-      pageIndex: 1,
-      pageSize: 10,
-      storeName: "坤坤物业",
-      tel: "111111111",
-    },
-  });
-});
+		it("获取物业公司列表", async () => {
+			const { execute, data } = getCompanyList({
+				onSuccess(data) {
+					console.warn("获取物业公司列表成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("获取物业公司列表失败", printFormat(error));
+				},
+			});
 
-it("获取加入小区列表", async () => {
-  const { execute, data } = getJoinCommunityList({
-    onSuccess(data) {
-      console.warn("获取加入小区列表成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				data: {
+					pageIndex: 1,
+					pageSize: 10,
+					storeName: "坤坤物业",
+					tel: "111111111",
+				},
+			});
+		});
 
-  await execute({
-    data: {
-      communityMemberId: "10202305221014333605000192",
-      pageIndex: 1,
-      pageSize: 10,
-      communityName: "YF小区",
-    },
-  });
-});
+		it("删除物业公司", async () => {
+			const { execute, data } = deleteCompany({
+				onSuccess(data) {
+					console.warn("删除物业公司成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("删除物业公司失败", printFormat(error));
+				},
+			});
 
-it("修改物业公司", async () => {
-  const { execute, data } = modifyPropertyCompany({
-    onSuccess(data) {
-      console.warn("修改物业公司成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				url: "/j4-datamanager/updateCompany/102025051526950478",
+			});
+		});
 
-  await execute({
-    url: "/j4-datamanager/modifyCompany/102025051526950478",
-    data: {
-      address: "王者峡谷",
-      createDate: "2023-01-01",
-      nearbyLandmarks: "狮子头",
-      storeName: "坤坤物业",
-      tel: "111111111",
-      userName: "111111111",
-    },
-  });
-});
+		it("重置物业公司密码", async () => {
+			const { execute, data } = resetCompanyPassword({
+				onSuccess(data) {
+					console.warn("重置物业公司密码成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("重置物业公司密码失败", printFormat(error));
+				},
+			});
 
-it("退出小区", async () => {
-  const { execute, data } = quitJoinCommunity({
-    onSuccess(data) {
-      console.warn("退出小区成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				url: "/j4-datamanager/resetCompanyPassword/102025051526950478",
+			});
+		});
+	});
 
-  await execute({
-    url: "/j4-datamanager/quitJoinCommunity/2022092200930358",
-  });
-});
+	describe("物业公司小区管理", () => {
+		it("加入小区", async () => {
+			const { execute, data } = addJoinCommunity({
+				onSuccess(data) {
+					console.warn("加入小区成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("加入小区失败", printFormat(error));
+				},
+			});
 
-it("重置物业公司密码", async () => {
-  const { execute, data } = resetCompanyPassword({
-    onSuccess(data) {
-      console.warn("重置物业公司密码成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				data: {
+					communityId: "2022092200930358",
+					communityName: "YF小区",
+					menuGroups: [
+						{
+							name: "报表管理",
+							statusCd: "0",
+						},
+					],
+				},
+			});
+		});
 
-  await execute({
-    url: "/j4-datamanager/resetCompanyPassword/102025051526950478",
-  });
-});
+		it("获取加入小区列表", async () => {
+			const { execute, data } = getJoinCommunityList({
+				onSuccess(data) {
+					console.warn("获取加入小区列表成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("获取加入小区列表失败", printFormat(error));
+				},
+			});
 
-it("删除物业公司", async () => {
-  const { execute, data } = deleteCompany({
-    onSuccess(data) {
-      console.warn("删除物业公司成功", data);
-    },
-    onError(error) {},
-  });
+			await execute({
+				data: {
+					communityMemberId: "10202305221014333605000192",
+					pageIndex: 1,
+					pageSize: 10,
+					communityName: "YF小区",
+				},
+			});
+		});
 
-  await execute({
-    url: "/j4-datamanager/updateCompany/102025051526950478",
-  });
+		it("退出小区", async () => {
+			const { execute, data } = quitJoinCommunity({
+				onSuccess(data) {
+					console.warn("退出小区成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("退出小区失败", printFormat(error));
+				},
+			});
+
+			await execute({
+				url: "/j4-datamanager/quitJoinCommunity/2022092200930358",
+			});
+		});
+	});
 });
