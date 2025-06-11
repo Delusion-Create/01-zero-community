@@ -1,6 +1,7 @@
 package com.zeroone.star.project.vo.j7.parkmanage.ownervehicle;
 
 import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -12,19 +13,26 @@ public class OwnerCarInfoVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String carNum;//车牌号
+    @ApiModelProperty(value = "车牌号", example = "渝A12112")
+    private String carNum;
 
-    private String memberCarNum;//成员车辆统计
+    @ApiModelProperty(value = "成员车辆统计", example = "2")
+    private String memberCarNum;
 
-    private String unitId;//单元ID
+    @ApiModelProperty(value = "单元ID", example = "1")
+    private String unitId;
 
-    private String layer;//层数
+    @ApiModelProperty(value = "层数", example = "1")
+    private String layer;
 
-    private String roomNum;//房屋编号
+    @ApiModelProperty(value = "房屋编号", example = "1001")
+    private String roomNum;
 
+    @ApiModelProperty(value = "车牌类型 H 月租车，S 出售车，I 内部车，NM 免费车", example = "H")
     private String leaseType;//车牌类型
 
-    private String carType;//车辆类型
+    @ApiModelProperty(value = "9901 家用小汽车，9902 客车，9903 货车，9904 电动车，9905 三轮车，9906 信用期车辆", example = "1001")
+    private String carType;
 
     private String carColor;//车颜色
 
