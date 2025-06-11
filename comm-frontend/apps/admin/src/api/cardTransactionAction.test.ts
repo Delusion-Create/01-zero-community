@@ -8,4 +8,4 @@ describe("queryCardTransactionAction", () => {
     await execute();
     console.warn("queryCardTransactionAction data:", JSON.stringify(data, null, 2));
   });
-}); 
+});
