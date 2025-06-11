@@ -151,6 +151,69 @@ const columns = ref<TableColumnList>([
 	// 	slot: "operation",
 	// },
 ]);
+interface 报表管理_实收明细_VO {
+	房屋编号?: string;
+	业主名称?: string;
+	手机号?: string;
+}
+/**
+ * 表格搜索栏 双向绑定的变量 原本的数据
+ * @description
+ * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
+ */
+const plusSearchModelRef: FieldValues & 报表管理_实收明细_VO = {
+	房屋编号: "",
+	业主名称: "",
+	手机号: "",
+};
+
+/** 表格搜索栏 重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/**
+ * 表格搜索栏组件 表单配置
+ * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
+ */
+
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	//房屋编号
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.houseNumber")),
+		prop: "房屋编号",
+		valueType: "input",
+	},
+	//业主名称
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
+		prop: "业主名称",
+		valueType: "input",
+	},
+	//手机号
+	{
+		label: transformI18n($t("propertyManage_reportManage.report.phoneNumber")),
+		prop: "手机号",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件 配置  */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 3,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+async function handleSearch() {
+	console.log("搜索");
+}
 
 /** 分页配置 */
 const pagination = ref<PaginationProps>({
@@ -191,6 +254,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 
 <template>
 	<section class="index-root">
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
 		<!-- {{ plusSearchModel }} -->
 		<PureTableBar :="pureTableBarProps">
 			<template #buttons>

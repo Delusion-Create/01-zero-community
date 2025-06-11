@@ -9,6 +9,9 @@ definePage({
 import { ref, computed, watch } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { title } from "process";
+import { totalmem } from "os";
+
+const realTotal = ref<number>(0); // 总实收
 
 interface 报表管理_实收统计 {
 	楼栋: string;
@@ -214,7 +217,7 @@ const pureTableBarProps = ref<PureTableBarProps>({
 					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				/>
-				总实收:114514
+				<div>总实收 : {{ realTotal }} 元</div>
 			</template>
 		</PureTableBar>
 	</section>

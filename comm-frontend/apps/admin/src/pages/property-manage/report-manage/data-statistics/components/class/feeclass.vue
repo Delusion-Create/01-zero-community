@@ -5,6 +5,7 @@
 			<div class="title">{{ item.title }}</div>
 			<div class="value">{{ item.value }}</div>
 		</div>
+		<div class="null"></div>
 	</div>
 </template>
 
@@ -61,5 +62,9 @@ h3.title {
 .value {
 	font-size: 16px;
 	margin-top: 5px;
+}
+.null {
+	width: auto;
+	height: 130px;
 }
 </style>
