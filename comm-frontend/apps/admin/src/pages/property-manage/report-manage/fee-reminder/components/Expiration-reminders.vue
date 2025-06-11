@@ -98,37 +98,33 @@ const pureTableProps = ref<PureTableProps>({
 	pagination: pagination.value,
 });
 
-
 // 表格操作栏组件配置
 const pureTableBarProps = ref<PureTableBarProps>({
 	title: "预缴费提醒",
-	columns: columns.value
+	columns: columns.value,
 });
-
 </script>
 
 <template>
 	<section class="index-root">
-
 		<!-- {{ plusSearchModel }} -->
-				<PureTableBar :="pureTableBarProps">
-					<template #buttons>
-						<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
-					</template>
+		<PureTableBar :="pureTableBarProps">
+			<template #buttons>
+				<ElButton type="primary"> {{ transformI18n($t("propertyManage_reportManage.report.derived")) }} </ElButton>
+			</template>
 
-					<template #default="{ size, dynamicColumns }">
-						<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-						<PureTable
-							:="pureTableProps"
-							:columns="dynamicColumns"
-							:size="size"
-							@page-size-change="handlePageSizeChange"
-							@page-current-change="handleCurrentPageChange"
-						/>
-						温馨提示：此表反馈7天内开始缴费的费用
-					</template>
-				</PureTableBar>
-
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				/>
+				温馨提示：此表反馈7天内开始缴费的费用
+			</template>
+		</PureTableBar>
 	</section>
 </template>
 

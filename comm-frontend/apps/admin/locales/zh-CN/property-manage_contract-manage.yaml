@@ -38,7 +38,7 @@ contract-change:
   details: 明细
   cencel: 取消
   subjectChange: 主体变更
-  termadjustment : 租期调整
+  termadjustment: 租期调整
   assetchange: 资产变更
 
 # 到期合同

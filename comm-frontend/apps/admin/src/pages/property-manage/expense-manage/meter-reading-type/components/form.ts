@@ -1,13 +1,13 @@
 // 警告 这里仅为了演示 实际上的业务类型应该都来自于 api 目录内
 export interface 抄表类型_VO {
-  名称: string;
-  说明: string;
+	名称: string;
+	说明: string;
 }
 
 /** 默认表单 @description 对外导出用于其他场景使用 */
 export const defaultForm: 抄表类型_VO = {
-  名称:"",
-  说明:"",
+	名称: "",
+	说明: "",
 };
 
 /**

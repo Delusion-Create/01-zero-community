@@ -48,7 +48,7 @@ const emit = defineEmits<{
 const handleSubmit = async () => {
 	const formInstance = plusFormInstance.value;
 	if (!formInstance) return;
-	
+
 	// await formInstance.validate();
 	emit("submit");
 };
@@ -57,7 +57,7 @@ const handleSubmit = async () => {
 const handleReset = () => {
 	const formInstance = plusFormInstance.value;
 	if (!formInstance) return;
-	
+
 	// formInstance.resetFields();
 	emit("reset");
 };
@@ -290,7 +290,7 @@ defineExpose({
 			:rules="plusFormRules"
 			:grid="{ cols: 24 }"
 		/>
-		
+
 		<div class="form-footer">
 			<ElButton @click="handleClose">关闭</ElButton>
 			<ElButton @click="handleReset">重置</ElButton>

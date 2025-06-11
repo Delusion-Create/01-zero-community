@@ -10,7 +10,7 @@ import { ref, computed, watch, h } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
 import AddForm from "./components/addForm.vue";
-import { 合同草稿表单_VO , type AddFormProps, defaultForm } from "./components/addForm";
+import { 合同草稿表单_VO, type AddFormProps, defaultForm } from "./components/addForm";
 
 const AddFormInstance = ref<InstanceType<typeof AddForm> | null>(null);
 
@@ -47,70 +47,69 @@ const tableData = ref<业务受理_列表数据[]>(
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
-    {
-        label: "合同名称",
-        prop: "合同名称",
-        width: 90,
-        fixed: true,
-    },
-    {
-        label: "合同编号",
-        prop: "合同编号",
-        width: 90,
-    },
-    {
-        label: "父合同编号",
-        prop: "父合同编号",
-        width: 100,
-    },
-    {
-        label: "合同类型",
-        prop: "合同类型",
-        width: 90,
-    },
-    {
-        label: "经办人",
-        prop: "经办人",
-        width: 70,
-    },
-    {
-        label: "合同金额",
-        prop: "合同金额",
-        width: 90,
-        align: 'right',
-    },
-    {
-        label: "开始时间",
-        prop: "开始时间",
-        width: 90,
-    },
-    {
-        label: "结束时间",
-        prop: "结束时间",
-        width: 90,
-    },
-    {
-        label: "状态",
-        prop: "状态",
-        width: 65,
-        formatter: (row: 业务受理_列表数据) => {
-            const statusMap = {
-                '草稿': '<span class="text-gray-500">草稿</span>',
-                '审批中': '<span class="text-blue-500">审批中</span>',
-                '已生效': '<span class="text-green-500">已生效</span>',
-                '已终止': '<span class="text-red-500">已终止</span>',
-            };
-            return statusMap[row.状态] || row.状态;
-        },
-    },
-    {
-        label: transformI18n($t("common.table.operation")),
-        minWidth: 230,
-        fixed: "right",
-        slot: "operation",
-    },
-]);    
-
+	{
+		label: "合同名称",
+		prop: "合同名称",
+		width: 90,
+		fixed: true,
+	},
+	{
+		label: "合同编号",
+		prop: "合同编号",
+		width: 90,
+	},
+	{
+		label: "父合同编号",
+		prop: "父合同编号",
+		width: 100,
+	},
+	{
+		label: "合同类型",
+		prop: "合同类型",
+		width: 90,
+	},
+	{
+		label: "经办人",
+		prop: "经办人",
+		width: 70,
+	},
+	{
+		label: "合同金额",
+		prop: "合同金额",
+		width: 90,
+		align: "right",
+	},
+	{
+		label: "开始时间",
+		prop: "开始时间",
+		width: 90,
+	},
+	{
+		label: "结束时间",
+		prop: "结束时间",
+		width: 90,
+	},
+	{
+		label: "状态",
+		prop: "状态",
+		width: 65,
+		formatter: (row: 业务受理_列表数据) => {
+			const statusMap = {
+				草稿: '<span class="text-gray-500">草稿</span>',
+				审批中: '<span class="text-blue-500">审批中</span>',
+				已生效: '<span class="text-green-500">已生效</span>',
+				已终止: '<span class="text-red-500">已终止</span>',
+			};
+			return statusMap[row.状态] || row.状态;
+		},
+	},
+	{
+		label: transformI18n($t("common.table.operation")),
+		minWidth: 230,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
 
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
@@ -135,7 +134,7 @@ interface 合同类型_列表查询_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 合同类型_列表查询_VO = {
-	合同名称:"" ,
+	合同名称: "",
 	输入合同编号: "",
 	选择合同类型: "",
 };
@@ -157,7 +156,7 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		prop: "合同名称",
 		valueType: "input",
 	},
-	
+
 	{
 		label: "输入合同编号",
 		prop: "输入合同编号",
@@ -234,7 +233,6 @@ const formData = ref<合同草稿表单_VO>(cloneDeep(defaultForm));
 // 对话框索引，用于关闭对话框
 let dialogIndex = -1;
 
-
 // 处理表单提交
 function handleFormSubmit() {
 	console.log("提交表单数据:", formData.value);
@@ -249,8 +247,7 @@ function handleFormReset() {
 }
 
 // 处理表单关闭
-function handleFormClose() {
-}
+function handleFormClose() {}
 
 // 编辑合同
 function handleEdit(row: 业务受理_列表数据) {
@@ -264,7 +261,7 @@ function handleEdit(row: 业务受理_列表数据) {
 		经办人: row.经办人,
 		合同金额: row.合同金额,
 		开始时间: row.开始时间,
-		结束时间: row.结束时间,		// 保留默认的合同附件数组
+		结束时间: row.结束时间, // 保留默认的合同附件数组
 		合同附件: cloneDeep(defaultForm.合同附件),
 	};
 }
@@ -272,7 +269,7 @@ function handleEdit(row: 业务受理_列表数据) {
 function addPeopeleClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加审核人员"), 
+		contentRenderer: () => h("p", "添加审核人员"),
 	});
 }
 
@@ -342,8 +339,6 @@ function onBaseClick() {
 		],
 	});
 }
-
-
 </script>
 
 <template>
@@ -354,19 +349,25 @@ function onBaseClick() {
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("property-manage_contract-manage.draft-contract.add")) }} </ElButton>
+				<ElButton type="primary" @click="onBaseClick">
+					{{ transformI18n($t("property-manage_contract-manage.draft-contract.add")) }}
+				</ElButton>
 			</template>
-			
+
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps":columns="dynamicColumns" :size="size"
-						@page-size-change="handlePageSizeChange"
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				>
-		
 					<template #operation="{ row }">
 						<ElButton type="warning" @click="onBaseClick"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="tag"> {{ transformI18n($t("property-manage_contract-manage.draft-contract.print")) }} </ElButton>
+						<ElButton type="tag">
+							{{ transformI18n($t("property-manage_contract-manage.draft-contract.print")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>

@@ -11,7 +11,6 @@ import { transformI18n } from "@/plugins/i18n";
 import { addDialog, closeDialog, updateDialog, closeAllDialog } from "@/components/ReDialog";
 import AddForm from "./components/addForm.vue";
 
-
 interface 业务受理_列表数据 {
 	甲方: string;
 	甲方联系人: string;
@@ -21,14 +20,14 @@ interface 业务受理_列表数据 {
 const tableDataItem: 业务受理_列表数据 = {
 	甲方: "甲方",
 	甲方联系人: "甲方联系人",
-	联系电话: "联系电话"
+	联系电话: "联系电话",
 };
 
 /** 表格数据 */
 const tableData = ref<业务受理_列表数据[]>(
 	Array(10)
-        .fill(null)
-        .map(() => ({ ...tableDataItem })),
+		.fill(null)
+		.map(() => ({ ...tableDataItem })),
 );
 
 /** 表格列配置 */
@@ -57,8 +56,6 @@ const columns = ref<TableColumnList>([
 	},
 ]);
 
-
-
 /** 表格操作栏组件 配置  */
 const pureTableBarProps = ref<PureTableBarProps>({
 	title: "合同甲方",
@@ -82,7 +79,7 @@ interface 合同类型_列表查询_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 合同类型_列表查询_VO = {
-	合同甲方:"" ,
+	合同甲方: "",
 	合同甲方联系人: "",
 	合同甲方联系电话: "",
 };
@@ -104,7 +101,7 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 		prop: "合同甲方",
 		valueType: "input",
 	},
-	
+
 	{
 		label: "合同甲方联系人",
 		prop: "合同甲方联系人",
@@ -168,18 +165,16 @@ async function handleSearch() {
 function onBaseClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () =>  h("p", "添加合同类型"), 
+		contentRenderer: () => h("p", "添加合同类型"),
 	});
 }
-
 
 function addPeopeleClick() {
 	addDialog({
 		title: "基础用法",
-		contentRenderer: () =>  h(AddForm), 
+		contentRenderer: () => h(AddForm),
 	});
 }
-
 </script>
 
 <template>
@@ -192,16 +187,20 @@ function addPeopeleClick() {
 			<template #buttons>
 				<ElButton type="primary" @click="onBaseClick"> {{ transformI18n($t("common.buttons.add")) }} </ElButton>
 			</template>
-			
+
 			<template #default="{ size, dynamicColumns }">
 				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable :="pureTableProps":columns="dynamicColumns" :size="size"
-						@page-size-change="handlePageSizeChange"
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
 					@page-current-change="handleCurrentPageChange"
 				>
-		
 					<template #operation="{ row }">
-						<ElButton type="warning" @click="addPeopeleClick"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="addPeopeleClick">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
