@@ -139,20 +139,16 @@ export function useGotoDetailsPage() {
 			// 3. 根据当前路由名称，从 getRouteInfo 函数内获取到需要使用的路由信息
 			const routeInfo = detailsPageRouterInfoStore.getRouteInfo(routeName as RouteRecordName);
 
+			consola.log("handleDetailPageBeforeEnter: 获取到的路由信息", routeInfo);
+
 			// 4. 根据传入的 to 参数，设置 to 参数的 meta.activePath 值
 			if (routeInfo?.meta?.activePath) {
 				to.meta.activePath = routeInfo.meta.activePath;
-
-				// 可以根据需要设置其他 meta 信息
-				if (routeInfo.meta.targetRouteName) {
-					to.meta.targetRouteName = routeInfo.meta.targetRouteName;
-				}
-				if (routeInfo.meta.timestamp) {
-					to.meta.timestamp = routeInfo.meta.timestamp;
-				}
 			} else {
 				console.warn(`handleDetailPageBeforeEnter: 未找到路由名称 "${routeName}" 的路由信息`);
 			}
+			// 无论成功与否 都要无条件合并其他元信息
+			merge(to.meta, routeInfo.meta);
 
 			// 5. 继续路由守卫流程
 			next();

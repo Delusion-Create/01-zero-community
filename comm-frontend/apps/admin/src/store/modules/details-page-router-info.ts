@@ -123,6 +123,7 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 
 	/**
 	 * 清空所有路由信息
+	 * TODO: 在退出登录 清空缓存 的地方，使用本函数实现信息清空
 	 */
 	function clearAllRouteInfo() {
 		routeInfoMap.value = {};

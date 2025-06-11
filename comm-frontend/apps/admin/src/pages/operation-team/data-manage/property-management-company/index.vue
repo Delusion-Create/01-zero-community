@@ -291,22 +291,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	});
 }
 
-const router = useRouter();
-
 const { gotoDetailPage } = useGotoDetailsPage();
 
 /** 跳转到 管理小区页面 */
 function gotoManageCommunityPage(row: 物业公司_列表数据) {
-	// const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
-	// const targetRoute = getRouteByName(name);
-	// targetRoute.meta.activePath = router.currentRoute.value.path;
-	// router.push({
-	// 	name,
-	// 	params: {
-	// 		id: row.编号,
-	// 	},
-	// });
-
 	gotoDetailPage({
 		name: "operation-team-data-manage--detail-page-manage-community-[id]",
 		params: {
@@ -314,16 +302,6 @@ function gotoManageCommunityPage(row: 物业公司_列表数据) {
 		},
 	});
 }
-
-/** 在路由离开前 根据特定路由设置mate信息 */
-// onBeforeRouteLeave((to, from) => {
-// 	if (to.name === "operation-team-data-manage--detail-page-manage-community-[id]") {
-// 		// 这里可以添加离开当前页面时的逻辑
-// 		// 设置返回路径
-// 		to.meta.activePath = from.path;
-// 		console.log("Leaving Property Management Company page ,to.meta", to.meta);
-// 	}
-// });
 </script>
 
 <template>
