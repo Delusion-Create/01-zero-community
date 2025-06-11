@@ -7,15 +7,14 @@ definePage({
 		icon: "f7:menu",
 	},
 	beforeEnter: (to, from, next) => {
-		console.log("beforeEnter to.name", to.name);
-		console.log("beforeEnter from.name", from.name);
-
-		to.meta.activePath = "/operation-team/data-manage/property-management-company";
-
-		const pureSetting = useSettingStoreHook();
-		consola.log("beforeEnter pureSetting", pureSetting);
-
-		return next();
+		// console.log("beforeEnter to.name", to.name);
+		// console.log("beforeEnter from.name", from.name);
+		// to.meta.activePath = "/operation-team/data-manage/property-management-company";
+		// const pureSetting = useSettingStoreHook();
+		// consola.log("beforeEnter pureSetting", pureSetting);
+		// return next();
+		const { handleDetailPageBeforeEnter } = useGotoDetailsPage();
+		handleDetailPageBeforeEnter(to, from, next);
 	},
 });
 

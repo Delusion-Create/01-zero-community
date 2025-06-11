@@ -28,6 +28,7 @@ export interface BeforeEnterParams {
  */
 export function useGotoDetailsPage() {
 	const router = useRouter();
+	const route = useRoute();
 	const detailsPageRouterInfoStore = useDetailsPageRouterInfoStoreHook();
 
 	/**
@@ -119,15 +120,21 @@ export function useGotoDetailsPage() {
 	) {
 		try {
 			// 1. 获取当前路由地址
-			const currentPath = to.path;
+			// const currentPath = to.path;
+			const currentPath = route.path;
+			consola.log(" ?? currentPath ", currentPath);
+			consola.log(" ?? route ", route);
 
 			// 2. 从存储中获取路由信息
 			const routeInfo = detailsPageRouterInfoStore.getRouteInfo(currentPath);
+			consola.log(" ?? routeInfo ", routeInfo);
 
 			// 3. 如果存在路由信息，设置 meta.activePath
 			if (routeInfo?.meta?.activePath) {
 				// 设置 to.meta.activePath 为前驱页地址
 				to.meta.activePath = routeInfo.meta.activePath;
+
+				consola.warn(" ?? to.meta.activePath ", to.meta.activePath);
 
 				// 可以根据需要设置其他 meta 信息
 				if (routeInfo.meta.targetRouteName) {

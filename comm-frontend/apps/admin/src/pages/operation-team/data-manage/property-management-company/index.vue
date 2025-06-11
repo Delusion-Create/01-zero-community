@@ -293,13 +293,22 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 const router = useRouter();
 
+const { gotoDetailPage } = useGotoDetailsPage();
+
 /** 跳转到 管理小区页面 */
 function gotoManageCommunityPage(row: 物业公司_列表数据) {
-	const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
+	// const name: RouteRecordName = "operation-team-data-manage--detail-page-manage-community-[id]";
 	// const targetRoute = getRouteByName(name);
 	// targetRoute.meta.activePath = router.currentRoute.value.path;
-	router.push({
-		name,
+	// router.push({
+	// 	name,
+	// 	params: {
+	// 		id: row.编号,
+	// 	},
+	// });
+
+	gotoDetailPage({
+		name: "operation-team-data-manage--detail-page-manage-community-[id]",
 		params: {
 			id: row.编号,
 		},

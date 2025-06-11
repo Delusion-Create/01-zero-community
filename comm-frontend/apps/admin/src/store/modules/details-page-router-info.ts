@@ -92,7 +92,9 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 			return null;
 		}
 
-		return routeInfoMap.value[key] || null;
+		// 直接从本地存储获取数据
+		const storedData = storageLocal().getItem<Record<string, RouteInfoData>>(STORAGE_KEY);
+		return storedData?.[key] || null;
 	}
 
 	/**
