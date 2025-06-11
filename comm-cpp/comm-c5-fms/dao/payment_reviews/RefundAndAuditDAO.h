@@ -28,13 +28,22 @@
 class RefundAndAuditDAO : public BaseDAO
 {
 public:
-    // ²åÈëÍË·ÑÉêÇë¼ÇÂ¼
+    // æ’å…¥é€€è´¹ç”³è¯·è®°å½•
     int insert(const ApplyRefundDO& obj);
-    // ÉóºËµ¥¸ö½É·Ñ¼ÇÂ¼
+    // å®¡æ ¸å•ä¸ªç¼´è´¹è®°å½•
     int auditPayment(const AuditFeeDO& obj, const string& recordId);
-    // ÉóºËÅúÁ¿½É·Ñ¼ÇÂ¼
+    // æ‰¹é‡å®¡æ ¸ç¼´è´¹è®°å½•
     int auditBatch(const AuditFeeDO& obj, const string& recordId);
-    // »ñÈ¡Ö§¸¶·ÑÓÃÏêÇé
+    // è·å–æ”¯ä»˜è´¹ç”¨è¯¦æƒ…
     PtrApplyRefundDO getPayFeeDetail(const string& feeId);
+    
+    // æ ¹æ®å®¡æ ¸IDè·å–è´¹ç”¨ID
+    string getFeeIdByAuditId(const string& auditId);
+    // æ ¹æ®è´¹ç”¨IDè·å–æ”¯ä»˜ä¿¡æ¯
+    PtrBatchAuditDO getPaymentInfoByFeeId(const string& feeId);
+    // æ’å…¥æ‰¹é‡å®¡æ ¸è®°å½•
+    int insertBatchAudit(const BatchAuditDO& obj);
+    // æ›´æ–°æ”¯ä»˜è¡¨çš„æ‰¹æ¬¡ID
+    int updatePayFeeBatchId(const string& feeId, const string& batchId);
 };
 #endif

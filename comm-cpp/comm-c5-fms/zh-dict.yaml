@@ -26,22 +26,13 @@ axing:
      receipt_id: 收据ID
 RefundAndAudit:
  field:
-  caid: 缴费ID
-  duration: 缴费周期（单位月）
-  cycle: 付费周期（单位月）
-  expected_amount: 应收金额
-  paid_amount: 实收金额
-  time: 缴费时间
+  fee_id: 缴费id
   reason: 退费原因
-  audit_status: 审核状态
-  audit_reason: 原因
-  room: 房屋
-  expense: 付费项目
-  start_time: 缴费起始时间
-  end_time: 缴费结束时间
-  staff: 操作员工
-  instruction: 审核说明
-  remark: 缴费备注
+  record_ids: 批量审核id
+  state: 状态
+  msg: 审核原因
+  audit_id: 审核id
+  message: 审核原因
   apply: 申请退费
   batch: 批量审核
   fee: 审核费用

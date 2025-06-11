@@ -62,7 +62,7 @@ class AuditFeeDTO : public oatpp::DTO
 {
 	DTO_INIT(AuditFeeDTO, DTO);
 	//id
-	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("RefundAndAudit.field.fee_id"));
+	API_DTO_FIELD_DEFAULT(String, audit_id, ZH_WORDS_GETTER("RefundAndAudit.field.audit_id"));
 	// 审核状态
 	API_DTO_FIELD_DEFAULT(String, state, ZH_WORDS_GETTER("RefundAndAudit.field.state"));
 	// 审核原因
