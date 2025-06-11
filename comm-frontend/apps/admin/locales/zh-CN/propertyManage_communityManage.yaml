@@ -8,6 +8,8 @@ house-decoration:
   renovationTime: 装修时间
   startTimeForDecorationApplication: 装修申请开始时间
   endTimeForDecorationApplication: 装修申请结束时间
+  decorationOk: 装修完成
+  trackingRecord: 跟踪记录
 
 # 产权登记
 property-register:

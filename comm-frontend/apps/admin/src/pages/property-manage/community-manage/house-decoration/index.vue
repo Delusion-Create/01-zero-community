@@ -336,9 +336,14 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_communityManage.house-decoration.decorationOk")) }}
+						</ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_communityManage.house-decoration.trackingRecord")) }}
+						</ElButton>
 					</template>
 				</PureTable>
 			</template>
