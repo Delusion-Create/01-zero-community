@@ -60,9 +60,9 @@ public: // 定义接口
 	API_HANDLER_ENDPOINT_AUTH(API_M_PUT, "/c4-contractpay/contractpay-modify", modifyContractpay, BODY_DTO(ChangeContractcostDTO::Wrapper, dto), execModifyContractpay(dto, authObject->getPayload()));
 	
 	// 4.1定义取消合同费用接口描述
-	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("contractpay.delete.remove"), removeContractpay, ListJsonVO<String>::Wrapper);
+	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("contractpay.delete.remove"), removeContractpay, StringJsonVO::Wrapper);
 	// 4.2定义取消合同费用接口处理
-	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/c4-contractpay/contractpay-remove", removeContractpay, BODY_DTO(List<String>, remove), execRemoveContractpay(remove));
+	API_HANDLER_ENDPOINT_AUTH(API_M_DEL, "/contractpay/contractpay-remove", removeContractpay, BODY_DTO(CancelContractcostDTO::Wrapper, remove), execRemoveContractpay(remove, authObject->getPayload()));
 
 	// 5.1 创建缴纳合同费用接口描述
 	API_DEF_ENDPOINT_INFO_AUTH(ZH_WORDS_GETTER("contractpay.put.charge"), chargeContractpay, StringJsonVO::Wrapper);
@@ -120,7 +120,7 @@ private: // 定义接口执行函数
 	//3.变更合同费用
 	StringJsonVO::Wrapper execModifyContractpay(const ChangeContractcostDTO::Wrapper& dto, const PayloadDTO& payload);
 	//4.取消合同费用
-	ListJsonVO<String>::Wrapper execRemoveContractpay(const List<String>& remove);
+	StringJsonVO::Wrapper execRemoveContractpay(const CancelContractcostDTO::Wrapper& remove, const PayloadDTO& payload);
 	//5.缴纳合同费用
 	StringJsonVO::Wrapper execChargeContractpay(const ContractcostChargeDTO::Wrapper& dto, const PayloadDTO& payload);
 	//6.获取缴费记录分页查询
