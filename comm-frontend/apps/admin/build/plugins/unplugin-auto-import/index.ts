@@ -148,7 +148,7 @@ export default AutoImport({
 		// 不匹配测试用例代码
 		"!src/api/**/*.test.ts",
 		// 组合式api
-		{ glob: "src/composables/**/*", types: true },
+		{ glob: "src/composables/**/*.ts", types: true },
 		// 警告 这里手动忽略 use-request/useRequestIn01s 目录下的文件 避免出现重复导入
 		"!src/composables/use-request/useRequestIn01s/**/*",
 		/**
