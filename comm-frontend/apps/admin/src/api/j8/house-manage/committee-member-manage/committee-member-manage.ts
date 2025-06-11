@@ -73,22 +73,6 @@ export interface CommitteeMemberListItem {
 }
 
 /**
- * 分页数据模型
- */
-export interface PageDTO<T> {
-	/** 当前页码 */
-	pageIndex: number;
-	/** 每页显示最大数据条数 */
-	pageSize: number;
-	/** 总页数 */
-	pages: number;
-	/** 当前页数据列表 */
-	rows: T[];
-	/** 总条数 */
-	total: number;
-}
-
-/**
  * 获取业委会列表参数
  */
 export interface QueryCommitteeListParams {
@@ -124,8 +108,8 @@ export function queryCommitteeDetail<T = string>(options: UseAxiosOptionsJsonVO<
  * 获取业委会列表
  * @description 获取业委会列表(条件+分页)
  */
-export function queryCommitteeList<T = string>(options: UseAxiosOptionsJsonVO<T>) {
-	return useRequest<ParamsQueryKey, T, QueryCommitteeListParams>({
+export function queryCommitteeList(options: UseAxiosOptionsJsonVO<PageDTO<CommitteeMemberListItem>>) {
+	return useRequest<ParamsQueryKey, PageDTO<CommitteeMemberListItem>, QueryCommitteeListParams>({
 		url: "/j8-housemgt/committee/query-list",
 		options,
 		httpParamWay: "query",
