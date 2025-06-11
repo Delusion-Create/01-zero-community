@@ -42,17 +42,17 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 	const routeInfoMap = ref<Record<string, RouteInfoData>>({});
 
 	// 初始化：从本地存储加载数据
-	const loadFromStorage = () => {
+	function loadFromStorage() {
 		const storedData = storageLocal().getItem<Record<string, RouteInfoData>>(STORAGE_KEY);
 		if (storedData) {
 			routeInfoMap.value = storedData;
 		}
-	};
+	}
 
 	// 保存到本地存储
-	const saveToStorage = () => {
+	function saveToStorage() {
 		storageLocal().setItem(STORAGE_KEY, routeInfoMap.value);
-	};
+	}
 
 	// Getter：获取所有路由信息
 	const getAllRouteInfo = computed(() => routeInfoMap.value);
@@ -61,7 +61,7 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 	 * 设置路由信息
 	 * @param params 包含 key 和 info 的参数对象
 	 */
-	const setRouteInfo = (params: SetRouteInfoParams) => {
+	function setRouteInfo(params: SetRouteInfoParams) {
 		const { key, info } = params;
 
 		if (!key) {
@@ -79,27 +79,27 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 
 		// 保存到本地存储
 		saveToStorage();
-	};
+	}
 
 	/**
 	 * 获取路由信息
 	 * @param key 路由地址
 	 * @returns 路由信息或 null
 	 */
-	const getRouteInfo = (key: string): RouteInfoData | null => {
+	function getRouteInfo(key: string): RouteInfoData | null {
 		if (!key) {
 			console.warn("getRouteInfo: key 不能为空");
 			return null;
 		}
 
 		return routeInfoMap.value[key] || null;
-	};
+	}
 
 	/**
 	 * 删除路由信息
 	 * @param key 路由地址
 	 */
-	const removeRouteInfo = (key: string) => {
+	function removeRouteInfo(key: string) {
 		if (!key) {
 			console.warn("removeRouteInfo: key 不能为空");
 			return;
@@ -107,15 +107,15 @@ export const useDetailsPageRouterInfoStore = defineStore("details-page-router-in
 
 		delete routeInfoMap.value[key];
 		saveToStorage();
-	};
+	}
 
 	/**
 	 * 清空所有路由信息
 	 */
-	const clearAllRouteInfo = () => {
+	function clearAllRouteInfo() {
 		routeInfoMap.value = {};
 		saveToStorage();
-	};
+	}
 
 	// 初始化加载数据
 	loadFromStorage();
