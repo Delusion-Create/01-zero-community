@@ -19,29 +19,14 @@ import CommunityManagementForm from "./components/community-anagement-form.vue";
 const CommunityManagementFormInstance = ref<InstanceType<typeof CommunityManagementForm> | null>(null);
 
 const router = useRouter();
-
-interface 管理小区_列表数据 {
-	小区ID: string;
-	小区名称: string;
-	附近地标: string;
-	城市编码: string;
-	状态: string;
-}
-
-const tableDataItem: 管理小区_列表数据 = {
-	小区ID: "小区ID",
-	小区名称: "小区名称",
-	附近地标: "附近地标",
-	城市编码: "城市编码",
-	状态: "状态",
-};
+import {
+	type 管理小区_列表数据,
+	type 管理小区_列表查询_VO,
+	tableData as mockTableData,
+} from "./manage-community-[id]-test-data";
 
 /** 表格数据 */
-const tableData = ref<管理小区_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+const tableData = ref<管理小区_列表数据[]>(mockTableData);
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
@@ -112,11 +97,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-interface 管理小区_列表查询_VO {
-	小区编号?: string;
-	小区名称?: string;
-}
-
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
  * @description
@@ -168,10 +148,14 @@ const plusSearchProps = ref<PlusSearchProps>({
 
 async function handleReSearch() {
 	console.log("重新搜索");
+	// 重置搜索条件并重新加载数据
+	pagination.value.currentPage = 1;
 }
 
 async function handleSearch() {
 	console.log("搜索");
+	// 根据搜索条件过滤数据
+	pagination.value.currentPage = 1;
 }
 
 /** 打开弹框 参数 */
@@ -181,6 +165,15 @@ interface OpenDialogParams {
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
+
+const [isLoadingT, setIsLoadingT] = useToggle(false);
+async function testAsync() {
+	setIsLoadingT(true);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+	await sleep(1300);
+	setIsLoadingT(false);
+	consola.log("模拟异步操作, isLoadingT ", isLoadingT.value);
+}
 
 /** 打开弹框 */
 function openDialog({ mode, row }: OpenDialogParams) {
@@ -241,7 +234,9 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				btnClick: async ({ dialog: { options, index }, button }) => {
 					// console.log(options, index, button);
 					const formComputed = CommunityManagementFormInstance.value.formComputed;
-					await useDoBeforeClose({ defaultValues, formComputed, index, options });
+					if (formComputed) {
+						await useDoBeforeClose({ defaultValues, formComputed, index, options });
+					}
 				},
 			},
 
