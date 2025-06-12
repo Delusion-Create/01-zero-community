@@ -84,14 +84,16 @@ INSERT INTO `m_menu_group` (`g_id`, `name`, `icon`, `label`, `seq`, `description
 ('800201904024', '报表管理', 'fa fa-chart-line', '报表', 17, '报表管理相关功能', '2019-04-01 02:20:30', '0', 'P_WEB', '800900000002');
 
 -- ----------------------------
--- Records of m_menu (菜单项) - 暂时不添加具体菜单项，根据需求后续补充
+-- Records of m_menu (菜单项)
 -- ----------------------------
--- TODO: 根据实际业务需求添加具体的菜单项数据
+INSERT INTO `m_menu` (`m_id`, `name`, `g_id`, `url`, `seq`, `p_id`, `description`, `create_time`, `status_cd`, `is_show`) VALUES
+('700201904001', '员工信息', '800201904014', '/#/pages/frame/staff', 1, '500201904001', '员工信息管理', '2019-04-01 02:19:51', '0', 'Y');
 
 -- ----------------------------
--- Records of p_privilege (权限) - 暂时不添加具体权限，根据需求后续补充
+-- Records of p_privilege (权限)
 -- ----------------------------
--- TODO: 根据实际业务需求添加具体的权限数据
+INSERT INTO `p_privilege` (`p_id`, `name`, `description`, `create_time`, `status_cd`, `domain`, `resource`, `m_id`) VALUES
+('500201904001', '员工信息权限', '员工信息管理权限', '2019-04-01 02:19:30', '0', '800900000003', '/staff', '700201904001');
 
 -- ----------------------------
 -- Records of m_menu_group_catalog (菜单组目录关联) - 所有菜单组都关联到首页目录
