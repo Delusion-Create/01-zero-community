@@ -2,6 +2,7 @@ package com.zeroone.star.datamanager.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
+import com.zeroone.star.datamanager.entity.SCommunity;
 import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.project.query.j4.datamanager.CompanyQuery;
 import com.zeroone.star.project.query.j4.datamanager.JoinCommunityQuery;
@@ -17,14 +18,14 @@ import java.util.Map;
 @Mapper
 public interface PropertyManagementMapper extends BaseMapper<MMenuGroupCommunity> {
 
-    Object queryCompanyList(Map<String, Object> params);
-
     Long countCompanies(@Param("query") CompanyQuery query);
     List<CompanyVO> getCompanyList(@Param("query") CompanyQuery query,
                                    @Param("offset") Long offset,
                                    @Param("pageSize") Long pageSize);
 
     void insert(SStore sStore);
+
+    SCommunity selectByCommunityId(@Param("id") String id);
 
     int updateByStoreId(Map<String, Object> params);
 

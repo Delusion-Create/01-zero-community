@@ -156,6 +156,15 @@
         </choose>
     </select>
 
+    <select id="selectByCommunityId" resultType="com.zeroone.star.datamanager.entity.SCommunity">
+        SELECT
+            *
+        FROM
+            s_community
+        WHERE
+            community_id = #{id}
+    </select>
+
 
 
     <insert id="insert" parameterType="com.zeroone.star.datamanager.entity.SStore">
@@ -170,20 +179,24 @@
             map_y,
             create_time,
             status_cd,
-            state
-        ) VALUES (
-                     #{storeId},
-                     #{name},
-                     #{address},
-                     #{tel},
-                     #{nearbyLandmarks},
-                     #{userId},
-                     COALESCE(#{mapX}, '0'),
-                     COALESCE(#{mapY}, '0'),
-                     #{createTime},
-                     COALESCE(#{statusCd}, '0'),
-                     COALESCE(#{state}, '48001')
-                 )
+            state,
+            community_id,
+            functions
+) VALUES (
+            #{storeId},
+            #{name},
+            #{address},
+            #{tel},
+            #{nearbyLandmarks},
+            #{userId},
+            COALESCE(#{mapX}, '0'),
+            COALESCE(#{mapY}, '0'),
+            #{createTime},
+            COALESCE(#{statusCd}, '0'),
+            COALESCE(#{state}, '48001'),
+            #{communityId},
+            #{functions}
+        )
     </insert>
 
     <insert id="insertMenuGroupCommunity">

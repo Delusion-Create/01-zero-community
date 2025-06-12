@@ -6,6 +6,7 @@ import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  * <p>
@@ -85,6 +86,18 @@ public class SStore implements Serializable {
      * 48001 商户正常状态 48002 限制商户登录
      */
     private String state;
+
+    /**
+     * 关联的小区ID
+     */
+    @TableField(exist = false)
+    private String communityId;
+
+    /**
+     * 功能权限（逗号分隔的字符串）
+     */
+    @TableField(exist = false)
+    private List<String> functions;
 
 
 }

@@ -10,6 +10,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @ApiModel(value = "物业公司新增和修改的条件")
@@ -41,6 +42,14 @@ public class CompanyDTO implements Serializable {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date createDate;
 
+
+    // 开通小区（假设是下拉选中的小区标识，如小区 ID）
+    @ApiModelProperty(value = "开通小区标识", example = "YF小区ID")
+    private String openCommunityId;
+
+    // 功能权限（用 List 或字符串存储选中的功能编码，如 "巡检,OA,手机工单"）
+    @ApiModelProperty(value = "功能权限列表", example = "['巡检','OA']")
+    private List<String> functions;
 
 
 }

@@ -1,9 +1,12 @@
 package com.zeroone.star.datamanager.service.impl;
 
-import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
-import com.baomidou.mybatisplus.core.toolkit.IdWorker;
-import com.zeroone.star.datamanager.entity.SStore;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.crypto.digest.BCrypt;
+import com.baomidou.mybatisplus.core.toolkit.IdWorker;
+import com.github.xiaoymin.knife4j.core.util.CollectionUtils;
+import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
+import com.zeroone.star.datamanager.entity.SCommunity;
+import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
 import com.zeroone.star.project.dto.PageDTO;
@@ -15,19 +18,12 @@ import com.zeroone.star.project.query.j4.datamanager.NoJoinCommunityQuery;
 import com.zeroone.star.project.vo.j4.datamanager.CommunityMenuGroup;
 import com.zeroone.star.project.vo.j4.datamanager.CompanyVO;
 import com.zeroone.star.project.vo.j4.datamanager.JoinCommunityVO;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import cn.hutool.core.util.IdUtil; // 导入Hutool的IdUtil
-import java.util.Random;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author Henry
@@ -40,7 +36,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
     @Resource
     private PropertyManagementMapper propertyManagementMapper;
-    @Autowired
+    @Resource
     private PropertyManagementServiceImpl self; // 注入自身的代理
 
     /**
@@ -76,7 +72,7 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
      * @return
      */
     @Override
-    public void addCompany(CompanyDTO dto) {
+    public void addCompany(CompanyDTO dto) throws Exception {
         // 生成雪花ID
         String id = IdWorker.getIdStr();
         String userId = IdWorker.getIdStr();
@@ -88,9 +84,25 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
         sStore.setAddress(dto.getAddress());
         sStore.setTel(dto.getTel());
         sStore.setNearbyLandmarks(dto.getNearbyLandmarks());
-        // 转换createDate为createTime
         if (dto.getCreateDate() != null) {
             sStore.setCreateTime(dto.getCreateDate());
+        }
+
+
+        // 2. 处理关联的小区
+        if (dto.getOpenCommunityId() != null) {
+            // 检查小区是否存在
+            SCommunity community = propertyManagementMapper.selectByCommunityId(dto.getOpenCommunityId());
+            if (community == null) {
+                throw new Exception("小区不存在");
+            }
+            // 设置小区ID
+            sStore.setCommunityId(dto.getOpenCommunityId());
+        }
+
+        // 3. 处理功能权限
+        if (CollectionUtils.isNotEmpty(dto.getFunctions())) {
+            sStore.setFunctions(Collections.singletonList(String.join(",", dto.getFunctions())));
         }
 
 

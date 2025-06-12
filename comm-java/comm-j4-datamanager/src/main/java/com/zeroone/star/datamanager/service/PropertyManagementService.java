@@ -31,7 +31,7 @@ public interface PropertyManagementService {
      * @param dto
      * @return
      */
-    void addCompany(CompanyDTO dto);
+    void addCompany(CompanyDTO dto) throws Exception;
 
 
     /**
