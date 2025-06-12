@@ -1,5 +1,0 @@
-server:
-  port: ${sp.publicity}
-spring:
-  application:
-    name: ${sn.publicity}

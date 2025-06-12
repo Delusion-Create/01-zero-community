@@ -1,6 +1,0 @@
-server:
-  port: ${sp.property}
-spring:
-  application:
-    name: ${sn.property}
-
