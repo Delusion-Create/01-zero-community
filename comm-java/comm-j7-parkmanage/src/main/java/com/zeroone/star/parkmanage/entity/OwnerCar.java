@@ -23,9 +23,14 @@ public class OwnerCar implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
+     * 成员ID
+     */
+    @TableId(value = "member_id", type = IdType.ASSIGN_ID)
+    private String memberId;
+
+    /**
      * 汽车ID
      */
-    @TableId(value = "car_id", type = IdType.ASSIGN_ID)
     private String carId;
 
     /**
@@ -105,15 +110,9 @@ public class OwnerCar implements Serializable {
     private String state;
 
     /**
-<<<<<<< HEAD
      * 1001 主车辆 1002 成员车辆
      */
     private String carTypeCd;
-
-    /**
-     * 成员ID
-     */
-    private String memberId;
 
     /**
      * 租赁类型，H 月租车 S 出售车 I 内部车 NM 免费车
@@ -124,8 +123,8 @@ public class OwnerCar implements Serializable {
      * 设置成员id与汽车id一致
      * @param carId
      */
-    public void setCarId(String carId) {
-        this.carId = carId;
-        this.memberId = carId;
+    public void setMemberId(String memberId) {
+        this.memberId = memberId;
+        this.carId = memberId;
     }
 }

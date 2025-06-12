@@ -17,12 +17,12 @@ public class AddCarDTO {
     @Size(max = 12, message = "车牌号不正确")
     private String carNum;
 
-    @ApiModelProperty(value = "车类型", example = "9901", required = true)
+    @ApiModelProperty(value = "车类型 9901 家用小汽车，9902 客车，9903 货车，9904 电动车，9905 三轮车，9906 信用期车辆", example = "9901", required = true)
     @NotBlank(message = "车类型不能为空")
     private String carType;
 
-    @ApiModelProperty(value = "租赁类型", example = "H", required = true)
-    @NotBlank(message = "租赁类型不能为空")
+    @ApiModelProperty(value = "车牌类型 H 月租车，S 出售车，I 内部车，NM 免费车", example = "H", required = true)
+    @NotBlank(message = "车牌类型不能为空")
     private String leaseType;
 
     @ApiModelProperty(value = "起租时间", example = "2025-05-20")

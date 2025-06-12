@@ -150,7 +150,7 @@
         JOIN parking_space ps ON oc.ps_id = ps.ps_id
         JOIN parking_area pa ON ps.pa_id = pa.pa_id
         <where>
-            oc.car_type_cd = #{carQuery.carTypeCd} -- 只查询主车辆
+            oc.car_type_cd = '1001' -- 只查询主车辆
             AND oc.status_cd = '0' -- 只查询在用的车辆
             AND oc.community_id = #{carQuery.communityId} -- 只查询这个小区的车辆
             <if test="carQuery.carNum != null and carQuery.carNum != ''">

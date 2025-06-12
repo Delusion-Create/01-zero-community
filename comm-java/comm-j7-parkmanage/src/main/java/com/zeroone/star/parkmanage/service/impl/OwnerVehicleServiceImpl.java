@@ -6,17 +6,21 @@ import com.zeroone.star.parkmanage.entity.*;
 import com.zeroone.star.parkmanage.mapper.*;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
+import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.AddCarDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.ArrayList;
 import java.io.IOException;
@@ -58,6 +62,41 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
         ownerVehicleMapper.selectOwnerCarInfoByPage(resultPage, carQuery);
 
         return PageDTO.create(resultPage);
+    }
+
+    @Override
+    public void save(AddCarDTO addCarDTO) {
+
+        // 将addCarDTO转为ownerVehicle
+        OwnerCar ownerCar = new OwnerCar();
+        BeanUtils.copyProperties(addCarDTO, ownerCar);
+
+        // 判断租赁类型是否为出租车，添加字段值
+        if ("H".equals(ownerCar.getLeaseType())) {
+            // 为起租和结组时间加上零点时间
+            LocalDate startDate = addCarDTO.getStartTime();
+            LocalDate endDate = addCarDTO.getEndTime();
+            LocalTime midnight = LocalTime.MIDNIGHT;
+            ownerCar.setStartTime(startDate.atTime(midnight));
+            ownerCar.setEndTime(endDate.atTime(midnight));
+        } else {
+            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
+            ownerCar.setStartTime(LocalDate.now().atStartOfDay());
+            ownerCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
+        }
+
+        // 封装ownerCar属性
+        // 根据业主id，查询用户id
+        String userId = selectUserIdByOwnerId(ownerCar.getOwnerId());
+        // 设置用户id
+        ownerCar.setUserId(userId);
+        // 设置业务id，雪花算法
+        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
+        ownerCar.setState("1001");
+        ownerCar.setStatusCd("0");
+        ownerCar.setCarTypeCd("1001");
+
+        ownerVehicleMapper.inserOwnerCar(ownerCar);
     }
 
     @Value("${spring.application.name}")
