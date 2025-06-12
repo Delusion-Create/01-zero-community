@@ -313,6 +313,19 @@ async function handleReSearch() {
 async function handleSearch() {
 	console.log("搜索");
 }
+
+const { gotoDetailPage } = useGotoDetailsPage();
+
+/** 跳转到 装修跟踪页面 */
+function gotoHouseDecorationPage(row: 房屋装修_列表数据) {
+	console.log("row", row);
+	gotoDetailPage({
+		name: "property-manage-community-manage-house-decoration--detail-page-house-decoration-[id]",
+		params: {
+			id: row.房屋,
+		},
+	});
+}
 </script>
 
 <template>
@@ -336,8 +349,13 @@ async function handleSearch() {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_communityManage.house-decoration.decorationOk")) }}
+						</ElButton>
+						<ElButton type="info" @click="gotoHouseDecorationPage(row)">
+							{{ transformI18n($t("propertyManage_communityManage.house-decoration.trackingRecord")) }}
+						</ElButton>
 						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
-						<ElButton type="info"> {{ transformI18n($t("common.buttons.info")) }} </ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 					</template>
 				</PureTable>
