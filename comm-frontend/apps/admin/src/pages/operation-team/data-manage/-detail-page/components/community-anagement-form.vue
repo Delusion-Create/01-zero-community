@@ -41,19 +41,26 @@ const formComputed = computed(() => {
 /** 表单项配置 */
 // 修改表单项配置为计算属性
 const plusFormColumns = computed<PlusColumn[]>(() => {
-	// 基础表单项（编辑和新增都需要的）
+	// 基础表单项
 	const baseColumns: PlusColumn[] = [
 		// 开通小区
 		{
 			label: "开通小区",
 			prop: "开通小区",
 			valueType: "select",
+			option: "",
 		},
 		// 功能
 		{
 			label: "功能",
 			prop: "功能",
-			valueType: "input", //并非input，是checkbox
+			valueType: "checkbox",
+			options: [
+				{
+					label: "全部",
+					value: "0",
+				},
+			],
 		},
 	];
 	return baseColumns;
