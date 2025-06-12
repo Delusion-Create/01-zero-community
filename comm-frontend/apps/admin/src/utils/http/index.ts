@@ -34,6 +34,7 @@ const defaultConfig: AxiosRequestConfig = {
 export class PureHttp {
 	constructor(isUseAxios: boolean = false) {
 		this.isUseAxios = isUseAxios;
+		this.baseUrl = baseURL;
 		this.httpInterceptorsRequest();
 		this.httpInterceptorsResponse();
 	}
@@ -56,6 +57,15 @@ export class PureHttp {
 	 * @default false 默认为否。
 	 */
 	private isUseAxios = false;
+
+	/** 当前请求实例的请求地址 */
+	private baseUrl = baseURL;
+
+	/** 当前的 baseUrl 是否是apifox的mock地址？ */
+
+	private isApiFoxBaseUrl() {
+		return this.baseUrl.includes("apifoxmock.com");
+	}
 
 	/** 重连原始请求 */
 	private static retryOriginalRequest(config: PureHttpRequestConfig) {
@@ -138,8 +148,6 @@ export class PureHttp {
 	/** 响应拦截 */
 	private httpInterceptorsResponse(): void {
 		// consola.log(" httpInterceptorsResponse 初始化了几次？ this.isUseAxios=  ", this.isUseAxios);
-
-		// TODO: 迁移接口请求拦截器的逻辑 examples\01s-origin\src\plugins\http.js
 		const instance = this.axiosInstance;
 
 		instance.interceptors.response.use(
@@ -194,7 +202,14 @@ export class PureHttp {
 					const _data = response.data as JsonVO<any>;
 
 					// 警告 文件请求接口没有返回以下信息 可能会导致错误
-					const { code = 1, data = {}, message = "" } = _data;
+					const { data = {}, message = "" } = _data;
+					let { code } = _data;
+					/**
+					 * 检查当前的请求地址是否是apifox的地址
+					 * 如果是 那么就固定返回 成功 。
+					 * 因为在apifox接口内 C++ 组的code约束是一个带有范围的整型变量。故返回的都是不确定的code值。
+					 */
+					code = this.isApiFoxBaseUrl() ? HttpCode.SUCCESS : code;
 
 					// 警告 有可能会出现意料之外的code码 这个看情况处理 前端不做校验了
 					const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
