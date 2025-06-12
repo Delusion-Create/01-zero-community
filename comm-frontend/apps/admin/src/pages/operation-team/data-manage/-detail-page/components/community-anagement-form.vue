@@ -8,7 +8,7 @@ import { ref, computed, watch, useTemplateRef } from "vue";
 import { CommunityManagementFormProps, 管理小区表单_VO, defaultForm } from "./community-anagement-form";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<CommunityManagementFormProps & { mode: Mode }>();
+const props = defineProps<CommunityManagementFormProps>();
 
 /** 默认的表单重置变量 */
 const defaultValues = props.defaultValues as FieldValues & 管理小区表单_VO;
@@ -48,7 +48,7 @@ const plusFormColumns = computed<PlusColumn[]>(() => {
 			label: "开通小区",
 			prop: "开通小区",
 			valueType: "select",
-			option: "",//此处应该调用j5组【获取未入驻物业的小区名称列表】
+			option: "", //此处应该调用j5组【获取未入驻物业的小区名称列表】
 		},
 		// 功能
 		{
