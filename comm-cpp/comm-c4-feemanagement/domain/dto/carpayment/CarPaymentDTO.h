@@ -270,6 +270,15 @@ class CarPaymentDTO : public oatpp::DTO
 	API_DTO_FIELD_DEFAULT(Float64, paid_amount, ZH_WORDS_GETTER("carpayment.field.paid_amount"));
 
 };
+class CarPaymentDeleteDTO : public oatpp::DTO
+{
+	DTO_INIT(CarPaymentDeleteDTO, DTO);
+	// 表编号id
+	DTO_FIELD(String, fee_id);
+	DTO_FIELD_INFO(fee_id) {
+		info->description = ZH_WORDS_GETTER("carpayment.field.fee_id");
+	}
+};
 
 // 定义一个分页传输对象
 class CarPaymentPageDTO : public PageDTO<CarPaymentDTO::Wrapper>
