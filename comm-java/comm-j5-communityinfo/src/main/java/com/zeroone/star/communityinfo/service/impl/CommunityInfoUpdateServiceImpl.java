@@ -74,6 +74,9 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     @Transactional
     public String removeCommunity(String communityId) {
         SCommunity  community = mapper.selectById(communityId);
+        if(community == null){
+            throw new RuntimeException("小区不存在");
+        }
         community.setStatusCd("1");
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("删除小区失败");
