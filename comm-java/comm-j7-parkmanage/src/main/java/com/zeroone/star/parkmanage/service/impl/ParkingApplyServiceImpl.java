@@ -26,7 +26,7 @@ import javax.annotation.Resource;
 @Service
 public class ParkingApplyServiceImpl extends ServiceImpl<ParkingApplyMapper, ParkingApply> implements IParkingApplyService {
     @Resource
-    MsParkingApplyMapper  msParkingApplyMapper;
+    com.zeroone.star.parkmanage.service.impl.MsParkingApplyMapper msParkingApplyMapper;
 
 
     @Override

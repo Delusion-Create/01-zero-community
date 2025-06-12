@@ -2,17 +2,16 @@ package com.zeroone.star.project.j7.parkmanage;
 
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
-import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.MemberVehicleQuery;
-import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ModifyRecordQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.vo.JsonVO;
-import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.OwnerVehicleQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
+
+import java.util.Map;
 
 /**
  * @author neko
@@ -49,7 +48,7 @@ public interface OwnerVehicleApis {
     /**
      * 获取车辆信息
      *
-     * @param query
+     * @param
      * @return
      */
     JsonVO<OwnerVehicleVO> getOwnerVehicleInfo(String carId);
@@ -68,7 +67,7 @@ public interface OwnerVehicleApis {
      * @param query
      * @return
      */
-    JsonVO<ResponseEntity<byte[]>> exportVehicle(CarQuery query);
+    JsonVO<Map<String, String>> exportVehicle(ExportCarQuery query);
     /**
      *  添加车辆
      * @param addCarDTO 添加车辆数据对象
