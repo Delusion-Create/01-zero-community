@@ -13,7 +13,7 @@ vi.mock("@/composables/use-request", () => ({
 }));
 
 describe("Order Statistics API", () => {
-	it("should query work order stat successfully", async () => {
+	it("基础调用", async () => {
 		const params = {
 			pageIndex: 1,
 			pageSize: 10,
@@ -23,9 +23,20 @@ describe("Order Statistics API", () => {
 		};
 
 		const { execute, data } = queryWorkOrderStat(params);
-		await execute();
+		const response = await execute();
+		console.warn("queryWorkOrderStat 响应数据:", response);
+	});
 
-		console.warn("queryWorkOrderStat data:", JSON.stringify(data.value, null, 2));
-		expect(execute).toBeDefined();
+	it("带可选参数调用", async () => {
+		const params = {
+			pageIndex: 1,
+			pageSize: 10,
+			communityId: "12345678",
+			communityName: "测试社区",
+		};
+
+		const { execute, data } = queryWorkOrderStat(params);
+		const response = await execute();
+		console.warn("queryWorkOrderStat 带可选参数响应:", response);
 	});
 });

@@ -61,15 +61,15 @@ export interface WorkOrderStatQueryParams {
  */
 export function queryWorkOrderStat<T = PageDTO<WorkOrderStatDTO>>(
 	params: WorkOrderStatQueryParams,
-	options?: UseAxiosOptionsBase<T>,
+	options?: UseAxiosOptionsBase<T>
 ) {
 	return useRequest<ParamsQueryKey, T>({
 		url: "/reportmanage/datastat/workOrderQuery",
 		method: "GET",
 		httpParamWay: "query",
 		config: {
-			data: params,
+			data: params
 		},
-		options,
+		options
 	});
 }
