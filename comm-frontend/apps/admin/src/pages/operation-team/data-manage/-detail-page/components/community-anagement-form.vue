@@ -56,9 +56,100 @@ const plusFormColumns = computed<PlusColumn[]>(() => {
 			prop: "功能",
 			valueType: "checkbox",
 			options: [
+				// //原型全部checkbox仅有全部取消功能，弹窗的重置理论上可以替代
+				// {
+				// 	label: "全部",
+				// 	value: "0",
+				// },
+
+				//无意义，但好看的静态checkbox：理论上应该调用j1菜单组接口获取全部小区功能
 				{
-					label: "全部",
+					label: "巡楼",
 					value: "0",
+				},
+				{
+					label: "OV",
+					value: "2",
+				},
+				{
+					label: "手机工单",
+					value: "3",
+				},
+				{
+					label: "手机核销",
+					value: "4",
+				},
+				{
+					label: "手机停车",
+					value: "5",
+				},
+				{
+					label: "手机报表",
+					value: "6",
+				},
+				{
+					label: "预约",
+					value: "7",
+				},
+				{
+					label: "优惠",
+					value: "8",
+				},
+				{
+					label: "物业手机版",
+					value: "9",
+				},
+				{
+					label: "报表",
+					value: "10",
+				},
+				{
+					label: "合同",
+					value: "11",
+				},
+				{
+					label: "巡检",
+					value: "12",
+				},
+				{
+					label: "停车",
+					value: "13",
+				},
+				{
+					label: "设备",
+					value: "14",
+				},
+				{
+					label: "费用",
+					value: "15",
+				},
+				{
+					label: "报修",
+					value: "16",
+				},
+				{
+					label: "系统",
+					value: "17",
+				},
+				{
+					label: "采购",
+					value: "18",
+				},
+				{
+					label: "办公",
+					value: "19",
+				},
+				{
+					label: "房产",
+					value: "20",
+				},
+				{
+					label: "小区",
+					value: "21",
+				},
+				{
+					label: "组织",
+					value: "22",
 				},
 			],
 		},
