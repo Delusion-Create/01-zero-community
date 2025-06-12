@@ -48,7 +48,7 @@ const plusFormColumns = computed<PlusColumn[]>(() => {
 			label: "开通小区",
 			prop: "开通小区",
 			valueType: "select",
-			option: "",
+			option: "",//此处应该调用j5组【获取未入驻物业的小区名称列表】
 		},
 		// 功能
 		{
