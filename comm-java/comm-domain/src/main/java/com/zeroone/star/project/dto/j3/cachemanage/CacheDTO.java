@@ -6,6 +6,9 @@ import lombok.Data;
 
 import java.io.Serializable;
 
+/**
+ * 根据缓存类别进行刷新
+ */
 @Data
 @ApiModel(value = "刷新缓存数据")
 public class CacheDTO implements Serializable {

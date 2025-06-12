@@ -3,6 +3,7 @@ package com.zeroone.star.project.query.j3.cachemanage;
 import com.zeroone.star.project.query.PageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import io.swagger.models.auth.In;
 import lombok.Data;
 
 import javax.validation.constraints.Min;
@@ -17,7 +18,7 @@ import java.io.Serializable;
 @ApiModel("获取缓存操作列表数据对象")
 public class CacheQuery extends PageQuery  implements Serializable {
     @ApiModelProperty(value="缓存ID",example = "1")
-    private int id;
+    private Integer id;
     @ApiModelProperty(value="缓存编码",example="1001")
     @Min(1001)
     private String cacheCode;
