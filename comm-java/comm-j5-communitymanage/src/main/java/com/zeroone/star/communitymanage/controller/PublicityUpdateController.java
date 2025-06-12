@@ -49,8 +49,12 @@ public class PublicityUpdateController implements PublicityUpdateApis {
             @ApiResponse(code = 500, message = "服务器内部错误")
     })
     public JsonVO<String> addPublicity(@Validated @RequestBody AddPublicityDTO addPublicityDTO) {
-        publicityUpdateService.add(addPublicityDTO);
-        return JsonVO.success("添加成功");
+        try {
+            publicityUpdateService.add(addPublicityDTO);
+            return JsonVO.success("添加成功");
+        } catch (RuntimeException e) {
+            return JsonVO.fail(e.getMessage());
+        }
     }
 
     /**
@@ -67,8 +71,12 @@ public class PublicityUpdateController implements PublicityUpdateApis {
             @ApiResponse(code = 500, message = "服务器内部错误")
     })
     public JsonVO<String> modifyPublicity(@Validated @RequestBody UpdatePublicityDTO updatePublicityDTO) {
-        publicityUpdateService.update(updatePublicityDTO);
-        return JsonVO.success("修改成功");
+        try {
+            publicityUpdateService.update(updatePublicityDTO);
+            return JsonVO.success("修改成功");
+        } catch (RuntimeException e) {
+            return JsonVO.fail(e.getMessage());
+        }
     }
 
     /**
@@ -85,7 +93,11 @@ public class PublicityUpdateController implements PublicityUpdateApis {
             @ApiResponse(code = 500, message = "服务器内部错误")
     })
     public JsonVO<String> removePublicity(@Validated @RequestBody DeletePublicityDTO deletePublicityDTO) {
-        publicityUpdateService.remove(deletePublicityDTO);
-        return JsonVO.success("删除成功");
+        try {
+            publicityUpdateService.remove(deletePublicityDTO);
+            return JsonVO.success("删除成功");
+        } catch (RuntimeException e) {
+            return JsonVO.fail(e.getMessage());
+        }
     }
 }
