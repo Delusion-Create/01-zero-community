@@ -13,7 +13,6 @@
  * ### *`存储位置`*
  * 该配置之所以分散存储在各个页面目录下 是为了便于各个功能模块的专项排序
  */
-
 export type RoutesRankConfig = Record<
 	string,
 	| {
@@ -22,8 +21,6 @@ export type RoutesRankConfig = Record<
 	  }
 	| number
 >;
-
-// TODO: 路由配置函数
 
 /**
  * 根据key值来获取路由排序
