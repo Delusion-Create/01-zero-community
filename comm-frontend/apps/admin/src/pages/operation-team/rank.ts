@@ -1,3 +1,5 @@
+import type { RoutesRankConfig } from "@/router/rank";
+
 export const routesRank: RoutesRankConfig = {
 	/** 缓存管理 */
 	cacheManage: {
@@ -34,7 +36,12 @@ export const routesRank: RoutesRankConfig = {
 	reportConfiguration: {
 		rank: 20000,
 		children: {
-			// TODO: 待补充
+			/** 报表组件 */
+			reportComponent: 20000,
+			/** 报表组 */
+			reportGroup: 20000,
+			/** 报表信息 */
+			reportInfo: 20000,
 		},
 	},
 
@@ -42,7 +49,16 @@ export const routesRank: RoutesRankConfig = {
 	systemManage: {
 		rank: 20000,
 		children: {
-			// TODO: 待补充
+			/** 初始化小区 */
+			initializeCell: 20000,
+			/** 注册协议 */
+			registerProtocol: 20000,
+			/** 系统布局 */
+			systemLayout: 20000,
+			/** 小区配置 */
+			communityConfiguration: 20000,
+			/** 修改密码 */
+			changePassword: 20000,
 		},
 	},
 };

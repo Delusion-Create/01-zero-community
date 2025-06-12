@@ -1,22 +1,14 @@
 import { routesRank as operationTeamRoutesRank } from "./operation-team/rank";
-// TODO: 待补充其他页面的路由排序配置
+import { routesRank as organizeManageRoutesRank } from "./organize-manage/rank";
+import { routesRank as propertyManageRoutesRank } from "./property-manage/rank";
+
 export const routesRank = {
 	/** 运营团队 */
 	operationTeam: { children: operationTeamRoutesRank, rank: 20000 },
 
 	/** 物业菜单 */
-	propertyManage: {
-		rank: 20000,
-		children: {
-			// TODO: 待补充
-		},
-	},
+	propertyManage: { children: propertyManageRoutesRank, rank: 20000 },
 
 	/** 组织管理 */
-	organizeManage: {
-		rank: 20000,
-		children: {
-			// TODO: 待补充
-		},
-	},
+	organizeManage: { children: organizeManageRoutesRank, rank: 20000 },
 };
