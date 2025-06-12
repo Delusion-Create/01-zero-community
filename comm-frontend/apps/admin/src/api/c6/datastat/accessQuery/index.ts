@@ -60,8 +60,7 @@ export interface AccessStatQueryParams {
 
 /**
  * 出入类统计查询接口
- * @description
- * 根据查询条件获取出入类统计数据，支持分页查询
+ * @description 根据查询条件获取出入类统计数据，支持分页查询
  */
 export function queryAccessStat<T = PageDTO<AccessStatDTO>>(
     params: AccessStatQueryParams,

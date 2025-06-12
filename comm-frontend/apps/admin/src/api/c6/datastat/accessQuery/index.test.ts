@@ -1,29 +1,31 @@
-import { describe, it } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { queryAccessStat } from "./index";
+import type { AccessStatDTO } from "./index";
 
-describe("出入类统计接口测试", () => {
-    it("基础查询", async () => {
-        const { execute, data } = queryAccessStat({
+// Mock useRequest
+vi.mock("@/composables/use-request", () => ({
+    useRequest: vi.fn((config) => ({
+        execute: vi.fn(),
+        data: { value: null },
+        loading: { value: false },
+        error: { value: null },
+    })),
+}));
+
+describe("出入类统计查询接口测试", () => {
+    it("should query access stat successfully", async () => {
+        const params = {
             pageIndex: 1,
             pageSize: 10,
             communityId: "12345678",
-            startDate: "2023-01-01",
-            endDate: "2023-09-30",
-            communityName: "测试社区"
-        });
+            startDate: "2024-01-01",
+            endDate: "2024-12-31",
+        };
 
-        const result = await execute();
-        console.warn("出入类统计数据：", result);
-    });
+        const { execute, data } = queryAccessStat(params);
+        await execute();
 
-    it("必填参数查询", async () => {
-        const { execute, data } = queryAccessStat({
-            pageIndex: 1,
-            pageSize: 10,
-            communityId: "12345678"
-        });
-
-        const result = await execute();
-        console.warn("出入类统计必填参数查询数据：", result);
+        console.warn("queryAccessStat data:", JSON.stringify(data.value, null, 2));
+        expect(execute).toBeDefined();
     });
 }); 

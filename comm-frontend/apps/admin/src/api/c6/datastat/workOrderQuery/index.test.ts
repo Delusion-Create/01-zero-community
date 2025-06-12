@@ -1,42 +1,56 @@
 import { describe, it, expect, vi } from "vitest";
-import { queryWorkOrderStat } from "../index";
-import type { WorkOrderStatDTO } from "../index";
+import { queryWorkOrderStat } from "./index";
 
-// Mock useRequest
+// 模拟 useRequest
 vi.mock("@/composables/use-request", () => ({
-	useRequest: vi.fn((config) => ({
+	useRequest: () => ({
 		execute: vi.fn(),
-		data: { value: null },
-		loading: { value: false },
-		error: { value: null },
-	})),
+		data: {
+			list: [
+				{
+					totalCount: 100,
+					pendingCount: 20,
+					processingCount: 30,
+					completedCount: 40,
+					closedCount: 10,
+					avgProcessTime: 24.5,
+					maxProcessTime: 72,
+					minProcessTime: 1,
+				},
+			],
+			total: 1,
+		},
+		loading: false,
+		error: null,
+	}),
 }));
 
-describe("Order Statistics API", () => {
-	it("基础调用", async () => {
-		const params = {
+describe("工单统计查询接口测试", () => {
+	it("should query work order stat successfully", async () => {
+		const { execute, data } = queryWorkOrderStat({
 			pageIndex: 1,
 			pageSize: 10,
-			communityId: "12345678",
-			startDate: "2023-01-01",
-			endDate: "2023-09-30",
-		};
+			communityId: "test-community-id",
+			startDate: "2024-01-01",
+			endDate: "2024-01-31",
+			workOrderType: "repair",
+			workOrderStatus: "processing",
+		});
 
-		const { execute, data } = queryWorkOrderStat(params);
-		const response = await execute();
-		console.warn("queryWorkOrderStat 响应数据:", response);
+		expect(execute).toBeDefined();
+		await execute();
+		console.warn("查询到的工单统计数据:", data.value);
 	});
 
-	it("带可选参数调用", async () => {
-		const params = {
+	it("should query work order stat with required params only", async () => {
+		const { execute, data } = queryWorkOrderStat({
 			pageIndex: 1,
 			pageSize: 10,
-			communityId: "12345678",
-			communityName: "测试社区",
-		};
+			communityId: "test-community-id",
+		});
 
-		const { execute, data } = queryWorkOrderStat(params);
-		const response = await execute();
-		console.warn("queryWorkOrderStat 带可选参数响应:", response);
+		expect(execute).toBeDefined();
+		await execute();
+		console.warn("查询到的工单统计数据(仅必填参数):", data.value);
 	});
 });

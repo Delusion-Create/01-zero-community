@@ -1,5 +1,5 @@
 import { useRequest } from "@/composables/use-request";
-import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s/main";
+import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s";
 import type { UseAxiosOptionsBase } from "@vueuse/integrations/useAxios";
 import type { PageDTO } from "@/composables/use-request/useRequestIn01s/types/PageDTO";
 
@@ -64,7 +64,7 @@ export function queryOtherStat<T = PageDTO<OtherStatDTO>>(
     options?: UseAxiosOptionsBase<T>
 ) {
     return useRequest<ParamsQueryKey, T>({
-        url: "/reportmanage/datastat/otherQuery",
+        url: "/c6-repomanage/datastat/otherQuery",
         method: "GET",
         httpParamWay: "query",
         config: {
