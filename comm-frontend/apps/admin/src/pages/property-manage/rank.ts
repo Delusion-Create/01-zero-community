@@ -32,16 +32,20 @@ export const routesRank: RoutesRankConfig = {
 	contractManage: {
 		rank: 20000,
 		children: {
-			/** 变更 */
-			change: 20000,
-			/** 草拟合同 */
-			draftContract: 20000,
-			/** 到期 */
-			expire: 20000,
-			/** 甲方 */
-			firstParty: 20000,
-			/** 类型 */
-			type: 20000,
+			/** 合同类型 */
+			type: 10,
+
+			/** 合同甲方 */
+			firstParty: 20,
+
+			/** 起草合同 */
+			draftContract: 30,
+
+			/** 合同变更 */
+			change: 40,
+
+			/** 到期合同 */
+			expire: 50,
 		},
 	},
 
