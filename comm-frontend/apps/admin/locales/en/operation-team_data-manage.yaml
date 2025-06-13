@@ -14,3 +14,10 @@ community-information:
   province: province
   city: city
   district: district
+
+#物业公司-管理小区按钮
+property-management-company-community-management:
+  communityNumber: Community Number
+  communityName: Community Name
+  joinCommunity: Join Community
+  quitCommunity: Quit Community

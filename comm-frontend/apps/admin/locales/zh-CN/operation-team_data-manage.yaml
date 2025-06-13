@@ -14,3 +14,10 @@ community-information:
   province: 省
   city: 城市
   district: 区县
+
+#物业公司-管理小区按钮
+property-management-company-community-management:
+  communityNumber: 小区编号
+  communityName: 小区名称
+  joinCommunity: 加入小区
+  quitCommunity: 退出小区
