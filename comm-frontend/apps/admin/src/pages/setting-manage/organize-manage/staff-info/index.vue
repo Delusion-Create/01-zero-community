@@ -7,9 +7,9 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
-import { transformI18n } from "@/plugins/i18n";
-import { type 员工信息_列表数据, type 员工信息_列表查询_VO, tableData as mockTableData } from "./test-data";
-import { type StaffInfoFormProps, defaultForm } from "./components/form";
+import { transformI18n } from "plugins/i18n.ts";
+import { type 员工信息_列表数据, type 员工信息_列表查询_VO, tableData as mockTableData } from "./test-data.ts";
+import { type StaffInfoFormProps, defaultForm } from "./components/form.ts";
 import StaffInfoForm from "./components/form.vue";
 
 /** 表单组件实例引用 */
