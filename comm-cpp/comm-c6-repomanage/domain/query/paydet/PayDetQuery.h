@@ -39,19 +39,5 @@ class GetPaydetQuery : public PageQuery {
 	// 收费结束时间
 	API_DTO_FIELD_DEFAULT(String, chargeEndTime, ZH_WORDS_GETTER("paydet.chargeEndTime"));
 };
-
-/*
- * 导出缴费明细结果对象（VO）
- * 用于封装导出缴费明细的相关结果信息
- */
-class ExportPaydetQuery : public JsonVO<oatpp::Void> {
-	DTO_INIT(ExportPaydetQuery, JsonVO<oatpp::Void>);
-	// 导出文件路径（如果需要返回给前端用于下载等操作）
-	DTO_FIELD(String, exportFilePath);
-	DTO_FIELD_INFO(exportFilePath) {
-		info->description = ZH_WORDS_GETTER("payet.exportFilePath");
-	}
-};
-
 #include OATPP_CODEGEN_END(DTO)
 #endif // !_PAYDET_QUERY_

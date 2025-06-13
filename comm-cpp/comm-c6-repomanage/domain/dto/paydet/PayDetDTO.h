@@ -26,19 +26,19 @@
 	 // 收银员
 	 API_DTO_FIELD_DEFAULT(String, chier, ZH_WORDS_GETTER("paydet.cashier"));
 	 // 应缴/应收金额 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, dra, ZH_WORDS_GETTER("paydet.dueReceiveAmount"));
+	 API_DTO_FIELD_DEFAULT(Float64, dra, ZH_WORDS_GETTER("paydet.dueReceiveAmount"));
 	 // 实收金额 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, ard, ZH_WORDS_GETTER("paydet.amountReceived"));
+	 API_DTO_FIELD_DEFAULT(Float64, ard, ZH_WORDS_GETTER("paydet.amountReceived"));
 	 // 账户抵扣 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, ad, ZH_WORDS_GETTER("paydet.accountDeduction"));
+	 API_DTO_FIELD_DEFAULT(Float64, ad, ZH_WORDS_GETTER("paydet.accountDeduction"));
 	 // 优惠/减免金额 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, dwa, ZH_WORDS_GETTER("paydet.discountWaiverAmount"));
+	 API_DTO_FIELD_DEFAULT(Float64, dwa, ZH_WORDS_GETTER("paydet.discountWaiverAmount"));
 	 // 赠送金额 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, ga, ZH_WORDS_GETTER("paydet.giftAmount"));
+	 API_DTO_FIELD_DEFAULT(Float64, ga, ZH_WORDS_GETTER("paydet.giftAmount"));
 	 // 滞纳金 (元)
-	 API_DTO_FIELD_DEFAULT(Int32, lpf, ZH_WORDS_GETTER("paydet.latePaymentFee"));
+	 API_DTO_FIELD_DEFAULT(Float64, lpf, ZH_WORDS_GETTER("paydet.latePaymentFee"));
 	 // 面积 (平方米)
-	 API_DTO_FIELD_DEFAULT(Int32, ar, ZH_WORDS_GETTER("paydet.area"));
+	 API_DTO_FIELD_DEFAULT(Float64, ar, ZH_WORDS_GETTER("paydet.area"));
 	 // 车位
 	 API_DTO_FIELD_DEFAULT(String, ps, ZH_WORDS_GETTER("paydet.parkingSpace"));
 	 // 说明

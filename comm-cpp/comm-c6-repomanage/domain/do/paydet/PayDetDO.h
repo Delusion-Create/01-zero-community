@@ -27,19 +27,19 @@ class PayDetDO
 	// 收银员
 	CC_SYNTHESIZE(string, chier, Cashier);
 	// 应缴 / 应收金额
-	CC_SYNTHESIZE(int, dra, DueReceiveAmount);
+	CC_SYNTHESIZE(double, dra, DueReceiveAmount);
 	// 实收金额
-	CC_SYNTHESIZE(int, ard, AmountReceived);
+	CC_SYNTHESIZE(double, ard, AmountReceived);
 	// 用户抵扣
-	CC_SYNTHESIZE(int, ad, AccountDeduction);
+	CC_SYNTHESIZE(double, ad, AccountDeduction);
 	// 优惠 / 减免金额
-	CC_SYNTHESIZE(int, dwa, DiscountWaiverAmount);
+	CC_SYNTHESIZE(double, dwa, DiscountWaiverAmount);
 	// 赠送金额
-	CC_SYNTHESIZE(int, ga, GiftAmount);
+	CC_SYNTHESIZE(double, ga, GiftAmount);
 	// 滞纳金
-	CC_SYNTHESIZE(int, lpf, LatePaymentFee);
+	CC_SYNTHESIZE(double, lpf, LatePaymentFee);
 	// 面积
-	CC_SYNTHESIZE(int, ar, Area);
+	CC_SYNTHESIZE(double, ar, Area);
 	// 车位
 	CC_SYNTHESIZE(string, ps, ParkingSpace);
 	// 说明

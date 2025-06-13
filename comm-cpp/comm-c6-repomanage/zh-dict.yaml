@@ -392,7 +392,8 @@ common:
  totalRecords: 总记录数
 
 paydet:
- list: 获取缴费明细列表（条件+分页）
+ list1: 获取缴费明细列表（条件+分页）
+ list2: 导出缴费明细
  paymentStartTime: 选择缴费开始时间
  paymentEndTime: 选择缴费结束时间
  houseOrPlateNumber: 房屋编号或者车牌号
