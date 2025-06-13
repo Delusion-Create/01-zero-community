@@ -201,12 +201,9 @@ const pureTableBarProps = ref<PureTableBarProps>({
 });
 
 interface 报表管理_费用明细表_VO {
-	费用大类?: string;
-	填写房屋编号?: string;
 	开始事件?: string;
 	结束时间?: string;
 	小区?: string;
-	填写业主名称?: string;
 }
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
@@ -214,12 +211,9 @@ interface 报表管理_费用明细表_VO {
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
 const plusSearchModelRef: FieldValues & 报表管理_费用明细表_VO = {
-	费用大类: "",
-	填写房屋编号: "",
 	开始事件: "",
 	结束时间: "",
 	小区: "",
-	填写业主名称: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -234,64 +228,6 @@ const plusSearchModel = ref(plusSearchModelRef);
  */
 
 const plusSearchColumns = computed<PlusColumn[]>(() => [
-	//费用大类
-	{
-		label: transformI18n($t("费用大类")),
-		prop: "费用大类",
-		valueType: "select",
-		options: [
-			{
-				label: "物业费",
-				value: "物业费",
-			},
-			{
-				label: "押金",
-				value: "押金",
-			},
-			{
-				label: "停车费",
-				value: "停车费",
-			},
-			{
-				label: "煤气费",
-				value: "煤气费",
-			},
-			{
-				label: "服务费",
-				value: "服务费",
-			},
-			{
-				label: "其他",
-				value: "其他",
-			},
-			{
-				label: "水费",
-				value: "水费",
-			},
-			{
-				label: "电费",
-				value: "电费",
-			},
-			{
-				label: "公摊费",
-				value: "公摊费",
-			},
-			{
-				label: "系统费用",
-				value: "系统费用",
-			},
-			{
-				label: "租金",
-				value: "租金",
-			},
-		],
-	},
-	//房屋编号
-	{
-		label: transformI18n($t("propertyManage_communityManage.house-decoration.houseNumber")),
-		prop: "填写房屋编号",
-		valueType: "input",
-	},
 	// 开始时间
 	{
 		label: transformI18n($t("propertyManage_reportManage.report.startTime")),
@@ -333,12 +269,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "小区3",
 			},
 		],
-	},
-	//业主名称
-	{
-		label: transformI18n($t("propertyManage_reportManage.report.employerName")),
-		prop: "填写业主名称",
-		valueType: "input",
 	},
 ]);
 

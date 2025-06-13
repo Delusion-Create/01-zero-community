@@ -15,6 +15,15 @@ export default AutoImport({
 		{ consola: ["consola"] },
 
 		{
+			from: "vue-router",
+			imports: [
+				// 路由名称 在本项目内特指具名路由的名称
+				"RouteRecordName",
+			],
+			type: true,
+		},
+
+		{
 			from: "@ruan-cat/utils",
 			imports: ["Prettify", "ToNumberLike"],
 			type: true,
@@ -134,20 +143,23 @@ export default AutoImport({
 		{ glob: "src/config/**/*" },
 		// api接口
 		{ glob: "src/api/**/*.ts" },
+		// 路由 工具
+		{ glob: "src/router/utils.ts" },
+		// 路由 排序
+		{ glob: "src/router/rank.ts" },
 		// 不匹配测试用例代码
 		"!src/api/**/*.test.ts",
 		// 组合式api
-		{ glob: "src/composables/**/*", types: true },
+		{ glob: "src/composables/**/*.ts", types: true },
 		// 警告 这里手动忽略 use-request/useRequestIn01s 目录下的文件 避免出现重复导入
 		"!src/composables/use-request/useRequestIn01s/**/*",
 		/**
 		 * 手动导入 组件内部对外暴露出来的类型
 		 * 只导入index.ts文件暴露出来的类型 避免出现重复识别
 		 */
-		{
-			glob: "src/components/{RePureTableBar,ReDialog}/**/index.ts",
-			types: true,
-		},
+		{ glob: "src/components/RePureTableBar/**/index.ts", types: true },
+		{ glob: "src/components/ReDialog/**/index.ts", types: true },
+		{ glob: "src/components/ReTreeLineIcon/**/index.ts", types: true },
 	],
 
 	dts: "./types/auto-imports.d.ts",

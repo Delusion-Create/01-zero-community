@@ -8,7 +8,7 @@ export default {
 	redirect: "/error/403",
 	meta: {
 		icon: "ep/warning",
-		// showLink: false,
+		showLink: false,
 		title: $t("common.menus.pureError"),
 		rank: RouterOrderEnums.error,
 	},

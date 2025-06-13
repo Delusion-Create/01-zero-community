@@ -35,7 +35,6 @@ const formComputed = computed(() => {
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
-
 	// 类型名称
 	{
 		label: "类型名称",
@@ -55,7 +54,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		],
 		required: true,
 	},
-  // 派单方式
+	// 派单方式
 	{
 		label: "派单方式",
 		prop: "派单方式",
@@ -67,7 +66,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		],
 		required: true,
 	},
-  // 公共区域
+	// 公共区域
 	{
 		label: "公共区域",
 		prop: "公共区域",
@@ -78,7 +77,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		],
 		required: true,
 	},
-  // 业主端展示
+	// 业主端展示
 	{
 		label: "业主端展示",
 		prop: "业主端展示",
@@ -103,7 +102,7 @@ const plusFormColumns = ref<PlusColumn[]>([
 		required: true,
 	},
 
-  // 回访设置
+	// 回访设置
 	{
 		label: "回访设置",
 		prop: "回访设置",
@@ -116,14 +115,13 @@ const plusFormColumns = ref<PlusColumn[]>([
 		required: true,
 	},
 
-  // 说明
+	// 说明
 	{
 		label: "说明",
 		prop: "说明",
 		valueType: "textarea",
 		required: false,
 	},
-
 ]);
 
 /** 表单项配置 动态计算 只读 */

@@ -8,6 +8,8 @@ house-decoration:
   renovationTime: renovation time
   startTimeForDecorationApplication: start time for decoration application
   endTimeForDecorationApplication: end time for decoration application
+  decorationOk: decoration ok
+  trackingRecord: tracking record
 
 # 产权登记
 property-register:

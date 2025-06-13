@@ -306,6 +306,19 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+const { gotoDetailPage } = useGotoDetailsPage();
+
+/** 跳转到 装修跟踪页面 */
+function gotoOwnerAccountPage(row: 业主账户_列表数据) {
+	console.log("row", row);
+	gotoDetailPage({
+		name: "property-manage-house-property-manage-owner-account--detail-page-owner-account-[id]",
+		params: {
+			id: row.账户编号,
+		},
+	});
+}
 </script>
 
 <template>
@@ -329,7 +342,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 					@page-current-change="handleCurrentPageChange"
 				>
 					<template #operation="{ row }">
-						<ElButton type="default">
+						<ElButton type="default" @click="gotoOwnerAccountPage(row)">
 							{{ transformI18n($t("propertyManage_housePropertyManage.houses.account")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>

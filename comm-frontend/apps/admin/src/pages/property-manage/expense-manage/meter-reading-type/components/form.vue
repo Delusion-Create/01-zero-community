@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
 
-import { MeterTypeFormProps,  抄表类型_VO, defaultForm } from "./form";
+import { MeterTypeFormProps, 抄表类型_VO, defaultForm } from "./form";
 
 const props = defineProps<MeterTypeFormProps>();
 
@@ -35,7 +35,6 @@ const formComputed = computed(() => {
 
 /** 表单项配置 */
 const plusFormColumns = ref<PlusColumn[]>([
-
 	// 名称
 	{
 		label: "名称",
@@ -51,7 +50,6 @@ const plusFormColumns = ref<PlusColumn[]>([
 		valueType: "input",
 		required: true,
 	},
-
 ]);
 
 /** 表单项配置 动态计算 只读 */

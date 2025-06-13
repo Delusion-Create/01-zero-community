@@ -2,6 +2,7 @@ import {
 	type RouterHistory,
 	type RouteRecordRaw,
 	type RouteComponent,
+	type RouteRecordName,
 	/**
 	 * 我们使用自动化路由插件 故不使用原版路由的函数
 	 */
@@ -368,6 +369,40 @@ function getTopMenu(tag = false): menuType {
 }
 
 /**
+ * 根据路由名称获取路由对象
+ * @description 后期添加的函数 不是原框架的函数
+ */
+function getRouteByName(name: RouteRecordName) {
+	if (!name) return null;
+
+	// 获取所有路由
+	const routes = router.getRoutes();
+
+	// 根据名称查找路由
+	const targetRoute = routes.find((route) => route.name === name);
+
+	return targetRoute || null;
+}
+
+/**
+ * 根据路由名称获取路由完整信息（包含meta等）
+ * @description 后期添加的函数 不是原框架的函数
+ */
+function getRouteInfoByName(name: RouteRecordName) {
+	const route = getRouteByName(name);
+	if (!route) return null;
+
+	return {
+		name: route.name,
+		path: route.path,
+		meta: route.meta,
+		components: route.components,
+		children: route.children,
+		redirect: route.redirect,
+	};
+}
+
+/**
  * 404错误报错页面 路由匹配语法
  * @see https://pure-admin.cn/pages/routerMenu/#禁止修改或删除的路由
  */
@@ -396,4 +431,6 @@ export {
 	formatTwoStageRoutes,
 	formatFlatteningRoutes,
 	filterNoPermissionTree,
+	getRouteByName,
+	getRouteInfoByName,
 };
