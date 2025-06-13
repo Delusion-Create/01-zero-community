@@ -1,15 +1,6 @@
 import type { RoutesRankConfig } from "@/router/rank";
 
 export const routesRank: RoutesRankConfig = {
-	/** 缓存管理 */
-	cacheManage: {
-		rank: 20000,
-		children: {
-			/** 刷新缓存 */
-			refreshCache: 20000,
-		},
-	},
-
 	/** 数据管理 */
 	dataManage: {
 		rank: 20000,
