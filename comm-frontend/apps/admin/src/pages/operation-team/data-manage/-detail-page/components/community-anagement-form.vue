@@ -8,7 +8,7 @@ import { ref, computed, watch, useTemplateRef } from "vue";
 import { CommunityManagementFormProps, 管理小区表单_VO, defaultForm } from "./community-anagement-form";
 import { useDisabled, useFormDisabled } from "element-plus";
 
-const props = defineProps<CommunityManagementFormProps & { mode: Mode }>();
+const props = defineProps<CommunityManagementFormProps>();
 
 /** 默认的表单重置变量 */
 const defaultValues = props.defaultValues as FieldValues & 管理小区表单_VO;
@@ -41,19 +41,117 @@ const formComputed = computed(() => {
 /** 表单项配置 */
 // 修改表单项配置为计算属性
 const plusFormColumns = computed<PlusColumn[]>(() => {
-	// 基础表单项（编辑和新增都需要的）
+	// 基础表单项
 	const baseColumns: PlusColumn[] = [
 		// 开通小区
 		{
 			label: "开通小区",
 			prop: "开通小区",
 			valueType: "select",
+			option: "", //此处应该调用j5组【获取未入驻物业的小区名称列表】
 		},
 		// 功能
 		{
 			label: "功能",
 			prop: "功能",
-			valueType: "input", //并非input，是checkbox
+			valueType: "checkbox",
+			options: [
+				// //原型全部checkbox仅有全部取消功能，弹窗的重置理论上可以替代
+				// {
+				// 	label: "全部",
+				// 	value: "0",
+				// },
+
+				//无意义，但好看的静态checkbox：理论上应该调用j1菜单组接口获取全部小区功能
+				{
+					label: "巡楼",
+					value: "0",
+				},
+				{
+					label: "OV",
+					value: "2",
+				},
+				{
+					label: "手机工单",
+					value: "3",
+				},
+				{
+					label: "手机核销",
+					value: "4",
+				},
+				{
+					label: "手机停车",
+					value: "5",
+				},
+				{
+					label: "手机报表",
+					value: "6",
+				},
+				{
+					label: "预约",
+					value: "7",
+				},
+				{
+					label: "优惠",
+					value: "8",
+				},
+				{
+					label: "物业手机版",
+					value: "9",
+				},
+				{
+					label: "报表",
+					value: "10",
+				},
+				{
+					label: "合同",
+					value: "11",
+				},
+				{
+					label: "巡检",
+					value: "12",
+				},
+				{
+					label: "停车",
+					value: "13",
+				},
+				{
+					label: "设备",
+					value: "14",
+				},
+				{
+					label: "费用",
+					value: "15",
+				},
+				{
+					label: "报修",
+					value: "16",
+				},
+				{
+					label: "系统",
+					value: "17",
+				},
+				{
+					label: "采购",
+					value: "18",
+				},
+				{
+					label: "办公",
+					value: "19",
+				},
+				{
+					label: "房产",
+					value: "20",
+				},
+				{
+					label: "小区",
+					value: "21",
+				},
+				{
+					label: "组织",
+					value: "22",
+				},
+			],
 		},
 	];
 	return baseColumns;

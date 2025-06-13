@@ -48,28 +48,28 @@ const columns = ref<TableColumnList>([
 	{
 		label: "小区ID",
 		prop: "小区ID",
-		width: 120,
+		width: 200,
 		fixed: true,
 	},
 	{
 		label: "小区名称",
 		prop: "小区名称",
-		width: 120,
+		width: 200,
 	},
 	{
 		label: "附近地标",
 		prop: "附近地标",
-		width: 120,
+		width: 200,
 	},
 	{
 		label: "城市编码",
 		prop: "城市编码",
-		width: 120,
+		width: 200,
 	},
 	{
 		label: "状态",
 		prop: "状态",
-		width: 120,
+		width: 200,
 	},
 	{
 		label: transformI18n($t("common.table.operation")),
@@ -229,7 +229,9 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 		async doBeforeClose({ options, index }) {
 			const formComputed = CommunityManagementFormInstance.value.formComputed;
-			await useDoBeforeClose({ defaultValues, formComputed, index, options });
+			if (formComputed) {
+				await useDoBeforeClose({ defaultValues, formComputed, index, options });
+			}
 		},
 
 		footerButtons: [
@@ -308,7 +310,9 @@ function openDialog({ mode, row }: OpenDialogParams) {
 								)
 							}}
 						</ElButton>
-						<ElButton type="warning"> {{ transformI18n($t("common.buttons.edit")) }} </ElButton>
+						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+							{{ transformI18n($t("common.buttons.edit")) }}
+						</ElButton>
 					</template>
 				</PureTable>
 			</template>
