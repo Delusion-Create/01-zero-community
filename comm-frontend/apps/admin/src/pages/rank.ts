@@ -1,6 +1,7 @@
 import { routesRank as operationTeamRoutesRank } from "./operation-team/rank";
 import { routesRank as organizeManageRoutesRank } from "./organize-manage/rank";
 import { routesRank as propertyManageRoutesRank } from "./property-manage/rank";
+import { routesRank as devTeamRoutesRank } from "./dev-team/rank";
 
 export const routesRank = {
 	/** 运营团队 */
@@ -11,4 +12,7 @@ export const routesRank = {
 
 	/** 组织管理 */
 	organizeManage: { children: organizeManageRoutesRank, rank: 20000 },
+
+	/** 开发团队 */
+	devTeam: { children: devTeamRoutesRank, rank: 20000 },
 };
