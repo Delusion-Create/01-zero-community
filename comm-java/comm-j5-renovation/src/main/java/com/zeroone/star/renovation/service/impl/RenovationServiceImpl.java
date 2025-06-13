@@ -6,6 +6,7 @@ import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j5.community.renovation.RenovationDTO;
 import com.zeroone.star.project.query.j5.community.renovation.RenovationQuery;
 import com.zeroone.star.renovation.entity.RoomRenovation;
+import com.zeroone.star.renovation.exception.ResourceNotFoundException;
 import com.zeroone.star.renovation.mapper.RenovationMapper;
 import com.zeroone.star.renovation.service.IRenovationService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
@@ -38,6 +40,16 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
         if (StringUtils.isEmpty(communityId)) {
             throw new IllegalArgumentException("社区ID不能为空");
         }
+
+        // 创建查询wrapper检查communityId是否存在
+        QueryWrapper<RoomRenovation> checkWrapper = new QueryWrapper<>();
+        checkWrapper.eq("community_id", communityId);
+        // 只需要查询count即可，不需要完整实体
+        long count = this.count(checkWrapper);
+        if (count == 0) {
+            throw new ResourceNotFoundException("社区ID不存在");
+        }
+
         // 构建分页查询对象
         Page<RoomRenovation> page = new Page<>(query.getPageIndex(), query.getPageSize());
         // 构建查询条件
@@ -62,6 +74,17 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
         Page<RoomRenovation> pageResult = baseMapper.selectPage(page, wrapper);
         return PageDTO.create(pageResult, this::convertToDTO);
 //        return PageDTO.create(pageResult, src -> ms.renovationToDTO(src));
+    }
+
+    @Override
+    public boolean removeById(Serializable id) {
+        // 首先查询记录是否存在
+        RoomRenovation entity = getById(id);
+        if (entity == null) {
+            throw new ResourceNotFoundException("rId不存在");
+        }
+        // 调用父类删除方法
+        return super.removeById(id);
     }
 
     @Override
@@ -111,6 +134,12 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
 
     @Override
     public boolean updateByRId(String rId) {
+        // 首先查询记录是否存在
+        RoomRenovation entity = getById(rId);
+        if (entity == null) {
+            throw new ResourceNotFoundException("rId不存在");
+        }
+        // 调用删除方法
         return rm.updateByRId(rId);
     }
 
@@ -125,6 +154,11 @@ public class RenovationServiceImpl extends ServiceImpl<RenovationMapper, RoomRen
                 break;
             default:
                 break;
+        }
+        // 查询记录是否存在
+        RoomRenovation entity = getById(rId);
+        if (entity == null) {
+            throw new ResourceNotFoundException("rId不存在");
         }
         return rm.updateStatus(rId, state, examineRemark);
     }
