@@ -53,38 +53,53 @@ export const routesRank: RoutesRankConfig = {
 	expenseManage: {
 		rank: 20000,
 		children: {
-			/** 水电抄表 */
-			waterAndElectricityMeterReading: 20000,
-			/** 车辆收费 */
-			vehicleCharge: 20000,
-			/** 逾期缴费提醒 */
-			reminderForOverduePayments: 20000,
-			/** 重新打印凭证 */
-			reprintVoucher: 20000,
-			/** 逾期缴费信息 */
-			overduePaymentInformation: 20000,
-			/** 缴费审核 */
-			paymentReview: 20000,
-			/** 退费审核 */
-			refundReview: 20000,
-			/** 房屋收费 */
-			houseCharge: 20000,
-			/** 抄表类型 */
-			meterReadingType: 20000,
-			/** 优惠类型 */
-			discountType: 20000,
-			/** 费用汇总表 */
-			expenseSummaryTable: 20000,
-			/** 优惠申请 */
-			discountApply: 20000,
-			/** 优惠设置 */
-			discountSetting: 20000,
-			/** 合同收费 */
-			contracteCharge: 20000,
 			/** 费用项目设置 */
-			expenseItemSetting: 20000,
+			expenseItemSetting: 10,
+
+			/** 抄表类型 */
+			meterReadingType: 15,
+
+			/** 水电抄表 */
+			waterAndElectricityMeterReading: 20,
+
+			/** 折扣设置 */
+			discountSetting: 25,
+
+			/** 房屋收费 */
+			houseCharge: 30,
+
+			/** 车辆收费 */
+			vehicleCharge: 35,
+
+			/** 合同收费 */
+			contracteCharge: 40,
+
+			/** 优惠类型 */
+			discountType: 45,
+
+			/** 优惠申请 */
+			discountApply: 50,
+
+			/** 补打收据 */
+			reprintVoucher: 55,
+
+			/** 缴费审核 */
+			paymentReview: 60,
+
+			/** 退费审核 */
+			refundReview: 65,
+
 			/** 取消费用 */
-			cancelFee: 20000,
+			cancelFee: 70,
+
+			/** 欠费信息 */
+			overduePaymentInformation: 75,
+
+			/** 欠费催缴 */
+			reminderForOverduePayments: 80,
+
+			/** 费用汇总表 */
+			expenseSummaryTable: 85,
 		},
 	},
 
