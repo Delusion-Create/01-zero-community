@@ -3,6 +3,7 @@ package com.zeroone.star.patrolmgt.controller;
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.j8.patrolmgt.plan.InspectionPlanApis;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
+import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanModifyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 import io.swagger.annotations.Api;
@@ -29,10 +30,10 @@ public class InspectionPlanController implements InspectionPlanApis {
     }
 
     @ApiOperation(value = "修改巡检计划")
-    @PutMapping("/modify-inspection-plan/{inspectionPlanId}")
+    @PutMapping("/modify-inspection-plan")
     @Override
-    public JsonVO<ResultStatus> modifyInspectionPlan(@PathVariable String inspectionPlanId,@RequestBody InspectionPlanDTO inspectionPlanDTO) {
-        inspectionPlanService.updateInspectionPlan(inspectionPlanId, inspectionPlanDTO);
+    public JsonVO<ResultStatus> modifyInspectionPlan(@RequestBody InspectionPlanModifyDTO inspectionPlanModifyDTO) {
+        inspectionPlanService.updateInspectionPlan(inspectionPlanModifyDTO);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
 

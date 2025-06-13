@@ -9,6 +9,7 @@ import com.zeroone.star.patrolmgt.mapper.InspectionPlanMapper;
 import com.zeroone.star.patrolmgt.mapper.InspectionPlanStaffMapper;
 import com.zeroone.star.patrolmgt.service.InspectionPlanService;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
+import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanModifyDTO;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -35,11 +36,10 @@ public class InspectionPlanServiceImpl implements InspectionPlanService {
     }
 
     @Override
-    public void updateInspectionPlan(String inspectionPlanId, InspectionPlanDTO inspectionPlanDTO) {
-        InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlan.class);
-        plan.setInspectionPlanId(inspectionPlanId);
+    public void updateInspectionPlan(InspectionPlanModifyDTO inspectionPlanModifyDTO) {
+        InspectionPlan plan = BeanUtil.copyProperties(inspectionPlanModifyDTO, InspectionPlan.class);
         inspectionPlanMapper.updateById(plan);
-        InspectionPlanStaff staff = BeanUtil.copyProperties(inspectionPlanDTO, InspectionPlanStaff.class);
+        InspectionPlanStaff staff = BeanUtil.copyProperties(inspectionPlanModifyDTO, InspectionPlanStaff.class);
         LambdaQueryWrapper<InspectionPlanStaff> wrapper = new LambdaQueryWrapper<InspectionPlanStaff>()
                 .eq(InspectionPlanStaff::getInspectionPlanId, plan.getInspectionPlanId());
         inspectionPlanStaffMapper.delete(wrapper);
