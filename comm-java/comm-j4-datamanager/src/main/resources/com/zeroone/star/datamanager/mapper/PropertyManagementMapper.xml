@@ -162,6 +162,7 @@
             <if test="communityName  != null and communityName  != ''">
                 and community_name = #{communityName}
             </if>
+        and status_cd = '0'
         </where>
     </select>
 
@@ -200,7 +201,7 @@
             COALESCE(#{mapY}, '0'),
             #{createTime},
             COALESCE(#{statusCd}, '0'),
-            COALESCE(#{state}, '48001'),
+            COALESCE(#{state}, '48001')
           )
     </insert>
 
