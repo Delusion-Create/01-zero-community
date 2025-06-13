@@ -320,7 +320,7 @@ const { gotoDetailPage } = useGotoDetailsPage();
 function gotoHouseDecorationPage(row: 房屋装修_列表数据) {
 	console.log("row", row);
 	gotoDetailPage({
-		name: "property-manage-community-manage-house-decoration--detail-page-house-decoration-[id]",
+		name: "property-manage-house-property-manage--detail-page-owner-account-[id]",
 		params: {
 			id: row.房屋,
 		},
