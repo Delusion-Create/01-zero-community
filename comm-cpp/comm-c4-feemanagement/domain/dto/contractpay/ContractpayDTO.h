@@ -134,12 +134,11 @@ class ChangeContractcostDTO : public oatpp::DTO
 /**
  * 取消合同费用数据传输模型
  */
-class CancelContractcostDTO : public oatpp::DTO
+class CancelContractcostDTO : public ContractpayAddDTO
 {
 	DTO_INIT(CancelContractcostDTO, DTO);
-	//费用id
-	API_DTO_FIELD_DEFAULT(String, fee_id, ZH_WORDS_GETTER("contractcost.change.feeid"));
 };
+
 
 
 /**
