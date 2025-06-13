@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -43,13 +42,8 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     public String saveCommunity(AddCommunityDTO addCommunityDTO) {
         //  DTO转DO
         SCommunity community = msMapper.addDtoToDo(addCommunityDTO);
-        // 获取经纬度
-        Map<Object, Object> lonAndLat = listLonAndLatByAreaCode(addCommunityDTO.getCityCode());
-        if (lonAndLat == null || lonAndLat.get("lon") == null || lonAndLat.get("lat") == null) {
-            throw new IllegalArgumentException("无效的城市编码或缺少经纬度数据");
-        }
-        community.setMapY((String) lonAndLat.get("lon"));
-        community.setMapX((String) lonAndLat.get("lat"));
+        //  更新经纬度
+        updateLonAndLat(community);
         community.setStatusCd("1");
         community.setState("1000");
         if (mapper.insert(community) != 1) {
@@ -57,7 +51,7 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
         }
         if(! rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_ADD_SUCCESS"))) {
             log.info("添加小区消息发送失败：{}", community.getCommunityId());
-        };
+        }
         return community.getCommunityId();
     }
 
@@ -65,12 +59,14 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     @Transactional
     public String updateCommunity(CommunityDTO communityDTO) {
         SCommunity community = msMapper.dtoToDo(communityDTO);
+        //  更新经纬度
+        updateLonAndLat(community);
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("更新小区数据失败");
         }
         if(!rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_UPDATE_SUCCESS"))){
             log.info("更新小区消息发送失败：{}", community.getCommunityId());
-        };
+        }
         return community.getCommunityId();
     }
 
@@ -78,13 +74,16 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
     @Transactional
     public String removeCommunity(String communityId) {
         SCommunity  community = mapper.selectById(communityId);
+        if(community == null){
+            throw new RuntimeException("小区不存在");
+        }
         community.setStatusCd("1");
         if (mapper.updateById(community) == 0) {
             throw new RuntimeException("删除小区失败");
         }
         if(!rmqPublish.publishNotify(new CommunityNotifyDTO(community.getCommunityId(), "COMMUNITY_REMOVE_SUCCESS"))){
             log.info("删除小区消息发送失败：{}", communityId);
-        };
+        }
         return communityId;
     }
 
@@ -105,5 +104,16 @@ public class CommunityInfoUpdateServiceImpl extends ServiceImpl<CommunityInfoUpd
             stringRedisTemplate.expire(areaCodeKey, 30, TimeUnit.DAYS);
         }
         return lonAndLat;
+    }
+
+    public void updateLonAndLat(SCommunity community){
+        // 获取经纬度
+        Map<Object, Object> lonAndLat = listLonAndLatByAreaCode(community.getCityCode());
+        // 判断城市编码是否合法
+        if (lonAndLat == null || lonAndLat.get("lon") == null || lonAndLat.get("lat") == null) {
+            throw new IllegalArgumentException("无效的城市编码或缺少经纬度数据");
+        }
+        community.setMapY((String) lonAndLat.get("lon"));
+        community.setMapX((String) lonAndLat.get("lat"));
     }
 }
