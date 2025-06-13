@@ -110,6 +110,10 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
      */
     @Override
     public PageDTO<RenovationDetailDTO> listRenovationRecordDetail(RenovationDetailQuery query) {
+        PageDTO<RenovationDetailDTO> pageDTO = PageDTO.create(new Page<>(query.getPageIndex(), query.getPageSize()));
+        if (renovationRecordMapper.selectById(query.getRecordId())==null){
+            return pageDTO;
+        }
         //构建分页查询对象
         List<FileRel> fileRels = fileRelMapper.selectList(new QueryWrapper<FileRel>().eq("obj_id", query.getRecordId()));
         Page<RenovationDetailDTO> result = new Page<>(query.getPageIndex(), query.getPageSize());
@@ -127,12 +131,12 @@ public class RenovationRecordServiceImpl extends ServiceImpl<RenovationRecordMap
             renovationDetailDTO.setCreateTime(renovationRecordMapper.selectById(query.getRecordId()).getCreateTime());
             result.setRecords(new ArrayList<>());
             result.getRecords().add(renovationDetailDTO);
-            PageDTO<RenovationDetailDTO> pageDTO = PageDTO.create(result, src -> {
+            pageDTO = PageDTO.create(result, src -> {
                 return renovationDetailDTO;
             });
             return pageDTO;
         }
-        PageDTO<RenovationDetailDTO> pageDTO = PageDTO.create(result, src -> {
+        pageDTO = PageDTO.create(result, src -> {
             RenovationDetailDTO renovationDetailDTO = new RenovationDetailDTO();
             renovationDetailDTO.setRoomId(query.getRoomId());
             renovationDetailDTO.setRoomName(query.getRoomName());
