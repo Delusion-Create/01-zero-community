@@ -15,6 +15,7 @@ const myChartStyle = {
 	float: "left",
 	width: "100%",
 	height: "400px",
+	color: "#000000",
 };
 
 const chartDom = ref(null);

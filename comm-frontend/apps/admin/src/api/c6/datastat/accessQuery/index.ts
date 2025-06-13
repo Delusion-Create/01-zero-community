@@ -69,11 +69,15 @@ export function queryAccessStat<T = PageDTO<AccessStatDTO>>(
 ) {
 	return useRequest<ParamsQueryKey, T>({
 		url: "/c6-repomanage/datastat/accessQuery",
-		method: "GET",
+		options,
 		httpParamWay: "query",
 		config: {
-			data: params,
+			method:"GET",
+			data:{
+				page:1,
+				pagesize:10,
+			}
 		},
-		options,
+		
 	});
 }
