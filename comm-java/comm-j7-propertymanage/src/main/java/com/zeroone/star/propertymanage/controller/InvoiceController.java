@@ -198,13 +198,18 @@ public class InvoiceController implements InvoiceApis {
     @PutMapping("/update-invoice-status")
     @Override
     public JsonVO<String> auditInvoice(@RequestBody InvoiceDTO invoiceDTO) {
-        Invoice invoice = BeanUtil.copyProperties(invoiceDTO, Invoice.class);
-        iinvoiceService.getById(invoice.getApplyId());
-        String state = invoice.getState();
-        if (state.equals("U") || state.equals("F"))
+
+        String state = invoiceDTO.getState();
+        if (state.equals("U") || state.equals("F")){
+            Invoice invoice = invoiceService.getById(invoiceDTO.getApplyId());
             invoice.setState(state);
-        iinvoiceService.updateById(invoice);
-        return JsonVO .success("审核成功");
+            iinvoiceService.updateById(invoice);
+            if (invoice.getState().equals("U"))
+            return JsonVO .success("审核成功");
+            return JsonVO.success("审核未通过");
+        }
+         return JsonVO.success("传入的参数并非审核类参数");
+
     }
 
     /**
