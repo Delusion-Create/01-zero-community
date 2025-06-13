@@ -144,13 +144,13 @@ export const routesRank: RoutesRankConfig = {
 		rank: 20000,
 		children: {
 			/** 车位申请 */
-			carportApply: 20000,
+			carportApply: 10,
 			/** 车位信息 */
-			carportInfo: 20000,
+			carportInfo: 20,
 			/** 业主车辆 */
-			ownerVehicle: 20000,
-			/** 停车场 */
-			parkingLot: 20000,
+			ownerVehicle: 30,
+			/** 停车场管理 */
+			parkingLot: 40,
 		},
 	},
 
