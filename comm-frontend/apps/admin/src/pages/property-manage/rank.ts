@@ -182,20 +182,26 @@ export const routesRank: RoutesRankConfig = {
 	repairsManage: {
 		rank: 20000,
 		children: {
-			/** 报修问题 */
-			issues: 20000,
-			/** 强制退单 */
-			mandatoryReturnIssue: 20000,
-			/** 电话报修 */
-			phoneReportRepairs: 20000,
-			/** 已完成报修 */
-			repairsHaveDone: 20000,
 			/** 报修设置 */
-			repairsSetting: 20000,
-			/** 待处理报修 */
-			repairsTodo: 20000,
-			/** 回访 */
-			returnVisit: 20000,
+			repairsSetting: 10,
+
+			/** 电话报修 */
+			phoneReportRepairs: 20,
+
+			/** 工单池 */
+			issues: 30,
+
+			/** 报修待办 */
+			repairsTodo: 40,
+
+			/** 报修已办 */
+			repairsHaveDone: 50,
+
+			/** 报修回访 */
+			returnVisit: 60,
+
+			/** 强制回单 */
+			mandatoryReturnIssue: 70,
 		},
 	},
 
