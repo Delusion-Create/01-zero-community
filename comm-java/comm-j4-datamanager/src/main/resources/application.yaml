@@ -6,6 +6,7 @@ spring:
 
 
 mybatis:
+  type-handlers-package: com.zeroone.star.datamanager.handler
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 logging:

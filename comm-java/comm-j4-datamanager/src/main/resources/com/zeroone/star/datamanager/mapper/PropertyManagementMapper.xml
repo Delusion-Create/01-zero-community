@@ -156,15 +156,24 @@
         </choose>
     </select>
 
-    <select id="selectByCommunityId" resultType="com.zeroone.star.datamanager.entity.SCommunity">
-        SELECT
-            *
-        FROM
-            s_community
-        WHERE
-            community_id = #{id}
+    <select id="selectByCommunityNameAndId" resultType="com.zeroone.star.datamanager.entity.MMenuGroupCommunity">
+        SELECT * FROM m_menu_group_community
+        <where>
+            <if test="communityName  != null and communityName  != ''">
+                and community_name = #{communityName}
+            </if>
+        </where>
     </select>
 
+    <!-- 根据名称列表查询存在的功能 -->
+    <select id="selectExistFunctions" resultType="java.lang.String">
+        SELECT name FROM m_menu_group
+        WHERE status_cd = '0'
+        AND name IN
+        <foreach collection="functionNames" item="name" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </select>
 
 
     <insert id="insert" parameterType="com.zeroone.star.datamanager.entity.SStore">
@@ -179,9 +188,7 @@
             map_y,
             create_time,
             status_cd,
-            state,
-            community_id,
-            functions
+            state
 ) VALUES (
             #{storeId},
             #{name},
@@ -194,9 +201,7 @@
             #{createTime},
             COALESCE(#{statusCd}, '0'),
             COALESCE(#{state}, '48001'),
-            #{communityId},
-            #{functions}
-        )
+          )
     </insert>
 
     <insert id="insertMenuGroupCommunity">

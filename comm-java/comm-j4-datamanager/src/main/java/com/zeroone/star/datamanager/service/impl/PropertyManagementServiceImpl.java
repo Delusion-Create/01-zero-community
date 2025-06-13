@@ -5,7 +5,6 @@ import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.github.xiaoymin.knife4j.core.util.CollectionUtils;
 import com.zeroone.star.datamanager.entity.MMenuGroupCommunity;
-import com.zeroone.star.datamanager.entity.SCommunity;
 import com.zeroone.star.datamanager.entity.SStore;
 import com.zeroone.star.datamanager.mapper.PropertyManagementMapper;
 import com.zeroone.star.datamanager.service.PropertyManagementService;
@@ -24,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author Henry
@@ -90,19 +90,27 @@ public class PropertyManagementServiceImpl implements PropertyManagementService 
 
 
         // 2. 处理关联的小区
-        if (dto.getOpenCommunityId() != null) {
+        if (dto.getOpenCommunityName() != null) {
             // 检查小区是否存在
-            SCommunity community = propertyManagementMapper.selectByCommunityId(dto.getOpenCommunityId());
+            MMenuGroupCommunity community = propertyManagementMapper.selectByCommunityNameAndId(dto.getOpenCommunityName());
             if (community == null) {
                 throw new Exception("小区不存在");
             }
-            // 设置小区ID
-            sStore.setCommunityId(dto.getOpenCommunityId());
+            sStore.setOpenCommunityName(community.getCommunityName());
         }
 
-        // 3. 处理功能权限
+        // 处理功能权限
         if (CollectionUtils.isNotEmpty(dto.getFunctions())) {
-            sStore.setFunctions(Collections.singletonList(String.join(",", dto.getFunctions())));
+            List<String> existFunctions = propertyManagementMapper.selectExistFunctions(dto.getFunctions());
+            if (existFunctions.size() != dto.getFunctions().size()) {
+                // 找出不存在的功能
+                Set<String> existSet = new HashSet<>(existFunctions);
+                List<String> invalidFunctions = dto.getFunctions().stream()
+                        .filter(f -> !existSet.contains(f))
+                        .collect(Collectors.toList());
+                throw new Exception("以下功能权限不存在: " + String.join(", ", invalidFunctions));
+            }
+                sStore.setFunctions(dto.getFunctions());
         }
 
 

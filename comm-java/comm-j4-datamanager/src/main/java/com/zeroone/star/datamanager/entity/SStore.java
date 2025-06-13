@@ -88,10 +88,10 @@ public class SStore implements Serializable {
     private String state;
 
     /**
-     * 关联的小区ID
+     * 关联的小区名字
      */
     @TableField(exist = false)
-    private String communityId;
+    private String openCommunityName;
 
     /**
      * 功能权限（逗号分隔的字符串）
