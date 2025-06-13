@@ -3,7 +3,7 @@ import type { RoutesRankConfig } from "@/router/rank";
 export const routesRank: RoutesRankConfig = {
 	/** 小区 */
 	communityManage: {
-		rank: 20000,
+		rank: 100,
 		children: {
 			/** 我的 */
 			my: 10,
@@ -28,9 +28,60 @@ export const routesRank: RoutesRankConfig = {
 		},
 	},
 
+	/** 房产管理 */
+	housePropertyManage: {
+		rank: 200,
+		children: {
+			/** 房屋管理 */
+			house: 10,
+
+			/** 业主信息 */
+			ownerInformation: 15,
+
+			/** 业主成员 */
+			ownerMember: 20,
+
+			/** 业主账户 */
+			ownerAccount: 25,
+
+			/** 场地管理 */
+			siteManagement: 30,
+
+			/** 场地预约 */
+			reserveVenue: 35,
+
+			/** 预约场馆订单 */
+			reserveVenueOrder: 40,
+
+			/** 业委会 */
+			ownersCommittee: 45,
+
+			/** 发票抬头 */
+			invoiceTitle: 50,
+
+			/** 发票 */
+			invoice: 55,
+		},
+	},
+
+	/** 停车管理 */
+	parkingManage: {
+		rank: 20000,
+		children: {
+			/** 车位申请 */
+			carportApply: 10,
+			/** 车位信息 */
+			carportInfo: 20,
+			/** 业主车辆 */
+			ownerVehicle: 30,
+			/** 停车场管理 */
+			parkingLot: 40,
+		},
+	},
+
 	/** 合同管理 */
 	contractManage: {
-		rank: 20000,
+		rank: 300,
 		children: {
 			/** 合同类型 */
 			type: 10,
@@ -51,7 +102,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 费用管理 */
 	expenseManage: {
-		rank: 20000,
+		rank: 400,
 		children: {
 			/** 费用项目设置 */
 			expenseItemSetting: 10,
@@ -103,84 +154,9 @@ export const routesRank: RoutesRankConfig = {
 		},
 	},
 
-	/** 房产管理 */
-	housePropertyManage: {
-		rank: 20000,
-		children: {
-			/** 房屋管理 */
-			house: 10,
-
-			/** 业主信息 */
-			ownerInformation: 15,
-
-			/** 业主成员 */
-			ownerMember: 20,
-
-			/** 业主账户 */
-			ownerAccount: 25,
-
-			/** 场地管理 */
-			siteManagement: 30,
-
-			/** 场地预约 */
-			reserveVenue: 35,
-
-			/** 预约场馆订单 */
-			reserveVenueOrder: 40,
-
-			/** 业委会 */
-			ownersCommittee: 45,
-
-			/** 发票抬头 */
-			invoiceTitle: 50,
-
-			/** 发票 */
-			invoice: 55,
-		},
-	},
-
-	/** 停车管理 */
-	parkingManage: {
-		rank: 20000,
-		children: {
-			/** 车位申请 */
-			carportApply: 10,
-			/** 车位信息 */
-			carportInfo: 20,
-			/** 业主车辆 */
-			ownerVehicle: 30,
-			/** 停车场管理 */
-			parkingLot: 40,
-		},
-	},
-
-	/** 巡检管理 */
-	patrolManage: {
-		rank: 20000,
-		children: {
-			/** 巡检项目 */
-			item: 10,
-
-			/** 巡检点 */
-			point: 20,
-
-			/** 巡检路线 */
-			path: 30,
-
-			/** 巡检计划 */
-			plan: 40,
-
-			/** 巡检任务 */
-			task: 50,
-
-			/** 巡检明细 */
-			detail: 60,
-		},
-	},
-
 	/** 报修管理 */
 	repairsManage: {
-		rank: 20000,
+		rank: 500,
 		children: {
 			/** 报修设置 */
 			repairsSetting: 10,
@@ -205,9 +181,33 @@ export const routesRank: RoutesRankConfig = {
 		},
 	},
 
+	/** 巡检管理 */
+	patrolManage: {
+		rank: 600,
+		children: {
+			/** 巡检项目 */
+			item: 10,
+
+			/** 巡检点 */
+			point: 20,
+
+			/** 巡检路线 */
+			path: 30,
+
+			/** 巡检计划 */
+			plan: 40,
+
+			/** 巡检任务 */
+			task: 50,
+
+			/** 巡检明细 */
+			detail: 60,
+		},
+	},
+
 	/** 报表管理 */
 	reportManage: {
-		rank: 20000,
+		rank: 700,
 		children: {
 			/** 数据统计 */
 			dataStatistics: 10,
