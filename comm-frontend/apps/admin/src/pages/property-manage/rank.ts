@@ -5,20 +5,26 @@ export const routesRank: RoutesRankConfig = {
 	communityManage: {
 		rank: 20000,
 		children: {
-			/** 房屋装修 */
-			houseDecoration: 20000,
-			/** 楼房空间结构图 */
-			buildingSpaceStructureDiagram: 20000,
-			/** 公告 */
-			notice: 20000,
-			/** 物业登记 */
-			propertyRegister: 20000,
-			/** 交房业务 */
-			handingBusiness: 20000,
 			/** 我的 */
-			my: 20000,
-			/** 停车位结构图 */
-			parkingSpaceStructureDiagram: 20000,
+			my: 10,
+
+			/** 业务受理 */
+			handingBusiness: 20,
+
+			/** 房屋装修 */
+			houseDecoration: 30,
+
+			/** 楼栋结构图 */
+			buildingSpaceStructureDiagram: 40,
+
+			/** 车位结构图 */
+			parkingSpaceStructureDiagram: 50,
+
+			/** 产权登记 */
+			propertyRegister: 60,
+
+			/** 小区公示 */
+			notice: 70,
 		},
 	},
 
