@@ -107,26 +107,35 @@ export const routesRank: RoutesRankConfig = {
 	housePropertyManage: {
 		rank: 20000,
 		children: {
-			/** 房屋 */
-			house: 20000,
-			/** 发票 */
-			invoice: 20000,
-			/** 发票抬头 */
-			invoiceTitle: 20000,
-			/** 业主账户 */
-			ownerAccount: 20000,
+			/** 房屋管理 */
+			house: 10,
+
 			/** 业主信息 */
-			ownerInformation: 20000,
+			ownerInformation: 15,
+
 			/** 业主成员 */
-			ownerMember: 20000,
-			/** 业主委员会 */
-			ownersCommittee: 20000,
-			/** 预约场馆 */
-			reserveVenue: 20000,
-			/** 预约场馆订单 */
-			reserveVenueOrder: 20000,
+			ownerMember: 20,
+
+			/** 业主账户 */
+			ownerAccount: 25,
+
 			/** 场地管理 */
-			siteManagement: 20000,
+			siteManagement: 30,
+
+			/** 场地预约 */
+			reserveVenue: 35,
+
+			/** 预约场馆订单 */
+			reserveVenueOrder: 40,
+
+			/** 业委会 */
+			ownersCommittee: 45,
+
+			/** 发票抬头 */
+			invoiceTitle: 50,
+
+			/** 发票 */
+			invoice: 55,
 		},
 	},
 
