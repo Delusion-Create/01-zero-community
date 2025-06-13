@@ -10,7 +10,7 @@
         community_id,
         context,
         create_time,
-        create_user_name,
+        create_user_name
         FROM community_publicity
         <where>
             status_cd = '0'
