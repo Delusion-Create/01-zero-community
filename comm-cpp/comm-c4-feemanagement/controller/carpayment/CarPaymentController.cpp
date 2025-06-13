@@ -229,7 +229,7 @@ ListJsonVO<String>::Wrapper CarPaymentController::execRemoveCarPayment(const Lis
 	return jvo;
 }*/
 
-StringJsonVO::Wrapper CarPaymentController::execRemoveCarPayment(const CarPaymentDTO::Wrapper& dto, const PayloadDTO& payload) {
+StringJsonVO::Wrapper CarPaymentController::execRemoveCarPayment(const CarPaymentDeleteDTO::Wrapper& dto, const PayloadDTO& payload) {
 	auto jvo = StringJsonVO::createShared();
 	if (!dto->fee_id) {
 		jvo->fail(String("need fee_id"));

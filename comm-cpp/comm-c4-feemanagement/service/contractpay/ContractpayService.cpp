@@ -65,26 +65,10 @@ bool ContractpayService::updateData(const ChangeContractcostDTO::Wrapper& dto)
 }
 
 //通过id来删除合同费用
-bool ContractpayService::removeData(const oatpp::List<oatpp::String>& ids)
+bool ContractpayService::removeData(const CancelContractcostDTO::Wrapper& remove, const PayloadDTO& payload)
 {
 	ContractpayDAO dao;
-	// 开启事务
-	dao.getSqlSession()->beginTransaction();
-	// 循环删除
-	int rows = 0;
-	for (auto one : *ids.get())
-	{
-		rows += dao.deleteById(one.getValue({}));
-	}
-	// 判断是否全部删除成功
-	if (rows == ids->size()) {
-		// 提交事务
-		dao.getSqlSession()->commitTransaction();
-		return true;
-	}
-	// 回滚事务
-	dao.getSqlSession()->rollbackTransaction();
-	return false;
+	return dao.deleteById(remove->fee_id);
 }
 
 //缴纳合同费用
