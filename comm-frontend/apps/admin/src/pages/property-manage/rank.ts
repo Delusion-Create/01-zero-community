@@ -158,18 +158,23 @@ export const routesRank: RoutesRankConfig = {
 	patrolManage: {
 		rank: 20000,
 		children: {
-			/** 巡检详情 */
-			detail: 20000,
 			/** 巡检项目 */
-			item: 20000,
-			/** 巡检路径 */
-			path: 20000,
-			/** 巡检计划 */
-			plan: 20000,
+			item: 10,
+
 			/** 巡检点 */
-			point: 20000,
+			point: 20,
+
+			/** 巡检路线 */
+			path: 30,
+
+			/** 巡检计划 */
+			plan: 40,
+
 			/** 巡检任务 */
-			task: 20000,
+			task: 50,
+
+			/** 巡检明细 */
+			detail: 60,
 		},
 	},
 
