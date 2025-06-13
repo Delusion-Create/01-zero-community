@@ -13,6 +13,7 @@ import com.zeroone.star.project.j8.patrolmgt.plan.query.PlanQuery;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zeroone.star.patrolmgt.entity.InspectionPlan;
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
+import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanModifyDTO;
 
 
 public interface InspectionPlanService extends IService<InspectionPlan> {
@@ -22,7 +23,7 @@ public interface InspectionPlanService extends IService<InspectionPlan> {
 
     void addInspectionPlan(InspectionPlanDTO inspectionPlanDTO);
 
-    void updateInspectionPlan(String inspectionPlanId,InspectionPlanDTO inspectionPlanDTO);
+    void updateInspectionPlan(InspectionPlanModifyDTO inspectionPlanModifyDTO);
 
     void updateInspectionPlanState(String inspectionPlanId, String state);
 

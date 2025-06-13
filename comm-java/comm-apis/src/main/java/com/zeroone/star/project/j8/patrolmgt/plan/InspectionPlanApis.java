@@ -1,6 +1,7 @@
 package com.zeroone.star.project.j8.patrolmgt.plan;
 
 import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanDTO;
+import com.zeroone.star.project.j8.patrolmgt.plan.dto.InspectionPlanModifyDTO;
 import com.zeroone.star.project.vo.JsonVO;
 import com.zeroone.star.project.vo.ResultStatus;
 
@@ -32,11 +33,10 @@ public interface InspectionPlanApis {
     /**
      * 修改巡检计划
      *
-     * @param inspectionPlanId 巡检计划id
-     * @param inspectionPlanDTO 巡检计划信息
+     * @param inspectionPlanModifyDTO 巡检计划信息
      * @return 修改结果
      */
-    JsonVO<ResultStatus> modifyInspectionPlan(String inspectionPlanId, InspectionPlanDTO inspectionPlanDTO);
+    JsonVO<ResultStatus> modifyInspectionPlan(InspectionPlanModifyDTO inspectionPlanModifyDTO);
 
     /**
      * 删除巡检计划
