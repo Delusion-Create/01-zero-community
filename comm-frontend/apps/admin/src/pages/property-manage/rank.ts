@@ -209,32 +209,44 @@ export const routesRank: RoutesRankConfig = {
 	reportManage: {
 		rank: 20000,
 		children: {
-			/** 欠费明细列表 */
-			arrearsDetailsList: 20000,
 			/** 数据统计 */
-			dataStatistics: 20000,
-			/** 押金报表 */
-			depositReport: 20000,
+			dataStatistics: 10,
+
 			/** 费用汇总表 */
-			expenseSummaryTable: 20000,
+			expenseSummaryTable: 15,
+
+			/** 费用明细表 */
+			statementExpenses: 20,
+
 			/** 费用提醒 */
-			feeReminder: 20000,
-			/** 免费房屋 */
-			noChargeHouse: 20000,
-			/** 欠费分析 */
-			outstandingFeesAnalysis: 20000,
-			/** 业主缴费明细 */
-			ownerPaymentDetails: 20000,
-			/** 巡检报告 */
-			patrolReport: 20000,
+			feeReminder: 25,
+
+			/** 欠费明细表 */
+			arrearsDetailsList: 30,
+
 			/** 缴费明细表 */
-			paymentDetailsForm: 20000,
+			paymentDetailsForm: 35,
+
+			/** 业主缴费明细 */
+			ownerPaymentDetails: 40,
+
+			/** 未收费房屋 */
+			noChargeHouse: 45,
+
+			/** 欠费分析 */
+			outstandingFeesAnalysis: 50,
+
+			/** 押金报表 */
+			depositReport: 55,
+
+			/** 报修汇总表 */
+			repairReportsSummaryTable: 60,
+
 			/** 维修报告表 */
-			repairReportForm: 20000,
-			/** 维修报告汇总表 */
-			repairReportsSummaryTable: 20000,
-			/** 对账费用 */
-			statementExpenses: 20000,
+			repairReportForm: 65,
+
+			/** 巡检报表 */
+			patrolReport: 70,
 		},
 	},
 };
