@@ -7,34 +7,22 @@ import type { PageDTO } from "@/composables/use-request/useRequestIn01s/types/Pa
  * 工单统计数据
  */
 export interface WorkOrderStatDTO {
-	/** 投诉单 */
-	complaintCount: number;
-	/** 未完成投诉单 */
-	unfinishedComplaintCount: number;
-	/** 已完成投诉单 */
-	finishedComplaintCount: number;
-	/** 保修单 */
-	repairCount: number;
-	/** 未完成保修单 */
-	unfinishedRepairCount: number;
-	/** 已完成保修单 */
-	finishedRepairCount: number;
-	/** 巡检单 */
-	inspectionCount: number;
-	/** 未完成巡检单 */
-	unfinishedInspectionCount: number;
-	/** 已完成巡检单 */
-	finishedInspectionCount: number;
-	/** 保养单 */
-	maintenanceCount: number;
-	/** 未完成保养单 */
-	unfinishedMaintenanceCount: number;
-	/** 已完成保养单 */
-	finishedMaintenanceCount: number;
-	/** 业主反馈单 */
-	ownerFeedbackCount: number;
-	/** 充电订单 */
-	chargingOrderCount: number;
+	/** 工单总数 */
+	totalCount: number;
+	/** 待处理工单数 */
+	pendingCount: number;
+	/** 处理中工单数 */
+	processingCount: number;
+	/** 已完成工单数 */
+	completedCount: number;
+	/** 已关闭工单数 */
+	closedCount: number;
+	/** 平均处理时长（小时） */
+	avgProcessTime: number;
+	/** 最长处理时长（小时） */
+	maxProcessTime: number;
+	/** 最短处理时长（小时） */
+	minProcessTime: number;
 }
 
 /**
@@ -53,18 +41,22 @@ export interface WorkOrderStatQueryParams {
 	communityId: string;
 	/** 社区名称 */
 	communityName?: string;
+	/** 工单类型 */
+	workOrderType?: string;
+	/** 工单状态 */
+	workOrderStatus?: string;
 }
 
 /**
- * 工单类统计查询接口
- * @description 根据查询条件获取工单统计数据
+ * 工单统计查询接口
+ * @description 根据查询条件获取工单统计数据，支持分页查询
  */
 export function queryWorkOrderStat<T = PageDTO<WorkOrderStatDTO>>(
 	params: WorkOrderStatQueryParams,
-	options?: UseAxiosOptionsBase<T>,
+	options?: UseAxiosOptionsBase<T>
 ) {
 	return useRequest<ParamsQueryKey, T>({
-		url: "/reportmanage/datastat/workOrderQuery",
+		url: "/c6-repomanage/datastat/workOrderQuery",
 		method: "GET",
 		httpParamWay: "query",
 		config: {
