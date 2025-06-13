@@ -1,6 +1,6 @@
 import { routesRank as devTeamRoutesRank } from "./dev-team/rank";
 import { routesRank as operationTeamRoutesRank } from "./operation-team/rank";
-import { routesRank as organizeManageRoutesRank } from "./organize-manage/rank";
+import { routesRank as organizeManageRoutesRank } from "@/pages/setting-manage/rank";
 import { routesRank as propertyManageRoutesRank } from "./property-manage/rank";
 
 export const routesRank = {
