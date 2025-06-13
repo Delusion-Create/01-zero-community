@@ -45,9 +45,9 @@ public class InspectionPlanController implements InspectionPlanApis {
     }
 
     @ApiOperation(value = "停用巡检计划")
-    @GetMapping("/modify-inspection-plan-state/{state}")
+    @GetMapping("/modify-inspection-plan-state")
     @Override
-    public JsonVO<ResultStatus> modifyInspectionPlanState(@RequestParam String inspectionPlanId, @PathVariable String state) {
+    public JsonVO<ResultStatus> modifyInspectionPlanState(@RequestParam String inspectionPlanId, @RequestParam String state) {
         inspectionPlanService.updateInspectionPlanState(inspectionPlanId,state);
         return JsonVO.success(ResultStatus.SUCCESS);
     }
