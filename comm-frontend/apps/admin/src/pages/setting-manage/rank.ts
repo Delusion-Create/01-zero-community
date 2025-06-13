@@ -5,20 +5,26 @@ export const routesRank: RoutesRankConfig = {
 	organizeManage: {
 		rank: 100,
 		children: {
-			/** 员工信息 */
-			staffInfo: 10,
 			/** 组织信息 */
-			orgInfo: 20,
-			/** 排班表 */
-			workingSchedule: 30,
-			/** 排班设置 */
-			schedulingSetting: 40,
+			orgInfo: 10,
+
+			/** 员工信息 */
+			staffInfo: 20,
+
+			/** 角色权限 */
+			rolePermission: 30,
+
+			/** 数据权限 */
+			dataPermission: 40,
+
 			/** 班次设置 */
 			shiftSetting: 50,
-			/** 角色权限 */
-			rolePermission: 60,
-			/** 数据权限 */
-			dataPermission: 70,
+
+			/** 排班设置 */
+			schedulingSetting: 60,
+
+			/** 排班表 */
+			workingSchedule: 70,
 		},
 	},
 
