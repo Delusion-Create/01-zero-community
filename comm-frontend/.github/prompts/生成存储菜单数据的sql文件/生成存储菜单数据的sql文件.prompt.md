@@ -2,6 +2,13 @@
 
 根据我提供的路由菜单 json 数据，和指定格式的 sql 查询语句，为我生成 sql 查询文件。
 
+## TODO
+
+1. 完成 rank 排序
+2. 完成角色权限的配置
+3. 编写提示词
+4. 开始生成 SQL，交付给后端
+
 ## 数据源
 
 `.github\prompts\生成存储菜单数据的sql文件\menu-routes.json`
