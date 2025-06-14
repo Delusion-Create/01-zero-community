@@ -54,6 +54,9 @@ declare global {
 
 	/**
 	 * 全局自定义环境变量的类型声明
+	 * @description
+	 * 警告 本类型被拓展的字段 来自于 ImportMetaEnv 类型
+	 * 需要手动增加拓展的字段
 	 * @see {@link https://pure-admin.cn/pages/config/#%E5%85%B7%E4%BD%93%E9%85%8D%E7%BD%AE}
 	 */
 	interface ViteEnv {
@@ -63,6 +66,23 @@ declare global {
 		VITE_CDN: boolean;
 		VITE_HIDE_HOME: string;
 		VITE_COMPRESSION: ViteCompression;
+
+		/**
+		 * API 基础路径(代理前缀)
+		 * @example
+		 * "/dev-api"
+		 */
+		VITE_PROXY_PREFIX?: string;
+
+		/**
+		 * API 地址。即接口请求最终的服务器地址。
+		 * @example
+		 * "https://pcapi-xiaotuxian-front-devtest.itheima.net"
+		 */
+		VITE_BASE_URL?: string;
+
+		/** 是否要反向代理？ */
+		VITE_IS_REVERSE_PROXY?: `${boolean}`;
 	}
 
 	/**
