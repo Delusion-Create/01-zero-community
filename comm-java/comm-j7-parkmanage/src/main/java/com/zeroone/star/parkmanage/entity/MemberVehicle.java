@@ -21,7 +21,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-@TableName("member_vehicle")
+@TableName("owner_car")
 public class MemberVehicle implements Serializable {
 
     private static final long serialVersionUID = 1L;
