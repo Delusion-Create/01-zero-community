@@ -1,64 +1,55 @@
 import type { RoutesRankConfig } from "@/router/rank";
 
 export const routesRank: RoutesRankConfig = {
-	/** 缓存管理 */
-	cacheManage: {
-		rank: 20000,
+	/** 系统管理 */
+	systemManage: {
+		rank: 100,
 		children: {
-			/** 刷新缓存 */
-			refreshCache: 20000,
+			/** 修改密码 */
+			changePassword: 10,
+			/** 系统配置 */
+			systemConfig: 20,
+			/** 注册协议 */
+			registerProtocol: 30,
+			/** 初始化小区 */
+			initializeCell: 40,
+			/** 小区配置 */
+			communityConfiguration: 50,
 		},
 	},
 
 	/** 数据管理 */
 	dataManage: {
-		rank: 20000,
+		rank: 200,
 		children: {
 			/** 小区信息 */
-			communityInformation: 20000,
+			communityInformation: 10,
 			/** 物业公司 */
-			propertyManagementCompany: 20000,
+			propertyManagementCompany: 20,
 		},
 	},
 
 	/** 商户管理 */
 	merchantManage: {
-		rank: 20000,
+		rank: 300,
 		children: {
-			/** 商户管理员 */
-			merchantAdmin: 20000,
 			/** 商户信息 */
-			merchantInfo: 20000,
+			merchantInfo: 10,
+			/** 商户管理员 */
+			merchantAdmin: 20,
 		},
 	},
 
 	/** 报表配置 */
 	reportConfiguration: {
-		rank: 20000,
+		rank: 400,
 		children: {
-			/** 报表组件 */
-			reportComponent: 20000,
 			/** 报表组 */
-			reportGroup: 20000,
+			reportGroup: 10,
 			/** 报表信息 */
-			reportInfo: 20000,
-		},
-	},
-
-	/** 系统管理 */
-	systemManage: {
-		rank: 20000,
-		children: {
-			/** 初始化小区 */
-			initializeCell: 20000,
-			/** 注册协议 */
-			registerProtocol: 20000,
-			/** 系统布局 */
-			systemLayout: 20000,
-			/** 小区配置 */
-			communityConfiguration: 20000,
-			/** 修改密码 */
-			changePassword: 20000,
+			reportInfo: 20,
+			/** 报表组件 */
+			reportComponent: 30,
 		},
 	},
 };

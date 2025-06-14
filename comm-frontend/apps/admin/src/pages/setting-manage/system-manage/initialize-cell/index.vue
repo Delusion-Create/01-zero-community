@@ -7,7 +7,7 @@ definePage({
 });
 
 import { ref, computed, watch } from "vue";
-import { transformI18n } from "@/plugins/i18n";
+import { transformI18n } from "plugins/i18n.ts";
 
 interface 初始化小区_获取小区列表 {
 	小区ID: string;

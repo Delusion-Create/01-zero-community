@@ -5,7 +5,7 @@
 <script lang="ts" setup>
 import { ref, computed, watch, useTemplateRef } from "vue";
 
-import { StaffInfoFormProps, 员工信息表单数据, defaultForm } from "./form";
+import { StaffInfoFormProps, 员工信息表单数据, defaultForm } from "./form.ts";
 
 const props = defineProps<StaffInfoFormProps>();
 
