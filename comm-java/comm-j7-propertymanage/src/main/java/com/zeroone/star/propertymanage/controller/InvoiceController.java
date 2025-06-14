@@ -50,7 +50,7 @@ import java.util.List;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/property-manage/invoice")
+@RequestMapping("/j7-property/property-manage/invoice")
 @Api(tags = "发票")
 @RequiredArgsConstructor
 public class InvoiceController implements InvoiceApis {

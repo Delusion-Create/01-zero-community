@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
  * #Date: 2025/5/19 18:23
  */
 @RestController
-@RequestMapping("/park-manage/parking-info")
+@RequestMapping("/j7-park/park-manage/parking-info")
 @Api(tags = "车位信息")
 @RequiredArgsConstructor
 public class ParkingInfoController implements ParkingInfoApis {
@@ -67,8 +67,8 @@ public class ParkingInfoController implements ParkingInfoApis {
     @PostMapping("/batch-add")
     @Override
     public JsonVO<String> batchAddParkingSpaces(@RequestBody BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
-		parkingInfoService.saveBatch(batchAddParkingSpacesDTO);
-        return JsonVO.success("success");
+
+        return JsonVO.success(parkingInfoService.saveBatch(batchAddParkingSpacesDTO));
     }
 
 

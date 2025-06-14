@@ -25,6 +25,7 @@ public class OwnerCar implements Serializable {
     /**
      * 汽车ID
      */
+    @TableId(value = "car_id", type = IdType.ASSIGN_ID)
     private String carId;
 
     /**

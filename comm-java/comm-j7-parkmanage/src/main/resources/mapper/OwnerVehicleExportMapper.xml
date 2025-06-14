@@ -108,17 +108,15 @@
             <if test="query.leaseType != null and query.leaseType != ''">
                 AND t.lease_type = #{query.leaseType}
             </if>
-            <if test="query.state != null">
+            <if test="query.valid != null">
                 <choose>
-                    <!-- 使用双引号包裹字符串值 -->
-                    <when test='query.state == "3"'>
+                    <when test="query.valid == 3">
                         AND (t.end_time <![CDATA[ < ]]> now() OR t.state = '3003')
                     </when>
-                    <!-- 或者使用.equals()方法更明确 -->
-                    <when test='query.state.equals("1")'>
+                    <when test="query.valid == 1">
                         AND t.state = '1001'
                     </when>
-                    <when test='query.state.equals("2")'>
+                    <when test="query.valid == 2">
                         AND t.state = '2002'
                     </when>
                 </choose>

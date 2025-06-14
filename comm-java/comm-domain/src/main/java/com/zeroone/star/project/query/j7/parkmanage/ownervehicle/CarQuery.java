@@ -34,4 +34,5 @@ public class CarQuery extends PageQuery {
 
     @ApiModelProperty(value = "社区id", example = "2024022643710121", required = true)
     private String communityId;
+
 }

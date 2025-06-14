@@ -27,4 +27,6 @@ public class RenewParkingSpaceLeaseDTO {
     @ApiModelProperty(value = "结租时间", example = "2025-02-01 00:00:00",required = true)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
+    @ApiModelProperty(value = "备注", example = "备注信息")
+    private String remark;
 }
