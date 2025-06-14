@@ -83,5 +83,17 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 			__INTLIFY_PROD_DEVTOOLS__: false,
 			__APP_INFO__: JSON.stringify(__APP_INFO__),
 		},
+
+		/** @see https://github.com/magne4000/vite-plugin-vercel/tree/v9 */
+		vercel: {
+			rewrites: [
+				// https://cloud.tencent.com/developer/ask/sof/107190446
+				// { source: "/backend/:path(.*)", destination: "http://47.93.160.11:10001/:path" },
+				// { source: "/(.*)", destination: "/index.html" },
+
+				// https://segmentfault.com/a/1190000042276351
+				{ source: "/backend/(.*)", destination: "/api/proxy" },
+			],
+		},
 	};
 };
