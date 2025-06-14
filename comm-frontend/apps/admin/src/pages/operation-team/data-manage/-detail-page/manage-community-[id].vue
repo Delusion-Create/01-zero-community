@@ -191,7 +191,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 	const testEditProps: CommunityManagementFormProps = {
 		form: {
 			...defaultForm,
-			开通小区: "0011物业",
+			开通小区: "0011小区",
 			功能: "",
 		},
 		// @ts-ignore
