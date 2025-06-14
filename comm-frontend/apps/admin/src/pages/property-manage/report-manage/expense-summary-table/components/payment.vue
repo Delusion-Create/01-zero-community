@@ -15,9 +15,9 @@ const myChartStyle = {
 	float: "left",
 	width: "100%",
 	height: "400px",
+	color: "#000000",
 };
 
-// 获取图表DOM元素的引用
 const chartDom = ref(null);
 let myChart = null;
 
@@ -30,27 +30,38 @@ const initEcharts = () => {
 				data: xData,
 			},
 			legend: {
-				data: ["人数", "任务数"],
+				data: ["户收费率", "收费率"],
 				top: "0%",
 			},
 			yAxis: {},
+			tooltip: {
+				trigger: "axis",
+				axisPointer: {
+					type: "shadow",
+				},
+				formatter: function (params) {
+					let content = `${params[0].name}<br/>`;
+					params.forEach((item) => {
+						content += `${item.marker} ${item.seriesName}: ${item.data.value}<br/>`;
+					});
+					return content;
+				},
+			},
 			series: [
 				{
 					type: "bar",
-					name: "人数",
-					data: yData,
+					name: "户收费率",
+					data: yData.map((val, index) => ({ value: val, name: xData[index] })),
 					label: {
-						show: true,
-						position: "top",
+						show: false,
 					},
 				},
 				{
 					type: "bar",
-					name: "任务数",
-					data: taskDate,
+					name: "收费率",
+					data: taskDate.map((val, index) => ({ value: val, name: xData[index] })),
 					label: {
-						show: true,
-						position: "top",
+						show: false,
 					},
 				},
 			],
@@ -60,21 +71,21 @@ const initEcharts = () => {
 	}
 };
 
-onMounted(() => {
-	initEcharts();
-
-	// 添加窗口大小调整监听器，以适应不同屏幕尺寸
-	window.addEventListener("resize", handleResize);
-});
-
 const handleResize = () => {
 	if (myChart) {
 		myChart.resize();
 	}
 };
 
+onMounted(() => {
+	initEcharts();
+	window.addEventListener("resize", handleResize);
+});
+
 onUnmounted(() => {
-	// 在组件卸载时移除事件监听器，防止内存泄漏
 	window.removeEventListener("resize", handleResize);
+	if (myChart) {
+		myChart.dispose();
+	}
 });
 </script>
