@@ -144,7 +144,12 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
 
         for (ParkingSpace parkingSpace : records) {
             // 获取停车场名称
-            String name = parkingLotManageMapper.selectById(parkingSpace.getPaId()).getNum();
+            ParkingArea parkingArea = parkingLotManageMapper.selectById(parkingSpace.getPaId());
+            if(ObjectUtil.isNull(parkingArea)){
+                log.error("停车场信息不存在, 直接返回");
+                continue;
+            }
+            String name = parkingArea.getNum();
 
             GetParkingSpaceDTO getParkingSpaceDTO = msParkingSpaceMapper.GetParkingSpaceToDTO(parkingSpace);
             getParkingSpaceDTO.setPaNum(name);
@@ -167,7 +172,11 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
      * @param batchAddParkingSpacesDTO
      */
     @Override
-    public void saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
+    public String saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
+        if(ObjectUtil.isNull(baseMapper.selectById(batchAddParkingSpacesDTO.getPaId()))){
+            log.error("停车场信息不存在, 没有进行添加操作, 直接返回");
+            return "停车场信息不存在";
+        }
         Integer begin = batchAddParkingSpacesDTO.getStartNumber();
         Integer end = batchAddParkingSpacesDTO.getEndNumber();
         String str = "";
@@ -183,7 +192,7 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
             parkingSpace.setPaId(batchAddParkingSpacesDTO.getPaId());
             parkingSpace.setParkingType(batchAddParkingSpacesDTO.getParkingType());
             // TODO 默认设置小区ID
-            parkingSpace.setCommunityId("2024022692080516");
+            parkingSpace.setCommunityId("");
             parkingSpace.setState("F");
             parkingSpace.setRemark("");
             parkingSpace.setArea(BigDecimal.valueOf(1.00));
@@ -193,5 +202,6 @@ public class ParkingInfoServiceImpl extends ServiceImpl<ParkingSpaceMapper, Park
         // 批量保存
         saveBatch(list);
 
+        return "添加成功";
     }
 }
