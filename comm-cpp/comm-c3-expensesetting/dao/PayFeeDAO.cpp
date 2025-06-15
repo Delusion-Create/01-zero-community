@@ -58,7 +58,7 @@ uint64_t PayFeeDAO::count(const PayFeeQuery::Wrapper& query)
 std::list<PayFeeDO> PayFeeDAO::selectWithPage(const PayFeeQuery::Wrapper& query)
 {
 	SqlParams params;
-	string sql = "SELECT config_id, fee_type_cd, fee_name, fee_flag, payment_cd, payment_cycle, start_time, end_time, computing_formula, square_price, additional_amount, deduct_from FROM pay_fee_config" ;
+	string sql = "SELECT config_id, fee_type_cd, fee_name, fee_flag, payment_cd, payment_cycle, start_time, end_time, computing_formula, square_price, additional_amount, deduct_from FROM pay_fee_config";
 
 
 
@@ -76,10 +76,13 @@ std::list<PayFeeDO> PayFeeDAO::selectWithPage(const PayFeeQuery::Wrapper& query)
 
 std::list<ChargeItemDO> PayFeeDAO::selectByType(std::string community_id, std::string feeType)
 {
-	string sql = "SELECT config_id, fee_type_cd, fee_name FROM pay_fee_config WHERE community_id=? AND fee_type_cd=?";
+	string sql = "SELECT config_id, fee_type_cd, fee_name FROM pay_fee_config WHERE community_id=?";
 	SqlParams params;
 	SQLPARAMS_PUSH(params, "s", std::string, community_id);
-	SQLPARAMS_PUSH(params, "s", std::string, feeType);
+	if (feeType != "default") {
+		sql += " AND fee_type_cd=?";
+		SQLPARAMS_PUSH(params, "s", std::string, feeType);
+	}
 	ChargeItemMapper mapper;
 	return sqlSession->executeQuery<ChargeItemDO>(sql, mapper, params);
 

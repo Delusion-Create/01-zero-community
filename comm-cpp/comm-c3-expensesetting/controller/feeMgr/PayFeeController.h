@@ -21,10 +21,10 @@ public: // 定义接口
 		API_DEF_ADD_COMMON_AUTH(ZH_WORDS_GETTER("feeMgr.get.getItem"), ChargeItemListJsonVO::Wrapper);
 		// 定义参数描述
 		API_DEF_ADD_QUERY_PARAMS(String, "community_id", ZH_WORDS_GETTER("feeMgr.field.community_id"), "", true);
-		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"), "", true);
+		API_DEF_ADD_QUERY_PARAMS(String, "feeType", ZH_WORDS_GETTER("feeMgr.field.fee_type_cd"), "", false);
 	}
 
-	ENDPOINT(API_M_GET, "/c3-expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType), API_HANDLER_AUTH_PARAME) {
+	ENDPOINT(API_M_GET, "/c3-expensesetting/query-feeitemname", queryChargeItem, QUERY(String, community_id), QUERY(String, feeType, "feeType", "default"), API_HANDLER_AUTH_PARAME) {
 
 		API_HANDLER_RESP_VO(execQueryChargeItem(community_id, feeType));
 	}
@@ -59,7 +59,7 @@ private: // 定义接口执行函数
 	// 3.3 分页查询数据
 	PayFeePageJsonVO::Wrapper execQueryAll(const PayFeeQuery::Wrapper& query);
 
-	ChargeItemListJsonVO::Wrapper execQueryChargeItem(const String& community_id,const String& feeType);
+	ChargeItemListJsonVO::Wrapper execQueryChargeItem(const String& community_id, const String& feeType);
 };
 #include OATPP_CODEGEN_END(ApiController)
 
