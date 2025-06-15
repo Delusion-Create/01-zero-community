@@ -67,8 +67,8 @@ public class ParkingInfoController implements ParkingInfoApis {
     @PostMapping("/batch-add")
     @Override
     public JsonVO<String> batchAddParkingSpaces(@RequestBody BatchAddParkingSpacesDTO batchAddParkingSpacesDTO) {
-		parkingInfoService.saveBatch(batchAddParkingSpacesDTO);
-        return JsonVO.success("success");
+
+        return JsonVO.success(parkingInfoService.saveBatch(batchAddParkingSpacesDTO));
     }
 
 

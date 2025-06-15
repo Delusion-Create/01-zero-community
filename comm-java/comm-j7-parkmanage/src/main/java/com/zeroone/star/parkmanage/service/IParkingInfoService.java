@@ -35,5 +35,5 @@ public interface IParkingInfoService {
      */
     PageDTO<GetParkingSpaceDTO> listParkingSpace(ParkingInfoQuery query);
 
-    void saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO);
+    String saveBatch(BatchAddParkingSpacesDTO batchAddParkingSpacesDTO);
 }
