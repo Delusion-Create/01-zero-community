@@ -1,4 +1,4 @@
-import type { TreeNodeWithIcon } from "@/components/ReTreeLineIcon";
+import type { TreeNodeWithIcon } from "components/ReTreeLineIcon";
 
 // ========== 组织管理业务类型定义 ==========
 

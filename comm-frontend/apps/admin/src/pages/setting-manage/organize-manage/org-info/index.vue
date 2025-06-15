@@ -11,11 +11,11 @@ definePage({
 // TODO: 生成组织信息的接口，并对接此处的接口。
 
 import { ref, computed, reactive, onMounted, nextTick } from "vue";
-import { transformI18n } from "@/plugins/i18n";
-import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import { ReTreeLineIcon } from "@/components/ReTreeLineIcon";
-import { useReTreeLineIcon } from "@/components/ReTreeLineIcon/src/use-re-tree-line-icon";
-import type { TreeNodeWithIcon, TreeSelectEvent, ReTreeLineIconInstance } from "@/components/ReTreeLineIcon/src/types";
+import { transformI18n } from "plugins/i18n.ts";
+import { useRenderIcon } from "components/ReIcon/src/hooks.ts";
+import { ReTreeLineIcon } from "components/ReTreeLineIcon";
+import { useReTreeLineIcon } from "components/ReTreeLineIcon/src/use-re-tree-line-icon.ts";
+import type { TreeNodeWithIcon, TreeSelectEvent, ReTreeLineIconInstance } from "components/ReTreeLineIcon/src/types.ts";
 import { ElMessage, ElMessageBox } from "element-plus";
 import {
 	mockOrganizationTreeData,
@@ -23,7 +23,7 @@ import {
 	getEmployeesByOrgId,
 	type OrganizationTreeNode,
 	type Employee,
-} from "./test-data";
+} from "./test-data.ts";
 
 // 组织树数据已经兼容TreeNodeWithIcon接口，直接使用
 const organizationTreeData = ref<OrganizationTreeNode[]>(mockOrganizationTreeData);
