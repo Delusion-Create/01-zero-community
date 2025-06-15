@@ -110,7 +110,7 @@ public class GlobalExceptionHandler {
         return JsonVO.create("[" + field + "]" + msg, ResultStatus.PARAMS_INVALID);
     }
 
-    // 新增MyBatis包装异常处理 ================= 新增开始 =================
+    // 新增MyBatis包装异常处理
     @ExceptionHandler(value = {
             DuplicateKeyException.class,
             SQLIntegrityConstraintViolationException.class})
@@ -164,7 +164,7 @@ public class GlobalExceptionHandler {
                 ResultStatus.PARAMS_INVALID);
     }
 
-    // ================== 新增资源不存在异常处理 ================== //
+    //新增资源不存在异常处理
     @ExceptionHandler(ResourceNotFoundException.class)
     public JsonVO<String> handleResourceNotFound(ResourceNotFoundException e) {
         return JsonVO.create(e.getMessage(), ResultStatus.PARAMS_INVALID);
