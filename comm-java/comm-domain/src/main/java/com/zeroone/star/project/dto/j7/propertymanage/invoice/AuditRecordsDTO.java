@@ -28,7 +28,7 @@ public class AuditRecordsDTO {
     private String remark;
     @ApiModelProperty(value = "创建时间",example = "2025-05-20 21:35:39")
     private Data createTime;
-    @ApiModelProperty(value = "数据状态",example = "0")
-    private String auditStatus;
+    @ApiModelProperty(value = "数据状态  详细参考c_status表， 0在用  1失效",example = "1")
+    private String statusCd;
 
 }

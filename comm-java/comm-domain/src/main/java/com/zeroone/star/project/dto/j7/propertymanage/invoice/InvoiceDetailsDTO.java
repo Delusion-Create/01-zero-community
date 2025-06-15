@@ -42,7 +42,7 @@ public class InvoiceDetailsDTO {
     @ApiModelProperty(value = "备注",example = "无")
     private String remark;
 
-    @ApiModelProperty(value = "发票状态",example = "1")
+    @ApiModelProperty(value = "发票状态  详细参考c_status表， 0在用  1失效",example = "1")
     private String statusCd;
 
 }

@@ -17,7 +17,7 @@ import lombok.Data;
 public class InvoiceQuery extends PageQuery {
     @ApiModelProperty(value = "发票编号",example = "123789" )
     private String invoiceCode;
-    @ApiModelProperty(value = "发票类型",example = "1001" )
+    @ApiModelProperty(value = "发票类型  1001个人 2002 企业",example = "1001" )
     private String invoiceType;
     @ApiModelProperty(value = "业主名称",example = "孙悟空" )
     private String ownerName;
