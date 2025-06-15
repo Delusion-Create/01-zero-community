@@ -20,7 +20,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-@TableName("parking_apply")
+@TableName("parking_space_apply")
 public class ParkingApply implements Serializable {
 
     private static final long serialVersionUID = 1L;

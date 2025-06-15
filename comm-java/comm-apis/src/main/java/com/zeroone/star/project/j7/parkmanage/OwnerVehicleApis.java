@@ -110,10 +110,10 @@ public interface OwnerVehicleApis {
     JsonVO<String> modifyOwnerVehicleByRenewParkingSpaceLease(RenewParkingSpaceLeaseDTO dto);
   /**
      * 修改业主车辆信息
-     * @param modifyownermehicleDTO 修改业主车辆信息参数
+     * @param dto 修改业主车辆信息参数
      * @return 修改业主车辆信息结果
      */
-    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO modifyownermehicleDTO);
+    JsonVO<String> modifyOwnerVehicle(ModifyOwnerVehicleDTO dto);
    /**
      * 删除业主车辆信息
      * @param car_id 车辆id
