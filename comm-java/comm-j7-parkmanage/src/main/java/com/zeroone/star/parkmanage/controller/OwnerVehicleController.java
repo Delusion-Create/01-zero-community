@@ -30,6 +30,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ExportCarQuery;
 
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.ModifyOwnerVehicleDTO;
 
@@ -49,6 +50,9 @@ import javax.annotation.Resource;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
+
+import java.util.HashMap;
+import java.util.Map;
 
 
 
@@ -205,68 +209,69 @@ public class OwnerVehicleController implements OwnerVehicleApis {
     @ApiOperation(value = "导出车辆数据", notes = "根据查询条件导出车辆数据，返回Excel文件的字节流")
     @GetMapping("/export-vehicle")
     @Override
-    public JsonVO<ResponseEntity<byte[]>> exportVehicle(CarQuery query) {
+    public JsonVO<Map<String, String>> exportVehicle(ExportCarQuery query) {
         log.info("Controller 接收到导出车辆请求，查询条件：{}", query);
 
         // 参数校验 (可根据需要添加更详细的校验)
         if (query == null) {
             log.warn("导出请求参数为空");
-            // 返回一个包含错误信息的 ResponseEntity
-            return JsonVO.fail(ResponseEntity.badRequest().body("查询参数不能为空".getBytes(StandardCharsets.UTF_8)));
+            JsonVO<Map<String, String>> result = new JsonVO<>();
+            result.setCode(500); // 或者其他代表失败的状态码
+            result.setMessage("查询参数不能为空");
+            result.setData(new HashMap<>()); // data字段设置为一个空Map或包含error键的Map
+            return result;
         }
 
         try {
-            // 1. 调用Service层获取Excel文件字节数组或错误信息
-            byte[] excelBytes = ownerVehicleService.triggerExport(query);
-            log.debug("Service 层导出方法返回 {} 字节数据", excelBytes != null ? excelBytes.length : 0);
+            // 1. 调用Service层获取Base64编码后的字节数组
+            byte[] base64Bytes = ownerVehicleService.triggerExport(query);
+            String base64Content = new String(base64Bytes, StandardCharsets.UTF_8); // 转换为字符串
+
+            log.debug("Service 层导出方法返回 {} 字节 Base64 数据", base64Bytes.length);
 
             // 2. 判断返回的是否是错误信息
-            // 这是一个简化的判断方式，假设错误信息是UTF-8编码的字符串
-            // 更严谨的方式是在Service层定义不同的返回类型或抛出异常
-             if (excelBytes != null && excelBytes.length > 0) {
-                 String possibleError = new String(excelBytes, StandardCharsets.UTF_8);
-                 // 假设 Service 返回的错误信息以 "导出失败：" 开头
-                 if (possibleError.startsWith("导出失败：")) {
-                     log.error("Service 层导出失败：{}", possibleError);
-                     // 返回一个表示导出失败的 JsonVO，内容是错误信息字节数组
-                     // 注意：这里仍然将错误信息放在 ResponseEntity body 中返回
-                     return JsonVO.fail(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                                                         .body(excelBytes)); // 将错误信息字节数组放入响应体
-                 }
-             } else {
-                 // Service 返回 null 或空字节数组，也认为是失败或无数据
-                 log.warn("Service 层导出方法返回空数据");
-                 return JsonVO.fail(ResponseEntity.ok("未查询到可导出的车辆数据".getBytes(StandardCharsets.UTF_8)));
-             }
+            // 假设 Service 返回的错误信息是 UTF-8 编码的 Base64 字符串
+            if (base64Bytes != null && base64Bytes.length > 0) {
+                String possibleError = new String(java.util.Base64.getDecoder().decode(base64Bytes), StandardCharsets.UTF_8); // 先解码再判断
+                if (possibleError.startsWith("导出失败：") || possibleError.equals("导入数据为空") || possibleError.equals("业主不存在") || possibleError.startsWith("数据保存失败")) {
+                    log.error("Service 层导出失败：{}", possibleError);
+                    JsonVO<Map<String, String>> result = new JsonVO<>();
+                    result.setCode(500); // 或者其他代表失败的状态码
+                    result.setMessage(possibleError);
+                    result.setData(new HashMap<>()); // data字段设置为一个空Map或包含error键的Map
+                    return result;
+                }
+            } else {
+                log.warn("Service 层导出方法返回空数据");
+                JsonVO<Map<String, String>> result = new JsonVO<>();
+                result.setCode(500); // 或者其他代表失败的状态码
+                result.setMessage("未查询到可导出的车辆数据");
+                result.setData(new HashMap<>()); // data字段设置为一个空Map或包含error键的Map
+                return result;
+            }
 
-
-            // 3. 构建响应Headers
-            HttpHeaders headers = new HttpHeaders();
-            // 设置Content-Disposition，指定文件名
-            // 使用UUID或时间戳生成唯一文件名，确保下载时文件名不重复，或使用固定文件名
+            // 3. 构建返回给前端的Map，包含文件名、Content-Type和Base64内容
+            Map<String, String> resultData = new HashMap<>();
             String filename = "业主车辆导出-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")) + ".xlsx";
-            // 文件名进行URL编码，防止中文乱码
-            String encodedFilename = URLEncoder.encode(filename, StandardCharsets.UTF_8.toString());
-            headers.setContentDispositionFormData("attachment", encodedFilename);
-            // 设置Content-Type为Excel文件类型
-            headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
-            // 设置Content-Length
-             headers.setContentLength(excelBytes.length);
+            
+            resultData.put("filename", filename);
+            resultData.put("contentType", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            resultData.put("fileContent", base64Content); // Base64编码后的文件内容
 
+            log.info("成功构建导出响应，文件大小：{} 字节", base64Bytes.length);
 
-            // 4. 构建并返回ResponseEntity
-            ResponseEntity<byte[]> responseEntity = new ResponseEntity<>(excelBytes, headers, HttpStatus.CREATED);
-            log.info("成功构建导出响应，文件大小：{} 字节", excelBytes.length);
-
-            // 5. 封装到 JsonVO 并返回
-            return JsonVO.success(responseEntity);
+            // 4. 封装到 JsonVO 并返回
+            return JsonVO.success(resultData);
 
         } catch (Exception e) {
             // 捕获 Service 或其他环节发生的意外异常
             log.error("导出车辆数据过程中发生异常", e);
-            // 返回一个包含错误信息的 ResponseEntity
-            return JsonVO.fail(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(("导出失败：服务器内部错误：" + e.getMessage()).getBytes(StandardCharsets.UTF_8)));
+            // 返回一个包含错误信息的 JsonVO
+            JsonVO<Map<String, String>> result = new JsonVO<>();
+            result.setCode(500); // 或者其他代表失败的状态码
+            result.setMessage("导出失败：服务器内部错误：" + e.getMessage());
+            result.setData(new HashMap<>()); // data字段设置为一个空Map或包含error键的Map
+            return result;
         }
     }
 

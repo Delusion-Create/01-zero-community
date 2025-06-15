@@ -5,6 +5,7 @@ import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ExportCarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.ExportVehicleVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerVehicleVO;
@@ -27,14 +28,14 @@ public interface OwnerVehicleService extends IService<OwnerCar> {
      * @param query 筛选条件 (使用CarQuery)
      * @return 生成的Excel文件字节数组
      */
-    byte[] triggerExport(CarQuery query);
+    byte[] triggerExport(ExportCarQuery query);
 
     /**
      * 根据条件获取需要导出的车辆数据 (内部方法)
      * @param query 筛选条件 (使用CarQuery)
      * @return 车辆导出数据列表
      */
-    List<ExportVehicleVO> getExportVehicleData(CarQuery query);
+    List<ExportVehicleVO> getExportVehicleData(ExportCarQuery query);
 
     /**
      * 根据车辆ID获取车辆详细信息

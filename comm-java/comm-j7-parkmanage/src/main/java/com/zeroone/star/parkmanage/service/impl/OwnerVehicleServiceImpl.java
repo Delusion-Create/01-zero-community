@@ -9,6 +9,7 @@ import com.zeroone.star.project.components.easyexcel.EasyExcelComponent;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.RenewParkingSpaceLeaseDTO;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
+import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ExportCarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +33,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 import java.lang.reflect.Field;
+import java.util.Base64;
 import cn.hutool.core.util.StrUtil;
 
 @Slf4j
@@ -73,11 +75,11 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
 
     /**
      * 导出车辆数据
-     * @param query 筛选条件 (使用CarQuery)
+     * @param query 筛选条件 (使用ExportCarQuery)
      * @return
      */
     @Override
-    public byte[] triggerExport(CarQuery query) {
+    public byte[] triggerExport(ExportCarQuery query) {
         log.info("开始导出车辆数据，查询条件：{}", query);
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -93,25 +95,25 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
                 // 添加一个空对象，确保表头显示
                 exportData.add(new ExportVehicleVO());
                 log.warn("未查询到需要导出的车辆数据，将导出空文件（仅表头）");
-            } else {
-                log.info("查询到{}条车辆数据待导出", exportData.size());
             }
+            log.info("查询到{}条车辆数据待导出", exportData.size());
 
             // 2. 生成Excel文件到内存输出流
             easyExcelComponent.export("业主车辆数据", out, ExportVehicleVO.class, exportData);
             log.info("Excel文件生成成功到内存流");
 
             // 3. 返回字节数组
-            return out.toByteArray();
+            byte[] excelBytes = out.toByteArray();
+            return Base64.getEncoder().encode(excelBytes); // Base64 编码
 
         } catch (IOException e) {
             log.error("文件处理异常", e);
-            // 导出失败时返回错误信息字节数组
-            return ("导出失败：文件处理异常: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            // 导出失败时返回错误信息字节数组，也进行 Base64 编码
+            return Base64.getEncoder().encode(("导出失败：文件处理异常: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
         } catch (Exception e) {
             log.error("导出过程中发生异常", e);
-            // 导出失败时返回错误信息字节数组
-            return ("导出失败：发生内部错误: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            // 导出失败时返回错误信息字节数组，也进行 Base64 编码
+            return Base64.getEncoder().encode(("导出失败：发生内部错误: " + e.getMessage()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
         } finally {
             // 关闭流
             try {
@@ -130,7 +132,7 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
      * @return
      */
     @Override
-    public List<ExportVehicleVO> getExportVehicleData(CarQuery query) {
+    public List<ExportVehicleVO> getExportVehicleData(ExportCarQuery query) {
         log.debug("开始查询导出数据，查询条件：{}", query);
 //        log.debug("CarQuery state value: {}, type: {}", query.getState(), query.getState() != null ? query.getState().getClass().getName() : "null");
 
@@ -594,7 +596,6 @@ public class OwnerVehicleServiceImpl extends ServiceImpl<OwnerVehicleMapper, Own
     }
 
     /**
-<<<<<<< HEAD
      * 解析日期字符串，支持多种格式
      * @param dateStr 日期字符串
      * @return 解析后的LocalDate对象

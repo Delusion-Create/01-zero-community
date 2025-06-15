@@ -37,7 +37,7 @@
     </resultMap>
 
     <!-- 根据查询条件查询导出车辆数据 -->
-    <select id="selectVehiclesForExport" parameterType="com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery"
+    <select id="selectVehiclesForExport" parameterType="com.zeroone.star.project.query.j7.parkmanage.ownervehicle.ExportCarQuery"
             resultMap="ExportVehicleDOResultMap">
         SELECT
             t.car_id,
