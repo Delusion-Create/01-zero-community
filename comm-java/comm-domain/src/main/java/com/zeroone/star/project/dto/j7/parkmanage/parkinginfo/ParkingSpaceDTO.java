@@ -30,4 +30,7 @@ public class  ParkingSpaceDTO {
 
     @ApiModelProperty(value = "备注", example = "这是一个备注")
     private String remark;
+
+    @ApiModelProperty(value = "小区id", example = "2024012252790005", required = true)
+    private String communityId;
 }
