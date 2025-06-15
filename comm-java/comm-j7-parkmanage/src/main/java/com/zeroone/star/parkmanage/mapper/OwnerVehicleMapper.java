@@ -7,6 +7,7 @@ import com.zeroone.star.parkmanage.entity.OwnerCar;
 import com.zeroone.star.parkmanage.entity.VehicleDO;
 import com.zeroone.star.project.query.j7.parkmanage.ownervehicle.CarQuery;
 import com.zeroone.star.project.vo.j7.parkmanage.ownervehicle.OwnerCarInfoVO;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Param;
@@ -24,6 +25,20 @@ public interface OwnerVehicleMapper extends BaseMapper<OwnerCar> {
      */
     @Select("select user_id from building_owner where owner_id = #{ownerId}")
     String selectUserIdByOwnerId(String ownerId);
+
+    /**
+     * 添加，包含所有字段
+     */
+    @Insert("INSERT INTO owner_car (" +
+            "car_id, owner_id, b_id, car_num, car_brand, car_type, car_color, " +
+            "ps_id, user_id, remark, create_time, community_id, start_time, end_time, " +
+            "state, lease_type, member_id, status_cd, car_type_cd" +
+            ") VALUES (" +
+            "#{carId}, #{ownerId}, #{bId}, #{carNum}, #{carBrand}, #{carType}, #{carColor}, " +
+            "#{psId}, #{userId}, #{remark}, #{createTime}, #{communityId}, #{startTime}, #{endTime}, " +
+            "#{state}, #{leaseType}, #{memberId}, #{statusCd}, #{carTypeCd}" +
+            ")")
+    int inserOwnerCar(OwnerCar ownerCar);
 
     /**
      * 获取车辆列表（条件+分页）

@@ -9,7 +9,6 @@ import com.zeroone.star.parkmanage.service.IOwnerCarService;
 import com.zeroone.star.parkmanage.service.OwnerVehicleService;
 import com.zeroone.star.parkmanage.service.IMemberVehicleService;
 import com.zeroone.star.parkmanage.service.impl.MsMemberVehicleMapper;
-import com.zeroone.star.parkmanage.service.impl.MsOwnerVehicleMapper;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.j7.parkmanage.ownervehicle.*;
 import com.zeroone.star.project.j7.parkmanage.OwnerVehicleApis;
@@ -69,8 +68,6 @@ public class OwnerVehicleController implements OwnerVehicleApis {
 
     @Autowired
     private OwnerVehicleService ownerVehicleService;
-    @Autowired
-    private MsOwnerVehicleMapper ms;
 
     @Autowired
     private IOwnerCarService ownerCarService;
@@ -297,36 +294,9 @@ public class OwnerVehicleController implements OwnerVehicleApis {
             }
         }
 
-        // 将addCarDTO转为ownerVehicle
-        OwnerCar ownerCar = ms.addCarDTOToDo(addCarDTO);
+        ownerVehicleService.save(addCarDTO);
 
-        // 判断租赁类型是否为出租车，添加字段值
-        if ("H".equals(ownerCar.getLeaseType())) {
-            // 为起租和结组时间加上零点时间
-            LocalDate startDate = addCarDTO.getStartTime();
-            LocalDate endDate = addCarDTO.getEndTime();
-            LocalTime midnight = LocalTime.MIDNIGHT;
-            ownerCar.setStartTime(startDate.atTime(midnight));
-            ownerCar.setEndTime(endDate.atTime(midnight));
-        } else {
-            // 不是出租车，设置起租时间为当前日期+零点时间，结组时间默认2050-01-01 00:00:00
-            ownerCar.setStartTime(LocalDate.now().atStartOfDay());
-            ownerCar.setEndTime(LocalDateTime.of(2050, 1, 1, 0, 0, 0));
-        }
-
-        // 根据业主id，查询用户id
-        String userId = ownerVehicleService.selectUserIdByOwnerId(ownerCar.getOwnerId());
-        // 设置用户id
-        ownerCar.setUserId(userId);
-
-        // 设置业务id，雪花算法
-        ownerCar.setBId(IdUtil.getSnowflakeNextIdStr());
-        // 设置车辆初始状态为1001
-        ownerCar.setState("1001");
-
-        boolean save = ownerVehicleService.save(ownerCar);
-
-        return save ? JsonVO.success("添加成功") : JsonVO.fail("添加失败");
+        return JsonVO.success("添加成功");
     }
 
     @PutMapping("/modify-car")
