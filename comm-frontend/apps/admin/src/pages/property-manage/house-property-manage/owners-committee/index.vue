@@ -12,6 +12,17 @@ import { type OwnersCommitteeProps, defaultForm } from "./components/form";
 import OwnersCommittee from "./components/form.vue"; //？
 const OwnersCommitteeInstance = ref<InstanceType<typeof OwnersCommittee> | null>(null);
 
+// CommitteeMemberListItem
+
+const { execute: queryCommitteeListExecute, data: queryCommitteeListData } = queryCommitteeList({
+	onSuccess(data) {
+		// console.warn("获取业委会列表成功", printFormat(data));
+	},
+	onError(error) {
+		// console.warn("获取业委会列表失败", printFormat(error));
+	},
+});
+
 interface 业委会_列表数据 {
 	编号: string;
 	姓名: string;
@@ -53,58 +64,58 @@ const tableData = ref<业委会_列表数据[]>(
 const columns = ref<TableColumnList>([
 	{
 		label: "编号",
-		prop: "编号",
+		prop: "ocId",
 		width: 120,
 		fixed: true,
 	},
 	{
 		label: "姓名",
-		prop: "姓名",
+		prop: "name",
 		width: 120,
 	},
 	{
 		label: "性别",
-		prop: "性别",
+		prop: "sex",
 		width: 120,
 	},
 	{
 		label: "电话",
-		prop: "电话",
+		prop: "link",
 		width: 120,
 	},
 	{
 		label: "身份证",
-		prop: "身份证",
+		prop: "idCard",
 		width: 120,
 	},
 	{
 		label: "住址",
-		prop: "住址",
+		prop: "address",
 		width: 120,
 	},
 	{
 		label: "职位",
-		prop: "职位",
+		prop: "position",
 		width: 120,
 	},
 	{
 		label: "岗位",
-		prop: "岗位",
+		prop: "post",
 		width: 120,
 	},
 	{
 		label: "届期",
-		prop: "届期",
+		prop: "appointTime",
 		width: 120,
 	},
 	{
 		label: "任期",
-		prop: "任期",
+		prop: "curTime",
 		width: 120,
 	},
 	{
 		label: "状态",
-		prop: "状态",
+		prop: "state",
 		width: 120,
 	},
 	{
