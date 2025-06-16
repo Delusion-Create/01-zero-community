@@ -23,6 +23,19 @@ const {
 	onError(error) {},
 });
 
+/** 获取业委会列表 */
+async function doQueryCommitteeListExecute() {
+	await queryCommitteeListExecute({
+		data: {
+			name: plusSearchModel.value.name,
+			link: plusSearchModel.value.link,
+			state: plusSearchModel.value.state,
+			pageIndex: pagination.value.currentPage,
+			pageSize: pagination.value.pageSize,
+		},
+	});
+}
+
 /** 表格数据 */
 const tableData = ref<CommitteeMemberListItem[]>([]);
 
@@ -105,12 +118,13 @@ const pagination = ref<PaginationProps>({
 /** 处理页数变化 */
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
-	// 做异步接口请求
+	await doQueryCommitteeListExecute();
 }
+
 /** 处理页码变化 即后端的 pageIndex */
 async function handleCurrentPageChange(currentPage: number) {
 	pagination.value.currentPage = currentPage;
-	// 做异步接口请求
+	await doQueryCommitteeListExecute();
 }
 
 /** 表格配置 */
@@ -311,18 +325,6 @@ function openDialog({ mode, row }: OpenDialogParams) {
 				},
 			},
 		],
-	});
-}
-
-async function doQueryCommitteeListExecute() {
-	await queryCommitteeListExecute({
-		data: {
-			name: plusSearchModel.value.name,
-			link: plusSearchModel.value.link,
-			state: plusSearchModel.value.state,
-			pageIndex: pagination.value.currentPage,
-			pageSize: pagination.value.pageSize,
-		},
 	});
 }
 
