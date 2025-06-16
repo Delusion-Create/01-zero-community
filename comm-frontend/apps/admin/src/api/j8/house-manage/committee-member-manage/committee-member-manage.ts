@@ -108,8 +108,8 @@ export function queryCommitteeDetail<T = string>(options: UseAxiosOptionsJsonVO<
  * 获取业委会列表
  * @description 获取业委会列表(条件+分页)
  */
-export function queryCommitteeList(options: UseAxiosOptionsJsonVO<PageDTO<CommitteeMemberListItem>>) {
-	return useRequest<ParamsQueryKey, PageDTO<CommitteeMemberListItem>, QueryCommitteeListParams>({
+export function queryCommitteeList<T = PageDTO<CommitteeMemberListItem>>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsQueryKey, T, QueryCommitteeListParams>({
 		url: "/j8-housemgt/committee/query-list",
 		options,
 		httpParamWay: "query",
