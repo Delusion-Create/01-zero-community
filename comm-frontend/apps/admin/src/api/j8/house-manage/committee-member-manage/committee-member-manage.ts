@@ -85,7 +85,7 @@ export interface QueryCommitteeListParams {
 	/** 查询条数 */
 	pageSize: number;
 	/**
-	 * 状态
+	 * 状态 业委会在职状态
 	 * @description
 	 * - 在职
 	 * - 离职

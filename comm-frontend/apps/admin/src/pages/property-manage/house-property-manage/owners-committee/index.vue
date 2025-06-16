@@ -23,42 +23,8 @@ const { execute: queryCommitteeListExecute, data: queryCommitteeListData } = que
 	},
 });
 
-interface 业委会_列表数据 {
-	编号: string;
-	姓名: string;
-	性别: string;
-	电话: string;
-	身份证: string;
-	住址: string;
-	职位: string;
-	岗位: string;
-	届期: string;
-	任期: string;
-	状态: string;
-	操作: string;
-}
-
-const tableDataItem: 业委会_列表数据 = {
-	编号: "编号",
-	姓名: "姓名",
-	性别: "性别",
-	电话: "电话",
-	身份证: "身份证",
-	住址: "住址",
-	职位: "职位",
-	岗位: "岗位",
-	届期: "届期",
-	任期: "任期",
-	状态: "状态",
-	操作: "操作",
-};
-
 /** 表格数据 */
-const tableData = ref<业委会_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+const tableData = ref<CommitteeMemberListItem[]>([]);
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
@@ -172,10 +138,11 @@ interface 业委会_列表查询_VO {
  * @description
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
-const plusSearchModelRef: FieldValues & 业委会_列表查询_VO = {
-	姓名: "",
-	电话: "",
-	状态: "",
+const plusSearchModelRef: FieldValues & RemovePageIndexAndPageSize<QueryCommitteeListParams> = {
+	name: "",
+	link: "",
+	// TODO: 必填字段
+	state: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -192,22 +159,23 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 姓名
 	{
 		label: transformI18n($t("propertyManage_housePropertyManage.owners-committee.name")),
-		prop: "姓名",
+		prop: "name",
 		valueType: "input",
 	},
 
 	// 电话
 	{
 		label: transformI18n($t("operation-team_data-manage.property-management-company.phone")),
-		prop: "电话",
+		prop: "link",
 		valueType: "input",
 	},
 
 	// 状态
 	{
 		label: transformI18n($t("propertyManage_housePropertyManage.owners-committee.status")),
-		prop: "状态",
+		prop: "state",
 		valueType: "select",
+		// TODO: 未来对接 数据字典全局对象 获取下拉列表
 		options: [
 			{
 				label: "在职",
@@ -218,9 +186,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "离职",
 			},
 		],
-		rules: {
-			required: true,
-		},
 	},
 ]);
 
@@ -243,7 +208,7 @@ async function handleSearch() {
 /** 打开弹框 参数 */
 interface OpenDialogParams {
 	mode: Mode;
-	row?: 业委会_列表数据;
+	row?: CommitteeMemberListItem;
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
@@ -345,6 +310,23 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+async function doQueryCommitteeListExecute() {
+	await queryCommitteeListExecute({
+		data: {
+			name: plusSearchModel.value.name,
+			link: plusSearchModel.value.link,
+			state: plusSearchModel.value.state,
+			pageIndex: pagination.value.currentPage,
+			pageSize: pagination.value.pageSize,
+		},
+	});
+}
+
+onMounted(async () => {
+	// 组件挂载后查询业委会列表
+	await doQueryCommitteeListExecute();
+});
 </script>
 
 <template>
@@ -374,8 +356,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-						<ElButton type="info"
-							>{{ transformI18n($t("propertyManage_housePropertyManage.owners-committee.detail")) }}
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_housePropertyManage.owners-committee.detail")) }}
 						</ElButton>
 					</template>
 				</PureTable>
