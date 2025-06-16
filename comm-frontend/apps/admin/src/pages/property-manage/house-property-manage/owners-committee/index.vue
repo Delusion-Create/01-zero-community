@@ -12,15 +12,15 @@ import { type OwnersCommitteeProps, defaultForm } from "./components/form";
 import OwnersCommittee from "./components/form.vue"; //？
 const OwnersCommitteeInstance = ref<InstanceType<typeof OwnersCommittee> | null>(null);
 
-// CommitteeMemberListItem
-
-const { execute: queryCommitteeListExecute, data: queryCommitteeListData } = queryCommitteeList({
+const {
+	execute: queryCommitteeListExecute,
+	data: queryCommitteeListData,
+	isLoading: queryCommitteeListIsLoading,
+} = queryCommitteeList({
 	onSuccess(data) {
-		// console.warn("获取业委会列表成功", printFormat(data));
+		tableData.value = data.data.rows;
 	},
-	onError(error) {
-		// console.warn("获取业委会列表失败", printFormat(error));
-	},
+	onError(error) {},
 });
 
 /** 表格数据 */
@@ -114,11 +114,14 @@ async function handleCurrentPageChange(currentPage: number) {
 }
 
 /** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [],
-	pagination: pagination.value,
+const pureTableProps = computed<PureTableProps>(() => {
+	return {
+		...defaultPureTableProps,
+		data: tableData.value,
+		columns: [],
+		loading: queryCommitteeListIsLoading.value,
+		pagination: pagination.value,
+	};
 });
 
 /** 表格操作栏组件 配置  */
