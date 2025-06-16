@@ -24,6 +24,8 @@ const defaultConfig: AxiosRequestConfig = {
 		Accept: "application/json, text/plain, */*",
 		"Content-Type": "application/json",
 		"X-Requested-With": "XMLHttpRequest",
+		/** @see https://segmentfault.com/q/1010000017418619 */
+		"Access-Control-Allow-Headers": "Authorization",
 	},
 	// 数组格式参数序列化（https://github.com/axios/axios/issues/5142）
 	paramsSerializer: {
@@ -210,6 +212,8 @@ export class PureHttp {
 					 * 因为在apifox接口内 C++ 组的code约束是一个带有范围的整型变量。故返回的都是不确定的code值。
 					 */
 					code = this.isApiFoxBaseUrl() ? HttpCode.SUCCESS : code;
+
+					consola.log(" ??? code ", code, HttpCode.SUCCESS, _data);
 
 					// 警告 有可能会出现意料之外的code码 这个看情况处理 前端不做校验了
 					const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
