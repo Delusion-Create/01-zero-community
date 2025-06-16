@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
 	exportFeeDetail,
 	exportChargeDetail,
@@ -8,193 +8,172 @@ import {
 	exportPaymentMethod,
 	exportArrearsStat,
 	exportMonthFee,
+	type FeeDetailExportQueryParams,
+	type ChargeDetailExportQueryParams,
+	type MonthDetailExportQueryParams,
+	type ReceiptsExportQueryParams,
+	type ReceiptsDetailExportQueryParams,
+	type MonthFeeQueryParams,
 } from "./Export";
-
-// 模拟 useRequest
-vi.mock("@/composables/use-request", () => ({
-	useRequest: () => ({
-		execute: vi.fn().mockImplementation(() => Promise.resolve({ list: [], total: 0 })),
-		data: {
-			value: { list: [], total: 0 },
-		},
-		loading: { value: false },
-		error: { value: null },
-	}),
-}));
 
 describe("导出接口测试", () => {
 	describe("欠费明细导出", () => {
-		it("should export fee detail with required parameters only", async () => {
-			const { execute, data } = exportFeeDetail({
+		it("调用欠费明细导出接口，仅传入必填参数", async () => {
+			const params: FeeDetailExportQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的欠费明细数据(仅必填参数):", data.value);
+			};
+			const { execute } = exportFeeDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 
-		it("should export fee detail with room filter", async () => {
-			const { execute, data } = exportFeeDetail({
+		it("调用欠费明细导出接口，按房屋筛选", async () => {
+			const params: FeeDetailExportQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
 				room_name: "1001",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的欠费明细数据(按房屋筛选):", data.value);
+			};
+			const { execute } = exportFeeDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 
-		it("should export fee detail with owner filter", async () => {
-			const { execute, data } = exportFeeDetail({
+		it("调用欠费明细导出接口，按业主筛选", async () => {
+			const params: FeeDetailExportQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
 				name: "张三",
 				link: "13800138000",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的欠费明细数据(按业主筛选):", data.value);
+			};
+			const { execute } = exportFeeDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("收缴情况导出", () => {
-		it("should export charge detail with all parameters", async () => {
-			const { execute, data } = exportChargeDetail({
+		it("调用收缴情况导出接口，传入完整参数", async () => {
+			const params: ChargeDetailExportQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
 				fee_name: "物业费",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的收缴情况数据(完整参数):", data.value);
+			};
+			const { execute } = exportChargeDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 
-		it("should export charge detail with different fee type", async () => {
-			const { execute, data } = exportChargeDetail({
+		it("调用收缴情况导出接口，传入不同费用类型", async () => {
+			const params: ChargeDetailExportQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
 				fee_name: "水电费",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的收缴情况数据(不同费用类型):", data.value);
+			};
+			const { execute } = exportChargeDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("月度明细导出", () => {
-		it("should export month detail for receipts", async () => {
-			const { execute, data } = exportMonthDetail({
+		it("调用月度明细导出接口，导出收款明细", async () => {
+			const params: MonthDetailExportQueryParams = {
 				communityId: "test-community-id",
 				startDate: "2024-01-01",
 				endDate: "2024-01-31",
 				exportType: 1, // 导出收款明细
-			});
-
-			expect(execute).toBeDefined();
-			await execute();
-			console.warn("导出的月度明细数据(收款):", data.value);
+			};
+			const { execute } = exportMonthDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 
-		it("should export month detail for owing", async () => {
-			const { execute, data } = exportMonthDetail({
+		it("调用月度明细导出接口，导出欠费明细", async () => {
+			const params: MonthDetailExportQueryParams = {
 				communityId: "test-community-id",
 				startDate: "2024-01-01",
 				endDate: "2024-01-31",
 				exportType: 2, // 导出欠费明细
-			});
-
-			expect(execute).toBeDefined();
-			await execute();
-			console.warn("导出的月度明细数据(欠费):", data.value);
+			};
+			const { execute } = exportMonthDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("收款统计导出", () => {
-		it("should export receipts stat with all parameters", async () => {
-			const { execute, data } = exportReceiptsStat({
+		it("调用收款统计导出接口，传入完整参数", async () => {
+			const params: ReceiptsExportQueryParams = {
 				communityId: "test-community-id",
 				startDate: "2024-01-01",
 				endDate: "2024-01-31",
 				communityName: "测试社区",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的收款统计数据(完整参数):", data.value);
+			};
+			const { execute } = exportReceiptsStat(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 
-		it("should export receipts stat with required parameters only", async () => {
-			const { execute, data } = exportReceiptsStat({
+		it("调用收款统计导出接口，仅传入必填参数", async () => {
+			const params: ReceiptsExportQueryParams = {
 				communityId: "test-community-id",
-			});
-
-			expect(execute).toBeDefined();
-			const result = await execute();
-			expect(result).toEqual({ list: [], total: 0 });
-			expect(data.value).toBeDefined();
-			console.warn("导出的收款统计数据(仅必填参数):", data.value);
+			};
+			const { execute } = exportReceiptsStat(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("收款明细导出", () => {
-		it("should export receipts detail successfully", async () => {
-			const { execute, data } = exportReceiptsDetail({
+		it("调用收款明细导出接口", async () => {
+			const params: ReceiptsDetailExportQueryParams = {
 				communityId: "test-community-id",
 				startDate: "2024-01-01",
 				endDate: "2024-01-31",
-			});
-
-			expect(execute).toBeDefined();
-			await execute();
-			console.warn("导出的收款明细数据:", data.value);
+			};
+			const { execute } = exportReceiptsDetail(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("缴费方式统计导出", () => {
-		it("should export payment method successfully", async () => {
-			const { execute, data } = exportPaymentMethod({
+		it("调用缴费方式统计导出接口", async () => {
+			const params = {
 				communityId: "test-community-id",
 				startDate: "2024-01-01",
 				endDate: "2024-01-31",
-			});
-
-			expect(execute).toBeDefined();
-			await execute();
-			console.warn("导出的缴费方式统计数据:", data.value);
+			};
+			const { execute } = exportPaymentMethod(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("欠费统计导出", () => {
-		it("should export arrears stat successfully", async () => {
-			const { execute, data } = exportArrearsStat();
-			await execute();
-
-			console.warn("导出的欠费统计数据:", data.value);
-			expect(execute).toBeDefined();
+		it("调用欠费统计导出接口", async () => {
+			const { execute } = exportArrearsStat();
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 
 	describe("月欠费明细导出", () => {
-		it("should export month fee detail successfully", async () => {
-			const params = {
+		it("调用月欠费明细导出接口", async () => {
+			const params: MonthFeeQueryParams = {
 				pageIndex: 1,
 				pageSize: 10,
 				fee_name: "物业费",
@@ -202,12 +181,10 @@ describe("导出接口测试", () => {
 				start_time: "2024-01-01",
 				end_time: "2024-12-31",
 			};
-
-			const { execute, data } = exportMonthFee(params);
-			await execute();
-
-			console.warn("导出的月欠费明细数据:", data.value);
-			expect(execute).toBeDefined();
+			const { execute } = exportMonthFee(params);
+			const res = await execute();
+			expect(res).toBeDefined();
+			// 根据实际返回数据结构进行断言
 		});
 	});
 }); 
