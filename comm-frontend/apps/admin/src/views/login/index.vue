@@ -136,6 +136,11 @@ watch(checked, (bool) => {
 watch(loginDay, (value) => {
 	useUserStoreHook().SET_LOGINDAY(value);
 });
+
+onMounted(async () => {
+	const res = await getJ1LoginCaptcha();
+	consola.log(" res ", res.data.uuid);
+});
 </script>
 
 <template>
