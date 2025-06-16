@@ -73,6 +73,13 @@ declare global {
 
 		/** 为路由的 meta 对象增加 自动布局插件 所需要的配置 */
 		layout?: LayoutEnums;
+
+		/**
+		 * 菜单升序排序，值越高排的越后（只针对顶级路由）`可选`
+		 * @description
+		 * 这个值不是原版框架自带的 是后期添加的
+		 */
+		rank?: number;
 	}
 
 	/**
