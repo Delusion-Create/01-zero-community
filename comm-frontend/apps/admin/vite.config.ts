@@ -7,7 +7,18 @@ import { root, alias, wrapperEnv, pathResolve, __APP_INFO__ } from "./build/util
 export default ({ mode }: ConfigEnv): UserConfigExport => {
 	consola.info("  当前的vite模式：", mode);
 
-	const { VITE_CDN, VITE_PORT, VITE_COMPRESSION, VITE_PUBLIC_PATH } = wrapperEnv(loadEnv(mode, root));
+	const {
+		VITE_CDN,
+		VITE_PORT,
+		VITE_COMPRESSION,
+		VITE_PUBLIC_PATH,
+
+		// 以下字段是后续增加的
+		VITE_BASE_URL,
+		VITE_IS_REVERSE_PROXY,
+		VITE_PROXY_PREFIX,
+	} = wrapperEnv(loadEnv(mode, root));
+
 	return {
 		base: VITE_PUBLIC_PATH,
 		root,
@@ -20,8 +31,25 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 			// 端口号
 			port: VITE_PORT,
 			host: "0.0.0.0",
-			// 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy
-			proxy: {},
+
+			/**
+			 * 本地跨域代理
+			 * @see https://cn.vitejs.dev/config/server-options.html#server-proxy
+			 */
+			proxy: {
+				// 是否需要对接口配置反向代理？
+				...(VITE_IS_REVERSE_PROXY === "true"
+					? {
+							// 对特定前缀的请求地址 做反向代理
+							[VITE_PROXY_PREFIX]: {
+								changeOrigin: true,
+								target: VITE_BASE_URL,
+								rewrite: (path) => path.replace(new RegExp("^" + VITE_PROXY_PREFIX), ""),
+							},
+						}
+					: {}),
+			},
+
 			// 预热文件以提前转换和缓存结果，降低启动期间的初始页面加载时长并防止转换瀑布
 			warmup: {
 				clientFiles: ["./index.html", "./src/{views,components}/*"],
@@ -54,6 +82,18 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 		define: {
 			__INTLIFY_PROD_DEVTOOLS__: false,
 			__APP_INFO__: JSON.stringify(__APP_INFO__),
+		},
+
+		/** @see https://github.com/magne4000/vite-plugin-vercel/tree/v9 */
+		vercel: {
+			rewrites: [
+				// https://cloud.tencent.com/developer/ask/sof/107190446
+				// { source: "/backend/:path(.*)", destination: "http://47.93.160.11:10001/:path" },
+				// { source: "/(.*)", destination: "/index.html" },
+
+				// https://segmentfault.com/a/1190000042276351
+				{ source: "/backend/(.*)", destination: "/api/proxy" },
+			],
 		},
 	};
 };
