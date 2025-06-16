@@ -109,6 +109,86 @@ interface CommunityVenueModifyDTO extends CommunityVenueAddDTO {
 }
 
 /**
+ * 场馆场地预约信息
+ */
+interface VenueReservationMgrDTO {
+	/** 场地ID */
+	spaceId: string;
+	/** 场馆ID */
+	venueId: string;
+	/** 预约人 */
+	personName: string;
+	/** 预约电话 */
+	personTel: string;
+	/** 预约日期 */
+	appointmentDate: string;
+	/** 预约时间 */
+	appointmentTime: string;
+	/** 应收金额 */
+	receivableAmount: number;
+	/** 实收金额 */
+	receivedAmount: number;
+	/** 支付方式 */
+	payWay: string;
+	/** 状态 */
+	state: string;
+	/** 备注 */
+	remark: string;
+	/** 订单编号 */
+	orderId: string;
+	/** 创建时间 */
+	createTime: string;
+	/** 场馆名称 */
+	venueName: string;
+	/** 场地名称 */
+	spaceName: string;
+}
+
+/**
+ * 预约订单信息
+ */
+interface OrderDTO {
+	/** 订单编号 */
+	cspId: string;
+	/** 场馆名 */
+	venueName: string;
+	/** 场地名 */
+	spaceName: string;
+	/** 预约人名字 */
+	personName: string;
+	/** 预约人电话 */
+	personTel: string;
+	/** 预约日期 */
+	appointmentTime: string;
+	/** 预约时间段 */
+	times: string;
+	/** 应收金额 */
+	receivableAmount: string;
+	/** 实收金额 */
+	receivedAmount: string;
+	/** 支付方式：1为现金 2为微信 3为支付宝 */
+	payWay: string;
+	/** 支付方式名称 */
+	payWayName: string;
+	/** 场馆场地预约订单状态：S为预约成功 F为预约失败 W为待审核 F为待支付 CL为已取消 */
+	state: string;
+	/** 状态名称 */
+	stateName: string;
+	/** 创建时间 */
+	createTime: string;
+	/** 备注 */
+	remark: string;
+}
+
+/**
+ * 订单ID参数
+ */
+interface OrderIdDTO {
+	/** 订单编号 */
+	cspId: string;
+}
+
+/**
  * 添加场地
  * @description
  * 添加新的场地信息
@@ -331,6 +411,113 @@ export function deleteVenue<T = string[]>(options: UseAxiosOptionsJsonVO<T> & { 
 		config: {
 			method: "DELETE",
 			data: [],
+			...options.config,
+		},
+	});
+}
+
+/**
+ * 获取场馆场地预约列表
+ * @description
+ * 分页获取场馆场地预约列表，支持条件查询
+ */
+export function queryVenueReservations<T = PageDTO<VenueReservationMgrDTO>>(
+	options: UseAxiosOptionsJsonVO<T> & { config?: AxiosRequestConfig },
+) {
+	return useRequest<ParamsQueryKey, T, PageDTO<VenueReservationMgrDTO>>({
+		url: "/c3-venueres/query-page",
+		options,
+		httpParamWay: "query",
+		config: {
+			method: "GET",
+			data: {
+				pageIndex: 1,
+				pageSize: 10,
+				appointmentTime: "",
+			},
+			...options.config,
+		},
+	});
+}
+
+/**
+ * 添加预约
+ * @description
+ * 添加新的场馆场地预约信息
+ */
+export function addReservation<T = string>(options: UseAxiosOptionsJsonVO<T> & { config?: AxiosRequestConfig }) {
+	return useRequest<ParamsBodyKey, T, VenueReservationMgrDTO>({
+		url: "/c3-venueres/add",
+		options,
+		httpParamWay: "body",
+		config: {
+			method: "POST",
+			data: {
+				spaceId: "",
+				venueId: "",
+				personName: "",
+				personTel: "",
+				appointmentDate: "",
+				appointmentTime: "",
+				receivableAmount: 0,
+				receivedAmount: 0,
+				payWay: "",
+				state: "",
+				remark: "",
+				orderId: "",
+				createTime: "",
+				venueName: "",
+				spaceName: "",
+			},
+			...options.config,
+		},
+	});
+}
+
+/**
+ * 获取预约订单列表
+ * @description
+ * 分页获取预约订单列表，支持条件查询
+ */
+export function queryOrderList<T = PageDTO<OrderDTO>>(
+	options: UseAxiosOptionsJsonVO<T> & { config?: AxiosRequestConfig },
+) {
+	return useRequest<ParamsQueryKey, T, PageDTO<OrderDTO>>({
+		url: "/c3-paceapp/query-order-page",
+		options,
+		httpParamWay: "query",
+		config: {
+			method: "GET",
+			data: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+				spaceId: "",
+				state: "",
+				personName: "",
+				personTel: "",
+				appointmentTime: "",
+			},
+			...options.config,
+		},
+	});
+}
+
+/**
+ * 取消预约
+ * @description
+ * 取消指定订单编号的预约
+ */
+export function removeOrder<T = string>(options: UseAxiosOptionsJsonVO<T> & { config?: AxiosRequestConfig }) {
+	return useRequest<ParamsBodyKey, T, OrderIdDTO>({
+		url: "/c3-paceapp/remove-order",
+		options,
+		httpParamWay: "body",
+		config: {
+			method: "DELETE",
+			data: {
+				cspId: "",
+			},
 			...options.config,
 		},
 	});
