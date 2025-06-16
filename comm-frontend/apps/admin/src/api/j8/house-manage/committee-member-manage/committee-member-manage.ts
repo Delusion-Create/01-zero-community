@@ -84,8 +84,13 @@ export interface QueryCommitteeListParams {
 	pageIndex: number;
 	/** 查询条数 */
 	pageSize: number;
-	/** 状态 */
-	state: string;
+	/**
+	 * 状态
+	 * @description
+	 * - 在职
+	 * - 离职
+	 */
+	state?: string;
 }
 
 /**
