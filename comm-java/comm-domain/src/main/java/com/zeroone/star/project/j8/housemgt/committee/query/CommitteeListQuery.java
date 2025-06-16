@@ -9,12 +9,12 @@ import lombok.Data;
 @ApiModel("业委会列表查询模型")
 public class CommitteeListQuery extends PageQuery {
 
-    @ApiModelProperty(value = "业委会名称", example = "张三")
+    @ApiModelProperty(value = "姓名", example = "张三")
     private String name;  // 请选择姓名
 
-    @ApiModelProperty(value = "联系电话", example = "18909711425")
+    @ApiModelProperty(value = "电话", example = "18909711425")
     private String link;  // 请选择电话
 
-    @ApiModelProperty(value = "状态", example = "1000", required=true)
+    @ApiModelProperty(value = "状态", example = "1000")
     private String state;  // 请选择状态
 }
