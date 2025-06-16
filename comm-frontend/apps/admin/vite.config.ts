@@ -44,6 +44,7 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 							[VITE_PROXY_PREFIX]: {
 								changeOrigin: true,
 								target: VITE_BASE_URL,
+								secure: false,
 								rewrite: (path) => path.replace(new RegExp("^" + VITE_PROXY_PREFIX), ""),
 							},
 						}
