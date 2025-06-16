@@ -1,9 +1,9 @@
 package com.zeroone.star.oauth2.service.impl.oauth2;
 
 import com.zeroone.star.oauth2.entity.Menu;
-import com.zeroone.star.oauth2.entity.Role;
+import com.zeroone.star.oauth2.entity.Store;
 import com.zeroone.star.oauth2.service.IMenuService;
-import com.zeroone.star.oauth2.service.IRoleService;
+import com.zeroone.star.oauth2.service.IStoreService;
 import com.zeroone.star.project.constant.RedisConstant;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -31,7 +31,7 @@ public class ResourcesServiceImpl {
     @Resource
     private IMenuService menuService;
     @Resource
-    private IRoleService roleService;
+    private IStoreService storeService;
 
     /**
      * 加载资源与角色缓存
@@ -50,9 +50,9 @@ public class ResourcesServiceImpl {
         List<Menu> tMenus = menuService.listAllLinkUrl();
         tMenus.forEach(menu -> {
             // 2 获取菜单对应的角色
-            List<Role> rolesMenu = roleService.listRoleByMenuPath(menu.getLinkUrl());
+            List<Store> rolesMenu = storeService.listRoleByMenuPath(menu.getLinkUrl());
             List<String> roles = new ArrayList<>();
-            rolesMenu.forEach(role -> roles.add(role.getKeyword()));
+            rolesMenu.forEach(role -> roles.add(role.getName()));
             resourceRolesMap.put(menu.getLinkUrl(), roles);
         });
 

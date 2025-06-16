@@ -5,6 +5,8 @@ import com.zeroone.cloud.oauth2.entity.SecurityUser;
 import com.zeroone.cloud.starter.oauth2.service.JwtTokenEnhancerDataService;
 import com.zeroone.star.oauth2.entity.User;
 import com.zeroone.star.oauth2.mapper.UserMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -23,7 +25,8 @@ import java.util.Map;
  */
 @Service
 public class JwtTokenEnhancerDataServiceImpl implements JwtTokenEnhancerDataService {
-    
+
+    private static final Logger log = LoggerFactory.getLogger(JwtTokenEnhancerDataServiceImpl.class);
     @Resource
     UserMapper userMapper;
     
@@ -40,6 +43,7 @@ public class JwtTokenEnhancerDataServiceImpl implements JwtTokenEnhancerDataServ
         List<String> storeIds = userMapper.selectStoreIdsByUserId(user.getUserId());
         if (storeIds != null && !storeIds.isEmpty()) {
             // 设置商店ID列表到JWT中
+            log.warn(storeIds.toString());
             info.put("storeIds", storeIds);
         }
         

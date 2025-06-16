@@ -17,6 +17,6 @@ public class StoreServiceImpl extends ServiceImpl<StoreMapper, Store> implements
 
     @Override
     public List<Store> listRoleByMenuPath(String path) {
-        return null;
+        return baseMapper.selectByMenuPath(path);
     }
 }

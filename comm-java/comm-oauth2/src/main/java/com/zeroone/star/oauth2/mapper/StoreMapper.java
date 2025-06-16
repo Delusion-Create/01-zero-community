@@ -1,7 +1,6 @@
 package com.zeroone.star.oauth2.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zeroone.star.oauth2.entity.Role;
 import com.zeroone.star.oauth2.entity.Store;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -35,6 +34,6 @@ public interface StoreMapper extends BaseMapper<Store> {
      * @param path 菜单路径
      * @return 角色列表
      */
-    @Select("select ")
+    @Select("SELECT st.* FROM m_menu mu INNER JOIN m_menu_user mmu ON mmu.m_id = mu.m_id INNER JOIN s_store WHERE mu.url = ${path}")
     List<Store> selectByMenuPath(String path);
 }
