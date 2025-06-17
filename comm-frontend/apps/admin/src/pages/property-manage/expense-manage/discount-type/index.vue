@@ -184,15 +184,9 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 			</template>
 		</PureTable>
 	</section>
-
-	<template>
-		<section class="index-root">
-			<h2>优惠类型</h2>
-		</section>
-	</template>
-
-	<style lang="scss" scoped>
-		.index-root {
-		}
-	</style>
 </template>
+
+<style lang="scss" scoped>
+.index-root {
+}
+</style>

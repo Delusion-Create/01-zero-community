@@ -108,15 +108,9 @@ const pureTableBarProps = ref<PureTableBarProps>({
 			</template>
 		</PureTable>
 	</section>
-
-	<template>
-		<section class="index-root">
-			<h2>费用汇总表</h2>
-		</section>
-	</template>
-
-	<style lang="scss" scoped>
-		.index-root {
-		}
-	</style>
 </template>
+
+<style lang="scss" scoped>
+.index-root {
+}
+</style>
