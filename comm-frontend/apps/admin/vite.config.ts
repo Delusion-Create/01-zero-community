@@ -32,6 +32,20 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 			port: VITE_PORT,
 			host: "0.0.0.0",
 
+			// TODO: 尝试处理 apifox反向代理 反而出错的bug
+			/**
+			 * 配置响应头
+			 */
+			// headers: {
+			// 	"Access-Control-Allow-Origin": "*",
+			// 	"Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,PATCH,HEAD,OPTIONS",
+			// 	"Access-Control-Allow-Headers": "Content-Type,Authorization,X-Requested-With",
+			// 	"Access-Control-Expose-Headers": "Date,Content-Length,ETag,Last-Modified",
+			// 	"X-Powered-By": "Vite",
+			// 	"X-Frame-Options": "SAMEORIGIN",
+			// 	"X-Content-Type-Options": "nosniff",
+			// },
+
 			/**
 			 * 本地跨域代理
 			 * @see https://cn.vitejs.dev/config/server-options.html#server-proxy
@@ -44,7 +58,7 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 							[VITE_PROXY_PREFIX]: {
 								changeOrigin: true,
 								target: VITE_BASE_URL,
-								secure: false,
+								// secure: false,
 								rewrite: (path) => path.replace(new RegExp("^" + VITE_PROXY_PREFIX), ""),
 							},
 						}

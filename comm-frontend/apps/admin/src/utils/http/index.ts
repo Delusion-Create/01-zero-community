@@ -20,6 +20,16 @@ const defaultConfig: AxiosRequestConfig = {
 
 	/** 请求超时时间 */
 	timeout: 10000,
+
+	/** 允许跨域 */
+	withCredentials: true,
+
+	/**
+	 * 在 vitest 内做接口请求时，会使用node环境内的环境变量
+	 * 比如 HTTPS_PROXY 变量。这里设置为false，不使用代理。
+	 */
+	proxy: false,
+
 	headers: {
 		Accept: "application/json, text/plain, */*",
 		"Content-Type": "application/json",
@@ -27,6 +37,7 @@ const defaultConfig: AxiosRequestConfig = {
 		/** @see https://segmentfault.com/q/1010000017418619 */
 		"Access-Control-Allow-Headers": "Authorization",
 	},
+
 	// 数组格式参数序列化（https://github.com/axios/axios/issues/5142）
 	paramsSerializer: {
 		serialize: stringify as unknown as CustomParamsSerializer,
@@ -160,7 +171,8 @@ export class PureHttp {
 			 */
 			async (response: PureHttpResponse) => {
 				// consola.log(" ?  this.isUseAxios ", this.isUseAxios);
-				// consola.warn(" ?  response  ", response);
+				// TODO: 尝试处理 apifox反向代理 反而出错的bug
+				consola.warn(" ?  response  ", response);
 
 				const $config = response.config;
 

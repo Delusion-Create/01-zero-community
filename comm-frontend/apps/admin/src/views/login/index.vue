@@ -141,16 +141,18 @@ watch(loginDay, (value) => {
 const { execute: getNoUpGoodsExecute } = getNoUpGoods({});
 
 onMounted(async () => {
-	// const res = await getJ1LoginCaptcha();
-	// consola.log(" res ", res.data.uuid);
-
 	// TODO: 测试
+	// TODO: 尝试处理 apifox反向代理 反而出错的bug
 	await getNoUpGoodsExecute({
 		data: {
 			pageIndex: 1,
 			pageSize: 10,
 		},
 	});
+
+	// TODO: 测试
+	const res = await getJ1LoginCaptcha();
+	consola.log(" res ", res.data.uuid);
 });
 </script>
 
