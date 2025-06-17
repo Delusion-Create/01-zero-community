@@ -55,8 +55,15 @@ declare global {
 	/**
 	 * 全局自定义环境变量的类型声明
 	 * @description
-	 * 警告 本类型被拓展的字段 来自于 ImportMetaEnv 类型
-	 * 需要手动增加拓展的字段
+	 * 警告 不要维护 ViteEnv 类型
+	 *
+	 * ViteEnv 是专用于 wrapperEnv 函数的类型声明
+	 *
+	 * wrapperEnv 函数会更改环境变量的类型 导致判断失误
+	 *
+	 * 这和之前维护项目的思维逻辑完全不同 导致了严重的逻辑判断错误
+	 *
+	 * 故不要维护 ViteEnv 类型
 	 * @see {@link https://pure-admin.cn/pages/config/#%E5%85%B7%E4%BD%93%E9%85%8D%E7%BD%AE}
 	 */
 	interface ViteEnv {
