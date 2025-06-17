@@ -171,9 +171,6 @@ export class PureHttp {
 			 */
 			async (response: PureHttpResponse) => {
 				// consola.log(" ?  this.isUseAxios ", this.isUseAxios);
-				// TODO: 尝试处理 apifox反向代理 反而出错的bug
-				consola.warn(" ?  response  ", response);
-
 				const $config = response.config;
 
 				// 关闭进度条动画
