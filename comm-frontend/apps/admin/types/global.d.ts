@@ -81,8 +81,13 @@ declare global {
 		 */
 		VITE_BASE_URL?: string;
 
-		/** 是否要反向代理？ */
-		VITE_IS_REVERSE_PROXY?: `${boolean}`;
+		/**
+		 * 是否要反向代理？
+		 * @description
+		 * 该函数会将字符串改成布尔值
+		 */
+		// VITE_IS_REVERSE_PROXY?: `${boolean}`;
+		VITE_IS_REVERSE_PROXY?: boolean;
 	}
 
 	/**

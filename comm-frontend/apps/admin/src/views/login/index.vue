@@ -144,7 +144,7 @@ onMounted(async () => {
 	// TODO: 测试
 	// TODO: 尝试处理 apifox反向代理 反而出错的bug
 	await getNoUpGoodsExecute({
-		data: {
+		params: {
 			pageIndex: 1,
 			pageSize: 10,
 		},

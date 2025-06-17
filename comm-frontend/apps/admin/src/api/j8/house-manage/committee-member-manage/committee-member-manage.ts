@@ -120,7 +120,7 @@ export function queryCommitteeList<T = PageDTO<CommitteeMemberListItem>>(options
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 				state: "1000",

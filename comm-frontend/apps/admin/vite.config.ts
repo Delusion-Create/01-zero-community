@@ -19,6 +19,8 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 		VITE_PROXY_PREFIX,
 	} = wrapperEnv(loadEnv(mode, root));
 
+	consola.warn(" VITE_IS_REVERSE_PROXY ? ", typeof VITE_IS_REVERSE_PROXY);
+
 	return {
 		base: VITE_PUBLIC_PATH,
 		root,
@@ -52,12 +54,14 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 			 */
 			proxy: {
 				// 是否需要对接口配置反向代理？
-				...(VITE_IS_REVERSE_PROXY === "true"
+				...(VITE_IS_REVERSE_PROXY === true
 					? {
 							// 对特定前缀的请求地址 做反向代理
 							[VITE_PROXY_PREFIX]: {
 								changeOrigin: true,
-								target: VITE_BASE_URL,
+								// target: VITE_BASE_URL,
+								// 10wms
+								target: "https://m1.apifoxmock.com/m1/6142648-5834505-default",
 								// secure: false,
 								rewrite: (path) => path.replace(new RegExp("^" + VITE_PROXY_PREFIX), ""),
 							},

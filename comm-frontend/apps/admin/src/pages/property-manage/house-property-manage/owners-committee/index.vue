@@ -26,7 +26,7 @@ const {
 /** 获取业委会列表 */
 async function doQueryCommitteeListExecute() {
 	await queryCommitteeListExecute({
-		data: {
+		params: {
 			name: plusSearchModel.value.name,
 			link: plusSearchModel.value.link,
 			state: plusSearchModel.value.state,
