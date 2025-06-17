@@ -7,19 +7,13 @@ import { root, alias, wrapperEnv, pathResolve, __APP_INFO__ } from "./build/util
 export default ({ mode }: ConfigEnv): UserConfigExport => {
 	consola.info("  当前的vite模式：", mode);
 
-	const {
-		VITE_CDN,
-		VITE_PORT,
-		VITE_COMPRESSION,
-		VITE_PUBLIC_PATH,
+	const { VITE_CDN, VITE_PORT, VITE_COMPRESSION, VITE_PUBLIC_PATH } = wrapperEnv(loadEnv(mode, root));
 
-		// 以下字段是后续增加的
-		VITE_BASE_URL,
-		VITE_IS_REVERSE_PROXY,
-		VITE_PROXY_PREFIX,
-	} = wrapperEnv(loadEnv(mode, root));
-
-	consola.warn(" VITE_IS_REVERSE_PROXY ? ", typeof VITE_IS_REVERSE_PROXY);
+	// 提供类型声明 便于得到使用提示
+	const env = loadEnv(mode, process.cwd()) as unknown as ImportMetaEnv;
+	const VITE_PROXY_PREFIX = env.VITE_PROXY_PREFIX;
+	const VITE_BASE_URL = env.VITE_BASE_URL;
+	const VITE_IS_REVERSE_PROXY = env.VITE_IS_REVERSE_PROXY;
 
 	return {
 		base: VITE_PUBLIC_PATH,
@@ -40,15 +34,13 @@ export default ({ mode }: ConfigEnv): UserConfigExport => {
 			 */
 			proxy: {
 				// 是否需要对接口配置反向代理？
-				...(VITE_IS_REVERSE_PROXY === true
+				...(VITE_IS_REVERSE_PROXY === "true"
 					? {
 							// 对特定前缀的请求地址 做反向代理
 							[VITE_PROXY_PREFIX]: {
 								changeOrigin: true,
-								// target: VITE_BASE_URL,
-								// 10wms
-								target: "https://m1.apifoxmock.com/m1/6142648-5834505-default",
-								// secure: false,
+								target: VITE_BASE_URL,
+								secure: false,
 								rewrite: (path) => path.replace(new RegExp("^" + VITE_PROXY_PREFIX), ""),
 							},
 						}
