@@ -137,9 +137,20 @@ watch(loginDay, (value) => {
 	useUserStoreHook().SET_LOGINDAY(value);
 });
 
+// TODO: 测试
+const { execute: getNoUpGoodsExecute } = getNoUpGoods({});
+
 onMounted(async () => {
-	const res = await getJ1LoginCaptcha();
-	consola.log(" res ", res.data.uuid);
+	// const res = await getJ1LoginCaptcha();
+	// consola.log(" res ", res.data.uuid);
+
+	// TODO: 测试
+	await getNoUpGoodsExecute({
+		data: {
+			pageIndex: 1,
+			pageSize: 10,
+		},
+	});
 });
 </script>
 
