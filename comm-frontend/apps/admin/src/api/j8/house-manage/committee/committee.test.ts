@@ -91,7 +91,7 @@ describe("业委会管理接口测试", () => {
 			});
 
 			await execute({
-				data: {
+				params: {
 					ocId: "123",
 				},
 			});
