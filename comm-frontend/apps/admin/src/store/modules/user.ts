@@ -67,19 +67,47 @@ export const useUserStore = defineStore("pure-user", {
 		SET_LOGINDAY(value: number) {
 			this.loginDay = Number(value);
 		},
+
 		/** 登入 */
-		async loginByUsername(data) {
+		async loginByUsername(data: AuthLoginParams) {
+			// TODO: 返回值需要重设类型 目前登录后 还需要获取到足量的用户数据后 才能返回用户信息
 			return new Promise<UserResult>((resolve, reject) => {
-				getLogin(data)
-					.then((data) => {
-						if (data?.success) setToken(data.data);
-						resolve(data);
-					})
-					.catch((error) => {
-						reject(error);
-					});
+				/** 框架原版的登录处理函数 */
+				function originalGetLogin(data) {
+					getLogin(data)
+						.then((data) => {
+							// @ts-ignore
+							if (data?.success) setToken(data.data);
+							// @ts-ignore
+							resolve(data);
+						})
+						.catch((error) => {
+							reject(error);
+						});
+				}
+
+				/** 处理登录逻辑 对接01s接口的处理逻辑 */
+				function handleLogin(data: AuthLoginParams) {
+					getLogin(data)
+						.then((res) => {
+							if (res.code === HttpCode.SUCCESS) {
+								// @ts-ignore 警告 此处只能设置少量的字段 大多数的字段无法设置 需要改动一下框架
+								setToken(res.data);
+							}
+							// TODO: 请求用户数据 获取到用户信息后 需要重新设置用户信息
+
+							// @ts-ignore 警告 此处返回值不满足 UserResult 的类型
+							resolve(res);
+						})
+						.catch((error) => {
+							reject(error);
+						});
+				}
+
+				handleLogin(data);
 			});
 		},
+
 		/** 前端登出（不调用接口） */
 		logOut() {
 			this.username = "";
