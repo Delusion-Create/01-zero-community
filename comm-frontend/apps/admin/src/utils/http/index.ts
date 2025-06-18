@@ -129,32 +129,39 @@ export class PureHttp {
 					: new Promise((resolve) => {
 							const data = getToken();
 
-							if (data) {
-								const now = new Date().getTime();
-								const expired = parseInt(data.expires) - now <= 0;
-								if (expired) {
-									if (!PureHttp.isRefreshing) {
-										PureHttp.isRefreshing = true;
-										// token过期刷新
-										useUserStoreHook()
-											.handRefreshToken({ refreshToken: data.refreshToken })
-											.then((res) => {
-												const token = res.data.accessToken;
-												config.headers["Authorization"] = formatToken(token);
-												PureHttp.requests.forEach((cb) => cb(token));
-												PureHttp.requests = [];
-											})
-											.finally(() => {
-												PureHttp.isRefreshing = false;
-											});
+							/**
+							 * 通过 expires 来刷新token
+							 * @deprecated
+							 * 本项目不使用客户端的时间 来判断是否需要刷新token
+							 */
+							function refreshTokenByExpires() {
+								if (data) {
+									const now = new Date().getTime();
+									const expired = parseInt(data.expires) - now <= 0;
+									if (expired) {
+										if (!PureHttp.isRefreshing) {
+											PureHttp.isRefreshing = true;
+											// token过期刷新
+											useUserStoreHook()
+												.handRefreshToken({ refreshToken: data.refreshToken })
+												.then((res) => {
+													const token = res.data.accessToken;
+													config.headers["Authorization"] = formatToken(token);
+													PureHttp.requests.forEach((cb) => cb(token));
+													PureHttp.requests = [];
+												})
+												.finally(() => {
+													PureHttp.isRefreshing = false;
+												});
+										}
+										resolve(PureHttp.retryOriginalRequest(config));
+									} else {
+										config.headers["Authorization"] = formatToken(data.accessToken);
+										resolve(config);
 									}
-									resolve(PureHttp.retryOriginalRequest(config));
 								} else {
-									config.headers["Authorization"] = formatToken(data.accessToken);
 									resolve(config);
 								}
-							} else {
-								resolve(config);
 							}
 						});
 			},
