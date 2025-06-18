@@ -228,7 +228,7 @@ watch(loginDay, (value) => {
  */
 function handleCaptchaLoaded(data: CaptchaResult) {
 	captchaInfo.value = data;
-	console.log("验证码加载成功:", data);
+	// console.log("验证码加载成功:", data);
 	// 这里可以进行额外的处理，比如保存验证码uuid等
 }
 
