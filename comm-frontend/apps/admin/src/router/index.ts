@@ -175,9 +175,14 @@ router.beforeEach(
 				handleAliveRoute(to);
 			}
 		}
-		const userInfo = storageLocal().getItem<DataInfo<number>>(userKey);
 
-		consola.log(" ? in 全局路由导航 userInfo ", userInfo);
+		/**
+		 * 用户数据
+		 * @description
+		 * 登录后必须设置用户数据 如果用户数据是空的 那么登录页就会无法跳路由到首页
+		 */
+		const userInfo = storageLocal().getItem<DataInfo<number>>(userKey);
+		// consola.log(" ? in 全局路由导航 userInfo ", userInfo);
 
 		NProgress.start();
 		const externalLink = isUrl(to?.name as string);
