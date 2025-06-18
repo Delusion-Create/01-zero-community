@@ -133,8 +133,10 @@ export const getLogin = (authLoginParams?: AuthLoginParams) => {
 	/**
 	 * 授权登录
 	 * @see https://app.apifox.com/link/project/6386631/apis/api-307604116
+	 * @description
+	 * 登录是query请求 故传参必须是 params
 	 */
-	return http.request<JsonVO<AuthLoginResult>>("post", "/login/auth-login", { data: authLoginParams });
+	return http.request<JsonVO<AuthLoginResult>>("post", "/login/auth-login", { params: authLoginParams });
 };
 
 /** 刷新`token` */
