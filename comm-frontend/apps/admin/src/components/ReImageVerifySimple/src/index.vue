@@ -33,7 +33,7 @@ const hasError = ref(false);
 /**
  * 获取验证码
  */
-const fetchCaptcha = async () => {
+async function fetchCaptcha() {
 	if (isLoading.value) return;
 
 	try {
@@ -56,22 +56,22 @@ const fetchCaptcha = async () => {
 	} finally {
 		isLoading.value = false;
 	}
-};
+}
 
 /**
  * 处理刷新点击事件
  */
-const handleRefresh = () => {
+async function handleRefresh() {
 	if (isLoading.value) return;
-	fetchCaptcha();
-};
+	await fetchCaptcha();
+}
 
 /**
  * 手动刷新验证码（对外暴露的方法）
  */
-const refresh = () => {
-	fetchCaptcha();
-};
+async function refresh() {
+	await fetchCaptcha();
+}
 
 // 对外暴露方法
 defineExpose({
