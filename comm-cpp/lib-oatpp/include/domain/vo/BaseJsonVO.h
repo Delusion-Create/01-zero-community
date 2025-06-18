@@ -74,7 +74,7 @@ class FloatJsonVO : public JsonVO<Float32>
 };
 
 /**
- * 双精度浮点数显示J	sonVO，用于响应给客户端的Json对象
+ * 双精度浮点数显示JsonVO，用于响应给客户端的Json对象
  */
 class DoubleJsonVO : public JsonVO<Float64>
 {
