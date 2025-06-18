@@ -16,7 +16,12 @@ export const useUserStore = defineStore("pure-user", {
 		roles: storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? [],
 		// 按钮级别权限
 		permissions: storageLocal().getItem<DataInfo<number>>(userKey)?.permissions ?? [],
-		// 前端生成的验证码（按实际需求替换）
+		/**
+		 * 前端生成的验证码（按实际需求替换）
+		 * @deprecated
+		 * 在本项目内 不再使用前端生成的验证码 该配置事实上无意义了
+		 * @description
+		 */
 		verifyCode: "",
 		// 判断登录页面显示哪个组件（0：登录（默认）、1：手机登录、2：二维码登录、3：注册、4：忘记密码）
 		currentPage: 0,

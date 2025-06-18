@@ -81,9 +81,9 @@ defineExpose({
 });
 
 // 组件挂载时自动加载
-onMounted(() => {
+onMounted(async () => {
 	if (props.autoLoad) {
-		fetchCaptcha();
+		await fetchCaptcha();
 	}
 });
 </script>
@@ -101,9 +101,10 @@ onMounted(() => {
 			element-loading-background="rgba(255, 255, 255, 0.8)"
 		>
 			<!-- 验证码图片 -->
+			<!-- data:image/png;base64, -->
 			<img
 				v-if="captchaData?.captchaImage && !isLoading"
-				:src="`data:image/png;base64,${captchaData.captchaImage}`"
+				:src="`${captchaData.captchaImage}`"
 				alt="验证码"
 				class="captcha-image"
 			/>

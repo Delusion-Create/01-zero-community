@@ -18,7 +18,7 @@ import LoginUpdate from "./components/LoginUpdate.vue";
 import LoginQrCode from "./components/LoginQrCode.vue";
 import { bg, avatar, illustration } from "./utils/static";
 import { ReImageVerify } from "@/components/ReImageVerify";
-import { ref, toRaw, reactive, watch, computed } from "vue";
+import { ref, toRaw, reactive, watch, computed, onMounted, useTemplateRef } from "vue";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import { useTranslationLang } from "@/layout/hooks/useTranslationLang";
 import { useDataThemeChange } from "@/layout/hooks/useDataThemeChange";
@@ -40,6 +40,9 @@ import Check from "~icons/ep/check";
 import User from "~icons/ri/user-3-fill";
 import Info from "~icons/ri/information-line";
 import Keyhole from "~icons/ri/shield-keyhole-line";
+
+import ReImageVerifySimple from "@/components/ReImageVerifySimple";
+import type { CaptchaResult } from "@/components/ReImageVerifySimple";
 
 defineOptions({
 	name: "Login",
@@ -70,10 +73,25 @@ const ruleForm = reactive({
 	verifyCode: "",
 });
 
-const onLogin = async (formEl: FormInstance | undefined) => {
+/** 验证码相关数据 */
+const captchaInfo = ref<CaptchaResult | null>(null);
+const captchaRef = useTemplateRef("captchaRef");
+
+async function onLogin(formEl: FormInstance | undefined) {
 	if (!formEl) return;
 	await formEl.validate((valid) => {
 		if (valid) {
+			// 检查验证码
+			if (!captchaInfo.value?.uuid) {
+				message("请获取验证码", { type: "warning" });
+				return;
+			}
+
+			if (!ruleForm.verifyCode.trim()) {
+				message("请输入验证码", { type: "warning" });
+				return;
+			}
+
 			loading.value = true;
 
 			function oldLogin() {
@@ -103,6 +121,20 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 
 			/** @see https://pure-admin.cn/pages/routerMenu/#如何只要静态路由 */
 			function newLogin() {
+				// 模拟登录请求，实际应该发送到后端
+				const loginData = {
+					username: ruleForm.username,
+					password: ruleForm.password,
+					verifyCode: ruleForm.verifyCode,
+					uuid: captchaInfo.value?.uuid,
+				};
+
+				console.log("登录数据:", loginData);
+
+				// 这里应该是真实的登录请求
+				// const response = await loginApi(loginData);
+
+				// 模拟登录成功
 				setToken({
 					username: "admin",
 					roles: ["admin"],
@@ -113,12 +145,23 @@ const onLogin = async (formEl: FormInstance | undefined) => {
 				addPathMatch();
 				router.push(getTopMenu(true).path);
 				message(t("common.login.pureLoginSuccess"), { type: "success" });
+
+				// 登录成功后刷新验证码，为下次登录准备
+				refreshCaptcha();
 			}
 
-			newLogin();
+			try {
+				newLogin();
+			} catch (error) {
+				// 登录失败时刷新验证码
+				refreshCaptcha();
+				message("登录失败，请重试", { type: "error" });
+			} finally {
+				loading.value = false;
+			}
 		}
 	});
-};
+}
 
 const immediateDebounce: any = debounce((formRef) => onLogin(formRef), 1000, true);
 
@@ -137,10 +180,36 @@ watch(loginDay, (value) => {
 	useUserStoreHook().SET_LOGINDAY(value);
 });
 
-onMounted(async () => {
-	const res = await getJ1LoginCaptcha();
-	consola.log(" res ", res.data.uuid);
-});
+/**
+ * 验证码加载成功的处理函数
+ */
+function handleCaptchaLoaded(data: CaptchaResult) {
+	captchaInfo.value = data;
+	console.log("验证码加载成功:", data);
+	// 这里可以进行额外的处理，比如保存验证码uuid等
+}
+
+/**
+ * 验证码加载失败的处理函数
+ */
+function handleCaptchaError(error: any) {
+	captchaInfo.value = null;
+	console.error("验证码加载失败:", error);
+	message("验证码加载失败，请重试", { type: "error" });
+}
+
+/**
+ * 刷新验证码
+ */
+async function refreshCaptcha() {
+	if (captchaRef.value) {
+		await captchaRef.value.refresh();
+		// 清空用户输入的验证码
+		ruleForm.verifyCode = "";
+	}
+}
+
+onMounted(async () => {});
 </script>
 
 <template>
@@ -239,7 +308,13 @@ onMounted(async () => {
 									:prefix-icon="useRenderIcon(Keyhole)"
 								>
 									<template v-slot:append>
-										<ReImageVerify v-model:code="imgCode" />
+										<!-- 业务变更 不使用框架自带的前端验证码 -->
+										<!-- <ReImageVerify v-model:code="imgCode" /> -->
+										<ReImageVerifySimple
+											ref="captchaRef"
+											@captcha-loaded="handleCaptchaLoaded"
+											@captcha-error="handleCaptchaError"
+										/>
 									</template>
 								</el-input>
 							</el-form-item>
