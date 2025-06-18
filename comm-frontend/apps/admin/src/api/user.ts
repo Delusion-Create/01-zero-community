@@ -76,10 +76,6 @@ type ResultTable = {
  */
 export interface AuthLoginParams {
 	/**
-	 * 验证码
-	 */
-	code: string;
-	/**
 	 * 密码
 	 */
 	password: string;
@@ -89,6 +85,13 @@ export interface AuthLoginParams {
 	username: string;
 	/**
 	 * 验证码
+	 * @description 按照后端要求 该字段是必传的
+	 */
+	code: string;
+
+	/**
+	 * 验证码
+	 * @description 按照后端要求 该字段是必传的
 	 */
 	uuid: string;
 }
@@ -121,17 +124,17 @@ export interface AuthLoginResult {
 
 /** 登录 */
 export const getLogin = (authLoginParams?: AuthLoginParams) => {
-	/**
-	 * 授权登录
-	 * @see https://app.apifox.com/link/project/6386631/apis/api-307604116
-	 */
-	return http.request<JsonVO<AuthLoginResult>>("post", "/login/auth-login", { data: authLoginParams });
-
 	/** 框架原版的登录函数 现在不使用 */
 	function originalGetLogin(data?: object) {
 		// 原始的登录接口
 		return http.request<UserResult>("post", "/login", { data });
 	}
+
+	/**
+	 * 授权登录
+	 * @see https://app.apifox.com/link/project/6386631/apis/api-307604116
+	 */
+	return http.request<JsonVO<AuthLoginResult>>("post", "/login/auth-login", { data: authLoginParams });
 };
 
 /** 刷新`token` */
