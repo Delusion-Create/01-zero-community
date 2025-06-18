@@ -4,7 +4,7 @@
 #define _FLOOR_DAO_
 #include "BaseDAO.h"
 #include "../../domain/do/floor/FloorDO.h"
-#include "../../domain/query/Floor/FloorQuery.h"
+#include "../../domain/query/floor/FloorQuery.h"
 
 class FloorDAO :public BaseDAO {
 private:

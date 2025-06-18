@@ -2,7 +2,7 @@
 
 #ifndef _OWNER_SERVICE_
 #define _OWNER_SERVICE_
-#include "domain/vo/owner/OwnerVO.h"
+#include "domain/vo/owner/OwnerVo.h"
 #include "domain/query/owner/OwnerListQuery.h"
 #include "domain/dto/owner/OwnerDTO.h"
 
