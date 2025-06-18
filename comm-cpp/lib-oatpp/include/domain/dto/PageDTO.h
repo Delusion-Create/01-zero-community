@@ -34,7 +34,7 @@ class PageDTO : public oatpp::DTO
 	DTO_INIT(PageDTO, DTO);
 
 	/**
-	 * 当前页码 
+	 * 当前页码
 	 */
 	DTO_FIELD(UInt64, pageIndex) = 1;
 	DTO_FIELD_INFO(pageIndex) {
