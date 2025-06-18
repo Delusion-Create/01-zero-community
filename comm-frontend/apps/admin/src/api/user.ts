@@ -107,7 +107,7 @@ export interface AuthLoginResult {
 	/**
 	 * 有效时间
 	 */
-	expiresIn?: number;
+	expiresIn: number;
 	/**
 	 * 刷新令牌
 	 */
@@ -115,11 +115,11 @@ export interface AuthLoginResult {
 	/**
 	 * 授权令牌
 	 */
-	token?: string;
+	token: string;
 	/**
 	 * 访问令牌前缀
 	 */
-	tokenHead?: string;
+	tokenHead: string;
 }
 
 /** 登录 */
