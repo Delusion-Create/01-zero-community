@@ -102,10 +102,12 @@ export interface AuthLoginParams {
 export interface AuthLoginResult {
 	/**
 	 * 登录客户端ID：comm-app或comm-manager
+	 * @deprecated 经过和后端协商 该字段不再使用
 	 */
 	clientId: string;
 	/**
 	 * 有效时间
+	 * @deprecated 经过和后端协商 该字段不再使用
 	 */
 	expiresIn: number;
 	/**
