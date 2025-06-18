@@ -71,4 +71,5 @@ bool OwnerInfoService::removeData(const oatpp::List<oatpp::String>& ids)
 	}
 	// »Ø¹öÊÂÎñ
 	dao.getSqlSession()->rollbackTransaction();
+	return false;
 }
