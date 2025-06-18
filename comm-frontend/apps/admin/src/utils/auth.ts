@@ -5,8 +5,14 @@ import { storageLocal, isString, isIncludeAllChildren } from "@pureadmin/utils";
 export interface DataInfo<T> {
 	/** token */
 	accessToken: string;
-	/** `accessToken`的过期时间（时间戳） */
-	expires: T;
+	/**
+	 * `accessToken`的过期时间（时间戳）
+	 * @deprecated
+	 * 业务变更 本项目不再使用框架自带的过期时间设置功能
+	 *
+	 * 不做客户端层面的时间检查 token过期的检查逻辑 交给后端服务器检查实现
+	 */
+	expires?: T;
 	/** 用于调用刷新accessToken的接口时所需的token */
 	refreshToken: string;
 	/** 头像 */

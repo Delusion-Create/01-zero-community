@@ -98,7 +98,8 @@ export const useUserStore = defineStore("pure-user", {
 									accessToken: token,
 									// 登录成功后 必须存储 refreshToken
 									refreshToken,
-									expires: expiresIn,
+									// 业务变更 和后端协商 前端不再存储过期时间
+									// expires: expiresIn,
 								});
 
 								// TODO: 这些用户信息要去别的地方设置
