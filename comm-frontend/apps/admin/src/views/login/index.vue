@@ -172,25 +172,20 @@ async function onLogin(formEl: FormInstance | undefined) {
 					.then(() => {
 						// TODO: 对接获取菜单的接口 并存储菜单
 					})
+					.then(async () => {
+						// TODO: 对接获取菜单的接口 并存储菜单
+						// 静态路由
+						usePermissionStoreHook().handleWholeMenus([]);
+						addPathMatch();
+						router.push(getTopMenu(true).path);
+						message(t("common.login.pureLoginSuccess"), { type: "success" });
+
+						// 登录成功后刷新验证码，为下次登录准备
+						await refreshCaptcha();
+					})
 					.finally(() => {
 						loading.value = false;
 					});
-
-				// 模拟登录成功
-				// setToken({
-				// 	username: "admin",
-				// 	roles: ["admin"],
-				// 	accessToken: "eyJhbGciOiJIUzUxMiJ9.admin",
-				// } as any);
-
-				// 静态路由
-				usePermissionStoreHook().handleWholeMenus([]);
-				addPathMatch();
-				router.push(getTopMenu(true).path);
-				message(t("common.login.pureLoginSuccess"), { type: "success" });
-
-				// 登录成功后刷新验证码，为下次登录准备
-				refreshCaptcha();
 			}
 
 			try {
