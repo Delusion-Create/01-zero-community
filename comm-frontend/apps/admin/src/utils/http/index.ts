@@ -115,7 +115,14 @@ export class PureHttp {
 				 * 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题）
 				 * TODO: 需要看情况补全全部不需要额外token的接口
 				 */
-				const whiteList = ["/refresh-token", "/login"];
+				const whiteList = [
+					"/refresh-token",
+					"/login",
+					// 验证码接口
+					"/login/captcha",
+					// 登录接口
+					"/login/auth-login",
+				];
 
 				return whiteList.some((url) => config.url.endsWith(url))
 					? config
