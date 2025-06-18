@@ -68,8 +68,12 @@ const { title, getDropdownItemStyle, getDropdownItemClass } = useNav();
 const { locale, translationCh, translationEn } = useTranslationLang();
 
 const ruleForm = reactive({
-	username: "admin",
-	password: "admin123",
+	// 业务变更 框架原版的密码规则是 admin admin123
+	// username: "admin",
+	// password: "admin123",
+	// 由j1组后端提供的账号和密码组
+	username: "test1",
+	password: "123456",
 	verifyCode: "",
 });
 
@@ -94,6 +98,7 @@ async function onLogin(formEl: FormInstance | undefined) {
 
 			loading.value = true;
 
+			/** 框架自带的登录逻辑 */
 			function oldLogin() {
 				// useUserStoreHook()
 				// 	.loginByUsername({
@@ -150,8 +155,46 @@ async function onLogin(formEl: FormInstance | undefined) {
 				refreshCaptcha();
 			}
 
+			/** 带有验证码的 真实登录接口请求 对接01s接口 */
+			function doLoginWithCaptcha() {
+				// TODO
+				/**
+				 * 执行真实的登录请求
+				 * 携带验证码 和uuid
+				 */
+				useUserStoreHook()
+					.loginByUsername({
+						username: ruleForm.username,
+						password: ruleForm.password,
+						code: ruleForm.verifyCode,
+						uuid: captchaInfo.value?.uuid,
+					})
+					.then(() => {
+						// TODO: 对接获取菜单的接口 并存储菜单
+					})
+					.finally(() => {
+						loading.value = false;
+					});
+
+				// 模拟登录成功
+				// setToken({
+				// 	username: "admin",
+				// 	roles: ["admin"],
+				// 	accessToken: "eyJhbGciOiJIUzUxMiJ9.admin",
+				// } as any);
+
+				// 静态路由
+				usePermissionStoreHook().handleWholeMenus([]);
+				addPathMatch();
+				router.push(getTopMenu(true).path);
+				message(t("common.login.pureLoginSuccess"), { type: "success" });
+
+				// 登录成功后刷新验证码，为下次登录准备
+				refreshCaptcha();
+			}
+
 			try {
-				newLogin();
+				doLoginWithCaptcha();
 			} catch (error) {
 				// 登录失败时刷新验证码
 				refreshCaptcha();
