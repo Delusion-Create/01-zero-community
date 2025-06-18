@@ -13,8 +13,8 @@ interface ReImageVerifySimpleProps {
 }
 
 const props = withDefaults(defineProps<ReImageVerifySimpleProps>(), {
-	width: "120px",
-	height: "40px",
+	width: "100%",
+	height: "100%",
 	autoLoad: true,
 });
 
@@ -101,7 +101,6 @@ onMounted(async () => {
 			element-loading-background="rgba(255, 255, 255, 0.8)"
 		>
 			<!-- 验证码图片 -->
-			<!-- data:image/png;base64, -->
 			<img
 				v-if="captchaData?.captchaImage && !isLoading"
 				:src="`${captchaData.captchaImage}`"
@@ -131,25 +130,30 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .re-image-verify-simple {
-	display: inline-block;
+	display: block;
+	width: 100%;
+	height: 100%;
 
 	.captcha-container {
 		position: relative;
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-width: v-bind('typeof props.width === "number" ? props.width + "px" : props.width');
-		min-height: v-bind('typeof props.height === "number" ? props.height + "px" : props.height');
-		border: 1px solid #d9d9d9;
-		border-radius: 6px;
+		width: v-bind('typeof props.width === "number" ? props.width + "px" : props.width');
+		height: v-bind('typeof props.height === "number" ? props.height + "px" : props.height');
+		min-width: 80px;
+		min-height: 32px;
+		border: none;
+		border-radius: 4px;
 		cursor: pointer;
-		background-color: #fff;
+		background-color: #f5f5f5;
 		transition: all 0.3s ease;
 		overflow: hidden;
 
 		&:hover:not(.loading) {
-			border-color: #409eff;
-			box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.1);
+			background-color: #e6e6e6;
+			transform: translateY(-1px);
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
 			.refresh-hint {
 				opacity: 1;
@@ -158,7 +162,7 @@ onMounted(async () => {
 
 		&.loading {
 			cursor: not-allowed;
-			background-color: #f5f5f5;
+			background-color: #f9f9f9;
 		}
 
 		.captcha-image {
@@ -170,52 +174,60 @@ onMounted(async () => {
 
 		.empty-placeholder {
 			display: flex;
-			flex-direction: column;
+			flex-direction: row;
 			align-items: center;
 			justify-content: center;
-			gap: 4px;
-			color: #ccc;
+			gap: 6px;
+			color: #999;
 			font-size: 12px;
 			text-align: center;
-			padding: 8px;
+			padding: 4px 8px;
+			width: 100%;
+			height: 100%;
 
 			.empty-icon {
-				font-size: 24px;
-				width: 24px;
-				height: 24px;
-				opacity: 0.6;
+				font-size: 16px;
+				width: 16px;
+				height: 16px;
+				opacity: 0.7;
+				flex-shrink: 0;
 			}
 
 			.empty-text {
-				font-size: 11px;
+				font-size: 12px;
 				line-height: 1.2;
+				white-space: nowrap;
 			}
 
 			&:hover {
-				color: #999;
+				color: #666;
 			}
 		}
 
 		.error-placeholder {
 			display: flex;
-			flex-direction: column;
+			flex-direction: row;
 			align-items: center;
 			justify-content: center;
-			gap: 4px;
+			gap: 6px;
 			color: #f56c6c;
 			font-size: 12px;
 			text-align: center;
-			padding: 8px;
+			padding: 4px 8px;
+			width: 100%;
+			height: 100%;
 
 			.error-icon {
-				font-size: 16px;
-				width: 16px;
-				height: 16px;
+				font-size: 14px;
+				width: 14px;
+				height: 14px;
+				flex-shrink: 0;
 			}
 
 			.error-text {
-				font-size: 11px;
+				font-size: 12px;
 				line-height: 1.2;
+				white-space: nowrap;
 			}
 
 			&:hover {
@@ -225,21 +237,21 @@ onMounted(async () => {
 
 		.refresh-hint {
 			position: absolute;
-			top: 2px;
-			right: 2px;
-			background: rgba(0, 0, 0, 0.6);
+			top: 4px;
+			right: 4px;
+			background: rgba(0, 0, 0, 0.5);
 			color: white;
 			padding: 2px;
-			border-radius: 3px;
-			font-size: 12px;
+			border-radius: 2px;
+			font-size: 10px;
 			opacity: 0;
 			transition: opacity 0.3s ease;
 			pointer-events: none;
 
 			.refresh-icon {
 				display: inline-flex;
-				width: 12px;
-				height: 12px;
+				width: 10px;
+				height: 10px;
 				animation: rotate 2s ease-in-out infinite;
 			}
 		}

@@ -33,11 +33,32 @@ const handleCaptchaLoaded = (data: CaptchaResult) => {
 </script>
 ```
 
-## 自定义尺寸
+## 尺寸配置
+
+### 自适应容器（推荐）
+
+```vue
+<template>
+	<!-- 组件默认占据100%容器大小，适合放在输入框append区域 -->
+	<ReImageVerifySimple @captcha-loaded="handleCaptchaLoaded" />
+</template>
+```
+
+### 自定义固定尺寸
 
 ```vue
 <template>
 	<ReImageVerifySimple width="150px" height="50px" @captcha-loaded="handleCaptchaLoaded" />
+</template>
+```
+
+### 在容器中使用
+
+```vue
+<template>
+	<div style="width: 200px; height: 60px;">
+		<ReImageVerifySimple @captcha-loaded="handleCaptchaLoaded" />
+	</div>
 </template>
 ```
 
@@ -80,11 +101,11 @@ const handleCaptchaError = (error: any) => {
 
 ### Props
 
-| 参数     | 说明               | 类型               | 默认值    |
-| -------- | ------------------ | ------------------ | --------- |
-| width    | 验证码图片宽度     | `string \| number` | `'120px'` |
-| height   | 验证码图片高度     | `string \| number` | `'40px'`  |
-| autoLoad | 是否自动加载验证码 | `boolean`          | `true`    |
+| 参数     | 说明               | 类型               | 默认值   |
+| -------- | ------------------ | ------------------ | -------- |
+| width    | 验证码图片宽度     | `string \| number` | `'100%'` |
+| height   | 验证码图片高度     | `string \| number` | `'100%'` |
+| autoLoad | 是否自动加载验证码 | `boolean`          | `true`   |
 
 ### Events
 
@@ -123,9 +144,11 @@ interface CaptchaResult {
 
 ## 注意事项
 
-1. 组件会自动处理 base64 图片格式转换
-2. 使用 Element Plus 的 v-loading 指令实现加载动效
-3. 加载期间会禁用点击，防止重复请求
-4. 支持错误重试，点击错误提示可重新加载
-5. 空状态下显示友好的提示信息
-6. 建议在登录表单中使用，配合表单验证
+1. **自适应设计**：组件默认占据 100%容器大小，适合放在输入框附加区域
+2. **图片处理**：组件会自动处理 base64 图片格式转换
+3. **加载动效**：使用 Element Plus 的 v-loading 指令实现加载动效
+4. **防重复请求**：加载期间会禁用点击，防止重复请求
+5. **错误重试**：支持错误重试，点击错误提示可重新加载
+6. **空状态提示**：空状态下显示友好的提示信息
+7. **最小尺寸**：组件设置了最小尺寸 80px × 32px，确保内容可见
+8. **使用场景**：建议在登录表单中使用，配合表单验证
