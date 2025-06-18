@@ -353,7 +353,7 @@ export function deleteMemberVehicle<T = string>(options: UseAxiosOptionsJsonVO<T
 		httpParamWay: "query",
 		config: {
 			method: "delete",
-			data: {
+			params: {
 				carId: "",
 			},
 		},
@@ -433,7 +433,7 @@ export function addMemberVehicle<T = string>(options: UseAxiosOptionsJsonVO<T>) 
 		httpParamWay: "query",
 		config: {
 			method: "post",
-			data: {
+			params: {
 				carBrand: "",
 				carColor: "",
 				carNum: "",
@@ -596,7 +596,7 @@ export function releaseParkingSpace<T = string>(options: UseAxiosOptionsJsonVO<T
 		httpParamWay: "query",
 		config: {
 			method: "put",
-			data: {
+			params: {
 				carId: "",
 			},
 		},
@@ -614,7 +614,7 @@ export function removeOwnerVehicle<T = string>(options: UseAxiosOptionsJsonVO<T>
 		httpParamWay: "query",
 		config: {
 			method: "delete",
-			data: {
+			params: {
 				carId: "",
 			},
 		},

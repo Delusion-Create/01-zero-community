@@ -49,7 +49,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carBrand: "本田",
 				carColor: "黑色",
 				carNum: "渝B67890",
@@ -200,7 +200,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 			},
 		});
@@ -232,7 +232,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 			},
 		});
@@ -246,7 +246,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 			},
 		});
@@ -260,7 +260,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 			},
 		});
