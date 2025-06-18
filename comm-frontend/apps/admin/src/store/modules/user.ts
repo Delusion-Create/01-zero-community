@@ -90,16 +90,23 @@ export const useUserStore = defineStore("pure-user", {
 				function handleLogin(data: AuthLoginParams) {
 					getLogin(data)
 						.then((res) => {
-							// 警告 临时的写法 目前登录接口是跑不通的 这里仍旧手动的 模拟登录成功 设置用户的信息 和token
-							// setToken({
-							// 	username: "test1",
-							// 	roles: ["admin"],
-							// 	accessToken: "eyJhbGciOiJIUzUxMiJ9.admin",
-							// } as any);
-
 							if (res.code === HttpCode.SUCCESS) {
 								// @ts-ignore 警告 此处只能设置少量的字段 大多数的字段无法设置 需要改动一下框架
-								setToken(res.data);
+								const { clientId, refreshToken, token, expiresIn, tokenHead } = res.data;
+								setToken({
+									// 登录成功后 必须存储 token
+									accessToken: token,
+									// 登录成功后 必须存储 refreshToken
+									refreshToken,
+									expires: expiresIn,
+								});
+
+								// TODO: 这些用户信息要去别的地方设置
+								// avatar,
+								// username,
+								// nickname,
+								// roles,
+								// permissions,
 							}
 							// TODO: 请求用户数据 获取到用户信息后 需要重新设置用户信息
 
@@ -125,9 +132,11 @@ export const useUserStore = defineStore("pure-user", {
 			resetRouter();
 			router.push("/login");
 		},
+
 		/** 刷新`token` */
 		async handRefreshToken(data) {
 			return new Promise<RefreshTokenResult>((resolve, reject) => {
+				// TODO: 对接刷新token的接口
 				refreshTokenApi(data)
 					.then((data) => {
 						if (data) {
