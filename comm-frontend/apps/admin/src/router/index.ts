@@ -176,6 +176,9 @@ router.beforeEach(
 			}
 		}
 		const userInfo = storageLocal().getItem<DataInfo<number>>(userKey);
+
+		consola.log(" ? in 全局路由导航 userInfo ", userInfo);
+
 		NProgress.start();
 		const externalLink = isUrl(to?.name as string);
 		if (!externalLink) {

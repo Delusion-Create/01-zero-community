@@ -90,6 +90,13 @@ export const useUserStore = defineStore("pure-user", {
 				function handleLogin(data: AuthLoginParams) {
 					getLogin(data)
 						.then((res) => {
+							// 警告 临时的写法 目前登录接口是跑不通的 这里仍旧手动的 模拟登录成功 设置用户的信息 和token
+							// setToken({
+							// 	username: "test1",
+							// 	roles: ["admin"],
+							// 	accessToken: "eyJhbGciOiJIUzUxMiJ9.admin",
+							// } as any);
+
 							if (res.code === HttpCode.SUCCESS) {
 								// @ts-ignore 警告 此处只能设置少量的字段 大多数的字段无法设置 需要改动一下框架
 								setToken(res.data);
