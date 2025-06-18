@@ -19,11 +19,14 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
+#include "owner/OwnerController.h"
 
-//#include "test/TestContorller.h"
-#include "OwnerInfo/OwnerInfoController.h"		// 入住房屋
-#include "PrintInfo/PrintInfoController.h"		// 打印预存收据
-
+#ifdef HTTP_SERVER_DEMO
+#include "user/UserController.h"
+#include "sample/SampleController.h"
+#include "file/FileController.h"
+#include "ws/WSController.h"
+#endif
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
@@ -44,19 +47,25 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
-//#ifdef HTTP_SERVER_DEMO
+#ifdef HTTP_SERVER_DEMO
 	createSampleRouter();
-//#endif
+#endif
+
 	//#TIP :系统扩展路由定义，写在这个后面
-	//ROUTER_SIMPLE_BIND(TestController);
+	ROUTER_SIMPLE_BIND(OwnerController);
 }
 
-//#ifdef HTTP_SERVER_DEMO
+#ifdef HTTP_SERVER_DEMO
 void Router::createSampleRouter()
 {
-	// 绑定入住/退出房屋控制器
-	ROUTER_SIMPLE_BIND(OwnerInfoController);
-	// 绑定打印预存收据/小票控制器
-	ROUTER_SIMPLE_BIND(PrintInfoController);
+	// 绑定示例控制器
+	ROUTER_SIMPLE_BIND(SampleController);
+	// 绑定用户控制器
+	ROUTER_SIMPLE_BIND(UserController);
+	// 绑定文件控制器
+	ROUTER_SIMPLE_BIND(FileController);
+	
+	// 绑定WebSocket控制器
+	router->addController(WSContorller::createShared());
 }
-//#endif
+#endif
