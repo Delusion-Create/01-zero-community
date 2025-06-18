@@ -23,16 +23,16 @@
 #include "PdfComponent.h"
 #include "SimpleDateTimeFormat.h"
 
-// é˜¿æ‹‰ä¼¯æ•°å­—è½¬ä¸­æ–‡
+// °¢À­²®Êı×Ö×ªÖĞÎÄ
 static std::string convertCn(const oatpp::String& oatppAmount) {
-	// å¤„ç†ç©ºæŒ‡é’ˆæƒ…å†µ
+	// ´¦Àí¿ÕÖ¸ÕëÇé¿ö
 	if (!oatppAmount || oatppAmount->empty()) {
-		return u8"é›¶";
+		return u8"Áã";
 	}
 
 	std::string amount = *oatppAmount;
 
-	// æ¸…ç†è¾“å…¥ - å…è®¸è´Ÿå·å’Œå°æ•°ç‚¹
+	// ÇåÀíÊäÈë - ÔÊĞí¸ººÅºÍĞ¡Êıµã
 	std::string cleanAmount;
 	bool negative = false;
 
@@ -41,7 +41,7 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 			negative = true;
 		}
 		else if (c == '.' || c == ',') {
-			// é‡åˆ°å°æ•°ç‚¹æˆ–é€—å·åœæ­¢å¤„ç†
+			// Óöµ½Ğ¡Êıµã»ò¶ººÅÍ£Ö¹´¦Àí
 			break;
 		}
 		else if (c >= '0' && c <= '9') {
@@ -49,41 +49,41 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 		}
 	}
 
-	// æ£€æŸ¥æ¸…ç†åçš„è¾“å…¥
+	// ¼ì²éÇåÀíºóµÄÊäÈë
 	if (cleanAmount.empty()) {
-		return u8"é›¶";
+		return u8"Áã";
 	}
 
-	// ç‰¹æ®Šå¤„ç† "0"
+	// ÌØÊâ´¦Àí "0"
 	if (cleanAmount == "0") {
-		return u8"é›¶";
+		return u8"Áã";
 	}
 
-	// å»é™¤å‰å¯¼é›¶
+	// È¥³ıÇ°µ¼Áã
 	size_t start = cleanAmount.find_first_not_of('0');
 	if (start == std::string::npos) {
-		return u8"é›¶";
+		return u8"Áã";
 	}
 	cleanAmount = cleanAmount.substr(start);
 
-	// ä½¿ç”¨ u8 å‰ç¼€ç¡®ä¿ UTF-8 ç¼–ç 
-	const std::vector<std::string> unit{ u8"", u8"æ‹¾", u8"ä½°", u8"ä»Ÿ" };
-	const std::vector<std::string> sectionUnits{ u8"", u8"ä¸‡", u8"äº¿", u8"ä¸‡äº¿" };
+	// Ê¹ÓÃ u8 Ç°×ºÈ·±£ UTF-8 ±àÂë
+	const std::vector<std::string> unit{ u8"", u8"Ê°", u8"°Û", u8"Çª" };
+	const std::vector<std::string> sectionUnits{ u8"", u8"Íò", u8"ÒÚ", u8"ÍòÒÚ" };
 	const std::vector<std::string> digit{
-		u8"é›¶", u8"å£¹", u8"è´°", u8"å", u8"è‚†",
-		u8"ä¼", u8"é™†", u8"æŸ’", u8"æŒ", u8"ç–"
+		u8"Áã", u8"Ò¼", u8"·¡", u8"Èş", u8"ËÁ",
+		u8"Îé", u8"Â½", u8"Æâ", u8"°Æ", u8"¾Á"
 	};
 
 	std::string res;
 	int n = cleanAmount.size();
 	bool needZero = false;
 
-	// åˆ†ç»„å¤„ç†ï¼šæ¯4ä½ä¸€ç»„
+	// ·Ö×é´¦Àí£ºÃ¿4Î»Ò»×é
 	for (int section = (n - 1) / 4; section >= 0; --section) {
 		int startIdx = std::max(0, n - (section + 1) * 4);
 		int endIdx = n - section * 4;
 
-		// è¾¹ç•Œå®‰å…¨æ£€æŸ¥
+		// ±ß½ç°²È«¼ì²é
 		if (startIdx >= n || endIdx > n || startIdx < 0) {
 			continue;
 		}
@@ -96,7 +96,7 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 		bool hasNonZero = false;
 		bool lastIsZero = true;
 
-		// å¤„ç†ç»„å†…æ•°å­—
+		// ´¦Àí×éÄÚÊı×Ö
 		for (int i = 0; i < group.size(); ++i) {
 			char c = group[i];
 			if (c < '0' || c > '9') continue;
@@ -106,10 +106,10 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 
 			if (num != 0) {
 				if (lastIsZero && !groupRes.empty()) {
-					groupRes += digit[0]; // u8"é›¶"
+					groupRes += digit[0]; // u8"Áã"
 				}
 
-				// ç‰¹æ®Šå¤„ç† "å£¹æ‹¾" -> "æ‹¾"
+				// ÌØÊâ´¦Àí "Ò¼Ê°" -> "Ê°"
 				if (!(pos == 1 && num == 1 && groupRes.empty())) {
 					groupRes += digit[num];
 				}
@@ -128,7 +128,7 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 
 		if (hasNonZero) {
 			if (needZero) {
-				res += digit[0]; // u8"é›¶"
+				res += digit[0]; // u8"Áã"
 				needZero = false;
 			}
 
@@ -145,55 +145,55 @@ static std::string convertCn(const oatpp::String& oatppAmount) {
 	}
 
 	if (res.empty()) {
-		return u8"é›¶";
+		return u8"Áã";
 	}
 
-	// æ·»åŠ è´Ÿå·
+	// Ìí¼Ó¸ººÅ
 	if (negative) {
-		res = std::string(u8"è´Ÿ") + res;
+		res = std::string(u8"¸º") + res;
 	}
 
 	return res;
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintInfoController::execExportPrintRpt(const PrintInfoQuery::Wrapper& query) {
-	// å®šä¹‰ä¸€ä¸ªservice
+	// ¶¨ÒåÒ»¸öservice
 	PrintInfoService service;
-	// è·å–åˆ†é¡µç»“æœ
+	// »ñÈ¡·ÖÒ³½á¹û
 	auto result = service.listAll(query);
 
-	//æ³¨å†Œæ¸²æŸ“æ¨¡æ¿
+	//×¢²áäÖÈ¾Ä£°å
 	PdfComponent::registerTplRender("receipt", [](YAML::Node* node, PdfComponent* pdf, void* realData) {
-		// åˆ›å»ºä¸€ä¸ª A4å¤§å°çš„ æ¨ªå‘æ˜¾ç¤ºçš„é¡µé¢
+		// ´´½¨Ò»¸ö A4´óĞ¡µÄ ºáÏòÏÔÊ¾µÄÒ³Ãæ
 		auto page = pdf->getNewPage(HPDF_PageSizes::HPDF_PAGE_SIZE_A4, HPDF_PageDirection::HPDF_PAGE_LANDSCAPE);
 
-		// æ³¨å†Œé™æ€æ ‡é¢˜
+		// ×¢²á¾²Ì¬±êÌâ
 		auto top = (*node)["Rpt"]["top"];
-		// å°†realDataè½¬ä¸ºä»æ•°æ®åº“æŸ¥åˆ°çš„å€¼
+		// ½«realData×ªÎª´ÓÊı¾İ¿â²éµ½µÄÖµ
 		auto dto = static_cast<PrintInfoPageDTO::Wrapper*>(realData);
 		auto dto_stat = *(*dto)->rows;
 		auto statItem = dto_stat.back();
 		
-		// è¡¨æ ¼ y çš„å½“å‰ä½ç½®
+		// ±í¸ñ y µÄµ±Ç°Î»ÖÃ
 		int curX = 15;
-		// è¡¨æ ¼ x çš„å½“å‰ä½ç½®
+		// ±í¸ñ x µÄµ±Ç°Î»ÖÃ
 		int curY = 525;
 
-		// è¡¨æ ¼é«˜åº¦çš„åç§»é‡
+		// ±í¸ñ¸ß¶ÈµÄÆ«ÒÆÁ¿
 		const int excelHeightO = 30; 
-		// è¡¨æ ¼å®½åº¦çš„åç§»é‡	
+		// ±í¸ñ¿í¶ÈµÄÆ«ÒÆÁ¿	
 		const int excelWidthO = 100;
 
-		// é™æ€æ¶ˆæ¯
+		// ¾²Ì¬ÏûÏ¢
 		auto content = (*node)["Rpt"]["content"];
-		// æ ‡é¢˜
+		// ±êÌâ
 		pdf->drawText(statItem->name + top["title"].as<std::string>(), 340, top["y"].as<int>(), page);
 		
-		// è®¾ç½®å½“å‰é¡µé¢çš„å­—ä½“å¤§å°
+		// ÉèÖÃµ±Ç°Ò³ÃæµÄ×ÖÌå´óĞ¡
 		pdf->setCurrPageFontSize(10);
-		// å•å·
+		// µ¥ºÅ
 		pdf->drawText(content[0].as<std::string>() + statItem->ar_id, 10, 550, page);
-		// é¢„å­˜æ—¶é—´
+		// Ô¤´æÊ±¼ä
 		pdf->drawText(content[1].as<std::string>() + statItem->create_time, 690, 550, page);
 		for (int i = 2, t = curX; i <= 9; ++i, t += excelWidthO) {
 			if (i == 3) t -= 20;
@@ -202,134 +202,134 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 			if (i == 6) t += 18;
 			if (i == 7) t += 30;
 			if (i == 9) t -= 10;
-			// ç¼–å· - å¤‡æ³¨çš„æ‰“å°
+			// ±àºÅ - ±¸×¢µÄ´òÓ¡
 			pdf->drawText(content[i].as<std::string>(), t, curY, page);
 		}
 		curY -= excelHeightO;
 
-		// ç¼–å·
+		// ±àºÅ
 		int num = 1;
-		// æ€»è®¡
+		// ×Ü¼Æ
 		long long sumMoney = 0;
-		// è¡¨æ ¼ y çš„ä½ç½®
+		// ±í¸ñ y µÄÎ»ÖÃ
 		int tableY = curY;
 		for (auto item : *(*dto)->rows) {
-			// è¡¨æ ¼ x çš„ä½ç½®
+			// ±í¸ñ x µÄÎ»ÖÃ
 			int tableX = curX+5;
-			// ç¼–å·
+			// ±àºÅ
 			pdf->drawText(std::to_string(num), tableX, tableY, page), tableX = tableX + excelWidthO - 20;
-			// è´¦æˆ·åç§°
+			// ÕË»§Ãû³Æ
 			pdf->drawText(item->acct_name, tableX, tableY, page), tableX += excelWidthO + 10;
-			// è´¦æˆ·ç±»å‹
+			// ÕË»§ÀàĞÍ
 			pdf->drawText(item->acct_type, tableX, tableY, page), tableX += excelWidthO + 55;
-			// ä¸šä¸»
+			// ÒµÖ÷
 			pdf->drawText(item->owner_name, tableX, tableY, page), tableX += excelWidthO + 15;
-			// é¢„å­˜é‡‘é¢			x = 615
+			// Ô¤´æ½ğ¶î			x = 615
 			pdf->drawText(item->received_amount, tableX, tableY, page), tableX += excelWidthO + 35;
-			// é¢„å­˜æ–¹å¼
+			// Ô¤´æ·½Ê½
 			pdf->drawText(item->prime_rate, tableX, tableY, page), tableX = tableX + excelWidthO - 5;
-			// å½“å‰ä½™é¢
+			// µ±Ç°Óà¶î
 			pdf->drawText(item->amount, tableX, tableY, page), tableX = tableX + excelWidthO - 20;
-			// å¤‡æ³¨					x = 790
+			// ±¸×¢					x = 790
 			pdf->drawText(item->remark, tableX, tableY, page), tableX += excelWidthO;
 
-			// é‡‘é¢æ€»æ•°
+			// ½ğ¶î×ÜÊı
 			sumMoney += std::stoi(item->received_amount);
 
 			num++;
 			tableY -= excelHeightO;
 		}
-		// å¤§å†™äººåå¸ï¼ˆå…ƒï¼‰
+		// ´óĞ´ÈËÃû±Ò£¨Ôª£©
 		pdf->drawText(content[10].as<std::string>(), curX + 100, tableY, page);
-		// æ€»è®¡
-		// ä¸­æ–‡å½¢å¼
+		// ×Ü¼Æ
+		// ÖĞÎÄĞÎÊ½
 		std::string ansCn = convertCn(std::to_string(sumMoney));
-		// ç¡®ä¿è®¾ç½®äº†ä¸­æ–‡å­—ä½“
-		//pdf->getCnSFont("SimSun"); // ä½¿ç”¨ "SimSun" æˆ– "SimHei"
+		// È·±£ÉèÖÃÁËÖĞÎÄ×ÖÌå
+		//pdf->getCnSFont("SimSun"); // Ê¹ÓÃ "SimSun" »ò "SimHei"
 		pdf->drawText(ansCn, 490, tableY, page);
-		// æ•°å­—å½¢å¼
+		// Êı×ÖĞÎÊ½
 		pdf->drawText(std::to_string(sumMoney), 790, tableY, page);
-		// éƒ¨é—¨è´Ÿè´£äºº
+		// ²¿ÃÅ¸ºÔğÈË
 		tableY -= excelHeightO;
 		pdf->drawText(content[11].as<std::string>(), curX, tableY, page);
-		// ç»åŠäºº
+		// ¾­°ìÈË
 		pdf->drawText(content[12].as<std::string>() + statItem->page_name, 245, tableY, page);
-		// è´¢åŠ¡æ”¶æ¬¾
+		// ²ÆÎñÊÕ¿î
 		pdf->drawText(content[13].as<std::string>(), 470, tableY, page);
-		// å®¢æˆ·ç¡®è®¤
+		// ¿Í»§È·ÈÏ
 		pdf->drawText(content[14].as<std::string>(), 670, tableY, page);
 
-		// è¡¨æ ¼çš„å·¦ä¸Šè§’èµ·ç‚¹çš„ x å€¼
+		// ±í¸ñµÄ×óÉÏ½ÇÆğµãµÄ x Öµ
 		int startX = 0;
-		// è¡¨æ ¼çš„å·¦ä¸Šè§’èµ·ç‚¹çš„ y å€¼
+		// ±í¸ñµÄ×óÉÏ½ÇÆğµãµÄ y Öµ
 		int startY = 575;
-		// è¡¨å¤´é«˜åº¦
+		// ±íÍ·¸ß¶È
 		int headerHeight = 30;
-		// è¡¨å¤´å®½åº¦
+		// ±íÍ·¿í¶È
 		int headerWidth = 842;
-		// è®¾ç½®æ¨ªå‘çº¿æ¡å®½åº¦ä¸º 1
+		// ÉèÖÃºáÏòÏßÌõ¿í¶ÈÎª 1
 		HPDF_Page_SetLineWidth(page, 1.0);
-		// è®¾ç½®çº¿æ¡çš„é¢œè‰²ä¸º çº¯é»‘è‰²
+		// ÉèÖÃÏßÌõµÄÑÕÉ«Îª ´¿ºÚÉ«
 		HPDF_Page_SetRGBStroke(page, 0, 0, 0);
 		
 
-		// ç»˜åˆ¶è¡¨æ ¼
-		// æ°´å¹³çº¿
+		// »æÖÆ±í¸ñ
+		// Ë®Æ½Ïß
 		for (int i = num+2, j = 1; i >= 1; --i, ++j) {
-			// æ¨ªçº¿çš„èµ·ç‚¹åæ ‡
+			// ºáÏßµÄÆğµã×ø±ê
 			HPDF_Page_MoveTo(page, startX, startY - headerHeight * j);
-			// æ¨ªçº¿çš„ç»ˆç‚¹åæ ‡
+			// ºáÏßµÄÖÕµã×ø±ê
 			HPDF_Page_LineTo(page, startX + headerWidth, startY - headerHeight * j);
 		}
 
-		// å‚ç›´çº¿
-		// ç¬¬ä¸€æ¡å‚çº¿
+		// ´¹Ö±Ïß
+		// µÚÒ»Ìõ´¹Ïß
 		int headerSonWidth = 50;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 1));
-		// ç¬¬äºŒæ¡
+		// µÚ¶şÌõ
 		headerSonWidth += 130;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 1));
-		// ç¬¬ä¸‰æ¡
+		// µÚÈıÌõ
 		headerSonWidth += 130;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 2));
-		// ç¬¬å››æ¡
+		// µÚËÄÌõ
 		headerSonWidth += 130;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 1));
-		// ç¬¬äº”æ¡
+		// µÚÎåÌõ
 		headerSonWidth += 130;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 1));
-		// ç¬¬å…­æ¡
+		// µÚÁùÌõ
 		headerSonWidth += 130;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 1));
-		// ç¬¬ä¸ƒæ¡
+		// µÚÆßÌõ
 		headerSonWidth += 82;
 		HPDF_Page_MoveTo(page, startX + headerSonWidth, startY - headerHeight);
 		HPDF_Page_LineTo(page, startX + headerSonWidth, startY - headerHeight * (num + 2));
 
-		// å°†å®šä¹‰çš„è¡¨æ ¼ç»˜åˆ¶åˆ°pdfä¸Š
+		// ½«¶¨ÒåµÄ±í¸ñ»æÖÆµ½pdfÉÏ
 		HPDF_Page_Stroke(page);
 		
 		
 		});
 
-	// æµ‹è¯•ç»˜åˆ¶
+	// ²âÊÔ»æÖÆ
 	PdfComponent pdf;
 	pdf.drawWithTemplate("tpl/test.yaml", "receipt", &result);
-	// ä¿å­˜åˆ°æ–‡ä»¶
+	// ±£´æµ½ÎÄ¼ş
 	pdf.saveDocToFile("pdf-receipt.pdf");
 
-	// è¯»å–ç”Ÿæˆçš„ PDF æ–‡ä»¶å†…å®¹
+	// ¶ÁÈ¡Éú³ÉµÄ PDF ÎÄ¼şÄÚÈİ
 	auto file = oatpp::String::loadFromFile("pdf-receipt.pdf");
 	if (!file || file->empty()) {
-		return createResponse(Status::CODE_404, "PDFæ–‡ä»¶æœªç”Ÿæˆ");
+		return createResponse(Status::CODE_404, "PDFÎÄ¼şÎ´Éú³É");
 	}
-	// è¿”å› PDF æ–‡ä»¶å†…å®¹ä½œä¸ºå“åº”
+	// ·µ»Ø PDF ÎÄ¼şÄÚÈİ×÷ÎªÏìÓ¦
 	auto response = createResponse(Status::CODE_200, file);
 	response->putHeader("Content-Type", "application/pdf");
 	response->putHeader("Content-Disposition", "attachment; filename=\"report.pdf\"");
@@ -337,111 +337,111 @@ std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintI
 }
 
 std::shared_ptr<oatpp::web::server::api::ApiController::OutgoingResponse> PrintInfoController::execExportPrintSlip(const PrintInfoQuery::Wrapper& query) {
-	// å®šä¹‰ä¸€ä¸ªservice
+	// ¶¨ÒåÒ»¸öservice
 	PrintInfoService service;
-	// è·å–åˆ†é¡µç»“æœ
+	// »ñÈ¡·ÖÒ³½á¹û
 	auto result = service.listAll(query);
 
-	// æ³¨å†Œæ¸²æŸ“æ¨¡æ¿
+	// ×¢²áäÖÈ¾Ä£°å
 	PdfComponent::registerTplRender("prestore_fee", [](YAML::Node* node, PdfComponent* pdf, void* realData) {
-		// åˆ›å»ºä¸€ä¸ªA4å¤§å°çš„ æ¨ªå‘æ˜¾ç¤ºçš„é¡µé¢
+		// ´´½¨Ò»¸öA4´óĞ¡µÄ ºáÏòÏÔÊ¾µÄÒ³Ãæ
 		auto page = pdf->getNewPage(HPDF_PageSizes::HPDF_PAGE_SIZE_A4, HPDF_PageDirection::HPDF_PAGE_LANDSCAPE);
-		// æ¸²æŸ“é™æ€æ ‡é¢˜
+		// äÖÈ¾¾²Ì¬±êÌâ
 		auto top = (*node)["Slip"]["top"];
 		pdf->drawTextCenterH(top["title"].as<std::string>(), top["y"].as<int>(), page);
 
-		// è®¾ç½®å½“å‰é¡µé¢çš„å­—ä½“å¤§å°
+		// ÉèÖÃµ±Ç°Ò³ÃæµÄ×ÖÌå´óĞ¡
 		pdf->setCurrPageFontSize(10);
 
-		// è¯»å–contentæ•°æ®
+		// ¶ÁÈ¡contentÊı¾İ
 		auto content = (*node)["Slip"]["content"].as<std::vector<std::string>>();
 		int starty = 550;
-		// å°†realDataè½¬åˆ°ä¿å­˜æ•°æ®åº“æŸ¥è¯¢ç»“æœçš„åœ°å€
+		// ½«realData×ªµ½±£´æÊı¾İ¿â²éÑ¯½á¹ûµÄµØÖ·
 		auto dto = static_cast<PrintInfoPageDTO::Wrapper*>(realData);
 		auto hi = *(*dto)->rows;
 
-		// ç»˜åˆ¶é™æ€å†…å®¹
+		// »æÖÆ¾²Ì¬ÄÚÈİ
 		auto statItem = hi.back();
 		pdf->drawText(content[0], 0, starty, page);
 		starty -= 15;
-		// å•å·
+		// µ¥ºÅ
 		pdf->drawText(content[1] + statItem->ar_id, 5, starty, page);		
 		starty -= 15;
-		// æ—¶é—´
+		// Ê±¼ä
 		pdf->drawText(content[2] + statItem->create_time, 5, starty, page);
 		starty -= 15;
 		pdf->drawText(content[3], 0, starty, page);
 
-		// å°ç¥¨çš„æ€»é‡‘é¢
+		// Ğ¡Æ±µÄ×Ü½ğ¶î
 		long long sumMoney = 0;
-		// ç»˜åˆ¶pdfåŠ¨æ€å†…å®¹
+		// »æÖÆpdf¶¯Ì¬ÄÚÈİ
 		for (auto item : *(*dto)->rows) {
-			// è´¦æˆ·åç§°
+			// ÕË»§Ãû³Æ
 			starty -= 15;
 			pdf->drawText(content[4] + item->acct_name, 5, starty, page);
-			// è´¦æˆ·ç±»å‹
+			// ÕË»§ÀàĞÍ
 			starty -= 15;
 			pdf->drawText(content[5] + item->acct_type, 5, starty, page);
 			starty -= 15;
-			// ä¸šä¸»
+			// ÒµÖ÷
 			pdf->drawText(content[6] + item->owner_name, 5, starty, page);
 			starty -= 15;
-			// é¢„å­˜é‡‘é¢
+			// Ô¤´æ½ğ¶î
 			pdf->drawText(content[7] + item->received_amount, 5, starty, page);
 			starty -= 15;
-			// é¢„å­˜æ–¹å¼
+			// Ô¤´æ·½Ê½
 			pdf->drawText(content[8] + item->prime_rate, 5, starty, page);
 			starty -= 15;
-			// å½“å‰é‡‘é¢
+			// µ±Ç°½ğ¶î
 			pdf->drawText(content[9] + item->amount, 5, starty, page);
 			starty -= 15;
-			// å¤‡æ³¨
+			// ±¸×¢
 			pdf->drawText(content[10] + item->remark, 5, starty, page);	
 			starty -= 15;			
 			pdf->drawText(content[11], 0, starty, page);
 
-			// æ€»é‡‘é¢é‡
+			// ×Ü½ğ¶îÁ¿
 			sumMoney += std::stoi(item->received_amount);
 		}
-		// æ€»è®¡
+		// ×Ü¼Æ
 		starty -= 15;
 		pdf->drawText(content[12] + std::to_string(sumMoney), 5, starty, page);
-		// å¼€ç¥¨äºº
+		// ¿ªÆ±ÈË
 		starty -= 15;
 		pdf->drawText(content[13] + statItem->page_name, 5, starty, page);
 		starty -= 62;
 		pdf->drawText(content[14], 0, starty, page);
 		
-		// äºŒç»´ç ä¿å­˜ä½ç½®
+		// ¶şÎ¬Âë±£´æÎ»ÖÃ
 		std::string filepath = "QR_Code.jpg";
-		// ç”ŸæˆäºŒç»´ç åˆ°æ–‡ä»¶
+		// Éú³É¶şÎ¬Âëµ½ÎÄ¼ş
 		std::string url = "https://ys.mihoyo.com/?utm_source=backup307&from_channel=backup307#/";
 		int QRCode_Y = 145;
-		// è®¾ç½®äºŒç»´ç ä¿å­˜çš„åœ°å€ä»¥åŠäºŒç»´ç çš„é•¿å’Œå®½
+		// ÉèÖÃ¶şÎ¬Âë±£´æµÄµØÖ·ÒÔ¼°¶şÎ¬ÂëµÄ³¤ºÍ¿í
 		bool success = PdfComponent::genPictureCodeToFile(filepath, 0,0, url, "QRCode");
 		if (success)
 		{
-			// åŠ è½½å›¾ç‰‡æ–‡ä»¶
+			// ¼ÓÔØÍ¼Æ¬ÎÄ¼ş
 			HPDF_Image image = HPDF_LoadJpegImageFromFile(pdf->getDoc(), filepath.c_str());
-			// ç»˜åˆ¶å›¾ç‰‡åˆ°PDFä¸­ 
+			// »æÖÆÍ¼Æ¬µ½PDFÖĞ 
 			pdf->drawImage(image, 0, 180);
 		}
 
 		});
 
-	// æµ‹è¯•ç»˜åˆ¶
+	// ²âÊÔ»æÖÆ
 	PdfComponent pdf;
 	pdf.drawWithTemplate("tpl/test.yaml", "prestore_fee", &result);
-	// å°†äºŒç»´ç ä¿å­˜åˆ°æ–‡ä»¶
+	// ½«¶şÎ¬Âë±£´æµ½ÎÄ¼ş
 	pdf.saveDocToFile("pdf-slip.pdf");
 	pdf.saveDocToFile("QR_Code.jpg");
 
-	// è¯»å–ç”Ÿæˆçš„ PDF æ–‡ä»¶å†…å®¹
+	// ¶ÁÈ¡Éú³ÉµÄ PDF ÎÄ¼şÄÚÈİ
 	auto file = oatpp::String::loadFromFile("pdf-slip.pdf");
 	if (!file || file->empty()) {
-		return createResponse(Status::CODE_404, "PDFæ–‡ä»¶æœªç”Ÿæˆ");
+		return createResponse(Status::CODE_404, "PDFÎÄ¼şÎ´Éú³É");
 	}
-	// è¿”å› PDF æ–‡ä»¶å†…å®¹ä½œä¸ºå“åº”
+	// ·µ»Ø PDF ÎÄ¼şÄÚÈİ×÷ÎªÏìÓ¦
 	auto response = createResponse(Status::CODE_200, file);
 	response->putHeader("Content-Type", "application/pdf");
 	response->putHeader("Content-Disposition", "attachment; filename=\"report.pdf\"");
