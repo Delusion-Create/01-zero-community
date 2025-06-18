@@ -1,7 +1,22 @@
 import { describe, it } from "vitest";
 import { printFormat } from "@ruan-cat/utils";
 
-import { removeOwnerVehicle, releaseParkingSpace, addCar, addMemberVehicle, exportVehicle, importVehicle, getMemberVehicleList, modifyCar, modifyOwnerVehicle, getModifyRecordList, getCarList, getVehicleBasicInfo, renewParkingSpaceLease, deleteMemberVehicle } from "./owner-vehicle";
+import {
+	removeOwnerVehicle,
+	releaseParkingSpace,
+	addCar,
+	addMemberVehicle,
+	exportVehicle,
+	importVehicle,
+	getMemberVehicleList,
+	modifyCar,
+	modifyOwnerVehicle,
+	getModifyRecordList,
+	getCarList,
+	getVehicleBasicInfo,
+	renewParkingSpaceLease,
+	deleteMemberVehicle,
+} from "./owner-vehicle";
 
 describe("业主车辆管理接口测试", () => {
 	it("添加车辆接口", async () => {
@@ -54,7 +69,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carTypeCd: "9901",
 				communityId: "2024022643710121",
 				carNum: "渝A12345",
@@ -85,7 +100,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 				memberId: "member123456",
 				pageIndex: 1,
@@ -145,7 +160,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				carId: "car123456",
 				memberId: "member123456",
 				pageIndex: 1,
@@ -162,7 +177,7 @@ describe("业主车辆管理接口测试", () => {
 		});
 
 		const result = await execute({
-			data: {
+			params: {
 				communityId: "2024022643710121",
 				pageIndex: 1,
 				pageSize: 10,
