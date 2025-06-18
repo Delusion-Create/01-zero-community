@@ -18,9 +18,13 @@ const loginRules = reactive<FormRules>({
 			validator: (rule, value, callback) => {
 				if (value === "") {
 					callback(new Error(transformI18n($t("common.login.purePassWordReg"))));
-				} else if (!REGEXP_PWD.test(value)) {
-					callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
-				} else {
+				}
+
+				// 业务变更 框架原本的逻辑是要校验密码复杂度的 现在实际对接01s接口时 不需要准备好过于复杂的密码
+				// if (!REGEXP_PWD.test(value)) {
+				// 	callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
+				// } else
+				else {
 					callback();
 				}
 			},
