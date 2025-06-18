@@ -44,8 +44,8 @@
 #define RS_API_UN_IMPL ResultStatus(u8"接口暂未实现", 9997)
 #define RS_SERVER_BUSY ResultStatus(u8"服务器繁忙", 9998)
 #define RS_FAIL ResultStatus(u8"操作失败", 9999)
-#define RS_NOT_FOUND ResultStatus(u8"数据不存在", 50001)
-#define RS_INTERNAL_ERROR ResultStatus(u8"服务器内部错误", 90001)
+//#define RS_NOT_FOUND ResultStatus(u8"数据不存在", 50001)
+//#define RS_INTERNAL_ERROR ResultStatus(u8"服务器内部错误", 90001)
 #define RS_SUCCESS ResultStatus(u8"操作成功")
 #endif
 

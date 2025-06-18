@@ -3,7 +3,7 @@
 #include "../ApiDeclarativeServicesHelper.h"
 #include "ExcelComponent.h"
 #include "SimpleDateTimeFormat.h"
-#include "../../service/owner/OwnerService.h"
+#include "../../service/Owner/OwnerService.h"
 
 // ʵ��ѡ��ҵ���б��ӿ�
 OwnerPageJsonVO::Wrapper OwnerController::execSelectOwnerList(const OwnerListQuery::Wrapper& query)

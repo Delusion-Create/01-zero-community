@@ -2,7 +2,7 @@
 #include "OwnerService.h"
 #include "dao/owner/OwnerDAO.h"
 #include "domain/dto/owner/OwnerDTO.h"
-#include "domain/vo/owner/OwnerVO.h"
+#include "domain/vo/owner/OwnerVo.h"
 #include "domain/query/owner/OwnerListQuery.h"
 #include "id/UuidFacade.h"
 #include "SimpleDateTimeFormat.h"

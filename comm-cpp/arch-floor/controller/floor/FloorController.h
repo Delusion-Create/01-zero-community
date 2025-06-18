@@ -71,9 +71,9 @@ public:
 
 private:
 	//floor_id查询数据
-	FloorJsonVO::Wrapper FloorController::execQueryById(const String& id);
+	FloorJsonVO::Wrapper execQueryById(const String& id);
 	//分页查询数据
-	FloorPageJsonVO::Wrapper FloorController::execQueryFloor(const FloorQuery::Wrapper& query);
+	FloorPageJsonVO::Wrapper execQueryFloor(const FloorQuery::Wrapper& query);
 	//新增数据
 	StringJsonVO::Wrapper execAddFloor(const FloorAddDTO::Wrapper& dto, const PayloadDTO& payload);
 	//修改数据
