@@ -83,7 +83,7 @@ const captchaRef = useTemplateRef("captchaRef");
 
 async function onLogin(formEl: FormInstance | undefined) {
 	if (!formEl) return;
-	await formEl.validate((valid) => {
+	await formEl.validate(async (valid) => {
 		if (valid) {
 			// 检查验证码
 			if (!captchaInfo.value?.uuid) {
@@ -95,8 +95,6 @@ async function onLogin(formEl: FormInstance | undefined) {
 				message("请输入验证码", { type: "warning" });
 				return;
 			}
-
-			loading.value = true;
 
 			/** 框架自带的登录逻辑 */
 			function oldLogin() {
@@ -156,13 +154,12 @@ async function onLogin(formEl: FormInstance | undefined) {
 			}
 
 			/** 带有验证码的 真实登录接口请求 对接01s接口 */
-			function doLoginWithCaptcha() {
-				// TODO
+			async function doLoginWithCaptcha() {
 				/**
 				 * 执行真实的登录请求
 				 * 携带验证码 和uuid
 				 */
-				useUserStoreHook()
+				await useUserStoreHook()
 					.loginByUsername({
 						username: ruleForm.username,
 						password: ruleForm.password,
@@ -179,24 +176,21 @@ async function onLogin(formEl: FormInstance | undefined) {
 						addPathMatch();
 						router.push(getTopMenu(true).path);
 						message(t("common.login.pureLoginSuccess"), { type: "success" });
-
 						// 登录成功后刷新验证码，为下次登录准备
 						await refreshCaptcha();
-					})
-					.finally(() => {
-						loading.value = false;
 					});
 			}
 
-			try {
-				doLoginWithCaptcha();
-			} catch (error) {
-				// 登录失败时刷新验证码
-				refreshCaptcha();
-				message("登录失败，请重试", { type: "error" });
-			} finally {
-				loading.value = false;
-			}
+			loading.value = true;
+			await doLoginWithCaptcha()
+				.catch(async () => {
+					// 登录失败时刷新验证码
+					await refreshCaptcha();
+					message(t("common.login.pureLoginFail"), { type: "error" });
+				})
+				.finally(() => {
+					loading.value = false;
+				});
 		}
 	});
 }
