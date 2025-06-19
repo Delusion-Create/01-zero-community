@@ -51,7 +51,7 @@ defineOptions({
 const imgCode = ref("");
 const loginDay = ref(7);
 const router = useRouter();
-const loading = ref(false);
+const [loading, setLoading] = useToggle(false);
 const checked = ref(false);
 const disabled = ref(false);
 const ruleFormRef = ref<FormInstance>();
@@ -181,7 +181,7 @@ async function onLogin(formEl: FormInstance | undefined) {
 					});
 			}
 
-			loading.value = true;
+			setLoading(true);
 			await doLoginWithCaptcha()
 				.catch(async () => {
 					// 登录失败时刷新验证码
@@ -189,7 +189,7 @@ async function onLogin(formEl: FormInstance | undefined) {
 					message(t("common.login.pureLoginFail"), { type: "error" });
 				})
 				.finally(() => {
-					loading.value = false;
+					setLoading(false);
 				});
 		}
 	});
