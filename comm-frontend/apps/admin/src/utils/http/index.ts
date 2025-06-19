@@ -6,6 +6,9 @@ import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
 import { ElMessage } from "element-plus";
 
+import { useRouter } from "vue-router";
+const router = useRouter();
+
 const VITE_IS_REVERSE_PROXY = import.meta.env?.VITE_IS_REVERSE_PROXY;
 const VITE_PROXY_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
 const VITE_BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -256,6 +259,35 @@ export class PureHttp {
 							else {
 								// 显示操作失败提示
 								ElMessage.error(stdMessage);
+
+								// 如果是未授权的情况 接口token过期
+								if (code === HttpCode.UNAUTHORIZED) {
+									//判断是否是超时
+									if (typeof _data.data === "string" && _data.data.indexOf("Jwt expired at") >= 0) {
+										// 刷新凭证
+										// await store.reloadToken();
+
+										// 获取当前的token 包括全局存储的 refreshToken
+										const data = getToken();
+										// token 过期刷新
+										await useUserStoreHook().handRefreshToken({ refreshToken: data.refreshToken });
+
+										// 设置为未加载
+										// store.setLoaded(false);
+										// TODO: 去检查本框架是否有重新加载用户信息的处理逻辑？ 看看是什么情况下 重新加载用户数据的？
+
+										// 跳转到主页
+										router.push("/home");
+									} else {
+										// 没有登录或登录已失效 跳转到登录页
+										router.push("/");
+
+										// 重置数据
+										// store.resetSaveData();
+										// 重置数据
+										removeToken();
+									}
+								}
 
 								// 将数据继续传递下去
 								return Promise.reject(_data);
