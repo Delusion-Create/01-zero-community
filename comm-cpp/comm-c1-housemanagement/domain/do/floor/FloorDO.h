@@ -1,11 +1,9 @@
-#pragma once
-#ifndef _FLOOR_DO_
-#define _FLOOR_DO_
 
-#include "../DoInclude.h"
+#ifndef _FLOOR_H_
+#define _FLOOR_H_
+#include"../DoInclude.h"
 
-class FloorDO
-{
+class FloorDO {
 	//楼ID
 	CC_SYNTHESIZE(string, floor_id, Floor_id);
 	//业务ID
@@ -20,26 +18,44 @@ class FloorDO
 	CC_SYNTHESIZE(string, remark, Remark);
 	//创建时间
 	CC_SYNTHESIZE(string, create_time, Create_time);
-	//数据状态，详细参考c_status表，S 保存，0, 在用 1失效
-	CC_SYNTHESIZE(string, statud_cd, Status_cd);
+	//数据状态，详细参考c_status表，S保存，0在用，1失效
+	CC_SYNTHESIZE(string, status_cd, Status_cd);
 	//小区ID
 	CC_SYNTHESIZE(string, community_id, Community_id);
 	//建筑面积
 	CC_SYNTHESIZE(string, floor_area, Floor_area);
-	//楼栋加入排序
+	//楼栋加入顺序
 	CC_SYNTHESIZE(int, seq, Seq);
-
 public:
-	FloorDO()
-	{
+	FloorDO() {
+		floor_id = "";
 		b_id = "";
+		floor_num = "";
+		name = "";
+		user_id = "";
 		remark = "";
-		statud_cd = "0";
+		create_time = "";
+		status_cd = "";
 		community_id = "";
-		seq = 1;
+		floor_area = "";
+		seq = -1;
+	};
+	FloorDO(string floor_id, string b_id, string floor_num, string name, string user_id, string remark, string create_time, string status_cd, string community_id, string floor_area, int seq) {
+		this->floor_id = floor_id;
+		this->b_id = b_id;
+		this->floor_num = floor_num;
+		this->name = name;
+		this->user_id = user_id;
+		this->remark = remark;
+		this->create_time = create_time;
+		this->status_cd = status_cd;
+		this->community_id = community_id;
+		this->floor_area = floor_area;
+		this->seq = seq;
 	}
 };
-
-//别名
+// 给FloorDO智能指针设定一个别名方便使用
 typedef std::shared_ptr<FloorDO> PtrFloorDO;
+
+
 #endif

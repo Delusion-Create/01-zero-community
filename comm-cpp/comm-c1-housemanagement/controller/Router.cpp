@@ -92,3 +92,12 @@ void Router::createUnitRouter()
 	//// ��WebSocket������
 	//router->addController(WSContorller::createShared());
 }
+
+void Router::createFloorRouter() {
+	//绑定Floor楼栋控制器
+	ROUTER_SIMPLE_BIND(FloorController);
+
+
+
+}
+
