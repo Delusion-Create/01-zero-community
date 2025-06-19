@@ -4,6 +4,8 @@ import { type UserResult, type RefreshTokenResult, getLogin, refreshTokenApi } f
 import { useMultiTagsStoreHook } from "./multiTags";
 import { type DataInfo, setToken, removeToken, userKey } from "@/utils/auth";
 
+import { ElMessage } from "element-plus";
+
 export const useUserStore = defineStore("pure-user", {
 	state: (): userType => ({
 		// 头像
@@ -90,7 +92,20 @@ export const useUserStore = defineStore("pure-user", {
 				function handleLogin(data: AuthLoginParams) {
 					getLogin(data)
 						.then((res) => {
-							if (res.code === HttpCode.SUCCESS) {
+							const code = res.code;
+
+							// 如果接口失败
+							if (code !== HttpCode.SUCCESS) {
+								// 待优化 以下逻辑可以在 响应拦截 内实现统一封装
+								const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
+								const { message } = httpCodeMessageMapValue;
+								ElMessage.error(message);
+								ElMessage.error(res.message);
+								reject(res);
+							}
+
+							// 如果接口成功
+							if (code === HttpCode.SUCCESS) {
 								// @ts-ignore 警告 此处只能设置少量的字段 大多数的字段无法设置 需要改动一下框架
 								const { clientId, refreshToken, token, expiresIn, tokenHead } = res.data;
 								setToken({
