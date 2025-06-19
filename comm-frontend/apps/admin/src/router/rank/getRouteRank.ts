@@ -1,4 +1,4 @@
-import type { RoutesRankConfig } from "./index";
+import { routesRank } from "@/pages/rank";
 
 /**
  * 递归生成深层路径类型
@@ -62,9 +62,6 @@ export type RouteKeys = DeepKeys<typeof import("../../pages/rank").routesRank>;
  * 该函数借助全局导入工具 实现全局导入
  */
 export function getRouteRank(key: RouteKeys): number {
-	// 延迟导入，避免循环依赖
-	const { routesRank } = require("../../pages/rank");
-
 	const pathSegments = key.split(".");
 	let currentConfig = routesRank;
 	let totalRank = 0;
