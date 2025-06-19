@@ -31,6 +31,8 @@ class UnitDO
 	CC_SYNTHESIZE(string, status_cd, StatusCd);
 	//单元面积
 	CC_SYNTHESIZE(string, unit_area, UnitArea);
+	//楼编号(连接查询用的)
+	CC_SYNTHESIZE(string, floor_num, FloorNum);
 public:
 	UnitDO() {
 		unit_id = "";
