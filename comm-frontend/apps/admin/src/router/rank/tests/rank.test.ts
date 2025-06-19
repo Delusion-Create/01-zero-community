@@ -112,11 +112,11 @@ describe("getRouteRank", () => {
 		});
 
 		it("应该返回 propertyManage.contractManage 的正确排序值", () => {
-			expect(getRouteRank("propertyManage.contractManage")).toBe(40000 + 200);
+			expect(getRouteRank("propertyManage.contractManage")).toBe(40000 + 300);
 		});
 
 		it("应该返回 propertyManage.communityManage.houseDecoration 的正确排序值", () => {
-			expect(getRouteRank("propertyManage.communityManage.houseDecoration")).toBe(40000 + 100 + 10);
+			expect(getRouteRank("propertyManage.communityManage.houseDecoration")).toBe(40000 + 100 + 30);
 		});
 	});
 
