@@ -4,7 +4,6 @@ definePage({
 		title: "组织信息",
 		icon: "f7:menu",
 		// rank: routesRank.orgInfo,
-		rank: getRouteRank("aaa"),
 	},
 });
 
