@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { getRouteRank } from "./index.ts";
+import { getRouteRank } from "../index";
 
 describe("getRouteRank", () => {
 	describe("一级路由测试", () => {
