@@ -47,6 +47,8 @@ private:
 #endif
 	//����Unit��Ԫ·��
 	void createUnitRouter();
+	//创建Floor楼栋路由
+	void createFloorRouter();
 };
 
 #endif // !_ROUTER_

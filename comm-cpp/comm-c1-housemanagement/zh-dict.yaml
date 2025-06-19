@@ -135,16 +135,26 @@ houseselect:
   unit_area: 单元面积
 
 
-floor:
+floor :
+    get :  
+        summary : 查询楼栋信息
     field:
-        floor_id: 楼ID
-        b_id: 业务ID
-        floor_num: 楼编号
-        name: 小区楼名称
-        user_id: 用户ID
-        remark: 备注
-        community_id: 小区ID
-        floor_area: 建筑面积
-        seq: 楼栋加入顺序
-    delete:
-        summary: 删除楼栋支持批量
+        floor_id : 楼栋ID
+        b_id : 业务ID
+        floor_num : 楼栋编号
+        name : 楼栋名称
+        user_id : 用户ID
+        remark : 备注
+        create_time : 创建时间
+        status_cd : 数据状态，详细参考c_status表，S 保存，0, 在用 1失效
+        community_id : 小区ID
+        floor_area : 建筑面积
+        seq : 楼栋加入顺序
+    query-by-id :
+        summary : 根据floor_id查询接口
+    post :
+        summary : 新增楼栋
+    put :
+        summary : 修改楼栋信息
+    params :
+        name : 001号楼
