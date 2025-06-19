@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, defineEmits, defineExpose, readonly } from "vue";
+import { ref, onMounted, readonly } from "vue";
 import { getJ1LoginCaptcha, type CaptchaResult } from "@/api/j1/login/login";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 
