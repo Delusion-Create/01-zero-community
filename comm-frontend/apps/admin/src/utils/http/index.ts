@@ -6,6 +6,9 @@ import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
 import { ElMessage } from "element-plus";
 
+import { useRouter } from "vue-router";
+const router = useRouter();
+
 const VITE_IS_REVERSE_PROXY = import.meta.env?.VITE_IS_REVERSE_PROXY;
 const VITE_PROXY_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
 const VITE_BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -20,11 +23,24 @@ const defaultConfig: AxiosRequestConfig = {
 
 	/** 请求超时时间 */
 	timeout: 10000,
+
+	/** 允许跨域 */
+	withCredentials: true,
+
+	/**
+	 * 在 vitest 内做接口请求时，会使用node环境内的环境变量
+	 * 比如 HTTPS_PROXY 变量。这里设置为false，不使用代理。
+	 */
+	proxy: false,
+
 	headers: {
 		Accept: "application/json, text/plain, */*",
 		"Content-Type": "application/json",
 		"X-Requested-With": "XMLHttpRequest",
+		/** @see https://segmentfault.com/q/1010000017418619 */
+		"Access-Control-Allow-Headers": "Authorization",
 	},
+
 	// 数组格式参数序列化（https://github.com/axios/axios/issues/5142）
 	paramsSerializer: {
 		serialize: stringify as unknown as CustomParamsSerializer,
@@ -102,39 +118,53 @@ export class PureHttp {
 				 * 请求白名单，放置一些不需要`token`的接口（通过设置请求白名单，防止`token`过期后再请求造成的死循环问题）
 				 * TODO: 需要看情况补全全部不需要额外token的接口
 				 */
-				const whiteList = ["/refresh-token", "/login"];
+				const whiteList = [
+					"/refresh-token",
+					"/login",
+					// 验证码接口
+					"/login/captcha",
+					// 登录接口
+					"/login/auth-login",
+				];
 
 				return whiteList.some((url) => config.url.endsWith(url))
 					? config
 					: new Promise((resolve) => {
 							const data = getToken();
 
-							if (data) {
-								const now = new Date().getTime();
-								const expired = parseInt(data.expires) - now <= 0;
-								if (expired) {
-									if (!PureHttp.isRefreshing) {
-										PureHttp.isRefreshing = true;
-										// token过期刷新
-										useUserStoreHook()
-											.handRefreshToken({ refreshToken: data.refreshToken })
-											.then((res) => {
-												const token = res.data.accessToken;
-												config.headers["Authorization"] = formatToken(token);
-												PureHttp.requests.forEach((cb) => cb(token));
-												PureHttp.requests = [];
-											})
-											.finally(() => {
-												PureHttp.isRefreshing = false;
-											});
+							/**
+							 * 通过 expires 来刷新token
+							 * @deprecated
+							 * 本项目不使用客户端的时间 来判断是否需要刷新token
+							 */
+							function refreshTokenByExpires() {
+								if (data) {
+									const now = new Date().getTime();
+									const expired = parseInt(data.expires) - now <= 0;
+									if (expired) {
+										if (!PureHttp.isRefreshing) {
+											PureHttp.isRefreshing = true;
+											// token过期刷新
+											useUserStoreHook()
+												.handRefreshToken({ refreshToken: data.refreshToken })
+												.then((res) => {
+													const token = res.data.accessToken;
+													config.headers["Authorization"] = formatToken(token);
+													PureHttp.requests.forEach((cb) => cb(token));
+													PureHttp.requests = [];
+												})
+												.finally(() => {
+													PureHttp.isRefreshing = false;
+												});
+										}
+										resolve(PureHttp.retryOriginalRequest(config));
+									} else {
+										config.headers["Authorization"] = formatToken(data.accessToken);
+										resolve(config);
 									}
-									resolve(PureHttp.retryOriginalRequest(config));
 								} else {
-									config.headers["Authorization"] = formatToken(data.accessToken);
 									resolve(config);
 								}
-							} else {
-								resolve(config);
 							}
 						});
 			},
@@ -158,8 +188,6 @@ export class PureHttp {
 			 */
 			async (response: PureHttpResponse) => {
 				// consola.log(" ?  this.isUseAxios ", this.isUseAxios);
-				// consola.warn(" ?  response  ", response);
-
 				const $config = response.config;
 
 				// 关闭进度条动画
@@ -211,6 +239,8 @@ export class PureHttp {
 					 */
 					code = this.isApiFoxBaseUrl() ? HttpCode.SUCCESS : code;
 
+					consola.log(" ??? code ", code, HttpCode.SUCCESS, _data);
+
 					// 警告 有可能会出现意料之外的code码 这个看情况处理 前端不做校验了
 					const httpCodeMessageMapValue: HttpCodeMessageMapValue = HttpCodeMessageMap[code];
 					const { message: stdMessage, type } = httpCodeMessageMapValue;
@@ -229,6 +259,35 @@ export class PureHttp {
 							else {
 								// 显示操作失败提示
 								ElMessage.error(stdMessage);
+
+								// 如果是未授权的情况 接口token过期
+								if (code === HttpCode.UNAUTHORIZED) {
+									//判断是否是超时
+									if (typeof _data.data === "string" && _data.data.indexOf("Jwt expired at") >= 0) {
+										// 刷新凭证
+										// await store.reloadToken();
+
+										// 获取当前的token 包括全局存储的 refreshToken
+										const data = getToken();
+										// token 过期刷新
+										await useUserStoreHook().handRefreshToken({ refreshToken: data.refreshToken });
+
+										// 设置为未加载
+										// store.setLoaded(false);
+										// TODO: 去检查本框架是否有重新加载用户信息的处理逻辑？ 看看是什么情况下 重新加载用户数据的？
+
+										// 跳转到主页
+										router.push("/home");
+									} else {
+										// 没有登录或登录已失效 跳转到登录页
+										router.push("/");
+
+										// 重置数据
+										// store.resetSaveData();
+										// 重置数据
+										removeToken();
+									}
+								}
 
 								// 将数据继续传递下去
 								return Promise.reject(_data);

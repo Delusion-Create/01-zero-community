@@ -32,7 +32,7 @@ describe("业委会管理接口测试", () => {
 		});
 
 		await execute({
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 				state: "1000",

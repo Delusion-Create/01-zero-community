@@ -12,99 +12,89 @@ import { type OwnersCommitteeProps, defaultForm } from "./components/form";
 import OwnersCommittee from "./components/form.vue"; //？
 const OwnersCommitteeInstance = ref<InstanceType<typeof OwnersCommittee> | null>(null);
 
-interface 业委会_列表数据 {
-	编号: string;
-	姓名: string;
-	性别: string;
-	电话: string;
-	身份证: string;
-	住址: string;
-	职位: string;
-	岗位: string;
-	届期: string;
-	任期: string;
-	状态: string;
-	操作: string;
+const {
+	execute: queryCommitteeListExecute,
+	data: queryCommitteeListData,
+	isLoading: queryCommitteeListIsLoading,
+} = queryCommitteeList({
+	onSuccess(data) {
+		tableData.value = data.data.rows;
+	},
+	onError(error) {},
+});
+
+/** 获取业委会列表 */
+async function doQueryCommitteeListExecute() {
+	await queryCommitteeListExecute({
+		params: {
+			name: plusSearchModel.value.name,
+			link: plusSearchModel.value.link,
+			state: plusSearchModel.value.state,
+			pageIndex: pagination.value.currentPage,
+			pageSize: pagination.value.pageSize,
+		},
+	});
 }
 
-const tableDataItem: 业委会_列表数据 = {
-	编号: "编号",
-	姓名: "姓名",
-	性别: "性别",
-	电话: "电话",
-	身份证: "身份证",
-	住址: "住址",
-	职位: "职位",
-	岗位: "岗位",
-	届期: "届期",
-	任期: "任期",
-	状态: "状态",
-	操作: "操作",
-};
-
 /** 表格数据 */
-const tableData = ref<业委会_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+const tableData = ref<CommitteeMemberListItem[]>([]);
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
 		label: "编号",
-		prop: "编号",
+		prop: "ocId",
 		width: 120,
 		fixed: true,
 	},
 	{
 		label: "姓名",
-		prop: "姓名",
+		prop: "name",
 		width: 120,
 	},
 	{
 		label: "性别",
-		prop: "性别",
+		prop: "sex",
 		width: 120,
 	},
 	{
 		label: "电话",
-		prop: "电话",
+		prop: "link",
 		width: 120,
 	},
 	{
 		label: "身份证",
-		prop: "身份证",
+		prop: "idCard",
 		width: 120,
 	},
 	{
 		label: "住址",
-		prop: "住址",
+		prop: "address",
 		width: 120,
 	},
 	{
 		label: "职位",
-		prop: "职位",
+		prop: "position",
 		width: 120,
 	},
 	{
 		label: "岗位",
-		prop: "岗位",
+		prop: "post",
 		width: 120,
 	},
 	{
 		label: "届期",
-		prop: "届期",
+		prop: "appointTime",
 		width: 120,
 	},
 	{
 		label: "任期",
-		prop: "任期",
+		prop: "curTime",
 		width: 120,
 	},
 	{
 		label: "状态",
-		prop: "状态",
+		prop: "state",
 		width: 120,
 	},
 	{
@@ -128,20 +118,24 @@ const pagination = ref<PaginationProps>({
 /** 处理页数变化 */
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
-	// 做异步接口请求
+	await doQueryCommitteeListExecute();
 }
+
 /** 处理页码变化 即后端的 pageIndex */
 async function handleCurrentPageChange(currentPage: number) {
 	pagination.value.currentPage = currentPage;
-	// 做异步接口请求
+	await doQueryCommitteeListExecute();
 }
 
 /** 表格配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [],
-	pagination: pagination.value,
+const pureTableProps = computed<PureTableProps>(() => {
+	return {
+		...defaultPureTableProps,
+		data: tableData.value,
+		columns: [],
+		loading: queryCommitteeListIsLoading.value,
+		pagination: pagination.value,
+	};
 });
 
 /** 表格操作栏组件 配置  */
@@ -161,10 +155,11 @@ interface 业委会_列表查询_VO {
  * @description
  * 为了满足搜索栏组件的校验需求 这里需要额外拓展为索引类型
  */
-const plusSearchModelRef: FieldValues & 业委会_列表查询_VO = {
-	姓名: "",
-	电话: "",
-	状态: "",
+const plusSearchModelRef: FieldValues & RemovePageIndexAndPageSize<QueryCommitteeListParams> = {
+	name: "",
+	link: "",
+	// TODO: 必填字段
+	state: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -181,22 +176,23 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 姓名
 	{
 		label: transformI18n($t("propertyManage_housePropertyManage.owners-committee.name")),
-		prop: "姓名",
+		prop: "name",
 		valueType: "input",
 	},
 
 	// 电话
 	{
 		label: transformI18n($t("operation-team_data-manage.property-management-company.phone")),
-		prop: "电话",
+		prop: "link",
 		valueType: "input",
 	},
 
 	// 状态
 	{
 		label: transformI18n($t("propertyManage_housePropertyManage.owners-committee.status")),
-		prop: "状态",
+		prop: "state",
 		valueType: "select",
+		// TODO: 未来对接 数据字典全局对象 获取下拉列表
 		options: [
 			{
 				label: "在职",
@@ -207,9 +203,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "离职",
 			},
 		],
-		rules: {
-			required: true,
-		},
 	},
 ]);
 
@@ -232,7 +225,7 @@ async function handleSearch() {
 /** 打开弹框 参数 */
 interface OpenDialogParams {
 	mode: Mode;
-	row?: 业委会_列表数据;
+	row?: CommitteeMemberListItem;
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
@@ -334,6 +327,11 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+onMounted(async () => {
+	// 组件挂载后查询业委会列表
+	await doQueryCommitteeListExecute();
+});
 </script>
 
 <template>
@@ -363,8 +361,8 @@ function openDialog({ mode, row }: OpenDialogParams) {
 							{{ transformI18n($t("common.buttons.edit")) }}
 						</ElButton>
 						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-						<ElButton type="info"
-							>{{ transformI18n($t("propertyManage_housePropertyManage.owners-committee.detail")) }}
+						<ElButton type="info">
+							{{ transformI18n($t("propertyManage_housePropertyManage.owners-committee.detail")) }}
 						</ElButton>
 					</template>
 				</PureTable>

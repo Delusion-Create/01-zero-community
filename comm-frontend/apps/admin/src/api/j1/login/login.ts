@@ -1,5 +1,3 @@
-import { JsonVO } from "@ruan-cat/utils/vueuse";
-
 /**
  * 验证码返回对象
  */

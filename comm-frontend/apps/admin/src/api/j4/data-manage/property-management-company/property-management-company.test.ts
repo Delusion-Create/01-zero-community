@@ -75,7 +75,7 @@ describe("物业公司管理接口测试", () => {
 			});
 
 			await execute({
-				data: {
+				params: {
 					pageIndex: 1,
 					pageSize: 10,
 					storeName: "坤坤物业",
@@ -166,7 +166,7 @@ describe("物业公司管理接口测试", () => {
 			});
 
 			await execute({
-				data: {
+				params: {
 					communityMemberId: "10202305221014333605000192",
 					pageIndex: 1,
 					pageSize: 10,
