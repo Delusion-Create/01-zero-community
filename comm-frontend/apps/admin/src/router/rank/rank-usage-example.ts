@@ -3,7 +3,7 @@
  * @description 展示如何在实际项目中使用路由排序函数
  */
 
-import { getRouteRank } from "./index.ts";
+import { getRouteRank } from "@/router/rank/getRouteRank";
 
 // ========== 在 Vue 组件中的使用示例 ==========
 
