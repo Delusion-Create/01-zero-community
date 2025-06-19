@@ -1,27 +1,6 @@
 import { routesRank } from "@/pages/rank";
 
-/**
- * 递归生成深层路径类型
- * @description 用于生成所有可能的路由路径字符串类型
- */
-type DeepKeys<T> =
-	T extends Record<string, any>
-		? {
-				[K in keyof T]: K extends string
-					? T[K] extends { children: infer C }
-						? C extends Record<string, any>
-							? `${K}` | `${K}.${DeepKeys<C>}`
-							: `${K}`
-						: `${K}`
-					: never;
-			}[keyof T]
-		: never;
-
-/**
- * 路由路径类型约束
- * @description 基于实际路由配置生成的所有可能路径
- */
-export type RouteKeys = DeepKeys<typeof import("../../pages/rank").routesRank>;
+import { type RankRouteKeys } from "./rank-route-keys";
 
 /**
  * 根据key值来获取路由排序
@@ -61,7 +40,7 @@ export type RouteKeys = DeepKeys<typeof import("../../pages/rank").routesRank>;
  * 该函数并不需要在 index.ts 中导出，避免出现循环导入
  * 该函数借助全局导入工具 实现全局导入
  */
-export function getRouteRank(key: RouteKeys): number {
+export function getRouteRank(key: RankRouteKeys): number {
 	const pathSegments = key.split(".");
 	let currentConfig = routesRank;
 	let totalRank = 0;

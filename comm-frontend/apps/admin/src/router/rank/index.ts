@@ -21,6 +21,3 @@ export type RoutesRankConfig = Record<
 	  }
 	| number
 >;
-
-// 重新导出函数和类型
-export { type RouteKeys } from "./getRouteRank";
