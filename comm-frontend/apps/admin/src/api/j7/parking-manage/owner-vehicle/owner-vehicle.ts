@@ -353,7 +353,7 @@ export function deleteMemberVehicle<T = string>(options: UseAxiosOptionsJsonVO<T
 		httpParamWay: "query",
 		config: {
 			method: "delete",
-			data: {
+			params: {
 				carId: "",
 			},
 		},
@@ -392,7 +392,7 @@ export function getVehicleBasicInfo<T = VehicleBasicInfoViewModel>(options: UseA
 		httpParamWay: "query",
 		config: {
 			method: "get",
-			data: {
+			params: {
 				carId: "",
 			},
 		},
@@ -433,7 +433,7 @@ export function addMemberVehicle<T = string>(options: UseAxiosOptionsJsonVO<T>) 
 		httpParamWay: "query",
 		config: {
 			method: "post",
-			data: {
+			params: {
 				carBrand: "",
 				carColor: "",
 				carNum: "",
@@ -454,7 +454,7 @@ export function exportVehicle<T = Record<string, string>>(options: UseAxiosOptio
 		httpParamWay: "query",
 		config: {
 			method: "get",
-			data: {
+			params: {
 				carTypeCd: "",
 				communityId: "",
 			},
@@ -492,7 +492,7 @@ export function getMemberVehicleList<T = PageDTO<MemberVehicleModel>>(options: U
 		httpParamWay: "query",
 		config: {
 			method: "get",
-			data: {
+			params: {
 				carId: "",
 				memberId: "",
 				pageIndex: 1,
@@ -555,7 +555,7 @@ export function getModifyRecordList<T = PageDTO<VehicleModifyRecordModel>>(optio
 		httpParamWay: "query",
 		config: {
 			method: "get",
-			data: {
+			params: {
 				carId: "",
 				memberId: "",
 				pageIndex: 1,
@@ -576,7 +576,7 @@ export function getCarList<T = PageDTO<GetCarListViewModel>>(options: UseAxiosOp
 		httpParamWay: "query",
 		config: {
 			method: "get",
-			data: {
+			params: {
 				communityId: "",
 				pageIndex: 1,
 				pageSize: 10,
@@ -596,7 +596,7 @@ export function releaseParkingSpace<T = string>(options: UseAxiosOptionsJsonVO<T
 		httpParamWay: "query",
 		config: {
 			method: "put",
-			data: {
+			params: {
 				carId: "",
 			},
 		},
@@ -614,7 +614,7 @@ export function removeOwnerVehicle<T = string>(options: UseAxiosOptionsJsonVO<T>
 		httpParamWay: "query",
 		config: {
 			method: "delete",
-			data: {
+			params: {
 				carId: "",
 			},
 		},

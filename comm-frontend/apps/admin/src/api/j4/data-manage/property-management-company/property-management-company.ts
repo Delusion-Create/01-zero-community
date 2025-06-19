@@ -189,7 +189,7 @@ export function getCompanyList<T = PageDTO<PropertyCompanyResult>>(options: UseA
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 			},
@@ -209,7 +209,7 @@ export function getJoinCommunityList<T = PageDTO<JoinCommunityList>>(options: Us
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				communityMemberId: "",
 				pageIndex: 1,
 				pageSize: 10,
