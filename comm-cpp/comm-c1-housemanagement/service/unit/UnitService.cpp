@@ -72,3 +72,42 @@ bool UnitService::removeData(const oatpp::List<oatpp::String>& ids) {
 	dao.getSqlSession()->rollbackTransaction();
 	return false;
 }
+
+UnitPageDTO::Wrapper UnitService::listUnit(const UnitQuery::Wrapper& query)
+{
+	auto pages = UnitPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+
+	UnitDAO dao;
+	uint64_t count = dao.count(query);
+	pages->total = count;
+	pages->calcPages();
+	list<UnitDO> result = dao.selectUnit(query);
+	for (UnitDO sub : result)
+	{
+		auto dto = UnitDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, unit_num, UnitNum, layer_count, LayerCount, lift, Lift, remark, Remark, unit_area, UnitArea);
+		pages->addData(dto);
+	}
+	return pages;
+}
+
+UnitPageDTO::Wrapper UnitService::listCommunityUnit(const UnitQuery::Wrapper& query)
+{
+	auto pages = UnitPageDTO::createShared();
+	pages->pageIndex = query->pageIndex;
+	pages->pageSize = query->pageSize;
+	UnitDAO dao;
+	uint64_t count = dao.countCommunityUnit(query);
+	pages->total = count;
+	pages->calcPages();
+	list<UnitDO> result = dao.selectCommunityUnit(query);
+	for (UnitDO sub : result)
+	{
+		auto dto = UnitDTO::createShared();
+		ZO_STAR_DOMAIN_DO_TO_DTO(dto, sub, unit_num, UnitNum, layer_count, LayerCount, lift, Lift, remark, Remark, unit_area, UnitArea, floor_num, FloorNum);
+		pages->addData(dto);
+	}
+	return pages;
+}

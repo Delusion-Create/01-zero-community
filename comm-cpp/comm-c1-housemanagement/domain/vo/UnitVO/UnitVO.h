@@ -7,11 +7,14 @@
 
 #include OATPP_CODEGEN_BEGIN(DTO)
 
-/**
- * 显示JsonVO，用于响应给客户端的Json对象
- */
-class UnitJsonVO : public JsonVO<UnitDTO::Wrapper> {
-	DTO_INIT(UnitJsonVO, JsonVO<UnitDTO::Wrapper>);
+class UnitJsonVO : public JsonVO<UnitDTO::Wrapper>
+{
+	DTO_INIT(UnitJsonVO, JsonVO<UnitDTO::Wrapper>)
+};
+
+class UnitPageJsonVO : public JsonVO<UnitPageDTO::Wrapper>
+{
+	DTO_INIT(UnitPageJsonVO, JsonVO<UnitPageDTO::Wrapper>)
 };
 
 #include OATPP_CODEGEN_END(DTO)

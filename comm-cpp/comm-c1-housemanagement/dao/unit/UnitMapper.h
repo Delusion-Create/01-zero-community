@@ -28,6 +28,23 @@ public:
 	}
 };
 
+class QueryUnitMapper : public Mapper<UnitDO>
+{
+public:
+	UnitDO mapper(ResultSet* resultSet) const override
+	{
+		UnitDO data;
+		data.setUnitNum(resultSet->getString(1));
+		data.setLayerCount(resultSet->getInt(2));
+		data.setLift(resultSet->getString(3));
+		data.setRemark(resultSet->getString(4));
+		data.setUnitArea(resultSet->getString(5));
+		if (resultSet->getMetaData()->getColumnCount() == 6)
+			data.setFloorNum(resultSet->getString(6));
+		return data;
+	}
+};
+
 /*
  * unit表(单元表)字段匹配映射-创建智能指针对象
  */

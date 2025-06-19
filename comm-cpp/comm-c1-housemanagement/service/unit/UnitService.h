@@ -17,6 +17,9 @@ public:
 	bool updateAllData(const UnitDTO::Wrapper& dto);
 	// 通过ID删除单元数据，支持批量
 	bool removeData(const oatpp::List<oatpp::String>& ids);
+
+	UnitPageDTO::Wrapper listUnit(const UnitQuery::Wrapper& query);
+	UnitPageDTO::Wrapper listCommunityUnit(const UnitQuery::Wrapper& query);
 };
 
 #endif

@@ -24,6 +24,7 @@
 #include "HouseDetail/HouseDetailController.h"
 #include "HouseSelect/HouseSelectController.h"
 #include "HouseList/HouseListController.h"
+#include "floor/FloorController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -65,6 +66,7 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(HouseListController);
 	ROUTER_SIMPLE_BIND(HouseNameController);
 	ROUTER_SIMPLE_BIND(UnitController);
+	ROUTER_SIMPLE_BIND(FloorController);
 }
 
 #ifdef HTTP_SERVER_DEMO
@@ -76,7 +78,7 @@ void Router::createSampleRouter()
 	ROUTER_SIMPLE_BIND(UserController);
 	// ���ļ�������
 	ROUTER_SIMPLE_BIND(FileController);
-	
+
 	// ��WebSocket������
 	router->addController(WSContorller::createShared());
 }

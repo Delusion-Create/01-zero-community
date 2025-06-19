@@ -88,3 +88,21 @@ ListJsonVO<String>::Wrapper UnitController::execRemoveUnit(const List<String>& i
 	// ÏìÓ¦½á¹û
 	return jvo;
 }
+
+UnitPageJsonVO::Wrapper UnitController::execQueryUnit(const UnitQuery::Wrapper& query)
+{
+	UnitService service;
+	auto result = service.listUnit(query);
+	auto jvo = UnitPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}
+
+UnitPageJsonVO::Wrapper UnitController::execQueryCommunityUnit(const UnitQuery::Wrapper& query)
+{
+	UnitService service;
+	auto result = service.listCommunityUnit(query);
+	auto jvo = UnitPageJsonVO::createShared();
+	jvo->success(result);
+	return jvo;
+}
