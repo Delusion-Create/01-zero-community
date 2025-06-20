@@ -29,15 +29,16 @@ const {
 });
 
 async function doQueryReportGroupListExecute() {
-	await queryReportGroupListExecute({
-		params: {
-			groupId: plusSearchModel.value.组ID,
-			name: plusSearchModel.value.组名称,
-			url: plusSearchModel.value.组url,
-			pageIndex: pagination.value.currentPage,
-			pageSize: pagination.value.pageSize,
-		},
+	const params: ReportGroupQueryParams = {
+		pageIndex: pagination.value.currentPage,
+		pageSize: pagination.value.pageSize,
+	};
+	Object.keys(plusSearchModel.value).forEach((key) => {
+		if (!isEmpty(plusSearchModel.value[key])) {
+			params[key] = plusSearchModel.value[key];
+		}
 	});
+	await queryReportGroupListExecute({ params });
 }
 
 /** 表格数据 */
