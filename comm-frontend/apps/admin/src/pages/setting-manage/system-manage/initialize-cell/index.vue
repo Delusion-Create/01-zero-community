@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "初始化小区",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.systemManage.initializeCell"),
 	},
 });
 

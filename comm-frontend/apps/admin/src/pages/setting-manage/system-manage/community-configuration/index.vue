@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "小区配置",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.systemManage.communityConfiguration"),
 	},
 });
 
