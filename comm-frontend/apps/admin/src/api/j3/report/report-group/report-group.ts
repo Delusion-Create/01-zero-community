@@ -74,7 +74,7 @@ export function queryReportGroupList<T = PageDTO<ReportGroupInfo>>(options: UseA
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 			},
@@ -93,7 +93,7 @@ export function queryReportGroupNameList<T = ReportGroupInfo[]>(options: UseAxio
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {},
+			params: {},
 		},
 		options,
 	});
@@ -152,7 +152,7 @@ export function deleteReportGroup<T = string>(options: UseAxiosOptionsJsonVO<T>)
 		httpParamWay: "query",
 		config: {
 			method: "DELETE",
-			data: {
+			params: {
 				groupId: "",
 			},
 		},

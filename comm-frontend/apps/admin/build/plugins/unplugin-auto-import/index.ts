@@ -146,7 +146,9 @@ export default AutoImport({
 		// 路由 工具
 		{ glob: "src/router/utils.ts" },
 		// 路由 排序
-		{ glob: "src/router/rank.ts" },
+		{ glob: "src/router/rank/**/*.ts" },
+		// 不匹配测试用例代码
+		"!src/router/rank/**/*.test.ts",
 		// 不匹配测试用例代码
 		"!src/api/**/*.test.ts",
 		// 组合式api
