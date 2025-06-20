@@ -19,7 +19,7 @@ describe("报表组接口测试", () => {
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
 		await execute({
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 			},
@@ -38,7 +38,7 @@ describe("报表组接口测试", () => {
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
 		await execute({
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 				name: "报修报表",
@@ -115,7 +115,7 @@ describe("报表组接口测试", () => {
 
 		// 主动的做接口请求 从回调函数内获取返回值 或者直接使用解构出来的响应式 data 对象
 		await execute({
-			data: {
+			params: {
 				groupId: "102021111007300000",
 			},
 		});
