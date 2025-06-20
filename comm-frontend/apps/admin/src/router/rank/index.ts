@@ -48,6 +48,11 @@ function shouldAssignDefaultRank(routeInfo: any) {
  * 注意：此函数会直接修改传入的数组，不会创建新的数组副本
  *
  * 本函数是后续添加的 不是原框架的函数
+ *
+ * @description
+ * 这是一个偏后端业务逻辑的函数 在本框架中 是不做前端层面的排序的
+ *
+ * 这里在获取到自动路由的数据后 就自主地做排序 类似于后端的处理逻辑
  */
 export function sortRoutes(autoRoutesParams: RouteRecordRaw[]): RouteRecordRaw[] {
 	if (!autoRoutesParams || !Array.isArray(autoRoutesParams)) {
