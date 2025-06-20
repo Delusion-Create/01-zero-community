@@ -78,6 +78,51 @@ house:
   inner_area: 室内面积
   rent_amount: 租金
   check_in_date: 入住时间
+ file:
+  upload:
+   summary: 导入房产文件    
+  download:
+   summary: 下载房产文件  
+  field:
+   filename: 文件名
+   img-url: 图片src
+   img-alt: 图片文字描述
+   img-href: 图片链接地址
+ home:
+  address:
+   summary: 房屋地址
+  id: 
+   summary: 房屋编号
+  name: 
+   summary: 房屋名称
+  housetype:
+   summary: 房屋类型
+  age: 
+   summary: 户主年龄
+  buildArea: 
+   summary: 建筑面积
+  houseArea: 
+   summary: 房屋面积
+  buliding: 
+   summary: 楼栋
+  floor:
+   summary: 房屋楼层
+  unit:
+   summary: 单元
+  state:
+   summary: 房屋状态
+  remark:
+   summary: 备注
+  creattime: 
+   summary: 购房时间
+  post :
+   summary: 交房，购入房产
+  delete :
+   summary: 退房，出售房产
+  doorNumber:
+   summary: 门牌号 
+  phoneNumber:
+   summary: 户主电话
 
 houselist:
  get:
@@ -105,7 +150,7 @@ houseselect:
 
 ﻿unit:
  post:
-  summary: 新增一条单元数据
+  summary: 新增一条数据
  put:
   summary: 修改一条单元数据
  delete:
@@ -158,3 +203,95 @@ floor :
         summary : 修改楼栋信息
     params :
         name : 001号楼
+
+car:
+ query-by-cat_num:
+  summary: 查询车辆信息
+ get:
+  state: 车位状态 1001 正常,2002 到期,3003 车位释放
+  summary: 查询所有车位
+ field:
+  car_num: 车牌号
+  car_type: 车牌类型
+  lease_type: 车辆类型
+  car_color: 颜色
+  name: 业主姓名
+  num: 车位编号
+  room_num: 房屋号
+  member_num: 成员车辆数
+  valid_time: 有效时间
+  state: 状态
+  remark: 备注
+
+owner:
+ field:
+  member_name: 业主成员名称
+  member_link: 业主成员联系方式
+  id: 业主id
+  face: 业主人脸
+  img-url: 图片src
+  name: 业主姓名
+  sex: 性别
+  link: 联系方式
+  id_card: 身份证号
+  address: 业主地址
+  context: 报修名称
+  house_num: 房屋数
+  owner_member_num: 业主成员数量
+  car_number: 车辆数
+  contract_num: 合同数
+  complaint_num: 投诉数
+  repair_num: 报修数
+  key: 门禁钥匙
+  room_num: 房屋编号
+  amount_owed: 欠费
+ get:
+  summary: "获取业主列表"
+  query:
+      summary: "查询房屋信息"
+  add:
+      summary: "新增房屋信息"
+  update:
+      summary: "修改房屋信息"
+
+  # 字段描述
+  field:
+    room_id: "房屋ID"
+    b_id: "楼栋ID"
+    room_num: "房屋编号"
+    unit_id: "单元ID"
+    layer: "层数"
+    section: "房屋户型"
+    apartment: "户型厅"
+    built_up_area: "建筑面积"
+    fee_coefficient: "算费系数"
+    user_id: "用户ID"
+    remark: "备注"
+    create_time: "创建时间"
+    status_cd: "数据状态"
+    state: "房屋状态"
+    community_id: "小区ID"
+    room_type: "房屋类型"
+    room_sub_type: "房屋子类型"
+    room_area: "室内面积"
+    room_rent: "租金"
+    finish_time: "结束时间"
+
+  # 操作状态消息
+  operation:
+    query:
+      not_found: "未找到指定房屋信息"
+    delete:
+      success: "房屋删除成功"
+      failed: "房屋删除失败"
+      partial: "成功删除{0}条，失败{1}条"
+    add:
+      success: "房屋新增成功"
+    update:
+      success: "房屋修改成功"
+
+  # 校验规则
+  validation:
+    room_num_required: "房屋编号不能为空"
+    built_up_area_min: "建筑面积不能小于{0}平方米"
+    status_invalid: "无效的数据状态"

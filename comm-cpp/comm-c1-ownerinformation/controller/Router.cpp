@@ -20,6 +20,8 @@
 #include "Router.h"
 #include "ApiHelper.h"
 #include "owner/OwnerController.h"
+#include "PrintInfo/PrintInfoController.h"
+#include "OwnerInfo/OwnerInfoController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -53,6 +55,8 @@ void Router::initRouter()
 
 	//#TIP :系统扩展路由定义，写在这个后面
 	ROUTER_SIMPLE_BIND(OwnerController);
+	ROUTER_SIMPLE_BIND(OwnerInfoController);
+	ROUTER_SIMPLE_BIND(PrintInfoController);
 }
 
 #ifdef HTTP_SERVER_DEMO
