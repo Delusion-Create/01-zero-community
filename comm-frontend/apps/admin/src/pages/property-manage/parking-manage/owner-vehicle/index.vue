@@ -119,7 +119,7 @@ const columns = ref<TableColumnList>([
 		// label: transformI18n($t("common.table.operation")),
 		/** @see https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/columns.tsx#L36 */
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 240,
+		minWidth: 320,
 		fixed: "right",
 		slot: "operation",
 	},
