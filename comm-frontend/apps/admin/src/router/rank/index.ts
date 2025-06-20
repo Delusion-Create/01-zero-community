@@ -149,13 +149,7 @@ export function setRedirectByRank(autoRoutesParams: RouteRecordRaw[]) {
 
 			// 4. 如果找到了合适的子路由，设置重定向
 			if (targetChildRoute && targetChildRoute.path) {
-				// 构建完整的重定向路径
-				const redirectPath =
-					route.path === "/"
-						? `/${targetChildRoute.path}`
-						: `${route.path}/${targetChildRoute.path}`.replace(/\/+/g, "/");
-
-				route.redirect = redirectPath;
+				route.redirect = targetChildRoute.path;
 			}
 
 			// 5. 递归处理子路由

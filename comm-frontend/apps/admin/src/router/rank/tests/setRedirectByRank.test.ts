@@ -11,11 +11,11 @@ describe("setRedirectByRank", () => {
 					name: "Parent",
 					children: [
 						{
-							path: "child1",
+							path: "/parent/child1",
 							name: "Child1",
 						},
 						{
-							path: "child2",
+							path: "/parent/child2",
 							name: "Child2",
 						},
 					],
@@ -34,11 +34,11 @@ describe("setRedirectByRank", () => {
 					name: "Parent",
 					children: [
 						{
-							path: "child-detail-page",
+							path: "/parent/child-detail-page",
 							name: "ChildDetailPage",
 						},
 						{
-							path: "normal-child",
+							path: "/parent/normal-child",
 							name: "NormalChild",
 						},
 					],
@@ -57,7 +57,7 @@ describe("setRedirectByRank", () => {
 					name: "DetailPage",
 					children: [
 						{
-							path: "child1",
+							path: "/detail-page/child1",
 							name: "Child1",
 						},
 					],
@@ -106,21 +106,21 @@ describe("setRedirectByRank", () => {
 					name: "Level1",
 					children: [
 						{
-							path: "level2",
+							path: "/level1/level2",
 							name: "Level2",
 							children: [
 								{
-									path: "level3-detail-page",
+									path: "/level1/level2/level3-detail-page",
 									name: "Level3DetailPage",
 								},
 								{
-									path: "level3-normal",
+									path: "/level1/level2/level3-normal",
 									name: "Level3Normal",
 								},
 							],
 						},
 						{
-							path: "level2-other",
+							path: "/level1/level2-other",
 							name: "Level2Other",
 						},
 					],
@@ -142,29 +142,29 @@ describe("setRedirectByRank", () => {
 					name: "Management",
 					children: [
 						{
-							path: "user",
+							path: "/management/user",
 							name: "UserManagement",
 							children: [
 								{
-									path: "detail-page",
+									path: "/management/user/detail-page",
 									name: "UserDetailPage",
 								},
 								{
-									path: "list",
+									path: "/management/user/list",
 									name: "UserList",
 								},
 								{
-									path: "create",
+									path: "/management/user/create",
 									name: "UserCreate",
 								},
 							],
 						},
 						{
-							path: "role",
+							path: "/management/role",
 							name: "RoleManagement",
 							children: [
 								{
-									path: "list",
+									path: "/management/role/list",
 									name: "RoleList",
 								},
 							],
@@ -189,11 +189,11 @@ describe("setRedirectByRank", () => {
 					name: "AllDetails",
 					children: [
 						{
-							path: "detail-page-1",
+							path: "/all-details/detail-page-1",
 							name: "DetailPage1",
 						},
 						{
-							path: "detail-page-2",
+							path: "/all-details/detail-page-2",
 							name: "DetailPage2",
 						},
 					],
@@ -213,7 +213,7 @@ describe("setRedirectByRank", () => {
 					name: "Root",
 					children: [
 						{
-							path: "home",
+							path: "/home",
 							name: "Home",
 						},
 					],
@@ -235,7 +235,7 @@ describe("setRedirectByRank", () => {
 							name: "ChildWithoutPath",
 						},
 						{
-							path: "normal-child",
+							path: "/parent/normal-child",
 							name: "NormalChild",
 						},
 					],
@@ -265,7 +265,7 @@ describe("setRedirectByRank", () => {
 							name: "EmptyPath",
 						},
 						{
-							path: "normal",
+							path: "/parent/normal",
 							name: "Normal",
 						},
 					],
@@ -287,7 +287,7 @@ describe("setRedirectByRank", () => {
 					name: "SystemManagement",
 					children: [
 						{
-							path: "users/list",
+							path: "/system/management/users/list",
 							name: "UsersList",
 						},
 					],
@@ -306,7 +306,7 @@ describe("setRedirectByRank", () => {
 					name: "Parent",
 					children: [
 						{
-							path: "/child",
+							path: "/parent/child",
 							name: "Child",
 						},
 					],
@@ -327,29 +327,29 @@ describe("setRedirectByRank", () => {
 					name: "PropertyManage",
 					children: [
 						{
-							path: "community-manage",
+							path: "/property-manage/community-manage",
 							name: "CommunityManage",
 							children: [
 								{
-									path: "house-decoration-detail-page",
+									path: "/property-manage/community-manage/house-decoration-detail-page",
 									name: "HouseDecorationDetailPage",
 								},
 								{
-									path: "my",
+									path: "/property-manage/community-manage/my",
 									name: "My",
 								},
 								{
-									path: "handing-business",
+									path: "/property-manage/community-manage/handing-business",
 									name: "HandingBusiness",
 								},
 							],
 						},
 						{
-							path: "parking-manage",
+							path: "/property-manage/parking-manage",
 							name: "ParkingManage",
 							children: [
 								{
-									path: "carport-apply",
+									path: "/property-manage/parking-manage/carport-apply",
 									name: "CarportApply",
 								},
 							],
