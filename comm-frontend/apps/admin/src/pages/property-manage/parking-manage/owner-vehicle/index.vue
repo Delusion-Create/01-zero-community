@@ -50,6 +50,16 @@ const tableDataItem: 业主车辆_列表数据 = {
 // 	} else return "";
 // };
 
+const buttons = [
+	{ text: "全部车辆" },
+	{ text: "月租车" },
+	{ text: "出售车" },
+	{ text: "内部车" },
+	{ text: "免费车" },
+	{ text: "预约车" },
+	{ text: "到期车辆" },
+] as const;
+
 /** 表格数据 */
 const tableData = ref<业主车辆_列表数据[]>(
 	Array(35)
@@ -372,56 +382,80 @@ function openDialog({ mode, row }: OpenDialogParams) {
 
 <template>
 	<section class="index-root">
-		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+		<div class="common-layout">
+			<el-container>
+				<el-aside width="120px">
+					<el-button class="leaseType" v-for="button in buttons" type="primary" color="#fff" text-color="#606060">
+						{{ button.text }}
+					</el-button>
+				</el-aside>
+				<el-main>
+					<PlusSearch
+						v-model="plusSearchModel"
+						:="plusSearchProps"
+						:columns="plusSearchColumns"
+						@search="handleSearch"
+					/>
 
-		<!-- {{ plusSearchModel }} -->
+					<!-- {{ plusSearchModel }} -->
 
-		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-			<template #buttons>
-				<ElButton type="primary">
-					{{ transformI18n($t("common.buttons.add")) }}
-				</ElButton>
-				<ElButton type="primary">
-					{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.carImport")) }}
-				</ElButton>
-				<ElButton type="primary">
-					{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.output")) }}
-				</ElButton>
-			</template>
+					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+						<template #buttons>
+							<ElButton type="primary">
+								{{ transformI18n($t("common.buttons.add")) }}
+							</ElButton>
+							<ElButton type="primary">
+								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.carImport")) }}
+							</ElButton>
+							<ElButton type="primary">
+								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.output")) }}
+							</ElButton>
+						</template>
 
-			<template #default="{ size, dynamicColumns }">
-				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-				<PureTable
-					:="pureTableProps"
-					:columns="dynamicColumns"
-					:size="size"
-					@page-size-change="handlePageSizeChange"
-					@page-current-change="handleCurrentPageChange"
-				>
-					<template #operation="{ row }">
-						<!-- 根据状态续租或释放 -->
-						<ElButton v-if="row.状态 === '正常'" type="info">
-							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
-						</ElButton>
-						<ElButton v-else-if="row.状态 === '到期'" type="info">
-							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
-						</ElButton>
-						<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
-						<ElButton type="info">
-							{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
-						</ElButton>
-						<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
-							{{ transformI18n($t("common.buttons.edit")) }}
-						</ElButton>
-						<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-					</template>
-				</PureTable>
-			</template>
-		</PureTableBar>
+						<template #default="{ size, dynamicColumns }">
+							<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+							<PureTable
+								:="pureTableProps"
+								:columns="dynamicColumns"
+								:size="size"
+								@page-size-change="handlePageSizeChange"
+								@page-current-change="handleCurrentPageChange"
+							>
+								<template #operation="{ row }">
+									<!-- 根据状态续租或释放 -->
+									<ElButton v-if="row.状态 === '正常'" type="info">
+										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
+									</ElButton>
+									<ElButton v-else-if="row.状态 === '到期'" type="info">
+										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
+									</ElButton>
+									<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
+									<ElButton type="info">
+										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
+									</ElButton>
+									<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+										{{ transformI18n($t("common.buttons.edit")) }}
+									</ElButton>
+									<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
+								</template>
+							</PureTable>
+						</template>
+					</PureTableBar>
+				</el-main>
+			</el-container>
+		</div>
 	</section>
 </template>
 
 <style lang="scss" scoped>
 .index-root {
+}
+.leaseType {
+	padding: 0;
+	margin: 0;
+	width: 100%;
+	height: 60px;
+	border-radius: 0;
+	color: var(--el-text-color-regular);
 }
 </style>
