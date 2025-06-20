@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "停车场管理",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.parkingManage.parkingLot"),
 	},
 });
 

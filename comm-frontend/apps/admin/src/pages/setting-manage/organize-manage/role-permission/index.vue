@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "角色权限",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.organizeManage.rolePermission"),
 	},
 });
 

@@ -4,6 +4,7 @@ definePage({
 		title: "刷新缓存",
 		icon: "f7:menu",
 		showParent: true,
+		rank: getRouteRank("devTeam.cacheManage.refreshCache"),
 	},
 });
 

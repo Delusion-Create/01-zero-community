@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "车位信息",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.parkingManage.carportInfo"),
 	},
 });
 
