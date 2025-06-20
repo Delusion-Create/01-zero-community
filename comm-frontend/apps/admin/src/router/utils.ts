@@ -61,6 +61,8 @@ function ascending(arr: any[]) {
 		}
 	});
 
+	consola.log(" 排序前的路由：", arr);
+
 	return arr.sort((a: { meta: { rank: number } }, b: { meta: { rank: number } }) => {
 		return a?.meta.rank - b?.meta.rank;
 	});
