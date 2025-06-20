@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "车位申请",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.parkingManage.carportApply"),
 	},
 });
 

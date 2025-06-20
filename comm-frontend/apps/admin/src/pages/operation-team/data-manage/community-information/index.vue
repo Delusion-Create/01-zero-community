@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "小区信息",
 		icon: "f7:menu",
+		rank: getRouteRank("operationTeam.dataManage.communityInformation"),
 	},
 });
 
