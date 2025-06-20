@@ -18,7 +18,8 @@ export default <Config>{
 		// 11comm智慧社区 主项目 预发布环境 静态设计
 		{
 			type: "static",
-			targetCWD: "./apps/admin/dist",
+			isNeedVercelBuild: false,
+			targetCWD: "./apps/admin",
 			// TODO: 设置正式的地址
 			// url: domains["10wms"] as unknown as string[],
 			url: ["01s-11comm.ruancat6312.top", "01s-11.ruancat6312.top"],

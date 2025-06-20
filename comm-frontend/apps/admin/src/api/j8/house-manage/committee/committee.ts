@@ -65,7 +65,7 @@ export function removeCommittee<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 		httpParamWay: "query",
 		config: {
 			method: "delete",
-			data: {
+			params: {
 				ocId: "",
 			},
 		},

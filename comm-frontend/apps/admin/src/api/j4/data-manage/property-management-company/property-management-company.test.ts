@@ -10,6 +10,9 @@ import {
 	quitJoinCommunity,
 	resetCompanyPassword,
 	deleteCompany,
+	getCommunityMenuGroupList,
+	limitCompanyLogin,
+	updateCommunityMenuGroup,
 } from "./property-management-company";
 
 describe("物业公司管理接口测试", () => {
@@ -28,7 +31,9 @@ describe("物业公司管理接口测试", () => {
 				data: {
 					address: "王者峡谷",
 					createDate: "2023-01-01",
+					functions: ["巡检", "OA"],
 					nearbyLandmarks: "狮子头",
+					openCommunityName: "YF小区",
 					storeName: "坤坤物业",
 					tel: "111111111",
 					userName: "111111111",
@@ -70,7 +75,7 @@ describe("物业公司管理接口测试", () => {
 			});
 
 			await execute({
-				data: {
+				params: {
 					pageIndex: 1,
 					pageSize: 10,
 					storeName: "坤坤物业",
@@ -106,6 +111,21 @@ describe("物业公司管理接口测试", () => {
 
 			await execute({
 				url: "/j4-datamanager/resetCompanyPassword/102025051526950478",
+			});
+		});
+
+		it("限制物业登录", async () => {
+			const { execute, data } = limitCompanyLogin({
+				onSuccess(data) {
+					console.warn("限制物业登录成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("限制物业登录失败", printFormat(error));
+				},
+			});
+
+			await execute({
+				url: "/j4-datamanager/limitCompanyLogin/102025051526950478/operate/disable",
 			});
 		});
 	});
@@ -146,7 +166,7 @@ describe("物业公司管理接口测试", () => {
 			});
 
 			await execute({
-				data: {
+				params: {
 					communityMemberId: "10202305221014333605000192",
 					pageIndex: 1,
 					pageSize: 10,
@@ -167,6 +187,45 @@ describe("物业公司管理接口测试", () => {
 
 			await execute({
 				url: "/j4-datamanager/quitJoinCommunity/2022092200930358",
+			});
+		});
+
+		it("获取小区功能", async () => {
+			const { execute, data } = getCommunityMenuGroupList({
+				onSuccess(data) {
+					console.warn("获取小区功能成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("获取小区功能失败", printFormat(error));
+				},
+			});
+
+			await execute({
+				url: "/j4-datamanager/getCommunityMenuGroupList/2022092200930358",
+			});
+		});
+
+		it("修改小区功能", async () => {
+			const { execute, data } = updateCommunityMenuGroup({
+				onSuccess(data) {
+					console.warn("修改小区功能成功", printFormat(data));
+				},
+				onError(error) {
+					console.warn("修改小区功能失败", printFormat(error));
+				},
+			});
+
+			await execute({
+				data: {
+					communityId: "2022092200930358",
+					communityName: "YF小区",
+					menuGroups: [
+						{
+							name: "报表管理",
+							statusCd: "0",
+						},
+					],
+				},
 			});
 		});
 	});

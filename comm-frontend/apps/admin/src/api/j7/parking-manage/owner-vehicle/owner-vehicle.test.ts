@@ -1,204 +1,270 @@
-// 测试样例
-it("获取合同类型扩展信息列表", async () => {
-	const { execute, data } = queryAllContractTypeInfo({
-		onSuccess(data) {
-			console.log("获取成功", data);
-		},
-		onError(error) {
-			console.error("获取失败", error);
-		},
+import { describe, it } from "vitest";
+import { printFormat } from "@ruan-cat/utils";
+
+import {
+	removeOwnerVehicle,
+	releaseParkingSpace,
+	addCar,
+	addMemberVehicle,
+	exportVehicle,
+	importVehicle,
+	getMemberVehicleList,
+	modifyCar,
+	modifyOwnerVehicle,
+	getModifyRecordList,
+	getCarList,
+	getVehicleBasicInfo,
+	renewParkingSpaceLease,
+	deleteMemberVehicle,
+} from "./owner-vehicle";
+
+describe("业主车辆管理接口测试", () => {
+	it("添加车辆接口", async () => {
+		const { execute, data } = addCar({
+			immediate: false,
+		});
+
+		const result = await execute({
+			data: {
+				carNum: "渝A12345",
+				carType: "9901",
+				communityId: "2024022643710121",
+				leaseType: "H",
+				ownerId: "802024022527394000",
+				psId: "ps123456",
+				carBrand: "丰田",
+				carColor: "白色",
+				startTime: "2024-01-01 00:00:00",
+				endTime: "2024-12-31 23:59:59",
+				remark: "测试车辆",
+			},
+		});
+
+		console.warn("添加车辆结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			contractTypeId: "CT001",
-			pageIndex: 1,
-			pageSize: 20,
-			specName: "技术规范",
-		},
+	it("添加成员车辆接口", async () => {
+		const { execute, data } = addMemberVehicle({
+			immediate: false,
+		});
+
+		const result = await execute({
+			params: {
+				carBrand: "本田",
+				carColor: "黑色",
+				carNum: "渝B67890",
+				carType: "9901",
+				carId: "car123456",
+				memberId: "member123456",
+				remark: "成员车辆",
+			},
+		});
+
+		console.warn("添加成员车辆结果:", printFormat(result));
 	});
 
-	expect(data.value).toBeDefined();
-});
+	it("导出车辆数据接口", async () => {
+		const { execute, data } = exportVehicle({
+			immediate: false,
+		});
 
-it("获取合同类型模板", async () => {
-	const { execute } = getContractTypeTemplate({
-		onSuccess(data) {
-			console.log("模板获取成功", data);
-		},
+		const result = await execute({
+			params: {
+				carTypeCd: "9901",
+				communityId: "2024022643710121",
+				carNum: "渝A12345",
+				leaseType: "H",
+				link: "15044108708",
+				memberCarNum: "渝B67890",
+				name: "测试业主",
+				num: "A01",
+				valid: 1,
+			},
+		});
+
+		console.warn("导出车辆数据结果:", printFormat(result));
 	});
 
-	await execute({
-		params: { contractTypeId: "TMPL_2023" },
-	});
-});
+	it("导入车辆接口", async () => {
+		const { execute, data } = importVehicle({
+			immediate: false,
+		});
 
-it("获取合同类型名称列表", async () => {
-	const { execute } = listContractTypeNames({
-		onSuccess(data) {
-			console.log("名称列表获取成功", data);
-		},
+		// 跳过实际文件上传测试，避免Node环境中File对象不支持
+		console.warn("导入车辆接口测试跳过 - 需要实际文件上传环境");
 	});
 
-	await execute({});
-});
+	it("获取成员车辆列表接口", async () => {
+		const { execute, data } = getMemberVehicleList({
+			immediate: false,
+		});
 
-it("获取合同类型列表", async () => {
-	const { execute } = listContractTypes({
-		onSuccess(data) {
-			console.log("类型列表获取成功", data);
-		},
+		const result = await execute({
+			params: {
+				carId: "car123456",
+				memberId: "member123456",
+				pageIndex: 1,
+				pageSize: 10,
+			},
+		});
+
+		console.warn("获取成员车辆列表结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			typeName: "服务合同",
-			pageSize: 15,
-		},
-	});
-});
+	it("修改车辆接口", async () => {
+		const { execute, data } = modifyCar({
+			immediate: false,
+		});
 
-it("获取到期合同列表", async () => {
-	const { execute } = queryAllExpiredContracts({
-		onSuccess(data) {
-			console.log("到期合同获取成功", data);
-		},
-	});
+		const result = await execute({
+			data: {
+				carId: "car123456",
+				carNum: "渝A12345",
+				carType: "9901",
+				communityId: "2024022643710121",
+				leaseType: "H",
+				memberId: "member123456",
+				carBrand: "丰田",
+				carColor: "白色",
+				startTime: "2024-01-01 00:00:00",
+				endTime: "2024-12-31 23:59:59",
+				remark: "修改后的车辆信息",
+			},
+		});
 
-	await execute({
-		params: {
-			contractNameLike: "2023年度",
-			contractType: "服务类",
-		},
-	});
-});
-
-it("打印合同", async () => {
-	const { execute } = createPrintTask({
-		onSuccess(data) {
-			console.log("打印任务创建成功", data);
-		},
+		console.warn("修改车辆结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			contractId: "CONT_1001",
-			contractTypeId: "TYPE_2023",
-		},
-	});
-});
+	it("修改成员车辆接口", async () => {
+		const { execute, data } = modifyOwnerVehicle({
+			immediate: false,
+		});
 
-it("获取合同详情", async () => {
-	const { execute } = queryById({
-		onSuccess(data) {
-			console.log("合同详情获取成功", data);
-		},
-	});
+		const result = await execute({
+			data: {
+				id: "vehicle123456",
+				carType: "9901",
+				carBrand: "本田",
+				carColor: "黑色",
+				carNum: "渝B67890",
+				remark: "修改后的成员车辆信息",
+			},
+		});
 
-	await execute({
-		params: { contractTypeId: "DETAIL_001" },
-	});
-});
-
-it("获取合同列表", async () => {
-	const { execute } = queryContractList({
-		onSuccess(data) {
-			console.log("合同列表获取成功", data);
-		},
+		console.warn("修改成员车辆结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			contractCode: "C-2023",
-			pageIndex: 2,
-		},
-	});
-});
+	it("获取车辆修改记录接口", async () => {
+		const { execute, data } = getModifyRecordList({
+			immediate: false,
+		});
 
-it("获取合同修改记录", async () => {
-	const { execute } = listContractChangePlanById({
-		onSuccess(data) {
-			console.log("修改记录获取成功", data);
-		},
-	});
+		const result = await execute({
+			params: {
+				carId: "car123456",
+				memberId: "member123456",
+				pageIndex: 1,
+				pageSize: 10,
+			},
+		});
 
-	await execute({
-		params: {
-			contractId: "MOD_001",
-			staffNameLike: "张",
-		},
-	});
-});
-
-it("选择合同列表", async () => {
-	const { execute } = selectContractList({
-		onSuccess(data) {
-			console.log("可选合同列表获取成功", data);
-		},
+		console.warn("获取车辆修改记录结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			contractNameLike: "采购协议",
-		},
-	});
-});
+	it("获取车辆列表接口", async () => {
+		const { execute, data } = getCarList({
+			immediate: false,
+		});
 
-it("获取合同甲方列表", async () => {
-	const { execute } = queryAllPartyA({
-		onSuccess(data) {
-			console.log("甲方列表获取成功", data);
-		},
-	});
+		const result = await execute({
+			params: {
+				communityId: "2024022643710121",
+				pageIndex: 1,
+				pageSize: 10,
+				carNum: "渝A12345",
+				leaseType: "H",
+				link: "15044108708",
+				memberCarNum: "渝B67890",
+				name: "测试业主",
+				num: "A01",
+				valid: 1,
+			},
+		});
 
-	await execute({
-		params: {
-			partyA: "XX科技有限公司",
-			pageSize: 5,
-		},
-	});
-});
-
-it("查看变更明细", async () => {
-	const { execute } = listChangeDetails({
-		onSuccess(data) {
-			console.log("变更明细获取成功", data);
-		},
+		console.warn("获取车辆列表结果:", printFormat(result));
 	});
 
-	await execute({
-		params: {
-			planId: "CHG_2023_001",
-		},
-	});
-});
+	it("获取车辆基础信息接口", async () => {
+		const { execute, data } = getVehicleBasicInfo({
+			immediate: false,
+		});
 
-it("获取合同变更列表", async () => {
-	const { execute } = listContractChanges({
-		onSuccess(data) {
-			console.log("变更列表获取成功", data);
-		},
-	});
+		const result = await execute({
+			params: {
+				carId: "car123456",
+			},
+		});
 
-	await execute({
-		params: {
-			contractName: "技术服务协议",
-			contractType: "技术类",
-		},
-	});
-});
-
-it("删除车辆", async () => {
-	const { execute } = removeOwnerVehicle({
-		onSuccess(data) {
-			console.log("车辆删除成功", data);
-		},
-		onError(error) {
-			console.error("删除失败", error);
-		},
+		console.warn("获取车辆基础信息结果:", printFormat(result));
 	});
 
-	await execute({
-		data: { carId: "VH_2023_001" },
+	it("续租车位接口", async () => {
+		const { execute, data } = renewParkingSpaceLease({
+			immediate: false,
+		});
+
+		const result = await execute({
+			data: {
+				carId: "car123456",
+				psId: "ps123456",
+				startTime: "2024-01-01 00:00:00",
+				endTime: "2024-12-31 23:59:59",
+				remark: "续租车位",
+			},
+		});
+
+		console.warn("续租车位结果:", printFormat(result));
+	});
+
+	it("删除成员车辆接口", async () => {
+		const { execute, data } = deleteMemberVehicle({
+			immediate: false,
+		});
+
+		const result = await execute({
+			params: {
+				carId: "car123456",
+			},
+		});
+
+		console.warn("删除成员车辆结果:", printFormat(result));
+	});
+
+	it("释放车位接口", async () => {
+		const { execute, data } = releaseParkingSpace({
+			immediate: false,
+		});
+
+		const result = await execute({
+			params: {
+				carId: "car123456",
+			},
+		});
+
+		console.warn("释放车位结果:", printFormat(result));
+	});
+
+	it("删除车辆接口", async () => {
+		const { execute, data } = removeOwnerVehicle({
+			immediate: false,
+		});
+
+		const result = await execute({
+			params: {
+				carId: "car123456",
+			},
+		});
+
+		console.warn("删除车辆结果:", printFormat(result));
 	});
 });

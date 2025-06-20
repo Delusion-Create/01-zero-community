@@ -1,5 +1,7 @@
 import { http } from "@/utils/http";
+import { JsonVO } from "@ruan-cat/utils/vueuse";
 
+/** 框架自带的用户信息 */
 export type UserResult = {
 	success: boolean;
 	data: {
@@ -68,9 +70,75 @@ type ResultTable = {
 	};
 };
 
+/**
+ * 授权登录 接口传参
+ * @see https://app.apifox.com/link/project/6386631/apis/api-307604116
+ */
+export interface AuthLoginParams {
+	/**
+	 * 密码
+	 */
+	password: string;
+	/**
+	 * 用户名
+	 */
+	username: string;
+	/**
+	 * 验证码
+	 * @description 按照后端要求 该字段是必传的
+	 */
+	code: string;
+
+	/**
+	 * 验证码
+	 * @description 按照后端要求 该字段是必传的
+	 */
+	uuid: string;
+}
+
+/**
+ * 授权登录 响应数据对象
+ */
+export interface AuthLoginResult {
+	/**
+	 * 登录客户端ID：comm-app或comm-manager
+	 * @deprecated 经过和后端协商 该字段不再使用
+	 */
+	clientId: string;
+	/**
+	 * 有效时间
+	 * @deprecated 经过和后端协商 该字段不再使用
+	 */
+	expiresIn: number;
+	/**
+	 * 刷新令牌
+	 */
+	refreshToken: string;
+	/**
+	 * 授权令牌
+	 */
+	token: string;
+	/**
+	 * 访问令牌前缀
+	 */
+	tokenHead: string;
+}
+
 /** 登录 */
-export const getLogin = (data?: object) => {
-	return http.request<UserResult>("post", "/login", { data });
+export const getLogin = (authLoginParams?: AuthLoginParams) => {
+	/** 框架原版的登录函数 现在不使用 */
+	function originalGetLogin(data?: object) {
+		// 原始的登录接口
+		return http.request<UserResult>("post", "/login", { data });
+	}
+
+	/**
+	 * 授权登录
+	 * @see https://app.apifox.com/link/project/6386631/apis/api-307604116
+	 * @description
+	 * 登录是query请求 故传参必须是 params
+	 */
+	return http.request<JsonVO<AuthLoginResult>>("post", "/login/auth-login", { params: authLoginParams });
 };
 
 /** 刷新`token` */

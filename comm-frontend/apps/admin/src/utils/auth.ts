@@ -5,8 +5,14 @@ import { storageLocal, isString, isIncludeAllChildren } from "@pureadmin/utils";
 export interface DataInfo<T> {
 	/** token */
 	accessToken: string;
-	/** `accessToken`的过期时间（时间戳） */
-	expires: T;
+	/**
+	 * `accessToken`的过期时间（时间戳）
+	 * @deprecated
+	 * 业务变更 本项目不再使用框架自带的过期时间设置功能
+	 *
+	 * 不做客户端层面的时间检查 token过期的检查逻辑 交给后端服务器检查实现
+	 */
+	expires?: T;
 	/** 用于调用刷新accessToken的接口时所需的token */
 	refreshToken: string;
 	/** 头像 */
@@ -43,11 +49,16 @@ export function getToken(): DataInfo<number> {
  * 将`accessToken`、`expires`、`refreshToken`这三条信息放在key值为authorized-token的cookie里（过期自动销毁）
  * 将`avatar`、`username`、`nickname`、`roles`、`permissions`、`refreshToken`、`expires`这七条信息放在key值为`user-info`的localStorage里（利用`multipleTabsKey`当浏览器完全关闭后自动销毁）
  */
-export function setToken(data: DataInfo<Date>) {
+export function setToken(data: DataInfo<number>) {
 	let expires = 0;
 	const { accessToken, refreshToken } = data;
 	const { isRemembered, loginDay } = useUserStoreHook();
-	expires = new Date(data.expires).getTime(); // 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
+
+	// 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
+	// expires = new Date(data.expires).getTime();
+	// 经过协商沟通 后端返回的值是过期时间的具体时间戳
+	expires = data.expires;
+
 	const cookieString = JSON.stringify({ accessToken, expires, refreshToken });
 
 	expires > 0

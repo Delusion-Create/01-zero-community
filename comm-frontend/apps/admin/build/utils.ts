@@ -41,7 +41,15 @@ const __APP_INFO__ = {
 	lastBuildTime: dayjs(new Date()).format("YYYY-MM-DD HH:mm:ss"),
 };
 
-/** 处理环境变量 */
+/**
+ * 处理环境变量
+ * @description
+ * 警告 该函数会更改环境变量的类型
+ *
+ * 该函数会更改环境变量的类型 和之前维护的项目在自觉方面不一样
+ *
+ * 导致了严重的bug 故不要使用该函数获取环境变量
+ */
 const wrapperEnv = (envConf: Recordable): ViteEnv => {
 	// 默认值
 	const ret: ViteEnv = {

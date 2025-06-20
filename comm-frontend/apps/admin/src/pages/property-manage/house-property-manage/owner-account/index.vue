@@ -313,7 +313,7 @@ const { gotoDetailPage } = useGotoDetailsPage();
 function gotoOwnerAccountPage(row: 业主账户_列表数据) {
 	console.log("row", row);
 	gotoDetailPage({
-		name: "property-manage-house-property-manage-owner-account--detail-page-owner-account-[id]",
+		name: "property-manage-house-property-manage--detail-page-owner-account-[id]",
 		params: {
 			id: row.账户编号,
 		},

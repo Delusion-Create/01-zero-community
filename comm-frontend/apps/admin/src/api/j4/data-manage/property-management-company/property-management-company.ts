@@ -8,8 +8,12 @@ export interface PropertyCompanyParams {
 	address: string;
 	/** 成立日期 */
 	createDate: string;
+	/** 功能权限列表 */
+	functions?: string[];
 	/** 地标 */
 	nearbyLandmarks: string;
+	/** 开通小区标识 */
+	openCommunityName?: string;
 	/** 公司名称 */
 	storeName: string;
 	/** 联系电话 */
@@ -115,6 +119,18 @@ export interface GetJoinCommunityListParams {
 }
 
 /**
+ * 小区功能菜单组
+ */
+export interface CommunityMenuGroup {
+	/** 菜单组ID */
+	gid?: string;
+	/** 菜单组名称 */
+	name: string;
+	/** 状态码 */
+	statusCd: string;
+}
+
+/**
  * 添加物业公司
  * @description
  * 添加新的物业公司信息
@@ -129,7 +145,9 @@ export function addPropertyCompany<T = string>(options: UseAxiosOptionsJsonVO<T>
 			data: {
 				address: "",
 				createDate: "",
+				functions: [],
 				nearbyLandmarks: "",
+				openCommunityName: "",
 				storeName: "",
 				tel: "",
 				userName: "",
@@ -171,7 +189,7 @@ export function getCompanyList<T = PageDTO<PropertyCompanyResult>>(options: UseA
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				pageIndex: 1,
 				pageSize: 10,
 			},
@@ -191,7 +209,7 @@ export function getJoinCommunityList<T = PageDTO<JoinCommunityList>>(options: Us
 		httpParamWay: "query",
 		config: {
 			method: "GET",
-			data: {
+			params: {
 				communityMemberId: "",
 				pageIndex: 1,
 				pageSize: 10,
@@ -272,6 +290,61 @@ export function deleteCompany<T = string>(options: UseAxiosOptionsJsonVO<T>) {
 		config: {
 			url: "/j4-datamanager/updateCompany/{storeId}",
 			method: "DELETE",
+		},
+	});
+}
+
+/**
+ * 获取小区功能
+ * @description
+ * 根据communityId获取小区功能菜单组
+ */
+export function getCommunityMenuGroupList<T = CommunityMenuGroup[]>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsPathKey, T, void>({
+		url: "/j4-datamanager/getCommunityMenuGroupList/{communityId}",
+		options,
+		httpParamWay: "path",
+		config: {
+			url: "/j4-datamanager/getCommunityMenuGroupList/{communityId}",
+			method: "GET",
+		},
+	});
+}
+
+/**
+ * 限制物业登录
+ * @description
+ * 通过storeId和operate限制物业公司登录
+ */
+export function limitCompanyLogin<T = string>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsPathKey, T, void>({
+		url: "/j4-datamanager/limitCompanyLogin/{storeId}/operate/{operate}",
+		options,
+		httpParamWay: "path",
+		config: {
+			url: "/j4-datamanager/limitCompanyLogin/{storeId}/operate/{operate}",
+			method: "PUT",
+		},
+	});
+}
+
+/**
+ * 修改小区功能
+ * @description
+ * 修改指定小区的功能菜单组
+ */
+export function updateCommunityMenuGroup<T = string>(options: UseAxiosOptionsJsonVO<T>) {
+	return useRequest<ParamsBodyKey, T, CommunityFunction>({
+		url: "/j4-datamanager/updateCommunityMenuGroup",
+		options,
+		httpParamWay: "body",
+		config: {
+			method: "PUT",
+			data: {
+				communityId: "",
+				communityName: "",
+				menuGroups: [],
+			},
 		},
 	});
 }

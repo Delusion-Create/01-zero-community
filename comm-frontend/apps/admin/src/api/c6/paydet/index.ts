@@ -6,39 +6,39 @@ import type { UseAxiosOptionsBase } from "@/composables/use-request/useRequestIn
  */
 export interface PayDetDTO {
     /** 订单号 */
-    on: string;
+    orderNumber: string;
     /** 房号 / 业主 */
-    hnpo: string;
+    houseNumberOrOwner: string;
     /** 费用类型 > 费用项 */
-    eti: string;
+    expenseTypeAndItem: string;
     /** 费用状态 */
-    etatus: string;
+    expenseStatus: string;
     /** 支付方式 */
-    pm: string;
+    paymentMethod: string;
     /** 缴费时间段 */
-    pps: string;
+    paymentPeriod: string;
     /** 缴费时间 */
-    payt: string;
+    paymentTime: string;
     /** 收银员 */
-    chier: string;
+    cashier: string;
     /** 应缴 / 应收金额(元) */
-    dra: number;
+    dueReceivableAmount: number;
     /** 实收金额(元) */
-    ard: number;
+    actualReceivedAmount: number;
     /** 账户抵扣(元) */
-    ad: number;
+    accountDeduction: number;
     /** 优惠/减免金额(元) */
-    dwa: number;
+    discountWaiverAmount: number;
     /** 赠送金额(元) */
-    ga: number;
+    giftAmount: number;
     /** 滞纳金(元) */
-    lpf: number;
+    latePaymentFee: number;
     /** 面积(平方米) */
-    ar: number;
+    area: number;
     /** 车位 */
-    ps: string;
+    parkingSpace: string;
     /** 说明 */
-    rem: string;
+    remark: string;
 }
 
 /**

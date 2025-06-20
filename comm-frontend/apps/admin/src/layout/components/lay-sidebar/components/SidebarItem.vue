@@ -104,6 +104,15 @@ function resolvePath(routePath) {
 		return posix.resolve(props.basePath, routePath);
 	}
 }
+
+watchImmediate(
+	() => props.item,
+	(newItem) => {
+		if (isUndefined(newItem?.meta?.icon)) {
+			console.warn(` 警告！ 当前的item没有配置图标： `, newItem);
+		}
+	},
+);
 </script>
 
 <template>

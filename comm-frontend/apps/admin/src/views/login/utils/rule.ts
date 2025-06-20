@@ -18,29 +18,40 @@ const loginRules = reactive<FormRules>({
 			validator: (rule, value, callback) => {
 				if (value === "") {
 					callback(new Error(transformI18n($t("common.login.purePassWordReg"))));
-				} else if (!REGEXP_PWD.test(value)) {
-					callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
-				} else {
+				}
+
+				// 业务变更 框架原本的逻辑是要校验密码复杂度的 现在实际对接01s接口时 不需要准备好过于复杂的密码
+				// if (!REGEXP_PWD.test(value)) {
+				// 	callback(new Error(transformI18n($t("common.login.purePassWordRuleReg"))));
+				// } else
+				else {
 					callback();
 				}
 			},
 			trigger: "blur",
 		},
 	],
-	verifyCode: [
-		{
-			validator: (rule, value, callback) => {
-				if (value === "") {
-					callback(new Error(transformI18n($t("common.login.pureVerifyCodeReg"))));
-				} else if (useUserStoreHook().verifyCode !== value) {
-					callback(new Error(transformI18n($t("common.login.pureVerifyCodeCorrectReg"))));
-				} else {
-					callback();
-				}
-			},
-			trigger: "blur",
-		},
-	],
+
+	/**
+	 * @description
+	 * 前端验证码 校验配置
+	 * @deprecated
+	 * 该配置无意义 前端不需要验证前端自己生成的验证码了
+	 */
+	// verifyCode: [
+	// 	{
+	// 		validator: (rule, value, callback) => {
+	// 			if (value === "") {
+	// 				callback(new Error(transformI18n($t("common.login.pureVerifyCodeReg"))));
+	// 			} else if (useUserStoreHook().verifyCode !== value) {
+	// 				callback(new Error(transformI18n($t("common.login.pureVerifyCodeCorrectReg"))));
+	// 			} else {
+	// 				callback();
+	// 			}
+	// 		},
+	// 		trigger: "blur",
+	// 	},
+	// ],
 });
 
 /** 手机登录校验 */

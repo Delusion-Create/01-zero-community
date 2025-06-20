@@ -37,7 +37,13 @@ interface ImportMetaEnv {
 	VITE_APP_TITLE: string;
 }
 
-/** 在其他项目内 基本共享的拓展 */
+/**
+ * 在其他01s项目内 共享的环境变量类型
+ * @description
+ * 警告 在 pure-admin 项目内 有自己的环境变量定义类型 这里无法让对方类型继承类型
+ *
+ * 全局查询 ViteEnv 类型 并手动增加字段
+ */
 interface ImportMetaEnv {
 	/**
 	 * 应用端口
