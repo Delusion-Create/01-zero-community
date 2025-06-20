@@ -25,6 +25,10 @@
 #include "HouseSelect/HouseSelectController.h"
 #include "HouseList/HouseListController.h"
 #include "floor/FloorController.h"
+#include "house/HouseController.h"
+#include "housefile/HouseFileController.h"
+#include "car/CarController.h"
+#include "owner/OwnerController.h"
 
 #ifdef HTTP_SERVER_DEMO
 #include "user/UserController.h"
@@ -67,6 +71,10 @@ void Router::initRouter()
 	ROUTER_SIMPLE_BIND(HouseNameController);
 	ROUTER_SIMPLE_BIND(UnitController);
 	ROUTER_SIMPLE_BIND(FloorController);
+	ROUTER_SIMPLE_BIND(HouseController);
+	ROUTER_SIMPLE_BIND(HouseFileController);
+	ROUTER_SIMPLE_BIND(CarController);
+	ROUTER_SIMPLE_BIND(OwnerController);
 }
 
 #ifdef HTTP_SERVER_DEMO
