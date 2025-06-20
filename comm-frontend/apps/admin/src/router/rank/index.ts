@@ -21,17 +21,3 @@ export type RoutesRankConfig = Record<
 	  }
 	| number
 >;
-
-/**
- * 根据key值来获取路由排序
- * @description
- * 这个函数预期在需要配置排序的vue页面组件使用
- *
- * 在 definePage 的 mate 中给 rank 字段使用
- *
- * 技术可行性基于以下链接：
- * @see https://github.com/posva/unplugin-vue-router/issues/487
- */
-export function getRouteRank(key: string) {
-	return 10000;
-}

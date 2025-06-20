@@ -1,4 +1,4 @@
-import type { RoutesRankConfig } from "@/router/rank";
+import type { RoutesRankConfig } from "router/rank";
 
 export const routesRank: RoutesRankConfig = {
 	/** 组织管理 */

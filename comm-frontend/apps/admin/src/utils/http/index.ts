@@ -6,8 +6,8 @@ import { getToken, formatToken } from "@/utils/auth";
 import { useUserStoreHook } from "@/store/modules/user";
 import { ElMessage } from "element-plus";
 
-import { useRouter } from "vue-router";
-const router = useRouter();
+// import { useRouter } from "vue-router";
+// const router = useRouter();
 
 const VITE_IS_REVERSE_PROXY = import.meta.env?.VITE_IS_REVERSE_PROXY;
 const VITE_PROXY_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
@@ -132,39 +132,37 @@ export class PureHttp {
 					: new Promise((resolve) => {
 							const data = getToken();
 
-							/**
-							 * 通过 expires 来刷新token
-							 * @deprecated
-							 * 本项目不使用客户端的时间 来判断是否需要刷新token
-							 */
-							function refreshTokenByExpires() {
-								if (data) {
-									const now = new Date().getTime();
-									const expired = parseInt(data.expires) - now <= 0;
-									if (expired) {
-										if (!PureHttp.isRefreshing) {
-											PureHttp.isRefreshing = true;
-											// token过期刷新
-											useUserStoreHook()
-												.handRefreshToken({ refreshToken: data.refreshToken })
-												.then((res) => {
-													const token = res.data.accessToken;
-													config.headers["Authorization"] = formatToken(token);
-													PureHttp.requests.forEach((cb) => cb(token));
-													PureHttp.requests = [];
-												})
-												.finally(() => {
-													PureHttp.isRefreshing = false;
-												});
-										}
-										resolve(PureHttp.retryOriginalRequest(config));
-									} else {
-										config.headers["Authorization"] = formatToken(data.accessToken);
-										resolve(config);
+							if (data) {
+								const now = new Date().getTime();
+								/** @deprecated 不做任何客户端日期的判断处理 不做校验检查 */
+								const expired = parseInt(data.expires) - now <= 0;
+								/**
+								 * 警告 这里无条件的跳过过期处理
+								 * 前端不做任何过期处理校验
+								 */
+								if (false && expired) {
+									if (!PureHttp.isRefreshing) {
+										PureHttp.isRefreshing = true;
+										// token过期刷新
+										useUserStoreHook()
+											.handRefreshToken({ refreshToken: data.refreshToken })
+											.then((res) => {
+												const token = res.data.accessToken;
+												config.headers["Authorization"] = formatToken(token);
+												PureHttp.requests.forEach((cb) => cb(token));
+												PureHttp.requests = [];
+											})
+											.finally(() => {
+												PureHttp.isRefreshing = false;
+											});
 									}
+									resolve(PureHttp.retryOriginalRequest(config));
 								} else {
+									config.headers["Authorization"] = formatToken(data.accessToken);
 									resolve(config);
 								}
+							} else {
+								resolve(config);
 							}
 						});
 			},
@@ -277,10 +275,10 @@ export class PureHttp {
 										// TODO: 去检查本框架是否有重新加载用户信息的处理逻辑？ 看看是什么情况下 重新加载用户数据的？
 
 										// 跳转到主页
-										router.push("/home");
+										// router.push("/home");
 									} else {
 										// 没有登录或登录已失效 跳转到登录页
-										router.push("/");
+										// router.push("/");
 
 										// 重置数据
 										// store.resetSaveData();

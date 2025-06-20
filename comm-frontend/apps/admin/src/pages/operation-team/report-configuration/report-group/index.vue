@@ -13,53 +13,63 @@ import ReportGroupForm from "./components/form.vue";
 
 const reportGroupFormInstance = ref<InstanceType<typeof ReportGroupForm> | null>(null);
 
-interface 报表组_列表数据 {
-	组ID: string;
-	组名称: string;
-	组url: string;
-	描述: string;
+const {
+	execute: queryReportGroupListExecute,
+	data: queryReportGroupListData,
+	isLoading: queryReportGroupListIsLoading,
+} = queryReportGroupList({
+	onSuccess(data) {
+		tableData.value = data.data.rows;
+		// tableData.value = queryReportGroupListData.value.data.rows;
+		// console.log("查询报表组列表成功:", data);
+	},
+	onError(error) {
+		console.error("查询报表组列表失败:", error);
+	},
+});
+
+async function doQueryReportGroupListExecute() {
+	const params: ReportGroupQueryParams = {
+		pageIndex: pagination.value.currentPage,
+		pageSize: pagination.value.pageSize,
+	};
+	Object.keys(plusSearchModel.value).forEach((key) => {
+		if (!isEmpty(plusSearchModel.value[key])) {
+			params[key] = plusSearchModel.value[key];
+		}
+	});
+	await queryReportGroupListExecute({ params });
 }
 
-const tableDataItem: 报表组_列表数据 = {
-	组ID: "组ID",
-	组名称: "组名称",
-	组url: "组url",
-	描述: "描述",
-};
-
 /** 表格数据 */
-const tableData = ref<报表组_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+const tableData = ref<ReportGroupInfo[]>([]);
 
 /** 表格列配置 */
 const columns = ref<TableColumnList>([
 	{
 		label: "组ID",
-		prop: "组ID",
+		prop: "groupId",
 		width: 100,
 		fixed: true,
 	},
 	{
 		label: "组名称",
-		prop: "组名称",
+		prop: "name",
 		width: 150,
 	},
 	{
 		label: "组url",
-		prop: "组url",
-		width: 200,
+		prop: "url",
+		minWidth: 200,
 	},
 	{
 		label: "描述",
-		prop: "描述",
-		width: 200,
+		prop: "remark",
+		minWidth: 200,
 	},
 	{
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 200,
+		width: 160,
 		fixed: "right",
 		slot: "operation",
 	},
@@ -76,20 +86,24 @@ const pagination = ref<PaginationProps>({
 /** 处理页数变化 */
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
-	// 做异步接口请求
+	await doQueryReportGroupListExecute();
 }
+
 /** 处理页码变化 即后端的 pageIndex */
 async function handleCurrentPageChange(currentPage: number) {
 	pagination.value.currentPage = currentPage;
-	// 做异步接口请求
+	await doQueryReportGroupListExecute();
 }
 
 /** 表格组件配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: columns.value,
-	pagination: pagination.value,
+const pureTableProps = computed<PureTableProps>(() => {
+	return {
+		...defaultPureTableProps,
+		data: tableData.value,
+		columns: [],
+		pagination: pagination.value,
+		loading: queryReportGroupListIsLoading.value,
+	};
 });
 
 /** 表格操作栏组件配置 */
@@ -105,10 +119,10 @@ interface 报表组_列表查询_VO {
 }
 
 /** 搜索字段初始值 */
-const plusSearchModelRef: FieldValues & 报表组_列表查询_VO = {
-	组ID: "",
-	组名称: "",
-	组url: "",
+const plusSearchModelRef: FieldValues & RemovePageIndexAndPageSize<ReportGroupQueryParams> = {
+	groupId: "",
+	name: "",
+	url: "",
 };
 
 /** 表格搜索栏 重置功能用的默认数据 */
@@ -121,21 +135,18 @@ const plusSearchModel = ref(plusSearchModelRef);
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	{
 		label: "组ID",
-		prop: "组ID",
+		prop: "groupId",
 		valueType: "input",
-		placeholder: "请输入组ID",
 	},
 	{
 		label: "组名称",
-		prop: "组名称",
+		prop: "name",
 		valueType: "input",
-		placeholder: "请输入组名称",
 	},
 	{
 		label: "组url",
-		prop: "组url",
+		prop: "url",
 		valueType: "input",
-		placeholder: "请输入组url",
 	},
 ]);
 
@@ -148,17 +159,17 @@ const plusSearchProps = ref<PlusSearchProps>({
 });
 
 async function handleReSearch() {
-	console.log("重新搜索");
+	await doQueryReportGroupListExecute();
 }
 
 async function handleSearch() {
-	console.log("搜索");
+	await doQueryReportGroupListExecute();
 }
 
 /** 打开弹框 参数 */
 interface OpenDialogParams {
 	mode: Mode;
-	row?: 报表组_列表数据;
+	row?: ReportGroupInfo;
 }
 
 const { mode, modeText, setMode, isAdd, isEdit } = useMode();
@@ -239,6 +250,10 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+onMounted(async () => {
+	await queryReportGroupListExecute();
+});
 </script>
 
 <template>
@@ -253,6 +268,7 @@ function openDialog({ mode, row }: OpenDialogParams) {
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
 				<PureTable
 					:="pureTableProps"
 					:columns="dynamicColumns"
