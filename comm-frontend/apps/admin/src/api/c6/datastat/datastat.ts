@@ -1,6 +1,6 @@
 import { useRequest } from "@/composables/use-request";
 import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s/main";
-import type { UseAxiosOptionsJsonVO } from "@vueuse/integrations/useAxios";
+import type { UseAxiosOptionsJsonVO } from "@/composables/use-request/useRequestIn01s/tools";
 import type { PageDTO } from "@/composables/use-request/useRequestIn01s/types/PageDTO";
 import type { JsonVO } from "@/composables/use-request/useRequestIn01s/types/JsonVO";
 
@@ -68,6 +68,11 @@ export function datastatQueryAccess<T = PageDTO<AccessStatDTO>>(options?: UseAxi
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -122,6 +127,11 @@ export function datastatQueryExpense<T = PageDTO<ExpenseStatDTO>>(options?: UseA
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -178,6 +188,11 @@ export function datastatQueryWorkOrder<T = PageDTO<WorkOrderStatDTO>>(options?: 
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -230,6 +245,11 @@ export function datastatQueryOther<T = PageDTO<OtherStatDTO>>(options?: UseAxios
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -294,6 +314,11 @@ export function datastatQueryReceipts<T = PageDTO<ReceiptsDTO>>(options?: UseAxi
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -362,6 +387,11 @@ export function datastatQueryReceiptsDetail<T = PageDTO<ReceiptsDetailDTO>>(opti
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -432,6 +462,11 @@ export function datastatQueryWorkOrderDetail<T = PageDTO<WorkOrderDTO>>(options?
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: {
+				pageIndex: 1,
+				pageSize: 10,
+				communityId: "",
+			},
 			data: {
 				pageIndex: 1,
 				pageSize: 10,
