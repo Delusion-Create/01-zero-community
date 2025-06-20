@@ -80,21 +80,8 @@ Object.keys(routerModulesPureAdmin).forEach((key) => {
 const cleanedAutoRoutes = disposalAutoRouter(autoRoutes);
 consola.warn(" 移除脏数据的 自动路由？ cleanedAutoRoutes = ", cleanedAutoRoutes);
 
-/** 排序后的 移除脏数据的 自动路由 */
-const rankCleanedAutoRoutes = formatTwoStageRoutes(
-	formatFlatteningRoutes(
-		buildHierarchyTree(
-			ascending(
-				// 拍平路由 先让路由拍平 然后让路由被排序一次
-				formatFlatteningRoutes(
-					// 不懂 照抄这一段
-					cleanedAutoRoutes.flat(Infinity),
-				),
-			),
-		),
-	),
-);
-consola.warn(` 排序后的 移除脏数据的 自动路由 rankCleanedAutoRoutes = `, rankCleanedAutoRoutes);
+sortRoutes(cleanedAutoRoutes);
+consola.warn(` 排序后的路由？ `, cleanedAutoRoutes);
 
 cleanedAutoRoutes.forEach((route) => {
 	routes.push(route);
