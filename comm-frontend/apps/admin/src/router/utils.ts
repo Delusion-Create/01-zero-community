@@ -374,7 +374,7 @@ function getTopMenu(tag = false): menuType {
  * 根据路由名称获取路由对象
  * @description 后期添加的函数 不是原框架的函数
  */
-function getRouteByName(name: RouteRecordName) {
+export function getRouteByName(name: RouteRecordName) {
 	if (!name) return null;
 
 	// 获取所有路由
@@ -390,7 +390,7 @@ function getRouteByName(name: RouteRecordName) {
  * 根据路由名称获取路由完整信息（包含meta等）
  * @description 后期添加的函数 不是原框架的函数
  */
-function getRouteInfoByName(name: RouteRecordName) {
+export function getRouteInfoByName(name: RouteRecordName) {
 	const route = getRouteByName(name);
 	if (!route) return null;
 
@@ -433,6 +433,4 @@ export {
 	formatTwoStageRoutes,
 	formatFlatteningRoutes,
 	filterNoPermissionTree,
-	getRouteByName,
-	getRouteInfoByName,
 };
