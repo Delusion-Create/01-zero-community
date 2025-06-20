@@ -132,6 +132,7 @@
 					"rank": 10100
 				},
 				"alias": [],
+				"redirect": "/setting-manage/organize-manage/org-info",
 				"id": 0,
 				"parentId": 2,
 				"pathList": [
@@ -235,6 +236,7 @@
 					"rank": 10200
 				},
 				"alias": [],
+				"redirect": "/setting-manage/system-manage/change-password",
 				"id": 1,
 				"parentId": 2,
 				"pathList": [
@@ -250,6 +252,7 @@
 			"rank": 10000
 		},
 		"alias": [],
+		"redirect": "/setting-manage/organize-manage",
 		"id": 2,
 		"parentId": null,
 		"pathList": [
@@ -321,6 +324,7 @@
 					"rank": 20100
 				},
 				"alias": [],
+				"redirect": "/dev-team/menu-manage/catalog",
 				"id": 0,
 				"parentId": 3,
 				"pathList": [
@@ -357,6 +361,7 @@
 					"rank": 20200
 				},
 				"alias": [],
+				"redirect": "/dev-team/cache-manage/refresh-cache",
 				"id": 1,
 				"parentId": 3,
 				"pathList": [
@@ -372,6 +377,7 @@
 			"rank": 20000
 		},
 		"alias": [],
+		"redirect": "/dev-team/menu-manage",
 		"id": 3,
 		"parentId": null,
 		"pathList": [
@@ -464,6 +470,7 @@
 					"rank": 30200
 				},
 				"alias": [],
+				"redirect": "/operation-team/data-manage/community-information",
 				"id": 0,
 				"parentId": 4,
 				"pathList": [
@@ -516,6 +523,7 @@
 					"rank": 30300
 				},
 				"alias": [],
+				"redirect": "/operation-team/merchant-manage/merchant-Info",
 				"id": 1,
 				"parentId": 4,
 				"pathList": [
@@ -585,6 +593,7 @@
 					"rank": 30400
 				},
 				"alias": [],
+				"redirect": "/operation-team/report-configuration/report-component",
 				"id": 2,
 				"parentId": 4,
 				"pathList": [
@@ -600,6 +609,7 @@
 			"rank": 30000
 		},
 		"alias": [],
+		"redirect": "/operation-team/data-manage",
 		"id": 4,
 		"parentId": null,
 		"pathList": [
@@ -781,6 +791,7 @@
 					"rank": 40100
 				},
 				"alias": [],
+				"redirect": "/property-manage/community-manage/my",
 				"id": 0,
 				"parentId": 5,
 				"pathList": [
@@ -1007,6 +1018,7 @@
 					"rank": 40200
 				},
 				"alias": [],
+				"redirect": "/property-manage/house-property-manage/house",
 				"id": 1,
 				"parentId": 5,
 				"pathList": [
@@ -1131,6 +1143,7 @@
 					"rank": 40300
 				},
 				"alias": [],
+				"redirect": "/property-manage/parking-manage/carport-apply",
 				"id": 2,
 				"parentId": 5,
 				"pathList": [
@@ -1234,6 +1247,7 @@
 					"rank": 40400
 				},
 				"alias": [],
+				"redirect": "/property-manage/contract-manage/change",
 				"id": 3,
 				"parentId": 5,
 				"pathList": [
@@ -1524,6 +1538,7 @@
 					"rank": 40500
 				},
 				"alias": [],
+				"redirect": "/property-manage/expense-manage/expense-item-setting",
 				"id": 4,
 				"parentId": 5,
 				"pathList": [
@@ -1661,6 +1676,7 @@
 					"rank": 40600
 				},
 				"alias": [],
+				"redirect": "/property-manage/repairs-manage/repairs-setting",
 				"id": 5,
 				"parentId": 5,
 				"pathList": [
@@ -1781,6 +1797,7 @@
 					"rank": 40700
 				},
 				"alias": [],
+				"redirect": "/property-manage/patrol-manage/item",
 				"id": 6,
 				"parentId": 5,
 				"pathList": [
@@ -2020,6 +2037,7 @@
 					"rank": 40800
 				},
 				"alias": [],
+				"redirect": "/property-manage/report-manage/expense-summary-table",
 				"id": 7,
 				"parentId": 5,
 				"pathList": [
@@ -2035,6 +2053,7 @@
 			"rank": 40000
 		},
 		"alias": [],
+		"redirect": "/property-manage/community-manage",
 		"id": 5,
 		"parentId": null,
 		"pathList": [
