@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "优惠申请",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.discountApply"),
 	},
 });
 

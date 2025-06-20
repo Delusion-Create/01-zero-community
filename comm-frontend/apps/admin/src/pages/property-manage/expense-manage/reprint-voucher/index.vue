@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "补打收据",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.reprintVoucher"),
 	},
 });
 

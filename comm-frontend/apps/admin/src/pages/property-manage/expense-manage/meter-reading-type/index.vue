@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "抄表类型",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.meterReadingType"),
 	},
 });
 

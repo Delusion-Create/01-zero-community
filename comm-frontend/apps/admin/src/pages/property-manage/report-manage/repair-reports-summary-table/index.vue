@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "报修汇总表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.repairReportsSummaryTable"),
 	},
 });
 // TODO:MAKAR's 报修汇总表

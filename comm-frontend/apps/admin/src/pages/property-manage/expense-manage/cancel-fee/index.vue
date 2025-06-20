@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "取消费用",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.cancelFee"),
 	},
 });
 

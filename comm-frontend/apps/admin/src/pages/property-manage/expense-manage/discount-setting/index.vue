@@ -4,6 +4,7 @@ definePage({
 	meta: {
 		title: "折扣设置",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.discountSetting"),
 	},
 });
 
