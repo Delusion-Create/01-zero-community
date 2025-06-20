@@ -1,3 +1,5 @@
+import { type RouteRecordRaw } from "vue-router";
+
 /**
  * 路由排序配置
  * @description
@@ -21,3 +23,76 @@ export type RoutesRankConfig = Record<
 	  }
 	| number
 >;
+
+/**
+ * 判断路由是否需要手动分配rank值
+ * @param routeInfo 路由信息
+ * @returns 是否需要手动分配rank
+ */
+function shouldAssignDefaultRank(routeInfo: any) {
+	const { name, path, meta } = routeInfo;
+	const isNameValid = name && typeof name === "string" && name.trim() !== "";
+	const isPathValid = path && typeof path === "string" && path !== "/";
+	const hasRank = meta?.rank && typeof meta.rank === "number";
+
+	// 如果路由有有效的name和path，但没有rank，则需要手动分配
+	return isNameValid && isPathValid && !hasRank;
+}
+
+/**
+ * 对树形路由 根据 meta.rank 配置，实现排序
+ * @description
+ * 几乎全部的页面，都会配置rank菜单排序 本函数实现菜单路由数据的排序
+ * 这是一个递归函数，会对多层嵌套的路由树进行深度排序
+ *
+ * 注意：此函数会直接修改传入的数组，不会创建新的数组副本
+ *
+ * 本函数是后续添加的 不是原框架的函数
+ */
+export function sortRoutes(autoRoutesParams: RouteRecordRaw[]): RouteRecordRaw[] {
+	if (!autoRoutesParams || !Array.isArray(autoRoutesParams)) {
+		console.warn("sortRoutes: autoRoutes must be an array");
+		return [];
+	}
+
+	// 递归排序函数 - 直接修改原数组
+	function sortRoutesRecursively(routeArray: RouteRecordRaw[]): void {
+		// 1. 为没有rank的路由分配默认rank值
+		routeArray.forEach((route, index) => {
+			if (shouldAssignDefaultRank(route)) {
+				// 确保meta对象存在
+				if (!route.meta) {
+					route.meta = {
+						title: (route.name as string) || "未命名路由",
+					};
+				}
+				// 分配默认rank值，从20000开始递增（避免与已配置的rank冲突）
+				route.meta.rank = 20000 + index;
+			}
+		});
+
+		// 2. 根据meta.rank进行排序 - 直接修改原数组
+		routeArray.sort((a, b) => {
+			const rankA = a?.meta?.rank ?? Number.MAX_SAFE_INTEGER;
+			const rankB = b?.meta?.rank ?? Number.MAX_SAFE_INTEGER;
+			return rankA - rankB;
+		});
+
+		// 3. 递归处理每个路由的children
+		routeArray.forEach((route) => {
+			if (route.children && Array.isArray(route.children) && route.children.length > 0) {
+				sortRoutesRecursively(route.children);
+			}
+		});
+	}
+
+	// 执行递归排序 - 直接修改传入的数组
+	sortRoutesRecursively(autoRoutesParams);
+
+	// 开发环境下输出排序结果
+	if (import.meta.env.DEV) {
+		console.log("🚀 路由排序完成:", autoRoutesParams);
+	}
+
+	return autoRoutesParams;
+}
