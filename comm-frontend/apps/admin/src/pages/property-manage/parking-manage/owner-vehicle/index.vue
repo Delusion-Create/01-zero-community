@@ -60,6 +60,12 @@ const buttons = [
 	{ text: "到期车辆" },
 ] as const;
 
+const activeIndex = ref(0); // 默认第一个激活
+
+function handleButtonClick(index: number) {
+	activeIndex.value = index;
+}
+
 /** 表格数据 */
 const tableData = ref<业主车辆_列表数据[]>(
 	Array(35)
@@ -385,7 +391,14 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		<div class="common-layout">
 			<el-container>
 				<el-aside width="120px">
-					<el-button class="leaseType" v-for="button in buttons" type="primary" color="#fff" text-color="#606060">
+					<el-button
+						v-for="(button, idx) in buttons"
+						:key="button.text"
+						class="leaseType"
+						:class="{ active: activeIndex === idx }"
+						type="default"
+						@click="handleButtonClick(idx)"
+					>
 						{{ button.text }}
 					</el-button>
 				</el-aside>
@@ -451,11 +464,28 @@ function openDialog({ mode, row }: OpenDialogParams) {
 .index-root {
 }
 .leaseType {
-	padding: 0;
+	// 如果不写margin，除第一个按钮以外的按钮右侧有一段无法显示
 	margin: 0;
 	width: 100%;
 	height: 60px;
 	border-radius: 0;
+	background: #fff;
 	color: var(--el-text-color-regular);
+	border: none;
+	transition:
+		background 0.2s,
+		color 0.2s;
+
+	// 暗黑模式下未激活
+	.dark & {
+		background: var(--el-menu-bg-color, #141414);
+		color: var(--el-text-color-regular);
+	}
+
+	// 激活状态
+	&.active {
+		background: var(--el-color-primary);
+		color: #fff;
+	}
 }
 </style>
