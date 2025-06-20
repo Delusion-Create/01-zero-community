@@ -315,7 +315,7 @@ describe("sortRoutes 函数测试", () => {
 			// 有rank的路由应该排在前面
 			expect(mixedRoutes[0].name).toBe("WithRank");
 			expect(mixedRoutes[1].name).toBe("NoRank");
-			expect(mixedRoutes[1].meta?.rank).toBe(20001); // 默认分配的rank
+			expect(mixedRoutes[1].meta?.rank).toBe(20000); // 默认分配的rank (第一个无rank路由，index=0，所以是20000+0=20000)
 		});
 
 		it("应该处理复杂的混合树形结构", () => {
