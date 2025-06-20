@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "巡检路线",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.patrolManage.path"),
 	},
 });
 import { ref, computed, watch } from "vue";

@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "发票抬头",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.invoiceTitle"),
 	},
 });
 

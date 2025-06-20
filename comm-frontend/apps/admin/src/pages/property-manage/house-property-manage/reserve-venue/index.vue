@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "场地预约",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.reserveVenue"),
 	},
 });
 
