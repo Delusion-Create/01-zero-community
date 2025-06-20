@@ -40,7 +40,7 @@ function shouldAssignDefaultRank(routeInfo: any) {
 }
 
 /**
- * 对树形路由 根据 meta.rank 配置，实现排序
+ * 对树形路由 根据 `meta.rank` 配置，实现排序
  * @description
  * 几乎全部的页面，都会配置rank菜单排序 本函数实现菜单路由数据的排序
  * 这是一个递归函数，会对多层嵌套的路由树进行深度排序
@@ -101,3 +101,8 @@ export function sortRoutes(autoRoutesParams: RouteRecordRaw[]): RouteRecordRaw[]
 
 	return autoRoutesParams;
 }
+
+/**
+ * 根据路由的 `meta.rank` 配置 实现重定向配置
+ */
+export function setRedirectByRank(autoRoutesParams: RouteRecordRaw[]) {}
