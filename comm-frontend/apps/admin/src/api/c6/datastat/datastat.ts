@@ -73,11 +73,6 @@ export function datastatQueryAccess<T = PageDTO<AccessStatDTO>>(options?: UseAxi
 				pageSize: 10,
 				communityId: "",
 			},
-			data: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
 		},
 		options,
 	});
@@ -128,11 +123,6 @@ export function datastatQueryExpense<T = PageDTO<ExpenseStatDTO>>(options?: UseA
 		config: {
 			method: "GET",
 			params: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
-			data: {
 				pageIndex: 1,
 				pageSize: 10,
 				communityId: "",
@@ -193,11 +183,6 @@ export function datastatQueryWorkOrder<T = PageDTO<WorkOrderStatDTO>>(options?: 
 				pageSize: 10,
 				communityId: "",
 			},
-			data: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
 		},
 		options,
 	});
@@ -246,11 +231,6 @@ export function datastatQueryOther<T = PageDTO<OtherStatDTO>>(options?: UseAxios
 		config: {
 			method: "GET",
 			params: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
-			data: {
 				pageIndex: 1,
 				pageSize: 10,
 				communityId: "",
@@ -319,11 +299,6 @@ export function datastatQueryReceipts<T = PageDTO<ReceiptsDTO>>(options?: UseAxi
 				pageSize: 10,
 				communityId: "",
 			},
-			data: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
 		},
 		options,
 	});
@@ -388,11 +363,6 @@ export function datastatQueryReceiptsDetail<T = PageDTO<ReceiptsDetailDTO>>(opti
 		config: {
 			method: "GET",
 			params: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
-			data: {
 				pageIndex: 1,
 				pageSize: 10,
 				communityId: "",
@@ -467,12 +437,7 @@ export function datastatQueryWorkOrderDetail<T = PageDTO<WorkOrderDTO>>(options?
 				pageSize: 10,
 				communityId: "",
 			},
-			data: {
-				pageIndex: 1,
-				pageSize: 10,
-				communityId: "",
-			},
 		},
 		options,
 	});
-} 
+}
