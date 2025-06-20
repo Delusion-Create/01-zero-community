@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "房屋装修",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.communityManage.houseDecoration"),
 	},
 });
 

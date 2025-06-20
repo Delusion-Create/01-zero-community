@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "报修回访",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.repairsManage.returnVisit"),
 	},
 });
 

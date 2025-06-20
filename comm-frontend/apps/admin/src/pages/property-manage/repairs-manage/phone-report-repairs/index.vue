@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "电话报修",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.repairsManage.phoneReportRepairs"),
 	},
 });
 

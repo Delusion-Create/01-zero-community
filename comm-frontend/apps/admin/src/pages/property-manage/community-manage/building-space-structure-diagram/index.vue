@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "楼栋结构图",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.communityManage.buildingSpaceStructureDiagram"),
 	},
 });
 

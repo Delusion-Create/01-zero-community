@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "业主成员",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.ownerMember"),
 	},
 });
 
