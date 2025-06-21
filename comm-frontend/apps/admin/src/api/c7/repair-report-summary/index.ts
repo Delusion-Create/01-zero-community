@@ -81,6 +81,7 @@ export function queryRepairReportSummary(params: RepairReportSummaryQueryParams)
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params,
 			data: params,
 		},
 	});
