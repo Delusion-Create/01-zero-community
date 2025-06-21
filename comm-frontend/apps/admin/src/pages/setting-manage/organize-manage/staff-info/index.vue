@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "员工信息",
 		icon: "f7:menu",
+		roles: ["物业团队", "运营团队"],
 		rank: getRouteRank("settingManage.organizeManage.staffInfo"),
 	},
 });
