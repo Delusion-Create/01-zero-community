@@ -14,6 +14,7 @@ export const RANK_ROUTE_KEYS = [
 	// devTeam 二级路由
 	"devTeam.menuManage",
 	"devTeam.cacheManage",
+	"devTeam.configManage",
 	// operationTeam 二级路由
 	"operationTeam.systemManage",
 	"operationTeam.dataManage",
@@ -48,6 +49,11 @@ export const RANK_ROUTE_KEYS = [
 	"devTeam.menuManage.item",
 	// devTeam.cacheManage 三级路由
 	"devTeam.cacheManage.refreshCache",
+	// devTeam.configManage 三级路由
+	"devTeam.configManage.type",
+	"devTeam.configManage.item",
+	"devTeam.configManage.dictionary",
+	"devTeam.configManage.center",
 	// operationTeam.systemManage 三级路由
 	"operationTeam.systemManage.changePassword",
 	"operationTeam.systemManage.systemConfig",

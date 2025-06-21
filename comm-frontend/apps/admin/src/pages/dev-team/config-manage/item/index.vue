@@ -4,7 +4,7 @@ definePage({
 		title: "配置项",
 		icon: "f7:menu",
 		roles: ["开发团队"],
-		rank: getRouteRank("devTeam.menuManage.item"),
+		rank: getRouteRank("devTeam.configManage.item"),
 	},
 });
 
