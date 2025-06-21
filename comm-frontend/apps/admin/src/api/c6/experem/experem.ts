@@ -71,10 +71,6 @@ export function queryPreExperemList(params?: PreExperemQueryParams) {
 				pageIndex: 1,
 				pageSize: 10,
 			},
-			data: params || {
-				pageIndex: 1,
-				pageSize: 10,
-			},
 		},
 	});
 }
@@ -146,7 +142,6 @@ export function queryOverExperemList(params: OverExperemQueryParams) {
 		config: {
 			method: "GET",
 			params: params,
-			data: params,
 		},
 	});
 }

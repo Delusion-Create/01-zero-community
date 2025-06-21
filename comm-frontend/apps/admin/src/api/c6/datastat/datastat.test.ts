@@ -33,12 +33,8 @@ describe("数据统计模块", () => {
 				startDate: "2025-05-01",
 				endDate: "2025-05-31",
 			};
-			const { execute } = datastatQueryAccess({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryAccess();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -61,12 +57,8 @@ describe("数据统计模块", () => {
 				endDate: "2025-05-31",
 				feeType: "物业费",
 			};
-			const { execute } = datastatQueryExpense({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryExpense();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -89,12 +81,8 @@ describe("数据统计模块", () => {
 				endDate: "2025-05-31",
 				workOrderType: "维修",
 			};
-			const { execute } = datastatQueryWorkOrder({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryWorkOrder();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -116,12 +104,8 @@ describe("数据统计模块", () => {
 				startDate: "2025-05-01",
 				endDate: "2025-05-31",
 			};
-			const { execute } = datastatQueryOther({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryOther();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -146,12 +130,8 @@ describe("数据统计模块", () => {
 				ownerName: "张三",
 				ownerPhone: "13800138000",
 			};
-			const { execute } = datastatQueryReceipts({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryReceipts();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -177,12 +157,8 @@ describe("数据统计模块", () => {
 				ownerName: "张三",
 				ownerPhone: "13800138000",
 			};
-			const { execute } = datastatQueryReceiptsDetail({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryReceiptsDetail();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
@@ -208,12 +184,8 @@ describe("数据统计模块", () => {
 				ownerName: "张三",
 				ownerPhone: "13800138000",
 			};
-			const { execute } = datastatQueryWorkOrderDetail({
-				config: {
-					data: params,
-				},
-			});
-			const res = await execute();
+			const { execute } = datastatQueryWorkOrderDetail();
+			const res = await execute({ params });
 			expect(res).toBeDefined();
 			// 根据实际返回数据结构进行断言
 		});
