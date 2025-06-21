@@ -1,6 +1,6 @@
 import { useRequest } from "@/composables/use-request";
-import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s";
-import type { UseAxiosOptionsJsonVO } from "@vueuse/integrations/useAxios";
+import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s/main";
+import type { UseAxiosOptionsJsonVO } from "@/composables/use-request/useRequestIn01s/tools";
 import type { JsonVO } from "@/composables/use-request/useRequestIn01s/types/JsonVO";
 
 /** 费用汇总表查询参数 */
@@ -119,6 +119,7 @@ export function expesumQuery<T = JsonVO<ExpeSumDTO>>(options?: UseAxiosOptionsJs
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {},
       data: {},
     },
     options,
@@ -134,6 +135,10 @@ export function expesumQueryBuildingRates<T = JsonVO<BuildingRatePageDTO>>(optio
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,
@@ -152,6 +157,10 @@ export function expesumQueryFeeItemRates<T = JsonVO<FeeItemRatePageDTO>>(options
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,
@@ -170,7 +179,9 @@ export function expesumExport<T = void>(options?: UseAxiosOptionsJsonVO<T>) {
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {},
       data: {},
+      responseType: "blob",
     },
     options,
   });

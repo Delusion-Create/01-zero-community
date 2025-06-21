@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "房屋装修",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.communityManage.houseDecoration"),
 	},
 });
 
@@ -320,7 +321,7 @@ const { gotoDetailPage } = useGotoDetailsPage();
 function gotoHouseDecorationPage(row: 房屋装修_列表数据) {
 	console.log("row", row);
 	gotoDetailPage({
-		name: "property-manage-house-property-manage--detail-page-owner-account-[id]",
+		name: "property-manage-community-manage--detail-page-house-decoration-[id]",
 		params: {
 			id: row.房屋,
 		},

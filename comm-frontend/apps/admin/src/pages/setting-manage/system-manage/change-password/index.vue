@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "修改密码",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.systemManage.changePassword"),
 	},
 });
 

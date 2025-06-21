@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "房屋收费",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.houseCharge"),
 	},
 });
 

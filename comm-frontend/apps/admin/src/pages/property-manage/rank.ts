@@ -66,7 +66,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 停车管理 */
 	parkingManage: {
-		rank: 20000,
+		rank: 300,
 		children: {
 			/** 车位申请 */
 			carportApply: 10,
@@ -81,7 +81,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 合同管理 */
 	contractManage: {
-		rank: 300,
+		rank: 400,
 		children: {
 			/** 合同类型 */
 			type: 10,
@@ -102,7 +102,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 费用管理 */
 	expenseManage: {
-		rank: 400,
+		rank: 500,
 		children: {
 			/** 费用项目设置 */
 			expenseItemSetting: 10,
@@ -156,7 +156,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 报修管理 */
 	repairsManage: {
-		rank: 500,
+		rank: 600,
 		children: {
 			/** 报修设置 */
 			repairsSetting: 10,
@@ -183,7 +183,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 巡检管理 */
 	patrolManage: {
-		rank: 600,
+		rank: 700,
 		children: {
 			/** 巡检项目 */
 			item: 10,
@@ -207,7 +207,7 @@ export const routesRank: RoutesRankConfig = {
 
 	/** 报表管理 */
 	reportManage: {
-		rank: 700,
+		rank: 800,
 		children: {
 			/** 数据统计 */
 			dataStatistics: 10,

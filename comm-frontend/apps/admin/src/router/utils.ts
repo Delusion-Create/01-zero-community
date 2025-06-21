@@ -61,6 +61,8 @@ function ascending(arr: any[]) {
 		}
 	});
 
+	consola.log(" 排序前的路由：", arr);
+
 	return arr.sort((a: { meta: { rank: number } }, b: { meta: { rank: number } }) => {
 		return a?.meta.rank - b?.meta.rank;
 	});
@@ -372,7 +374,7 @@ function getTopMenu(tag = false): menuType {
  * 根据路由名称获取路由对象
  * @description 后期添加的函数 不是原框架的函数
  */
-function getRouteByName(name: RouteRecordName) {
+export function getRouteByName(name: RouteRecordName) {
 	if (!name) return null;
 
 	// 获取所有路由
@@ -388,7 +390,7 @@ function getRouteByName(name: RouteRecordName) {
  * 根据路由名称获取路由完整信息（包含meta等）
  * @description 后期添加的函数 不是原框架的函数
  */
-function getRouteInfoByName(name: RouteRecordName) {
+export function getRouteInfoByName(name: RouteRecordName) {
 	const route = getRouteByName(name);
 	if (!route) return null;
 
@@ -414,6 +416,17 @@ export const errorRouteGlob = `./modules/**/error.ts`;
  */
 export const homeRouteGlob = `./modules/**/home.ts`;
 
+/** `详情页`标识字段 用于标记那些路由属于`详情页` */
+export const detailPageFlag = "-detail-page" as const;
+
+/**
+ * 当前路由是否是`详情页`路由？
+ * @description 根据路径中是否包含`-detail-page`标识来判断
+ */
+export function isRoutePathDetailPage(path: string) {
+	return path.includes(detailPageFlag);
+}
+
 export {
 	hasAuth,
 	getAuths,
@@ -431,6 +444,4 @@ export {
 	formatTwoStageRoutes,
 	formatFlatteningRoutes,
 	filterNoPermissionTree,
-	getRouteByName,
-	getRouteInfoByName,
 };

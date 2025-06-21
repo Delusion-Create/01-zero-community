@@ -45,6 +45,7 @@ export function exportOverExperem(params: OverExperemExportParams) {
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params,
 			data: params,
 			responseType: "blob",
 		},
@@ -61,6 +62,7 @@ export function exportPreExperem(params: PreExperemExportParams) {
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params,
 			data: params,
 			responseType: "blob",
 		},

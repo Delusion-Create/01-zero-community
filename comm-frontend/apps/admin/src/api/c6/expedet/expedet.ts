@@ -1,6 +1,6 @@
 import { useRequest } from "@/composables/use-request";
 import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s/main";
-import type { UseAxiosOptionsJsonVO } from "@vueuse/integrations/useAxios";
+import type { UseAxiosOptionsJsonVO } from "@/composables/use-request/useRequestIn01s/tools";
 import type { PageDTO } from "@/composables/use-request/useRequestIn01s/types/PageDTO";
 
 // ==================== 业主明细查询 ====================
@@ -69,6 +69,10 @@ export function queryOwnerDetail<T = OwnerExpedetDTO>(options?: UseAxiosOptionsJ
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,
@@ -144,6 +148,10 @@ export function queryBuildingDetail<T = BuildingExpedetDTO>(options?: UseAxiosOp
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,
@@ -219,6 +227,10 @@ export function queryContractDetail<T = ContractExpedetDTO>(options?: UseAxiosOp
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,
@@ -294,6 +306,10 @@ export function queryCarDetail<T = CarExpedetDTO>(options?: UseAxiosOptionsJsonV
     httpParamWay: "query",
     config: {
       method: "GET",
+      params: {
+        pageIndex: 1,
+        pageSize: 10,
+      },
       data: {
         pageIndex: 1,
         pageSize: 10,

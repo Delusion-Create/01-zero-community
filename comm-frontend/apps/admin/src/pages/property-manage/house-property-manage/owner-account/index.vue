@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "业主账户",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.ownerAccount"),
 	},
 });
 

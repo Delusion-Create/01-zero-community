@@ -141,3 +141,20 @@ export const hasPerms = (value: string | Array<string>): boolean => {
 	const isAuths = isString(value) ? permissions.includes(value) : isIncludeAllChildren(value, permissions);
 	return isAuths ? true : false;
 };
+
+/**
+ * 设置用户的角色
+ * @description
+ * 这不是框架自带的函数 是后面增加的
+ *
+ * 主要用于实现前端层面的用户信息设置
+ */
+export function setUserRoles(roles: string[]) {
+	useUserStoreHook().SET_ROLES(roles);
+	storageLocal().setItem(userKey, {
+		// 先无条件的获取现有的数据
+		...storageLocal().getItem<DataInfo<number>>(userKey),
+		// 在用新的角色覆盖
+		roles,
+	});
+}

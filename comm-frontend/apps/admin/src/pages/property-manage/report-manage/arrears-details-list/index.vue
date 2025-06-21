@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "欠费明细表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.arrearsDetailsList"),
 	},
 });
 

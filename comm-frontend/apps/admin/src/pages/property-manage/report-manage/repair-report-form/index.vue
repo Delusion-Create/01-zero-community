@@ -4,6 +4,7 @@ definePage({
 	meta: {
 		title: "报修报表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.repairReportForm"),
 	},
 });
 // 定义要显示的组件

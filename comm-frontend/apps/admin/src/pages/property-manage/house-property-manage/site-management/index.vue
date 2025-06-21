@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "场地管理",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.siteManagement"),
 	},
 });
 

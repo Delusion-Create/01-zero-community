@@ -4,6 +4,7 @@ definePage({
 	meta: {
 		title: "水电抄表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.waterAndElectricityMeterReading"),
 	},
 });
 

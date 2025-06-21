@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "巡检点",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.patrolManage.point"),
 	},
 });
 

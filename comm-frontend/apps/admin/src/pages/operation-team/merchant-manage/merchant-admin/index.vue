@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "商户管理员",
 		icon: "f7:menu",
+		rank: getRouteRank("operationTeam.merchantManage.merchantAdmin"),
 	},
 });
 

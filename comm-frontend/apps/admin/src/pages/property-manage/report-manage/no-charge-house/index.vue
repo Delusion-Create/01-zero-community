@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "未收费房屋",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.noChargeHouse"),
 	},
 });
 

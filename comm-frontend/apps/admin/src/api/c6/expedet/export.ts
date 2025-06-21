@@ -54,10 +54,15 @@ export function exportOwnerFeeDetaile(params?: OwnerFeeDetaileExportParams) {
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params || {
+				pageIndex: 1,
+				pageSize: 10,
+			},
 			data: params || {
 				pageIndex: 1,
 				pageSize: 10,
 			},
+			responseType: "blob",
 		},
 	});
 }
@@ -72,10 +77,15 @@ export function exportContractFeeDetaile(params?: ContractFeeDetaileExportParams
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params || {
+				pageIndex: 1,
+				pageSize: 10,
+			},
 			data: params || {
 				pageIndex: 1,
 				pageSize: 10,
 			},
+			responseType: "blob",
 		},
 	});
 }
@@ -90,10 +100,15 @@ export function exportBuildingFeeDetaile(params?: BuildingFeeDetaileExportParams
 		httpParamWay: "query",
 		config: {
 			method: "GET",
+			params: params || {
+				pageIndex: 1,
+				pageSize: 10,
+			},
 			data: params || {
 				pageIndex: 1,
 				pageSize: 10,
 			},
+			responseType: "blob",
 		},
 	});
 } 

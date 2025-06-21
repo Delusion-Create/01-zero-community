@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "欠费信息",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.overduePaymentInformation"),
 	},
 });
 

@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "数据统计",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.dataStatistics"),
 	},
 });
 

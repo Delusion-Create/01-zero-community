@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "车辆收费",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.vehicleCharge"),
 	},
 });
 

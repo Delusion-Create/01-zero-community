@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "业委会",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.housePropertyManage.ownersCommittee"),
 	},
 });
 
