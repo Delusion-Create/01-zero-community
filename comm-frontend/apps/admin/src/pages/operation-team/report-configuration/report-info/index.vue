@@ -4,6 +4,7 @@ definePage({
 		title: "报表信息",
 		icon: "f7:menu",
 		roles: ["开发团队"],
+		rank: getRouteRank("operationTeam.reportConfiguration.reportInfo"),
 	},
 });
 
