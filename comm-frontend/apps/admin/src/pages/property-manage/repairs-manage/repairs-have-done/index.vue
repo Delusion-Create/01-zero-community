@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "报修已办",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.repairsManage.repairsHaveDone"),
 	},
 });
 

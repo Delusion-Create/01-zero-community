@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "业主车辆",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.parkingManage.ownerVehicle"),
 	},
 });
 

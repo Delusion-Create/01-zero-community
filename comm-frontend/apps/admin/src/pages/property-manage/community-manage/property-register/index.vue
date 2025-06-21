@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "产权登记",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.communityManage.propertyRegister"),
 	},
 });
 

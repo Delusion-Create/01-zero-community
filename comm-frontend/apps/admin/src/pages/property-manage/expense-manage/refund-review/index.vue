@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "退费审核",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.refundReview"),
 	},
 });
 

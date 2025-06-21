@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "合同类型",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.contractManage.type"),
 	},
 });
 

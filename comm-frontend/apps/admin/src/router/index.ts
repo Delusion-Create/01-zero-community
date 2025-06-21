@@ -72,13 +72,16 @@ Object.keys(routerModulesPureAdmin).forEach((key) => {
 });
 
 /** 扁平化的 自动路由 */
-const flattenAutoRoutes = formatFlatteningRoutes(buildHierarchyTree(ascending(autoRoutes.flat(Infinity))));
+// const flattenAutoRoutes = formatFlatteningRoutes(buildHierarchyTree(ascending(autoRoutes.flat(Infinity))));
 // consola.warn(" 经过系统函数处理过的 扁平的自动路由？ flattenAutoRoutes = ", flattenAutoRoutes);
 
-/** 整理后的 自动路由 */
+/** 移除脏数据的 自动路由 */
 // @ts-ignore
 const cleanedAutoRoutes = disposalAutoRouter(autoRoutes);
-consola.warn(" 经过处理过的 自动路由？ cleanedAutoRoutes = ", cleanedAutoRoutes);
+consola.warn(" 移除脏数据的 自动路由？ cleanedAutoRoutes = ", cleanedAutoRoutes);
+
+sortRoutes(cleanedAutoRoutes);
+consola.warn(` 排序后的路由？ `, cleanedAutoRoutes);
 
 cleanedAutoRoutes.forEach((route) => {
 	routes.push(route);

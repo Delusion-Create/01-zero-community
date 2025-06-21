@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "排班表",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.organizeManage.workingSchedule"),
 	},
 });
 

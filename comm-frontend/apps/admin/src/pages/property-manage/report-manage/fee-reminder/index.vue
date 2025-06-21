@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "费用提醒",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.feeReminder"),
 	},
 });
 

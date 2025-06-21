@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "押金报表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.depositReport"),
 	},
 });
 import { ref, computed, watch } from "vue";

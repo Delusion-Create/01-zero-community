@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "费用项设置",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.expenseItemSetting"),
 	},
 });
 

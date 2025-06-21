@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "费用汇总表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.expenseManage.expenseSummaryTable"),
 	},
 });
 

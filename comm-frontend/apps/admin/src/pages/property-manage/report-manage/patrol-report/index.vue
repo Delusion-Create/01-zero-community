@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "巡检报表",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.patrolReport"),
 	},
 });
 // TODO:MAKAR's 巡检报表

@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "小区公示",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.communityManage.notice"),
 	},
 });
 

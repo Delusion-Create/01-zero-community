@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "报表组",
 		icon: "f7:menu",
+		rank: getRouteRank("operationTeam.reportConfiguration.reportGroup"),
 	},
 });
 

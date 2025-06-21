@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "欠费分析",
 		icon: "f7:menu",
+		rank: getRouteRank("propertyManage.reportManage.outstandingFeesAnalysis"),
 	},
 });
 // TODO:这里的表格数据没有跟随页面的变化而变化，需要优化OR直接使用GET请求

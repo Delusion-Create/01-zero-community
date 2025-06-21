@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "注册协议",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.systemManage.registerProtocol"),
 	},
 });
 
