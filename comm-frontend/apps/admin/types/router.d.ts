@@ -16,6 +16,9 @@ type LayoutEnums = // 默认布局
 		// 简单布局
 		| "simple";
 
+const userRoles = ["开发团队", "物业团队", "运营团队", "组织员工"] as const;
+type UserRoles = (typeof userRoles)[number];
+
 declare global {
 	interface ToRouteType extends RouteLocationNormalized {
 		meta: CustomizeRouteMeta;
@@ -36,8 +39,17 @@ declare global {
 		showLink?: boolean;
 		/** 是否显示父级菜单 `可选` */
 		showParent?: boolean;
-		/** 页面级别权限设置 `可选` */
-		roles?: Array<string>;
+		/**
+		 * 页面级别权限设置 `可选`
+		 * @description
+		 * 在本项目内 角色被固定为以下几个固定值 且为中文
+		 * - 开发团队
+		 * - 物业团队
+		 * - 运营团队
+		 * - 组织员工
+		 */
+		// roles?: Array<string>;
+		roles?: UserRoles[];
 		/** 按钮级别权限设置 `可选` */
 		auths?: Array<string>;
 		/** 路由组件缓存（开启 `true`、关闭 `false`）`可选` */

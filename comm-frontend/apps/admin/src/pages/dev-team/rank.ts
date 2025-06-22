@@ -24,4 +24,22 @@ export const routesRank: RoutesRankConfig = {
 			refreshCache: 10,
 		},
 	},
+
+	/** 配置管理 */
+	configManage: {
+		rank: 300,
+		children: {
+			/** 配置项 */
+			item: 10,
+
+			/** 配置中心 */
+			center: 20,
+
+			/** 字典类型 */
+			type: 30,
+
+			/** 字典 */
+			dictionary: 40,
+		},
+	},
 };

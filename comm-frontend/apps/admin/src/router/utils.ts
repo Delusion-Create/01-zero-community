@@ -416,6 +416,17 @@ export const errorRouteGlob = `./modules/**/error.ts`;
  */
 export const homeRouteGlob = `./modules/**/home.ts`;
 
+/** `详情页`标识字段 用于标记那些路由属于`详情页` */
+export const detailPageFlag = "-detail-page" as const;
+
+/**
+ * 当前路由是否是`详情页`路由？
+ * @description 根据路径中是否包含`-detail-page`标识来判断
+ */
+export function isRoutePathDetailPage(path: string) {
+	return path.includes(detailPageFlag);
+}
+
 export {
 	hasAuth,
 	getAuths,

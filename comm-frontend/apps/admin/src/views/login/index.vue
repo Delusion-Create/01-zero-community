@@ -168,6 +168,8 @@ async function onLogin(formEl: FormInstance | undefined) {
 					})
 					.then(() => {
 						// TODO: 对接获取菜单的接口 并存储菜单
+						// TODO: 模拟设置用户角色
+						setUserRoles(["开发团队", "物业团队", "运营团队", "组织员工"]);
 					})
 					.then(async () => {
 						// TODO: 对接获取菜单的接口 并存储菜单

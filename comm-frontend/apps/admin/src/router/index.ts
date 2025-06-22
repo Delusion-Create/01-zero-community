@@ -80,8 +80,11 @@ Object.keys(routerModulesPureAdmin).forEach((key) => {
 const cleanedAutoRoutes = disposalAutoRouter(autoRoutes);
 consola.warn(" 移除脏数据的 自动路由？ cleanedAutoRoutes = ", cleanedAutoRoutes);
 
+// 对自动路由进行排序
 sortRoutes(cleanedAutoRoutes);
-consola.warn(` 排序后的路由？ `, cleanedAutoRoutes);
+// 对自动路由进行重定向设置
+setRedirectByRank(cleanedAutoRoutes);
+consola.warn(` 排序、且设置重定向的路由？ `, cleanedAutoRoutes);
 
 cleanedAutoRoutes.forEach((route) => {
 	routes.push(route);

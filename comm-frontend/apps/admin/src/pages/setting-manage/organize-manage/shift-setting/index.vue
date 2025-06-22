@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "班次设置",
 		icon: "f7:menu",
+		rank: getRouteRank("settingManage.organizeManage.shiftSetting"),
 	},
 });
 

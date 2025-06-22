@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "菜单项",
 		icon: "f7:menu",
+		roles: ["开发团队"],
 		rank: getRouteRank("devTeam.menuManage.item"),
 	},
 });

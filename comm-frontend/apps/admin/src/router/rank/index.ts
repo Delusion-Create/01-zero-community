@@ -1,4 +1,5 @@
 import { type RouteRecordRaw } from "vue-router";
+import { isRoutePathDetailPage } from "@/router/utils";
 
 /**
  * 路由排序配置
@@ -40,7 +41,7 @@ function shouldAssignDefaultRank(routeInfo: any) {
 }
 
 /**
- * 对树形路由 根据 meta.rank 配置，实现排序
+ * 对树形路由 根据 `meta.rank` 配置，实现排序
  * @description
  * 几乎全部的页面，都会配置rank菜单排序 本函数实现菜单路由数据的排序
  * 这是一个递归函数，会对多层嵌套的路由树进行深度排序
@@ -100,4 +101,62 @@ export function sortRoutes(autoRoutesParams: RouteRecordRaw[]): RouteRecordRaw[]
 	}
 
 	return autoRoutesParams;
+}
+
+/**
+ * 根据路由的 `meta.rank` 配置 实现重定向配置
+ * @description
+ * 递归遍历路由数组，为每个父路由设置重定向到第一个非详情页的子路由
+ *
+ * 核心逻辑：
+ * 1. 递归遍历传递进来的路由数组
+ * 2. 使用 isRoutePathDetailPage 判断当前路由是否是详情页，如果是则跳过处理
+ * 3. 获取当前路由的子路由，如果没有子路由则结束递归
+ * 4. 找到第一个非详情页的子路由，设置为当前路由的 redirect
+ * 5. 递归处理子路由
+ *
+ * @param autoRoutesParams 已排序的路由数组
+ */
+export function setRedirectByRank(autoRoutesParams: RouteRecordRaw[]) {
+	/**
+	 * 递归处理路由重定向设置
+	 * @param routes 当前层级的路由数组
+	 */
+	function processRoutes(routes: RouteRecordRaw[]): void {
+		for (const route of routes) {
+			// 1. 判断当前路由是否是详情页
+			if (route.path && isRoutePathDetailPage(route.path)) {
+				// 如果是详情页，跳过处理
+				continue;
+			}
+
+			// 2. 获取当前路由的子路由
+			if (!route.children || !Array.isArray(route.children) || route.children.length === 0) {
+				// 如果没有子路由，结束本次递归
+				continue;
+			}
+
+			// 3. 找到第一个非详情页的子路由
+			let targetChildRoute: RouteRecordRaw | null = null;
+
+			for (const childRoute of route.children) {
+				if (!childRoute.path || !isRoutePathDetailPage(childRoute.path)) {
+					// 找到第一个非详情页的子路由
+					targetChildRoute = childRoute;
+					break;
+				}
+			}
+
+			// 4. 如果找到了合适的子路由，设置重定向
+			if (targetChildRoute && targetChildRoute.path) {
+				route.redirect = targetChildRoute.path;
+			}
+
+			// 5. 递归处理子路由
+			processRoutes(route.children);
+		}
+	}
+
+	// 开始递归处理
+	processRoutes(autoRoutesParams);
 }
