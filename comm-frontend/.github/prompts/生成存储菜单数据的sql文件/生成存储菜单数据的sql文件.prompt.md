@@ -56,10 +56,21 @@
 - url 即路由的 path
 - is_show 默认为写死的 Y
 - create_time 默认为现在。每一个 create_time 之间都间隔一秒。
-- status_cd 默认为数值的 0。
+- status_cd 默认为**数值**的 0。
 - priv_id 默认为 NULL
 
 ## m_menu_group (菜单组)
+
+- g_id 使用 uuid 生成
+- name 路由名称
+- icon 即 meta.icon
+- label 路由名称
+- seq 即 meta.rank
+- description 路由名称
+- create_time 默认为现在。每一个 create_time 之间都间隔一秒。
+- status_cd 默认为**字符串**的 0。
+- group_type 默认写死为 P_WEB
+- store_type 即角色信息。请根据上述的角色信息表做对应的翻译转换。
 
 ## m_menu (菜单项)
 
