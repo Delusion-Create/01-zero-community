@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "欠费催缴",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 		rank: getRouteRank("propertyManage.expenseManage.reminderForOverduePayments"),
 	},
 });

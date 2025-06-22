@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "合同收费",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 		rank: getRouteRank("propertyManage.expenseManage.contracteCharge"),
 	},
 });
