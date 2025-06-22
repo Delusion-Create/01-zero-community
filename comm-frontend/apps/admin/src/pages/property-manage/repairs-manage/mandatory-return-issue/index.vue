@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "强制回单",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 		rank: getRouteRank("propertyManage.repairsManage.mandatoryReturnIssue"),
 	},
 });
