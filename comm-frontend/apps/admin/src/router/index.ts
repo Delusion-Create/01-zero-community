@@ -71,10 +71,6 @@ Object.keys(routerModulesPureAdmin).forEach((key) => {
 	routes.push(routerModulesPureAdmin[key].default);
 });
 
-/** 扁平化的 自动路由 */
-// const flattenAutoRoutes = formatFlatteningRoutes(buildHierarchyTree(ascending(autoRoutes.flat(Infinity))));
-// consola.warn(" 经过系统函数处理过的 扁平的自动路由？ flattenAutoRoutes = ", flattenAutoRoutes);
-
 /** 移除脏数据的 自动路由 */
 // @ts-ignore
 const cleanedAutoRoutes = disposalAutoRouter(autoRoutes);
@@ -85,6 +81,10 @@ sortRoutes(cleanedAutoRoutes);
 // 对自动路由进行重定向设置
 setRedirectByRank(cleanedAutoRoutes);
 consola.warn(` 排序、且设置重定向的路由？ `, cleanedAutoRoutes);
+
+/** 扁平化的 自动路由 用于测试 */
+const flattenAutoRoutesForTest = formatFlatteningRoutes(ascending(cleanedAutoRoutes.flat(Infinity)));
+consola.warn(` 经过系统函数处理过的 扁平的自动路由？ flattenAutoRoutes = `, flattenAutoRoutesForTest);
 
 cleanedAutoRoutes.forEach((route) => {
 	routes.push(route);
