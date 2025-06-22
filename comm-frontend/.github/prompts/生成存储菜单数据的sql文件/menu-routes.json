@@ -1418,6 +1418,9 @@
 						"meta": {
 							"title": "合同变更",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20000
 						},
 						"alias": [],
@@ -1435,6 +1438,9 @@
 						"meta": {
 							"title": "起草合同",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20001
 						},
 						"alias": [],
@@ -1452,6 +1458,9 @@
 						"meta": {
 							"title": "到期合同",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20002
 						},
 						"alias": [],
@@ -1469,6 +1478,9 @@
 						"meta": {
 							"title": "合同甲方",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20003
 						},
 						"alias": [],
@@ -1486,6 +1498,9 @@
 						"meta": {
 							"title": "合同类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40410
 						},
 						"alias": [],
@@ -1502,6 +1517,9 @@
 				"meta": {
 					"title": "合同管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40400
 				},
 				"alias": [],
@@ -1522,6 +1540,9 @@
 						"meta": {
 							"title": "费用项设置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40510
 						},
 						"alias": [],
@@ -1539,6 +1560,9 @@
 						"meta": {
 							"title": "抄表类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40515
 						},
 						"alias": [],
@@ -1556,6 +1580,9 @@
 						"meta": {
 							"title": "水电抄表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40520
 						},
 						"alias": [],
@@ -1573,6 +1600,9 @@
 						"meta": {
 							"title": "折扣设置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40525
 						},
 						"alias": [],
@@ -1590,6 +1620,9 @@
 						"meta": {
 							"title": "房屋收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40530
 						},
 						"alias": [],
@@ -1607,6 +1640,9 @@
 						"meta": {
 							"title": "车辆收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40535
 						},
 						"alias": [],
@@ -1624,6 +1660,9 @@
 						"meta": {
 							"title": "合同收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40540
 						},
 						"alias": [],
@@ -1641,6 +1680,9 @@
 						"meta": {
 							"title": "优惠类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40545
 						},
 						"alias": [],
@@ -1658,6 +1700,9 @@
 						"meta": {
 							"title": "优惠申请",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40550
 						},
 						"alias": [],
@@ -1675,6 +1720,9 @@
 						"meta": {
 							"title": "补打收据",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40555
 						},
 						"alias": [],
@@ -1692,6 +1740,9 @@
 						"meta": {
 							"title": "缴费审核",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40560
 						},
 						"alias": [],
@@ -1709,6 +1760,9 @@
 						"meta": {
 							"title": "退费审核",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40565
 						},
 						"alias": [],
@@ -1726,6 +1780,9 @@
 						"meta": {
 							"title": "取消费用",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40570
 						},
 						"alias": [],
@@ -1743,6 +1800,9 @@
 						"meta": {
 							"title": "欠费信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40575
 						},
 						"alias": [],
@@ -1760,6 +1820,9 @@
 						"meta": {
 							"title": "欠费催缴",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40580
 						},
 						"alias": [],
@@ -1777,6 +1840,9 @@
 						"meta": {
 							"title": "费用汇总表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40585
 						},
 						"alias": [],
@@ -1793,6 +1859,9 @@
 				"meta": {
 					"title": "费用管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40500
 				},
 				"alias": [],
