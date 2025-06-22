@@ -65,11 +65,11 @@
 | 运营团队 |    800900000003    |
 | 组织员工 |    800900000004    |
 
-这些数据来自于 meta.roles 数组。
+这些数据来自于 `meta.roles` 数组。
 
 ### 多角色的路由生成多条数据库记录
 
-如果有一个路由，配置了允许多个
+如果有一个路由，其 meta.roles 配置了多个角色数据，那么就生成多条数据库记录。
 
 ## m_menu_catalog (菜单目录)
 
@@ -78,10 +78,10 @@
 按照以下要求，对应各个表字段。
 
 - ca_id 使用 uuid 生成
-- name 路由名称
+- name 即 meta.title
 - icon 即 meta.icon
 - seq 即 meta.rank
-- store_type 即角色信息。请根据上述的角色信息表做对应的翻译转换。
+- store_type 即角色信息 meta.roles。请根据上述的角色信息表做对应的翻译转换。
 - url 即路由的 path
 - is_show 默认为写死的 Y
 - create_time 默认为现在。每一个 create_time 之间都间隔一秒。
@@ -91,18 +91,33 @@
 ## m_menu_group (菜单组)
 
 - g_id 使用 uuid 生成
-- name 路由名称
+- name 即 meta.title
 - icon 即 meta.icon
-- label 路由名称
+- label 即 meta.title
 - seq 即 meta.rank
-- description 路由名称
+- description 即 meta.title
 - create_time 默认为现在。每一个 create_time 之间都间隔一秒。
 - status_cd 默认为**字符串**的 0。
 - group_type 默认写死为 P_WEB
-- store_type 即角色信息。请根据上述的角色信息表做对应的翻译转换。
+- store_type 即角色信息 meta.roles。请根据上述的角色信息表做对应的翻译转换。
 
 ## m_menu (菜单项)
 
+- m_id 使用 uuid 生成
+- name 即 meta.title
+- g_id 即 对应父级路由的 g_id。
+- url 即路由的 path
+- seq 即 meta.rank
+- p_id 使用 uuid 生成
+- description 即 meta.title
+- create_time 默认为现在。每一个 create_time 之间都间隔一秒。
+- status_cd 默认为**字符串**的 0。
+- is_show 默认为写死的 Y
+
 ## p_privilege (权限)
 
+不予生成。
+
 ## m_menu_group_catalog (菜单组目录关联)
+
+不予生成。
