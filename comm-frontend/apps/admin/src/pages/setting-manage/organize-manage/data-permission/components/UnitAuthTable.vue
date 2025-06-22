@@ -1,0 +1,142 @@
+<script lang="ts" setup>
+import { ref, computed } from "vue";
+import { transformI18n } from "@/plugins/i18n";
+import { type 单元授权_列表数据, type 单元授权_列表查询_VO, unitAuthTableData } from "../test-data";
+
+/** 表格数据 */
+const tableData = ref<单元授权_列表数据[]>(unitAuthTableData);
+
+/** 表格列配置 */
+const columns = ref<TableColumnList>([
+	{
+		label: "楼栋",
+		prop: "楼栋",
+		width: 200,
+	},
+	{
+		label: "单元",
+		prop: "单元",
+		width: 200,
+	},
+	{
+		headerRenderer: () => transformI18n($t("common.table.operation")),
+		minWidth: 200,
+		fixed: "right",
+		slot: "operation",
+	},
+]);
+
+/** 分页配置 */
+const pagination = ref<PaginationProps>({
+	...defaultPagination,
+	pageSize: 10,
+	currentPage: 1,
+	total: tableData.value.length,
+});
+
+/** 处理页数变化 */
+async function handlePageSizeChange(pageSize: number) {
+	pagination.value.pageSize = pageSize;
+}
+
+/** 处理页码变化 */
+async function handleCurrentPageChange(currentPage: number) {
+	pagination.value.currentPage = currentPage;
+}
+
+/** 表格组件配置 */
+const pureTableProps = ref<PureTableProps>({
+	...defaultPureTableProps,
+	data: tableData.value,
+	columns: [],
+	pagination: pagination.value,
+});
+
+/** 表格操作栏组件配置 */
+const pureTableBarProps = ref<PureTableBarProps>({
+	title: "单元授权",
+	columns: columns.value,
+});
+
+/** 表格搜索栏双向绑定的变量 */
+const plusSearchModelRef: FieldValues & 单元授权_列表查询_VO = {
+	员工姓名: "",
+	员工手机号: "",
+};
+
+/** 表格搜索栏重置功能用的默认数据 */
+const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
+
+/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
+const plusSearchModel = ref(plusSearchModelRef);
+
+/** 表格搜索栏组件表单配置 */
+const plusSearchColumns = computed<PlusColumn[]>(() => [
+	{
+		label: "请填写员工名称",
+		prop: "员工姓名",
+		valueType: "input",
+	},
+	{
+		label: "请填写员工手机号",
+		prop: "员工手机号",
+		valueType: "input",
+	},
+]);
+
+/** 表格搜索栏组件配置 */
+const plusSearchProps = ref<PlusSearchProps>({
+	defaultValues: plusSearchDefaultValues,
+	columns: [],
+	labelWidth: 140,
+	labelPosition: "right",
+	showNumber: 2,
+});
+
+async function handleReSearch() {
+	console.log("重新搜索");
+}
+
+async function handleSearch() {
+	console.log("搜索");
+}
+
+/** 删除操作 */
+function handleDelete(row: 单元授权_列表数据) {
+	console.log("删除单元授权", row);
+}
+</script>
+
+<template>
+	<section class="unit-auth-table-root">
+		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+			<template #buttons>
+				<ElButton type="primary">
+					{{ transformI18n($t("common.buttons.add")) }}
+				</ElButton>
+			</template>
+
+			<template #default="{ size, dynamicColumns }">
+				<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+				<PureTable
+					:="pureTableProps"
+					:columns="dynamicColumns"
+					:size="size"
+					@page-size-change="handlePageSizeChange"
+					@page-current-change="handleCurrentPageChange"
+				>
+					<template #operation="{ row }">
+						<ElButton type="danger" @click="handleDelete(row)"> 删除 </ElButton>
+					</template>
+				</PureTable>
+			</template>
+		</PureTableBar>
+	</section>
+</template>
+
+<style lang="scss" scoped>
+.unit-auth-table-root {
+}
+</style>
