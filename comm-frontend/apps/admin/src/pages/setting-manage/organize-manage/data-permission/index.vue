@@ -66,17 +66,19 @@ function handleTabClick(tab: any) {
 				</div>
 
 				<div class="list-content">
-					<div class="data-permission-list">
-						<div
-							v-for="item in dataPermissionList"
-							:key="item.编号"
-							class="list-item"
-							:class="{ active: selectedItem.编号 === item.编号 }"
-							@click="handleItemClick(item)"
-						>
-							<span class="item-label">{{ item.名称 }}</span>
+					<ElScrollbar class="scrollbar-wrapper">
+						<div class="data-permission-list">
+							<div
+								v-for="item in dataPermissionList"
+								:key="item.编号"
+								class="list-item"
+								:class="{ active: selectedItem.编号 === item.编号 }"
+								@click="handleItemClick(item)"
+							>
+								<span class="item-label">{{ item.名称 }}</span>
+							</div>
 						</div>
-					</div>
+					</ElScrollbar>
 				</div>
 			</div>
 
@@ -106,7 +108,9 @@ function handleTabClick(tab: any) {
 
 <style lang="scss" scoped>
 .index-root {
-	height: 100%;
+	// 待优化 高度计算 使用统一的工具实现页面高度计算 避免滚动组件撑开页面高度
+	height: calc(100vh - 140px);
+	overflow: hidden;
 
 	.data-permission-container {
 		display: flex;
@@ -115,16 +119,19 @@ function handleTabClick(tab: any) {
 
 		.left-tree-panel {
 			width: 280px;
+			height: 100%;
+			max-height: 100%;
 			display: flex;
 			flex-direction: column;
 			background: var(--el-bg-color);
 			border: 1px solid var(--el-border-color);
 			border-radius: 6px;
 			box-shadow: var(--el-box-shadow-light);
+			overflow: hidden;
 
 			.tree-header {
+				flex-shrink: 0;
 				padding: 16px;
-				border-bottom: 1px solid var(--el-border-color-lighter);
 
 				.tree-actions {
 					display: flex;
@@ -134,8 +141,17 @@ function handleTabClick(tab: any) {
 
 			.list-content {
 				flex: 1;
-				padding: 0 16px 16px;
-				overflow: auto;
+				min-height: 0;
+				overflow: hidden;
+
+				.scrollbar-wrapper {
+					height: 100%;
+					padding: 0 16px;
+
+					:deep(.el-scrollbar__view) {
+						padding-bottom: 16px;
+					}
+				}
 
 				.data-permission-list {
 					.list-item {
