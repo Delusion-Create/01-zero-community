@@ -8,11 +8,13 @@ definePage({
 	},
 });
 
-import { ref, computed } from "vue";
+import { ref, computed, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { type 数据权限数据, dataPermissionListData } from "./test-data";
 import UnitAuthTable from "./components/UnitAuthTable.vue";
 import StaffRelationTable from "./components/StaffRelationTable.vue";
+
+const staffRelationTableRef = useTemplateRef("staffRelationTableRef");
 
 /** 左侧数据权限列表数据 */
 const dataPermissionList = ref<数据权限数据[]>(dataPermissionListData);
@@ -28,12 +30,6 @@ const rightTitle = computed(() => {
 /** 当前激活的Tab标签页 */
 const activeTab = ref("unitAuth");
 
-/** Tab标签页配置 */
-const tabPanes = [
-	{ name: "unitAuth", label: "单元授权" },
-	{ name: "staffRelation", label: "员工关联" },
-];
-
 /** 处理左侧列表项点击 */
 function handleItemClick(item: 数据权限数据) {
 	selectedItem.value = item;
@@ -41,8 +37,9 @@ function handleItemClick(item: 数据权限数据) {
 }
 
 /** 处理Tab切换 */
-function handleTabClick(tab: any) {
+async function handleTabClick(tab: any) {
 	console.log("切换Tab:", tab.props.name);
+	await staffRelationTableRef.value.doResetTableAdaptive();
 }
 </script>
 
@@ -92,12 +89,14 @@ function handleTabClick(tab: any) {
 				<!-- Tab标签页 -->
 				<div class="content-tabs">
 					<ElTabs v-model="activeTab" type="card" @tab-click="handleTabClick">
-						<ElTabPane v-for="pane in tabPanes" :key="pane.name" :label="pane.label" :name="pane.name">
-							<!-- 单元授权Tab内容 -->
-							<UnitAuthTable v-if="pane.name === 'unitAuth'" />
+						<!-- 单元授权Tab -->
+						<ElTabPane label="单元授权" name="unitAuth">
+							<UnitAuthTable />
+						</ElTabPane>
 
-							<!-- 员工关联Tab内容 -->
-							<StaffRelationTable v-if="pane.name === 'staffRelation'" />
+						<!-- 员工关联Tab -->
+						<ElTabPane label="员工关联" name="staffRelation">
+							<StaffRelationTable ref="staffRelationTableRef" />
 						</ElTabPane>
 					</ElTabs>
 				</div>

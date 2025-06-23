@@ -2,7 +2,6 @@
 import { ref, computed, useTemplateRef } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { type 员工关联_列表数据, type 员工关联_列表查询_VO, staffRelationTableData } from "../test-data";
-import type { AdaptiveConfig } from "@pureadmin/table";
 
 const tableRef = useTemplateRef("tableRef");
 
@@ -62,20 +61,12 @@ async function handleCurrentPageChange(currentPage: number) {
 	pagination.value.currentPage = currentPage;
 }
 
-// 待优化 切换tab时 员工关联 表格的地步分页栏，无法实现和其他表格的自适应高度一致
-/** 撑满内容区自适应高度相关配置 */
-const adaptiveConfig: AdaptiveConfig = {
-	/** 表格距离页面底部的偏移量，默认值为 `96` */
-	offsetBottom: 410,
-};
-
 /** 表格组件配置 */
 const pureTableProps = ref<PureTableProps>({
 	...defaultPureTableProps,
 	data: tableData.value,
 	columns: [],
 	pagination: pagination.value,
-	adaptiveConfig: adaptiveConfig,
 });
 
 /** 表格操作栏组件配置 */
@@ -137,10 +128,19 @@ function handleDetail(row: 员工关联_列表数据) {
 	console.log("查看详情", row);
 }
 
-onMounted(async () => {
+async function doResetTableAdaptive() {
 	await nextTick();
-	// @ts-ignore 待优化 切换tab时 员工关联 表格的地步分页栏，无法实现和其他表格的自适应高度一致
+	// @ts-ignore
 	await tableRef.value.setAdaptive();
+}
+
+defineExpose({
+	/** 重置表格自适应高度 */
+	doResetTableAdaptive,
+});
+
+onMounted(async () => {
+	// await doResetTableAdaptive();
 });
 </script>
 
