@@ -148,6 +148,10 @@ onMounted(async () => {});
 
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
+				<!--
+          TODO: 先完成 单元授权 tab列表页的表格多选弹框功能 然后再复用代码 实现此处的业务逻辑
+          还需要完成表格弹框业务
+        -->
 				<ElButton type="primary"> 关联员工 </ElButton>
 			</template>
 
