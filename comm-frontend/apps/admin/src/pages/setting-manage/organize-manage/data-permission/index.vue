@@ -10,24 +10,15 @@ definePage({
 
 import { ref, computed } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type 组织结构数据, organizationTreeData } from "./test-data";
+import { type 数据权限数据, dataPermissionListData } from "./test-data";
 import UnitAuthTable from "./components/UnitAuthTable.vue";
 import StaffRelationTable from "./components/StaffRelationTable.vue";
 
-/** 左侧组织结构列表数据 */
-const organizationList = ref<组织结构数据[]>([
-	{ 编号: "ORG001", 名称: "A级数据权限", 层级: 1 },
-	{ 编号: "ORG002", 名称: "1444", 层级: 1 },
-	{ 编号: "ORG003", 名称: "test-1", 层级: 1 },
-	{ 编号: "ORG004", 名称: "111", 层级: 1 },
-	{ 编号: "ORG005", 名称: "111", 层级: 1 },
-	{ 编号: "ORG006", 名称: "1", 层级: 1 },
-	{ 编号: "ORG007", 名称: "B级权限", 层级: 1 },
-	{ 编号: "ORG008", 名称: "A级权限", 层级: 1 },
-]);
+/** 左侧数据权限列表数据 */
+const dataPermissionList = ref<数据权限数据[]>(dataPermissionListData);
 
-/** 当前选中的组织项 */
-const selectedItem = ref<组织结构数据>(organizationList.value[0]);
+/** 当前选中的数据权限项 */
+const selectedItem = ref<数据权限数据>(dataPermissionList.value[0]);
 
 /** 右侧动态标题 */
 const rightTitle = computed(() => {
@@ -44,7 +35,7 @@ const tabPanes = [
 ];
 
 /** 处理左侧列表项点击 */
-function handleItemClick(item: 组织结构数据) {
+function handleItemClick(item: 数据权限数据) {
 	selectedItem.value = item;
 	console.log("选中项:", item);
 }
@@ -75,9 +66,9 @@ function handleTabClick(tab: any) {
 				</div>
 
 				<div class="list-content">
-					<div class="organization-list">
+					<div class="data-permission-list">
 						<div
-							v-for="item in organizationList"
+							v-for="item in dataPermissionList"
 							:key="item.编号"
 							class="list-item"
 							:class="{ active: selectedItem.编号 === item.编号 }"
@@ -124,15 +115,16 @@ function handleTabClick(tab: any) {
 
 		.left-tree-panel {
 			width: 280px;
-			background: #fff;
-			border-radius: 6px;
-			border: 1px solid #e4e7ed;
 			display: flex;
 			flex-direction: column;
+			background: var(--el-bg-color);
+			border: 1px solid var(--el-border-color);
+			border-radius: 6px;
+			box-shadow: var(--el-box-shadow-light);
 
 			.tree-header {
 				padding: 16px;
-				border-bottom: 1px solid #e4e7ed;
+				border-bottom: 1px solid var(--el-border-color-lighter);
 
 				.tree-actions {
 					display: flex;
@@ -142,28 +134,29 @@ function handleTabClick(tab: any) {
 
 			.list-content {
 				flex: 1;
-				padding: 16px;
+				padding: 0 16px 16px;
 				overflow: auto;
 
-				.organization-list {
+				.data-permission-list {
 					.list-item {
-						padding: 8px 12px;
-						margin-bottom: 4px;
-						border-radius: 4px;
+						padding: 12px 16px;
+						margin-bottom: 2px;
 						cursor: pointer;
-						transition: all 0.2s;
+						transition: all 0.2s ease;
+						border-radius: 4px;
 
 						&:hover {
-							background-color: #f5f7fa;
+							background-color: var(--el-fill-color-light);
 						}
 
 						&.active {
-							background-color: #409eff;
-							color: #fff;
+							background-color: var(--el-color-primary);
+							color: var(--el-color-white);
 						}
 
 						.item-label {
 							font-size: 14px;
+							font-weight: 400;
 						}
 					}
 				}
