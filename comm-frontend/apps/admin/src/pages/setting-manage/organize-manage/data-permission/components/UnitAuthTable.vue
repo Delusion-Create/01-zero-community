@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
-import { type 单元授权_列表数据, type 单元授权_列表查询_VO, unitAuthTableData } from "../test-data";
+import { type 单元授权_列表数据, unitAuthTableData } from "../test-data";
 
 /** 表格数据 */
 const tableData = ref<单元授权_列表数据[]>(unitAuthTableData);
@@ -58,47 +58,8 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	columns: columns.value,
 });
 
-/** 表格搜索栏双向绑定的变量 */
-const plusSearchModelRef: FieldValues & 单元授权_列表查询_VO = {
-	员工姓名: "",
-	员工手机号: "",
-};
-
-/** 表格搜索栏重置功能用的默认数据 */
-const plusSearchDefaultValues = cloneDeep(plusSearchModelRef);
-
-/** 表格搜索栏变量 双向绑定的变量 响应式数据 */
-const plusSearchModel = ref(plusSearchModelRef);
-
-/** 表格搜索栏组件表单配置 */
-const plusSearchColumns = computed<PlusColumn[]>(() => [
-	{
-		label: "请填写员工名称",
-		prop: "员工姓名",
-		valueType: "input",
-	},
-	{
-		label: "请填写员工手机号",
-		prop: "员工手机号",
-		valueType: "input",
-	},
-]);
-
-/** 表格搜索栏组件配置 */
-const plusSearchProps = ref<PlusSearchProps>({
-	defaultValues: plusSearchDefaultValues,
-	columns: [],
-	labelWidth: 140,
-	labelPosition: "right",
-	showNumber: 2,
-});
-
 async function handleReSearch() {
 	console.log("重新搜索");
-}
-
-async function handleSearch() {
-	console.log("搜索");
 }
 
 /** 删除操作 */
@@ -109,13 +70,9 @@ function handleDelete(row: 单元授权_列表数据) {
 
 <template>
 	<section class="unit-auth-table-root">
-		<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
-
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary">
-					{{ transformI18n($t("common.buttons.add")) }}
-				</ElButton>
+				<ElButton type="primary"> 关联单元 </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">

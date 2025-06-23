@@ -88,12 +88,12 @@ const plusSearchModel = ref(plusSearchModelRef);
 /** 表格搜索栏组件表单配置 */
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	{
-		label: "请填写员工名称",
-		prop: "员工姓名",
+		label: "员工名称",
+		prop: "员工名称",
 		valueType: "input",
 	},
 	{
-		label: "请填写员工手机号",
+		label: "员工手机号",
 		prop: "员工手机号",
 		valueType: "input",
 	},

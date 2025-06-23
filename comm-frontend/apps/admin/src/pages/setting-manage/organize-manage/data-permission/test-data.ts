@@ -21,13 +21,13 @@ export interface 员工关联_列表数据 {
 
 /** 单元授权搜索条件 */
 export interface 单元授权_列表查询_VO {
-	员工姓名?: string;
+	员工名称?: string;
 	员工手机号?: string;
 }
 
 /** 员工关联搜索条件 */
 export interface 员工关联_列表查询_VO {
-	员工姓名?: string;
+	员工名称?: string;
 	员工手机号?: string;
 }
 
@@ -56,7 +56,13 @@ export const dataPermissionListData: 数据权限数据[] = [
 ];
 
 /** 单元授权表格数据 */
-export const unitAuthTableData: 单元授权_列表数据[] = [{ 楼栋: "CBZMQ", 单元: "101" }];
+export const unitAuthTableData: 单元授权_列表数据[] = [
+	{ 楼栋: "CBZMQ", 单元: "101" },
+	{ 楼栋: "CBZMQ", 单元: "101" },
+	{ 楼栋: "CBZMQ", 单元: "101" },
+	{ 楼栋: "CBZMQ", 单元: "101" },
+	{ 楼栋: "CBZMQ", 单元: "101" },
+];
 
 /** 员工关联表格数据 */
 export const staffRelationTableData: 员工关联_列表数据[] = [
