@@ -72,7 +72,7 @@ const ruleForm = reactive({
 	// username: "admin",
 	// password: "admin123",
 	// 由j1组后端提供的账号和密码组
-	username: "test1",
+	username: "admin",
 	password: "123456",
 	verifyCode: "",
 });
