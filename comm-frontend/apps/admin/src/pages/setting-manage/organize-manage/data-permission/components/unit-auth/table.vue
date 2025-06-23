@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { transformI18n } from "@/plugins/i18n";
 import { type 单元授权_列表数据, unitAuthTableData } from "../../test-data";
+import UnitAuthDialog from "./dialog.vue";
 
 /** 表格数据 */
 const tableData = ref<单元授权_列表数据[]>(unitAuthTableData);
@@ -62,6 +63,14 @@ async function handleReSearch() {
 	console.log("重新搜索");
 }
 
+/** 弹框组件实例 */
+const unitAuthDialogRef = ref<InstanceType<typeof UnitAuthDialog> | null>(null);
+
+/** 打开关联单元弹框 */
+function openUnitAuthDialog() {
+	unitAuthDialogRef.value?.openDialog();
+}
+
 /** 删除操作 */
 function handleDelete(row: 单元授权_列表数据) {
 	console.log("删除单元授权", row);
@@ -72,7 +81,7 @@ function handleDelete(row: 单元授权_列表数据) {
 	<section class="unit-auth-table-root">
 		<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
 			<template #buttons>
-				<ElButton type="primary"> 关联单元 </ElButton>
+				<ElButton type="primary" @click="openUnitAuthDialog"> 关联单元 </ElButton>
 			</template>
 
 			<template #default="{ size, dynamicColumns }">
@@ -90,6 +99,9 @@ function handleDelete(row: 单元授权_列表数据) {
 				</PureTable>
 			</template>
 		</PureTableBar>
+
+		<!-- 关联单元弹框 -->
+		<UnitAuthDialog ref="unitAuthDialogRef" />
 	</section>
 </template>
 
