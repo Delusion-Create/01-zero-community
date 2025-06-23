@@ -28,7 +28,7 @@ const columns = ref<TableColumnList>([
 	{
 		label: "地址",
 		prop: "地址",
-		width: 150,
+		minWidth: 150,
 	},
 	{
 		label: "性别",
@@ -37,7 +37,7 @@ const columns = ref<TableColumnList>([
 	},
 	{
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 200,
+		width: 160,
 		fixed: "right",
 		slot: "operation",
 	},
@@ -139,9 +139,7 @@ defineExpose({
 	doResetTableAdaptive,
 });
 
-onMounted(async () => {
-	// await doResetTableAdaptive();
-});
+onMounted(async () => {});
 </script>
 
 <template>

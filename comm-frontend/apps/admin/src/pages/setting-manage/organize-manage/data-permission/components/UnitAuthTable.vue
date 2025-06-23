@@ -11,16 +11,16 @@ const columns = ref<TableColumnList>([
 	{
 		label: "楼栋",
 		prop: "楼栋",
-		width: 200,
+		minWidth: 200,
 	},
 	{
 		label: "单元",
 		prop: "单元",
-		width: 200,
+		minWidth: 200,
 	},
 	{
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 200,
+		width: 90,
 		fixed: "right",
 		slot: "operation",
 	},
