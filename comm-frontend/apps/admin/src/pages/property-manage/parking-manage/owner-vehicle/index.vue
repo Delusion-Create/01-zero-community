@@ -23,6 +23,7 @@ const {
 	onSuccess(data) {
 		//成功回调写数据
 		tableData.value = data.data.rows;
+		// console.log(tableData.value);
 	},
 	onError(error) {},
 });
@@ -45,36 +46,6 @@ async function doQueryOwnerVehicleExecute() {
 		},
 	});
 }
-
-interface 业主车辆_列表数据 {
-	车牌号: string;
-	成员车辆: string;
-	房屋号: string;
-	车牌类型: string;
-	车辆类型: string;
-	颜色: string;
-	业主: string;
-	车位: string;
-	有效期: string;
-	状态: string;
-	备注: string;
-	操作: string;
-}
-
-const tableDataItem: 业主车辆_列表数据 = {
-	车牌号: "车牌号",
-	成员车辆: "成员车辆",
-	房屋号: "房屋号",
-	车牌类型: "车牌类型",
-	车辆类型: "车辆类型",
-	颜色: "颜色",
-	业主: "业主",
-	车位: "车位",
-	有效期: "有效期",
-	状态: "到期",
-	备注: "备注",
-	操作: "操作",
-};
 
 // 试图实现行根据状态是否到期显示不同颜色
 /** @see https://pure-admin.github.io/vue-pure-admin/#/table/index?username=sso */
@@ -197,12 +168,14 @@ async function handleCurrentPageChange(currentPage: number) {
 
 /** 表格组件 配置 */
 //增加loading，修改成computed动态变化：报错，改回去了
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [],
-	loading: queryOwnerVehicleIsLoading.value,
-	pagination: pagination.value,
+const pureTableProps = computed<PureTableProps>(() => {
+	return {
+		...defaultPureTableProps,
+		data: tableData.value,
+		columns: columns.value,
+		loading: queryOwnerVehicleIsLoading.value,
+		pagination: pagination.value,
+	};
 });
 
 /** 表格操作栏组件 配置  */
@@ -210,15 +183,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	title: "业主车辆",
 	columns: columns.value,
 });
-
-interface 业主车辆_列表查询_VO {
-	车牌号?: string;
-	车位编号?: string;
-	车位状态?: string;
-	业主名称?: string;
-	联系方式?: string;
-	成员车牌号?: string;
-}
 
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
