@@ -1,4 +1,5 @@
 import { createPlugin, getName } from "vite-plugin-autogeneration-import-file";
+import { upperFirst } from "lodash-es";
 
 const { autoImport, resolver } = createPlugin();
 
@@ -22,23 +23,36 @@ export default autoImport([
 		name: function name(fileName) {
 			/** 从生成函数内获取的文件名称 */
 			const fileNameOrigin = getName(fileName);
-			const keyword = "Src";
 
-			// 截断字符串，遇到指定子串后删除其后的内容
-			function cutStringByKeyword(str: string, keyword: string): string {
-				const idx = str.indexOf(keyword);
-				if (idx === -1) return str;
-				return str.substring(0, idx);
+			/** 被处理的关键词 */
+			const keywords = ["Src", "Index"];
+
+			/**
+			 * 移除参数内出现的子串
+			 * @description
+			 * 根据 keywords 数组内的关键词子串 移除掉参数内出现的子串
+			 */
+			function removeSubString(str: string) {
+				let result = str;
+				// 遍历所有关键词，移除它们
+				keywords.forEach((keyword) => {
+					result = result.replace(new RegExp(keyword, "g"), "");
+				});
+				return result;
 			}
 
-			const resFileName = cutStringByKeyword(fileNameOrigin, keyword);
+			// 移除关键词后首字母大写
+			const resFileName = upperFirst(removeSubString(fileNameOrigin));
+
 			// console.warn(" resFileName ? = ", resFileName);
 			return <const>`${resFileName}`;
 		},
+
 		pattern: [
-			// 匹配全部的vue组件
-			// 效果太差 放弃
-			// "**/{index.vue,*.tsx}",
+			// 匹配全部 index.vue 的组件
+			"**/index.vue",
+			// 匹配全部 tsx 的组件
+			"**/*.tsx",
 			// 忽略全部的test组件
 			"!**/*.test.vue",
 			"!**/*-example.vue",
