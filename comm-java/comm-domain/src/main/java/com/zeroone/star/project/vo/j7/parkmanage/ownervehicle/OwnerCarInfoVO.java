@@ -64,7 +64,7 @@ public class OwnerCarInfoVO implements Serializable {
     @ApiModelProperty(value = "成员id", example = "802024022527393986")
     private String memberId;
 
-    @ApiModelProperty(value = "社区id", example = "2023052267100146")
+    @ApiModelProperty(value = "社区id", example = "2023052267100146",required = true)
     private String communityId;
 
     @ApiModelProperty(value = "车辆id", example = "802024022527393986")
