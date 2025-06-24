@@ -14,35 +14,38 @@ import { type OwnerVehicleFormProps, defaultForm } from "./components/editForm";
 import OwnerVehicleForm from "./components/editForm.vue";
 const OwnerVehicleFormInstance = ref<InstanceType<typeof OwnerVehicleForm> | null>(null);
 
-interface 业主车辆_列表数据 {
-	车牌号: string;
-	成员车辆: string;
-	房屋号: string;
-	车牌类型: string;
-	车辆类型: string;
-	颜色: string;
-	业主: string;
-	车位: string;
-	有效期: string;
-	状态: string;
-	备注: string;
-	操作: string;
-}
+//配置请求和回调
+const {
+	execute: queryOwnerVehicleExecute,
+	data: queryOwnerVehicleData,
+	isLoading: queryOwnerVehicleIsLoading,
+} = getCarList({
+	onSuccess(data) {
+		//成功回调写数据
+		tableData.value = data.data.rows;
+		// console.log(tableData.value);
+	},
+	onError(error) {},
+});
 
-const tableDataItem: 业主车辆_列表数据 = {
-	车牌号: "车牌号",
-	成员车辆: "成员车辆",
-	房屋号: "房屋号",
-	车牌类型: "车牌类型",
-	车辆类型: "车辆类型",
-	颜色: "颜色",
-	业主: "业主",
-	车位: "车位",
-	有效期: "有效期",
-	状态: "到期",
-	备注: "备注",
-	操作: "操作",
-};
+/** 获取业主车辆列表 */
+async function doQueryOwnerVehicleExecute() {
+	await queryOwnerVehicleExecute({
+		params: {
+			//给后端的参数：后端请求很多参数
+			pageIndex: pagination.value.currentPage,
+			pageSize: pagination.value.pageSize,
+			carNum: plusSearchModel.value.carNum, //车牌号
+			communityId: plusSearchModel.value.communityId, //社区id
+			leaseType: plusSearchModel.value.leaseType, //车牌类型
+			link: plusSearchModel.value.link, //联系方式
+			memberCarNum: plusSearchModel.value.memberCarNum, //成员车牌号
+			name: plusSearchModel.value.name, //业主名称
+			// num: pagination.value.num, //车位编号
+			// valid: pagination.value.valid, //车位状态
+		},
+	});
+}
 
 // 试图实现行根据状态是否到期显示不同颜色
 /** @see https://pure-admin.github.io/vue-pure-admin/#/table/index?username=sso */
@@ -54,12 +57,12 @@ const tableDataItem: 业主车辆_列表数据 = {
 
 const buttons = [
 	{ text: "全部车辆" },
-	{ text: "月租车" },
-	{ text: "出售车" },
-	{ text: "内部车" },
-	{ text: "免费车" },
-	{ text: "预约车" },
-	{ text: "到期车辆" },
+	{ text: "月租车" }, //leaseType=H
+	{ text: "出售车" }, //leaseType=S
+	{ text: "内部车" }, //leaseType=I
+	{ text: "免费车" }, //leaseType=NM
+	// { text: "预约车" },//leaseType=?
+	{ text: "到期车辆" }, //valid=3
 ] as const;
 
 const activeIndex = ref(0); // 默认第一个激活
@@ -69,53 +72,52 @@ function handleButtonClick(index: number) {
 }
 
 /** 表格数据 */
-const tableData = ref<业主车辆_列表数据[]>(
-	Array(35)
-		.fill(null)
-		.map(() => ({ ...tableDataItem })),
-);
+//使用真实的数据，默认为一个空数组，等待后端赋值
+//类型全局导入，直接根据PageDTO<?>更换即可
+const tableData = ref<GetCarListViewModel[]>([]);
 
 /** 表格列配置 */
+//使用真实的业务字段 需要有效期，再看原型！！！
 const columns = ref<TableColumnList>([
 	{
 		label: "车牌号",
-		prop: "车牌号",
+		prop: "carNum",
 		width: 120,
 		fixed: true,
 	},
 	{
 		label: "成员车辆",
-		prop: "成员车辆",
+		prop: "memberCarNum",
 		width: 120,
 	},
 	{
 		label: "房屋号",
-		prop: "房屋号",
+		prop: "unitId",
 		width: 120,
 	},
 	{
 		label: "车牌类型",
-		prop: "车牌类型",
+		prop: "leaseType",
 		width: 120,
 	},
 	{
 		label: "车辆类型",
-		prop: "车辆类型",
+		prop: "carType",
 		width: 120,
 	},
 	{
 		label: "颜色",
-		prop: "颜色",
+		prop: "carColor",
 		width: 120,
 	},
 	{
 		label: "业主",
-		prop: "业主",
+		prop: "name",
 		width: 120,
 	},
 	{
 		label: "车位",
-		prop: "车位",
+		prop: "areaNum",
 		width: 120,
 	},
 	{
@@ -125,12 +127,12 @@ const columns = ref<TableColumnList>([
 	},
 	{
 		label: "状态",
-		prop: "状态",
+		prop: "state",
 		width: 120,
 	},
 	{
 		label: "备注",
-		prop: "备注",
+		prop: "remark",
 		width: 120,
 	},
 	{
@@ -155,19 +157,25 @@ const pagination = ref<PaginationProps>({
 async function handlePageSizeChange(pageSize: number) {
 	pagination.value.pageSize = pageSize;
 	// 做异步接口请求
+	await doQueryOwnerVehicleExecute();
 }
 /** 处理页码变化 即后端的 pageIndex */
 async function handleCurrentPageChange(currentPage: number) {
 	pagination.value.currentPage = currentPage;
 	// 做异步接口请求
+	await doQueryOwnerVehicleExecute();
 }
 
 /** 表格组件 配置 */
-const pureTableProps = ref<PureTableProps>({
-	...defaultPureTableProps,
-	data: tableData.value,
-	columns: [],
-	pagination: pagination.value,
+//增加loading，修改成computed动态变化
+const pureTableProps = computed<PureTableProps>(() => {
+	return {
+		...defaultPureTableProps,
+		data: tableData.value,
+		columns: columns.value,
+		loading: queryOwnerVehicleIsLoading.value,
+		pagination: pagination.value,
+	};
 });
 
 /** 表格操作栏组件 配置  */
@@ -175,15 +183,6 @@ const pureTableBarProps = ref<PureTableBarProps>({
 	title: "业主车辆",
 	columns: columns.value,
 });
-
-interface 业主车辆_列表查询_VO {
-	车牌号?: string;
-	车位编号?: string;
-	车位状态?: string;
-	业主名称?: string;
-	联系方式?: string;
-	成员车牌号?: string;
-}
 
 /**
  * 表格搜索栏 双向绑定的变量 原本的数据
@@ -209,38 +208,39 @@ const plusSearchModel = ref(plusSearchModelRef);
  * 表格搜索栏组件 表单配置
  * @see https://github.com/plus-pro-components/plus-pro-components/issues/184
  */
+//使用真实的业务字段
 const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 车牌号
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.plateNumber")),
-		prop: "车牌号",
+		prop: "carNum",
 		valueType: "input",
 	},
 
 	// 车位编号
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.parkingSpaceNumber")),
-		prop: "车位编号",
+		prop: "num",
 		valueType: "input",
 	},
 
 	// 车位状态
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.parkingSpaceStatus")),
-		prop: "车位状态",
+		prop: "valid",
 		valueType: "select",
 		options: [
 			{
 				label: "正常",
-				value: "正常",
+				value: "1",
 			},
 			{
 				label: "到期",
-				value: "到期",
+				value: "3",
 			},
 			{
 				label: "无车位",
-				value: "无车位",
+				value: "2",
 			},
 		],
 		rules: {
@@ -251,20 +251,20 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 	// 业主名称
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.ownerName")),
-		prop: "业主名称",
+		prop: "name",
 		valueType: "input",
 	},
 
 	// 联系方式
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.phone")),
-		prop: "联系方式",
+		prop: "link",
 		valueType: "input",
 	},
 	// 成员车牌号
 	{
 		label: transformI18n($t("property-manage_parking-manage.owner-vehicle.memberPlateNumber")),
-		prop: "成员车牌号",
+		prop: "memberCarNum",
 		valueType: "input",
 	},
 ]);
@@ -386,6 +386,11 @@ function openDialog({ mode, row }: OpenDialogParams) {
 		],
 	});
 }
+
+//onMounted生命周期主动做接口请求
+onMounted(async () => {
+	await doQueryOwnerVehicleExecute();
+});
 </script>
 
 <template>
