@@ -167,7 +167,7 @@ async function handleCurrentPageChange(currentPage: number) {
 }
 
 /** 表格组件 配置 */
-//增加loading，修改成computed动态变化：报错，改回去了
+//增加loading，修改成computed动态变化
 const pureTableProps = computed<PureTableProps>(() => {
 	return {
 		...defaultPureTableProps,
