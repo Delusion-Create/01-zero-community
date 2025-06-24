@@ -464,7 +464,6 @@ onMounted(async () => {
 	padding: 0;
 }
 .leaseType {
-	// 如果不写margin，除第一个按钮以外的按钮右侧有一段无法显示
 	margin: 0;
 	width: 100%;
 	height: 60px;
@@ -474,18 +473,31 @@ onMounted(async () => {
 	border: none;
 	transition:
 		background 0.2s,
-		color 0.2s;
+		color 0.2s,
+		border-color 0.2s;
 
 	// 暗黑模式下未激活
 	.dark & {
 		background: var(--el-menu-bg-color, #141414);
 		color: var(--el-text-color-regular);
+		border: 1px solid var(--el-border-color-light, #333);
+	}
+
+	// 普通模式下也加边框
+	border: 1px solid #e4e7ed;
+
+	// 悬浮态
+	&:hover {
+		border-color: var(--el-color-primary);
+		background: var(--el-color-primary-light-9, #f0f6ff);
+		color: var(--el-color-primary);
 	}
 
 	// 激活状态
 	&.active {
 		background: var(--el-color-primary);
 		color: #fff;
+		border-color: var(--el-color-primary);
 	}
 }
 </style>
