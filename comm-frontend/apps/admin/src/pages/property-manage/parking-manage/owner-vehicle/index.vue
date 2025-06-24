@@ -243,9 +243,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "2",
 			},
 		],
-		rules: {
-			required: true,
-		},
 	},
 
 	// 业主名称
