@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "报修汇总表",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 		rank: getRouteRank("propertyManage.reportManage.repairReportsSummaryTable"),
 	},
 });

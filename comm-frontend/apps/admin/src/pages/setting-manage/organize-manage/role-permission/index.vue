@@ -14,6 +14,9 @@ import { ref, computed, watch } from "vue";
 <template>
 	<section class="index-root">
 		<h2>角色权限</h2>
+		<!--
+      TODO: 暂时跳过本页面的静态代码生成 因为本页面的效果不是传统的列表页。
+    -->
 	</section>
 </template>
 

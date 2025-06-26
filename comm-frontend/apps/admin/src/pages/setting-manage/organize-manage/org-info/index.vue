@@ -89,7 +89,7 @@ const columns = ref<TableColumnList>([
 	},
 	{
 		headerRenderer: () => transformI18n($t("common.table.operation")),
-		minWidth: 160,
+		width: 200,
 		fixed: "right",
 		slot: "operation",
 	},

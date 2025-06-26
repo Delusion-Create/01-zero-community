@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "物业公司",
 		icon: "f7:menu",
+		roles: ["运营团队"],
 		rank: getRouteRank("operationTeam.dataManage.propertyManagementCompany"),
 	},
 });

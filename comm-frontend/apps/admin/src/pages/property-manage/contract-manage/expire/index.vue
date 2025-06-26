@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "到期合同",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 	},
 });
 

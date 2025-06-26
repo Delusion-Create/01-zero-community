@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "合同变更",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 	},
 });
 

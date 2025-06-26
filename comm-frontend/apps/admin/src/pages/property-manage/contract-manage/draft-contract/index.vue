@@ -3,6 +3,7 @@ definePage({
 	meta: {
 		title: "起草合同",
 		icon: "f7:menu",
+		roles: ["物业团队"],
 	},
 });
 

@@ -11,6 +11,10 @@
 						"meta": {
 							"title": "组织信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队",
+								"运营团队"
+							],
 							"rank": 10110
 						},
 						"alias": [],
@@ -28,6 +32,10 @@
 						"meta": {
 							"title": "员工信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队",
+								"运营团队"
+							],
 							"rank": 10120
 						},
 						"alias": [],
@@ -45,6 +53,10 @@
 						"meta": {
 							"title": "角色权限",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队",
+								"运营团队"
+							],
 							"rank": 10130
 						},
 						"alias": [],
@@ -57,12 +69,15 @@
 						]
 					},
 					{
-						"path": "/setting-manage/organize-manage/working-schedule",
-						"name": "setting-manage-organize-manage-working-schedule",
+						"path": "/setting-manage/organize-manage/data-permission",
+						"name": "setting-manage-organize-manage-data-permission",
 						"meta": {
-							"title": "排班表",
+							"title": "数据权限",
 							"icon": "f7:menu",
-							"rank": 10170
+							"roles": [
+								"物业团队"
+							],
+							"rank": 10140
 						},
 						"alias": [],
 						"id": 3,
@@ -74,12 +89,15 @@
 						]
 					},
 					{
-						"path": "/setting-manage/organize-manage/data-permission",
-						"name": "setting-manage-organize-manage-data-permission",
+						"path": "/setting-manage/organize-manage/shift-setting",
+						"name": "setting-manage-organize-manage-shift-setting",
 						"meta": {
-							"title": "数据权限",
+							"title": "班次设置",
 							"icon": "f7:menu",
-							"rank": 20000
+							"roles": [
+								"物业团队"
+							],
+							"rank": 10150
 						},
 						"alias": [],
 						"id": 4,
@@ -96,7 +114,10 @@
 						"meta": {
 							"title": "排班设置",
 							"icon": "f7:menu",
-							"rank": 20003
+							"roles": [
+								"物业团队"
+							],
+							"rank": 10160
 						},
 						"alias": [],
 						"id": 5,
@@ -108,12 +129,15 @@
 						]
 					},
 					{
-						"path": "/setting-manage/organize-manage/shift-setting",
-						"name": "setting-manage-organize-manage-shift-setting",
+						"path": "/setting-manage/organize-manage/working-schedule",
+						"name": "setting-manage-organize-manage-working-schedule",
 						"meta": {
-							"title": "班次设置",
+							"title": "排班表",
 							"icon": "f7:menu",
-							"rank": 20004
+							"roles": [
+								"物业团队"
+							],
+							"rank": 10170
 						},
 						"alias": [],
 						"id": 6,
@@ -166,6 +190,9 @@
 						"meta": {
 							"title": "系统配置",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 10220
 						},
 						"alias": [],
@@ -183,6 +210,9 @@
 						"meta": {
 							"title": "注册协议",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 10230
 						},
 						"alias": [],
@@ -200,6 +230,9 @@
 						"meta": {
 							"title": "初始化小区",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 10240
 						},
 						"alias": [],
@@ -217,6 +250,9 @@
 						"meta": {
 							"title": "小区配置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 10250
 						},
 						"alias": [],
@@ -271,6 +307,9 @@
 						"meta": {
 							"title": "菜单目录",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 20110
 						},
 						"alias": [],
@@ -288,6 +327,9 @@
 						"meta": {
 							"title": "菜单组",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 20120
 						},
 						"alias": [],
@@ -305,6 +347,9 @@
 						"meta": {
 							"title": "菜单项",
 							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
 							"rank": 20130
 						},
 						"alias": [],
@@ -342,6 +387,9 @@
 							"title": "刷新缓存",
 							"icon": "f7:menu",
 							"showParent": true,
+							"roles": [
+								"开发团队"
+							],
 							"rank": 20210
 						},
 						"alias": [],
@@ -367,6 +415,105 @@
 				"pathList": [
 					3,
 					1
+				]
+			},
+			{
+				"path": "/dev-team/config-manage",
+				"children": [
+					{
+						"path": "/dev-team/config-manage/item",
+						"name": "dev-team-config-manage-item",
+						"meta": {
+							"title": "配置项",
+							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
+							"rank": 20310
+						},
+						"alias": [],
+						"id": 0,
+						"parentId": 2,
+						"pathList": [
+							3,
+							2,
+							0
+						]
+					},
+					{
+						"path": "/dev-team/config-manage/center",
+						"name": "dev-team-config-manage-center",
+						"meta": {
+							"title": "配置中心",
+							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
+							"rank": 20320
+						},
+						"alias": [],
+						"id": 1,
+						"parentId": 2,
+						"pathList": [
+							3,
+							2,
+							1
+						]
+					},
+					{
+						"path": "/dev-team/config-manage/type",
+						"name": "dev-team-config-manage-type",
+						"meta": {
+							"title": "字典类型",
+							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
+							"rank": 20330
+						},
+						"alias": [],
+						"id": 2,
+						"parentId": 2,
+						"pathList": [
+							3,
+							2,
+							2
+						]
+					},
+					{
+						"path": "/dev-team/config-manage/dictionary",
+						"name": "dev-team-config-manage-dictionary",
+						"meta": {
+							"title": "字典",
+							"icon": "f7:menu",
+							"roles": [
+								"开发团队"
+							],
+							"rank": 20340
+						},
+						"alias": [],
+						"id": 3,
+						"parentId": 2,
+						"pathList": [
+							3,
+							2,
+							3
+						]
+					}
+				],
+				"name": "dev-team-config-manage",
+				"meta": {
+					"title": "配置管理",
+					"icon": "f7:menu",
+					"rank": 20300
+				},
+				"alias": [],
+				"redirect": "/dev-team/config-manage/item",
+				"id": 2,
+				"parentId": 3,
+				"pathList": [
+					3,
+					2
 				]
 			}
 		],
@@ -434,6 +581,9 @@
 						"meta": {
 							"title": "小区信息",
 							"icon": "f7:menu",
+							"roles": [
+								"运营团队"
+							],
 							"rank": 30210
 						},
 						"alias": [],
@@ -451,6 +601,9 @@
 						"meta": {
 							"title": "物业公司",
 							"icon": "f7:menu",
+							"roles": [
+								"运营团队"
+							],
 							"rank": 30220
 						},
 						"alias": [],
@@ -487,6 +640,9 @@
 						"meta": {
 							"title": "商户信息",
 							"icon": "f7:menu",
+							"roles": [
+								"运营团队"
+							],
 							"rank": 30310
 						},
 						"alias": [],
@@ -504,6 +660,9 @@
 						"meta": {
 							"title": "商户管理员",
 							"icon": "f7:menu",
+							"roles": [
+								"运营团队"
+							],
 							"rank": 30320
 						},
 						"alias": [],
@@ -535,12 +694,15 @@
 				"path": "/operation-team/report-configuration",
 				"children": [
 					{
-						"path": "/operation-team/report-configuration/report-component",
-						"name": "operation-team-report-configuration-report-component",
+						"path": "/operation-team/report-configuration/report-group",
+						"name": "operation-team-report-configuration-report-group",
 						"meta": {
-							"title": "报表组件",
+							"title": "报表组",
 							"icon": "f7:menu",
-							"rank": 20000
+							"roles": [
+								"开发团队"
+							],
+							"rank": 30410
 						},
 						"alias": [],
 						"id": 0,
@@ -557,7 +719,10 @@
 						"meta": {
 							"title": "报表信息",
 							"icon": "f7:menu",
-							"rank": 20002
+							"roles": [
+								"开发团队"
+							],
+							"rank": 30420
 						},
 						"alias": [],
 						"id": 1,
@@ -569,12 +734,15 @@
 						]
 					},
 					{
-						"path": "/operation-team/report-configuration/report-group",
-						"name": "operation-team-report-configuration-report-group",
+						"path": "/operation-team/report-configuration/report-component",
+						"name": "operation-team-report-configuration-report-component",
 						"meta": {
-							"title": "报表组",
+							"title": "报表组件",
 							"icon": "f7:menu",
-							"rank": 30410
+							"roles": [
+								"开发团队"
+							],
+							"rank": 30430
 						},
 						"alias": [],
 						"id": 2,
@@ -593,7 +761,7 @@
 					"rank": 30400
 				},
 				"alias": [],
-				"redirect": "/operation-team/report-configuration/report-component",
+				"redirect": "/operation-team/report-configuration/report-group",
 				"id": 2,
 				"parentId": 4,
 				"pathList": [
@@ -623,48 +791,14 @@
 				"path": "/property-manage/community-manage",
 				"children": [
 					{
-						"path": "/property-manage/community-manage/my",
-						"name": "property-manage-community-manage-my",
-						"meta": {
-							"title": "我的小区",
-							"icon": "f7:menu",
-							"rank": 40110
-						},
-						"alias": [],
-						"id": 0,
-						"parentId": 0,
-						"pathList": [
-							5,
-							0,
-							0
-						]
-					},
-					{
-						"path": "/property-manage/community-manage/handing-business",
-						"name": "property-manage-community-manage-handing-business",
-						"meta": {
-							"title": "业务受理",
-							"icon": "f7:menu",
-							"rank": 40120
-						},
-						"alias": [],
-						"id": 1,
-						"parentId": 0,
-						"pathList": [
-							5,
-							0,
-							1
-						]
-					},
-					{
-						"path": "/property-manage/community-manage/house-decoration",
+						"path": "/property-manage/community-manage/-detail-page",
 						"children": [
 							{
-								"path": "/property-manage/community-manage/house-decoration/-detail-page",
+								"path": "/property-manage/community-manage/-detail-page/house-decoration",
 								"children": [
 									{
-										"path": "/property-manage/community-manage/house-decoration/-detail-page/house-decoration-:id",
-										"name": "property-manage-community-manage-house-decoration--detail-page-house-decoration-[id]",
+										"path": "/property-manage/community-manage/-detail-page/house-decoration/:id",
+										"name": "property-manage-community-manage--detail-page-house-decoration-[id]",
 										"meta": {
 											"title": "装修跟踪记录",
 											"icon": "f7:menu",
@@ -676,13 +810,13 @@
 										"pathList": [
 											5,
 											0,
-											2,
+											0,
 											0,
 											0
 										]
 									}
 								],
-								"name": "property-manage-community-manage-house-decoration--detail-page",
+								"name": "property-manage-community-manage--detail-page-house-decoration",
 								"meta": {
 									"title": "详情页-不显示-默认的占位符页面",
 									"icon": "f7:menu",
@@ -691,20 +825,61 @@
 								},
 								"alias": [],
 								"id": 0,
-								"parentId": 2,
+								"parentId": 0,
 								"pathList": [
 									5,
 									0,
-									2,
+									0,
 									0
 								]
 							}
 						],
-						"name": "property-manage-community-manage-house-decoration",
+						"name": "property-manage-community-manage--detail-page",
 						"meta": {
-							"title": "房屋装修",
+							"title": "详情页-不显示-默认的占位符页面",
 							"icon": "f7:menu",
-							"rank": 40130
+							"showLink": false,
+							"rank": 20000
+						},
+						"alias": [],
+						"id": 0,
+						"parentId": 0,
+						"pathList": [
+							5,
+							0,
+							0
+						]
+					},
+					{
+						"path": "/property-manage/community-manage/my",
+						"name": "property-manage-community-manage-my",
+						"meta": {
+							"title": "我的小区",
+							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40110
+						},
+						"alias": [],
+						"id": 1,
+						"parentId": 0,
+						"pathList": [
+							5,
+							0,
+							1
+						]
+					},
+					{
+						"path": "/property-manage/community-manage/handing-business",
+						"name": "property-manage-community-manage-handing-business",
+						"meta": {
+							"title": "业务受理",
+							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40120
 						},
 						"alias": [],
 						"id": 2,
@@ -716,12 +891,15 @@
 						]
 					},
 					{
-						"path": "/property-manage/community-manage/building-space-structure-diagram",
-						"name": "property-manage-community-manage-building-space-structure-diagram",
+						"path": "/property-manage/community-manage/house-decoration",
+						"name": "property-manage-community-manage-house-decoration",
 						"meta": {
-							"title": "楼栋结构图",
+							"title": "房屋装修",
 							"icon": "f7:menu",
-							"rank": 40140
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40130
 						},
 						"alias": [],
 						"id": 3,
@@ -733,12 +911,15 @@
 						]
 					},
 					{
-						"path": "/property-manage/community-manage/parking-space-structure-diagram",
-						"name": "property-manage-community-manage-parking-space-structure-diagram",
+						"path": "/property-manage/community-manage/building-space-structure-diagram",
+						"name": "property-manage-community-manage-building-space-structure-diagram",
 						"meta": {
-							"title": "车位结构图",
+							"title": "楼栋结构图",
 							"icon": "f7:menu",
-							"rank": 40150
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40140
 						},
 						"alias": [],
 						"id": 4,
@@ -750,12 +931,15 @@
 						]
 					},
 					{
-						"path": "/property-manage/community-manage/property-register",
-						"name": "property-manage-community-manage-property-register",
+						"path": "/property-manage/community-manage/parking-space-structure-diagram",
+						"name": "property-manage-community-manage-parking-space-structure-diagram",
 						"meta": {
-							"title": "产权登记",
+							"title": "车位结构图",
 							"icon": "f7:menu",
-							"rank": 40160
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40150
 						},
 						"alias": [],
 						"id": 5,
@@ -767,12 +951,15 @@
 						]
 					},
 					{
-						"path": "/property-manage/community-manage/notice",
-						"name": "property-manage-community-manage-notice",
+						"path": "/property-manage/community-manage/property-register",
+						"name": "property-manage-community-manage-property-register",
 						"meta": {
-							"title": "小区公示",
+							"title": "产权登记",
 							"icon": "f7:menu",
-							"rank": 40170
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40160
 						},
 						"alias": [],
 						"id": 6,
@@ -782,12 +969,35 @@
 							0,
 							6
 						]
+					},
+					{
+						"path": "/property-manage/community-manage/notice",
+						"name": "property-manage-community-manage-notice",
+						"meta": {
+							"title": "小区公示",
+							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40170
+						},
+						"alias": [],
+						"id": 7,
+						"parentId": 0,
+						"pathList": [
+							5,
+							0,
+							7
+						]
 					}
 				],
 				"name": "property-manage-community-manage",
 				"meta": {
 					"title": "小区",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40100
 				},
 				"alias": [],
@@ -846,6 +1056,9 @@
 						"meta": {
 							"title": "房屋管理",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40210
 						},
 						"alias": [],
@@ -863,6 +1076,9 @@
 						"meta": {
 							"title": "业主信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40215
 						},
 						"alias": [],
@@ -880,6 +1096,9 @@
 						"meta": {
 							"title": "业主成员",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40220
 						},
 						"alias": [],
@@ -897,6 +1116,9 @@
 						"meta": {
 							"title": "业主账户",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40225
 						},
 						"alias": [],
@@ -914,6 +1136,9 @@
 						"meta": {
 							"title": "场地管理",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40230
 						},
 						"alias": [],
@@ -931,6 +1156,9 @@
 						"meta": {
 							"title": "场地预约",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40235
 						},
 						"alias": [],
@@ -948,6 +1176,9 @@
 						"meta": {
 							"title": "场地预约订单",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40240
 						},
 						"alias": [],
@@ -965,6 +1196,9 @@
 						"meta": {
 							"title": "业委会",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40245
 						},
 						"alias": [],
@@ -982,6 +1216,9 @@
 						"meta": {
 							"title": "发票抬头",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40250
 						},
 						"alias": [],
@@ -999,6 +1236,9 @@
 						"meta": {
 							"title": "发票",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40255
 						},
 						"alias": [],
@@ -1015,6 +1255,9 @@
 				"meta": {
 					"title": "房产管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40200
 				},
 				"alias": [],
@@ -1073,6 +1316,9 @@
 						"meta": {
 							"title": "车位申请",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40310
 						},
 						"alias": [],
@@ -1090,6 +1336,9 @@
 						"meta": {
 							"title": "车位信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40320
 						},
 						"alias": [],
@@ -1107,6 +1356,9 @@
 						"meta": {
 							"title": "业主车辆",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40330
 						},
 						"alias": [],
@@ -1124,6 +1376,9 @@
 						"meta": {
 							"title": "停车场管理",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40340
 						},
 						"alias": [],
@@ -1140,6 +1395,9 @@
 				"meta": {
 					"title": "停车管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40300
 				},
 				"alias": [],
@@ -1160,6 +1418,9 @@
 						"meta": {
 							"title": "合同变更",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20000
 						},
 						"alias": [],
@@ -1177,6 +1438,9 @@
 						"meta": {
 							"title": "起草合同",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20001
 						},
 						"alias": [],
@@ -1194,6 +1458,9 @@
 						"meta": {
 							"title": "到期合同",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20002
 						},
 						"alias": [],
@@ -1211,6 +1478,9 @@
 						"meta": {
 							"title": "合同甲方",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 20003
 						},
 						"alias": [],
@@ -1228,6 +1498,9 @@
 						"meta": {
 							"title": "合同类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40410
 						},
 						"alias": [],
@@ -1244,6 +1517,9 @@
 				"meta": {
 					"title": "合同管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40400
 				},
 				"alias": [],
@@ -1264,6 +1540,9 @@
 						"meta": {
 							"title": "费用项设置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40510
 						},
 						"alias": [],
@@ -1281,6 +1560,9 @@
 						"meta": {
 							"title": "抄表类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40515
 						},
 						"alias": [],
@@ -1298,6 +1580,9 @@
 						"meta": {
 							"title": "水电抄表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40520
 						},
 						"alias": [],
@@ -1315,6 +1600,9 @@
 						"meta": {
 							"title": "折扣设置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40525
 						},
 						"alias": [],
@@ -1332,6 +1620,9 @@
 						"meta": {
 							"title": "房屋收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40530
 						},
 						"alias": [],
@@ -1349,6 +1640,9 @@
 						"meta": {
 							"title": "车辆收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40535
 						},
 						"alias": [],
@@ -1366,6 +1660,9 @@
 						"meta": {
 							"title": "合同收费",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40540
 						},
 						"alias": [],
@@ -1383,6 +1680,9 @@
 						"meta": {
 							"title": "优惠类型",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40545
 						},
 						"alias": [],
@@ -1400,6 +1700,9 @@
 						"meta": {
 							"title": "优惠申请",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40550
 						},
 						"alias": [],
@@ -1417,6 +1720,9 @@
 						"meta": {
 							"title": "补打收据",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40555
 						},
 						"alias": [],
@@ -1434,6 +1740,9 @@
 						"meta": {
 							"title": "缴费审核",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40560
 						},
 						"alias": [],
@@ -1451,6 +1760,9 @@
 						"meta": {
 							"title": "退费审核",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40565
 						},
 						"alias": [],
@@ -1468,6 +1780,9 @@
 						"meta": {
 							"title": "取消费用",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40570
 						},
 						"alias": [],
@@ -1485,6 +1800,9 @@
 						"meta": {
 							"title": "欠费信息",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40575
 						},
 						"alias": [],
@@ -1502,6 +1820,9 @@
 						"meta": {
 							"title": "欠费催缴",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40580
 						},
 						"alias": [],
@@ -1519,6 +1840,9 @@
 						"meta": {
 							"title": "费用汇总表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40585
 						},
 						"alias": [],
@@ -1535,6 +1859,9 @@
 				"meta": {
 					"title": "费用管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40500
 				},
 				"alias": [],
@@ -1555,6 +1882,9 @@
 						"meta": {
 							"title": "报修设置",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40610
 						},
 						"alias": [],
@@ -1572,6 +1902,9 @@
 						"meta": {
 							"title": "电话报修",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40620
 						},
 						"alias": [],
@@ -1589,6 +1922,9 @@
 						"meta": {
 							"title": "工单池",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40630
 						},
 						"alias": [],
@@ -1606,6 +1942,9 @@
 						"meta": {
 							"title": "报修待办",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40640
 						},
 						"alias": [],
@@ -1623,6 +1962,9 @@
 						"meta": {
 							"title": "报修已办",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40650
 						},
 						"alias": [],
@@ -1640,6 +1982,9 @@
 						"meta": {
 							"title": "报修回访",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40660
 						},
 						"alias": [],
@@ -1657,6 +2002,9 @@
 						"meta": {
 							"title": "强制回单",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40670
 						},
 						"alias": [],
@@ -1673,6 +2021,9 @@
 				"meta": {
 					"title": "报修管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40600
 				},
 				"alias": [],
@@ -1693,6 +2044,9 @@
 						"meta": {
 							"title": "巡检项目",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40710
 						},
 						"alias": [],
@@ -1710,6 +2064,9 @@
 						"meta": {
 							"title": "巡检点",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40720
 						},
 						"alias": [],
@@ -1727,6 +2084,9 @@
 						"meta": {
 							"title": "巡检路线",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40730
 						},
 						"alias": [],
@@ -1744,6 +2104,9 @@
 						"meta": {
 							"title": "巡检计划",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40740
 						},
 						"alias": [],
@@ -1761,6 +2124,9 @@
 						"meta": {
 							"title": "巡检任务",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40750
 						},
 						"alias": [],
@@ -1778,6 +2144,9 @@
 						"meta": {
 							"title": "巡检明细",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40760
 						},
 						"alias": [],
@@ -1794,6 +2163,9 @@
 				"meta": {
 					"title": "巡检管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40700
 				},
 				"alias": [],
@@ -1809,12 +2181,15 @@
 				"path": "/property-manage/report-manage",
 				"children": [
 					{
-						"path": "/property-manage/report-manage/expense-summary-table",
-						"name": "property-manage-report-manage-expense-summary-table",
+						"path": "/property-manage/report-manage/data-statistics",
+						"name": "property-manage-report-manage-data-statistics",
 						"meta": {
-							"title": "费用汇总表",
+							"title": "数据统计",
 							"icon": "f7:menu",
-							"rank": 20003
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40810
 						},
 						"alias": [],
 						"id": 0,
@@ -1826,12 +2201,15 @@
 						]
 					},
 					{
-						"path": "/property-manage/report-manage/data-statistics",
-						"name": "property-manage-report-manage-data-statistics",
+						"path": "/property-manage/report-manage/expense-summary-table",
+						"name": "property-manage-report-manage-expense-summary-table",
 						"meta": {
-							"title": "数据统计",
+							"title": "费用汇总表",
 							"icon": "f7:menu",
-							"rank": 40810
+							"roles": [
+								"物业团队"
+							],
+							"rank": 40815
 						},
 						"alias": [],
 						"id": 1,
@@ -1848,6 +2226,9 @@
 						"meta": {
 							"title": "费用明细表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40820
 						},
 						"alias": [],
@@ -1865,6 +2246,9 @@
 						"meta": {
 							"title": "费用提醒",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40825
 						},
 						"alias": [],
@@ -1882,6 +2266,9 @@
 						"meta": {
 							"title": "欠费明细表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40830
 						},
 						"alias": [],
@@ -1899,6 +2286,9 @@
 						"meta": {
 							"title": "缴费明细表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40835
 						},
 						"alias": [],
@@ -1916,6 +2306,9 @@
 						"meta": {
 							"title": "业主缴费明细",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40840
 						},
 						"alias": [],
@@ -1933,6 +2326,9 @@
 						"meta": {
 							"title": "未收费房屋",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40845
 						},
 						"alias": [],
@@ -1950,6 +2346,9 @@
 						"meta": {
 							"title": "欠费分析",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40850
 						},
 						"alias": [],
@@ -1967,6 +2366,9 @@
 						"meta": {
 							"title": "押金报表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40855
 						},
 						"alias": [],
@@ -1984,6 +2386,9 @@
 						"meta": {
 							"title": "报修汇总表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40860
 						},
 						"alias": [],
@@ -2001,6 +2406,9 @@
 						"meta": {
 							"title": "报修报表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40865
 						},
 						"alias": [],
@@ -2018,6 +2426,9 @@
 						"meta": {
 							"title": "巡检报表",
 							"icon": "f7:menu",
+							"roles": [
+								"物业团队"
+							],
 							"rank": 40870
 						},
 						"alias": [],
@@ -2034,10 +2445,13 @@
 				"meta": {
 					"title": "报表管理",
 					"icon": "f7:menu",
+					"roles": [
+						"物业团队"
+					],
 					"rank": 40800
 				},
 				"alias": [],
-				"redirect": "/property-manage/report-manage/expense-summary-table",
+				"redirect": "/property-manage/report-manage/data-statistics",
 				"id": 7,
 				"parentId": 5,
 				"pathList": [
