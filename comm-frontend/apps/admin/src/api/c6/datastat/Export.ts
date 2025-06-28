@@ -1,6 +1,6 @@
 import { useRequest } from "@/composables/use-request";
-import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s";
-import type { UseAxiosOptionsBase } from "@vueuse/integrations/useAxios";
+import type { ParamsQueryKey } from "@/composables/use-request/useRequestIn01s/main";
+import type { UseAxiosOptionsJsonVO } from "@/composables/use-request/useRequestIn01s/tools";
 import type { JsonVO } from "@/composables/use-request/useRequestIn01s/types/JsonVO";
 
 /** 欠费明细导出查询参数 */
@@ -67,12 +67,16 @@ export interface MonthFeeQueryParams {
  */
 export function exportFeeDetail<T = void>(
 	params: FeeDetailExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, FeeDetailExportQueryParams>({
 		url: "/c6-repomanage/datastat/feeDetaileExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -82,12 +86,16 @@ export function exportFeeDetail<T = void>(
  */
 export function exportChargeDetail<T = void>(
 	params: ChargeDetailExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, ChargeDetailExportQueryParams>({
 		url: "/c6-repomanage/datastat/chargeDetaileExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -97,12 +105,16 @@ export function exportChargeDetail<T = void>(
  */
 export function exportMonthDetail<T = void>(
 	params: MonthDetailExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, MonthDetailExportQueryParams>({
 		url: "/c6-repomanage/datastat/monthDetaileExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -112,12 +124,16 @@ export function exportMonthDetail<T = void>(
  */
 export function exportReceiptsStat<T = void>(
 	params: ReceiptsExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, ReceiptsExportQueryParams>({
 		url: "/c6-repomanage/datastat/receiptsExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -127,12 +143,16 @@ export function exportReceiptsStat<T = void>(
  */
 export function exportReceiptsDetail<T = void>(
 	params: ReceiptsDetailExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, ReceiptsDetailExportQueryParams>({
 		url: "/c6-repomanage/datastat/receiptsDetailExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -142,12 +162,16 @@ export function exportReceiptsDetail<T = void>(
  */
 export function exportPaymentMethod<T = void>(
 	params: MethodExportQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, MethodExportQueryParams>({
 		url: "/c6-repomanage/datastat/methodExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -156,12 +180,16 @@ export function exportPaymentMethod<T = void>(
  * 导出欠费统计
  */
 export function exportArrearsStat<T = void>(
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, {}>({
 		url: "/c6-repomanage/datastat/arrearsExport",
 		httpParamWay: "query",
-		config: { data: {} },
+		config: { 
+			method: "GET",
+			params: {},
+			responseType: "blob",
+		},
 		options,
 	});
 }
@@ -171,12 +199,16 @@ export function exportArrearsStat<T = void>(
  */
 export function exportMonthFee<T = void>(
 	params: MonthFeeQueryParams,
-	options?: UseAxiosOptionsBase<JsonVO<T>>
+	options?: UseAxiosOptionsJsonVO<T>
 ) {
-	return useRequest<ParamsQueryKey, JsonVO<T>>({
+	return useRequest<ParamsQueryKey, T, MonthFeeQueryParams>({
 		url: "/c6-repomanage/datastat/monthFeeExport",
 		httpParamWay: "query",
-		config: { data: params },
+		config: { 
+			method: "GET",
+			params: params,
+			responseType: "blob",
+		},
 		options,
 	});
 }

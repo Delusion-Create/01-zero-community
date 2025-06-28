@@ -73,10 +73,6 @@ export function queryOwnerDetail<T = OwnerExpedetDTO>(options?: UseAxiosOptionsJ
         pageIndex: 1,
         pageSize: 10,
       },
-      data: {
-        pageIndex: 1,
-        pageSize: 10,
-      },
     },
     options,
   });
@@ -149,10 +145,6 @@ export function queryBuildingDetail<T = BuildingExpedetDTO>(options?: UseAxiosOp
     config: {
       method: "GET",
       params: {
-        pageIndex: 1,
-        pageSize: 10,
-      },
-      data: {
         pageIndex: 1,
         pageSize: 10,
       },
@@ -231,10 +223,6 @@ export function queryContractDetail<T = ContractExpedetDTO>(options?: UseAxiosOp
         pageIndex: 1,
         pageSize: 10,
       },
-      data: {
-        pageIndex: 1,
-        pageSize: 10,
-      },
     },
     options,
   });
@@ -307,10 +295,6 @@ export function queryCarDetail<T = CarExpedetDTO>(options?: UseAxiosOptionsJsonV
     config: {
       method: "GET",
       params: {
-        pageIndex: 1,
-        pageSize: 10,
-      },
-      data: {
         pageIndex: 1,
         pageSize: 10,
       },
