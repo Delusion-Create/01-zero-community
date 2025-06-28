@@ -243,9 +243,6 @@ const plusSearchColumns = computed<PlusColumn[]>(() => [
 				value: "2",
 			},
 		],
-		rules: {
-			required: true,
-		},
 	},
 
 	// 业主名称
@@ -395,83 +392,78 @@ onMounted(async () => {
 
 <template>
 	<section class="index-root">
-		<div class="common-layout">
-			<el-container>
-				<el-aside width="120px">
-					<el-button
-						v-for="(button, idx) in buttons"
-						:key="button.text"
-						class="leaseType"
-						:class="{ active: activeIndex === idx }"
-						type="default"
-						@click="handleButtonClick(idx)"
+		<el-aside width="120px">
+			<el-button
+				v-for="(button, idx) in buttons"
+				:key="button.text"
+				class="leaseType"
+				:class="{ active: activeIndex === idx }"
+				type="default"
+				@click="handleButtonClick(idx)"
+			>
+				{{ button.text }}
+			</el-button>
+		</el-aside>
+		<el-main>
+			<PlusSearch v-model="plusSearchModel" :="plusSearchProps" :columns="plusSearchColumns" @search="handleSearch" />
+
+			<!-- {{ plusSearchModel }} -->
+
+			<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
+				<template #buttons>
+					<ElButton type="primary">
+						{{ transformI18n($t("common.buttons.add")) }}
+					</ElButton>
+					<ElButton type="primary">
+						{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.carImport")) }}
+					</ElButton>
+					<ElButton type="primary">
+						{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.output")) }}
+					</ElButton>
+				</template>
+
+				<template #default="{ size, dynamicColumns }">
+					<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
+					<PureTable
+						:="pureTableProps"
+						:columns="dynamicColumns"
+						:size="size"
+						@page-size-change="handlePageSizeChange"
+						@page-current-change="handleCurrentPageChange"
 					>
-						{{ button.text }}
-					</el-button>
-				</el-aside>
-				<el-main>
-					<PlusSearch
-						v-model="plusSearchModel"
-						:="plusSearchProps"
-						:columns="plusSearchColumns"
-						@search="handleSearch"
-					/>
-
-					<!-- {{ plusSearchModel }} -->
-
-					<PureTableBar :="pureTableBarProps" @refresh="handleReSearch">
-						<template #buttons>
-							<ElButton type="primary">
-								{{ transformI18n($t("common.buttons.add")) }}
+						<template #operation="{ row }">
+							<!-- 根据状态续租或释放 -->
+							<ElButton v-if="row.状态 === '正常'" type="info">
+								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
 							</ElButton>
-							<ElButton type="primary">
-								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.carImport")) }}
+							<ElButton v-else-if="row.状态 === '到期'" type="info">
+								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
 							</ElButton>
-							<ElButton type="primary">
-								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.output")) }}
+							<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
+							<ElButton type="info">
+								{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
 							</ElButton>
+							<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
+								{{ transformI18n($t("common.buttons.edit")) }}
+							</ElButton>
+							<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
 						</template>
-
-						<template #default="{ size, dynamicColumns }">
-							<!-- @vue-ignore 忽略treeProps所需要的checkStrictly类型 -->
-							<PureTable
-								:="pureTableProps"
-								:columns="dynamicColumns"
-								:size="size"
-								@page-size-change="handlePageSizeChange"
-								@page-current-change="handleCurrentPageChange"
-							>
-								<template #operation="{ row }">
-									<!-- 根据状态续租或释放 -->
-									<ElButton v-if="row.状态 === '正常'" type="info">
-										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.release")) }}
-									</ElButton>
-									<ElButton v-else-if="row.状态 === '到期'" type="info">
-										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.renewLease")) }}
-									</ElButton>
-									<ElButton v-else="row.状态 == '无车位'" type="info"> ? </ElButton>
-									<ElButton type="info">
-										{{ transformI18n($t("property-manage_parking-manage.owner-vehicle.buyMonthlyCard")) }}
-									</ElButton>
-									<ElButton type="warning" @click="openDialog({ mode: 'edit', row })">
-										{{ transformI18n($t("common.buttons.edit")) }}
-									</ElButton>
-									<ElButton type="danger"> {{ transformI18n($t("common.buttons.del")) }} </ElButton>
-								</template>
-							</PureTable>
-						</template>
-					</PureTableBar>
-				</el-main>
-			</el-container>
-		</div>
+					</PureTable>
+				</template>
+			</PureTableBar>
+		</el-main>
 	</section>
 </template>
 
 <style lang="scss" scoped>
 .index-root {
+	display: flex;
+	height: calc(
+		100vh - 29px - 82px - 24px - 24px
+	); //直接减尾部高度和头部高度（获取元素高度分别是29px和82px，以及内边距24px）
+	padding: 0;
 }
 .leaseType {
-	// 如果不写margin，除第一个按钮以外的按钮右侧有一段无法显示
 	margin: 0;
 	width: 100%;
 	height: 60px;
@@ -481,18 +473,31 @@ onMounted(async () => {
 	border: none;
 	transition:
 		background 0.2s,
-		color 0.2s;
+		color 0.2s,
+		border-color 0.2s;
 
 	// 暗黑模式下未激活
 	.dark & {
 		background: var(--el-menu-bg-color, #141414);
 		color: var(--el-text-color-regular);
+		border: 1px solid var(--el-border-color-light, #333);
+	}
+
+	// 普通模式下也加边框
+	border: 1px solid #e4e7ed;
+
+	// 悬浮态
+	&:hover {
+		border-color: var(--el-color-primary);
+		background: var(--el-color-primary-light-9, #f0f6ff);
+		color: var(--el-color-primary);
 	}
 
 	// 激活状态
 	&.active {
 		background: var(--el-color-primary);
 		color: #fff;
+		border-color: var(--el-color-primary);
 	}
 }
 </style>
