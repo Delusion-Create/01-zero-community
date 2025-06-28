@@ -10,3 +10,6 @@ packages:
   - "!examples/*"
   # 忽略掉不需要的文件夹
   - "!.vercel/**"
+
+overrides:
+  "css-select@^5.2.1": "5.2.0"
