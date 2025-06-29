@@ -48,6 +48,8 @@
         <module>comm-j3-merchantmanage</module>
         <module>comm-j4-datamanager</module>
         <module>comm-j4-orgmanager</module>
+        <module>comm-j5-communityinfo</module>
+        <module>comm-j5-communitymanage</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
@@ -223,7 +225,7 @@
             <dependency>
                 <groupId>org.apache.velocity</groupId>
                 <artifactId>velocity-engine-core</artifactId>
-                <version>2.3</version>
+                <version>${apache.velocity.version}</version>
             </dependency>
             <!-- druid -->
             <dependency>
@@ -294,19 +296,19 @@
             <dependency>
                 <groupId>net.logstash.logback</groupId>
                 <artifactId>logstash-logback-encoder</artifactId>
-                <version>6.6</version>
+                <version>${logstash-logback-encoder.version}</version>
             </dependency>
             <!-- spring boot admin server -->
             <dependency>
                 <groupId>de.codecentric</groupId>
                 <artifactId>spring-boot-admin-starter-server</artifactId>
-                <version>2.3.1</version>
+                <version>${spring-boot-admin.version}</version>
             </dependency>
             <!-- spring boot admin client -->
             <dependency>
                 <groupId>de.codecentric</groupId>
                 <artifactId>spring-boot-admin-starter-client</artifactId>
-                <version>2.3.1</version>
+                <version>${spring-boot-admin.version}</version>
             </dependency>
             <!-- findbugs -->
             <dependency>
@@ -318,17 +320,17 @@
             <dependency>
                 <groupId>cn.easy-es</groupId>
                 <artifactId>easy-es-boot-starter</artifactId>
-                <version>1.0.3</version>
+                <version>${ee.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.elasticsearch.client</groupId>
                 <artifactId>elasticsearch-rest-high-level-client</artifactId>
-                <version>7.14.0</version>
+                <version>${es.client.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.elasticsearch</groupId>
                 <artifactId>elasticsearch</artifactId>
-                <version>7.14.0</version>
+                <version>${es.client.version}</version>
             </dependency>
             <!-- captcha -->
             <dependency>
@@ -357,7 +359,7 @@
             <dependency>
                 <groupId>org.dromara.x-easypdf</groupId>
                 <artifactId>x-easypdf-pdfbox</artifactId>
-                <version>2.12.2</version>
+                <version>${easypdf.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -450,7 +452,7 @@
                         <dependency>
                             <groupId>org.apache.velocity</groupId>
                             <artifactId>velocity-engine-core</artifactId>
-                            <version>2.3</version>
+                            <version>${apache.velocity.version}</version>
                         </dependency>
                     </dependencies>
                 </plugin>
