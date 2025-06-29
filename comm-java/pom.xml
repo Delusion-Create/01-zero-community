@@ -42,6 +42,10 @@
         <module>comm-j1-menumana</module>
         <module>comm-j2-configmanager</module>
         <module>comm-j2-orgmanager</module>
+        <module>comm-j3-cachemanage</module>
+        <module>comm-j3-reportconfiguration</module>
+        <module>comm-j3-systemmanage</module>
+        <module>comm-j3-merchantmanage</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
