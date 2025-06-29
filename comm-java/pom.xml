@@ -46,6 +46,8 @@
         <module>comm-j3-reportconfiguration</module>
         <module>comm-j3-systemmanage</module>
         <module>comm-j3-merchantmanage</module>
+        <module>comm-j4-datamanager</module>
+        <module>comm-j4-orgmanager</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
