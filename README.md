@@ -189,6 +189,35 @@ https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/#requirem
 | `MongoDB`   | 4.4.17                                                       | https://www.mongodb.com/try/download/community               |
 | `Jenkins`   | latest                                                       | https://www.jenkins.io/zh/doc/book/installing/               |
 
+## 部分功能预览图
+
+登录
+
+![pic](./documents/00、preview-pic/01.png)
+
+组织信息
+
+![pic](./documents/00、preview-pic/02.png)
+
+![pic](./documents/00、preview-pic/03.png)
+
+员工信息
+
+![pic](./documents/00、preview-pic/04.png)
+
+![pic](./documents/00、preview-pic/05.png)
+
+数据统计
+
+![pic](./documents/00、preview-pic/06.png)
+
+![pic](./documents/00、preview-pic/07.png)
+
+![pic](./documents/00、preview-pic/08.png)
+
+![pic](./documents/00、preview-pic/09.png)
+
+
 ## 特别鸣谢
 
 `zero-one-community`的诞生离不开开源软件和社区的支持，感谢以下开源项目及项目维护者：
