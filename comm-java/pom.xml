@@ -54,6 +54,8 @@
         <module>comm-j6-datamanagement</module>
         <module>comm-j7-parkmanage</module>
         <module>comm-j7-propertymanage</module>
+        <module>comm-j8-housemanagement</module>
+        <module>comm-j8-patrolmanagement</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
