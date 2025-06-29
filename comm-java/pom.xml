@@ -50,6 +50,8 @@
         <module>comm-j4-orgmanager</module>
         <module>comm-j5-communityinfo</module>
         <module>comm-j5-communitymanage</module>
+        <module>comm-j6-contractmanagement</module>
+        <module>comm-j6-datamanagement</module>
     </modules>
     <properties>
         <!-- 打包的时候忽略测试案例调用 -->
