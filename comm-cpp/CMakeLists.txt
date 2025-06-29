@@ -1,4 +1,4 @@
-# CMakeList.txt: 顶层 CMake 项目文件，在此处执行全局配置
+﻿# CMakeList.txt: 顶层 CMake 项目文件，在此处执行全局配置
 # 并包含子项目。
 #
 cmake_minimum_required (VERSION 3.8)
@@ -173,3 +173,6 @@ endif()
 add_subdirectory ("comm-c1-ownermember")
 add_subdirectory ("comm-c1-ownerinformation")
 add_subdirectory ("comm-c1-housemanagement")
+add_subdirectory ("comm-c2-owneraccount")
+add_subdirectory ("comm-c2-repairmanagement")
+add_subdirectory ("comm-c2-tablereadingtype")
