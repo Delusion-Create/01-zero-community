@@ -1,4 +1,4 @@
-# CMakeList.txt: 顶层 CMake 项目文件，在此处执行全局配置
+﻿# CMakeList.txt: 顶层 CMake 项目文件，在此处执行全局配置
 # 并包含子项目。
 #
 cmake_minimum_required (VERSION 3.8)
@@ -182,3 +182,4 @@ add_subdirectory ("comm-c3-reservationorder")
 add_subdirectory ("comm-c3-housefee")
 add_subdirectory ("comm-c3-venuereservations")
 add_subdirectory ("comm-c4-feemanagement")
+add_subdirectory ("comm-c5-fms")
