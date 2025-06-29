@@ -19,8 +19,22 @@
 #include "stdafx.h"
 #include "Router.h"
 #include "ApiHelper.h"
-#include "VenueRes/VenueReservationController.h"
 
+#include "applydiscount/ApplyDiscountRecordController.h"
+#include "applydiscount/TrackRecordController.h"
+#include"applydiscount/ApplyDiscountController.h"
+#include"carpayment/CarPaymentController.h"
+#include"contractpay/ContractpayController.h"
+#include"feediscount/DiscountController.h"
+#include"meterwater/WaterMeterController.h"
+
+
+#ifdef HTTP_SERVER_DEMO
+#include "user/UserController.h"
+#include "sample/SampleController.h"
+#include "file/FileController.h"
+#include "ws/WSController.h"
+#endif
 
 // 如果定义了关闭Swagger文档宏
 #ifdef CLOSE_SWAGGER_DOC
@@ -41,11 +55,13 @@ Router::Router(Endpoints* docEndpoints, HttpRouter* router)
 
 void Router::initRouter()
 {
-#ifdef HTTP_SERVER_DEMO
-	createSampleRouter();
-#endif
-
 	//#TIP :系统扩展路由定义，写在这个后面
-	ROUTER_SIMPLE_BIND(VenueReservationController);
-}
+	ROUTER_SIMPLE_BIND(ApplyDiscountRecordController);
+	ROUTER_SIMPLE_BIND(TrackRecordController);
+	ROUTER_SIMPLE_BIND(ApplyDiscountController);
+	ROUTER_SIMPLE_BIND(CarPaymentController);
+	ROUTER_SIMPLE_BIND(ContractpayController);
+	ROUTER_SIMPLE_BIND(DiscountController);
+	ROUTER_SIMPLE_BIND(WaterMeterController);
 
+}
